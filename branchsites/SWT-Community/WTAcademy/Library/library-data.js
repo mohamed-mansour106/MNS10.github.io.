@@ -16,34 +16,22 @@ const ACADEMY_MODULES = [
       code: 'MOD-02',
       title: '02 - Surface Wellhead & Flowhead Operations',
       category: 'Surface Well Testing',
-      status: 'Preview / Syllabus',
-      slideCount: 22,
-      duration: '60 mins',
-      summary: 'Surface Test Tree (Flowhead) valve architecture: Master valve, Swab valve, Flow wing valve, Kill wing valve, and swivel assembly.',
-      keywords: ['flowhead', 'surface test tree', 'master valve', 'swab valve', 'kill wing', 'wellhead', 'pressure rating'],
-      syllabus: [
-        'Flowhead anatomy: Master, Swab, Flow Wing (Hydraulic), and Kill Wing valves',
-        'Working pressure ratings (5k, 10k, 15k psi) and H2S NACE MR0175 trim compliance',
-        'Wireline & coiled tubing rig-up interface above the Swab Valve',
-        'Pre-job pressure testing & grease injection maintenance protocols'
-      ]
+      status: 'Available Now',
+      slideCount: 10,
+      duration: 'Self-paced',
+      summary: 'Master, swab, flow and kill valves, the swivel and lifting parts, remote hydraulic control, and basic testing and care of the surface test tree.',
+      keywords: ['flowhead', 'surface test tree', 'master valve', 'swab valve', 'kill wing', 'wellhead', 'pressure rating']
     },
     {
       id: 'mod-03',
       code: 'MOD-03',
       title: '03 - Choke Manifold & Sand Management',
       category: 'Flow Control',
-      status: 'Preview / Syllabus',
-      slideCount: 18,
-      duration: '50 mins',
-      summary: 'Critical vs. sub-critical flow regimes, fixed positive chokes vs. adjustable needle-and-seat chokes, and dual-pot sand filters.',
-      keywords: ['choke manifold', 'bean', 'adjustable choke', 'sand filter', 'erosion probe', 'critical flow'],
-      syllabus: [
-        'Five-valve choke manifold routing for uninterrupted bean changes',
-        'Calculating critical flow criteria (downstream P < 0.528 upstream P)',
-        'Ultrasonic & intrusive erosion probe monitoring upstream of steam exchanger',
-        'Dual sand trap / desander operation and solids blowdown safety'
-      ]
+      status: 'Available Now',
+      slideCount: 10,
+      duration: 'Self-paced',
+      summary: 'How the choke manifold sets the rate, fixed and adjustable chokes, critical flow, erosion, sand handling, and safe choke changes.',
+      keywords: ['choke manifold', 'bean', 'adjustable choke', 'sand filter', 'erosion probe', 'critical flow']
     },
     {
       id: 'mod-04',
@@ -61,17 +49,11 @@ const ACADEMY_MODULES = [
       code: 'MOD-05',
       title: '05 - Three-Phase Test Separator & Metering',
       category: 'Separation & Heating',
-      status: 'Preview / Syllabus',
-      slideCount: 28,
-      duration: '75 mins',
-      summary: 'Gravity separation principles, weir plates, mist extractors, orifice gas metering (Daniel Senior), and Coriolis/turbine liquid meters.',
-      keywords: ['separator', 'three phase', 'orifice plate', 'daniel', 'coriolis', 'retention time', 'weir'],
-      syllabus: [
-        'Primary inlet diverter, coalescing plates, and wire-mesh mist extractor',
-        'Liquid retention time optimization and interface level controller tuning',
-        'Gas flow measurement via Daniel Senior Orifice Fitting & Barton/DP transmitters',
-        'Shrinkage factor & meter factor determination for oil and water legs'
-      ]
+      status: 'Available Now',
+      slideCount: 10,
+      duration: 'Self-paced',
+      summary: 'How the test separator splits gas, oil and water by gravity, its internals and controls, and the basics of gas and liquid measurement.',
+      keywords: ['separator', 'three phase', 'orifice plate', 'daniel', 'coriolis', 'retention time', 'weir']
     },
     {
       id: 'mod-06',

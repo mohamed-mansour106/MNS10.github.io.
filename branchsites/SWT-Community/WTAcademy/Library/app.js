@@ -111,6 +111,7 @@ let state = {
         if (mod.id === 'mod-06') totalModSlides = TANKS_SLIDES.length;
         if (mod.id === 'mod-08') totalModSlides = VALVES_SLIDES.length;
         if (mod.id === 'mod-10') totalModSlides = BURNERS_SLIDES.length;
+        if (window.EXTRA_DECKS && window.EXTRA_DECKS[mod.id]) totalModSlides = window.EXTRA_DECKS[mod.id].length;
 
 
   
@@ -173,6 +174,7 @@ let state = {
     if (state.activeModalModuleId === 'mod-06') return TANKS_SLIDES;
     if (state.activeModalModuleId === 'mod-08') return VALVES_SLIDES;
     if (state.activeModalModuleId === 'mod-10') return BURNERS_SLIDES;
+    if (window.EXTRA_DECKS && window.EXTRA_DECKS[state.activeModalModuleId]) return window.EXTRA_DECKS[state.activeModalModuleId];
     return ESD_SLIDES;
   }
   
@@ -198,6 +200,7 @@ let state = {
     if (mod.id === 'mod-06') totalModSlides = TANKS_SLIDES.length;
     if (mod.id === 'mod-08') totalModSlides = VALVES_SLIDES.length;
     if (mod.id === 'mod-10') totalModSlides = BURNERS_SLIDES.length;
+        if (window.EXTRA_DECKS && window.EXTRA_DECKS[mod.id]) totalModSlides = window.EXTRA_DECKS[mod.id].length;
 
     // Inside openModuleModal():
     if (
@@ -205,7 +208,8 @@ let state = {
       modId === 'mod-04' ||
       modId === 'mod-06' ||
       modId === 'mod-08' ||
-      modId === 'mod-10'
+      modId === 'mod-10' ||
+      (window.EXTRA_DECKS && window.EXTRA_DECKS[modId])
     ) {
       sidebar.classList.remove('hidden');
       footer.classList.remove('hidden');
@@ -632,7 +636,8 @@ let state = {
         state.activeModalModuleId === 'mod-04' ||
         state.activeModalModuleId === 'mod-06' ||
         state.activeModalModuleId === 'mod-08' ||
-        state.activeModalModuleId === 'mod-10'
+        state.activeModalModuleId === 'mod-10' ||
+        (window.EXTRA_DECKS && window.EXTRA_DECKS[state.activeModalModuleId])
       ) {
         if (e.key === 'ArrowRight') changeSlide(1);
         if (e.key === 'ArrowLeft') changeSlide(-1);

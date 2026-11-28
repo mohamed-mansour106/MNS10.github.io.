@@ -553,5 +553,13 @@
 
 
 
+<script>
+  (function(){
+    var sb=document.getElementById('modal-slide-sidebar');
+    if(!sb) return;
+    sb.firstElementChild.addEventListener('click',function(){ sb.classList.toggle('open'); });
+    document.getElementById('slide-index-list').addEventListener('click',function(){ setTimeout(function(){ sb.classList.remove('open'); },50); });
+  })();
+  </script>
 </body>
 </html>

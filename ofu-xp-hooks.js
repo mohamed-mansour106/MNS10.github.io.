@@ -106,13 +106,69 @@
     }).catch(function () {});
   }
 
+  /* Admin page: a "Promotions" tab (added by this script, no page edit). Pending requests, Approve / Decline. Rules: only an admin can write. */
+  function hookAdmin() {
+    if (!/\/SWT-Community\/admin\.html/.test(location.pathname)) return;
+    var cfg = root.OFUXP.config();
+    function mk(tag, css, text) { var n = document.createElement(tag); if (css) n.style.cssText = css; if (text != null) n.textContent = text; return n; }
+    function posName(id) { var p = cfg.positions.filter(function (x) { return x.id === id; })[0]; return p ? p.name : "Position " + id; }
+    function build() {
+      var tabs = document.querySelector(".profile-tabs"), last = document.getElementById("coursesTab");
+      if (!tabs || !last || document.getElementById("promoTab")) return;
+      var btn = mk("button", "", "Promotions"); btn.className = "tab-btn"; btn.setAttribute("data-tab", "promo");
+      tabs.appendChild(btn);
+      var pane = mk("div", ""); pane.className = "tab-content"; pane.id = "promoTab";
+      var list = mk("div", "display:grid;gap:12px;"); pane.appendChild(list);
+      last.parentNode.insertBefore(pane, last.nextSibling);
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+        document.querySelectorAll(".tab-content").forEach(function (c) { c.classList.remove("active"); });
+        btn.classList.add("active"); pane.classList.add("active"); refresh();
+      });
+      var db = root.firebase.firestore();
+      function refresh() {
+        list.textContent = "Loading...";
+        db.collection("promotionRequests").where("status", "==", "pending").get().then(function (q) {
+          list.textContent = "";
+          if (q.empty) { list.appendChild(mk("p", "", "No promotion requests waiting.")); return; }
+          q.forEach(function (d) {
+            var r = d.data(), card = mk("div", "border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:14px;");
+            var title = mk("div", "font-weight:700;", "Loading user...");
+            card.appendChild(title);
+            card.appendChild(mk("div", "margin:4px 0 8px;", posName(r.fromPosition) + "  to  " + posName(r.toPosition)));
+            Promise.all([db.collection("users").doc(r.uid).get(), db.collection("progress").doc(r.uid).get()]).then(function (a) {
+              var u = a[0].exists ? a[0].data() : {}, p = a[1].exists ? a[1].data() : {};
+              title.textContent = (u.name || "User") + (u.email ? " (" + u.email + ")" : "") + (p.xp != null ? ", " + p.xp + " XP" : "");
+            }).catch(function () { title.textContent = "User " + r.uid; });
+            var note = mk("div", "margin-top:8px;font-size:.9rem;");
+            function decide(ok) {
+              var b = db.batch(), ts = root.firebase.firestore.FieldValue.serverTimestamp();
+              if (ok) b.update(db.collection("progress").doc(r.uid), { position: r.toPosition, updatedAt: ts });
+              b.update(d.ref, { status: ok ? "approved" : "declined", decidedAt: ts });
+              ap.disabled = true; dc.disabled = true;
+              b.commit().then(function () { note.textContent = ok ? "Approved. The position changed." : "Declined."; }).catch(function (e) { note.textContent = "Not saved: " + (e.code || e.message); ap.disabled = false; dc.disabled = false; });
+            }
+            var bs = "margin:8px 8px 0 0;padding:10px 14px;border:0;border-radius:8px;color:#fff;font-size:.95rem;cursor:pointer;";
+            var ap = mk("button", bs + "background:#16a34a;", "Approve"), dc = mk("button", bs + "background:#6b7280;", "Decline");
+            ap.onclick = function () { decide(true); }; dc.onclick = function () { decide(false); };
+            card.appendChild(ap); card.appendChild(dc); card.appendChild(note); list.appendChild(card);
+          });
+        }).catch(function (e) { list.textContent = "Could not load: " + (e.code || e.message); });
+      }
+    }
+    var tries = 0, iv = setInterval(function () {
+      var p = document.getElementById("adminPanel");
+      if (p && p.style.display !== "none") { clearInterval(iv); build(); } else if (++tries > 40) clearInterval(iv);
+    }, 500);
+  }
+
   function start() {
     root.OFUXP.load(base + "ofu-progression.json").then(function (c) {
       /* Test mode: ?xptest=1 in the page address, or the hidden data.html page, sets this for that browser tab only. */
       try { if (/[?&]xptest=1/.test(location.search)) sessionStorage.setItem("ofu_xp_test", "1"); } catch (e) {}
       try { if (c && sessionStorage.getItem("ofu_xp_test") === "1") c.enabled = true; } catch (e) {}
       if (!c || !c.enabled) return;
-      return addScript(base + "ofu-progress.js").then(function () { hookQuiz(); claimDaily(); hookProfile(); });
+      return addScript(base + "ofu-progress.js").then(function () { hookQuiz(); claimDaily(); hookProfile(); hookAdmin(); });
     });
   }
   (root.OFUXP ? Promise.resolve() : addScript(base + "ofu-xp.js")).then(start).catch(function () {});

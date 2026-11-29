@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Invoice Maker | Sample project by CopyCode</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.45}
+.bar{background:#0f172a;color:#fff;padding:10px 14px;font-size:13px}.bar b{color:#34d399}.wrap{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:8px 0}.card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0001}
+label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px}input,textarea,select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+button{background:#059669;color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}button.g{background:#475569}button.r{background:#b91c1c}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #e2e8f0;text-align:left}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 120px}.note{font-size:12px;color:#64748b}
+@media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none}}</style></head><body>
+<div class="bar noprint"><b>Sample project by CopyCode.</b> A demo tool. Everything runs in your browser, nothing is sent anywhere.</div><div class="wrap">
+<h1>Invoice Maker</h1>
+<div class="card noprint"><div class="row"><div><label>From (your name or business)</label><input id="from" value="Your Business Name"></div><div><label>Bill to</label><input id="to" value="Client Name"></div></div>
+<div class="row"><div><label>Invoice number</label><input id="no" value="INV-001"></div><div><label>Date</label><input id="date" type="date"></div><div><label>Tax %</label><input id="tax" type="number" value="0" min="0"></div><div><label>Currency</label><input id="cur" value="USD"></div></div>
+<h3>Items</h3><div id="items"></div><button class="g" onclick="addRow()">+ Add item</button><button onclick="window.print()">Print / Save as PDF</button>
+<p class="note">Example values only. Replace them with your own details.</p></div>
+<div class="card" id="out"></div>
+<script>
+var items=[["Item description",2,50]];
+function addRow(){items.push(["",1,0]);draw()}
+function delRow(i){items.splice(i,1);draw()}
+function draw(){var h="";items.forEach(function(r,i){h+='<div class="row"><input value="'+esc(r[0])+'" oninput="items['+i+'][0]=this.value;calc()" placeholder="Description"><input type="number" min="0" value="'+r[1]+'" oninput="items['+i+'][1]=+this.value;calc()"><input type="number" min="0" value="'+r[2]+'" oninput="items['+i+'][2]=+this.value;calc()"><button class="r" onclick="delRow('+i+')">x</button></div>'});document.getElementById("items").innerHTML=h;calc()}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function calc(){var sub=0,rows="";items.forEach(function(r){var t=r[1]*r[2];sub+=t;rows+="<tr><td>"+esc(r[0])+"</td><td>"+r[1]+"</td><td>"+r[2].toFixed(2)+"</td><td>"+t.toFixed(2)+"</td></tr>"});
+var tx=sub*(+document.getElementById("tax").value||0)/100,c=esc(document.getElementById("cur").value);
+document.getElementById("out").innerHTML="<h2>Invoice "+esc(document.getElementById("no").value)+"</h2><p><b>From:</b> "+esc(document.getElementById("from").value)+"<br><b>Bill to:</b> "+esc(document.getElementById("to").value)+"<br><b>Date:</b> "+esc(document.getElementById("date").value)+"</p><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>"+rows+"</table><p>Subtotal: "+sub.toFixed(2)+" "+c+"<br>Tax: "+tx.toFixed(2)+" "+c+"<br><b>Total: "+(sub+tx).toFixed(2)+" "+c+"</b></p>"}
+document.getElementById("date").valueAsDate=new Date();["from","to","no","date","tax","cur"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});draw();
+</script></div></body></html>

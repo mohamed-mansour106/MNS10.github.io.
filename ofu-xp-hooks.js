@@ -19,8 +19,22 @@
       var off = root.firebase.auth().onAuthStateChanged(function (u) { off(); ok(u && !u.isAnonymous ? u : null); });
     });
   }
+  function testOn() { try { return sessionStorage.getItem("ofu_xp_test") === "1"; } catch (e) { return false; } }
+  function toast(msg) {
+    if (!testOn()) return;
+    var n = document.createElement("div");
+    n.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;background:#14532d;color:#fff;padding:12px 14px;border-radius:10px;font:15px system-ui,sans-serif;";
+    n.textContent = "XP test: " + msg; document.body.appendChild(n);
+    setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 8000);
+  }
   function award(ev) {
-    return whenUser().then(function (u) { return u ? root.OFUProgress.award(u, ev, today()) : null; }).catch(function () { return null; });
+    return whenUser().then(function (u) {
+      if (!u) { toast("not signed in, nothing saved"); return null; }
+      return root.OFUProgress.award(u, ev, today()).then(function (r) {
+        toast(r ? (r.award ? "+" + r.award + " XP saved (" + ev.type + ")" : "no XP (already earned or below the pass mark)") : "XP is off");
+        return r;
+      });
+    }).catch(function (e) { toast("error " + (e && (e.code || e.message))); return null; });
   }
 
   /* Course quiz: pages are .../Learn/Courses/<slug>/Quiz/Quiz.html. Wrap finishQuiz and read the shown percent. */
@@ -93,7 +107,8 @@
 
   function start() {
     root.OFUXP.load(base + "ofu-progression.json").then(function (c) {
-      /* Test mode: the hidden data.html page sets this for its own browser tab only. */
+      /* Test mode: ?xptest=1 in the page address, or the hidden data.html page, sets this for that browser tab only. */
+      try { if (/[?&]xptest=1/.test(location.search)) sessionStorage.setItem("ofu_xp_test", "1"); } catch (e) {}
       try { if (c && sessionStorage.getItem("ofu_xp_test") === "1") c.enabled = true; } catch (e) {}
       if (!c || !c.enabled) return;
       return addScript(base + "ofu-progress.js").then(function () { hookQuiz(); claimDaily(); hookProfile(); });

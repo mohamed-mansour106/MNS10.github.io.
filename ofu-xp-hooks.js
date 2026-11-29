@@ -9,7 +9,7 @@
 
   function addScript(src) {
     return new Promise(function (ok, no) {
-      var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+      var s = document.createElement("script"); s.src = src + (testOn() ? "?v=" + Date.now() : ""); s.onload = ok; s.onerror = no; document.head.appendChild(s);
     });
   }
   function today() { return new Date().toISOString().slice(0, 10); }
@@ -25,7 +25,7 @@
     var n = document.createElement("div");
     n.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;background:#14532d;color:#fff;padding:12px 14px;border-radius:10px;font:15px system-ui,sans-serif;";
     n.textContent = "XP test: " + msg; document.body.appendChild(n);
-    setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 8000);
+    n.onclick = function () { if (n.parentNode) n.parentNode.removeChild(n); };
   }
   function award(ev) {
     return whenUser().then(function (u) {
@@ -42,6 +42,7 @@
     var m = location.pathname.match(/\/Learn\/Courses\/([^\/]+)\/Quiz\//);
     if (!m || typeof root.finishQuiz !== "function") return;
     var slug = decodeURIComponent(m[1]), orig = root.finishQuiz;
+    toast("ready on this quiz page");
     root.finishQuiz = function () {
       var r = orig.apply(this, arguments);
       try {

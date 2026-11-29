@@ -31,7 +31,7 @@ var U=null,P=null,out=document.getElementById("out");
 function show(t,ok){out.className=ok===false?"no":ok===true?"ok":"";out.textContent=t}
 function fs(){return firebase.firestore()}
 function ref(){return fs().collection("progress").doc(U.uid)}
-OFUXP.load("../../ofu-progression.json").then(function(c){ c.enabled=true; /* only in this tab */
+OFUXP.load("../../ofu-progression.json").then(function(c){ c.enabled=true; /* only in this tab */ try{sessionStorage.setItem("ofu_xp_test","1")}catch(e){}
   firebase.auth().onAuthStateChanged(function(u){U=u;document.getElementById("who").textContent=u?("Signed in: "+(u.email||u.uid)):"Not signed in. Open the community site, sign in, then come back to this page."});
 });
 function need(){if(!U){show("Sign in first",false);return false}return true}

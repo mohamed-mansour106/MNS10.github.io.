@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Expense Splitter | Sample project by CopyCode</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.45}
+.bar{background:#0f172a;color:#fff;padding:10px 14px;font-size:13px}.bar b{color:#34d399}.wrap{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:8px 0}.card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0001}
+label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px}input,textarea,select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+button{background:#059669;color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}button.g{background:#475569}button.r{background:#b91c1c}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #e2e8f0;text-align:left}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 120px}.note{font-size:12px;color:#64748b}
+@media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none}}</style></head><body>
+<div class="bar noprint"><b>Sample project by CopyCode.</b> A demo tool. Everything runs in your browser, nothing is sent anywhere.</div><div class="wrap">
+<h1>Expense Splitter</h1><div class="card"><label>People (comma separated)</label><input id="ppl" value="Ali, Sara, Omar"><button class="g" onclick="setP()">Set people</button>
+<h3>Add an expense</h3><div class="row"><div><label>What</label><input id="what" value="Dinner"></div><div><label>Paid by</label><select id="who"></select></div><div><label>Amount</label><input id="amt" type="number" value="90"></div></div><button onclick="add()">Add expense</button><button class="r" onclick="ex=[];draw()">Clear all</button></div>
+<div class="card"><div id="list"></div></div><div class="card"><h3>Who pays whom</h3><div id="res"></div></div>
+<script>
+var P=[],ex=[];
+function setP(){P=ppl.value.split(",").map(function(s){return s.trim()}).filter(Boolean);who.innerHTML=P.map(function(p){return"<option>"+p+"</option>"}).join("");draw()}
+function add(){var a=+amt.value;if(!(a>0)||!P.length)return;ex.push([what.value,who.value,a]);draw()}
+function draw(){list.innerHTML=ex.length?"<table>"+ex.map(function(e){return"<tr><td>"+e[0].replace(/</g,"&lt;")+"</td><td>"+e[1]+"</td><td>"+e[2].toFixed(2)+"</td></tr>"}).join("")+"</table>":"<p class=note>No expenses yet.</p>";
+var tot=0,bal={};P.forEach(function(p){bal[p]=0});ex.forEach(function(e){tot+=e[2];bal[e[1]]+=e[2]});var sh=tot/(P.length||1);P.forEach(function(p){bal[p]-=sh});
+var d=P.filter(function(p){return bal[p]<-0.005}).map(function(p){return[p,-bal[p]]}),c=P.filter(function(p){return bal[p]>0.005}).map(function(p){return[p,bal[p]]}),o=[];
+while(d.length&&c.length){var m=Math.min(d[0][1],c[0][1]);o.push(d[0][0]+" pays "+c[0][0]+" "+m.toFixed(2));d[0][1]-=m;c[0][1]-=m;if(d[0][1]<0.005)d.shift();if(c[0][1]<0.005)c.shift()}
+res.innerHTML="<p>Total: "+tot.toFixed(2)+", each share: "+sh.toFixed(2)+"</p>"+(o.length?"<ul><li>"+o.join("</li><li>")+"</li></ul>":"<p class=note>Nothing to settle.</p>")}
+setP();ex=[["Dinner","Ali",90],["Taxi","Sara",30]];draw();
+</script></div></body></html>

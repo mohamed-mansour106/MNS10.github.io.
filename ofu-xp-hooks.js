@@ -247,13 +247,23 @@
     }).catch(function () {});
   }
 
+  /* Badge: remember the position for the corner badge (ofu-badge.js shows it on any page). */
+  function hookBadge() {
+    addScript(base + "ofu-badge.js").then(function () {
+      return whenUser().then(function (u) {
+        if (!u) { root.OFUBadge.clear(); return; }
+        return root.OFUProgress.load(u).then(function (st) { if (st) root.OFUBadge.save(u.uid, st.position); });
+      });
+    }).catch(function () {});
+  }
+
   function start() {
     root.OFUXP.load(base + "ofu-progression.json").then(function (c) {
       /* Test mode: ?xptest=1 in the page address, or the hidden data.html page, sets this for that browser tab only. */
       try { if (/[?&]xptest=1/.test(location.search)) sessionStorage.setItem("ofu_xp_test", "1"); } catch (e) {}
       try { if (c && sessionStorage.getItem("ofu_xp_test") === "1") c.enabled = true; } catch (e) {}
       if (!c || !c.enabled) return;
-      return addScript(base + "ofu-progress.js").then(function () { hookQuiz(); claimDaily(); hookProfile(); hookAdmin(); });
+      return addScript(base + "ofu-progress.js").then(function () { hookQuiz(); claimDaily(); hookProfile(); hookAdmin(); hookBadge(); });
     });
   }
   (root.OFUXP ? Promise.resolve() : addScript(base + "ofu-xp.js")).then(start).catch(function () {});

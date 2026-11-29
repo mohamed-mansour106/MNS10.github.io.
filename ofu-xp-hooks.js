@@ -50,6 +50,8 @@
 
   function start() {
     root.OFUXP.load(base + "ofu-progression.json").then(function (c) {
+      /* Test mode: the hidden data.html page sets this for its own browser tab only. */
+      try { if (c && sessionStorage.getItem("ofu_xp_test") === "1") c.enabled = true; } catch (e) {}
       if (!c || !c.enabled) return;
       return addScript(base + "ofu-progress.js").then(function () { hookQuiz(); claimDaily(); });
     });

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>OFU XP data test (hidden)</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0b1220;color:#e8eefc;padding:16px}
+h1{font-size:1.2rem;margin:0 0 6px}.card{background:#14203a;border-radius:12px;padding:12px;margin:12px 0}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:4px 4px 0 0;font-size:.95rem}
+button.bad{background:#7f1d1d}pre{white-space:pre-wrap;word-break:break-word;font-size:.85rem;margin:6px 0 0}small{color:#9fb0d0}
+.ok{color:#34d399}.no{color:#fca5a5}
+</style></head><body>
+<h1>OFU positions and XP: saved data test</h1>
+<small>Hidden test page. Works only for the account you are signed in with, on the community site (project swt-community). The site flag stays OFF for everyone else: this page turns it on only inside this browser tab.</small>
+<div class="card"><div id="who">Checking sign in...</div></div>
+<div class="card"><b>Normal actions</b><br>
+<button id="bLoad">Load my progress</button>
+<button id="bDq">Daily question XP</button>
+<button id="bPromo">Request promotion</button></div>
+<div class="card"><b>Must be refused (security rules check)</b><br>
+<button class="bad" id="bPos">Set my position to 5</button>
+<button class="bad" id="bXp">Add 500 XP at once</button>
+<button class="bad" id="bOther">Read another user's progress</button></div>
+<div class="card"><b>Result</b><pre id="out">-</pre></div>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="../SWT-Community/js/auth.js"></script>
+<script src="../../ofu-xp.js"></script>
+<script src="../../ofu-progress.js"></script>
+<script>
+var U=null,P=null,out=document.getElementById("out");
+function show(t,ok){out.className=ok===false?"no":ok===true?"ok":"";out.textContent=t}
+function fs(){return firebase.firestore()}
+function ref(){return fs().collection("progress").doc(U.uid)}
+OFUXP.load("../../ofu-progression.json").then(function(c){ c.enabled=true; /* only in this tab */
+  firebase.auth().onAuthStateChanged(function(u){U=u;document.getElementById("who").textContent=u?("Signed in: "+(u.email||u.uid)):"Not signed in. Open the community site, sign in, then come back to this page."});
+});
+function need(){if(!U){show("Sign in first",false);return false}return true}
+document.getElementById("bLoad").onclick=function(){if(!need())return;OFUProgress.load(U).then(function(s){P=s;show(JSON.stringify(s,null,1),true)}).catch(function(e){show("Failed: "+e.code+" "+e.message,false)})};
+document.getElementById("bDq").onclick=function(){if(!need())return;var d=new Date().toISOString().slice(0,10);OFUProgress.award(U,{type:"dailyQuestion",id:"test-"+d},d).then(function(r){show(JSON.stringify(r,null,1),true)}).catch(function(e){show("Failed: "+e.code+" "+e.message,false)})};
+document.getElementById("bPromo").onclick=function(){if(!need())return;OFUProgress.load(U).then(function(s){return OFUProgress.requestPromotion(U,s)}).then(function(r){show(JSON.stringify(r),r&&r.ok)}).catch(function(e){show("Failed: "+e.code+" "+e.message,false)})};
+function expectDenied(p,label){p.then(function(){show(label+": WAS ALLOWED. This is a problem, do not turn the system on.",false)}).catch(function(e){show(label+": refused ("+e.code+"). Correct.",true)})}
+document.getElementById("bPos").onclick=function(){if(!need())return;expectDenied(ref().update({position:5,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}),"Set position 5")};
+document.getElementById("bXp").onclick=function(){if(!need())return;expectDenied(ref().update({xp:firebase.firestore.FieldValue.increment(500),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}),"Add 500 XP")};
+document.getElementById("bOther").onclick=function(){if(!need())return;expectDenied(fs().collection("progress").doc("some-other-user-id").get(),"Read another user")};
+</script></body></html>

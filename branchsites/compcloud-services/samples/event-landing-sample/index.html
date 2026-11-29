@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Event Landing Page Sample | Sample project by CopyCode</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#0f172a;line-height:1.5}
+.bar{background:#0f172a;color:#fff;padding:10px 14px;font-size:13px;text-align:center}.bar b{color:#34d399}
+header{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:40px 18px;text-align:center}h1{margin:0 0 6px;font-size:28px}
+#cd{display:flex;justify-content:center;gap:10px;margin:18px 0}#cd div{background:#ffffff26;border-radius:10px;padding:10px 12px;min-width:66px}#cd b{display:block;font-size:26px}#cd span{font-size:12px}
+a.b{display:inline-block;background:#fff;color:#4f46e5;padding:12px 22px;border-radius:30px;font-weight:700;text-decoration:none}
+section{max-width:760px;margin:0 auto;padding:24px 18px}h2{margin:0 0 10px}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #e2e8f0}td:first-child{font-weight:700;width:90px}
+form{display:grid;gap:8px}input{padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}button{background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:11px;font:inherit;font-weight:700}
+footer{background:#1e1b4b;color:#c7d2fe;text-align:center;padding:16px;font-size:13px}</style></head><body>
+<div class="bar"><b>Sample project by CopyCode.</b> "Sample Learning Day" is an invented event. The date is an example only.</div>
+<header><h1>Sample Learning Day</h1><p>A one-day online event (invented for this demo).</p><div id="cd"><div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>sec</span></div></div><a class="b" href="#reg">Register</a></header>
+<section><h2>Schedule (example)</h2><table><tr><td>10:00</td><td>Welcome</td></tr><tr><td>10:30</td><td>Session one</td></tr><tr><td>12:00</td><td>Break</td></tr><tr><td>12:30</td><td>Session two</td></tr></table></section>
+<section id="reg"><h2>Register (demo form)</h2><form onsubmit="event.preventDefault();this.innerHTML='<p><b>Demo only.</b> Nothing was sent.</p>'"><input placeholder="Full name" required><input placeholder="Email" required><button>Register (demo)</button></form></section>
+<footer>Sample layout by CopyCode. No real event, speakers, prices or attendees.</footer>
+<script>
+var T=new Date();T.setDate(T.getDate()+30);T.setHours(10,0,0,0);
+function tick(){var x=Math.max(0,T-new Date()),s=Math.floor(x/1000);d.textContent=Math.floor(s/86400);h.textContent=Math.floor(s%86400/3600);m.textContent=Math.floor(s%3600/60);document.getElementById("s").textContent=s%60}
+tick();setInterval(tick,1000);
+</script></body></html>

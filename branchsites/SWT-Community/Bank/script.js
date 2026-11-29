@@ -1171,8 +1171,8 @@ const questions =  [
   {
     question: ' A Well water cut is 0%, and the BS&W is 10%, is this possible or impossible? ',
     options: ["Impossible", "Possible"],
-    correctIndex: 3,
-    explanation: ' Build up test is a monitoring the WHSIP building up after test '
+    correctIndex: 1,
+    explanation: 'Water cut counts only the water produced. BS&W also includes sediment and other solids, so it can be 10% even when water cut is 0%.'
   },
   {
     question: ' Total Liquid (Gross) = 1200 bbl/day, BS&W = 25% How much Net Oil Rate ? ',

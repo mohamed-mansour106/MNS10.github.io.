@@ -95,13 +95,59 @@
     return card;
   }
   root.OFUXPHooks = { renderCard: renderCard };
+
+  /* Learning route: what to take now at the user's position (from the position map), what is done, what is next. */
+  var PAGE = { Storage_Tank: "Atmospheric_Storage_Tank.html", Estimate_of_Shrinkage_Factor: "Course_Estimate_of_Shrinkage_Factor.html", "API_K-Factor_Correction": "Course_API_K-Factor_Correction.html" };
+  function renderRoute(cfg, st, after) {
+    if (!after || document.getElementById("ofuRoute")) return null;
+    function mk(tag, css, text) { var n = document.createElement(tag); if (css) n.style.cssText = css; if (text != null) n.textContent = text; return n; }
+    var pos = cfg.positions.filter(function (p) { return p.id === st.position; })[0] || cfg.positions[0];
+    var nx = root.OFUXP.nextPosition(cfg, st.position), map = cfg.courses || {}, done = st.done || {};
+    var mine = Object.keys(map).filter(function (s) { return map[s].position === st.position; });
+    var left = mine.filter(function (s) { return !done["pass:" + s]; });
+    var card = mk("div", "border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:14px;margin:16px 0;");
+    card.id = "ofuRoute";
+    card.appendChild(mk("div", "font-weight:700;font-size:1.05rem;", "Your learning route"));
+    card.appendChild(mk("div", "margin:4px 0 10px;opacity:.85;font-size:.92rem;", "Level " + pos.id + ": " + pos.name + (mine.length ? ", " + (mine.length - left.length) + " of " + mine.length + " courses passed" : "")));
+    if (!mine.length) {
+      card.appendChild(mk("div", "", "There are no courses set for this level yet."));
+    } else if (!left.length) {
+      card.appendChild(mk("div", "", "You passed every course at this level." + (nx ? " Ask for your promotion to " + nx.name + " when your XP is enough." : "")));
+    } else {
+      card.appendChild(mk("div", "font-weight:600;margin-bottom:6px;", "Start here"));
+      var ul = mk("div", "display:grid;gap:6px;"), btn = null;
+      function item(s, i) {
+        var a = mk("a", "display:block;padding:10px 12px;border-radius:8px;background:rgba(128,128,128,.14);text-decoration:none;color:inherit;", (i + 1) + ".  " + s.replace(/_/g, " ").replace(/-/g, " "));
+        a.href = base + "branchsites/SWT-Community/Learn/Courses/" + s + "/" + (PAGE[s] || s + ".html");
+        if (i >= 5) a.style.display = "none";
+        a.className = "ofuRouteExtra" + (i >= 5 ? " x" : "");
+        return a;
+      }
+      left.forEach(function (s, i) { ul.appendChild(item(s, i)); });
+      card.appendChild(ul);
+      if (left.length > 5) {
+        btn = mk("button", "margin-top:10px;padding:8px 12px;border:0;border-radius:8px;background:rgba(128,128,128,.25);color:inherit;cursor:pointer;", "Show all " + left.length);
+        btn.onclick = function () { ul.querySelectorAll(".x").forEach(function (a) { a.style.display = "block"; }); btn.style.display = "none"; };
+        card.appendChild(btn);
+      }
+    }
+    if (nx) {
+      var need = Math.max(0, nx.xp - st.xp);
+      card.appendChild(mk("div", "margin-top:12px;font-size:.92rem;opacity:.9;", "Next level: " + nx.name + ". " + (need ? need + " XP to go." : "You have the XP. A promotion needs an admin review.")));
+    } else card.appendChild(mk("div", "margin-top:12px;font-size:.92rem;opacity:.9;", "This is the top level."));
+    after.parentNode.insertBefore(card, after.nextSibling);
+    return card;
+  }
+  root.OFUXPHooks.renderRoute = renderRoute;
+
   function hookProfile() {
     if (!/\/SWT-Community\/profile\.html/.test(location.pathname)) return;
     whenUser().then(function (u) {
       if (!u) return;
       return root.OFUProgress.load(u).then(function (st) {
         if (!st) return;
-        renderCard(root.OFUXP.config(), st, function () { return root.OFUProgress.requestPromotion(u, st); });
+        var c0 = root.OFUXP.config(), cd = renderCard(c0, st, function () { return root.OFUProgress.requestPromotion(u, st); });
+        renderRoute(c0, st, cd || document.getElementById("ofuXpCard"));
       });
     }).catch(function () {});
   }

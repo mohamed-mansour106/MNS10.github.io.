@@ -213,3 +213,14 @@ const logoutBtn = document.getElementById("logoutNavBtn");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", logout);
 }
+
+/* OFU XP hooks. Does nothing while the XP flag in ofu-progression.json is off. */
+(function () {
+  try {
+    var s = document.currentScript;
+    if (!s || !s.src) return;
+    var x = document.createElement("script");
+    x.src = s.src.replace(/branchsites\/SWT-Community\/js\/auth\.js.*$/, "") + "ofu-xp-hooks.js";
+    document.head.appendChild(x);
+  } catch (e) {}
+})();

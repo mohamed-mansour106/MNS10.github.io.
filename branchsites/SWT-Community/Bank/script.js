@@ -6853,6 +6853,6833 @@ const questions =  [
     explanation: "By operating at a lower pressure than the primary separator, the surge tank allows additional dissolved gas to separate from the oil."
   },
 
+  // --- NEW COURSES (added Nov 2026): each question carries a category "New Courses: <course name>" ---
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What is a drillstem test?",
+    options: ["A long production period", "A short temporary test of a zone run on the drill pipe", "A painting job", "A cement job"],
+    correctIndex: 1,
+    explanation: "It is done before completion."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What does a DST help to decide?",
+    options: ["The color of the rig", "The crew roster", "The truck route", "If the zone is worth completing"],
+    correctIndex: 3,
+    explanation: "It gives samples, pressures and rate."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What does the packer do?",
+    options: ["Seals the annulus above the zone", "Records the pressure", "Opens the flow", "Cools the pipe"],
+    correctIndex: 0,
+    explanation: "Only the zone flows into the string."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What does the test valve do?",
+    options: ["Seals the annulus", "Records time", "Opens and closes the flow from the zone", "Pumps mud"],
+    correctIndex: 2,
+    explanation: "It is operated from the surface."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What do the pressure gauges record?",
+    options: ["Paint color", "Crew names", "Pressure and temperature during the test", "Wind speed"],
+    correctIndex: 2,
+    explanation: "They are also called recorders."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What is the reversing valve used for?",
+    options: ["To circulate fluid out of the string at the end", "To start the flow", "To seal the zone", "To measure gas"],
+    correctIndex: 0,
+    explanation: "It clears the string safely."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What is a safety joint for?",
+    options: ["To record pressure", "To open the valve", "To pump fluid", "To help release the string if it sticks"],
+    correctIndex: 3,
+    explanation: "It is part of the string."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What does the initial flow period do?",
+    options: ["Ends the test", "Releases the pressure trapped near the hole", "Fills the tank", "Sets the packer"],
+    correctIndex: 1,
+    explanation: "It is short."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What does the final shut-in give?",
+    options: ["A pressure build up to analyze", "A tank gauge", "A new packer", "A flare"],
+    correctIndex: 0,
+    explanation: "Engineers analyze it."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What does the final flow period give?",
+    options: ["Only a painting", "Only a map", "The fluid and the flow rate", "A new well"],
+    correctIndex: 2,
+    explanation: "It is longer than the first flow."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What can a slow, small pressure rise show?",
+    options: ["A perfect zone", "A tight zone or damage near the hole", "A broken chart", "A full tank"],
+    correctIndex: 1,
+    explanation: "Further analysis is needed."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What should you record during the test?",
+    options: ["Nothing", "Only the weather", "Only the date", "Times and pressures as they happen"],
+    correctIndex: 3,
+    explanation: "The chart and notes must agree."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "How should flow at surface be handled?",
+    options: ["By hand", "Into any open pit", "With no plan", "Through approved equipment under control"],
+    correctIndex: 3,
+    explanation: "Gas or oil can reach the surface."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "Who plans a DST?",
+    options: ["A visitor", "The well test and drilling engineers with a written program", "Nobody", "A painter"],
+    correctIndex: 1,
+    explanation: "A program is essential."
+  },
+  {
+    category: "New Courses: Drillstem Testing Basics",
+    question: "What is a cushion?",
+    options: ["A pillow", "A valve", "Fluid put in the pipe to control pressure at the start", "A gauge"],
+    correctIndex: 2,
+    explanation: "It controls the pressure."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What is a build up test?",
+    options: ["A test of paint", "A test that shuts in a flowing well and records the pressure rise", "A pump test only", "A tank test"],
+    correctIndex: 1,
+    explanation: "The rise tells about the reservoir."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What can a build up test tell?",
+    options: ["Rig color", "Crew size", "Truck type", "Reservoir pressure, permeability and damage near the well"],
+    correctIndex: 3,
+    explanation: "The damage is called skin."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What is an advantage of a build up test?",
+    options: ["The rate during shut-in is zero and easy to control", "It makes more oil", "It needs no gauge", "It needs no time"],
+    correctIndex: 0,
+    explanation: "A constant zero rate is simple."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What is a disadvantage?",
+    options: ["It is dangerous only on Mondays", "It needs paint", "The well makes no production while shut in", "It needs no planning"],
+    correctIndex: 2,
+    explanation: "Production is deferred."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "Why flow at a steady rate before the shut-in?",
+    options: ["It saves time", "It cools the well", "It makes the analysis cleaner", "It is not needed"],
+    correctIndex: 2,
+    explanation: "The flow history matters."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "Why shut in near the zone?",
+    options: ["To make wellbore storage smaller", "To save pipe", "To change the oil", "To hide the data"],
+    correctIndex: 0,
+    explanation: "The early curve is shorter."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What must the gauge have?",
+    options: ["A bright color", "A long cable only", "Nothing", "Good range and accuracy"],
+    correctIndex: 3,
+    explanation: "Poor gauges spoil the data."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What is wellbore storage?",
+    options: ["A tank", "The effect of fluid filling the well after shut-in", "A warehouse", "A valve"],
+    correctIndex: 1,
+    explanation: "It dominates early time."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What does the middle part of the curve give?",
+    options: ["Permeability and skin", "Only date", "Only weather", "Only color"],
+    correctIndex: 0,
+    explanation: "It is the reservoir response."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What does the late part of the curve show?",
+    options: ["Gauge color", "The crew", "Boundaries and the approach to average reservoir pressure", "The rig name"],
+    correctIndex: 2,
+    explanation: "It needs a long shut-in."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What does superposition mean here?",
+    options: ["The valve overlaps", "The flow history is added to the shut-in effect", "The pipe is doubled", "The gauge is doubled"],
+    correctIndex: 1,
+    explanation: "A special time function is used."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What happens if the shut-in is too short?",
+    options: ["The test is perfect", "The well grows", "The gauge breaks", "The middle and late stages are never seen"],
+    correctIndex: 3,
+    explanation: "Plan the time well."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "What can a leaking valve do?",
+    options: ["Improve the data", "Cool the well", "Fix the gauge", "Let fluid pass during shut-in and distort the pressure"],
+    correctIndex: 3,
+    explanation: "Check the valves."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "Why keep an event log?",
+    options: ["For decoration", "So every change in the data can be explained", "To waste time", "Not needed"],
+    correctIndex: 1,
+    explanation: "Write times and events."
+  },
+  {
+    category: "New Courses: Pressure Buildup Test Basics",
+    question: "Can the early time curve tell you about the reservoir?",
+    options: ["Yes, everything", "Only the color", "Not much, it is dominated by the well itself", "Only the age"],
+    correctIndex: 2,
+    explanation: "Look at the middle time."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "What is a hydrate?",
+    options: ["A type of paint", "An ice-like solid made of water and gas", "A kind of pipe", "A valve part"],
+    correctIndex: 1,
+    explanation: "It can block lines."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "When do hydrates form?",
+    options: ["At low pressure and high temperature", "Only in the desert", "Only with oil", "At high pressure and low temperature with water and gas"],
+    correctIndex: 3,
+    explanation: "They can form above 0 degrees C."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "Is a hydrate the same as ordinary ice?",
+    options: ["No, it can exist at temperatures above freezing", "Yes always", "Only at night", "Only in tanks"],
+    correctIndex: 0,
+    explanation: "It needs pressure."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "Where can hydrates block flow?",
+    options: ["Only in tanks", "Only on paper", "Lines, chokes, valves and instrument lines", "Only in the camp"],
+    correctIndex: 2,
+    explanation: "Many places."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "Why are chokes a risk point?",
+    options: ["They are red", "They are heavy", "Pressure falls fast and the gas cools", "They are noisy"],
+    correctIndex: 2,
+    explanation: "Cooling helps hydrates form."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "Name a warning sign.",
+    options: ["Falling rate with rising upstream pressure and frost on the pipe", "A bright sunny day", "A clean pipe", "A full tank"],
+    correctIndex: 0,
+    explanation: "Report such signs."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "How can hydrates be prevented by heat?",
+    options: ["Cool the fluid", "Open the choke fully", "Remove the heater", "Heat the fluid before the choke"],
+    correctIndex: 3,
+    explanation: "Stay above the hydrate temperature."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "What does an inhibitor do?",
+    options: ["Raises the pressure", "Lowers the temperature at which hydrates form", "Adds ice", "Makes foam"],
+    correctIndex: 1,
+    explanation: "Methanol or glycol are examples."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "What else helps prevent hydrates?",
+    options: ["Removing water and draining low points", "Adding water", "Closing all valves", "Painting the pipe"],
+    correctIndex: 0,
+    explanation: "Less water means less risk."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "What is a hydrate curve?",
+    options: ["A pipe bend", "A cooling fan", "A guide from the engineer for the pressure and temperature where hydrates form", "A graph of paint"],
+    correctIndex: 2,
+    explanation: "Know it for the fluid."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "What should you do if you suspect a plug?",
+    options: ["Loosen a fitting to check", "Stop and report", "Hit the pipe", "Open all valves"],
+    correctIndex: 1,
+    explanation: "Do not clear it alone."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "Why must you never open a connection on a blocked line?",
+    options: ["The pipe is hot only", "It is boring", "It spills paint", "Pressure can be trapped and a plug can move"],
+    correctIndex: 3,
+    explanation: "It is dangerous."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "How should depressurizing be done if it is planned?",
+    options: ["As fast as possible", "From one side with no plan", "With a hammer", "Slowly and as the approved procedure says"],
+    correctIndex: 3,
+    explanation: "Avoid a big pressure difference across the plug."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "What must never be used on a pressure line to warm it?",
+    options: ["Approved controlled heating", "Open flame", "A heater as planned", "Insulation"],
+    correctIndex: 1,
+    explanation: "Use only approved methods."
+  },
+  {
+    category: "New Courses: Hydrates Safety Basics",
+    question: "Where should people stand if a plug may move?",
+    options: ["Next to the line", "In front of the line", "Clear of the line", "On the line"],
+    correctIndex: 2,
+    explanation: "A plug can move with force."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What are porosity and permeability?",
+    options: ["Two paint colors", "The space for fluid and the ability of the rock to let fluid flow", "Two pipe sizes", "Two valve types"],
+    correctIndex: 1,
+    explanation: "Both are rock properties."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What decides if the hydrocarbon is liquid or gas in the reservoir?",
+    options: ["The rig color", "The crew", "The road", "Pressure and temperature"],
+    correctIndex: 3,
+    explanation: "The composition matters too."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What does PVT study?",
+    options: ["How fluid behaves with pressure, volume and temperature", "Pipes and valves only", "Paint types", "Crew shifts"],
+    correctIndex: 0,
+    explanation: "It explains surface change."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What is dry gas?",
+    options: ["Gas with water only", "Heavy oil", "Almost only light gas with no liquid at the surface", "Mud"],
+    correctIndex: 2,
+    explanation: "No liquid forms."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What is a gas condensate?",
+    options: ["A gas that drops out liquid in the reservoir as pressure falls", "A heavy oil", "A type of water", "A valve"],
+    correctIndex: 0,
+    explanation: "This is retrograde condensation."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "Why is condensate valuable?",
+    options: ["It is heavy", "It is waste", "It is solid", "It is a light liquid that can be sold"],
+    correctIndex: 3,
+    explanation: "Manage pressure so it is not lost."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What is black oil?",
+    options: ["Oil with no gas at all", "Heavier oil with a modest amount of dissolved gas", "A gas", "Water"],
+    correctIndex: 1,
+    explanation: "It is common."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What is volatile oil?",
+    options: ["Lighter oil with a lot of dissolved gas that shrinks at the surface", "Very heavy oil", "Dry gas", "Water"],
+    correctIndex: 0,
+    explanation: "It has a high GOR."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What is the bubble point?",
+    options: ["The pressure of a tire", "A rig floor point", "The pressure where dissolved gas starts to come out of the oil", "The boiling point of water"],
+    correctIndex: 2,
+    explanation: "Below it free gas forms."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "Which two numbers help to classify the fluid?",
+    options: ["Crew size and color", "Gas oil ratio and oil gravity", "Pipe length and shape", "Date and weather"],
+    correctIndex: 1,
+    explanation: "They are quick clues."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What do shrinkage and GOR help with?",
+    options: ["Painting the pipe", "Making the gauge", "Moving the rig", "Converting surface volumes back to reservoir conditions"],
+    correctIndex: 3,
+    explanation: "They link surface and reservoir."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What can a change in GOR during a test show?",
+    options: ["A broken radio", "A new crew", "Nothing", "A change in the fluid or the flow from the reservoir"],
+    correctIndex: 3,
+    explanation: "Report it."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "What should be reported clearly after a test?",
+    options: ["Only the name", "Surface rates, gravity and GOR", "Only the date", "Only the color"],
+    correctIndex: 1,
+    explanation: "Engineers use them to classify the fluid."
+  },
+  {
+    category: "New Courses: Reservoir Types and Fluids",
+    question: "Why is sampling at the right conditions important for gas condensate?",
+    options: ["It makes the sample colored", "It is a rule about paint", "The sample must represent the reservoir fluid", "It is not important"],
+    correctIndex: 2,
+    explanation: "Wrong conditions give a wrong sample."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What is water hammer?",
+    options: ["A slow leak in a valve", "A sudden pressure surge when moving liquid is stopped or changed fast", "A type of pump", "A kind of paint"],
+    correctIndex: 1,
+    explanation: "It comes from the momentum of the liquid."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "Why does the pressure spike?",
+    options: ["The pipe becomes colder", "The liquid becomes lighter", "The gauge is wrong", "The momentum of the moving liquid turns into pressure"],
+    correctIndex: 3,
+    explanation: "The liquid has to stop somewhere."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What is another name for water hammer?",
+    options: ["Pressure surge", "Flow meter", "Pipe coating", "Choke bean"],
+    correctIndex: 0,
+    explanation: "It is also called hydraulic shock."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "Which action can cause water hammer?",
+    options: ["Closing a valve slowly", "Reading a gauge", "Closing a valve very fast on a long line", "Cleaning a floor"],
+    correctIndex: 2,
+    explanation: "Fast closing stops the flow suddenly."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What can a pump trip cause?",
+    options: ["A lower noise", "A better flow", "A sudden change in flow and a pressure surge", "Nothing"],
+    correctIndex: 2,
+    explanation: "Flow changes quickly."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What is a check valve slam?",
+    options: ["A fast closing when the flow reverses", "A slow valve opening", "A gauge reading", "A tank level"],
+    correctIndex: 0,
+    explanation: "It can make a loud bang."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What can trapped air or vapor do?",
+    options: ["Make the pipe stronger", "Lower the pressure forever", "Clean the pipe", "Collapse suddenly and cause a surge"],
+    correctIndex: 3,
+    explanation: "Vent air before starting flow."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "Which line gives bigger surges?",
+    options: ["A short line with no flow", "A long line with a high flow speed", "A dry line", "A closed line"],
+    correctIndex: 1,
+    explanation: "More moving liquid means more momentum."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What sound can water hammer make?",
+    options: ["A loud banging noise", "Soft music", "No sound ever", "A whistle only"],
+    correctIndex: 0,
+    explanation: "Report it."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What can repeated small surges cause?",
+    options: ["A stronger pipe", "A cleaner line", "Fatigue and leaks over time", "A cooler fluid"],
+    correctIndex: 2,
+    explanation: "Damage builds up."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What can a strong surge do?",
+    options: ["Make the pipe new", "Break a line and release fluid", "Save fuel", "Cool the pump"],
+    correctIndex: 1,
+    explanation: "It is a safety risk."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "How should valves be operated?",
+    options: ["As fast as possible", "Randomly", "Without a plan", "Slowly, following the procedure"],
+    correctIndex: 3,
+    explanation: "This gives the liquid time to slow."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What should be done about trapped air?",
+    options: ["Ignore it", "Add more air", "Close all valves", "Vent it before starting flow"],
+    correctIndex: 3,
+    explanation: "Air pockets can collapse and cause a surge."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What can the design add for protection?",
+    options: ["A longer line only", "Surge protection such as relief or accumulators", "Louder alarms only", "Paint"],
+    correctIndex: 1,
+    explanation: "The design decides what is needed."
+  },
+  {
+    category: "New Courses: Water Hammer Basics",
+    question: "What should you do if you hear banging or see pipe movement?",
+    options: ["Ignore it", "Hit the pipe", "Report it to your supervisor", "Open all valves"],
+    correctIndex: 2,
+    explanation: "It can be an early warning."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What does a pressure transmitter do?",
+    options: ["Only stores oil", "Senses pressure and sends it as an electrical signal", "Only cools gas", "Only measures wind"],
+    correctIndex: 1,
+    explanation: "It sends the reading away."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What is a common standard signal?",
+    options: ["0 to 1 mm", "10 to 20 kg", "1 to 2 L", "4 to 20 mA"],
+    correctIndex: 3,
+    explanation: "It is easy to send over long cables."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What does a gauge pressure reading mean?",
+    options: ["Pressure relative to the atmosphere", "Pressure relative to a perfect vacuum", "Pressure between two points", "A temperature"],
+    correctIndex: 0,
+    explanation: "It reads zero open to air."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What is absolute pressure measured against?",
+    options: ["The atmosphere", "Another pipe", "A perfect vacuum", "The sea level only"],
+    correctIndex: 2,
+    explanation: "Absolute is about gauge plus atmospheric."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What is differential pressure?",
+    options: ["A pressure in a tank only", "A pressure of zero", "The difference in pressure between two points", "A temperature difference"],
+    correctIndex: 2,
+    explanation: "Used across orifice plates and filters."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "Which measurement uses differential pressure?",
+    options: ["Flow through an orifice plate", "Wind speed", "Crew size", "Paint color"],
+    correctIndex: 0,
+    explanation: "The drop across the plate relates to flow."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What signal does the lowest value of the range give?",
+    options: ["0 mA", "12 mA", "24 mA", "4 mA"],
+    correctIndex: 3,
+    explanation: "4 mA is the live zero."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What signal does the highest value of the range give?",
+    options: ["4 mA", "20 mA", "8 mA", "30 mA"],
+    correctIndex: 1,
+    explanation: "The span is 4 to 20 mA."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "In a 0 to 100 bar range, what is the signal at 50 bar?",
+    options: ["12 mA", "4 mA", "8 mA", "20 mA"],
+    correctIndex: 0,
+    explanation: "Half range is half way between 4 and 20."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "In a 0 to 100 bar range, what is the signal at 25 bar?",
+    options: ["6 mA", "12 mA", "8 mA", "16 mA"],
+    correctIndex: 2,
+    explanation: "4 + 0.25 x 16 = 8 mA."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What does a signal well below 4 mA usually point to?",
+    options: ["A perfect reading", "A fault such as a broken wire", "Zero pressure only", "A cold day"],
+    correctIndex: 1,
+    explanation: "That is why 4 mA is used for zero."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "Why choose a range that fits the real pressure?",
+    options: ["It makes the signal louder", "It saves paint", "It is not needed", "The reading is more accurate"],
+    correctIndex: 3,
+    explanation: "A very large range gives a poor reading."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What is zero drift?",
+    options: ["A faster pump", "A new pipe", "A wider range", "A reading that is off when there is no pressure"],
+    correctIndex: 3,
+    explanation: "Check and correct it by calibration."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "How often should a transmitter be calibrated?",
+    options: ["Never", "On schedule, using the approved procedure", "Only when it is broken", "Randomly"],
+    correctIndex: 1,
+    explanation: "Calibration keeps readings reliable."
+  },
+  {
+    category: "New Courses: Pressure Transmitter Basics",
+    question: "What must never be exceeded?",
+    options: ["The lunch break", "The paint limit", "The overpressure limit of the instrument", "The crew limit"],
+    correctIndex: 2,
+    explanation: "It can damage the sensor."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What does a multiphase flow meter measure?",
+    options: ["Only gas", "Oil, gas and water flowing together", "Only paint", "Only electricity"],
+    correctIndex: 1,
+    explanation: "It gives the rate of each phase."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What is the short name for a multiphase flow meter?",
+    options: ["PVC", "LOT", "DST", "MPFM"],
+    correctIndex: 3,
+    explanation: "It stands for multiphase flow meter."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What does a test separator do first?",
+    options: ["Splits oil, gas and water before measuring", "Paints the pipe", "Cools the well", "Closes the well"],
+    correctIndex: 0,
+    explanation: "An MPFM does not need a full separation."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What does an MPFM report?",
+    options: ["Only the pipe color", "Only the date", "The flow rate of each phase", "Only the crew name"],
+    correctIndex: 2,
+    explanation: "Oil, gas and water."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What gives the total flow in many MPFMs?",
+    options: ["A paint brush", "A thermometer only", "A venturi or similar device", "A valve handle"],
+    correctIndex: 2,
+    explanation: "It uses the pressure drop."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What does the composition measurement tell?",
+    options: ["How much of the mixture is oil, gas and water", "The weather", "The valve color", "The crew size"],
+    correctIndex: 0,
+    explanation: "It uses the effect of the fluids on a signal."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "Why are pressure and temperature measured?",
+    options: ["To paint the pipe", "To count the crew", "To clean the pipe", "To correct the flow to standard conditions"],
+    correctIndex: 3,
+    explanation: "Volumes change with pressure and temperature."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "Why must fluid properties be entered correctly?",
+    options: ["They do not matter", "They strongly affect the result", "They change the pipe color", "They are only for the report"],
+    correctIndex: 1,
+    explanation: "Wrong data gives wrong rates."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What is an advantage of an MPFM?",
+    options: ["Fast, continuous readings without a big vessel", "It needs no power", "It never has errors", "It makes oil"],
+    correctIndex: 0,
+    explanation: "It shows changes quickly."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What is an advantage of a test separator?",
+    options: ["It is tiny", "It needs no vessel", "Direct measurement and samples", "It is very fast"],
+    correctIndex: 2,
+    explanation: "It is large and slower."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What can an MPFM show quickly?",
+    options: ["The date", "Changes such as slugging or a change in water cut", "The weather", "The crew mood"],
+    correctIndex: 1,
+    explanation: "It reads continuously."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "Where can larger errors appear?",
+    options: ["At normal flow only", "Never", "Only in the office", "At very high gas fraction or very low flow"],
+    correctIndex: 3,
+    explanation: "Those are difficult conditions."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What can change the readings over time?",
+    options: ["A new paint", "A new shift", "A longer cable", "Sand, wax or scale"],
+    correctIndex: 3,
+    explanation: "Check the meter regularly."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What is good practice when possible?",
+    options: ["Never compare", "Compare the MPFM with a separator test", "Ignore the separator", "Turn off the meter"],
+    correctIndex: 1,
+    explanation: "It builds confidence in the results."
+  },
+  {
+    category: "New Courses: Multiphase Metering Basics",
+    question: "What should be recorded for each test?",
+    options: ["Only the weather", "Nothing", "Time, well and settings", "Only the color"],
+    correctIndex: 2,
+    explanation: "It makes the results traceable."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What is a flow regime?",
+    options: ["A kind of pump", "A period where fluid moves in a recognizable pattern", "A paint type", "A pipe size"],
+    correctIndex: 1,
+    explanation: "Seen on pressure plots."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "Where do engineers usually recognize flow regimes?",
+    options: ["On a wall chart of crew names", "On a map of roads", "On a price list", "On a log-log plot of pressure change and derivative"],
+    correctIndex: 3,
+    explanation: "The derivative helps a lot."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What does early time usually look at?",
+    options: ["The well", "The boundaries", "The weather", "The price"],
+    correctIndex: 0,
+    explanation: "Wellbore storage is early time."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What is the main middle time regime?",
+    options: ["Painting flow", "Random flow", "Radial flow", "No flow"],
+    correctIndex: 2,
+    explanation: "It is the most important one to see."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What does radial flow give?",
+    options: ["Permeability and skin", "The crew size", "The valve color", "The date"],
+    correctIndex: 0,
+    explanation: "Skin shows damage or stimulation."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "How does radial flow look on the derivative plot?",
+    options: ["As a steep wall", "As a loop", "As a blank page", "As a flat line"],
+    correctIndex: 3,
+    explanation: "The derivative levels off."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What can mean the test was too short?",
+    options: ["A very clean chart", "No radial flow seen in the data", "A new gauge", "A sunny day"],
+    correctIndex: 1,
+    explanation: "A longer test may be needed."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What is linear flow?",
+    options: ["Flow in a straight line, for example to a fracture", "Flow in a circle only", "No flow", "Flow in a tank"],
+    correctIndex: 0,
+    explanation: "It can also be seen in narrow channels."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What is spherical flow?",
+    options: ["Flow in a straight line", "Flow with no pressure", "Flow that converges to a point", "Flow in the sky"],
+    correctIndex: 2,
+    explanation: "It is linked to partial penetration."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What can spherical flow help estimate?",
+    options: ["The crew pay", "Vertical permeability", "The paint color", "The tank size"],
+    correctIndex: 1,
+    explanation: "Radial flow gives horizontal permeability."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What does a sealing boundary like a fault do at late time?",
+    options: ["Makes everything flat forever", "Removes the well", "Cools the pipe", "Makes the pressure change rise faster"],
+    correctIndex: 3,
+    explanation: "It limits the reservoir."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What does a constant pressure boundary do?",
+    options: ["Makes it jump", "Stops the gauge", "Closes the valve", "Makes the pressure change level off"],
+    correctIndex: 3,
+    explanation: "A strong aquifer or gas cap can cause it."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "Why use the derivative?",
+    options: ["It hides data", "Small changes show clearly", "It is prettier", "It is required by paint rules"],
+    correctIndex: 1,
+    explanation: "It makes regimes easier to see."
+  },
+  {
+    category: "New Courses: Flow Regimes in Well Testing",
+    question: "What is the job of the well test crew regarding interpretation?",
+    options: ["Guess the boundaries", "Delete the log", "Collect clean data and report every rate change and event", "Interpret without data"],
+    correctIndex: 2,
+    explanation: "Reservoir engineers interpret the data."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What does SCADA stand for?",
+    options: ["Safe control and drilling analysis", "Supervisory control and data acquisition", "Surface cable and data array", "Simple control and device access"],
+    correctIndex: 1,
+    explanation: "It collects data and supervises a process."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What do field devices connect to?",
+    options: ["A paint shop", "A kitchen", "A printer only", "Controllers such as a PLC or RTU"],
+    correctIndex: 3,
+    explanation: "Controllers read and control the devices."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What does the central system do with the data?",
+    options: ["Stores it, shows it and raises alarms", "Deletes it", "Paints it", "Ignores it"],
+    correctIndex: 0,
+    explanation: "It also keeps history."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What does HMI stand for?",
+    options: ["High motor impulse", "Heat meter instrument", "Human machine interface", "Hydraulic mud injection"],
+    correctIndex: 2,
+    explanation: "It is the screen or panel."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What does an HMI show?",
+    options: ["Only the date", "Only the weather", "Values, trends, alarms and graphics", "Nothing"],
+    correctIndex: 2,
+    explanation: "The operator uses it to see the process."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "Where can an HMI be found?",
+    options: ["On a local panel or in a control room", "Only in a car", "Only in a tank", "Only on paper"],
+    correctIndex: 0,
+    explanation: "It can be local or central."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "Does the HMI control the process by itself?",
+    options: ["Yes, fully alone", "Only at night", "Only when off", "No, it talks to the controller"],
+    correctIndex: 3,
+    explanation: "The controller does the work."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "Which is the larger system?",
+    options: ["A single button", "SCADA", "A gauge only", "A wire"],
+    correctIndex: 1,
+    explanation: "It covers many sites or areas."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What does a SCADA system include?",
+    options: ["HMI screens as one of its parts", "No screens at all", "Only paper reports", "Only a radio"],
+    correctIndex: 0,
+    explanation: "HMI is one part."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What does SCADA keep that a simple HMI may not?",
+    options: ["A larger screen", "A louder alarm", "History for reports and analysis", "A new pipe"],
+    correctIndex: 2,
+    explanation: "History helps trend analysis."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What does an alarm tell the operator?",
+    options: ["The lunch time", "Something needs attention", "The weather", "Nothing"],
+    correctIndex: 1,
+    explanation: "Know the priority."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What should you not do with alarms?",
+    options: ["Read them", "Report them", "Record them", "Silence or ignore them without understanding them"],
+    correctIndex: 3,
+    explanation: "Alarms can warn of danger."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What should be recorded?",
+    options: ["Nothing", "Only the weather", "Only jokes", "Setpoint changes and who made them"],
+    correctIndex: 3,
+    explanation: "It keeps control changes traceable."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What can a frozen or impossible reading point to?",
+    options: ["A perfect reading", "A sensor or communication fault", "A new shift", "A bigger tank"],
+    correctIndex: 1,
+    explanation: "Check that readings look reasonable."
+  },
+  {
+    category: "New Courses: SCADA and HMI Basics",
+    question: "What must never be done without approval?",
+    options: ["Read a value", "Check a trend", "Bypass a safety function", "Acknowledge a normal alarm"],
+    correctIndex: 2,
+    explanation: "Follow site procedures."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What is a flare mainly used for?",
+    options: ["Making coffee", "Safe disposal and relief of gas that cannot be used", "Painting pipes", "Cooling tanks"],
+    correctIndex: 1,
+    explanation: "It is first a safety system."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "When can gas be sent to the flare?",
+    options: ["Never", "Only at lunch", "Only on paper", "During emergency relief and planned operations like startup and shutdown"],
+    correctIndex: 3,
+    explanation: "Planned operations can also use it."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "Why is burning safer than venting raw gas?",
+    options: ["It makes less harmful products and avoids a gas cloud", "It is quieter", "It is colder", "It saves paint"],
+    correctIndex: 0,
+    explanation: "Raw gas can form a hazard."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What does the knockout drum do?",
+    options: ["Lights the pilot", "Makes the gas cold", "Catches liquid so it does not go to the flare tip", "Measures wind"],
+    correctIndex: 2,
+    explanation: "Liquid in a flare is dangerous."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What does the flare tip do?",
+    options: ["Stores liquid", "Pumps oil", "Mixes the gas with air and burns it", "Measures level"],
+    correctIndex: 2,
+    explanation: "It is at the top of the stack or boom."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What do pilot burners do?",
+    options: ["Keep a small flame so the gas lights when it arrives", "Cool the stack", "Make smoke", "Fill the drum"],
+    correctIndex: 0,
+    explanation: "They must stay lit."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What does the ignition system do?",
+    options: ["Opens the valve", "Measures gas", "Adds liquid", "Lights the pilot"],
+    correctIndex: 3,
+    explanation: "It supports the pilot."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What is the purpose of purge or seal gas?",
+    options: ["To add liquid", "To keep air out of the flare line", "To make noise", "To heat the office"],
+    correctIndex: 1,
+    explanation: "It prevents flame going back."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What does smoke from a flare often show?",
+    options: ["Incomplete burning", "Perfect burning", "A cold day", "A new pipe"],
+    correctIndex: 0,
+    explanation: "Heavy gas or too little air can cause it."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What can wind do to a flare flame?",
+    options: ["Remove the heat", "Make it cold", "Bend it and move the heat toward people or equipment", "Nothing"],
+    correctIndex: 2,
+    explanation: "Know the wind direction."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What can liquid carry-over cause?",
+    options: ["Cold air", "Burning rain", "A cleaner flame", "A bigger stack"],
+    correctIndex: 1,
+    explanation: "Keep the drum level controlled."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What should you do about the knockout drum?",
+    options: ["Ignore it", "Fill it up", "Paint it", "Watch the level and drain it by the procedure"],
+    correctIndex: 3,
+    explanation: "The level must stay under control."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What should not go to a flare not designed for it?",
+    options: ["Dry air", "Water vapor in a cup", "Nothing at all", "Liquid or sour gas"],
+    correctIndex: 3,
+    explanation: "Check the design first."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What should you do before a planned release?",
+    options: ["Nothing", "Tell the control room", "Switch off the lights", "Go home"],
+    correctIndex: 1,
+    explanation: "Others must know."
+  },
+  {
+    category: "New Courses: Flare System Basics",
+    question: "What should be reported at once?",
+    options: ["A sunny day", "A new shift", "Smoke, noise or a flame that is out", "A clean floor"],
+    correctIndex: 2,
+    explanation: "Early reports help prevent escalation."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What is crude oil?",
+    options: ["One pure chemical", "A mixture of many hydrocarbons", "Only water", "Only gas"],
+    correctIndex: 1,
+    explanation: "The mixture decides its properties."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What is heavy crude like?",
+    options: ["Thinner than water", "A gas", "Always clear", "Thicker and harder to move"],
+    correctIndex: 3,
+    explanation: "It has larger molecules."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What does sour crude contain more of?",
+    options: ["Sulfur compounds", "Sugar", "Sand only", "Paint"],
+    correctIndex: 0,
+    explanation: "It can be more hazardous and corrosive."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What is viscosity?",
+    options: ["The color of oil", "The weight of a tank", "The resistance of a fluid to flow", "The speed of a car"],
+    correctIndex: 2,
+    explanation: "High viscosity means thick."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What happens to viscosity when temperature rises?",
+    options: ["It rises", "It stays the same always", "It falls", "It becomes zero"],
+    correctIndex: 2,
+    explanation: "Heated crude flows more easily."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What does high viscosity cause in a pipe?",
+    options: ["More pressure drop and more pump power needed", "Less pressure drop", "No effect", "Free flow"],
+    correctIndex: 0,
+    explanation: "Pumping needs more power."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What should be noted with a viscosity value?",
+    options: ["The color of the pipe", "The crew name", "The day of the week", "The temperature"],
+    correctIndex: 3,
+    explanation: "Viscosity changes with temperature."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "Which unit can express dynamic viscosity?",
+    options: ["Kilogram", "Centipoise", "Meter", "Volt"],
+    correctIndex: 1,
+    explanation: "Centistokes is for kinematic viscosity."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What is the pour point?",
+    options: ["The lowest temperature at which the oil still flows", "The boiling point", "The highest pressure", "The density"],
+    correctIndex: 0,
+    explanation: "Below it the oil can set like a gel."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What can wax do in a line?",
+    options: ["Clean the line", "Cool the oil forever", "Block lines, filters and valves", "Increase flow"],
+    correctIndex: 2,
+    explanation: "Keep waxy crude warm where required."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What is the flash point?",
+    options: ["The freezing point", "The lowest temperature at which vapors can ignite with a flame", "The pour point", "A pump rating"],
+    correctIndex: 1,
+    explanation: "A low flash point means a higher fire hazard."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "Why must ignition sources be controlled near light crude?",
+    options: ["It is always cold", "It smells nice", "It is heavy", "It can give flammable vapors at ordinary temperatures"],
+    correctIndex: 3,
+    explanation: "Fire hazard."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What are gravity and temperature used for?",
+    options: ["Painting tanks", "Making coffee", "Counting crew", "Correcting volumes to standard conditions"],
+    correctIndex: 3,
+    explanation: "Volume changes with temperature."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What do sulfur and H2S need?",
+    options: ["No attention", "Special gas detection and handling", "More paint", "A louder radio"],
+    correctIndex: 1,
+    explanation: "Safety first."
+  },
+  {
+    category: "New Courses: Crude Oil Properties Basics",
+    question: "What is the start of every good property value?",
+    options: ["A guess", "An old report", "A representative sample, with temperature and time recorded", "A drawing"],
+    correctIndex: 2,
+    explanation: "Sampling quality matters."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What does the hoisting system do?",
+    options: ["Pumps mud", "Lifts and lowers the drill string", "Closes the well", "Makes power only"],
+    correctIndex: 1,
+    explanation: "The drawworks is part of it."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What does the rotating system do?",
+    options: ["Lifts the derrick", "Stores mud", "Burns gas", "Turns the drill string and the bit"],
+    correctIndex: 3,
+    explanation: "A top drive or rotary table does it."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What does the circulating system do?",
+    options: ["Pumps drilling fluid down the pipe and back up", "Closes the well", "Lifts the string", "Makes power"],
+    correctIndex: 0,
+    explanation: "It carries cuttings up."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What does the well control system do?",
+    options: ["Washes the floor", "Counts the pipe", "Keeps the well under control", "Paints the derrick"],
+    correctIndex: 2,
+    explanation: "The BOP is a key part."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What is the drawworks?",
+    options: ["A mud tank", "A kind of bit", "A large winch that spools the drilling line", "A flare"],
+    correctIndex: 2,
+    explanation: "It gives the lifting power."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What does the top drive do?",
+    options: ["Turns the drill string", "Pumps mud", "Cleans cuttings", "Stores casing"],
+    correctIndex: 0,
+    explanation: "It replaces the rotary table and kelly on many rigs."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What cuts the rock?",
+    options: ["The shaker", "The tank", "The crown block", "The bit"],
+    correctIndex: 3,
+    explanation: "It turns with weight on it."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What do mud pumps do?",
+    options: ["Cut rock", "Push drilling fluid down through the drill string", "Hold the derrick", "Store casing"],
+    correctIndex: 1,
+    explanation: "The fluid returns up the annulus."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What does the drilling fluid carry up?",
+    options: ["Cuttings", "Paint", "Tools", "Crew"],
+    correctIndex: 0,
+    explanation: "It goes through the annulus."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What do shale shakers do?",
+    options: ["Make mud", "Lift pipe", "Remove cuttings from the returning fluid", "Close the well"],
+    correctIndex: 2,
+    explanation: "The fluid then goes to the mud tanks."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "How does mud help to control the well?",
+    options: ["Its color", "Its weight holds back formation pressure", "Its smell", "Its sound"],
+    correctIndex: 1,
+    explanation: "It is the first barrier."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What can a change in mud tank volume show?",
+    options: ["Nothing at all", "A new shift", "A sunny day", "An early sign of a problem"],
+    correctIndex: 3,
+    explanation: "It is watched closely."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What does the BOP stack do?",
+    options: ["Lifts the string", "Makes mud", "Cuts rock", "Can close the well"],
+    correctIndex: 3,
+    explanation: "It sits on the wellhead."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What does the accumulator unit store?",
+    options: ["Mud", "Hydraulic energy to operate the BOP", "Cuttings", "Cement"],
+    correctIndex: 1,
+    explanation: "It must be ready."
+  },
+  {
+    category: "New Courses: Drilling Rig Components Overview",
+    question: "What is casing?",
+    options: ["A mud pump", "A kind of bit", "Steel pipe cemented in the hole to support it and isolate zones", "A safety sign"],
+    correctIndex: 2,
+    explanation: "It protects the hole."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What is porosity?",
+    options: ["How fast fluid flows", "The part of the rock that is open space and can hold fluid", "The color of rock", "The depth of a well"],
+    correctIndex: 1,
+    explanation: "It is pore volume over total volume."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What does higher porosity mean?",
+    options: ["The rock is always permeable", "The rock is a metal", "The well is deeper", "The rock can hold more fluid"],
+    correctIndex: 3,
+    explanation: "It does not show how fast fluid flows."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What is effective porosity?",
+    options: ["Only the connected pores", "All space in a tank", "The color of pores", "The size of a core"],
+    correctIndex: 0,
+    explanation: "Connected pores matter for flow."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What is permeability?",
+    options: ["The amount of fluid it holds", "The depth of the rock", "The ability of the rock to let fluid flow through it", "The color of the rock"],
+    correctIndex: 2,
+    explanation: "It depends on pore size and connection."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "Which is the common unit of permeability?",
+    options: ["Kilogram", "Meter per second", "Millidarcy", "Volt"],
+    correctIndex: 2,
+    explanation: "It is written mD."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "Can a rock have high porosity and low permeability?",
+    options: ["Yes, for example a tight shale", "No, never", "Only in water", "Only at night"],
+    correctIndex: 0,
+    explanation: "Pores may be poorly connected."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What does saturation mean?",
+    options: ["The weight of a rock", "The speed of a pump", "The depth of a well", "The fraction of pore space filled by a fluid"],
+    correctIndex: 3,
+    explanation: "Oil, water or gas."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What do the saturations of oil, water and gas add up to?",
+    options: ["Zero", "One, or 100 percent", "Ten", "It depends on the day"],
+    correctIndex: 1,
+    explanation: "They share the same pores."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What is irreducible water?",
+    options: ["Water that stays in the rock and does not move", "Water in a tank", "Rain water", "Water in a pump"],
+    correctIndex: 0,
+    explanation: "It is held in the pores."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What does relative permeability show?",
+    options: ["The color of fluids", "The depth of rock", "How easily each fluid flows when more than one is present", "The size of a pipe"],
+    correctIndex: 2,
+    explanation: "It depends on saturation."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What is compressibility?",
+    options: ["The weight of rock", "The change in volume for a change in pressure", "The age of rock", "The color of oil"],
+    correctIndex: 1,
+    explanation: "Rock and fluids each have one."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "Which has the highest compressibility?",
+    options: ["Rock", "Water", "Steel", "Gas"],
+    correctIndex: 3,
+    explanation: "Gas changes volume a lot."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What does higher compressibility mean for the reservoir?",
+    options: ["It responds faster", "It disappears", "It becomes a pipe", "It responds more slowly to a pressure change"],
+    correctIndex: 3,
+    explanation: "More energy is stored."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What does a well test help to find near the well?",
+    options: ["The crew name", "The average permeability", "The paint type", "The weather"],
+    correctIndex: 1,
+    explanation: "Together with skin and pressure."
+  },
+  {
+    category: "New Courses: Reservoir Rock Properties Basics",
+    question: "What data helps the engineers find these values?",
+    options: ["Only paint", "Only weather", "Rates, pressures and fluid properties", "Only dates"],
+    correctIndex: 2,
+    explanation: "Clean data is the key."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "What does flow assurance mean?",
+    options: ["Making paint flow", "Keeping the fluid flowing from reservoir to sales point", "Painting pipes", "Stopping all flow"],
+    correctIndex: 1,
+    explanation: "Deposits can threaten it."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "What can deposits do?",
+    options: ["Make pipes stronger", "Cool the well", "Save fuel", "Narrow or block tubing, lines, valves, chokes and filters"],
+    correctIndex: 3,
+    explanation: "They reduce production."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "Which three deposits are common?",
+    options: ["Scale, wax and asphaltene", "Sand, sun and wind", "Paint, glue and rust only", "Salt, sugar and tea"],
+    correctIndex: 0,
+    explanation: "Each forms differently."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "What is often the trigger for deposits?",
+    options: ["A new color", "A new crew", "A change in pressure, temperature or fluid mixing", "The date"],
+    correctIndex: 2,
+    explanation: "These are the three levers."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "What is an early sign of a deposit?",
+    options: ["A louder radio", "A new gauge", "A falling rate or a rising pressure drop", "A clean floor"],
+    correctIndex: 2,
+    explanation: "Also a blocked choke."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "What is scale?",
+    options: ["A hard mineral deposit that forms from water", "A kind of oil", "A gas", "A paint"],
+    correctIndex: 0,
+    explanation: "Dissolved minerals come out."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "Which is a common cause of scale?",
+    options: ["Adding paint", "Closing a door", "Cooling a tank", "Mixing two different waters"],
+    correctIndex: 3,
+    explanation: "For example injection and formation water."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "How is scale controlled?",
+    options: ["With paint", "With chemical inhibitors", "With wind", "With sugar"],
+    correctIndex: 1,
+    explanation: "Treatments remove existing scale."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "Where does wax come from?",
+    options: ["From the oil, when it gets cold", "From water", "From the air", "From a gauge"],
+    correctIndex: 0,
+    explanation: "Waxy crude holds paraffin."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "What is the wax appearance temperature?",
+    options: ["The boiling point", "The flash point", "The temperature where wax starts to come out", "The freezing point of water"],
+    correctIndex: 2,
+    explanation: "Stay above it."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "Where does wax form first?",
+    options: ["In the middle of the oil only", "On cold pipe walls", "In the sky", "In a tool box"],
+    correctIndex: 1,
+    explanation: "The layer grows over time."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "What is pigging?",
+    options: ["Painting the line", "Measuring flow with a pig only", "Heating the line", "Cleaning the line with a pig"],
+    correctIndex: 3,
+    explanation: "It removes wax from the wall."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "What are asphaltenes?",
+    options: ["A type of water", "A clean gas", "A paint", "Heavy, dark parts of some crude oils"],
+    correctIndex: 3,
+    explanation: "They form a sticky deposit."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "Can heating alone always remove asphaltene?",
+    options: ["Yes, always", "No, solvents and inhibitors may be needed", "It is never a deposit", "Only paint removes it"],
+    correctIndex: 1,
+    explanation: "They differ from wax."
+  },
+  {
+    category: "New Courses: Scale, Wax and Asphaltene Basics",
+    question: "What should you do if you find a deposit on a choke or filter?",
+    options: ["Ignore it", "Throw it away", "Report it and record where it formed", "Paint over it"],
+    correctIndex: 2,
+    explanation: "It helps the engineers."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What does a seal do?",
+    options: ["Makes noise", "Keeps fluid inside the equipment and dirt out", "Cools the pipe", "Paints the pipe"],
+    correctIndex: 1,
+    explanation: "Most leaks start at a seal."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What is a static seal?",
+    options: ["A seal on a moving stem only", "A pump", "A gauge", "A seal between parts that do not move"],
+    correctIndex: 3,
+    explanation: "A flange gasket is an example."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What is a dynamic seal?",
+    options: ["A seal between parts that move", "A gasket on a fixed flange", "A pipe", "A bolt"],
+    correctIndex: 0,
+    explanation: "A valve stem seal is an example."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "How does a seal work?",
+    options: ["By being painted", "By being cooled", "By being squeezed between two surfaces", "By being heated only"],
+    correctIndex: 2,
+    explanation: "It fills small gaps."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What is the most common seal?",
+    options: ["The flare", "The chain", "The O-ring", "The map"],
+    correctIndex: 2,
+    explanation: "It sits in a groove."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What is a backup ring for?",
+    options: ["To stop an O-ring being pushed into a gap at high pressure", "To light a pilot", "To pump mud", "To measure level"],
+    correctIndex: 0,
+    explanation: "It supports the O-ring."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What is packing?",
+    options: ["A kind of paint", "A type of gauge", "A shipping box only", "A set of rings around a stem, tightened to seal"],
+    correctIndex: 3,
+    explanation: "Often on valves."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What is an elastomer?",
+    options: ["A type of metal", "A rubber-like material that returns to shape", "A gas", "A liquid"],
+    correctIndex: 1,
+    explanation: "It is squeezed and springs back."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What is nitrile commonly used for?",
+    options: ["Oil and fuel at moderate temperature", "Only in space", "Only under water", "Nothing"],
+    correctIndex: 0,
+    explanation: "It is common."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "Which material handles high temperature and many chemicals?",
+    options: ["Plain cotton", "Paper", "Fluoroelastomer", "Wood"],
+    correctIndex: 2,
+    explanation: "It is chosen for harsher service."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What does the right seal material depend on?",
+    options: ["The color of the seal", "Fluid, temperature, pressure and gases", "The day of the week", "The crew size"],
+    correctIndex: 1,
+    explanation: "Always use the specified material."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What can a seal of the wrong material do?",
+    options: ["Last forever", "Cool the fluid", "Clean the line", "Swell, harden or crack"],
+    correctIndex: 3,
+    explanation: "It will fail."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What should be checked before fitting a seal?",
+    options: ["Only the color", "Only the price", "Nothing", "Size, material and any damage"],
+    correctIndex: 3,
+    explanation: "Do not reuse a damaged seal."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What lubricant should be used?",
+    options: ["Any oil", "Only an approved lubricant", "Paint", "Water only"],
+    correctIndex: 1,
+    explanation: "Some oils harm some rubbers."
+  },
+  {
+    category: "New Courses: Seals and Elastomers Basics",
+    question: "What should you check on stored seals?",
+    options: ["The color", "The weight of the box", "The shelf life date", "The crew"],
+    correctIndex: 2,
+    explanation: "Old rubber can harden."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What is a well barrier?",
+    options: ["A kind of paint", "Something that stops fluids flowing out of the well in an uncontrolled way", "A road sign", "A radio"],
+    correctIndex: 1,
+    explanation: "It can be fluid or equipment."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "Which can be a barrier?",
+    options: ["A color", "A tool box lid", "A word", "A fluid column or equipment such as a packer or valve"],
+    correctIndex: 3,
+    explanation: "Casing and cement also count."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What is a barrier envelope?",
+    options: ["The set of parts that together form a closed barrier", "A paper envelope", "A mud pit", "A flare tip"],
+    correctIndex: 0,
+    explanation: "All parts must hold."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What must be done to a barrier?",
+    options: ["Painted", "Ignored", "It must be tested or verified", "Hidden"],
+    correctIndex: 2,
+    explanation: "You must know it works."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What is well integrity?",
+    options: ["Painting the rig", "Making the well deeper only", "Keeping the well sound and under control through its life", "Closing the office"],
+    correctIndex: 2,
+    explanation: "It covers the whole life."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What is a primary barrier?",
+    options: ["The first barrier, for example the mud column", "The last barrier", "A spare tool", "A tank"],
+    correctIndex: 0,
+    explanation: "It is the first line."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What is a secondary barrier?",
+    options: ["The first barrier", "A kind of mud", "A hat", "The backup, for example the blowout preventer"],
+    correctIndex: 3,
+    explanation: "It backs up the primary."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "Why should two barriers be independent?",
+    options: ["So they look different", "So one failure does not take out both", "To save money", "To make noise"],
+    correctIndex: 1,
+    explanation: "They must not fail together."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What normally happens if one barrier is lost?",
+    options: ["Work stops until it is restored, as the procedure says", "Work continues as usual", "The rig is moved", "Nothing"],
+    correctIndex: 0,
+    explanation: "Follow the procedure."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "Which are barriers during well testing?",
+    options: ["Only paint", "Only the camp", "Wellhead valves, test string valves and pressure control equipment", "Only the radio"],
+    correctIndex: 2,
+    explanation: "Each has its test and limit."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What does construction need to follow?",
+    options: ["A guess", "The plan, with tests of casing and cement", "The weather only", "Nothing"],
+    correctIndex: 1,
+    explanation: "Tests prove the work."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What does monitoring watch for?",
+    options: ["The lunch menu", "The sky", "Bus times", "Annulus pressure, leaks, corrosion and erosion"],
+    correctIndex: 3,
+    explanation: "Early warning of problems."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What happens at the end of a well's life?",
+    options: ["It is left open", "It is painted", "It is sold as a tank", "It is plugged and abandoned with tested barriers"],
+    correctIndex: 3,
+    explanation: "Barriers must be verified."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What must you not do without an approved procedure?",
+    options: ["Read a gauge", "Bypass or defeat a barrier", "Write a record", "Wear a helmet"],
+    correctIndex: 1,
+    explanation: "Never bypass."
+  },
+  {
+    category: "New Courses: Well Barriers and Integrity Basics",
+    question: "What does management of change require?",
+    options: ["Nothing", "A quick guess", "Review and approval of a change in equipment or procedure", "A new color"],
+    correctIndex: 2,
+    explanation: "It keeps changes safe."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What is gas specific gravity?",
+    options: ["The weight of a pipe", "The density of the gas divided by the density of air", "The speed of gas", "The color of gas"],
+    correctIndex: 1,
+    explanation: "Both at the same pressure and temperature."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What is the specific gravity of air?",
+    options: ["0", "0.5", "10", "1.0"],
+    correctIndex: 3,
+    explanation: "By definition."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "Is natural gas usually lighter or heavier than air?",
+    options: ["Lighter than air", "Heavier than air", "The same as water", "Always solid"],
+    correctIndex: 0,
+    explanation: "Often 0.6 to 0.8."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "Is propane lighter or heavier than air?",
+    options: ["Lighter than air", "Exactly 1", "Heavier, with a gravity above 1", "Not a gas"],
+    correctIndex: 2,
+    explanation: "It can collect in low places."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What units does gas gravity have?",
+    options: ["Kilograms", "Meters", "None, it is a ratio", "Bar"],
+    correctIndex: 2,
+    explanation: "It is also called relative density."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What is the molecular weight of air, approximately?",
+    options: ["28.96", "2.9", "100", "289"],
+    correctIndex: 0,
+    explanation: "Used to find the gravity."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "How is gas gravity about found from molecular weight?",
+    options: ["Molecular weight times 10", "Molecular weight minus 28", "Molecular weight plus 1", "Molecular weight divided by 28.96"],
+    correctIndex: 3,
+    explanation: "It is a ratio to air."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What is the approximate gravity of methane?",
+    options: ["About 5.5", "About 0.55", "About 1.5", "About 0.05"],
+    correctIndex: 1,
+    explanation: "Methane's molecular weight is about 16."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What raises the gravity of natural gas?",
+    options: ["More heavy parts such as ethane and propane", "More methane only", "More air only", "A higher pressure only"],
+    correctIndex: 0,
+    explanation: "Composition decides it."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What is gravity found from using a mix of gases?",
+    options: ["The color", "The pipe size", "The mole fractions of each part", "The date"],
+    correctIndex: 2,
+    explanation: "A lab analysis gives them."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "Which instrument compares gas with air directly?",
+    options: ["A ruler", "A gravitometer", "A thermometer", "A pressure gauge only"],
+    correctIndex: 1,
+    explanation: "It gives a quick check."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What kind of sample is needed?",
+    options: ["Any sample", "A dirty sample", "No sample", "A representative sample"],
+    correctIndex: 3,
+    explanation: "Moisture and purity matter."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What does a wrong gravity give?",
+    options: ["A better rate", "No change", "A new well", "A wrong gas flow rate"],
+    correctIndex: 3,
+    explanation: "It is an input to the flow calculation."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "What should be reported with the gravity?",
+    options: ["Only the date", "The method and the sample pressure and temperature", "Only the color", "Nothing"],
+    correctIndex: 1,
+    explanation: "This makes it traceable."
+  },
+  {
+    category: "New Courses: Gas Specific Gravity Basics",
+    question: "Why handle gas samples with care?",
+    options: ["It is always harmless", "It smells nice", "Gas can be flammable or contain H2S", "It is cold"],
+    correctIndex: 2,
+    explanation: "Follow site procedures."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What is corrosion?",
+    options: ["A type of paint", "Slow loss of metal by a chemical reaction", "A kind of pump", "A flow rate"],
+    correctIndex: 1,
+    explanation: "It is chemical or electrochemical."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What does corrosion mostly need?",
+    options: ["Paint", "Sunlight", "Noise", "Water"],
+    correctIndex: 3,
+    explanation: "A dry hydrocarbon line has much less of a problem."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What is pitting?",
+    options: ["Small deep holes in the metal", "A flat polish", "A bigger pipe", "A color change"],
+    correctIndex: 0,
+    explanation: "It can cause leaks."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What is sweet corrosion?",
+    options: ["Corrosion by sugar", "Corrosion by paint", "Corrosion caused by CO2 dissolved in water", "Corrosion by sand"],
+    correctIndex: 2,
+    explanation: "CO2 makes a weak acid."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What does H2S cause?",
+    options: ["Nothing", "Cooler pipe", "Sour corrosion and can crack some steels", "Cleaner water"],
+    correctIndex: 2,
+    explanation: "It is also a toxic gas."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What happens if oxygen gets into a system?",
+    options: ["Corrosion speeds up strongly", "Corrosion stops", "Nothing changes", "The pipe grows"],
+    correctIndex: 0,
+    explanation: "Keep air out."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What is a dead leg?",
+    options: ["A fast line", "A new pump", "A flare", "A place where fluid sits still and collects water"],
+    correctIndex: 3,
+    explanation: "Corrosion starts there first."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What is erosion?",
+    options: ["A chemical reaction only", "Metal loss from the mechanical effect of moving fluid or solids", "A kind of paint", "A kind of pump"],
+    correctIndex: 1,
+    explanation: "Different from corrosion."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "Where does erosion often happen?",
+    options: ["At bends, chokes and valves", "In an empty tank", "In a closed box", "On a flat plate only"],
+    correctIndex: 0,
+    explanation: "Where the flow changes direction or speed."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What makes erosion worse?",
+    options: ["A low flow", "Clean fluid only", "High velocity and sand", "Cold weather only"],
+    correctIndex: 2,
+    explanation: "Each system has a velocity limit."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "Why are erosion and corrosion together worse?",
+    options: ["They cancel each other", "Erosion strips the protective layer, so corrosion attacks faster", "They are the same", "Neither matters"],
+    correctIndex: 1,
+    explanation: "They help each other."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What is a corrosion inhibitor?",
+    options: ["A type of sand", "A pipe", "A gauge", "A chemical that forms a protective film"],
+    correctIndex: 3,
+    explanation: "It is injected into the fluid."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What are coupons and probes used for?",
+    options: ["Paying staff", "Cooling gas", "Making noise", "Monitoring the corrosion rate"],
+    correctIndex: 3,
+    explanation: "Inspectors also check thickness."
+  },
+  {
+    category: "New Courses: Corrosion and Erosion Basics",
+    question: "What should be done about water at low points?",
+    options: ["Add more", "Drain it", "Ignore it", "Heat it only"],
+    correctIndex: 1,
+    explanation: "Water drives corrosion."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "Why does level matter in a separator?",
+    options: ["It makes the vessel look nice", "It keeps gas and liquid in their own lines and separation good", "It makes noise", "It is not important"],
+    correctIndex: 1,
+    explanation: "Level control is key."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What can too high a level cause?",
+    options: ["A cleaner gas line", "Nothing", "More gas", "Liquid carry-over into the gas line"],
+    correctIndex: 3,
+    explanation: "It can reach the flare."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What can too low a level cause?",
+    options: ["Gas going into the liquid line", "More oil", "Nothing", "Colder oil"],
+    correctIndex: 0,
+    explanation: "Gas blow-by."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What is an interface level?",
+    options: ["The top of a tank", "A pipe joint", "The line between two liquids, such as oil and water", "A gauge reading in bar"],
+    correctIndex: 2,
+    explanation: "It is measured in separators."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What does a sight glass do?",
+    options: ["Pumps liquid", "Cools liquid", "Shows the liquid level directly", "Makes gas"],
+    correctIndex: 2,
+    explanation: "It is a local check."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What is a float?",
+    options: ["A device that rides on the liquid surface", "A kind of pipe", "A kind of pump", "A kind of paint"],
+    correctIndex: 0,
+    explanation: "Its movement gives a reading."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What does a displacer sense?",
+    options: ["The color", "The sound", "The wind", "The buoyant force as the level changes"],
+    correctIndex: 3,
+    explanation: "It is a heavy float."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What must be possible with a sight glass?",
+    options: ["Painting it", "Isolating it if the glass breaks", "Heating it", "Removing its valves"],
+    correctIndex: 1,
+    explanation: "Keep valves working."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What does a DP level transmitter measure?",
+    options: ["The pressure of the liquid column", "The sound", "The color", "The wind"],
+    correctIndex: 0,
+    explanation: "It needs the density to be right."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What happens if the liquid density changes in a DP reading?",
+    options: ["Nothing", "The vessel changes size", "The level reading changes", "The pipe grows"],
+    correctIndex: 2,
+    explanation: "The density is part of the calculation."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What does radar measure?",
+    options: ["The color of oil", "The echo time from the surface", "The weight of the tank", "The pipe thickness"],
+    correctIndex: 1,
+    explanation: "It sends a signal down."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What can foam do?",
+    options: ["Make readings perfect", "Cool the vessel", "Remove deposits", "Give a false level and confuse radar or ultrasonic"],
+    correctIndex: 3,
+    explanation: "Use another method to check."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What can blocked tappings cause?",
+    options: ["A perfect level", "A colder vessel", "A louder alarm only", "A wrong DP level reading"],
+    correctIndex: 3,
+    explanation: "Check them."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What is a good check on a transmitter?",
+    options: ["Ignore it", "Compare it with the sight glass when safe", "Paint it", "Switch it off"],
+    correctIndex: 1,
+    explanation: "Two agreeing readings are better."
+  },
+  {
+    category: "New Courses: Level Measurement Basics",
+    question: "What must not be done without approval?",
+    options: ["Read the level", "Write the level", "Bypass a level alarm or trip", "Clean the glass"],
+    correctIndex: 2,
+    explanation: "Follow site procedures."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "Why is temperature measured?",
+    options: ["For decoration", "To correct volumes and control the process safely", "To make noise", "To paint pipes"],
+    correctIndex: 1,
+    explanation: "It affects fluid behavior."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "How do you convert Celsius to Fahrenheit?",
+    options: ["Divide by 2", "Subtract 32", "Multiply by 10", "Multiply by 1.8 and add 32"],
+    correctIndex: 3,
+    explanation: "F = C x 1.8 + 32."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "What is 25 C in Fahrenheit?",
+    options: ["77 F", "45 F", "57 F", "100 F"],
+    correctIndex: 0,
+    explanation: "25 x 1.8 + 32 = 77."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "How does a thermocouple work?",
+    options: ["It changes color", "It weighs the fluid", "Two different metals make a small voltage that depends on temperature", "It measures sound"],
+    correctIndex: 2,
+    explanation: "It is rugged."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "What is a thermocouple good for?",
+    options: ["Only cold rooms", "Only measuring weight", "High temperatures and rugged use", "Nothing"],
+    correctIndex: 2,
+    explanation: "It is common in the field."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "How does an RTD work?",
+    options: ["Its resistance changes with temperature", "It makes sound", "It changes color only", "It weighs the fluid"],
+    correctIndex: 0,
+    explanation: "It is accurate and stable."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "Which sensor is usually more accurate in normal ranges?",
+    options: ["Infrared on a wall", "A bare finger", "A glass of water", "RTD"],
+    correctIndex: 3,
+    explanation: "It is stable."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "What does a bimetal dial thermometer use?",
+    options: ["Radar", "Two metals that bend with heat", "Sound", "Light"],
+    correctIndex: 1,
+    explanation: "Common as a local gauge."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "What does an infrared thermometer read?",
+    options: ["Surface temperature from a distance", "The fluid temperature inside a pipe exactly", "Pressure", "Flow rate"],
+    correctIndex: 0,
+    explanation: "Not the fluid inside."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "What is a thermowell?",
+    options: ["A water well", "A kind of pump", "A protective sleeve that holds the sensor", "A paint pot"],
+    correctIndex: 2,
+    explanation: "The sensor sits inside it."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "What does a thermowell let you do?",
+    options: ["Remove the pressure", "Remove the sensor without opening the process", "Open the vessel", "Heat the oil"],
+    correctIndex: 1,
+    explanation: "The well holds the pressure."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "What does a thermowell add to the reading?",
+    options: ["A large error always", "A color", "Noise only", "A small delay"],
+    correctIndex: 3,
+    explanation: "Heat passes through the wall."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "Where should the sensor be placed?",
+    options: ["Near a heater only", "In the air only", "Anywhere", "In the flowing fluid, not in a dead spot"],
+    correctIndex: 3,
+    explanation: "Placement matters."
+  },
+  {
+    category: "New Courses: Temperature Measurement Basics",
+    question: "What must never be done?",
+    options: ["Read a gauge", "Insulate a pipe", "Remove a well under pressure", "Write a record"],
+    correctIndex: 2,
+    explanation: "Follow site procedures."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What is a drawdown test?",
+    options: ["Measuring pressure after shut-in only", "Measuring pressure while the well flows at a steady rate", "Painting a well", "Counting crew"],
+    correctIndex: 1,
+    explanation: "The pressure falls with time."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What should the well be like before the test?",
+    options: ["Flowing fast", "Empty", "Under repair", "Shut in and stable"],
+    correctIndex: 3,
+    explanation: "The start pressure must be known."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What must be kept as constant as possible?",
+    options: ["The flow rate", "The weather", "The crew", "The color"],
+    correctIndex: 0,
+    explanation: "This is the hardest part."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What falls during a drawdown test?",
+    options: ["The rate to zero by itself", "The depth", "The bottom hole pressure", "The pipe size"],
+    correctIndex: 2,
+    explanation: "It is recorded against time."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What dominates early time?",
+    options: ["Boundaries", "The weather", "Wellbore storage", "The paint"],
+    correctIndex: 2,
+    explanation: "The pressure falls fast."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What is shown at middle time on the semi-log plot?",
+    options: ["A straight line from radial flow", "A circle", "A blank", "A zigzag only"],
+    correctIndex: 0,
+    explanation: "The slope gives the permeability."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What does the slope of the straight line give?",
+    options: ["The date", "The pipe color", "The crew size", "The permeability"],
+    correctIndex: 3,
+    explanation: "It is key in the analysis."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What is found from the pressure at one hour on the line?",
+    options: ["The depth", "The skin factor", "The crew", "The rate"],
+    correctIndex: 1,
+    explanation: "Skin shows damage or stimulation."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What does late time show?",
+    options: ["The effect of boundaries", "The start", "The weather", "Nothing"],
+    correctIndex: 0,
+    explanation: "A closed reservoir shows a steady fall."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What can a long drawdown test give an idea of?",
+    options: ["The crew name", "The rig color", "The reservoir size", "The pipe price"],
+    correctIndex: 2,
+    explanation: "It uses late time data."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What must be considered for a build up?",
+    options: ["Only the color", "Only the crew", "Nothing", "The flow history before shut-in"],
+    correctIndex: 3,
+    explanation: "Earlier flow affects the curve."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What is a disadvantage of a drawdown?",
+    options: ["It needs no rate", "It is too cold", "It is too short", "It needs a constant rate that can be hard to hold"],
+    correctIndex: 3,
+    explanation: "Rate changes spoil the analysis."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "Why record the rate carefully?",
+    options: ["For decoration", "It is needed for the analysis", "For the weather", "It is not needed"],
+    correctIndex: 1,
+    explanation: "As carefully as the pressure."
+  },
+  {
+    category: "New Courses: Drawdown Test Basics",
+    question: "What should be recorded for every test?",
+    options: ["Nothing", "Only the date", "Start time, every change and all rates and pressures", "Only the crew"],
+    correctIndex: 2,
+    explanation: "Clean data helps the engineers."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "Where is a PVT study done?",
+    options: ["In a car", "On a ship deck only", "In a kitchen", "In the laboratory on a sample"],
+    correctIndex: 3,
+    explanation: "It uses a reservoir fluid sample."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What does a PVT study tell?",
+    options: ["How the fluid changes volume and phase with pressure and temperature", "The crew pay", "The rig color", "The truck route"],
+    correctIndex: 0,
+    explanation: "It links reservoir to surface."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What is the bubble point pressure?",
+    options: ["Where oil freezes", "Where water boils", "Where gas starts to come out of the oil", "Where a pipe breaks"],
+    correctIndex: 2,
+    explanation: "Below it free gas forms."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What is the dew point pressure?",
+    options: ["Where gas is made", "Where rain falls", "Where liquid starts to drop out of a gas", "Where oil is made"],
+    correctIndex: 2,
+    explanation: "It is for gas condensate."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What is the solution gas oil ratio?",
+    options: ["The gas dissolved in the oil at a given pressure", "The ratio of water to sand", "The size of a tank", "The weight of a pipe"],
+    correctIndex: 0,
+    explanation: "It is called Rs."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What does the oil formation volume factor describe?",
+    options: ["The color of oil", "The age of oil", "The price of oil", "Reservoir oil volume per surface volume"],
+    correctIndex: 3,
+    explanation: "It is called Bo."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "Why is Bo above 1?",
+    options: ["The oil gets heavier", "The oil shrinks as gas leaves it on the way to the surface", "The oil gets colder only", "It is always a rule"],
+    correctIndex: 1,
+    explanation: "Gas comes out of the oil."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What does constant composition expansion find?",
+    options: ["The bubble point or dew point", "The crew size", "The pipe size", "The date"],
+    correctIndex: 0,
+    explanation: "Pressure is lowered in steps."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What does differential liberation show?",
+    options: ["How a pump works", "How to paint pipes", "How oil and gas change as gas is removed in steps", "How a flare works"],
+    correctIndex: 2,
+    explanation: "It is for oil."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What do separator tests show?",
+    options: ["The weather", "What to expect at the surface for chosen separator conditions", "The crew", "The price"],
+    correctIndex: 1,
+    explanation: "Oil, gas and shrinkage."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What is constant volume depletion used for?",
+    options: ["Water tests", "Cement tests", "Paint tests", "Gas condensate, to show liquid dropout"],
+    correctIndex: 3,
+    explanation: "As reservoir pressure falls."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What are the two main kinds of sample?",
+    options: ["Paper and glass", "Hot and cold", "Big and small only", "Bottom hole and surface (separator) samples"],
+    correctIndex: 3,
+    explanation: "The surface sample is recombined."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What must be stable and recorded when sampling?",
+    options: ["The weather", "The rates and the gas oil ratio", "The color", "The crew mood"],
+    correctIndex: 1,
+    explanation: "This makes the sample representative."
+  },
+  {
+    category: "New Courses: PVT Analysis Basics",
+    question: "What happens with a bad sample?",
+    options: ["The values are perfect", "Nothing changes", "The PVT values are wrong", "The lab is faster"],
+    correctIndex: 2,
+    explanation: "It affects reserves and design."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What is the productivity index?",
+    options: ["The depth times the rate", "The pressure times the rate", "The color of oil", "The flow rate divided by the drawdown"],
+    correctIndex: 3,
+    explanation: "PI = q / drawdown."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "A well makes 1000 bpd with 500 psi drawdown. What is the PI?",
+    options: ["2 bpd per psi", "0.5 bpd per psi", "5 bpd per psi", "500 bpd per psi"],
+    correctIndex: 0,
+    explanation: "1000 / 500 = 2."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What does a higher PI mean?",
+    options: ["A worse well", "A closed well", "A better well", "A broken gauge"],
+    correctIndex: 2,
+    explanation: "More flow per unit of drawdown."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What is the IPR?",
+    options: ["A paint mix", "A type of pump", "A curve of flow rate against flowing bottom hole pressure", "A map"],
+    correctIndex: 2,
+    explanation: "It shows what the reservoir can deliver."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What does the IPR look like above the bubble point for an oil well?",
+    options: ["A straight line with a constant PI", "A circle", "A dot", "A random shape"],
+    correctIndex: 0,
+    explanation: "The simple case."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What happens to the curve below the bubble point?",
+    options: ["It stays straight", "It disappears", "It rises forever", "It bends because gas comes out in the reservoir"],
+    correctIndex: 3,
+    explanation: "The PI falls at high drawdown."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "Which curve is common for that case?",
+    options: ["The Paint curve", "The Vogel curve", "The Pipe curve", "The Wind curve"],
+    correctIndex: 1,
+    explanation: "It describes the bend."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What is the maximum possible rate on the IPR?",
+    options: ["The rate when the flowing pressure is zero, a theoretical value", "The rate at the highest pressure", "Zero always", "The same as the choke rate"],
+    correctIndex: 0,
+    explanation: "It is not reached in practice."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What does a multi-rate test do?",
+    options: ["Flows once at random", "Measures only temperature", "Flows the well at several rates and records the stable pressure at each", "Paints the pipe"],
+    correctIndex: 2,
+    explanation: "The data gives the IPR."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What do you need besides rate and flowing pressure?",
+    options: ["The crew list", "The reservoir pressure", "The rig color", "The date only"],
+    correctIndex: 1,
+    explanation: "From a build up or static survey."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What does skin from a pressure test show?",
+    options: ["The weather", "The crew size", "The color of oil", "If the well is damaged"],
+    correctIndex: 3,
+    explanation: "Damage lowers the PI."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What is the operating point of the well?",
+    options: ["The wellhead", "The flare", "The tank", "Where the IPR and the tubing curve cross"],
+    correctIndex: 3,
+    explanation: "It is what the well really produces."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What moves the operating point?",
+    options: ["A new coat of paint", "A change of choke or reservoir pressure", "A new shift", "The day of the week"],
+    correctIndex: 1,
+    explanation: "The curves change."
+  },
+  {
+    category: "New Courses: Productivity Index and IPR Basics",
+    question: "What decisions do the curves help with?",
+    options: ["The camp menu", "The truck color", "Choice of artificial lift and stimulation", "The rig name"],
+    correctIndex: 2,
+    explanation: "They show the possible gains."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What does deliverability mean for a gas well?",
+    options: ["How deep it is", "How much gas it can deliver against a given pressure", "How old it is", "How wide the pipe is"],
+    correctIndex: 1,
+    explanation: "It is found by testing."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What is AOF?",
+    options: ["The actual daily rate", "The pipe size", "The tank size", "The theoretical rate if the flowing bottom hole pressure were atmospheric"],
+    correctIndex: 3,
+    explanation: "It is not a production target."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What is AOF used for?",
+    options: ["To compare wells", "To set the price", "To paint pipes", "To order lunch"],
+    correctIndex: 0,
+    explanation: "It is an index."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What does the test data help choose?",
+    options: ["The camp", "The color", "Tubing size, compression and safe rates", "The truck"],
+    correctIndex: 2,
+    explanation: "It guides the design."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "How many rates does a typical flow after flow test use?",
+    options: ["Always one", "Always one hundred", "Usually four", "None"],
+    correctIndex: 2,
+    explanation: "Rates are changed step by step."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What is recorded at each rate?",
+    options: ["The stable flowing pressure", "The weather", "The crew name", "The color"],
+    correctIndex: 0,
+    explanation: "The well must be stable first."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "In which wells does flow after flow work best?",
+    options: ["Closed wells", "Empty wells", "Dry holes", "High permeability wells"],
+    correctIndex: 3,
+    explanation: "The pressure stabilizes quickly."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What is the problem in low permeability wells?",
+    options: ["Nothing", "Waiting for stability can take very long", "The test is too short", "The gas is free"],
+    correctIndex: 1,
+    explanation: "Other tests save time."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What is an isochronal test?",
+    options: ["Flows at several rates for the same time, with shut-ins between", "One long flow only", "A shut-in only", "A cement job"],
+    correctIndex: 0,
+    explanation: "Equal flow times."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What is run at the end of an isochronal test?",
+    options: ["A painting job", "A rig move", "An extended flow until the pressure is stable", "Nothing"],
+    correctIndex: 2,
+    explanation: "It anchors the curve."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What is a modified isochronal test?",
+    options: ["No shut-ins at all", "Shut-in times are the same length as the flow times, which saves time", "Only one flow", "No gauge"],
+    correctIndex: 1,
+    explanation: "A time saving version."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "Why measure gas gravity and temperature?",
+    options: ["For decoration", "They are not needed", "For the camp", "They are used in the gas rate calculation"],
+    correctIndex: 3,
+    explanation: "Record them with care."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What should you watch for in the gas?",
+    options: ["Paint", "Glass", "Wood", "Liquids and hydrates"],
+    correctIndex: 3,
+    explanation: "Keep the choke manifold under control."
+  },
+  {
+    category: "New Courses: Gas Well Deliverability Testing Basics",
+    question: "What must be working during a gas test?",
+    options: ["A radio only", "H2S and gas detectors", "A camera only", "Nothing"],
+    correctIndex: 1,
+    explanation: "Know the emergency plan."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "What is a well test?",
+    options: ["A way to paint the well", "A tool to learn about the reservoir", "A crew meeting", "A tank cleaning"],
+    correctIndex: 1,
+    explanation: "It looks at a larger volume than cores or logs."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "What should every test start from?",
+    options: ["A free day", "A new color", "A large crew", "A clear question or objective"],
+    correctIndex: 3,
+    explanation: "The question picks the design."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "Which test flows the well at a steady rate and watches the pressure fall?",
+    options: ["Drawdown test", "Build up test", "Interference test", "Paint test"],
+    correctIndex: 0,
+    explanation: "The pressure falls with time."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "Which test shuts in the well after flowing?",
+    options: ["Drawdown test", "Flare test", "Build up test", "Tank test"],
+    correctIndex: 2,
+    explanation: "The pressure rises with time."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "What does an interference test do?",
+    options: ["Paints two wells", "Shuts the whole field", "Changes the rate in one well and listens in another", "Counts crew"],
+    correctIndex: 2,
+    explanation: "It shows connection between wells."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "What does a deliverability test describe?",
+    options: ["What the well can give at different pressures", "The crew size", "The color", "The date"],
+    correctIndex: 0,
+    explanation: "It uses rates at several pressures."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "Why is gauge resolution important?",
+    options: ["For decoration", "For the weather", "It is not important", "A small pressure change must be visible"],
+    correctIndex: 3,
+    explanation: "The details carry the information."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "What can drift in a gauge look like?",
+    options: ["A crew change", "A real trend in a long test", "A new valve", "Nothing"],
+    correctIndex: 1,
+    explanation: "So it must be checked."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "What is an advantage of a surface readout?",
+    options: ["The team can see the data live", "It needs no gauge", "It is always cheaper", "It removes the need for a plan"],
+    correctIndex: 0,
+    explanation: "Problems are seen early."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "Why use two gauges?",
+    options: ["To fill the tool", "To make noise", "One can check the other", "To avoid recording"],
+    correctIndex: 2,
+    explanation: "It is cheap insurance."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "Which tests need long times?",
+    options: ["Tests of the color", "Tests meant to see boundaries", "Tests with no flow", "Tests without gauges"],
+    correctIndex: 1,
+    explanation: "Boundaries appear late."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "What should the plan include for the fluids?",
+    options: ["Nothing", "Only the date", "A party", "A clean up period and safe disposal"],
+    correctIndex: 3,
+    explanation: "Follow the company and site procedures."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "What should be kept for every rate or valve change?",
+    options: ["Nothing", "The color", "A weather report only", "A log with the time"],
+    correctIndex: 3,
+    explanation: "The analysis needs exact times."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "What should be done with the gauge after the test?",
+    options: ["Throw it away", "Check the calibration and drift", "Paint it", "Ignore it"],
+    correctIndex: 1,
+    explanation: "It shows if the data can be trusted."
+  },
+  {
+    category: "New Courses: Well Test Objectives and Design Basics",
+    question: "Why keep the data and notes?",
+    options: ["For decoration", "To fill the room", "They help with later tests", "There is no reason"],
+    correctIndex: 2,
+    explanation: "Records build lasting knowledge."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "What comes out first when a well is opened?",
+    options: ["Only reservoir fluid", "Nothing", "Air only", "Fluid already in the wellbore"],
+    correctIndex: 3,
+    explanation: "The reservoir response comes later."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "What is afterflow?",
+    options: ["The reservoir still flowing into the wellbore after surface shut-in", "A new valve", "A tank", "A crew break"],
+    correctIndex: 0,
+    explanation: "It is a result of storage."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "What does the storage effect cause?",
+    options: ["A faster test", "A new reservoir", "A delay between surface action and reservoir response", "Nothing"],
+    correctIndex: 2,
+    explanation: "The early data is hidden."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "What does storage depend on?",
+    options: ["The color", "The weather", "Wellbore volume and fluid compressibility", "The crew name"],
+    correctIndex: 2,
+    explanation: "A larger volume gives more storage."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "Why is storage a problem for analysis?",
+    options: ["It hides the early reservoir data", "It makes the well cold", "It stops the gauge", "It paints the well"],
+    correctIndex: 0,
+    explanation: "Permeability cannot be found in this period."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "What must the test do about storage?",
+    options: ["Be shorter", "Have no gauge", "Skip the plot", "Last longer than the storage effect"],
+    correctIndex: 3,
+    explanation: "Otherwise the answer is hidden."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "What shows storage on a log-log plot?",
+    options: ["A circle", "A unit slope line at the start", "A blank page", "A zigzag only"],
+    correctIndex: 1,
+    explanation: "It is a 45 degree line."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "What does the end of the unit slope show?",
+    options: ["That storage is finished", "That the test starts", "That the crew leaves", "That the gauge fails"],
+    correctIndex: 0,
+    explanation: "Radial flow can be read after it."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "Which fluid gives a larger storage effect?",
+    options: ["Water only", "Paint", "Gas, because it is very compressible", "Nothing"],
+    correctIndex: 2,
+    explanation: "Liquid gives a smaller effect."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "What else can increase the storage effect?",
+    options: ["A bright color", "A large wellbore volume or a changing liquid level", "A small crew", "A short day"],
+    correctIndex: 1,
+    explanation: "More volume means more storage."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "How can storage be reduced with a tool?",
+    options: ["Shut in far from the well", "Use no tool", "Paint the tool", "Use a downhole shut-in tool"],
+    correctIndex: 3,
+    explanation: "The volume near the formation is small."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "Where should the gauge be placed to help?",
+    options: ["In the office", "In the tank", "At the flare", "Near the formation"],
+    correctIndex: 3,
+    explanation: "It sees the reservoir response sooner."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "Why record often at the start?",
+    options: ["To fill the memory", "To see the storage period clearly", "To avoid analysis", "There is no reason"],
+    correctIndex: 1,
+    explanation: "The early data is the fastest changing."
+  },
+  {
+    category: "New Courses: Wellbore Storage Basics",
+    question: "What must be followed when using the tools?",
+    options: ["Personal guesses", "Nothing", "The company and site procedures", "Random steps"],
+    correctIndex: 2,
+    explanation: "Safety first on every job."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What does the pressure derivative show?",
+    options: ["The weather", "How fast the pressure is changing against log time", "The crew size", "The color"],
+    correctIndex: 1,
+    explanation: "It highlights flow periods."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What does a flat derivative show?",
+    options: ["Wellbore storage", "A closed boundary", "A blank", "Radial flow"],
+    correctIndex: 3,
+    explanation: "The level gives permeability."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What is plotted on the log-log diagnostic plot?",
+    options: ["Pressure change and its derivative against time", "Crew against color", "Only the date", "Only the depth"],
+    correctIndex: 0,
+    explanation: "Both use log scales."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "When should the diagnostic plot be made?",
+    options: ["After the report", "Never", "Before choosing a model", "Only at the end"],
+    correctIndex: 2,
+    explanation: "Diagnose first, then analyze."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What shape shows wellbore storage?",
+    options: ["A flat line", "A circle", "A unit slope at the start", "A random dot"],
+    correctIndex: 2,
+    explanation: "It is a 45 degree line."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What shape shows linear flow?",
+    options: ["A half slope on the derivative", "A flat line only", "A unit slope", "A blank"],
+    correctIndex: 0,
+    explanation: "For example along a fracture."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What does a steep rise at late time suggest?",
+    options: ["A new crew", "A constant pressure boundary", "An empty gauge", "A closed boundary"],
+    correctIndex: 3,
+    explanation: "The pressure falls faster."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What does a drop at late time suggest?",
+    options: ["A closed boundary", "A constant pressure boundary", "A frozen gauge", "Nothing"],
+    correctIndex: 1,
+    explanation: "Pressure support appears."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What is the hump often linked to?",
+    options: ["Skin and storage together", "The weather", "The color", "The crew size"],
+    correctIndex: 0,
+    explanation: "It is between storage and radial flow."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "Why can the derivative look noisy?",
+    options: ["It is painted", "It is broken", "Small errors in pressure are magnified", "It is always wrong"],
+    correctIndex: 2,
+    explanation: "Good resolution helps."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What is a risk of too much smoothing?",
+    options: ["It adds pressure", "It can hide real features", "It breaks the gauge", "Nothing"],
+    correctIndex: 1,
+    explanation: "Smooth with care."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "Why can a wrong rate history be a problem?",
+    options: ["It improves the plot", "It has no effect", "It colors the plot", "It can create false shapes"],
+    correctIndex: 3,
+    explanation: "The rate record must be correct."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What is the radial period used to find?",
+    options: ["Crew names", "Pipe color", "The date", "Permeability and skin"],
+    correctIndex: 3,
+    explanation: "It is the key period."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What should be done if the model fit is poor?",
+    options: ["Ignore it", "Re-check the data first", "Change the color", "Close the report"],
+    correctIndex: 1,
+    explanation: "Bad data gives a bad fit."
+  },
+  {
+    category: "New Courses: Pressure Derivative and Diagnostic Plots",
+    question: "What should be written down at the end?",
+    options: ["Nothing", "The color", "What was assumed", "The crew size only"],
+    correctIndex: 2,
+    explanation: "Assumptions affect the result."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What is a reservoir boundary?",
+    options: ["A pipe", "A place where the flow of the reservoir changes", "A crew room", "A tank"],
+    correctIndex: 1,
+    explanation: "It limits the reservoir seen by the test."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What does a sealing fault do?",
+    options: ["Adds a pump", "Opens the well", "Cools the fluid", "Blocks flow"],
+    correctIndex: 3,
+    explanation: "The pressure wave cannot cross it."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What is an example of a constant pressure boundary?",
+    options: ["A strong water drive or gas cap", "A paint wall", "A tank roof", "A crew boat"],
+    correctIndex: 0,
+    explanation: "It keeps the pressure steady."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What travels outward when the rate changes?",
+    options: ["A crew", "A truck", "A pressure disturbance", "A color"],
+    correctIndex: 2,
+    explanation: "The distance reached grows with time."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What makes the pressure wave travel faster?",
+    options: ["Lower permeability", "A shorter day", "Higher permeability", "A smaller crew"],
+    correctIndex: 2,
+    explanation: "The rock lets the wave through."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What happens when the wave meets a boundary?",
+    options: ["It is changed and shows up in the pressure trend", "Nothing at all", "The well stops", "The gauge paints"],
+    correctIndex: 0,
+    explanation: "The change returns to the well."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What is the classic sign of one sealing fault?",
+    options: ["The slope becomes zero", "The plot disappears", "The slope halves", "The semi-log slope about doubles"],
+    correctIndex: 3,
+    explanation: "It is used to find the distance."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What does a constant pressure boundary do to the pressure?",
+    options: ["It doubles", "It levels off", "It falls forever", "It becomes zero"],
+    correctIndex: 1,
+    explanation: "Pressure support appears."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What does a sealing boundary do to the derivative?",
+    options: ["It makes it rise", "It makes it drop", "It has no effect", "It makes it blue"],
+    correctIndex: 0,
+    explanation: "A rise means more pressure fall."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What does the time of the change give?",
+    options: ["The crew size", "The date", "The distance to the boundary", "The color"],
+    correctIndex: 2,
+    explanation: "Later change means farther boundary."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "Why might a boundary not be seen?",
+    options: ["The well was green", "The test was too short to reach it", "There was no crew", "The gauge was new"],
+    correctIndex: 1,
+    explanation: "A longer test is needed."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What can look like a boundary?",
+    options: ["A new valve", "A good day", "A crew change", "Gauge drift and noise at late time"],
+    correctIndex: 3,
+    explanation: "Always check the gauge."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What other data supports a boundary result?",
+    options: ["The weather", "The color", "The lunch menu", "Geology and seismic"],
+    correctIndex: 3,
+    explanation: "Use more than one source."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What kind of gauge is needed for a long test?",
+    options: ["One with no memory", "One with low drift", "One with no battery", "Any broken gauge"],
+    correctIndex: 1,
+    explanation: "The late data must be trusted."
+  },
+  {
+    category: "New Courses: Reservoir Boundaries in Well Tests",
+    question: "What should be weighed before a long test?",
+    options: ["The color", "The weather", "The cost of lost production against the value of the answer", "The crew names"],
+    correctIndex: 2,
+    explanation: "Make the objective clear first."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "Why use a downhole gauge?",
+    options: ["It is painted", "It reads the pressure near the formation", "It needs no battery", "It reads the weather"],
+    correctIndex: 1,
+    explanation: "It sees the reservoir response sooner."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "What does a surface gauge read?",
+    options: ["The formation pressure exactly", "The temperature only", "Nothing", "The wellhead pressure"],
+    correctIndex: 3,
+    explanation: "It is affected by the fluid in the well."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "Which gauge type records on a chart or plate?",
+    options: ["Mechanical gauge", "Quartz gauge", "Sapphire gauge", "Permanent gauge"],
+    correctIndex: 0,
+    explanation: "It is simple and robust."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "Which gauges are known for high accuracy and resolution?",
+    options: ["Paper gauges", "Painted gauges", "Quartz crystal and sapphire gauges", "Unmarked gauges"],
+    correctIndex: 2,
+    explanation: "Crystal frequency changes with pressure."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "When is memory gauge data read?",
+    options: ["Never", "During the test live", "After the gauge is brought to surface", "Before the job"],
+    correctIndex: 2,
+    explanation: "It stores the data inside."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "What must last longer than the test?",
+    options: ["The memory and battery", "The lunch", "The paint", "The crew shift"],
+    correctIndex: 0,
+    explanation: "Otherwise data is lost."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "What does a surface readout gauge allow?",
+    options: ["Skipping the plan", "No gauge at all", "No cable", "Seeing the data live"],
+    correctIndex: 3,
+    explanation: "The plan can change during the test."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "What is a permanent gauge?",
+    options: ["One that is new", "One that stays in the well for a long time", "One without sensor", "One that is free"],
+    correctIndex: 1,
+    explanation: "It watches the reservoir."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "Why set the clock to the surface time?",
+    options: ["To match the pressure with the rates", "For decoration", "To avoid memory", "There is no reason"],
+    correctIndex: 0,
+    explanation: "Timing is part of the data."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "What should be checked before the gauge goes in?",
+    options: ["The color only", "Nothing", "That it responds and the battery and memory are fine", "The weather"],
+    correctIndex: 2,
+    explanation: "A failed gauge wastes the test."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "What should be recorded when the gauge is in place?",
+    options: ["The lunch", "The depth and the time", "The color", "Nothing"],
+    correctIndex: 1,
+    explanation: "The analysis needs the depth."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "What is calibration?",
+    options: ["Painting the gauge", "Hiding the data", "Weighing the crew", "Checking the gauge against a known standard"],
+    correctIndex: 3,
+    explanation: "It is done at set intervals."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "What can show a gauge problem?",
+    options: ["A blue sky", "A new rig", "A tidy desk", "Drift or jumps in the data"],
+    correctIndex: 3,
+    explanation: "Compare with a second gauge."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "Why check the temperature effect?",
+    options: ["It makes tea", "Pressure sensors react to temperature", "It paints the gauge", "It does not matter"],
+    correctIndex: 1,
+    explanation: "Corrections may be needed."
+  },
+  {
+    category: "New Courses: Downhole Gauges and Memory Recorders Basics",
+    question: "What should be kept before editing the data?",
+    options: ["Nothing", "Only a printout", "A backup copy of the raw data", "Only the color"],
+    correctIndex: 2,
+    explanation: "Raw data must not be lost."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What is the purpose of a relief device?",
+    options: ["To paint pipes", "To protect equipment from overpressure", "To count crew", "To heat the fluid"],
+    correctIndex: 1,
+    explanation: "It opens at a set pressure."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What can cause a pressure rise?",
+    options: ["A new sign", "A tidy site", "A bright day", "A blocked outlet, control failure or heat"],
+    correctIndex: 3,
+    explanation: "Equipment needs protection."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What happens if pressure goes above the limit?",
+    options: ["The equipment can fail and hurt people", "Nothing", "The paint improves", "The crew cheers"],
+    correctIndex: 0,
+    explanation: "That is why relief is needed."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What holds a relief valve shut?",
+    options: ["A rope", "A magnet only", "A spring", "Paint"],
+    correctIndex: 2,
+    explanation: "The set pressure lifts it."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What does a relief valve do when the pressure falls?",
+    options: ["It stays open forever", "It breaks", "It closes again", "It disappears"],
+    correctIndex: 2,
+    explanation: "The process can continue."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "Who should test and set relief valves?",
+    options: ["Qualified people", "Anyone passing", "The newest visitor", "Nobody"],
+    correctIndex: 0,
+    explanation: "Settings must be correct."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What is another name for a rupture disc?",
+    options: ["A tank cap", "A paint plate", "A gauge", "A burst disc"],
+    correctIndex: 3,
+    explanation: "It is a thin plate that breaks."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "How many times can a rupture disc work?",
+    options: ["Many times", "Once", "A hundred times", "Always"],
+    correctIndex: 1,
+    explanation: "After bursting it is replaced."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What is a rupture disc good for?",
+    options: ["Dirty, sticky or corrosive fluids", "Only clean water", "Decoration", "Nothing"],
+    correctIndex: 0,
+    explanation: "A spring valve may suffer with such fluids."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What does a rupture disc give until it bursts?",
+    options: ["A leak", "A noise", "A tight seal", "A color change"],
+    correctIndex: 2,
+    explanation: "There is no leakage in normal use."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "Why put a disc before a relief valve?",
+    options: ["To block the valve", "To protect the valve from corrosive or dirty fluid", "To heat the valve", "To hide the valve"],
+    correctIndex: 1,
+    explanation: "The valve stays clean."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What watches the space between the disc and the valve?",
+    options: ["A paint brush", "A lamp", "A hat", "A gauge"],
+    correctIndex: 3,
+    explanation: "It shows a leak or burst disc."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What must be kept clear?",
+    options: ["The color", "The coffee", "The sign", "The outlet path"],
+    correctIndex: 3,
+    explanation: "It must go to a safe place."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What should you not do with a relief device?",
+    options: ["Read its tag", "Isolate it without a procedure", "Report damage", "Keep it clear"],
+    correctIndex: 1,
+    explanation: "Isolation needs a permit and steps."
+  },
+  {
+    category: "New Courses: Rupture Discs and Relief Basics",
+    question: "What should you do if you are not sure?",
+    options: ["Guess", "Continue anyway", "Stop and ask", "Isolate it"],
+    correctIndex: 2,
+    explanation: "Follow the company and site procedures."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "How are rocks grouped?",
+    options: ["By color only", "By how they formed", "By size of the crew", "By price"],
+    correctIndex: 1,
+    explanation: "The three groups are igneous, sedimentary and metamorphic."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "How do igneous rocks form?",
+    options: ["Grains settle in layers", "They are painted", "They fall from the sky", "Hot molten material cools and hardens"],
+    correctIndex: 3,
+    explanation: "Volcanic rocks are an example."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "How do sedimentary rocks form?",
+    options: ["Grains and shells settle in layers and are pressed", "Molten rock cools", "Water boils", "They are drilled"],
+    correctIndex: 0,
+    explanation: "Most reservoirs are in them."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "How do metamorphic rocks form?",
+    options: ["They are poured", "They are painted", "Existing rocks change under heat and pressure", "They are imported"],
+    correctIndex: 2,
+    explanation: "The rock changes its form."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "Which rock is made of sand grains?",
+    options: ["Shale", "Paint", "Steel", "Sandstone"],
+    correctIndex: 3,
+    explanation: "It often has space between the grains."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "What are limestone and dolomite?",
+    options: ["Metal rocks", "Carbonate rocks", "Glass rocks", "Paper rocks"],
+    correctIndex: 1,
+    explanation: "They can have pores and cracks."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "What does shale often act as?",
+    options: ["A seal", "A pump", "A tank", "A valve"],
+    correctIndex: 0,
+    explanation: "Its grains are very fine."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "What is the source rock?",
+    options: ["The rock that stores gas only", "A pipe", "The rock that makes oil and gas", "A crew room"],
+    correctIndex: 2,
+    explanation: "Buried organic matter becomes hydrocarbons."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "What turns organic matter into oil and gas?",
+    options: ["Paint", "Heat and pressure over a long time", "Sunlight only", "Wind"],
+    correctIndex: 1,
+    explanation: "Burial is needed."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "What is migration?",
+    options: ["A crew move", "A paint job", "A tank refill", "The upward movement of oil and gas through rock"],
+    correctIndex: 3,
+    explanation: "They are lighter than water."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "What stops the movement of oil and gas?",
+    options: ["A fan", "A lamp", "A new road", "A seal"],
+    correctIndex: 3,
+    explanation: "It has very low permeability."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "What is a trap?",
+    options: ["A crew rule", "A rock shape that holds fluid under a seal", "A valve type", "A cable"],
+    correctIndex: 1,
+    explanation: "It can be structural or stratigraphic."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "In a trap, what sits on top?",
+    options: ["Water", "Rock salt", "Gas", "Paint"],
+    correctIndex: 2,
+    explanation: "Oil is in the middle and water at the bottom."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What is oil in place?",
+    options: ["The oil we sold", "The oil that is in the reservoir", "The oil in a tank only", "The oil on the label"],
+    correctIndex: 1,
+    explanation: "It is more than what will be produced."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What is bulk volume?",
+    options: ["Color times depth", "Rate times time", "Pressure times weight", "Area times net thickness"],
+    correctIndex: 3,
+    explanation: "It is the rock volume."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What does net thickness count?",
+    options: ["Only the rock that can hold and give fluid", "All rock including shale only", "Only the paint", "Only the surface"],
+    correctIndex: 0,
+    explanation: "It removes non-reservoir rock."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What is water saturation?",
+    options: ["The share of oil", "The share of gas only", "The share of the pores filled with water", "The share of rock"],
+    correctIndex: 2,
+    explanation: "Oil saturation is one minus it, in a two fluid case."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What does the formation volume factor compare?",
+    options: ["Oil volume in the reservoir with its volume at the surface", "Color with weight", "Time with date", "Crew with rig"],
+    correctIndex: 0,
+    explanation: "Oil shrinks at the surface."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What does N stand for in the formula?",
+    options: ["Number of crew", "Net color", "New pressure", "Oil in place in stock tank barrels"],
+    correctIndex: 3,
+    explanation: "It is the answer."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "In oilfield units, what is A in acres?",
+    options: ["The age", "The area", "The angle", "The amount of water"],
+    correctIndex: 1,
+    explanation: "h is in feet."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What does the number 7758 do?",
+    options: ["Converts acre-feet to barrels", "Adds pressure", "Cools oil", "Counts wells"],
+    correctIndex: 0,
+    explanation: "It is a unit conversion."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "Which fractions are used in the formula?",
+    options: ["Color and weight", "Date and crew", "Porosity and one minus water saturation", "Speed and time"],
+    correctIndex: 2,
+    explanation: "They give the oil share of the rock."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What is the recovery factor?",
+    options: ["The crew speed", "The share of oil in place that can be produced", "The pipe size", "The color"],
+    correctIndex: 1,
+    explanation: "It is less than one."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What does recovery depend on?",
+    options: ["Only the color", "Only the date", "Only luck", "Drive mechanism, rock, fluids and the development plan"],
+    correctIndex: 3,
+    explanation: "It is not a fixed number."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What are reserves?",
+    options: ["All the oil in the field", "Oil in a bottle", "Oil in a name", "The part that can be produced under current conditions"],
+    correctIndex: 3,
+    explanation: "Follow the company rules for reporting."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "Why use a range of results?",
+    options: ["To confuse", "Inputs have errors and uncertainty", "To save paper", "There is no reason"],
+    correctIndex: 1,
+    explanation: "Low, best and high show the spread."
+  },
+  {
+    category: "New Courses: Volumetric Oil in Place Basics",
+    question: "What can the volume method be compared with?",
+    options: ["The weather", "The color", "Material balance and well tests", "Nothing at all"],
+    correctIndex: 2,
+    explanation: "More than one method gives more confidence."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What is well control?",
+    options: ["Painting the rig", "Keeping the fluids in the well where they belong", "Counting pipes", "Cleaning tanks"],
+    correctIndex: 1,
+    explanation: "The aim is to prevent uncontrolled flow."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What is a kick?",
+    options: ["A crew party", "A tool name", "A rig color", "An uncontrolled flow from the formation into the well"],
+    correctIndex: 3,
+    explanation: "It must be stopped early."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What can an unstopped kick become?",
+    options: ["A blowout", "A new road", "A paint job", "A tool box"],
+    correctIndex: 0,
+    explanation: "That is why early action matters."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What is usually the primary barrier?",
+    options: ["The rig light", "The paint", "The fluid column in the well", "The office"],
+    correctIndex: 2,
+    explanation: "Its weight balances the formation pressure."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What is an example of a secondary barrier?",
+    options: ["A lunch box", "A flag", "The blowout preventer and wellhead", "A hat"],
+    correctIndex: 2,
+    explanation: "It is equipment that closes the well."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "How many barriers should there be?",
+    options: ["More than one", "None", "Exactly zero", "Only paint"],
+    correctIndex: 0,
+    explanation: "One barrier is never enough."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What should be done if a barrier is lost?",
+    options: ["Ignore it", "Hide it", "Wait a week", "Stop and restore it following the procedure"],
+    correctIndex: 3,
+    explanation: "Safety first."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "Which is a warning sign of a kick?",
+    options: ["A bright sky", "An unexpected increase in return flow", "A new sign", "A tidy desk"],
+    correctIndex: 1,
+    explanation: "More comes out than goes in."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What does a gain in pit volume mean?",
+    options: ["More fluid on surface than there should be", "A tank is empty", "The crew is larger", "The pump is new"],
+    correctIndex: 0,
+    explanation: "It can show fluid coming from the well."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What is a warning if the pumps are stopped?",
+    options: ["The well is dry", "The crew sleeps", "The well still flows", "The light is on"],
+    correctIndex: 2,
+    explanation: "A flow check is needed."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "Who should be told about any warning sign?",
+    options: ["Nobody", "The person in charge, at once", "Only the visitors", "Only after the shift"],
+    correctIndex: 1,
+    explanation: "A false alarm costs little."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "Who carries out well control steps?",
+    options: ["Anyone passing", "Visitors", "The newest helper", "Trained and authorised people"],
+    correctIndex: 3,
+    explanation: "Follow the company and site procedures."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What information is recorded after closing in?",
+    options: ["The color", "The crew lunch", "Nothing", "Pressures and the pit gain"],
+    correctIndex: 3,
+    explanation: "It is used to plan the next steps."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "What should you do in drills?",
+    options: ["Skip them", "Take them seriously", "Laugh at them", "Leave early"],
+    correctIndex: 1,
+    explanation: "Drills build the right habits."
+  },
+  {
+    category: "New Courses: Well Control Basics",
+    question: "Why report near misses?",
+    options: ["To blame people", "To waste time", "So that everyone learns", "There is no reason"],
+    correctIndex: 2,
+    explanation: "Small signs are often ignored."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "Why do we take fluid samples?",
+    options: ["To fill bottles", "To know what the fluid really is", "To decorate", "To waste time"],
+    correctIndex: 1,
+    explanation: "Samples feed the PVT analysis."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "What can samples help to design?",
+    options: ["Paint", "Menus", "Flags", "Separators, pumps and pipelines"],
+    correctIndex: 3,
+    explanation: "The fluid properties matter."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "Which gases may samples show?",
+    options: ["H2S and CO2", "Perfume", "Only air", "Nothing"],
+    correctIndex: 0,
+    explanation: "They affect safety and materials."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "Can a bad sample be fixed later?",
+    options: ["Yes by painting", "Yes by waiting", "No", "Always"],
+    correctIndex: 2,
+    explanation: "It must be right from the start."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "Where are bottom hole samples taken?",
+    options: ["At the office", "At the gate", "Downhole, close to reservoir conditions", "On the roof"],
+    correctIndex: 2,
+    explanation: "They are close to the real fluid state."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "What are separator samples used for?",
+    options: ["Oil and gas are taken and recombined in the lab", "To paint the vessel", "To count wells", "To check the crew"],
+    correctIndex: 0,
+    explanation: "The gas oil ratio is used for recombination."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "What should the well be like during sampling?",
+    options: ["Changing fast", "Closed", "Under repair", "Flowing steadily with stable conditions"],
+    correctIndex: 3,
+    explanation: "A stable well gives a representative sample."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "What is a good check before sampling?",
+    options: ["A tidy desk", "A stable gas oil ratio", "A new sign", "A sunny day"],
+    correctIndex: 1,
+    explanation: "It shows stable flow."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "Why flow the well long enough before sampling?",
+    options: ["To avoid contamination by drilling or completion fluid", "To use more fuel", "To make noise", "There is no reason"],
+    correctIndex: 0,
+    explanation: "Clean fluid is needed."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "Why purge the sample line?",
+    options: ["To cool the line", "To paint the line", "To remove old fluid before filling", "To weigh the line"],
+    correctIndex: 2,
+    explanation: "Old fluid spoils the sample."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "What goes on every container label?",
+    options: ["Only a color", "Well, date, time, point, type and who took it", "Only a joke", "Nothing"],
+    correctIndex: 1,
+    explanation: "A sample without records loses value."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "What is a chain of custody sheet?",
+    options: ["A paint list", "A menu", "A crew rota", "A record that follows the sample to the lab"],
+    correctIndex: 3,
+    explanation: "It shows who handled the sample."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "How should every sample be treated?",
+    options: ["As harmless water", "As a toy", "As empty", "As pressurised and possibly hazardous"],
+    correctIndex: 3,
+    explanation: "Wear the right protective equipment."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "What should you not do to a container?",
+    options: ["Label it", "Overfill it", "Check it", "Move it in a box"],
+    correctIndex: 1,
+    explanation: "It needs space for expansion."
+  },
+  {
+    category: "New Courses: Well Test Fluid Sampling Basics",
+    question: "What must be followed at all times?",
+    options: ["Guesses", "Rumours", "The company and site procedures", "Nothing"],
+    correctIndex: 2,
+    explanation: "Safety comes first."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What is instrument air?",
+    options: ["Air for breathing", "Clean, dry compressed air for control equipment", "Any air", "Air for tires only"],
+    correctIndex: 1,
+    explanation: "It is compressed, dried and filtered."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What does instrument air operate?",
+    options: ["Light bulbs", "Phones", "Furniture", "Pneumatic control valves, actuators and instruments"],
+    correctIndex: 3,
+    explanation: "It is a control service."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "How is it different from plant air?",
+    options: ["Plant air is for tools and may be less clean", "It is the same", "It is wetter", "It is colored"],
+    correctIndex: 0,
+    explanation: "Instrument air needs high quality."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What can moisture and oil do to the system?",
+    options: ["Improve it", "Nothing", "Damage small parts and cause failures", "Paint it"],
+    correctIndex: 2,
+    explanation: "Clean air is needed."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What does the compressor do?",
+    options: ["Cools the water", "Paints pipes", "Raises the air pressure", "Weighs the air"],
+    correctIndex: 2,
+    explanation: "It is the start of the plant."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What does the dryer do?",
+    options: ["Removes moisture so the dew point is low", "Adds water", "Adds oil", "Adds color"],
+    correctIndex: 0,
+    explanation: "Dry air protects the system."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What is an air receiver?",
+    options: ["A phone", "A pipe cap", "A pump seal", "A storage vessel that keeps a reserve"],
+    correctIndex: 3,
+    explanation: "It also smooths pressure changes."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What is the dew point?",
+    options: ["The date of repair", "The temperature at which water starts to condense", "The price of air", "The crew name"],
+    correctIndex: 1,
+    explanation: "A low dew point means dry air."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "Where should the dew point be?",
+    options: ["Below the lowest temperature the pipes will see", "Above it", "At the paint color", "Nowhere"],
+    correctIndex: 0,
+    explanation: "So water does not form inside."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What can water in the air lines do in cold weather?",
+    options: ["Cool the plant", "Clean the lines", "Freeze and block them", "Nothing"],
+    correctIndex: 2,
+    explanation: "The dew point must be low."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What do many control valves do when air is lost?",
+    options: ["Explode", "Go to a fail safe position", "Disappear", "Stay random"],
+    correctIndex: 1,
+    explanation: "Either open or closed, by design."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What do safety shutdown valves often do on loss of air?",
+    options: ["Open fully", "Spin", "Break", "Close"],
+    correctIndex: 3,
+    explanation: "They move to the safe state."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What gives early warning of air loss?",
+    options: ["A new color", "A quiet room", "Nothing", "A drop in pressure with alarms"],
+    correctIndex: 3,
+    explanation: "The crew can act early."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What should not be connected to the instrument air header?",
+    options: ["Gauges", "Tools", "Instruments", "Actuators"],
+    correctIndex: 1,
+    explanation: "Instrument air is for instruments only."
+  },
+  {
+    category: "New Courses: Instrument Air Basics",
+    question: "What must be done before working on an air line?",
+    options: ["Nothing", "Paint it", "Isolate and depressurise it", "Open all valves"],
+    correctIndex: 2,
+    explanation: "Follow the permit and the procedures."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What does a heat exchanger do?",
+    options: ["Mixes the two fluids", "Moves heat between two fluids", "Stores water only", "Makes electricity"],
+    correctIndex: 1,
+    explanation: "The fluids stay separate."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "Which way does heat flow?",
+    options: ["From cold to hot", "Nowhere", "In a circle only", "From the hot fluid to the cold fluid"],
+    correctIndex: 3,
+    explanation: "It goes through a wall."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What separates the two fluids?",
+    options: ["A metal wall such as tubes or plates", "Nothing", "Paint", "A flag"],
+    correctIndex: 0,
+    explanation: "They do not mix."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What can an exchanger be used for?",
+    options: ["Painting", "Counting", "Heating, cooling or saving energy", "Weighing crew"],
+    correctIndex: 2,
+    explanation: "Waste heat can be reused."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What is the most common type in the field?",
+    options: ["Paper type", "Glass type", "Shell and tube", "Rope type"],
+    correctIndex: 2,
+    explanation: "It is strong and widely used."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What is a plate exchanger known for?",
+    options: ["Being compact and efficient", "Being huge", "Being weak", "Having no plates"],
+    correctIndex: 0,
+    explanation: "It has thin plates with channels."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "How does an air cooler cool the fluid?",
+    options: ["Water falls on it", "Ice is added", "It is painted", "Fans blow air across finned tubes"],
+    correctIndex: 3,
+    explanation: "Air takes the heat."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What gives more heat transfer?",
+    options: ["A smaller area", "A bigger temperature difference and area", "No flow", "Dirty tubes"],
+    correctIndex: 1,
+    explanation: "Both help."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "Which flow arrangement usually transfers more heat?",
+    options: ["Counter current flow", "Parallel flow", "No flow", "Random flow"],
+    correctIndex: 0,
+    explanation: "Fluids flow in opposite directions."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What is fouling?",
+    options: ["A new valve", "A crew rule", "A layer of dirt, scale or wax on the surface", "A kind of oil"],
+    correctIndex: 2,
+    explanation: "It acts like insulation."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What can a rising pressure drop mean?",
+    options: ["Better transfer", "Fouling", "A new gauge", "Nothing"],
+    correctIndex: 1,
+    explanation: "Watch the trend."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "Why start up slowly?",
+    options: ["To save paint", "To waste time", "There is no reason", "A sudden temperature change can stress the metal"],
+    correctIndex: 3,
+    explanation: "Follow the procedure."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What should be checked for between the two sides?",
+    options: ["Colors", "Names", "Dates", "Leaks"],
+    correctIndex: 3,
+    explanation: "One fluid can contaminate the other."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "What must be done before opening an exchanger?",
+    options: ["Open all bolts at once", "Isolate, drain and depressurise it", "Heat it more", "Nothing"],
+    correctIndex: 1,
+    explanation: "Check for hydrocarbon or H2S too."
+  },
+  {
+    category: "New Courses: Heat Exchanger Basics",
+    question: "Why must the relief device not be blocked?",
+    options: ["It is decoration", "It cools the fluid", "Thermal expansion can build up pressure in trapped liquid", "It paints the pipe"],
+    correctIndex: 2,
+    explanation: "Follow the company and site procedures."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "How does material balance treat the reservoir?",
+    options: ["Like a river", "Like a tank", "Like a mountain", "Like a road"],
+    correctIndex: 1,
+    explanation: "It balances what goes out and what replaces it."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "What replaces the produced fluid?",
+    options: ["Paint", "Nothing", "Air from the office", "Expansion of fluids and rock, and water influx"],
+    correctIndex: 3,
+    explanation: "These are the energy sources."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "Does the method need the exact shape of the reservoir?",
+    options: ["No", "Yes always", "Only the color", "Only the name"],
+    correctIndex: 0,
+    explanation: "It uses average values."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "What does it use as data?",
+    options: ["Crew names", "Rig color", "Average reservoir pressure and production history", "Weather only"],
+    correctIndex: 2,
+    explanation: "Both must match in time."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "What is solution gas drive?",
+    options: ["Water pushes only", "Rock falls", "Gas coming out of the oil pushes the oil", "Wind blows"],
+    correctIndex: 2,
+    explanation: "Pressure falls fast."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "What does a gas cap drive do?",
+    options: ["The gas cap expands and pushes the oil", "It stops flow", "It cools the oil", "It paints the oil"],
+    correctIndex: 0,
+    explanation: "Pressure falls slower."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "What does a water drive do?",
+    options: ["Water leaves", "Water freezes", "Water paints", "Water moves in and supports the pressure"],
+    correctIndex: 3,
+    explanation: "It gives a higher recovery."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "Can more than one drive act together?",
+    options: ["Never", "Yes", "Only in paintings", "Only on Mondays"],
+    correctIndex: 1,
+    explanation: "Often they combine."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "Where does average pressure often come from?",
+    options: ["Build up tests", "Paint tests", "Weather reports", "Crew lists"],
+    correctIndex: 0,
+    explanation: "It is measured at different dates."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "Where do fluid properties come from?",
+    options: ["A menu", "A calendar", "PVT analysis", "A gate sign"],
+    correctIndex: 2,
+    explanation: "Needed at different pressures."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "What can material balance estimate?",
+    options: ["The crew size", "Fluids in place and the drive mechanism", "The rig color", "The pipe price"],
+    correctIndex: 1,
+    explanation: "It is a useful check."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "What can it help predict?",
+    options: ["The lunch menu", "The date", "The paint color", "The pressure for a given production plan"],
+    correctIndex: 3,
+    explanation: "It supports planning."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "Why is an early answer uncertain?",
+    options: ["The gauge is blue", "The crew is new", "There is no reason", "There is little production history yet"],
+    correctIndex: 3,
+    explanation: "More history gives a better answer."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "What is a limit of the method?",
+    options: ["It needs no data", "It uses average pressure only", "It sees every well", "It is always exact"],
+    correctIndex: 1,
+    explanation: "Local differences are not seen."
+  },
+  {
+    category: "New Courses: Material Balance Basics",
+    question: "What should be done with the result?",
+    options: ["Hide it", "Paint it", "Compare with other methods and state the assumptions", "Ignore all data"],
+    correctIndex: 2,
+    explanation: "Show a range and update it."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "Why does a well test report matter?",
+    options: ["It decorates the desk", "It is what remains after the test and supports decisions", "It has no use", "It is a menu"],
+    correctIndex: 1,
+    explanation: "Others use it later."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "Who reads the report?",
+    options: ["Nobody", "Only the painter", "Only the gate guard", "Engineers who were not on site"],
+    correctIndex: 3,
+    explanation: "Write for the person who was not there."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "What should be kept during the job?",
+    options: ["A time log of events and rate changes", "A menu", "A joke book", "Nothing"],
+    correctIndex: 0,
+    explanation: "It is the base of the report."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "When should entries be made?",
+    options: ["From memory at the end", "Never", "On time, as events happen", "Next week"],
+    correctIndex: 2,
+    explanation: "Memory fails."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "What should be recorded at regular intervals?",
+    options: ["Colors", "Names of birds", "Pressures, temperatures and rates", "Lunch times"],
+    correctIndex: 2,
+    explanation: "These are the core data."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "What else should be recorded?",
+    options: ["Separator conditions, meter readings and tank levels", "The weather forecast only", "The crew songs", "Nothing"],
+    correctIndex: 0,
+    explanation: "They support the rate calculations."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "Where should the summary go?",
+    options: ["At the end", "Nowhere", "In the footer", "At the top of the report"],
+    correctIndex: 3,
+    explanation: "Put the answer first."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "What does the operations log show?",
+    options: ["The weather", "What was done step by step with times", "The menu", "The price"],
+    correctIndex: 1,
+    explanation: "It tells the story of the test."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "What should be included about problems?",
+    options: ["What happened, the reasons and recommendations", "Nothing", "Only blame", "A joke"],
+    correctIndex: 0,
+    explanation: "It helps the next test."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "What should be checked about units?",
+    options: ["That they are blue", "That they are hidden", "That they are written and consistent", "That they are random"],
+    correctIndex: 2,
+    explanation: "Wrong units cause big errors."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "What should totals match?",
+    options: ["The paint color", "The logs and the meter readings", "The crew list", "The date only"],
+    correctIndex: 1,
+    explanation: "Check before sending."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "Who should review the report?",
+    options: ["Nobody", "The visitor", "The cook", "A second person"],
+    correctIndex: 3,
+    explanation: "A second pair of eyes finds most errors."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "What should be kept besides the report?",
+    options: ["Nothing", "The coffee cups", "The paint", "The raw data and the calculations"],
+    correctIndex: 3,
+    explanation: "They allow a re-check."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "What helps readers see trends?",
+    options: ["Plots with no labels", "Plots with labelled axes and units", "Random dots", "Blank pages"],
+    correctIndex: 1,
+    explanation: "Tables hold the numbers."
+  },
+  {
+    category: "New Courses: Well Test Reporting Basics",
+    question: "Why keep the same format for every well?",
+    options: ["To use more paper", "To hide data", "So that reports can be compared", "There is no reason"],
+    correctIndex: 2,
+    explanation: "It makes work easier."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "What is a pipeline pig?",
+    options: ["A farm animal", "A device that travels inside a pipeline", "A valve type", "A gauge"],
+    correctIndex: 1,
+    explanation: "It is pushed by the flow."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "What pushes the pig along?",
+    options: ["A rope", "A crew member", "A fan", "The flow of fluid behind it"],
+    correctIndex: 3,
+    explanation: "It fits closely to the wall."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "What can pigs be made of?",
+    options: ["Foam, rubber, polyurethane or metal bodies with discs", "Paper only", "Glass only", "Ice"],
+    correctIndex: 0,
+    explanation: "Different jobs need different pigs."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "Which of these is a use of a pig?",
+    options: ["Painting the sky", "Cooking", "Cleaning the pipe wall", "Counting crew"],
+    correctIndex: 2,
+    explanation: "It removes wax, scale and debris."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "What do inspection pigs look for?",
+    options: ["Colors", "Names", "Dents, metal loss and cracks", "Dates"],
+    correctIndex: 2,
+    explanation: "They check the condition of the pipe."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "Why remove liquids from low points of a gas line?",
+    options: ["To keep the pressure drop low and the flow efficient", "To make noise", "To use more gas", "There is no reason"],
+    correctIndex: 0,
+    explanation: "Liquids block part of the pipe."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "What is a launcher?",
+    options: ["A kind of pump", "A paint tool", "A gauge", "A trap at the start of the line where the pig is loaded"],
+    correctIndex: 3,
+    explanation: "It has a quick-opening door."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "How is the pig sent into the line?",
+    options: ["It is thrown", "Valves are opened so the flow pushes it", "It is carried by hand", "It is lifted by crane"],
+    correctIndex: 1,
+    explanation: "The launcher is pressured up first."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "What is a receiver?",
+    options: ["A trap at the end of the line that catches the pig", "A pump", "A tank cap", "A flag"],
+    correctIndex: 0,
+    explanation: "It is isolated and depressurised before opening."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "What shows that the pig has passed?",
+    options: ["A flag on the roof", "A lamp at home", "A pig signaller", "A clock"],
+    correctIndex: 2,
+    explanation: "It confirms the progress."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "What arrives at the receiver ahead of the pig?",
+    options: ["Only air", "A slug of liquid and debris", "Nothing", "Paint"],
+    correctIndex: 1,
+    explanation: "Be ready for it."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "Why keep wax and debris wet?",
+    options: ["To make it heavier", "To paint it", "To cool the sun", "It can be pyrophoric and catch fire in air"],
+    correctIndex: 3,
+    explanation: "Treat it as hazardous waste."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "What must never be done to a trap?",
+    options: ["Check the gauge", "Vent it", "Close the door", "Open it under pressure"],
+    correctIndex: 3,
+    explanation: "Check the pressure first."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "Where should you stand when opening the door?",
+    options: ["In front of it", "Clear of the door", "On the door", "Under it"],
+    correctIndex: 1,
+    explanation: "Trapped pressure can be dangerous."
+  },
+  {
+    category: "New Courses: Pigging Basics",
+    question: "Who does pigging work?",
+    options: ["Anyone passing", "Visitors", "Trained people following the permit and procedures", "Nobody"],
+    correctIndex: 2,
+    explanation: "Follow the company and site procedures."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "Why is a cased well perforated?",
+    options: ["To paint the casing", "To connect the reservoir to the wellbore", "To cool the well", "To add weight"],
+    correctIndex: 1,
+    explanation: "Casing and cement seal the well."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "What does perforating cut through?",
+    options: ["Only air", "Only paper", "The tank", "Casing and cement"],
+    correctIndex: 3,
+    explanation: "The tunnel also reaches a little into the rock."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "What is a shaped charge?",
+    options: ["A small explosive that makes a narrow jet", "A paint can", "A valve", "A gauge"],
+    correctIndex: 0,
+    explanation: "The jet makes the hole."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "How are charges carried?",
+    options: ["In a bucket", "In a pocket", "On a carrier in a chosen pattern", "In a tank"],
+    correctIndex: 2,
+    explanation: "The carrier is the gun."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "Which line allows exact depth control?",
+    options: ["Rope", "Hose only", "Electric line", "Chain"],
+    correctIndex: 2,
+    explanation: "Depth is matched to a log."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "When is coiled tubing helpful?",
+    options: ["In highly deviated wells", "In tanks", "In offices", "In kitchens"],
+    correctIndex: 0,
+    explanation: "It can push the guns along."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "What is used to place the holes in the right zone?",
+    options: ["A menu", "A map of a city", "A calendar", "A reference log"],
+    correctIndex: 3,
+    explanation: "Depth is matched to the log."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "What is overbalance?",
+    options: ["No pressure", "Well pressure higher than reservoir pressure", "Reservoir pressure higher", "Both zero"],
+    correctIndex: 1,
+    explanation: "The opposite is underbalance."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "What is underbalance?",
+    options: ["Reservoir pressure higher than well pressure", "Well pressure higher", "No fluid", "No casing"],
+    correctIndex: 0,
+    explanation: "Flow helps clean the tunnels."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "What does underbalance usually give?",
+    options: ["Dirty tunnels", "No tunnels", "Cleaner perforations", "Smaller casing"],
+    correctIndex: 2,
+    explanation: "Flow washes the tunnels."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "Who chooses the balance?",
+    options: ["Anyone", "The engineer for each well", "Nobody", "A visitor"],
+    correctIndex: 1,
+    explanation: "It depends on the well."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "Why control radio sources near guns?",
+    options: ["They are loud", "They are heavy", "They are cold", "They can be a risk for the explosives"],
+    correctIndex: 3,
+    explanation: "Follow the procedure."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "Who handles guns and charges?",
+    options: ["Any visitor", "Anyone on shift", "Nobody", "Trained and authorised people only"],
+    correctIndex: 3,
+    explanation: "They carry explosives."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "How is a gun that did not fire treated?",
+    options: ["As safe", "As live", "As empty", "As a toy"],
+    correctIndex: 1,
+    explanation: "It can still fire."
+  },
+  {
+    category: "New Courses: Perforation Basics",
+    question: "What should always be followed?",
+    options: ["A rumor", "A guess", "Company and site procedures", "A song"],
+    correctIndex: 2,
+    explanation: "Safety comes first."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "Why is a well acidized?",
+    options: ["To paint it", "To remove damage and open the flow path", "To cool it", "To weigh it"],
+    correctIndex: 1,
+    explanation: "It is a stimulation."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "What can acid dissolve?",
+    options: ["Steel pipes only", "Nothing", "Water", "Part of the damage or the rock"],
+    correctIndex: 3,
+    explanation: "This opens the path."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "Where does matrix acidizing pump acid?",
+    options: ["Below the pressure that breaks the rock", "Above breaking pressure", "In the sea", "In the tank"],
+    correctIndex: 0,
+    explanation: "The acid flows into the pores."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "What is acid fracturing?",
+    options: ["Pumping water only", "Pumping air", "Pumping acid above the breaking pressure", "Not pumping"],
+    correctIndex: 2,
+    explanation: "It etches the fracture faces."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "Which acid is used mainly in carbonates?",
+    options: ["Mud acid", "Water", "Hydrochloric acid", "Oil"],
+    correctIndex: 2,
+    explanation: "Limestone reacts with it."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "What is mud acid used for?",
+    options: ["Mainly sandstone", "Only limestone", "Only water", "Only paint"],
+    correctIndex: 0,
+    explanation: "It is a mix with hydrofluoric acid."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "Why use organic acids?",
+    options: ["They are cheaper than water", "They are loud", "They are yellow", "They react slower and are gentler on metal"],
+    correctIndex: 3,
+    explanation: "They suit some jobs."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "What do corrosion inhibitors do?",
+    options: ["Make acid stronger", "Protect the tubing from the acid", "Cool the acid", "Color the acid"],
+    correctIndex: 1,
+    explanation: "They are additives."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "What helps choose the right acid?",
+    options: ["Lab tests on the rock and fluids", "A guess", "The weather", "A coin"],
+    correctIndex: 0,
+    explanation: "Tests reduce risk."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "What do diverters do?",
+    options: ["Stop all flow", "Make acid hot", "Help acid reach the less open zones", "Remove the pipe"],
+    correctIndex: 2,
+    explanation: "They spread the treatment."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "What is done after treatment?",
+    options: ["It is closed forever", "The well is flowed back to clean up", "It is painted", "Nothing"],
+    correctIndex: 1,
+    explanation: "Spent acid is handled properly."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "What should you know for every chemical?",
+    options: ["Its color", "Its weight only", "Its age", "Its safety data sheet"],
+    correctIndex: 3,
+    explanation: "It gives hazards and first aid."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "Who should stay clear of pumping lines?",
+    options: ["Nobody", "Only visitors", "Only cats", "Everyone not working on the job"],
+    correctIndex: 3,
+    explanation: "Lines are under pressure."
+  },
+  {
+    category: "New Courses: Acidizing Basics",
+    question: "What should be planned for?",
+    options: ["Parties", "Spills and disposal of returns", "Holidays", "Nothing"],
+    correctIndex: 1,
+    explanation: "Acids are hazardous."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "What does hydraulic fracturing do?",
+    options: ["Paints the rock", "Splits the rock to make a new flow path", "Cools the rock", "Weighs the rock"],
+    correctIndex: 1,
+    explanation: "The fracture is a new path."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "What is pumped to split the rock?",
+    options: ["Air at a low pressure", "Nothing", "Paint", "Fluid at high pressure"],
+    correctIndex: 3,
+    explanation: "The rock opens when the pressure is high enough."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "Why does a fracture increase flow?",
+    options: ["It gives a much larger contact area", "It cools the well", "It adds color", "It closes the well"],
+    correctIndex: 0,
+    explanation: "More area, more flow."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "Where is fracturing often used?",
+    options: ["In offices", "In kitchens", "In tight rocks and to bypass damage", "In parks"],
+    correctIndex: 2,
+    explanation: "Such rocks let fluid pass slowly."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "What is proppant?",
+    options: ["A kind of paint", "A valve", "Sand or similar material that holds the fracture open", "A gauge"],
+    correctIndex: 2,
+    explanation: "It props the fracture."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "Why is proppant needed?",
+    options: ["The rock tries to close when pumping stops", "For color", "For sound", "For weight only"],
+    correctIndex: 0,
+    explanation: "No proppant, no lasting channel."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "What must proppant resist?",
+    options: ["Wind", "Rain", "Cold tea", "The closure stress"],
+    correctIndex: 3,
+    explanation: "It sits under stress."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "What does the pad do?",
+    options: ["Ends the job", "Starts and widens the fracture without proppant", "Cleans the pipe", "Cools the pump"],
+    correctIndex: 1,
+    explanation: "It is pumped first."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "What does the flush do?",
+    options: ["Pushes the last proppant into the fracture", "Stops the pump", "Paints the tank", "Adds oil"],
+    correctIndex: 0,
+    explanation: "It comes at the end."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "What is monitored during the job?",
+    options: ["Crew songs", "The paint", "Pressure, rate and proppant", "The calendar"],
+    correctIndex: 2,
+    explanation: "It is recorded all the time."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "What does a blender do?",
+    options: ["Makes coffee", "Mixes fluid and proppant", "Cools the iron", "Paints the tank"],
+    correctIndex: 1,
+    explanation: "It feeds the pumps."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "Where is the job watched?",
+    options: ["At home", "In the sea", "In a garden", "In the control cabin"],
+    correctIndex: 3,
+    explanation: "Data is recorded there."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "What must treating iron be rated for?",
+    options: ["The color", "The weight of the crew", "The weather", "The job pressure"],
+    correctIndex: 3,
+    explanation: "It carries high pressure."
+  },
+  {
+    category: "New Courses: Hydraulic Fracturing Basics",
+    question: "Who should be away from the treating iron during pumping?",
+    options: ["Nobody", "Everyone not needed", "Only visitors", "Only cats"],
+    correctIndex: 1,
+    explanation: "It is under high pressure."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What does the superposition principle say?",
+    options: ["Solutions cannot be added", "Solutions can be added together", "Only water adds", "Nothing adds"],
+    correctIndex: 1,
+    explanation: "It works for linear equations."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "Why is it useful?",
+    options: ["It paints the plot", "It cools the well", "It makes the well bigger", "It breaks a complex history into simple parts"],
+    correctIndex: 3,
+    explanation: "Each part is simple."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What does a rate change create in the method?",
+    options: ["A new part that starts at that time", "A new well site", "A new unit", "A new road"],
+    correctIndex: 0,
+    explanation: "Its size is the change of rate."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What is the final pressure?",
+    options: ["The first part only", "The last part only", "The sum of all the parts", "Zero"],
+    correctIndex: 2,
+    explanation: "All parts are added."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What is superposition in time?",
+    options: ["Changing the clock", "Pausing the test", "Adding the effect of each rate change", "Painting the time"],
+    correctIndex: 2,
+    explanation: "Each change is a part."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What is a shut in in this method?",
+    options: ["A rate change to zero", "A new rate up", "A new well", "A new gauge"],
+    correctIndex: 0,
+    explanation: "The rate goes to zero."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What is added at shut in?",
+    options: ["The same rate again", "Nothing", "A bigger rate", "The same rate in the opposite direction"],
+    correctIndex: 3,
+    explanation: "The sum gives the buildup."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What does the buildup time function include?",
+    options: ["The weather", "The flowing time before the shut in", "The crew size", "Nothing"],
+    correctIndex: 1,
+    explanation: "It comes from superposition."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What is an image well?",
+    options: ["An imaginary well used to model a boundary", "A well in a picture", "A real well on the rig", "A broken well"],
+    correctIndex: 0,
+    explanation: "It sits on the other side of the fault."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "Where is the image well placed for a sealing fault?",
+    options: ["At the real well", "Very far away", "On the other side at the same distance", "Under the rig"],
+    correctIndex: 2,
+    explanation: "A fault acts like a mirror."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What does the fault effect change in the data?",
+    options: ["The color", "The slope", "The unit", "The name"],
+    correctIndex: 1,
+    explanation: "It shows in the plot."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "Can several wells be handled the same way?",
+    options: ["No never", "Only one", "Only two", "Yes, their effects are added"],
+    correctIndex: 3,
+    explanation: "That is multi well superposition."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "What must the equations be?",
+    options: ["Colorful", "Loud", "Circular", "Linear"],
+    correctIndex: 3,
+    explanation: "Strong changes can break this."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "Why is good rate data important?",
+    options: ["It makes a nicer cover", "Wrong rates give wrong results", "It is cheaper", "It is not important"],
+    correctIndex: 1,
+    explanation: "Check the flow history."
+  },
+  {
+    category: "New Courses: Superposition Principle Basics",
+    question: "Who checks the software input?",
+    options: ["Nobody", "The cat", "The engineer", "The printer"],
+    correctIndex: 2,
+    explanation: "Software only does the sums."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "Why is a well built in sections?",
+    options: ["To look nice", "To protect the formations it passes and control pressures", "To save paint", "To make noise"],
+    correctIndex: 1,
+    explanation: "Each section is cased and cemented."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What shape does a cased well have?",
+    options: ["A square", "A circle only", "A star", "A telescope shape"],
+    correctIndex: 3,
+    explanation: "Each section is smaller."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What is the conductor?",
+    options: ["The first and largest string", "The last string", "A gauge", "A valve"],
+    correctIndex: 0,
+    explanation: "It supports the top of the well."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What does surface casing protect?",
+    options: ["The sea", "The sky", "Shallow fresh water", "The rig floor"],
+    correctIndex: 2,
+    explanation: "It also holds the wellhead."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What does intermediate casing do?",
+    options: ["Paints the well", "Stops the rig", "Isolates difficult zones", "Cools the oil"],
+    correctIndex: 2,
+    explanation: "Weak or high pressure zones need it."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What does production casing do?",
+    options: ["Runs through the reservoir and carries the tubing", "Stays on the surface", "Is a tank", "Is a gauge"],
+    correctIndex: 0,
+    explanation: "It is the main string."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What is a liner?",
+    options: ["A tank liner", "A paint", "A cable", "A casing string hung from the one above"],
+    correctIndex: 3,
+    explanation: "It does not reach the surface."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What does cement do behind casing?",
+    options: ["Colors it", "Holds and seals the casing", "Heats it", "Weighs it only"],
+    correctIndex: 1,
+    explanation: "It is a barrier."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "How is cement often checked?",
+    options: ["With a cement bond log", "With a ruler", "With a clock", "With a menu"],
+    correctIndex: 0,
+    explanation: "It shows the bond."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What can poor cement cause?",
+    options: ["Nicer color", "Faster rigs", "Pressure between casings later", "Nothing"],
+    correctIndex: 2,
+    explanation: "Zones are not sealed."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What is the burst load?",
+    options: ["Pressure from outside", "Pressure from inside", "Wind", "Weight of the crew"],
+    correctIndex: 1,
+    explanation: "Casing must resist it."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What is the collapse load?",
+    options: ["Pressure from inside", "Heat", "Light", "Pressure from outside"],
+    correctIndex: 3,
+    explanation: "Casing must resist it."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What affects the choice of steel?",
+    options: ["The paint", "The time", "The crew color", "Fluids such as H2S and CO2"],
+    correctIndex: 3,
+    explanation: "Sour service needs suitable steel."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What is the A annulus?",
+    options: ["The tank", "The space between tubing and casing", "The sea", "The road"],
+    correctIndex: 1,
+    explanation: "The next outward is B."
+  },
+  {
+    category: "New Courses: Casing and Well Construction Basics",
+    question: "What should you do when annulus pressure is unexpected?",
+    options: ["Ignore it", "Paint it", "Report it and follow procedures", "Wait a year"],
+    correctIndex: 2,
+    explanation: "It is a warning sign."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What is a completion?",
+    options: ["The drilling rig", "Everything installed to produce the well", "A tank", "A road"],
+    correctIndex: 1,
+    explanation: "It is run after drilling."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What does the tubing do?",
+    options: ["Stores paint", "Holds the rig", "Cools the oil", "Carries the fluid up the well"],
+    correctIndex: 3,
+    explanation: "It is the main flow path."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What can a tailpipe hold?",
+    options: ["A cat", "A tent", "Gauges or other tools", "Food"],
+    correctIndex: 2,
+    explanation: "It sits below the packer."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "Why is an expansion joint used?",
+    options: ["For color", "For sound", "To allow tubing movement", "For weight"],
+    correctIndex: 2,
+    explanation: "The tubing can change length."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What does the subsurface safety valve do?",
+    options: ["Closes the tubing if something goes wrong", "Opens all valves", "Paints the tubing", "Stops the sun"],
+    correctIndex: 0,
+    explanation: "It protects the surface."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What holds the safety valve open?",
+    options: ["A spring only", "Nothing", "Wind", "Hydraulic pressure in the control line"],
+    correctIndex: 3,
+    explanation: "Losing the pressure closes it."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What does fail safe mean?",
+    options: ["It never closes", "The valve closes if pressure is lost", "It breaks", "It is red"],
+    correctIndex: 1,
+    explanation: "It goes to the safe position."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What is a landing nipple for?",
+    options: ["Setting plugs or gauges at a known depth", "Eating", "Painting", "Weighing"],
+    correctIndex: 0,
+    explanation: "It is a profile in the tubing."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What does a sliding sleeve do?",
+    options: ["Plays music", "Cleans the rig", "Opens or closes a flow path", "Holds food"],
+    correctIndex: 2,
+    explanation: "It is operated by a tool."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What do gas lift mandrels carry?",
+    options: ["Paint", "Gas lift valves", "Coffee", "Flags"],
+    correctIndex: 1,
+    explanation: "They help lift the fluid."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What do sand screens do?",
+    options: ["Hold back light", "Make noise", "Cool the oil", "Hold back sand"],
+    correctIndex: 3,
+    explanation: "They suit weak formations."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What does the tubing hanger do?",
+    options: ["Holds the crew", "Paints the tree", "Stores oil", "Supports the tubing in the wellhead"],
+    correctIndex: 3,
+    explanation: "It is at the top."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "Which parts form downhole barriers?",
+    options: ["Paint, chairs and tables", "Packer, tubing and safety valve", "Only the sign", "Nothing"],
+    correctIndex: 1,
+    explanation: "They are tested."
+  },
+  {
+    category: "New Courses: Completion Components Basics",
+    question: "What should be done with a failed barrier?",
+    options: ["Ignore it", "Hide it", "Report it and follow the procedure", "Wait a year"],
+    correctIndex: 2,
+    explanation: "Follow company and site procedures."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What is the first step in troubleshooting?",
+    options: ["Change everything", "Check the readings and compare with normal", "Turn the unit off at once", "Paint it"],
+    correctIndex: 1,
+    explanation: "Look before you change."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "How many changes at a time?",
+    options: ["All of them", "Ten", "None", "One"],
+    correctIndex: 3,
+    explanation: "You can then see the effect."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What should be written down?",
+    options: ["What you saw and what you did", "A poem", "Nothing", "A menu"],
+    correctIndex: 0,
+    explanation: "It helps the next shift."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What is liquid carryover?",
+    options: ["Gas leaving with liquid", "No flow", "Liquid leaving with the gas", "Cold oil"],
+    correctIndex: 2,
+    explanation: "It is seen in the gas line."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What can cause liquid carryover?",
+    options: ["A new paint", "A low sun", "High level or rate above capacity", "A flag"],
+    correctIndex: 2,
+    explanation: "Also a dirty mist extractor."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What does the mist extractor do?",
+    options: ["Catches small liquid droplets in the gas", "Makes mist", "Cools gas", "Heats oil"],
+    correctIndex: 0,
+    explanation: "If it is dirty it works badly."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What is gas carryunder?",
+    options: ["Liquid with gas", "No gas", "Paint", "Gas leaving with the liquid"],
+    correctIndex: 3,
+    explanation: "It is seen in the liquid line."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What can cause gas carryunder?",
+    options: ["A high sun", "Low level or short residence time", "A new sign", "A red pen"],
+    correctIndex: 1,
+    explanation: "The gas has no time to leave."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What is a vortex at the outlet?",
+    options: ["A swirl that can pull gas into the liquid", "A tank", "A flag", "A pump"],
+    correctIndex: 0,
+    explanation: "It is a low level problem."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What does a sticking level controller give?",
+    options: ["Stable level", "No pressure", "Unstable level", "Nothing"],
+    correctIndex: 2,
+    explanation: "It needs checking."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What does a dump valve that does not seal cause?",
+    options: ["More paint", "Losses and noise", "Cooling", "Nothing"],
+    correctIndex: 1,
+    explanation: "Check the valve."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "Why compare instruments?",
+    options: ["For fun", "For color", "For noise", "A wrong reading can fool you"],
+    correctIndex: 3,
+    explanation: "Plugged sight glasses give false readings."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What can reduce foam?",
+    options: ["More paint", "Louder music", "Nothing", "Lower rates or chemicals as the procedure says"],
+    correctIndex: 3,
+    explanation: "Follow the procedure."
+  },
+  {
+    category: "New Courses: Separator Troubleshooting Basics",
+    question: "What collects at the bottom of the separator?",
+    options: ["Light", "Sand", "Paint", "Air"],
+    correctIndex: 1,
+    explanation: "It can block the outlets."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "What is hydrogen?",
+    options: ["A heavy metal", "The lightest element", "A liquid rock", "A paint"],
+    correctIndex: 1,
+    explanation: "It is first in the periodic table."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "What does hydrogen give when used as a fuel?",
+    options: ["Oil", "Paint", "Smoke only", "Water at the point of use"],
+    correctIndex: 3,
+    explanation: "It gives no carbon dioxide there."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "Why do we need to make hydrogen?",
+    options: ["It is not found free in large amounts", "It is too cheap", "It is a rock", "It is blue"],
+    correctIndex: 0,
+    explanation: "It must be produced."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "What do the colors describe?",
+    options: ["The color of the gas", "The weather", "The source and the process", "The day"],
+    correctIndex: 2,
+    explanation: "They are labels."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "What is the real color of hydrogen?",
+    options: ["Green", "Blue", "Colorless", "Red"],
+    correctIndex: 2,
+    explanation: "The names are labels only."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "Is the color system an official standard?",
+    options: ["No", "Yes in every country", "Only on Monday", "Always"],
+    correctIndex: 0,
+    explanation: "Always ask what process is meant."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "How is grey hydrogen made?",
+    options: ["From water and wind", "From a tree", "From paint", "From natural gas by steam reforming, releasing CO2"],
+    correctIndex: 3,
+    explanation: "It is the common route today."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "What does blue hydrogen add to the grey route?",
+    options: ["More paint", "Capture of most of the CO2", "Less gas", "Nothing"],
+    correctIndex: 1,
+    explanation: "Storage must be reliable."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "What are black and brown hydrogen made from?",
+    options: ["Coal", "Water only", "Wind", "Sand"],
+    correctIndex: 0,
+    explanation: "They carry high emissions."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "How is green hydrogen made?",
+    options: ["From coal", "From oil", "By electrolysis of water using renewable electricity", "From sand"],
+    correctIndex: 2,
+    explanation: "It needs a lot of electricity."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "What power does pink hydrogen use?",
+    options: ["Coal", "Nuclear", "Paint", "Wind only"],
+    correctIndex: 1,
+    explanation: "It is still electrolysis."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "What does turquoise hydrogen produce besides hydrogen?",
+    options: ["Carbon dioxide only", "Oil", "Water only", "Solid carbon"],
+    correctIndex: 3,
+    explanation: "Methane is split."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "What is white hydrogen?",
+    options: ["Hydrogen in paint", "A laboratory gas", "A new tank", "Natural hydrogen found underground"],
+    correctIndex: 3,
+    explanation: "It is still being studied."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "Where is hydrogen used today?",
+    options: ["Only in games", "Refining and making fertilizer", "Only in paint", "Nowhere"],
+    correctIndex: 1,
+    explanation: "New uses are coming."
+  },
+  {
+    category: "New Courses: Hydrogen Colors Basics",
+    question: "Which industry skills apply to hydrogen?",
+    options: ["Painting", "Cooking", "Gas handling, storage and pipelines", "Singing"],
+    correctIndex: 2,
+    explanation: "The skills carry over."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "Why is gas dried?",
+    options: ["For color", "To avoid hydrates, corrosion and flow problems", "For sound", "For weight"],
+    correctIndex: 1,
+    explanation: "Water causes trouble."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "What can water in gas form at low temperature?",
+    options: ["Paint", "Sand", "Glass", "Hydrates"],
+    correctIndex: 3,
+    explanation: "They can block lines."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "What is glycol?",
+    options: ["A liquid that absorbs water well", "A gas", "A rock", "A pipe"],
+    correctIndex: 0,
+    explanation: "It dries the gas."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "Where does the gas meet the glycol?",
+    options: ["In the tank", "In the office", "In the contactor tower", "In the sea"],
+    correctIndex: 2,
+    explanation: "Gas goes up, glycol comes down."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "What is rich glycol?",
+    options: ["Dry glycol", "Paint", "Glycol that has absorbed water", "Oil"],
+    correctIndex: 2,
+    explanation: "It goes to regeneration."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "What is lean glycol?",
+    options: ["Dry glycol going back to the tower", "Wet glycol", "Gas", "Water"],
+    correctIndex: 0,
+    explanation: "It has had the water removed."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "What does the reboiler do?",
+    options: ["Cools the glycol", "Pumps the gas", "Stores the water", "Heats the rich glycol to boil off the water"],
+    correctIndex: 3,
+    explanation: "Water leaves as steam."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "What does the flash tank remove?",
+    options: ["Sand", "Dissolved hydrocarbon gas", "Paint", "Heat"],
+    correctIndex: 1,
+    explanation: "It is before the reboiler."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "Why use a heat exchanger in the unit?",
+    options: ["To save heat between hot and cold glycol", "To add color", "To cool the gas only", "To weigh the glycol"],
+    correctIndex: 0,
+    explanation: "It saves fuel."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "Why limit the reboiler temperature?",
+    options: ["To save paint", "To make noise", "Too much heat breaks down the glycol", "No reason"],
+    correctIndex: 2,
+    explanation: "Keep within the limit."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "What does hot gas at the contactor do?",
+    options: ["Carries less water", "Carries more water", "Stops flow", "Cools the unit"],
+    correctIndex: 1,
+    explanation: "Watch the temperature."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "What can cause carryover into the tower?",
+    options: ["Paint", "A flag", "A radio", "Foaming"],
+    correctIndex: 3,
+    explanation: "Check the unit."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "What keeps the glycol clean?",
+    options: ["Paint", "Sand", "Salt", "Filters"],
+    correctIndex: 3,
+    explanation: "Clean glycol dries better."
+  },
+  {
+    category: "New Courses: Glycol Dehydration Basics",
+    question: "Why avoid contact with the reboiler?",
+    options: ["It is blue", "It is hot", "It is loud", "It is cold"],
+    correctIndex: 1,
+    explanation: "Use protection."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "What does gas lift do?",
+    options: ["Makes it heavier", "Makes the fluid column lighter", "Stops the flow", "Colors the oil"],
+    correctIndex: 1,
+    explanation: "Less pressure on the reservoir."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "Where is the gas injected?",
+    options: ["Into the sky", "Into the tank", "Into the pipe cap", "Into the annulus"],
+    correctIndex: 3,
+    explanation: "It enters the tubing through a valve."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "Is gas lift an artificial lift method?",
+    options: ["Yes", "No", "Only at sea", "Only on Monday"],
+    correctIndex: 0,
+    explanation: "It has no moving parts in the well."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "What holds the gas lift valves?",
+    options: ["Tanks", "Pumps", "Gas lift mandrels", "Flags"],
+    correctIndex: 2,
+    explanation: "They are in the tubing."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "What can be the gas source?",
+    options: ["A tree", "A rock", "A compressor or a high pressure well", "A boat"],
+    correctIndex: 2,
+    explanation: "The gas is reused."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "How are valves run and pulled?",
+    options: ["By wireline", "By hand only", "By paint", "By radio"],
+    correctIndex: 0,
+    explanation: "Mandrels allow it."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "What do the upper valves help with?",
+    options: ["Painting", "Cooling", "Weighing", "Unloading the well when starting"],
+    correctIndex: 3,
+    explanation: "They close later."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "Which valve works in normal operation?",
+    options: ["The first valve only", "The operating valve", "No valve", "The paint valve"],
+    correctIndex: 1,
+    explanation: "Gas goes down to it."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "What is continuous gas lift?",
+    options: ["Steady gas injection all the time", "Gas in bursts", "No gas", "Water only"],
+    correctIndex: 0,
+    explanation: "It suits wells with good flow."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "What is intermittent gas lift?",
+    options: ["Steady gas", "No gas", "Gas in bursts to lift a slug of liquid", "Water only"],
+    correctIndex: 2,
+    explanation: "It suits low rate wells."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "Who chooses the type?",
+    options: ["A visitor", "The engineer from the well data", "A coin", "Nobody"],
+    correctIndex: 1,
+    explanation: "Based on the well."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "What happens with too much gas?",
+    options: ["Always more oil", "Nothing", "The well freezes", "More friction and a lower oil rate can result"],
+    correctIndex: 3,
+    explanation: "There is a best rate."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "Why keep the gas dry?",
+    options: ["For color", "For sound", "For weight", "To avoid hydrates in the line"],
+    correctIndex: 3,
+    explanation: "Water causes hydrates."
+  },
+  {
+    category: "New Courses: Gas Lift Basics",
+    question: "What should be watched for unstable flow?",
+    options: ["The paint", "Injection and tubing pressure", "The date", "The crew songs"],
+    correctIndex: 1,
+    explanation: "Pressure swings show trouble."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "What does a choke do?",
+    options: ["Adds color", "Limits the flow rate", "Stops all time", "Cools the oil"],
+    correctIndex: 1,
+    explanation: "It is a restriction."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "What does a choke do to the pressure?",
+    options: ["Raises it everywhere", "Removes it", "Paints it", "Drops it for the equipment downstream"],
+    correctIndex: 3,
+    explanation: "Upstream pressure stays higher."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "What is a fixed choke?",
+    options: ["A choke with one opening size", "A choke with no hole", "A tank", "A gauge"],
+    correctIndex: 0,
+    explanation: "The bean has a fixed hole."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "How is the size of a fixed choke changed?",
+    options: ["By painting", "By sound", "By changing the bean", "By waiting"],
+    correctIndex: 2,
+    explanation: "It is done by hand."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "What is a strength of a fixed choke?",
+    options: ["It flies", "It sings", "Simple and strong design", "It is soft"],
+    correctIndex: 2,
+    explanation: "But it is not adjustable."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "What is an adjustable choke?",
+    options: ["A choke whose size changes while flowing", "A choke that stays shut", "A tank", "A flag"],
+    correctIndex: 0,
+    explanation: "A hand wheel or actuator moves it."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "What shows the opening of an adjustable choke?",
+    options: ["A flag", "A song", "A color", "An indicator"],
+    correctIndex: 3,
+    explanation: "It is read at the choke."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "When is an adjustable choke useful?",
+    options: ["Never", "When fine control is needed", "Only at night", "Only in offices"],
+    correctIndex: 1,
+    explanation: "Rate can be changed live."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "What wears chokes?",
+    options: ["High velocity and sand", "Paint", "Light", "Cold tea"],
+    correctIndex: 0,
+    explanation: "The opening changes."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "Which material resists wear well?",
+    options: ["Paper", "Foam", "Tungsten carbide", "Rubber band"],
+    correctIndex: 2,
+    explanation: "It is very hard."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "What can a worn choke cause?",
+    options: ["Better color", "Wrong flow readings and leaks", "Nothing", "More paint"],
+    correctIndex: 1,
+    explanation: "Replace worn parts."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "When should you open a choke for work?",
+    options: ["Under pressure", "During flow", "At any time", "Only after isolating and depressurising"],
+    correctIndex: 3,
+    explanation: "Follow the procedure."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "Where do you stand when changing a bean?",
+    options: ["Right in front", "On top", "Anywhere", "Clear of the line"],
+    correctIndex: 3,
+    explanation: "The line is high pressure."
+  },
+  {
+    category: "New Courses: Choke Types Basics",
+    question: "What can noise and vibration mean?",
+    options: ["A party", "Wear or a loose part", "Good luck", "Nothing"],
+    correctIndex: 1,
+    explanation: "Report and check."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What does nodal analysis study?",
+    options: ["Only the tank", "The well as a system from reservoir to separator", "Only the sky", "Only the paint"],
+    correctIndex: 1,
+    explanation: "Each part causes a pressure drop."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What is a node?",
+    options: ["A tank", "A pump", "A flag", "A chosen point in the system"],
+    correctIndex: 3,
+    explanation: "For example the bottom of the well."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What must be equal at the node?",
+    options: ["The pressure from inflow and outflow sides", "The colors", "The names", "The dates"],
+    correctIndex: 0,
+    explanation: "They meet at the operating point."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What is the operating point?",
+    options: ["The start of the curve", "The paint", "Where the inflow and outflow curves meet", "The end of the pipe"],
+    correctIndex: 2,
+    explanation: "It gives a rate and a pressure."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What does the inflow curve show?",
+    options: ["What the tubing costs", "The weather", "What the reservoir can deliver", "The crew list"],
+    correctIndex: 2,
+    explanation: "It is the IPR."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What happens with lower bottom hole pressure?",
+    options: ["The rate is higher", "The rate is lower", "Nothing", "The well stops"],
+    correctIndex: 0,
+    explanation: "The reservoir delivers more."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What does the outflow curve show?",
+    options: ["The reservoir size", "The pressure needed to lift and flow the fluid", "The paint", "The date"],
+    correctIndex: 1,
+    explanation: "More rate needs more pressure."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "Why does a higher rate need more pressure?",
+    options: ["Friction increases", "Colors change", "Paint dries", "Light moves"],
+    correctIndex: 0,
+    explanation: "The fluid moves faster."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What can tubing size change?",
+    options: ["The color", "The weather", "The friction and the outflow curve", "The date"],
+    correctIndex: 2,
+    explanation: "Too big can load up."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What if the curves do not cross?",
+    options: ["The well flows more", "The well cannot flow by itself", "Nothing", "A new tank"],
+    correctIndex: 1,
+    explanation: "Artificial lift may be needed."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What can nodal analysis compare?",
+    options: ["Cars", "Colors", "Songs", "Tubing size, choke size, stimulation and lift"],
+    correctIndex: 3,
+    explanation: "It tests options on a chart."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "Where can the IPR be found?",
+    options: ["From a menu", "From well tests", "From a map of a city", "From a flag"],
+    correctIndex: 1,
+    explanation: "Test data is important."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What should be compared before deciding?",
+    options: ["The paint colors", "The dates", "The gain and the cost", "The songs"],
+    correctIndex: 2,
+    explanation: "Choose the best option."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "What is the first step in equipment selection?",
+    options: ["Paint the unit", "Collect information about the well and site", "Choose a color", "Order lunch"],
+    correctIndex: 1,
+    explanation: "Information drives the choice."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "Who provides the well program?",
+    options: ["The weather", "The tank", "A rumor", "The client"],
+    correctIndex: 3,
+    explanation: "It lists the expected parameters."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "Why visit the wellsite or rig?",
+    options: ["To check space and connections", "To take photos only", "To change the well", "No reason"],
+    correctIndex: 0,
+    explanation: "The layout must fit."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "What is the key pressure value for selection?",
+    options: ["The lowest pressure", "The date", "The maximum expected wellhead pressure", "The paint color"],
+    correctIndex: 2,
+    explanation: "Rate equipment above it."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "What can the gas rate be estimated from?",
+    options: ["The color of the oil", "The tank name", "Oil rate and the gas oil ratio", "The date"],
+    correctIndex: 2,
+    explanation: "Multiply the rate by the ratio."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "What does bottom hole pressure estimate use?",
+    options: ["Fluid weight and depth", "Wind speed", "Pipe color", "Crew size"],
+    correctIndex: 0,
+    explanation: "It is a simple calculation."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "Why check for H2S?",
+    options: ["It changes the paint", "It is not important", "It is a color", "It changes which equipment is safe to use"],
+    correctIndex: 3,
+    explanation: "Sour fluid needs special care."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "How should the pressure rating compare with the maximum expected pressure?",
+    options: ["Lower", "Higher, with a safety margin", "Exactly the same with no margin", "It does not matter"],
+    correctIndex: 1,
+    explanation: "Follow the company standard."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "What sets the limit of a flow line?",
+    options: ["The weakest item in it", "The longest hose", "The color", "The newest valve"],
+    correctIndex: 0,
+    explanation: "All items need the same rating."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "What must equipment have before use?",
+    options: ["A new coat of paint", "A name tag", "A valid test certificate", "A flag"],
+    correctIndex: 2,
+    explanation: "No certificate, no use."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "Which tank takes less deck space?",
+    options: ["The gauge tank", "The surge tank", "Neither", "A swimming pool"],
+    correctIndex: 1,
+    explanation: "Space is often limited."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "Which tank is not used with H2S fluid?",
+    options: ["The surge tank", "Both", "Neither", "The gauge tank"],
+    correctIndex: 3,
+    explanation: "Follow the procedure."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "What do crossovers fix?",
+    options: ["Paint problems", "Weather", "Rig names", "Connections that do not match"],
+    correctIndex: 3,
+    explanation: "Bring them in advance."
+  },
+  {
+    category: "New Courses: Well Test Equipment Selection Basics",
+    question: "What should be checked for the controls?",
+    options: ["The tank color", "The air or power supply", "The flag", "The radio song"],
+    correctIndex: 1,
+    explanation: "Instruments need a supply."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What does an environmentally friendly test aim for?",
+    options: ["More smoke", "Less emissions, waste and flow time", "More noise", "More spills"],
+    correctIndex: 1,
+    explanation: "Clean and safe."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What does flaring produce?",
+    options: ["Fresh water", "Sand", "Paint", "Smoke and emissions"],
+    correctIndex: 3,
+    explanation: "Reduce it where possible."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What helps to avoid extra flow?",
+    options: ["Clear test objectives", "No plan", "A longer test", "More paint"],
+    correctIndex: 0,
+    explanation: "Collect only needed data."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "When can the flow stop?",
+    options: ["Never", "At random", "When the objective is met", "When it rains"],
+    correctIndex: 2,
+    explanation: "Real time data helps."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What do wireless sensors reduce?",
+    options: ["Data", "Safety", "Cables and people near the equipment", "Accuracy"],
+    correctIndex: 2,
+    explanation: "They also speed up setup."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What does remote monitoring allow?",
+    options: ["Decisions on the spot by engineers", "Delays", "Mistakes", "Less data"],
+    correctIndex: 0,
+    explanation: "Data is seen live."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What do accurate separator measurements avoid?",
+    options: ["Good results", "Safety checks", "Reports", "Repeat tests"],
+    correctIndex: 3,
+    explanation: "Control level and pressure."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What can store liquids during a test?",
+    options: ["Paper bags", "Surge tanks", "Wind", "Light"],
+    correctIndex: 1,
+    explanation: "Do not burn what can be stored."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What should happen to stored oil?",
+    options: ["It goes to an approved route", "It is poured on the ground", "It is forgotten", "It is painted"],
+    correctIndex: 0,
+    explanation: "Follow the company procedure."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What helps to avoid spills?",
+    options: ["Open valves", "No checks", "Drip trays and checked hoses", "Loose fittings"],
+    correctIndex: 2,
+    explanation: "Prevent leaks."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What makes a burner cleaner?",
+    options: ["Less air", "No ignition", "A smaller tank", "Good mixing of fluid and air"],
+    correctIndex: 3,
+    explanation: "Less black smoke."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What should the burner be matched to?",
+    options: ["The paint", "The date", "The flag", "The flow rate and air supply"],
+    correctIndex: 3,
+    explanation: "Wrong match gives smoke."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "What should be watched while burning?",
+    options: ["The radio", "Wind and heat", "The menu", "The calendar"],
+    correctIndex: 1,
+    explanation: "Keep the area clear."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What is a rigless well test?",
+    options: ["A test with two rigs", "A test done without a rig on location", "A paint test", "A tank test"],
+    correctIndex: 1,
+    explanation: "The surface equipment is rigged up by itself."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "On which wells is it mostly used?",
+    options: ["Unborn wells", "Empty fields", "Imaginary wells", "Producing or completed wells"],
+    correctIndex: 3,
+    explanation: "The well is already ready to flow."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What can the rig do instead?",
+    options: ["Work on another job", "Be painted", "Fly", "Go to sleep"],
+    correctIndex: 0,
+    explanation: "Time is saved."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "Why can rigless testing cost less?",
+    options: ["It uses magic", "Oil is free", "A rig is expensive to keep on location", "Nothing costs money"],
+    correctIndex: 2,
+    explanation: "Rig rate is a large cost."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "How can risk be lower?",
+    options: ["More noise", "More tools", "Fewer people on board", "More smoke"],
+    correctIndex: 2,
+    explanation: "Less exposure."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What is a possible extra benefit?",
+    options: ["Other work can continue at the same time", "No data", "No plan", "No safety"],
+    correctIndex: 0,
+    explanation: "If the plan allows it."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What must be checked about space?",
+    options: ["The paint", "The menu", "The color", "Deck or site space for the equipment"],
+    correctIndex: 3,
+    explanation: "Space can be limited."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What must be planned for lifting?",
+    options: ["A new color", "Use of the available cranes", "A song", "A holiday"],
+    correctIndex: 1,
+    explanation: "Plan it in advance."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What route is planned for the fluids?",
+    options: ["A burner or disposal route", "Throw them away", "No route", "A hole"],
+    correctIndex: 0,
+    explanation: "Follow the company procedure."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What utilities must be planned?",
+    options: ["Music", "Paint", "Power, air and communication", "Games"],
+    correctIndex: 2,
+    explanation: "The controls need them."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What should be written for the new set up?",
+    options: ["A poem", "An emergency plan", "A joke", "A menu"],
+    correctIndex: 1,
+    explanation: "Everyone must know it."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What do simultaneous operations need?",
+    options: ["No talk", "Guesses", "Luck", "Agreed rules with all parties"],
+    correctIndex: 3,
+    explanation: "Clear control prevents accidents."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "What should be compared with a rig test?",
+    options: ["Colors", "Cost, time and risk", "Songs", "Dates"],
+    correctIndex: 1,
+    explanation: "Decide from facts."
+  },
+  {
+    category: "New Courses: Rigless Well Testing Basics",
+    question: "Who must approve the choice?",
+    options: ["Nobody", "A rumor", "The company or client as per procedure", "A friend"],
+    correctIndex: 2,
+    explanation: "Get approval first."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What does a Barton recorder record?",
+    options: ["Songs", "Differential and static pressure over time", "Paint", "Rain"],
+    correctIndex: 1,
+    explanation: "It supports gas flow calculation."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What creates the differential pressure?",
+    options: ["A flag", "A radio", "The weather", "The orifice plate"],
+    correctIndex: 3,
+    explanation: "Gas flow creates the difference."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What does the static pen show?",
+    options: ["The line pressure", "The time", "The color", "The wind"],
+    correctIndex: 0,
+    explanation: "It is the second pen."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What turns the chart?",
+    options: ["A hand only", "Wind", "A clock", "A bird"],
+    correctIndex: 2,
+    explanation: "It runs at a set speed."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What shape is the chart?",
+    options: ["Square", "Triangle", "Circular", "Star"],
+    correctIndex: 2,
+    explanation: "It turns with time."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What is the chart used for?",
+    options: ["To calculate gas flow", "To paint", "To cook", "To sing"],
+    correctIndex: 0,
+    explanation: "With plate size and other data."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What should be checked about the chart scale?",
+    options: ["The paint", "The smell", "The color", "Whether it is square root or linear"],
+    correctIndex: 3,
+    explanation: "Use the correct reading method."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "How is the reading time found?",
+    options: ["By guessing", "From the time lines on the chart", "From the weather", "From the wind"],
+    correctIndex: 1,
+    explanation: "Mark the start time."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What should be written on the chart?",
+    options: ["Ranges, date and time", "A joke", "A menu", "A song"],
+    correctIndex: 0,
+    explanation: "So the chart can be used later."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What should be fitted for the expected pressures?",
+    options: ["A random range", "No range", "The correct range", "A color"],
+    correctIndex: 2,
+    explanation: "Wrong range gives bad data."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What should be checked with the pressure equalised?",
+    options: ["The paint", "The zero", "The flag", "The date"],
+    correctIndex: 1,
+    explanation: "Zero first."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What should the pens do?",
+    options: ["Press hard", "Stay dry", "Fall off", "Have ink and touch the chart lightly"],
+    correctIndex: 3,
+    explanation: "A clear line is needed."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What can ruin the reading in the sensing lines?",
+    options: ["Light", "Paint", "Music", "Liquid or leaks"],
+    correctIndex: 3,
+    explanation: "Keep them clean."
+  },
+  {
+    category: "New Courses: Barton Recorder Basics",
+    question: "What must be done before working on the lines?",
+    options: ["Nothing", "Isolate and bleed", "Open all valves", "Run"],
+    correctIndex: 1,
+    explanation: "Follow the valve order."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "Where does the surface test tree sit?",
+    options: ["At the bottom of the sea", "At the top of the test string", "Inside the tank", "Under the burner"],
+    correctIndex: 1,
+    explanation: "It is the control point at the surface."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "What is one job of the tree?",
+    options: ["To make coffee", "To store sand", "To paint pipes", "To control flow and pressure at the surface"],
+    correctIndex: 3,
+    explanation: "It also lets the crew close the well."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "Which valve is the main shut off?",
+    options: ["The master valve", "The swab valve", "The kill wing valve", "The drain"],
+    correctIndex: 0,
+    explanation: "It closes the well."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "What is the swab valve used for?",
+    options: ["To pump the tank", "To heat the oil", "To let tools pass through the top of the tree", "To clean the deck"],
+    correctIndex: 2,
+    explanation: "It is at the top."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "Where does the flow wing valve send fluid?",
+    options: ["To the sky", "To the kitchen", "To the flow line", "Back to the well"],
+    correctIndex: 2,
+    explanation: "The flow line carries it to the equipment."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "What does the kill wing valve allow?",
+    options: ["Pumping fluid into the well", "Taking photos", "Storing gas", "Cooling the crew"],
+    correctIndex: 0,
+    explanation: "It is used to kill or treat the well."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "Why add a second master valve?",
+    options: ["For decoration", "To make it lighter", "To save fluid", "As extra protection"],
+    correctIndex: 3,
+    explanation: "A spare barrier is useful."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "What does a swivel do?",
+    options: ["Cools the fluid", "Lets the pipe turn without turning the whole tree", "Measures gas", "Stores oil"],
+    correctIndex: 1,
+    explanation: "It helps handling."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "What is a lifting sub for?",
+    options: ["Letting the rig elevators raise and lower the tree", "Making noise", "Painting", "Heating"],
+    correctIndex: 0,
+    explanation: "It is a handling part."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "What is a stiff joint?",
+    options: ["A thin hose", "A paper tube", "A thick walled joint that adds support", "A tank"],
+    correctIndex: 2,
+    explanation: "It gives stability."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "What does a hydraulic actuator use?",
+    options: ["Wind", "Fluid pressure to move a valve", "Magnets only", "Sunlight"],
+    correctIndex: 1,
+    explanation: "It can be controlled remotely."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "What does a fail safe valve do if control pressure is lost?",
+    options: ["It opens fully", "It explodes", "Nothing", "It closes"],
+    correctIndex: 3,
+    explanation: "This protects the well."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "Why use remote control?",
+    options: ["To avoid reports", "To save paint", "To slow the flow", "To shut in from a safe place"],
+    correctIndex: 3,
+    explanation: "Keep people away from risk."
+  },
+  {
+    category: "New Courses: Surface Test Tree Components Basics",
+    question: "What should be done before using the tree?",
+    options: ["Paint it", "Pressure test it and check certificates", "Skip checks", "Guess the rating"],
+    correctIndex: 1,
+    explanation: "Keep the records."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "What does a surface safety valve do?",
+    options: ["Measures gas", "Closes the well quickly from a distance", "Stores oil", "Heats fluid"],
+    correctIndex: 1,
+    explanation: "It is part of well control."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "Where is it placed?",
+    options: ["In the kitchen", "On the roof", "Inside the tank", "On the wellhead or the test tree"],
+    correctIndex: 3,
+    explanation: "It protects the whole line."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "How is it different from a downhole safety valve?",
+    options: ["It is at the surface, not inside the well", "It is the same", "It is smaller", "It is a pump"],
+    correctIndex: 0,
+    explanation: "They have different locations."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "What holds the valve open?",
+    options: ["A rope", "A magnet only", "Hydraulic or air pressure from the control line", "Nothing"],
+    correctIndex: 2,
+    explanation: "It works against a spring."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "What closes the valve?",
+    options: ["A person only", "The wind", "A spring when the pressure is released", "Sunlight"],
+    correctIndex: 2,
+    explanation: "This is fail safe."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "What does fail safe mean here?",
+    options: ["The valve closes if control pressure is lost", "The valve opens", "The valve breaks", "Nothing changes"],
+    correctIndex: 0,
+    explanation: "This protects people."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "What happens if the control line is cut?",
+    options: ["The valve opens", "It is stuck", "It heats up", "The valve closes"],
+    correctIndex: 3,
+    explanation: "Pressure is lost."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "Which can trigger the valve?",
+    options: ["A song", "An emergency shutdown button", "The weather report", "A menu"],
+    correctIndex: 1,
+    explanation: "People and sensors can trigger it."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "What can a high or low pressure pilot do?",
+    options: ["Send a signal to close the valve", "Open the tank", "Change the color", "Stop the radio"],
+    correctIndex: 0,
+    explanation: "It protects against abnormal pressure."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "Where is the valve placed compared with the choke manifold?",
+    options: ["After the burner", "In the sea", "Before it", "Under the tank"],
+    correctIndex: 2,
+    explanation: "It protects the line."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "Where should the control panel be?",
+    options: ["Next to the burner", "In a safe, reachable area", "Under the pipes", "In the tank"],
+    correctIndex: 1,
+    explanation: "People must reach it safely."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "What should everyone know?",
+    options: ["The menu", "The song list", "The flag color", "Where the shutdown points are"],
+    correctIndex: 3,
+    explanation: "In an emergency every second counts."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "What should be done to prove the valve works?",
+    options: ["Paint it", "Ignore it", "Hope", "Function test and pressure test it"],
+    correctIndex: 3,
+    explanation: "Follow the procedure."
+  },
+  {
+    category: "New Courses: Surface Safety Valve Basics",
+    question: "What must never be done to a safety function?",
+    options: ["Test it", "Record it", "Bypass or lock it", "Check it"],
+    correctIndex: 2,
+    explanation: "Company and site procedures come first."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What are the three sides of the fire triangle?",
+    options: ["Water, wind and sand", "Fuel, oxygen and an ignition source", "Paint, tools and light", "Oil, tank and flag"],
+    correctIndex: 1,
+    explanation: "Remove one and there is no fire."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "Which side do we control on a well test?",
+    options: ["The oxygen in the air", "The weather", "The tide", "The ignition source"],
+    correctIndex: 3,
+    explanation: "Fuel may always be possible."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "Which is an ignition source?",
+    options: ["A spark from uncertified electrical equipment", "A cold pipe", "A paper map", "A closed book"],
+    correctIndex: 0,
+    explanation: "Use certified equipment."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What can an engine exhaust be?",
+    options: ["A cold source", "A fuel tank", "A hot surface ignition source", "A safe place"],
+    correctIndex: 2,
+    explanation: "Keep it away from flammable gas."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What can friction or impact cause?",
+    options: ["Rain", "A cooler pipe", "A spark", "A new color"],
+    correctIndex: 2,
+    explanation: "Tools can strike metal."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What can lightning do?",
+    options: ["Act as an ignition source", "Cool the area", "Clean the pipes", "Nothing"],
+    correctIndex: 0,
+    explanation: "Follow the lightning procedure."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What can build up static electricity?",
+    options: ["A still tank", "A cold wall", "A closed valve", "Fast moving fluid in pipes or hoses"],
+    correctIndex: 3,
+    explanation: "Rubbing also builds charge."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What can static electricity do?",
+    options: ["Cool the fluid", "Jump as a spark to a nearby object", "Open a valve", "Turn off a lamp"],
+    correctIndex: 1,
+    explanation: "It can ignite a flammable mix."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "Why is splash filling a tank risky?",
+    options: ["It can raise the chance of a static spark", "It cools the tank", "It cleans the tank", "It has no effect"],
+    correctIndex: 0,
+    explanation: "Fill with care."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What does bonding and grounding do?",
+    options: ["Makes noise", "Adds fuel", "Lets charge flow away safely", "Paints the pipe"],
+    correctIndex: 2,
+    explanation: "Check the connections."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What should be used in hazardous zones?",
+    options: ["Any tool", "Certified equipment", "Old wires", "Open lights"],
+    correctIndex: 1,
+    explanation: "Follow the zone rules."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What is a permit to work for?",
+    options: ["Painting walls", "Buying tools", "Naming tanks", "Controlling hot work and risky jobs"],
+    correctIndex: 3,
+    explanation: "It lists the safety steps."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What should be done when a gas alarm sounds?",
+    options: ["Ignore it", "Turn up the radio", "Add fuel", "Respond as the procedure says"],
+    correctIndex: 3,
+    explanation: "Alarms are warnings."
+  },
+  {
+    category: "New Courses: Ignition Sources and Static Electricity Basics",
+    question: "What should be checked before work starts?",
+    options: ["The menu", "The earth connections", "The paint", "The song list"],
+    correctIndex: 1,
+    explanation: "Good earthing reduces static risk."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "Why are there different well tests?",
+    options: ["To fill time", "Different goals need different tests", "Only for color", "No reason"],
+    correctIndex: 1,
+    explanation: "Pick from the objective."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What can one kind of test show?",
+    options: ["The weather", "The date", "The crew size", "How much a well can produce"],
+    correctIndex: 3,
+    explanation: "Another kind shows reservoir behavior."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What limits the choice of test?",
+    options: ["Time, cost and well condition", "The color of the pipes", "The lunch menu", "The radio"],
+    correctIndex: 0,
+    explanation: "Plan with these in mind."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What happens in a flow after flow test?",
+    options: ["The well is always shut in", "The well is painted", "The well flows at several rates one after the other", "The well is moved"],
+    correctIndex: 2,
+    explanation: "No shut in between rates."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What is used between rates in a flow after flow test?",
+    options: ["A long shut in", "A new well", "No shut in", "A tank"],
+    correctIndex: 2,
+    explanation: "The rates follow each other."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "When does flow after flow work well?",
+    options: ["When the pressure settles quickly", "When it never settles", "When there is no well", "When it is raining"],
+    correctIndex: 0,
+    explanation: "Fast settling is needed."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What is true for an isochronal test?",
+    options: ["Each flow has a different color", "There is no flow", "There are no gauges", "Each flow has the same length of time"],
+    correctIndex: 3,
+    explanation: "Shut ins sit between the flows."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "Why shut in between isochronal flows?",
+    options: ["To save paint", "So the pressure can recover", "To rest the crew", "To cool the tank"],
+    correctIndex: 1,
+    explanation: "It helps slow settling wells."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What is often added at the end of an isochronal test?",
+    options: ["A longer final flow", "A song", "A new tank", "A new camera"],
+    correctIndex: 0,
+    explanation: "It checks stabilized behavior."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What does a drawdown test watch?",
+    options: ["The tank color", "The crew", "The pressure falling while the well flows", "The wind"],
+    correctIndex: 2,
+    explanation: "The well is opened."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What does a buildup test watch?",
+    options: ["The tank color", "The pressure rising after shut in", "The flag", "The clock only"],
+    correctIndex: 1,
+    explanation: "The well is shut in."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "Why is buildup common?",
+    options: ["It is free", "It is loud", "It is colorful", "The rate is zero and steady"],
+    correctIndex: 3,
+    explanation: "This makes analysis easier."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What do both drawdown and buildup need?",
+    options: ["A paint set", "A radio", "A flag", "Good pressure gauges and a rate history"],
+    correctIndex: 3,
+    explanation: "Data quality matters."
+  },
+  {
+    category: "New Courses: Well Test Types Overview",
+    question: "What does an interference test use?",
+    options: ["A kitchen", "A second well to watch the effect", "A tank", "A boat"],
+    correctIndex: 1,
+    explanation: "It shows connection between wells."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "What does a flow regime describe?",
+    options: ["The color of the oil", "How pressure behaves in the reservoir over time", "The size of the crew", "The weather"],
+    correctIndex: 1,
+    explanation: "Each regime has its own pattern."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "How many main flow regimes do we study here?",
+    options: ["One", "Seven", "Twelve", "Three"],
+    correctIndex: 3,
+    explanation: "Transient, steady state and pseudo-steady state."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "In transient flow, where is the pressure disturbance?",
+    options: ["Still moving outward", "At the surface", "Gone", "Stuck in the tank"],
+    correctIndex: 0,
+    explanation: "It has not reached the boundaries yet."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "In transient flow, the reservoir acts as if it is",
+    options: ["Very small", "Empty", "Very large", "Frozen"],
+    correctIndex: 2,
+    explanation: "The edges have not been felt yet."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "Which regime is most used in well test analysis?",
+    options: ["No regime", "Only steady state", "Transient flow", "Tank flow"],
+    correctIndex: 2,
+    explanation: "It carries the information about the rock near the well."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "What stays constant in time in steady state flow?",
+    options: ["Pressure at each point", "The crew", "The date", "The wind"],
+    correctIndex: 0,
+    explanation: "There is a balance of rate in and rate out."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "What can cause steady state flow?",
+    options: ["A closed box", "A closed valve", "A broken gauge", "A boundary that supplies fluid, such as strong pressure support"],
+    correctIndex: 3,
+    explanation: "Fluid comes in as fast as it leaves."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "What is true about pseudo-steady state?",
+    options: ["Pressure never changes", "Pressure falls at the same rate everywhere", "Pressure rises everywhere", "There is no flow"],
+    correctIndex: 1,
+    explanation: "All closed boundaries have been reached."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "What shape does pressure vs time take in pseudo-steady state?",
+    options: ["A straight line", "A circle", "A star", "A random cloud"],
+    correctIndex: 0,
+    explanation: "The slope relates to the drained volume."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "What can the slope in pseudo-steady state help estimate?",
+    options: ["The weather", "The price", "The volume of the drained area", "The pipe color"],
+    correctIndex: 2,
+    explanation: "It is a way to see reservoir size."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "What does early transient data usually show?",
+    options: ["The tank color", "Permeability and skin", "The crew size", "The clock time"],
+    correctIndex: 1,
+    explanation: "It reflects the area near the well."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "What kind of reservoir fits pseudo-steady state?",
+    options: ["A reservoir with a strong aquifer only", "An empty tank", "A sea", "A closed reservoir"],
+    correctIndex: 3,
+    explanation: "No fluid enters from outside."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "Why must a test be long enough?",
+    options: ["To waste time", "To save fuel", "To avoid reports", "To actually see the regime you need"],
+    correctIndex: 3,
+    explanation: "A short test may only show the early period."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "What should you compare your result with?",
+    options: ["A guess", "Geology and other data", "A rumor", "A song"],
+    correctIndex: 1,
+    explanation: "One result is not enough."
+  },
+  {
+    category: "New Courses: Steady, Pseudo-Steady and Transient Flow Basics",
+    question: "Which is the simplest case used in quick equations?",
+    options: ["Random flow", "No flow", "Steady state", "Tank flow"],
+    correctIndex: 2,
+    explanation: "It assumes a perfect balance."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "What does Darcy flow assume?",
+    options: ["Random jumping", "Smooth flow through the rock", "No fluid", "Only air"],
+    correctIndex: 1,
+    explanation: "It is the simple base case."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "In Darcy flow, pressure drop is",
+    options: ["Always zero", "Random", "Always infinite", "Proportional to the rate"],
+    correctIndex: 3,
+    explanation: "This holds at low velocity."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "Why is gas more likely to show non-Darcy effects?",
+    options: ["It is light and moves faster", "It is heavier than oil", "It is colder", "It is blue"],
+    correctIndex: 0,
+    explanation: "Higher velocity brings turbulence."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "Where is non-Darcy flow strongest?",
+    options: ["Far from the well", "In the tank", "Near the wellbore", "In the office"],
+    correctIndex: 2,
+    explanation: "The flow path narrows there."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "What causes extra pressure loss in non-Darcy flow?",
+    options: ["Paint", "Noise", "Inertia and turbulence", "Colors"],
+    correctIndex: 2,
+    explanation: "The flow is not smooth."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "How does the effect change with gas rate?",
+    options: ["It grows as the rate goes up", "It shrinks", "It stays zero", "It switches color"],
+    correctIndex: 0,
+    explanation: "Higher rate means higher velocity."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "How can it appear in test data?",
+    options: ["As a new reservoir", "As a new well", "As a flag", "As an extra skin that depends on rate"],
+    correctIndex: 3,
+    explanation: "This is called rate dependent skin."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "What kind of test helps show it?",
+    options: ["A single low rate test only", "A multirate test", "A paint test", "A tank test"],
+    correctIndex: 1,
+    explanation: "We compare skin at different rates."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "What does the slope of skin vs rate measure?",
+    options: ["The size of the non-Darcy effect", "The pipe color", "The tank size", "The date"],
+    correctIndex: 0,
+    explanation: "A steeper slope means more effect."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "What does the intercept at zero rate give?",
+    options: ["The weather", "The clock", "The true mechanical skin", "The tank"],
+    correctIndex: 2,
+    explanation: "At zero rate the extra loss is gone."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "What can add to the effect near the well?",
+    options: ["A paint job", "Perforations and gravel packs", "A flag", "A radio"],
+    correctIndex: 1,
+    explanation: "They narrow the path."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "Ignoring non-Darcy flow can make a well look",
+    options: ["Perfect always", "Empty", "Painted", "More damaged than it is"],
+    correctIndex: 3,
+    explanation: "The extra loss looks like damage."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "How can stimulation help with this effect?",
+    options: ["By closing the well", "By painting", "By adding noise", "By adding flow area"],
+    correctIndex: 3,
+    explanation: "More area lowers velocity."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "What should be recorded carefully in a test?",
+    options: ["Jokes", "Rates and pressures", "Songs", "Menus"],
+    correctIndex: 1,
+    explanation: "They feed the analysis."
+  },
+  {
+    category: "New Courses: Non-Darcy Turbulence in Gas Wells Basics",
+    question: "Does the effect usually matter at very low rates?",
+    options: ["More than at high rate", "It stops the well", "Less, and it may be missed", "It is only for oil"],
+    correctIndex: 2,
+    explanation: "Velocity is low then."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What is the radius of investigation?",
+    options: ["The pipe diameter", "How far a pressure wave has travelled into the reservoir", "The tank height", "The deck size"],
+    correctIndex: 1,
+    explanation: "It shows what part of the reservoir the test saw."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What moves into the rock when flow changes?",
+    options: ["A truck", "A boat", "A crowd", "A pressure wave"],
+    correctIndex: 3,
+    explanation: "It carries the signal."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "How does the radius change with time?",
+    options: ["It grows, more slowly as time goes on", "It shrinks", "It stays zero", "It is random"],
+    correctIndex: 0,
+    explanation: "A longer test sees farther."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What makes the radius grow faster?",
+    options: ["Worse permeability", "Thicker paint", "Better permeability", "More noise"],
+    correctIndex: 2,
+    explanation: "The wave travels easier."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What slows the growth of the radius?",
+    options: ["Less fluid", "A flag", "More compressible fluid or rock", "A radio"],
+    correctIndex: 2,
+    explanation: "The wave has more to compress."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What also slows growth?",
+    options: ["Higher viscosity", "Lower viscosity", "More paint", "Less time"],
+    correctIndex: 0,
+    explanation: "Thick fluid moves slowly."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "Why is the radius useful in test planning?",
+    options: ["It picks the lunch", "It paints the pipe", "It sets the date", "It helps decide how long to run the test"],
+    correctIndex: 3,
+    explanation: "You can plan to reach a boundary."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What does a small radius warn you about?",
+    options: ["The well is perfect", "Data may only reflect the near well area", "The tank is full", "The crew is tired"],
+    correctIndex: 1,
+    explanation: "The test may be too short."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What is the drainage radius?",
+    options: ["The distance from which fluid flows to the well", "The width of the road", "The size of the tank", "The length of the pipe"],
+    correctIndex: 0,
+    explanation: "It is about the well life."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What is the drainage radius tied to?",
+    options: ["The paint", "The radio", "Well spacing and the field plan", "The weather"],
+    correctIndex: 2,
+    explanation: "Neighbor wells matter."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "Can the drainage radius be larger than what a short test sees?",
+    options: ["No, never", "Yes", "Only on Sundays", "Only at sea"],
+    correctIndex: 1,
+    explanation: "A test sees only part of it."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "Which depends on test time?",
+    options: ["The drainage radius only", "Neither", "The tank", "The radius of investigation"],
+    correctIndex: 3,
+    explanation: "Longer tests see farther."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What question does the radius of investigation answer?",
+    options: ["What time is lunch", "Where is the tank", "What color is the pipe", "How far did this test see"],
+    correctIndex: 3,
+    explanation: "It is about the test reach."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "What should a report always say?",
+    options: ["A joke", "Which radius is meant", "A guess", "A song"],
+    correctIndex: 1,
+    explanation: "The two terms are different."
+  },
+  {
+    category: "New Courses: Radius of Investigation and Drainage Radius Basics",
+    question: "Can neighbor wells change the drainage area?",
+    options: ["No", "Only if painted", "Yes, they can share or limit it", "Only at night"],
+    correctIndex: 2,
+    explanation: "They compete for the same fluid."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What does skin describe?",
+    options: ["The weather", "The condition near the wellbore", "The tank color", "The pipe length"],
+    correctIndex: 1,
+    explanation: "It is an extra pressure change."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What does a positive skin mean?",
+    options: ["Better than normal flow", "No flow", "A new well", "Extra pressure loss near the well"],
+    correctIndex: 3,
+    explanation: "The well flows less than the ideal case."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What does a negative skin mean?",
+    options: ["The well flows better than normal", "The well is damaged", "The well is closed", "The tank is full"],
+    correctIndex: 0,
+    explanation: "Often seen after stimulation."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "How is skin usually found?",
+    options: ["From a guess", "From a song", "From well test analysis", "From the weather"],
+    correctIndex: 2,
+    explanation: "Pressure data gives the number."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What can cause damage skin?",
+    options: ["A flag", "Sunshine", "Drilling fluid or moving fines", "Music"],
+    correctIndex: 2,
+    explanation: "They block the flow path."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "Can damage skin often be improved?",
+    options: ["Yes, by cleaning or stimulation", "Never", "Only by painting", "Only at night"],
+    correctIndex: 0,
+    explanation: "It depends on the cause."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What is partial penetration?",
+    options: ["The well is empty", "The well is painted", "The well has a flag", "The well opens only part of the layer thickness"],
+    correctIndex: 3,
+    explanation: "Flow must bend to reach the open part."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "Why does partial penetration add skin?",
+    options: ["Because of paint", "Flow must bend, which adds pressure loss", "Because of noise", "Because of a flag"],
+    correctIndex: 1,
+    explanation: "It is a geometric effect."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "Is skin from partial penetration true damage?",
+    options: ["No, it is a geometric effect", "Yes, always", "It is a pump", "It is a tank"],
+    correctIndex: 0,
+    explanation: "The rock is not harmed."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What are perforations?",
+    options: ["Paint spots", "Pipe labels", "Holes through the casing into the rock", "Valves"],
+    correctIndex: 2,
+    explanation: "They are the entry path."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What happens if there are too few perforations?",
+    options: ["Flow gets perfect", "Fluid squeezes through a small area and adds loss", "The well closes", "The tank fills"],
+    correctIndex: 1,
+    explanation: "More holes give a smoother entry."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What else adds loss in perforations?",
+    options: ["Bright light", "A radio", "A boat", "Short or plugged holes"],
+    correctIndex: 3,
+    explanation: "The path is restricted."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What does total skin include?",
+    options: ["Only paint", "Only the weather", "Only the date", "Damage, geometry and perforation effects"],
+    correctIndex: 3,
+    explanation: "All parts add together."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What extra part can gas wells have?",
+    options: ["A color part", "A rate dependent part", "A noise part", "A flag part"],
+    correctIndex: 1,
+    explanation: "Non-Darcy flow adds to skin."
+  },
+  {
+    category: "New Courses: Skin Types, Partial Penetration and Perforation Basics",
+    question: "What should you do before deciding on stimulation?",
+    options: ["Guess", "Skip tests", "Check other data and separate the parts", "Ask a rumor"],
+    correctIndex: 2,
+    explanation: "Only some parts can be fixed."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What is a type curve?",
+    options: ["A map of the field", "A model response plotted in dimensionless form", "A pipe drawing", "A price list"],
+    correctIndex: 1,
+    explanation: "It is a general picture of how a model behaves."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What does dimensionless mean?",
+    options: ["The axes are very large", "The axes are blue", "The axes are missing", "The axes have no units"],
+    correctIndex: 3,
+    explanation: "So one curve can serve many wells."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "Why are log-log scales used?",
+    options: ["The curve keeps its shape when it is shifted", "They look nicer", "They save paper", "They hide errors"],
+    correctIndex: 0,
+    explanation: "Only the position changes."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "During matching, what is moved?",
+    options: ["The wellhead", "The tank", "The data plot over the type curve", "The crew"],
+    correctIndex: 2,
+    explanation: "The axes stay parallel."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What is a match point?",
+    options: ["A fire point", "A pipe joint", "A chosen point read on both plots", "A gauge number"],
+    correctIndex: 2,
+    explanation: "It links real and dimensionless values."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What does the sideways shift link?",
+    options: ["Real time and dimensionless time", "Weather and time", "Cost and time", "Color and time"],
+    correctIndex: 0,
+    explanation: "It is one of the two shifts."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What does the vertical shift link?",
+    options: ["Pipe size and tank size", "Cost and rate", "Flag and rope", "Pressure change and dimensionless pressure"],
+    correctIndex: 3,
+    explanation: "It helps find permeability."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "Which value can be found from the match?",
+    options: ["The crew size", "Permeability", "The price of oil", "The time of day"],
+    correctIndex: 1,
+    explanation: "It comes from the shifts."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What can the chosen curve of the family point to?",
+    options: ["Skin and wellbore storage effects", "The color of the gas", "The wind speed", "The pipe label"],
+    correctIndex: 0,
+    explanation: "The family is grouped by those parameters."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "Can software do the matching?",
+    options: ["No, never", "Only by hand", "Yes, by automatic fitting", "Only at night"],
+    correctIndex: 2,
+    explanation: "It does the same steps with numbers."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What is a risk of type curve matching?",
+    options: ["The paper is too thick", "More than one model may fit", "The plot is too small", "The pen is dry"],
+    correctIndex: 1,
+    explanation: "This is called non-unique."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What should you cross-check the answer with?",
+    options: ["A rumor", "A guess", "A song", "Geology and other tests"],
+    correctIndex: 3,
+    explanation: "The result must make sense."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What data quality is needed?",
+    options: ["Any data", "Only old data", "No data", "Clean data with the correct rate history"],
+    correctIndex: 3,
+    explanation: "Poor input gives a poor match."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "A good match should follow the curve",
+    options: ["Only at one point", "Over the whole range", "Only at the end", "Nowhere"],
+    correctIndex: 1,
+    explanation: "Early and late points should both look right."
+  },
+  {
+    category: "New Courses: Type Curve Matching Basics",
+    question: "What should the report record?",
+    options: ["The color of the pen", "The weather", "The model that was used", "The coffee brand"],
+    correctIndex: 2,
+    explanation: "So others can repeat the work."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What is decline curve analysis?",
+    options: ["Painting the wellhead", "Studying rate against time to forecast production", "Counting valves", "Cleaning tanks"],
+    correctIndex: 1,
+    explanation: "It uses the production history."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "Why does production usually decline?",
+    options: ["The weather changes", "The crew changes", "The paint fades", "Reservoir pressure falls"],
+    correctIndex: 3,
+    explanation: "Lower pressure gives a lower rate."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What is exponential decline?",
+    options: ["The same percentage drop each period", "No change", "A sudden jump", "A rising rate"],
+    correctIndex: 0,
+    explanation: "It plots as a straight line on a log rate scale."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "Which decline falls more slowly over time?",
+    options: ["Exponential", "None of them", "Harmonic", "All fall faster"],
+    correctIndex: 2,
+    explanation: "It has a long tail."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "Which decline shape is the most general?",
+    options: ["Square", "Circular", "Hyperbolic", "Flat"],
+    correctIndex: 2,
+    explanation: "It sits between the other two."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What does the shape number describe?",
+    options: ["How the decline rate changes over time", "The pipe size", "The tank color", "The crew name"],
+    correctIndex: 0,
+    explanation: "It sets the curve family."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What plot suggests exponential decline?",
+    options: ["A circle", "A random cloud", "A vertical line", "A straight line on a log rate vs time plot"],
+    correctIndex: 3,
+    explanation: "It is a quick test."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What data should be used for the fit?",
+    options: ["Data with many shut-ins", "Stable, clean production data", "Only the first day", "No data"],
+    correctIndex: 1,
+    explanation: "Disturbed periods give a poor fit."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What does the forecast stop at?",
+    options: ["The economic limit rate", "The midnight hour", "The first day", "A random rate"],
+    correctIndex: 0,
+    explanation: "Below it, the well costs more than it earns."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What does the area under the forecast give?",
+    options: ["The pipe weight", "The crew count", "Remaining recoverable volume", "The gauge range"],
+    correctIndex: 2,
+    explanation: "It is the sum of future production."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "Why report a range?",
+    options: ["It is more colorful", "Different shapes give different volumes", "To avoid work", "To hide data"],
+    correctIndex: 1,
+    explanation: "The forecast has uncertainty."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What can break the decline trend?",
+    options: ["A cloudy day", "A holiday", "A new flag", "A workover or new compression"],
+    correctIndex: 3,
+    explanation: "Operating conditions changed."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "Is early life data always representative?",
+    options: ["Yes always", "Only on Mondays", "Only for oil", "No"],
+    correctIndex: 3,
+    explanation: "Flush production can mislead."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What can be used as a second check?",
+    options: ["A guess", "Material balance or simulation", "A rumor", "A coin"],
+    correctIndex: 1,
+    explanation: "Compare independent methods."
+  },
+  {
+    category: "New Courses: Decline Curve Analysis Basics",
+    question: "What must stay similar for the method to work?",
+    options: ["The crew", "The date", "The operating conditions", "The weather"],
+    correctIndex: 2,
+    explanation: "The trend must continue."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "Why can gas not use the simple liquid equation directly?",
+    options: ["It is colored", "Its properties change a lot with pressure", "It is cold", "It is quiet"],
+    correctIndex: 1,
+    explanation: "The equation becomes non-linear."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "Which gas properties change strongly with pressure?",
+    options: ["Color and smell", "Name and date", "Weight of the pipe", "Viscosity and compressibility"],
+    correctIndex: 3,
+    explanation: "These appear in the flow equation."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "What is pseudopressure?",
+    options: ["A pressure-like variable that includes gas properties", "A new gauge", "A pipe type", "A valve name"],
+    correctIndex: 0,
+    explanation: "It makes the equation behave better."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "What two properties go into pseudopressure?",
+    options: ["Color and taste", "Length and width", "Viscosity and z-factor", "Price and date"],
+    correctIndex: 2,
+    explanation: "They are integrated over pressure."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "How is pseudopressure found?",
+    options: ["By guessing", "By weighing", "By integration of gas properties over pressure", "By painting"],
+    correctIndex: 2,
+    explanation: "Software usually does it."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "In which range is pseudopressure the safe choice?",
+    options: ["The middle pressure range", "Never", "Only at zero", "Only at the surface"],
+    correctIndex: 0,
+    explanation: "Simple forms may fail there."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "Do simple pressure forms work at some pressure levels?",
+    options: ["No, never", "Only in tanks", "Only in summer", "Yes, at very high or very low pressure"],
+    correctIndex: 3,
+    explanation: "The range matters."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "In analysis, what replaces pressure?",
+    options: ["Time", "Pseudopressure", "Rate", "Depth"],
+    correctIndex: 1,
+    explanation: "Data is converted before plotting."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "Can the slope still give permeability?",
+    options: ["Yes", "No", "Only for oil", "Only for water"],
+    correctIndex: 0,
+    explanation: "The analysis steps are similar."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "What is pseudotime used for?",
+    options: ["To tell the time zone", "To measure pipe", "To handle changing gas properties with time", "To count crews"],
+    correctIndex: 2,
+    explanation: "It is used in some cases."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "What input matters most for good results?",
+    options: ["A bright pen", "Good gas property data", "A long report", "A big desk"],
+    correctIndex: 1,
+    explanation: "Wrong inputs give wrong results."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "What does the gas composition affect?",
+    options: ["The paint", "The noise", "The clock", "Its properties such as z-factor"],
+    correctIndex: 3,
+    explanation: "It must be correct."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "What should be kept consistent in software?",
+    options: ["Colors", "Fonts", "Names", "Units"],
+    correctIndex: 3,
+    explanation: "A unit error ruins the result."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "What does the report need to state?",
+    options: ["The weather", "Which method was used", "The lunch", "The shoe size"],
+    correctIndex: 1,
+    explanation: "So others can follow the work."
+  },
+  {
+    category: "New Courses: Real Gas Pseudopressure Concept Basics",
+    question: "If you are unsure which method to use, what is the safe choice?",
+    options: ["No analysis", "A guess", "Pseudopressure", "Skipping the test"],
+    correctIndex: 2,
+    explanation: "It works over the full range."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What is bottomhole pressure?",
+    options: ["The pressure at the flag", "The pressure at the bottom of the well", "The pressure in the office", "The pressure of the tire"],
+    correctIndex: 1,
+    explanation: "It is a key performance number."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "Why estimate it from the wellhead?",
+    options: ["It is more colorful", "It avoids all work", "It is always exact", "A downhole gauge may be costly or not possible"],
+    correctIndex: 3,
+    explanation: "The surface reading is easy to take."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What is added to the surface pressure?",
+    options: ["The weight of the fluid column", "The time", "The price", "The noise"],
+    correctIndex: 0,
+    explanation: "It is the base of the method."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What affects the gas column weight?",
+    options: ["Paint color", "Crew size", "Gas density", "Clock time"],
+    correctIndex: 2,
+    explanation: "Density depends on pressure and temperature."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "Why is the calculation done in steps?",
+    options: ["It is a habit", "It saves ink", "Gas density changes along the well", "It is a rule of color"],
+    correctIndex: 2,
+    explanation: "Each step uses local conditions."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What does friction add in a flowing well?",
+    options: ["An extra pressure change", "A smell", "A color", "A sound"],
+    correctIndex: 0,
+    explanation: "It grows with the rate."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What is needed besides wellhead pressure?",
+    options: ["Only the date", "Only the name", "Only the color", "Depth, tubing size and gas gravity"],
+    correctIndex: 3,
+    explanation: "These are basic inputs."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "In a static well, what is missing?",
+    options: ["Weight", "Friction", "Depth", "Gas"],
+    correctIndex: 1,
+    explanation: "Only column weight remains."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What does liquid in the gas do to the column?",
+    options: ["Makes it heavier", "Makes it lighter", "Removes it", "Nothing"],
+    correctIndex: 0,
+    explanation: "Liquid is denser than gas."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What tool can handle multiphase cases?",
+    options: ["A ruler", "A hammer", "Software", "A broom"],
+    correctIndex: 2,
+    explanation: "It does the step calculation."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What can change the answer a lot?",
+    options: ["The color of the report", "Errors in temperature or gas gravity", "The font", "The weather outside"],
+    correctIndex: 1,
+    explanation: "Check inputs carefully."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What problem can break the assumptions?",
+    options: ["A cloud", "A new pen", "A bright light", "Liquid loading or hydrates"],
+    correctIndex: 3,
+    explanation: "They change the flow in the well."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What should be consistent in the calculation?",
+    options: ["Pens", "Colors", "Names", "Units"],
+    correctIndex: 3,
+    explanation: "Unit errors give wrong answers."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "What should you record?",
+    options: ["The lunch menu", "The method and inputs used", "The shoe size", "The song"],
+    correctIndex: 1,
+    explanation: "So others can check the work."
+  },
+  {
+    category: "New Courses: Flowing Bottomhole Pressure from Wellhead Concept Basics",
+    question: "How can you build trust in the method?",
+    options: ["Ignore data", "Trust a guess", "Compare with measured gauge data", "Avoid tests"],
+    correctIndex: 2,
+    explanation: "Real data confirms the estimate."
+  },
+
 ];
 
 console.log("Total Questions: " + questions.length);
@@ -6985,6 +13812,14 @@ function updateProgress() {
 function renderQuestion() {
   const q = state.shuffled[state.currentIndex];
   questionText.textContent = q.question;
+  let catTag = document.getElementById("categoryTag");
+  if (!catTag) {
+    catTag = document.createElement("div");
+    catTag.id = "categoryTag";
+    catTag.style.cssText = "font-size:12px;opacity:.7;margin-bottom:6px;";
+    questionText.parentNode.insertBefore(catTag, questionText);
+  }
+  catTag.textContent = q.category || "";
 
   optionsList.innerHTML = "";
   q.options.forEach((opt, index) => {

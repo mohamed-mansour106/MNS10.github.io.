@@ -53,6 +53,7 @@
     return v;
   }
   function record(qid, choice, correct) {
+    if (correct) { try { var l = JSON.parse(localStorage.getItem("ofu_dq_correct") || "[]"); if (l.indexOf(qid) < 0) { l.push(qid); localStorage.setItem("ofu_dq_correct", JSON.stringify(l.slice(-30))); } } catch (e) {} }
     try {
       var vid = visitorId();
       var name = "projects/swt-community/databases/(default)/documents/mcqAnswers/" + qid + "_" + vid;

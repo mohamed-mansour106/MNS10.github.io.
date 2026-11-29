@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Password Generator | Sample project by CopyCode</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.45}
+.bar{background:#0f172a;color:#fff;padding:10px 14px;font-size:13px}.bar b{color:#34d399}.wrap{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:8px 0}.card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0001}
+label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px}input,textarea,select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+button{background:#059669;color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}button.g{background:#475569}button.r{background:#b91c1c}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #e2e8f0;text-align:left}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 120px}.note{font-size:12px;color:#64748b}
+@media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none}}</style></head><body>
+<div class="bar noprint"><b>Sample project by CopyCode.</b> A demo tool. Everything runs in your browser, nothing is sent anywhere.</div><div class="wrap">
+<h1>Password Generator</h1><div class="card"><label>Length: <span id="lv">16</span></label><input type="range" id="len" min="8" max="64" value="16" oninput="lv.textContent=this.value">
+<label><input type="checkbox" id="u" checked style="width:auto"> Uppercase</label><label><input type="checkbox" id="l" checked style="width:auto"> Lowercase</label><label><input type="checkbox" id="d" checked style="width:auto"> Digits</label><label><input type="checkbox" id="s" checked style="width:auto"> Symbols</label>
+<button onclick="gen()">Generate</button><button class="g" onclick="navigator.clipboard&&navigator.clipboard.writeText(out.value)">Copy</button>
+<label>Password</label><input id="out" readonly style="font-family:monospace;font-size:16px"><p id="st" class="note"></p>
+<p class="note">Made in your browser with the secure random generator (crypto.getRandomValues). Nothing is stored or sent.</p></div>
+<script>
+function gen(){var set="";if(u.checked)set+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";if(l.checked)set+="abcdefghijklmnopqrstuvwxyz";if(d.checked)set+="0123456789";if(s.checked)set+="!@#$%^&*()-_=+[]{};:,.?";if(!set){out.value="";st.textContent="Pick at least one type.";return}
+var n=+len.value,a=new Uint32Array(n),lim=Math.floor(4294967296/set.length)*set.length,p="";while(p.length<n){crypto.getRandomValues(a);for(var i=0;i<n&&p.length<n;i++)if(a[i]<lim)p+=set[a[i]%set.length]}
+out.value=p;st.textContent="Strength estimate: about "+Math.round(n*Math.log2(set.length))+" bits"}
+gen();
+</script></div></body></html>

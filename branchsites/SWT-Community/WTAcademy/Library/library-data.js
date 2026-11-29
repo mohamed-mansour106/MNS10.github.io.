@@ -71,34 +71,22 @@ const ACADEMY_MODULES = [
       code: 'MOD-07',
       title: '07 - PVT Sampling & Field Fluid Analysis',
       category: 'Measurement & Sampling',
-      status: 'Preview / Syllabus',
-      slideCount: 20,
-      duration: '55 mins',
-      summary: 'Surface recombination sampling at the separator, dead-oil/gas bottles, BS&W centrifuge testing, H2S Drager tubes, and API gravity.',
-      keywords: ['pvt', 'sampling', 'bsw', 'h2s', 'api gravity', 'gor', 'recombination'],
-      syllabus: [
-        'Isokinetic separator gas and liquid single-phase cylinder sampling',
-        'Validating Gas-Oil Ratio (GOR) stability prior to PVT capture',
-        'Field laboratory analysis: BS&W centrifuge, salinity titration, API hydrometer',
-        'H2S and CO2 gas detection protocols and sample cylinder transport certification'
-      ]
+      status: 'Available Now',
+      slideCount: 10,
+      duration: 'Self-paced',
+      summary: 'Why we take fluid samples, the main sampling methods, getting stable conditions first, simple field checks such as water content and gravity, and safe handling of samples.',
+      keywords: ['pvt', 'sampling', 'bsw', 'h2s', 'api gravity', 'gor', 'recombination']
     },
     {
       id: 'mod-09',
       code: 'MOD-09',
       title: '09 - Data Acquisition & Well Testing Calculations',
       category: 'Measurement & Sampling',
-      status: 'Preview / Syllabus',
-      slideCount: 24,
-      duration: '65 mins',
-      summary: 'Real-time DAQ sensor calibration, AGA-3 gas rate equations, Horner buildup analysis, and Productivity Index (PI) reporting.',
-      keywords: ['daq', 'data acquisition', 'aga-3', 'horner', 'buildup', 'drawdown', 'pi'],
-      syllabus: [
-        'Pressure, temperature, and differential pressure transmitter zero/span checks',
-        'AGA-3 gas flowrate calculation and standard condition corrections (60°F, 14.696 psia)',
-        'Drawdown and buildup flow period sequencing for transient pressure analysis',
-        'Compiling the final Well Test Report and QA/QC data validation'
-      ]
+      status: 'Available Now',
+      slideCount: 10,
+      duration: 'Self-paced',
+      summary: 'What gets recorded during a test, checking instruments, finding rates from readings, gas-oil ratio, a simple test sequence, drawdown and buildup, and the productivity index.',
+      keywords: ['daq', 'data acquisition', 'aga-3', 'horner', 'buildup', 'drawdown', 'pi']
     },
     // library-data.js (Add Module 08)
     {

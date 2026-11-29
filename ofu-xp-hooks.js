@@ -257,13 +257,50 @@
     }).catch(function () {});
   }
 
+  /* Calculators (WTAcademy/Equations): a real use = the inputs changed and the page result changed, 3 times. */
+  function hookCalc(path) {
+    var m = (path || location.pathname).match(/\/WTAcademy\/Equations\/([^\/]+)\.html$/);
+    if (!m || /^equations$/i.test(m[1])) return;
+    var slug = decodeURIComponent(m[1]), snap = "", n = 0, sent = false, timer = null;
+    function text() { return (document.body && document.body.innerText) || ""; }
+    setTimeout(function () { snap = text(); }, 1500);
+    document.addEventListener("input", function (e) {
+      var t = e.target && e.target.tagName;
+      if (sent || !/^(INPUT|SELECT|TEXTAREA)$/.test(t)) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var now = text();
+        if (now !== snap) { snap = now; n++; }
+        if (n >= 3 && !sent) { sent = true; award({ type: "calculator", slug: slug }); }
+      }, 800);
+    }, true);
+  }
+
+  /* Library modules: opened, and at least 80% of the slides stayed on for 15 seconds or more each. */
+  function hookLibrary(path) {
+    if (!/\/WTAcademy\/Library\/library\.html$/.test(path || location.pathname)) return;
+    var seen = {}, sent = {};
+    function g(code) { try { return (0, eval)(code); } catch (e) { return null; } }
+    setInterval(function () {
+      if (document.visibilityState !== "visible") return;
+      var id = g("state.activeModalModuleId"), idx = g("state.activeSlideIndex");
+      if (!id || idx == null || sent[id]) return;
+      var total = g("getActiveSlidesArray().length");
+      if (!total) { var mod = (g("ACADEMY_MODULES") || []).filter(function (x) { return x.id === id; })[0]; total = mod && mod.slideCount; }
+      if (!total) return;
+      var s = seen[id] = seen[id] || {}; s[idx] = (s[idx] || 0) + 1;
+      var ok = Object.keys(s).filter(function (k) { return s[k] >= 15; }).length;
+      if (ok >= Math.ceil(total * 0.8)) { sent[id] = true; award({ type: "libraryModule", id: String(id) }); }
+    }, 1000);
+  }
+
   function start() {
     root.OFUXP.load(base + "ofu-progression.json").then(function (c) {
       /* Test mode: ?xptest=1 in the page address, or the hidden data.html page, sets this for that browser tab only. */
       try { if (/[?&]xptest=1/.test(location.search)) sessionStorage.setItem("ofu_xp_test", "1"); } catch (e) {}
       try { if (c && sessionStorage.getItem("ofu_xp_test") === "1") c.enabled = true; } catch (e) {}
       if (!c || !c.enabled) return;
-      return addScript(base + "ofu-progress.js").then(function () { hookQuiz(); claimDaily(); hookProfile(); hookAdmin(); hookBadge(); });
+      return addScript(base + "ofu-progress.js").then(function () { hookQuiz(); claimDaily(); hookProfile(); hookAdmin(); hookBadge(); hookCalc(); hookLibrary(); });
     });
   }
   (root.OFUXP ? Promise.resolve() : addScript(base + "ofu-xp.js")).then(start).catch(function () {});

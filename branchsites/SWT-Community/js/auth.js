@@ -220,7 +220,7 @@ if (logoutBtn) {
     var s = document.currentScript;
     if (!s || !s.src) return;
     var x = document.createElement("script");
-    x.src = s.src.replace(/branchsites\/SWT-Community\/js\/auth\.js.*$/, "") + "ofu-xp-hooks.js";
+    x.src = s.src.replace(/branchsites\/SWT-Community\/js\/auth\.js.*$/, "") + "ofu-xp-hooks.js?v=" + Date.now();
     document.head.appendChild(x);
   } catch (e) {}
 })();

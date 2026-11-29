@@ -46,6 +46,17 @@
       if (n >= r.communityHelpfulAnswer.maxPerDay) return none;
       return { award: r.communityHelpfulAnswer.xp, daily: { cans: 1 } };
     }
+    if (ev.type === "calculator") {
+      var cc = r.calculator || { xp: 2, maxPerDay: 5 }, dc = (state.daily && state.daily[today]) || {}, ck = "c_" + String(ev.slug || "").slice(0, 60);
+      if (!ev.slug || dc[ck] || (dc.calc || 0) >= cc.maxPerDay) return none;
+      var dd = { calc: 1 }; dd[ck] = 1;
+      return { award: cc.xp, daily: dd };
+    }
+    if (ev.type === "libraryModule") {
+      var lc = r.libraryModule || { xp: 5, maxPerDay: 2 }, dl = (state.daily && state.daily[today]) || {}, lk = "lib:" + String(ev.id || "").slice(0, 40);
+      if (!ev.id || state.done[lk] || (dl.lib || 0) >= lc.maxPerDay) return none;
+      return { award: lc.xp, keys: [lk], daily: { lib: 1 } };
+    }
     if (ev.type === "communityQuestion") return { award: r.communityQuestion.xp };
     if (ev.type === "streak7") { var s = "streak7:" + ev.week; if (state.done[s]) return none; return { award: r.streak7.xp, keys: [s] }; }
     if (ev.type === "profile") { if (state.done.profile) return none; return { award: r.completeProfile.xp, keys: ["profile"] }; }

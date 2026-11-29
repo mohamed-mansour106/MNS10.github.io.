@@ -23,4 +23,5 @@ function calc(){var sub=0,rows="";items.forEach(function(r){var t=r[1]*r[2];sub+
 var tx=sub*(+document.getElementById("tax").value||0)/100,c=esc(document.getElementById("cur").value);
 document.getElementById("out").innerHTML="<h2>Invoice "+esc(document.getElementById("no").value)+"</h2><p><b>From:</b> "+esc(document.getElementById("from").value)+"<br><b>Bill to:</b> "+esc(document.getElementById("to").value)+"<br><b>Date:</b> "+esc(document.getElementById("date").value)+"</p><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>"+rows+"</table><p>Subtotal: "+sub.toFixed(2)+" "+c+"<br>Tax: "+tx.toFixed(2)+" "+c+"<br><b>Total: "+(sub+tx).toFixed(2)+" "+c+"</b></p>"}
 document.getElementById("date").valueAsDate=new Date();["from","to","no","date","tax","cur"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});draw();
-</script></div></body></html>
+</script></div><script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
+</body></html>

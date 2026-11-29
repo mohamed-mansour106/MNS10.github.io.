@@ -17,4 +17,5 @@ function gen(){var set="";if(u.checked)set+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";if(l.ch
 var n=+len.value,a=new Uint32Array(n),lim=Math.floor(4294967296/set.length)*set.length,p="";while(p.length<n){crypto.getRandomValues(a);for(var i=0;i<n&&p.length<n;i++)if(a[i]<lim)p+=set[a[i]%set.length]}
 out.value=p;st.textContent="Strength estimate: about "+Math.round(n*Math.log2(set.length))+" bits"}
 gen();
-</script></div></body></html>
+</script></div><script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
+</body></html>

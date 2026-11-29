@@ -63,6 +63,15 @@
     }, Promise.resolve());
   }
 
+  /* Sub-levels: each position is split in two at the middle of its XP range (display only). */
+  function subLevel(cfg, posId, xp) {
+    var pos = cfg.positions.filter(function (p) { return p.id === posId; })[0];
+    var nx = cfg.positions.filter(function (p) { return p.id === posId + 1; })[0];
+    if (!pos || !nx) return { tag: "", lo: 0, hi: 0 };
+    var mid = Math.round((pos.xp + nx.xp) / 2);
+    return xp >= mid ? { tag: "II", lo: mid, hi: nx.xp } : { tag: "I", lo: pos.xp, hi: mid };
+  }
+
   /* Profile page: show position, XP and the promotion request button (added by this script, no page edit). */
   function renderCard(cfg, st, onPromote) {
     var host = document.querySelector(".profile-stats");
@@ -72,13 +81,14 @@
     function mk(tag, css, text) { var n = document.createElement(tag); if (css) n.style.cssText = css; if (text != null) n.textContent = text; return n; }
     var card = mk("div", "border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:14px;margin:16px 0;");
     card.id = "ofuXpCard";
-    card.appendChild(mk("div", "font-weight:700;font-size:1.05rem;", "Position " + pos.id + ": " + pos.name));
+    var sl = subLevel(cfg, pos.id, st.xp);
+    card.appendChild(mk("div", "font-weight:700;font-size:1.05rem;", "Position " + pos.id + ": " + pos.name + (sl.tag ? " " + sl.tag : "")));
     card.appendChild(mk("div", "margin:4px 0 8px;opacity:.85;", st.xp + " XP"));
     var bar = mk("div", "height:10px;border-radius:6px;background:rgba(128,128,128,.3);overflow:hidden;");
-    var pct = nx ? Math.max(0, Math.min(100, (st.xp - pos.xp) / (nx.xp - pos.xp) * 100)) : 100;
+    var pct = sl.hi ? Math.max(0, Math.min(100, (st.xp - sl.lo) / (sl.hi - sl.lo) * 100)) : 100;
     bar.appendChild(mk("i", "display:block;height:100%;background:#34d399;width:" + pct + "%;"));
     card.appendChild(bar);
-    var msg = nx ? (st.xp >= nx.xp ? "Enough XP for " + nx.name + ". A promotion needs an admin review and an interview." : (nx.xp - st.xp) + " XP to " + nx.name) : "Top position reached.";
+    var msg = nx ? (st.xp >= nx.xp ? "Enough XP for " + nx.name + ". A promotion needs an admin review and an interview." : (sl.tag === "I" ? (sl.hi - st.xp) + " XP to " + pos.name + " II, " : "") + (nx.xp - st.xp) + " XP to " + nx.name) : "Top position reached.";
     card.appendChild(mk("div", "margin-top:8px;font-size:.9rem;opacity:.85;", msg));
     if (nx && st.xp >= nx.xp && onPromote) {
       var b = mk("button", "margin-top:10px;padding:10px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:.95rem;cursor:pointer;", "Request promotion");
@@ -222,7 +232,7 @@
         var line = document.createElement("div"); line.style.cssText = "margin-top:6px;font-size:.9rem;opacity:.9;";
         if (p) {
           var passed = Object.keys(p.done || {}).filter(function (k) { return k.indexOf("pass:") === 0; }).length;
-          line.textContent = "Position " + p.position + ": " + posName(p.position) + "  |  " + p.xp + " XP  |  " + passed + (passed === 1 ? " course passed" : " courses passed");
+          line.textContent = "Position " + p.position + ": " + posName(p.position) + (subLevel(cfg, p.position, p.xp).tag ? " " + subLevel(cfg, p.position, p.xp).tag : "") + "  |  " + p.xp + " XP  |  " + passed + (passed === 1 ? " course passed" : " courses passed");
         } else line.textContent = "No XP yet";
         c.setAttribute("data-xp", "1"); c.appendChild(line);
       });

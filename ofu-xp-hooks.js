@@ -204,8 +204,37 @@
     }
     var tries = 0, iv = setInterval(function () {
       var p = document.getElementById("adminPanel");
-      if (p && p.style.display !== "none") { clearInterval(iv); build(); } else if (++tries > 40) clearInterval(iv);
+      if (p && p.style.display !== "none") { clearInterval(iv); build(); hookAdminUsers(); } else if (++tries > 40) clearInterval(iv);
     }, 500);
+  }
+
+  /* Admin Users tab: show each user's position, XP and courses passed under the card (read only). */
+  function hookAdminUsers() {
+    if (!/\/SWT-Community\/admin\.html/.test(location.pathname)) return;
+    var cfg = root.OFUXP.config(), db = root.firebase.firestore(), byEmail = null, busy = false;
+    function posName(id) { var p = cfg.positions.filter(function (x) { return x.id === id; })[0]; return p ? p.name : "Position " + id; }
+    function paint() {
+      var box = document.getElementById("allUsersContainer");
+      if (!box || !byEmail) return;
+      box.querySelectorAll(".question-card").forEach(function (c) {
+        if (c.getAttribute("data-xp")) return;
+        var m = /Email:\s*(\S+)/.exec(c.textContent), e = m ? m[1].toLowerCase() : "", p = byEmail[e];
+        var line = document.createElement("div"); line.style.cssText = "margin-top:6px;font-size:.9rem;opacity:.9;";
+        if (p) {
+          var passed = Object.keys(p.done || {}).filter(function (k) { return k.indexOf("pass:") === 0; }).length;
+          line.textContent = "Position " + p.position + ": " + posName(p.position) + "  |  " + p.xp + " XP  |  " + passed + (passed === 1 ? " course passed" : " courses passed");
+        } else line.textContent = "No XP yet";
+        c.setAttribute("data-xp", "1"); c.appendChild(line);
+      });
+    }
+    Promise.all([db.collection("users").get(), db.collection("progress").get()]).then(function (a) {
+      var email = {}; byEmail = {};
+      a[0].forEach(function (d) { var u = d.data(); if (u.email) email[d.id] = String(u.email).toLowerCase(); });
+      a[1].forEach(function (d) { var p = d.data(); if (email[d.id]) byEmail[email[d.id]] = { xp: p.xp || 0, position: p.position || 1, done: p.done || {} }; });
+      paint();
+      var box = document.getElementById("allUsersContainer");
+      if (box && root.MutationObserver) new MutationObserver(function () { if (busy) return; busy = true; setTimeout(function () { busy = false; paint(); }, 100); }).observe(box, { childList: true });
+    }).catch(function () {});
   }
 
   function start() {

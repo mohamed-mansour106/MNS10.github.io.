@@ -237,14 +237,25 @@
         c.setAttribute("data-xp", "1"); c.appendChild(line);
       });
     }
-    Promise.all([db.collection("users").get(), db.collection("progress").get()]).then(function (a) {
+    function note(msg) {
+      var box = document.getElementById("allUsersContainer"); if (!box || !box.parentNode) return;
+      var n = document.getElementById("ofuXpUsersNote");
+      if (!n) { n = document.createElement("div"); n.id = "ofuXpUsersNote"; n.style.cssText = "margin:6px 0;font-size:.85rem;opacity:.8;"; box.parentNode.insertBefore(n, box); }
+      n.textContent = msg;
+    }
+    function ask(name) { return db.collection(name).get().then(function (q) { return { q: q }; }).catch(function (e) { return { err: e && (e.code || e.message) || "error" }; }); }
+    Promise.all([ask("users"), ask("progress")]).then(function (a) {
+      if (a[0].err) { note("XP lines: could not read users (" + a[0].err + ")"); return; }
+      if (a[1].err) { note("XP lines: could not read progress (" + a[1].err + ")"); return; }
       var email = {}; byEmail = {};
-      a[0].forEach(function (d) { var u = d.data(); if (u.email) email[d.id] = String(u.email).toLowerCase(); });
-      a[1].forEach(function (d) { var p = d.data(); if (email[d.id]) byEmail[email[d.id]] = { xp: p.xp || 0, position: p.position || 1, done: p.done || {} }; });
+      a[0].q.forEach(function (d) { var u = d.data(); if (u.email) email[d.id] = String(u.email).toLowerCase(); });
+      a[1].q.forEach(function (d) { var p = d.data(); if (email[d.id]) byEmail[email[d.id]] = { xp: p.xp || 0, position: p.position || 1, done: p.done || {} }; });
+      note("XP lines loaded: " + a[0].q.size + " users, " + a[1].q.size + " with progress");
       paint();
       var box = document.getElementById("allUsersContainer");
       if (box && root.MutationObserver) new MutationObserver(function () { if (busy) return; busy = true; setTimeout(function () { busy = false; paint(); }, 100); }).observe(box, { childList: true });
-    }).catch(function () {});
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.addEventListener("click", function () { setTimeout(paint, 150); }); });
+    });
   }
 
   /* Badge: remember the position for the corner badge (ofu-badge.js shows it on any page). */
@@ -300,7 +311,7 @@
       try { if (/[?&]xptest=1/.test(location.search)) sessionStorage.setItem("ofu_xp_test", "1"); } catch (e) {}
       try { if (c && sessionStorage.getItem("ofu_xp_test") === "1") c.enabled = true; } catch (e) {}
       if (!c || !c.enabled) return;
-      return addScript(base + "ofu-progress.js").then(function () { hookQuiz(); claimDaily(); hookProfile(); hookAdmin(); hookBadge(); hookCalc(); hookLibrary(); });
+      return addScript(base + "ofu-progress.js").then(function () { [hookQuiz, claimDaily, hookProfile, hookAdmin, hookBadge, hookCalc, hookLibrary].forEach(function (f) { try { f(); } catch (e) {} }); });
     });
   }
   (root.OFUXP ? Promise.resolve() : addScript(base + "ofu-xp.js")).then(start).catch(function () {});

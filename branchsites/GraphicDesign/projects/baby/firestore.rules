@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Mothers app: each mother can read and write only her own data.
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Old baby shopping list (old backup page only).
+    match /baby-items/{id} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

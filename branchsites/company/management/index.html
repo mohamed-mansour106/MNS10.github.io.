@@ -143,6 +143,9 @@
 const FALLBACK = {"company":"قسم الإدارة","manager":"هالة - مديرة قسم الإدارة","updatedAt":"29 نوفمبر 2026 - 8:10 م","departments":[{"id":"management","name":"قسم الإدارة","status":"active","employees":[]}]};
 
 const STATUS_AR = {working:"شغال دلوقتي", idle:"فاضي", done:"خلّص شغل النهاردة"};
+/* Status reflects real work: working only with an open daily task or an unfinished goal item, otherwise free. Never upgrades idle to working. */
+function normStatus(D){var F=/^(ليلى|سلوى|نور|لبنى|ياسمين|منى|هالة|ندى|دعاء|رحمة|هدى|ريم|رنا|سلمى)$/;var L=(D&&(D.departments?[].concat.apply([],D.departments.map(function(x){return x.employees||[];})):D.employees))||[];L.forEach(function(e){e.fem=F.test(e.name||"");if(e.status!=="working")return;var open=(e.dailyTasks||[]).some(function(t){return !t.done;})||((e.goal&&e.goal.items)||[]).some(function(i){return i.total!=null&&i.done<i.total;});if(!open)e.status="idle";});}
+function stAr(e){return e.status==="idle"&&e.fem?"فاضية":stAr(e);}
 const LOOKS = {
   jobs:{hair:"short",hairColor:"#241a12"}, admin:{hair:"bun",hairColor:"#2c1f16"},
   site:{hair:"curly",hairColor:"#1d1610"}, trainer:{hair:"long",hairColor:"#4a2c17"},
@@ -153,7 +156,7 @@ const LOOKS = {
   cc:{hair:"short",hairColor:"#33241a"}
 };
 const LOOK_BY_INDEX = ["short","long","curly","bun"];
-let DATA = FALLBACK;
+let DATA = FALLBACK; normStatus(DATA);
 let ACTIVE_DEPT = null;
 let FLOOR_PAGE = 0;
 const PER_ROOM = 5;
@@ -312,7 +315,7 @@ function plateOf(emp, pu, pv){
   s += '<circle cx="'+fx+'" cy="'+(topY+36)+'" r="5" fill="'+stColor+'"/>';
   if(emp.status==="working")
     s += '<circle class="pulse" cx="'+fx+'" cy="'+(topY+36)+'" r="5" fill="none" stroke="'+stColor+'" stroke-width="2" pointer-events="none"/>';
-  s += textAt(fx, topY+56, (STATUS_AR[emp.status]||emp.status)+" - "+emp.name, 11, stColor);
+  s += textAt(fx, topY+56, stAr(emp)+" - "+emp.name, 11, stColor);
   return s + "</g>";
 }
 
@@ -427,7 +430,7 @@ function renderCards(){
       + '<div class="top"><div class="avatar" style="background:'+e.accent+'">'+e.name.charAt(0)+'</div>'
       + '<div><div class="name">'+e.name+'</div><div class="role">'+e.role+'</div></div></div>'
       + '<div class="statusline"><span class="dot '+(e.status==="working"?"green":"gray")+'"></span>'
-      + '<span style="color:'+stColor+'">'+(STATUS_AR[e.status]||e.status)+'</span></div>'
+      + '<span style="color:'+stColor+'">'+stAr(e)+'</span></div>'
       + '<div class="task">'+e.currentTask+'</div></div>';
   }).join("");
 }
@@ -478,7 +481,7 @@ function openPanel(id){
   document.getElementById("panel").innerHTML =
     '<div class="head"><div class="avatar" style="background:'+e.accent+'">'+e.name.charAt(0)+'</div>'
     + '<div><h2>'+e.name+'</h2><div class="role">'+e.role+' - '+e.office+'</div></div>'
-    + '<div class="badge '+e.status+'">'+(STATUS_AR[e.status]||e.status)+'</div></div>'
+    + '<div class="badge '+e.status+'">'+stAr(e)+'</div></div>'
     + '<div class="sect"><h3>بيشتغل على</h3><div class="nowtask">'+e.currentTask+'</div></div>'
     + goalHtml(e)
     + coursesHtml(e)
@@ -517,7 +520,7 @@ if(qt){ const st=document.createElement("style"); st.textContent="*{animation-de
 const h = (location.hash||"").replace("#","");
 if(h){ const f = findEmployee(h); if(f){ ACTIVE_DEPT=f.dept.id; renderTabs(); renderFloor(); renderCards(); openPanel(f.emp.id); } }
 fetch("status.json", {cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); })
-  .then(d=>{ if(d && (d.departments || d.employees)){ DATA=d; renderAll(); } }).catch(()=>{});
+  .then(d=>{ if(d && (d.departments || d.employees)){ DATA=d; normStatus(DATA); renderAll(); } }).catch(()=>{});
 </script>
 </body>
 </html>

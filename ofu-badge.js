@@ -49,7 +49,7 @@
     clear: function () { try { localStorage.removeItem(KEY); } catch (e) {} render(); },
     svg: svg
   };
-  /* Guided tour: loads only when the page URL has ?tour=1 (test mode) until the owner switches it on. */
-  if (/[?&]tour=1\b/.test(location.search)) { var ts = document.createElement("script"); ts.src = base + "ofu-tour.js"; document.head.appendChild(ts); }
+  /* Guided tour: shows once per visitor (remembered in localStorage); ?tour=1 replays it. */
+  root.OFU_TOUR_AUTO = true; var ts = document.createElement("script"); ts.src = base + "ofu-tour.js"; document.head.appendChild(ts);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
 })(window);

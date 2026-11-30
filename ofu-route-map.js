@@ -7,8 +7,8 @@
   var PAGE = { Storage_Tank: "Atmospheric_Storage_Tank.html", Estimate_of_Shrinkage_Factor: "Course_Estimate_of_Shrinkage_Factor.html", "API_K-Factor_Correction": "Course_API_K-Factor_Correction.html" };
   var CSS = "#ofuRM{--g:#20c6a5;--o:#ffd25a;--m:rgba(128,128,128,.45);border:1px solid var(--m);border-radius:14px;padding:14px;margin:16px 0;overflow:hidden;font-family:inherit}" +
     "#ofuRM .t{font-weight:700;font-size:1.05rem}#ofuRM .s{margin:4px 0 12px;opacity:.85;font-size:.92rem}" +
-    "#ofuRM .lv{display:flex;gap:6px;margin:0 0 14px;align-items:center;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}" +
-    "#ofuRM .lv i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--m);display:flex;align-items:center;justify-content:center;font:700 12px Arial,sans-serif;font-style:normal;transition:all .4s}" +
+    "#ofuRM .lv{display:flex;gap:4px;margin:0 0 14px;align-items:center;justify-content:space-between}" +
+    "#ofuRM .lv i{flex:0 0 auto;width:25px;height:25px;box-sizing:border-box;border-radius:50%;border:2px solid var(--m);display:flex;align-items:center;justify-content:center;font:700 12px Arial,sans-serif;font-style:normal;transition:all .4s}" +
     "#ofuRM .lv i.p{background:var(--g);border-color:var(--g);color:#052}#ofuRM .lv i.c{border-color:var(--o);color:var(--o);box-shadow:0 0 0 3px rgba(255,210,90,.2)}" +
     "#ofuRM .map{position:relative}#ofuRM svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}" +
     "#ofuRM .bg{fill:none;stroke:var(--m);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 10}" +

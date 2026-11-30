@@ -157,7 +157,9 @@
       return root.OFUProgress.load(u).then(function (st) {
         if (!st) return;
         var c0 = root.OFUXP.config(), cd = renderCard(c0, st, function () { return root.OFUProgress.requestPromotion(u, st); });
-        renderRoute(c0, st, cd || document.getElementById("ofuXpCard"));
+        var rh = cd || document.getElementById("ofuXpCard");
+        /* Route map (owner approved 30 Nov). Old list stays as fallback if the map script fails. */
+        addScript(base + "ofu-route-map.js?v=1").then(function () { root.OFURouteMap.render(rh, c0, st, { base: base }); }).catch(function () { renderRoute(c0, st, rh); });
       });
     }).catch(function () {});
   }

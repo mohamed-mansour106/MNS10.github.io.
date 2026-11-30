@@ -20,7 +20,7 @@ const SECTIONS = {
   shopping: { icon: "🛒", title: "المشتريات", fields: [["name", "الصنف"], ["price", "السعر", "number"], ["cat", "التصنيف (بيت، مولود، أكل...)"]],
     line: (d) => `<b>${esc(d.name)}</b><small>${d.price ? esc(d.price) : ""} ${d.cat ? "· " + esc(d.cat) : ""}</small>`, toggle: true },
 };
-const TABS = [["today", "🏠", "النهاردة"], ...Object.entries(SECTIONS).map(([k, v]) => [k, v.icon, v.title]), ["papers", "🗂️", "الورق"], ["me", "🌷", "أنا"]];
+const TABS = [["today", "🏠", "النهاردة"], ...Object.entries(SECTIONS).map(([k, v]) => [k, v.icon, v.title]), ["journey", "🌱", "رحلة الطفل"], ["papers", "🗂️", "الورق"], ["me", "🌷", "أنا"]];
 
 function age(b) { const d = new Date(b), n = new Date(); let y = n.getFullYear() - d.getFullYear(), m = n.getMonth() - d.getMonth(); if (n.getDate() < d.getDate()) m--; if (m < 0) { y--; m += 12; } return y > 0 ? `${y} سنة` : `${m} شهر`; }
 function fmt(s) { if (!s) return ""; const d = new Date(s); return isNaN(d) ? esc(s) : d.toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: s.length > 10 ? "short" : undefined }); }
@@ -78,7 +78,7 @@ function startApp() {
   $("authView").classList.add("hidden"); $("appView").classList.remove("hidden");
   $("hi").textContent = "أهلاً " + (profile.name || user.name || "يا أمّ");
   unsub.forEach((f) => f && f()); unsub = [];
-  Object.keys(SECTIONS).forEach((k) => unsub.push(B.subscribe(user.uid, k, (rows) => { data[k] = rows; if (tab === "today" || tab === k) render(); })));
+  Object.keys(SECTIONS).forEach((k) => unsub.push(B.subscribe(user.uid, k, (rows) => { data[k] = rows; if (tab === "today" || tab === k || (tab === "journey" && k === "children")) render(); })));
   loadPapers().then(() => { if (tab === "today" || tab === "papers") render(); });
   renderNav(); render(); startReminders();
 }
@@ -94,6 +94,7 @@ function render() {
   const v = $("view");
   if (lastTab !== tab) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); lastTab = tab; }
   if (tab === "today") return (v.innerHTML = todayHTML());
+  if (tab === "journey") return renderJourney(v);
   if (tab === "papers") return renderPapers(v);
   if (tab === "me") return renderMe(v);
   const S = SECTIONS[tab], rows = (data[tab] || []).slice();
@@ -147,6 +148,51 @@ function todayHTML() {
 // medicine "taken" button on Today screen
 const baseClick = $("view").onclick;
 $("view").onclick = (e) => { const b = e.target.closest("button"); if (b && b.dataset.tab2) { tab = "medicines"; return baseClick(e).then(() => { tab = "today"; }); } return baseClick(e); };
+
+
+/* ---------- child journey (reviewed batches only) ---------- */
+let JD = null, jKid = null, jStop = null;
+function stopFor(birth) { const days = Math.max(0, Math.floor((Date.now() - new Date(birth)) / 864e5)); let s = JD.stops[0]; JD.stops.forEach((x) => { if (days >= x.d0) s = x; }); return { s, over: days > JD.stops[JD.stops.length - 1].d0 + 45 }; }
+function renderJourney(v) {
+  if (!JD) { v.innerHTML = `<div class="card"><p>🌱 ثواني...</p></div>`; fetch("journey.json").then((r) => r.json()).then((j) => { JD = j; if (tab === "journey") render(); }).catch(() => (v.innerHTML = `<div class="card"><p>مقدرتش أفتح رحلة الطفل، جربي تاني.</p></div>`)); return; }
+  const kids = (data.children || []).filter((k) => k.birth);
+  const list = JD.stops;
+  if (!jKid || !kids.find((k) => k.id === jKid)) jKid = kids[0] && kids[0].id;
+  const kid = kids.find((k) => k.id === jKid);
+  let stop;
+  if (jStop && list.find((x) => x.id === jStop)) stop = list.find((x) => x.id === jStop);
+  else if (kid) stop = stopFor(kid.birth).s; else stop = list[0];
+  const over = kid && stopFor(kid.birth).over && stop.id === stopFor(kid.birth).s.id;
+  const done = new Set(kid ? kid.jt || [] : []);
+  const li = (kind, i, t) => { const key = stop.id + ":" + kind + i; return `<label class="jt"><input type="checkbox" data-jt="${key}" ${done.has(key) ? "checked" : ""} ${kid ? "" : "disabled"}><span>${esc(t)}</span></label>`; };
+  const ul = (a) => `<ul>${a.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  const mine = list.filter((x) => x.skills.length).map((x) => x.id);
+  const total = (stop.vaccines || []).length + stop.skills.length, got = [...done].filter((k) => k.startsWith(stop.id + ":")).length;
+  v.innerHTML = `<div class="card"><h2>🌱 رحلة الطفل</h2>
+   <div class="warn">⚠️ معلومات عامة للتوعية من مصادر موثوقة (WHO وCDC وAAP وNHS ووزارة الصحة المصرية)، مش بديل لكلام الدكتور. لو قلقانة على طفلك كلمي الدكتور.</div>
+   ${kids.length ? `<label>الطفل</label><select id="jKid">${kids.map((k) => `<option value="${k.id}" ${k.id === jKid ? "selected" : ""}>${esc(k.name)} (${age(k.birth)})</option>`).join("")}</select>` : `<p>ضيفي طفل بتاريخ ميلاده من تبويب "الأولاد" وهنختار لك المرحلة المناسبة تلقائي. دلوقتي تقدري تتصفحي المراحل.</p>`}
+   <label>المرحلة</label><select id="jStop">${list.map((x) => `<option value="${x.id}" ${x.id === stop.id ? "selected" : ""}>${esc(x.title)} (${esc(x.age)})</option>`).join("")}</select>
+   ${over ? `<p class="small">المراحل الأكبر لسه بتتراجع وهتتضاف قريب. ده آخر مرحلة متاحة.</p>` : ""}</div>
+  <div class="card jc"><h2>${esc(stop.title)} <small>${esc(stop.age)}</small></h2>
+   ${kid ? `<div class="jbar"><i style="width:${total ? Math.round(got / total * 100) : 0}%"></i></div><small>${got} من ${total} اتعلّمت ✔</small>` : ""}
+   <p>${esc(stop.expect)}</p>
+   <h3>💉 التطعيمات</h3>${(stop.vaccines || []).map((t, i) => li("v", i, t)).join("")}
+   <h3>🍼 الأكل</h3>${ul(stop.feeding)}
+   <h3>😴 النوم</h3><p>${esc(stop.sleep)}</p>
+   <h3>🎯 المهارات (علّمي اللي ظهر)</h3>${stop.skills.map((t, i) => li("s", i, t)).join("")}
+   <h3>🧸 اللعب</h3><p>${esc(stop.play)}</p>
+   <h3>🛡️ الأمان</h3>${ul(stop.safety)}
+   <h3>🧩 مشاكل وحلولها</h3>${stop.problems.map((p) => `<details><summary>${esc(p.t)}</summary><p><b>ليه بتحصل:</b> ${esc(p.why)}</p><p><b>اعملي إيه:</b> ${esc(p.do)}</p><p class="dr"><b>🩺 امتى الدكتور:</b> ${esc(p.doctor)}</p></details>`).join("")}
+   <div class="warn dr2"><b>🚨 علامات خطر:</b> ${esc(stop.doctor)}</div>
+   <details><summary>📚 المصادر</summary>${ul(stop.sources)}</details></div>`;
+  $("jKid") && ($("jKid").onchange = (e) => { jKid = e.target.value; jStop = null; render(); });
+  $("jStop").onchange = (e) => { jStop = e.target.value; render(); };
+  v.querySelectorAll("[data-jt]").forEach((c) => (c.onchange = async () => {
+    const s = new Set(kid.jt || []); c.checked ? s.add(c.dataset.jt) : s.delete(c.dataset.jt);
+    kid.jt = [...s]; await B.update(user.uid, "children", kid.id, { jt: kid.jt });
+    if (c.checked) { toast(praise()); }
+  }));
+}
 
 function renderPapers(v) {
   v.innerHTML = `<div class="card"><h2>🗂️ الورق والمستندات</h2>

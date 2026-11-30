@@ -145,6 +145,7 @@ const FALLBACK = {"company":"قسم الإدارة","manager":"هالة - مدي
 const STATUS_AR = {working:"شغال دلوقتي", idle:"فاضي", done:"خلّص شغل النهاردة"};
 /* Status reflects real work: working only with an open daily task or an unfinished goal item, otherwise free. Never upgrades idle to working. */
 function normStatus(D){var F=/^(ليلى|سلوى|نور|لبنى|ياسمين|منى|هالة|ندى|دعاء|رحمة|هدى|ريم|رنا|سلمى)$/;var L=(D&&(D.departments?[].concat.apply([],D.departments.map(function(x){return x.employees||[];})):D.employees))||[];L.forEach(function(e){e.fem=F.test(e.name||"");if(e.status!=="working")return;var open=(e.dailyTasks||[]).some(function(t){return !t.done;})||((e.goal&&e.goal.items)||[]).some(function(i){return i.total!=null&&i.done<i.total;});if(!open)e.status="idle";});}
+function registryHtml(e){var R=e&&e.registry;if(!R||!R.items||!R.items.length)return '';var esc=function(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};var rows=R.items.map(function(i){var n=i.link&&/^https:\/\//.test(i.link)?'<a href="'+esc(i.link)+'" target="_blank" rel="noopener" style="color:#7dd3fc">'+esc(i.name)+'</a>':esc(i.name);return '<div class="rule"><b>'+n+'</b><br><span style="opacity:.8">'+esc(i.date)+' - '+esc(i.status)+(i.note?' - '+esc(i.note):'')+'</span></div>';}).join('');return '<div class="sect"><h3>'+esc(R.title)+'</h3>'+(R.note?'<div class="nowtask" style="margin-bottom:8px">'+esc(R.note)+'</div>':'')+rows+'</div>';}
 function stAr(e){return e.status==="idle"&&e.fem?"فاضية":(STATUS_AR[e.status]||e.status);}
 const LOOKS = {
   jobs:{hair:"short",hairColor:"#241a12"}, admin:{hair:"bun",hairColor:"#2c1f16"},
@@ -485,6 +486,7 @@ function openPanel(id){
     + '<div class="sect"><h3>بيشتغل على</h3><div class="nowtask">'+e.currentTask+'</div></div>'
     + goalHtml(e)
     + coursesHtml(e)
+    + registryHtml(e)
     + '<div class="sect"><h3>قواعد الشغل</h3>'+e.rules.map(r=>'<div class="rule">'+r+'</div>').join("")+'</div>'
     + '<div class="lastdone">آخر حاجة خلّصها: '+e.lastDone+'</div>'
     + '<button class="closebtn" id="closePanel">قفل</button>';

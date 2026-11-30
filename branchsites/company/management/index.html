@@ -145,7 +145,7 @@ const FALLBACK = {"company":"قسم الإدارة","manager":"هالة - مدي
 const STATUS_AR = {working:"شغال دلوقتي", idle:"فاضي", done:"خلّص شغل النهاردة"};
 /* Status reflects real work: working only with an open daily task or an unfinished goal item, otherwise free. Never upgrades idle to working. */
 function normStatus(D){var F=/^(ليلى|سلوى|نور|لبنى|ياسمين|منى|هالة|ندى|دعاء|رحمة|هدى|ريم|رنا|سلمى)$/;var L=(D&&(D.departments?[].concat.apply([],D.departments.map(function(x){return x.employees||[];})):D.employees))||[];L.forEach(function(e){e.fem=F.test(e.name||"");if(e.status!=="working")return;var open=(e.dailyTasks||[]).some(function(t){return !t.done;})||((e.goal&&e.goal.items)||[]).some(function(i){return i.total!=null&&i.done<i.total;});if(!open)e.status="idle";});}
-function stAr(e){return e.status==="idle"&&e.fem?"فاضية":stAr(e);}
+function stAr(e){return e.status==="idle"&&e.fem?"فاضية":(STATUS_AR[e.status]||e.status);}
 const LOOKS = {
   jobs:{hair:"short",hairColor:"#241a12"}, admin:{hair:"bun",hairColor:"#2c1f16"},
   site:{hair:"curly",hairColor:"#1d1610"}, trainer:{hair:"long",hairColor:"#4a2c17"},

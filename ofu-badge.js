@@ -27,8 +27,10 @@
       return o;
     } catch (e) { return null; }
   }
+  function ofuPage() { var p = decodeURIComponent(location.pathname), k = p.indexOf("/MNS10.github.io./"), rel = k >= 0 ? p.slice(k + 18) : p.replace(/^\//, ""); return rel === "" || rel === "index.html" || /^branchsites\/(SWT-Community|College)\//.test(rel); }
   function render() {
     var old = document.getElementById("ofuBadge"); if (old) old.parentNode.removeChild(old);
+    if (!ofuPage()) return;
     var o = read(); if (!o || !document.body) return;
     var small = /\/Quiz\/|\/Exam\.html/i.test(location.pathname), w = small ? 32 : 40;
     var a = document.createElement("a"); a.id = "ofuBadge"; a.href = base + "branchsites/SWT-Community/profile.html";

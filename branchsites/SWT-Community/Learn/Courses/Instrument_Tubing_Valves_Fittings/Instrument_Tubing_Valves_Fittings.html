@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Instrument Tubing, Valves and Fittings | Well Testing Academy</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Modern Design System Tokens */
+        :root {
+            --primary-glow: #00E6F6;
+            --primary-blue: #007bff;
+            --dark-bg: #0b0f19;
+            --card-glass: rgba(255, 255, 255, 0.06);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --text-main: #f3f4f6;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Fixed Course Progress Bar Container */
+        .course-progress-container {
+            position: fixed;
+            top: 70px; /* Aligned beneath standard navbar height */
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 999;
+        }
+
+        .course-progress-bar {
+            width: 14.28%; /* Dynamically calculated based on Tab 1 of 7 */
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-glow));
+            box-shadow: 0 0 12px var(--primary-glow);
+            transition: var(--transition-smooth);
+        }
+
+        /* Hardware Accelerated Slide & Fade Animation for active tabs */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: var(--transition-smooth);
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInSlide 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Aspect-Ratio Video & Graphic Wrappers (Eliminates fixed layouts) */
+        .video-container-modern {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 30px auto;
+            aspect-ratio: 16 / 9;
+            background: #01011a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-container-modern iframe, 
+        .video-container-modern img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none;
+        }
+
+        /* Modernized Glassmorphic Lesson Modules */
+        .explain-modern {
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px auto;
+            width: 100%;
+            max-width: 1000px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+        }
+
+        .explain-modern h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            border-left: 4px solid var(--primary-glow);
+            padding-left: 12px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .explain-modern ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Glass Cards Inside Content Modules */
+        .content-card {
+            background: rgba(11, 15, 25, 0.6) !important;
+            border: 1px solid var(--border-glass);
+            color: var(--text-main) !important;
+            width: 100% !important;
+            max-width: 100%;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .content-card ol, .content-card ul {
+            padding-left: 20px;
+            color: #d1d5db;
+        }
+
+        .content-card li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        mark {
+            background: rgba(0, 230, 246, 0.2);
+            color: var(--primary-glow);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Refined Mobile-Responsive Dark Data Tables */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-glass);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(11, 15, 25, 0.8);
+            color: var(--text-main);
+            min-width: 500px;
+        }
+
+        th {
+            background-color: rgba(31, 41, 55, 0.9);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-glass);
+            font-size: 0.95rem;
+            color: #e5e7eb;
+        }
+
+        tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Modernized Interactive Form Buttons */
+        .navigation-control-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 10px;
+            box-sizing: border-box;
+            gap: 15px;
+        }
+
+        .nav-btn-modern {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: #fff;
+            border: 1px solid var(--border-glass);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .nav-btn-modern:hover {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(0, 230, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn-modern.next {
+            background: linear-gradient(135deg, #2a6df3, #1a4bb8);
+            margin-left: auto;
+        }
+
+        .nav-btn-modern.next:hover {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        /* Cyberpunk Glitch Exam Action Link Button */
+        .button-49 {
+            height: 65px;
+            padding: 0 40px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, transparent 5%, #FF013C 5%);
+            border: 0;
+            color: #fff;
+            box-shadow: 4px 0px 0px var(--primary-glow);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .button-49:hover {
+            box-shadow: 0 0 20px rgba(255, 1, 60, 0.6);
+            transform: scale(1.03);
+        }
+
+        /* Layout Utility Fixes */
+        .text-danger-custom { color: #f87171; font-weight: bold; }
+
+        /* ==========================================================================
+           📱 ADVANCED RESPONSIVE MEDIA QUERIES (Small Screens & Mobile Tuning)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 0 15px;
+                margin-top: 25px !important;
+            }
+
+            h1 {
+                font-size: 1.8rem !important;
+                line-height: 1.3;
+            }
+
+            .video-container-modern {
+                margin: 15px auto;
+                border-radius: 10px;
+            }
+
+            .explain-modern {
+                padding: 20px;
+                margin: 20px auto;
+                border-radius: 12px;
+            }
+
+            .explain-modern h3 {
+                font-size: 1.25rem;
+                margin-bottom: 15px;
+            }
+
+            .content-card {
+                padding: 15px;
+                border-radius: 10px;
+                margin-bottom: 15px;
+            }
+
+            .content-card ol, .content-card ul {
+                padding-left: 15px;
+            }
+
+            .navigation-control-panel {
+                margin: 25px auto;
+            }
+            
+            .nav-btn-modern {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .course-progress-container {
+                top: 60px; /* Adapts to narrower top navbars on small phones */
+                height: 4px;
+            }
+
+            h1 {
+                font-size: 1.5rem !important;
+            }
+
+            .explain-modern {
+                padding: 15px;
+            }
+
+            .content-card b {
+                font-size: 1rem !important;
+            }
+
+            /* Stack navigation buttons vertically for thumb ergonomic safety */
+            .navigation-control-panel {
+                flex-direction: column-reverse;
+                align-items: stretch;
+                gap: 12px;
+                padding: 0;
+            }
+
+            .nav-btn-modern {
+                width: 100%;
+                text-align: center;
+                margin-left: 0 !important; /* Resets desktop auto-margin overrides */
+            }
+
+            .button-49 {
+                width: 100%;
+                padding: 0 20px;
+                font-size: 1rem;
+                letter-spacing: 1px;
+                height: 55px;
+            }
+        }
+
+
+        /*******************************************/
+        /* =====================================
+   MODERN EXPLAIN SECTION
+===================================== */
+
+.explain-modern{
+    background: linear-gradient(180deg,#0f172a,#111827);
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 30px;
+    margin: 25px 0;
+    color: #e2e8f0;
+    line-height: 1.8;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+}
+
+.explain-modern h3{
+    color: #f1c40f;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-left: 5px solid #f1c40f;
+    padding-left: 15px;
+}
+
+.explain-modern h4{
+    color: #38bdf8;
+    margin-top: 30px;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.explain-modern p{
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.explain-modern ul{
+    margin: 15px 0 20px 25px;
+}
+
+.explain-modern li{
+    margin-bottom: 8px;
+}
+
+.explain-modern hr{
+    border: none;
+    height: 1px;
+    background: #334155;
+    margin: 25px 0;
+}
+
+/* =====================================
+   TIP BOX
+===================================== */
+
+.tip-box{
+    background: rgba(14,165,233,0.12);
+    border-left: 5px solid #0ea5e9;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    color: #dbeafe;
+}
+
+/* =====================================
+   WARNING BOX
+===================================== */
+
+.warning-box{
+    background: rgba(239,68,68,0.12);
+    border-left: 5px solid #ef4444;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    color: #fee2e2;
+}
+
+/* =====================================
+   HIGHLIGHT CARD
+===================================== */
+
+.highlight-card{
+    background: linear-gradient(135deg,#1e293b,#0f172a);
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #f8fafc;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+/* =====================================
+   FLOW DIAGRAM
+===================================== */
+
+.flow-diagram{
+    background: #020617;
+    border: 2px dashed #38bdf8;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    font-weight: 700;
+    color: #7dd3fc;
+    line-height: 2;
+    margin: 20px 0;
+    font-size: 1rem;
+}
+
+/* =====================================
+   FORMULA BOX
+===================================== */
+
+.formula-box{
+    background: #020617;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    overflow-x: auto;
+    margin: 20px 0;
+    color: #f8fafc;
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.modern-table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.modern-table thead{
+    background: #f1c40f;
+}
+
+.modern-table thead th{
+    color: #000;
+    padding: 14px;
+    text-align: left;
+    font-weight: 700;
+}
+
+.modern-table tbody tr{
+    background: #111827;
+    border-bottom: 1px solid #334155;
+}
+
+.modern-table tbody tr:nth-child(even){
+    background: #0f172a;
+}
+
+.modern-table td{
+    padding: 14px;
+    color: #e2e8f0;
+}
+
+/* =====================================
+   ENGINEERING NOTE
+===================================== */
+
+.engineering-note{
+    background: rgba(241,196,15,0.12);
+    border-left: 5px solid #f1c40f;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    color: #fef3c7;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width:768px){
+
+    .explain-modern{
+        padding: 20px;
+    }
+
+    .explain-modern h3{
+        font-size: 1.5rem;
+    }
+
+    .explain-modern h4{
+        font-size: 1.1rem;
+    }
+
+    .modern-table{
+        display:block;
+        overflow-x:auto;
+        white-space: nowrap;
+    }
+}
+    </style>
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* ofu-mobile-fit: main used auto side margins in a flex column, so wide content widened the whole page on phones; wide tables now scroll inside their card */
+@media (max-width:768px){
+main{width:100%;min-width:0;box-sizing:border-box}
+.tabs-container,.big-div,.explain-modern{min-width:0}
+.explain-modern table,.big-div table{display:block!important;max-width:100%!important;overflow-x:auto!important;min-width:0!important;width:100%!important;box-sizing:border-box}
+.explain-modern pre,.big-div pre{max-width:100%;overflow-x:auto}
+.explain-modern img,.big-div img,.big-div video{max-width:100%;height:auto}
+}
+</style>
+</head>
+<body>
+
+    <!-- Course Dynamic Completion Progress Tracker -->
+    <div class="course-progress-container">
+        <div class="course-progress-bar" id="courseProgressBar"></div>
+    </div>
+
+    <!-- Navigation Bar Header Layer -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../../../index.html" class="logo">
+                <div class="logo-icon">W</div>
+                <span class="logo-text">Well Testing</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="../../../WTAcademy/Academy.html" class="nav-link">Home</a>
+                <a href="../../../ask.html" class="nav-link" id="askNavLink">Ask Question</a>
+                <a href="../../learn.html" class="nav-link">Learn</a>
+                <a href="../../../News/News.html" class="nav-link">Posts</a>
+                <a href="../../../profile.html" class="nav-link" id="profileNavLink" style="display: none;">Profile</a>
+                <a href="../../../login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
+                <button class="nav-link btn-danger" id="logoutNavBtn" style="display: none;">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Overlay Menu UI -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-header">
+            <div class="logo-icon">W</div>
+            <button class="close-btn" id="closeMobileMenu">&times;</button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../../../WTAcademy/Academy.html" class="mobile-menu-item btn-primary">Home</a>
+            <a href="../../learn.html" class="mobile-menu-item">Learn</a>
+            <a href="../../../News/News.html" class="mobile-menu-item">Posts</a>
+            <a href="../../../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">Profile</a>
+            <a href="../../../login.html" class="mobile-menu-item" id="mobileLoginLink">Login</a>
+            <button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">Sign Out</button>
+        </div>
+    </div>
+
+    <!-- Primary Interface Main Layout Frame Workspace -->
+    <main class="container main-content" style="margin-top: 40px;">
+        <h1 style="color: #fff; text-align: center; margin-bottom: 10px; font-weight: 700;">Instrument Tubing, Valves and Fittings</h1>
+        
+        <div class="tabs-container">
+<div class="big-div tab-content active" id="tab1">
+<div class="explain-modern">
+<h3>Anatomy of a Valve</h3>
+<p>Small valves control and isolate fluid on gauge lines, sample points and instruments. Knowing the parts helps you pick and use them correctly.</p>
+<div style="margin:14px 0;text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150" width="100%" style="max-width:360px" role="img" aria-label="Needle valve: handle, stem, needle tip, seat, flow"><g font-family="Arial" font-size="13" fill="#eef5ff"><rect x="40" y="70" width="250" height="36" fill="#132238" stroke="#20c6a5" stroke-width="3"/><rect x="150" y="30" width="30" height="42" fill="#192d46" stroke="#ffd25a" stroke-width="2"/><rect x="125" y="14" width="80" height="14" rx="6" fill="#192d46" stroke="#20c6a5" stroke-width="2"/><path d="M165 72 l-8 20 h16 z" fill="#ffd25a"/><text x="215" y="25">Handle</text><text x="190" y="55">Stem</text><text x="100" y="62" fill="#ffd25a">Needle tip and seat</text><text x="14" y="128" fill="#a9bad0">Flow in</text><text x="250" y="128" fill="#a9bad0">Flow out</text></g><path d="M10 88 h28 m-6 -5 l6 5 l-6 5 M292 88 h28 m-6 -5 l6 5 l-6 5" stroke="#a9bad0" stroke-width="2" fill="none"/></svg></div>
+<ul><li>A <b>needle valve</b> has a pointed stem that closes a small seat. It gives fine control of a small flow.</li><li>A <b>ball valve</b> turns a ball with a hole through it. A quarter turn opens or closes it fully.</li><li>A <b>check valve</b> lets fluid pass one way and blocks the way back.</li><li>The <b>body</b> holds pressure. The <b>packing</b> seals around the stem so fluid does not leak out.</li><li>Mark the flow direction on valves that have one, and fit them the right way round.</li></ul>
+<div class="tip-box">Use isolation valves to stop flow. Use needle valves to control it.</div>
+</div>
+<div class="navigation-control-panel"><button class="nav-btn-modern next" onclick="openTab('tab2')">Next Module &rarr;</button></div>
+</div>
+
+<div class="big-div tab-content" id="tab2">
+<div class="explain-modern">
+<h3>Tube Connections</h3>
+<p>A fitting must seal against pressure and survive vibration. There are two common ideas.</p>
+<div style="margin:14px 0;text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 226" width="100%" style="max-width:360px" role="img" aria-label="Tube cut square and clean, Tube pushed fully into the fitting, Nut tightened to the set amount, Leak check at working pressure"><rect x="10" y="4" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="28" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Tube cut square and clean</text><path d="M165 44 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="64" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="88" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Tube pushed fully into the fitting</text><path d="M165 104 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="124" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="148" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Nut tightened to the set amount</text><path d="M165 164 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="184" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="208" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Leak check at working pressure</text></svg></div>
+<ul><li><b>Compression fittings</b> squeeze a ferrule onto the tube. The ferrule grips and seals.</li><li><b>Cone and thread</b> connections seal with a coned tube end and a threaded gland, common on high pressure lines.</li><li>Never mix parts from different makers or systems. The shapes may look close and still not seal.</li><li>Tube must be cut square, deburred and clean before it enters the fitting.</li></ul>
+<div class="tip-box">A leak at a fitting is usually a preparation fault, not a bad fitting.</div>
+</div>
+<div class="navigation-control-panel"><button class="nav-btn-modern" onclick="openTab('tab1')">&larr; Previous</button><button class="nav-btn-modern next" onclick="openTab('tab3')">Next Module &rarr;</button></div>
+</div>
+
+<div class="big-div tab-content" id="tab3">
+<div class="explain-modern">
+<h3>Choosing Tube and Material</h3>
+<p>Tube size, wall and material decide how much pressure it can carry and how it ages.</p>
+<div style="margin:14px 0;text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 226" width="100%" style="max-width:360px" role="img" aria-label="Fluid and corrosion risk, Working pressure and temperature, Tube size and wall thickness, Material and certificate"><rect x="10" y="4" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="28" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Fluid and corrosion risk</text><path d="M165 44 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="64" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="88" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Working pressure and temperature</text><path d="M165 104 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="124" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="148" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Tube size and wall thickness</text><path d="M165 164 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="184" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="208" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Material and certificate</text></svg></div>
+<ul><li><b>Stainless steel</b> is a common choice for oil and gas instrument lines because it resists corrosion.</li><li>A thicker <b>wall</b> carries more pressure. Use the rating from the tube maker.</li><li>Some fluids attack some materials. Check the fluid before you choose.</li><li>Use <b>annealed, seamless</b> tube where the fitting maker requires it.</li><li>Keep the certificate with the tube so the rating can be proven.</li></ul>
+<div class="tip-box">The system is only as strong as its weakest part: tube, fitting or valve.</div>
+</div>
+<div class="navigation-control-panel"><button class="nav-btn-modern" onclick="openTab('tab2')">&larr; Previous</button><button class="nav-btn-modern next" onclick="openTab('tab4')">Next Module &rarr;</button></div>
+</div>
+
+<div class="big-div tab-content" id="tab4">
+<div class="explain-modern">
+<h3>Filters and Check Valves</h3>
+<p>Dirt and backflow are two common causes of instrument trouble.</p>
+<div style="margin:14px 0;text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 226" width="100%" style="max-width:360px" role="img" aria-label="Fluid from the process, Filter holds back dirt, Check valve blocks backflow, Clean flow to the instrument"><rect x="10" y="4" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="28" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Fluid from the process</text><path d="M165 44 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="64" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="88" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Filter holds back dirt</text><path d="M165 104 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="124" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="148" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Check valve blocks backflow</text><path d="M165 164 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="184" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="208" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Clean flow to the instrument</text></svg></div>
+<ul><li>A small <b>filter</b> protects needle seats and instruments from dirt and scale.</li><li>Filters clog. Plan a way to clean or replace them.</li><li>A <b>check valve</b> protects a line from reverse flow, for example when a pump stops.</li><li>Check valves can stick open with dirt, so they are not a replacement for an isolation valve.</li></ul>
+<div class="tip-box">A check valve is a safeguard, not a tight shut-off.</div>
+</div>
+<div class="navigation-control-panel"><button class="nav-btn-modern" onclick="openTab('tab3')">&larr; Previous</button><button class="nav-btn-modern next" onclick="openTab('tab5')">Next Module &rarr;</button></div>
+</div>
+
+<div class="big-div tab-content" id="tab5">
+<div class="explain-modern">
+<h3>Pressure, Temperature and Flow Capacity</h3>
+<p>Every valve and fitting has limits. Stay inside them.</p>
+<div style="margin:14px 0;text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 226" width="100%" style="max-width:360px" role="img" aria-label="Rated working pressure, Rated temperature range, Flow coefficient (Cv), Choose a margin above the duty"><rect x="10" y="4" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="28" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Rated working pressure</text><path d="M165 44 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="64" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="88" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Rated temperature range</text><path d="M165 104 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="124" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="148" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Flow coefficient (Cv)</text><path d="M165 164 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="184" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="208" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Choose a margin above the duty</text></svg></div>
+<ul><li>The <b>pressure rating</b> falls as temperature rises. Use the rating at your temperature.</li><li>The <b>Cv</b> value tells how much liquid a valve passes for a given pressure drop. A bigger Cv passes more flow.</li><li>A valve that is too small for the flow will choke it. A valve that is too large controls poorly.</li><li>Choose a rating well above the highest expected pressure.</li></ul>
+<div class="tip-box">Read the rating on the part or its data sheet. Never guess.</div>
+</div>
+<div class="navigation-control-panel"><button class="nav-btn-modern" onclick="openTab('tab4')">&larr; Previous</button><button class="nav-btn-modern next" onclick="openTab('tab6')">Next Module &rarr;</button></div>
+</div>
+
+<div class="big-div tab-content" id="tab6">
+<div class="explain-modern">
+<h3>Materials and Seals</h3>
+<p>Seals are soft parts that leak first. Pick them for the fluid and the temperature.</p>
+<div style="margin:14px 0;text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 226" width="100%" style="max-width:360px" role="img" aria-label="Metal body and tube, Soft seal or O-ring, Check fluid compatibility, Check temperature limit"><rect x="10" y="4" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="28" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Metal body and tube</text><path d="M165 44 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="64" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="88" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Soft seal or O-ring</text><path d="M165 104 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="124" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="148" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Check fluid compatibility</text><path d="M165 164 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="184" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="208" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Check temperature limit</text></svg></div>
+<ul><li><b>Elastomer seals</b> (rubber types) work in a limited temperature range and with certain fluids.</li><li><b>PTFE</b> and similar plastics resist many chemicals but can creep under load.</li><li>Gas that dissolves in a seal can make it swell or blister when pressure drops quickly.</li><li>Keep a record of the seal type fitted so the right spare is used.</li></ul>
+<div class="tip-box">The most common cause of a leaking valve is the wrong seal for the fluid.</div>
+</div>
+<div class="navigation-control-panel"><button class="nav-btn-modern" onclick="openTab('tab5')">&larr; Previous</button><button class="nav-btn-modern next" onclick="openTab('tab7')">Next Module &rarr;</button></div>
+</div>
+
+<div class="big-div tab-content" id="tab7">
+<div class="explain-modern">
+<h3>Safe Installation and Maintenance</h3>
+<p>Most failures come from installation and handling, not from the part itself.</p>
+<div style="margin:14px 0;text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 226" width="100%" style="max-width:360px" role="img" aria-label="Depressurize and isolate, Fit with correct parts and torque, Test slowly to working pressure, Inspect and record"><rect x="10" y="4" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="28" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Depressurize and isolate</text><path d="M165 44 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="64" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="88" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Fit with correct parts and torque</text><path d="M165 104 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="124" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="148" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Test slowly to working pressure</text><path d="M165 164 v14 m-5 -5 l5 5 l5 -5" stroke="#ffd25a" stroke-width="2.5" fill="none"/><rect x="10" y="184" width="310" height="38" rx="9" fill="#132238" stroke="#20c6a5" stroke-width="2"/><text x="165" y="208" text-anchor="middle" font-family="Arial" font-size="14" fill="#eef5ff">Inspect and record</text></svg></div>
+<ul><li>Always <b>isolate and depressurize</b> before opening any connection.</li><li>Tighten to the maker's setting. Over-tightening damages ferrules and threads.</li><li>Support tubing so vibration does not fatigue the fittings.</li><li>Raise pressure slowly and check for leaks with a safe leak-test fluid.</li><li>Never reuse a damaged ferrule or seal. Replace it.</li></ul>
+<div class="tip-box">If you cannot safely isolate the line, stop and ask before you open it.</div>
+</div>
+<div class="navigation-control-panel"><button class="nav-btn-modern" onclick="openTab('tab6')">&larr; Previous</button><button class="nav-btn-modern next" onclick="openTab('tab8')">Next Module &rarr;</button></div>
+</div>
+
+<div class="big-div tab-content" id="tab8">
+<div class="explain-modern">
+<h3>Course Summary</h3>
+<table><thead><tr><th>Item</th><th>Point</th></tr></thead><tbody>
+<tr><td>Valves</td><td>Needle controls, ball isolates, check stops backflow</td></tr>
+<tr><td>Connections</td><td>Compression or cone and thread, never mixed</td></tr>
+<tr><td>Tube</td><td>Right size, wall, material and certificate</td></tr>
+<tr><td>Protection</td><td>Filter for dirt, check valve for backflow</td></tr>
+<tr><td>Limits</td><td>Pressure falls with temperature, Cv for flow</td></tr>
+<tr><td>Seals</td><td>Match fluid and temperature</td></tr>
+<tr><td>Safety</td><td>Isolate, depressurize, torque correctly, test slowly</td></tr>
+</tbody></table>
+<div class="content-card">
+<span style="display: block; font-size: 1.1rem; margin-bottom: 20px; color: var(--primary-glow); font-weight: 600;">Final examination</span>
+<ol><li>Find a quiet place before you start.</li><li>Make sure your connection is stable.</li><li>Do not leave the exam page or refresh it while the timer runs.</li></ol>
+<div style="text-align: center; margin: 40px 0 20px 0;">
+<a href="Quiz/Quiz.html" style="text-decoration: none;"><button class="button-49"><b>START FINAL EXAMINATION</b></button></a>
+</div></div>
+</div>
+<div class="navigation-control-panel"><button class="nav-btn-modern" onclick="openTab('tab7')">&larr; Previous</button></div>
+</div>
+
+        </div>
+    </main>
+
+    <!-- Footer Area Block Container -->
+    <footer class="footer" style="background: rgba(11, 15, 25, 0.9); border-top: 1px solid var(--border-glass); padding: 20px 0; margin-top: 60px;">
+        <div class="container" style="text-align: center; color: #9ca3af; font-size: 0.9rem;">
+            <p>&copy; 2026 Well Testing Community. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase App Platform Production Client SDK Hook Modules Setup -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Custom Runtime Domain Core Architecture Source Logic Hooks dependencies -->
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/firestore.js"></script>
+    <script src="../../../js/app.js"></script>
+
+    <!-- UI Core Automation Engine Controller Functions Module -->
+    <script>
+        /**
+         * Orchestrates tab transitions and calculates exact completion progress metrics.
+         * @param {string} tabId Target navigation card identifier string.
+         */
+        function openTab(tabId) {
+            const currentStep = parseInt(tabId.replace('tab', ''));
+            const totalSteps = 8; 
+            
+            const activePercentage = (currentStep / totalSteps) * 100;
+            
+            const progressBar = document.getElementById('courseProgressBar');
+            if (progressBar) {
+                progressBar.style.width = activePercentage + '%';
+            }
+
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            const targetPane = document.getElementById(tabId);
+            if (targetPane) {
+                targetPane.classList.add('active');
+                
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        const openBtn = document.getElementById("mobileMenuBtn");
+        const closeBtn = document.getElementById("closeMobileMenu");
+        const overlay = document.getElementById("mobileMenuOverlay");
+        
+        if(openBtn && closeBtn && overlay) {
+            openBtn.addEventListener("click", () => overlay.classList.add("active"));
+            closeBtn.addEventListener("click", () => overlay.classList.remove("active"));
+        }
+    </script>
+</body>
+</html>

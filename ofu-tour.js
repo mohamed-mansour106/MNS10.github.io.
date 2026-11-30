@@ -30,7 +30,7 @@
     box.querySelector("#ofuTourNext").onclick = function () { if (last) end(); else { i++; show(); } };
     arrow.style.display = "none"; box.style.top = "auto"; box.style.bottom = "auto";
     if (t) {
-      try { t.scrollIntoView({ block: "center" }); } catch (e) {}
+      try { t.scrollIntoView({ block: "center", behavior: "instant" }); } catch (e) {}
       var r = t.getBoundingClientRect(), below = r.bottom + 190 < window.innerHeight;
       arrow.style.display = "block"; arrow.textContent = below ? "\u2B06" : "\u2B07";
       arrow.style.left = Math.max(4, Math.min(window.innerWidth - 40, r.left + r.width / 2 - 14)) + "px";

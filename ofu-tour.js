@@ -25,6 +25,7 @@
     if (!box) box = el("div", "position:fixed;left:50%;transform:translateX(-50%);width:min(340px,calc(100vw - 24px));background:#132238;color:#eef5ff;border:1px solid #20c6a5;border-radius:12px;padding:14px;font:15px/1.4 Arial,sans-serif;z-index:99993;box-sizing:border-box;");
     if (!arrow) arrow = el("div", "position:fixed;z-index:99992;font-size:34px;line-height:1;color:#ffd25a;pointer-events:none;");
     var last = i === STEPS.length - 1;
+    box.setAttribute("dir", "ltr"); box.style.textAlign = "left";
     box.innerHTML = '<div style="font-weight:700;margin-bottom:4px;color:#20c6a5">' + s.title + '</div><div>' + text + '</div><div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px;align-items:center"><span style="opacity:.7;font-size:13px">' + (i + 1) + " / " + STEPS.length + '</span><span><button id="ofuTourSkip" style="background:none;border:1px solid #556;color:#cbd;border-radius:8px;padding:8px 12px;margin-right:6px;min-height:40px">Skip</button><button id="ofuTourNext" style="background:#20c6a5;border:0;color:#062;font-weight:700;border-radius:8px;padding:8px 16px;min-height:40px">' + (last ? "Done" : "Next") + "</button></span></div>";
     box.querySelector("#ofuTourSkip").onclick = end;
     box.querySelector("#ofuTourNext").onclick = function () { if (last) end(); else { i++; show(); } };
@@ -40,6 +41,7 @@
   }
   function start() { i = 0; end(); show(); }
   root.OFUTour = { start: start, reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} } };
-  function boot() { if (/[?&]tour=1\b/.test(location.search) || (root.OFU_TOUR_AUTO && !seen())) start(); }
+  function ofuPage() { var p = decodeURIComponent(location.pathname), k = p.indexOf("/MNS10.github.io./"), rel = k >= 0 ? p.slice(k + 18) : p.replace(/^\//, ""); return rel === "" || rel === "index.html" || /^branchsites\/(SWT-Community|College)\//.test(rel); }
+  function boot() { if (/[?&]tour=1\b/.test(location.search) || (root.OFU_TOUR_AUTO && ofuPage() && !seen())) start(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })(window);

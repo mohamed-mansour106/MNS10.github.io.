@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crude Oil API Correction Calculator</title>
+<style>
+:root{--bg:#0b1424;--panel:#132238;--panel2:#192d46;--text:#eef5ff;--muted:#a9bad0;--accent:#20c6a5;--line:#29415e;--warn:#ffd27a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(145deg,#091321,#10243b);color:var(--text);min-height:100vh;padding:24px}
+.wrap{max-width:900px;margin:auto}
+header{margin-bottom:22px}
+.kicker{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(25px,4vw,36px);margin:8px 0}
+.sub{color:var(--muted);line-height:1.5}
+.card{background:rgba(19,34,56,.96);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #0003}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+input{width:100%;padding:14px;border:1px solid #3b5675;border-radius:10px;background:#0c1a2c;color:var(--text);font-size:18px;outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #20c6a522}
+button{border:0;border-radius:10px;padding:14px 20px;font-size:15px;font-weight:bold;cursor:pointer;background:var(--accent);color:#06251f;margin-top:18px}
+button.secondary{background:#29415e;color:var(--text);margin-left:8px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result{background:var(--panel2);border:1px solid var(--line);padding:16px;border-radius:12px}
+.result .name{font-size:12px;color:var(--muted);margin-bottom:8px}
+.result .value{font-size:26px;font-weight:bold;overflow-wrap:anywhere}
+.primary{border-color:#168f7a}
+.primary .value{color:var(--accent);font-size:34px}
+.note{border-left:4px solid var(--warn);padding:12px 14px;background:#332b1b66;color:#ffe7b5;line-height:1.5;border-radius:7px;font-size:13px}
+.small{color:var(--muted);font-size:12px;line-height:1.5}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+@media(max-width:600px){body{padding:15px}.grid,.results{grid-template-columns:1fr}.card{padding:17px}button{width:100%}button.secondary{margin-left:0}}
+</style>
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Oilfield University • Calculation Tools</div>
+  <h1>Crude Oil API Correction</h1>
+  <div class="sub">Estimate API Gravity corrected to the reference temperature of 60°F.</div>
+</header>
+
+<section class="card">
+  <h2 style="margin-top:0;font-size:19px">Input parameters</h2>
+  <div class="grid">
+    <div>
+      <label for="api">Measured API (°API)</label>
+      <input id="api" type="number" step="any" value="48.8">
+    </div>
+    <div>
+      <label for="temp">Sample temperature (°F)</label>
+      <input id="temp" type="number" step="any" value="102">
+    </div>
+    <div>
+      <label for="ref">Reference temperature (°F)</label>
+      <input id="ref" type="number" step="any" value="60" readonly>
+    </div>
+    <div>
+      <label for="pressure">Observed pressure (psig)</label>
+      <input id="pressure" type="number" step="any" value="0">
+    </div>
+  </div>
+  <button onclick="calculate()">Calculate API @ 60°F</button>
+  <button class="secondary" onclick="resetForm()">Reset</button>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0;font-size:19px">Calculated results</h2>
+  <div class="results">
+    <div class="result primary">
+      <div class="name">Estimated API @ 60°F</div>
+      <div class="value" id="api60">—</div>
+    </div>
+    <div class="result">
+      <div class="name">CTL</div>
+      <div class="value" id="ctl">—</div>
+    </div>
+    <div class="result">
+      <div class="name">Observed specific gravity (60/60 basis)</div>
+      <div class="value" id="sgobs">—</div>
+    </div>
+    <div class="result">
+      <div class="name">Corrected specific gravity @ 60°F</div>
+      <div class="value" id="sg60">—</div>
+    </div>
+    <div class="result">
+      <div class="name">Observed density (kg/m³)</div>
+      <div class="value" id="rhoobs">—</div>
+    </div>
+    <div class="result">
+      <div class="name">Corrected density @ 60°F (kg/m³)</div>
+      <div class="value" id="rho60">—</div>
+    </div>
+  </div>
+  <p class="small" id="status" aria-live="polite">Enter the measured API and sample temperature, then calculate.</p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0;font-size:18px">Calculation method</h2>
+  <p class="small">This prototype uses an iterative generalized crude-oil temperature correction correlation (2004-style) and assumes 0 psig unless changed. It does not include a separate glass-hydrometer thermal-expansion correction.</p>
+  <div class="note"><strong>Important:</strong> This is a learning prototype, not a validated reproduction of Fekete or a certified API MPMS / ASTM implementation. Its previous comparison against your three Fekete examples showed a material difference. Do not use the output for operational, custody-transfer, or reporting decisions until the exact Fekete method and applicable standard version are confirmed and independently validated.</div>
+</section>
+
+<footer>Crude Oil API Correction Calculator • Reference temperature: 60°F</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function calculate(){
+  const api = Number($('api').value);
+  const tempF = Number($('temp').value);
+  const pressure = Number($('pressure').value);
+  if(!Number.isFinite(api)||!Number.isFinite(tempF)||!Number.isFinite(pressure)||api<=-131.5){
+    $('status').textContent='Please enter valid numeric values. API must be greater than -131.5.';
+    return;
+  }
+  const sgObs = 141.5/(api+131.5);
+  const rhoObs = sgObs*999.016;
+  const dT = (tempF-60.0068749)*5/9;
+  let rho60 = rhoObs, ctl = 1, alpha = 0;
+  // Iterative generalized crude-oil correlation; 15 iterations, matching the spreadsheet prototype.
+  for(let i=0;i<15;i++){
+    alpha = 341.0957/(rho60*rho60);
+    ctl = Math.exp(-alpha*dT*(1+0.8*alpha*(dT+0.01374979547)));
+    rho60 = rhoObs/ctl;
+  }
+  const sg60 = rho60/999.016;
+  const api60 = 141.5/sg60-131.5;
+  const fmt=(n,d=5)=>Number.isFinite(n)?n.toFixed(d):'—';
+  $('api60').textContent=fmt(api60,2)+'°';
+  $('ctl').textContent=fmt(ctl,6);
+  $('sgobs').textContent=fmt(sgObs,6);
+  $('sg60').textContent=fmt(sg60,6);
+  $('rhoobs').textContent=fmt(rhoObs,3);
+  $('rho60').textContent=fmt(rho60,3);
+  $('status').textContent=`Calculated with ${pressure.toFixed(2)} psig entered. Pressure is displayed as an input but is not applied in this simplified prototype.`;
+}
+function resetForm(){
+  $('api').value='48.8'; $('temp').value='102'; $('ref').value='60'; $('pressure').value='0';
+  ['api60','ctl','sgobs','sg60','rhoobs','rho60'].forEach(id=>$(id).textContent='—');
+  $('status').textContent='Enter the measured API and sample temperature, then calculate.';
+}
+calculate();
+</script>
+<!-- Firebase + site login (loads the XP hooks) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="../../js/auth.js"></script>
+</body>
+</html>

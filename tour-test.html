@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>Tour test</title></head>
+<body style="font-family:Arial;background:#0b1424;color:#eef5ff;padding:20px">Loading the home page with the tour...
+<script>
+fetch("index.html").then(function(r){return r.text();}).then(function(h){
+  var b=location.href.replace(/[^\/]*$/,"");
+  h=h.replace("<head>","<head><base href=\""+b+"\">");
+  document.open();document.write(h);document.close();
+  var s=document.createElement("script");s.src=b+"ofu-tour.js?"+Date.now();window.OFU_TOUR_AUTO=0;
+  setTimeout(function(){document.body.appendChild(s);s.onload=function(){window.OFUTour.reset();window.OFUTour.start();};},800);
+});
+</script></body></html>

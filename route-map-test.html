@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>Route map test</title>
 <style>body{margin:0;padding:12px;background:#0b1424;color:#eef5ff;font-family:Roboto,Arial,sans-serif}.note{font-size:.8rem;opacity:.7;margin:0 0 8px}</style></head>
 <body><p class="note">Test page. Real course list for Level 1 with SAMPLE progress (first 3 courses passed, 900 XP). Not a real user.</p><div id="h"></div>
-<script src="ofu-route-map.js"></script>
 <script>
+var sc=document.createElement("script");sc.src="ofu-route-map.js?"+Date.now();sc.onload=function(){
 fetch("ofu-progression.json").then(function(r){return r.json();}).then(function(cfg){
   var keys=Object.keys(cfg.courses).filter(function(k){return cfg.courses[k].position===1;}),done={};
   keys.slice(0,3).forEach(function(k){done["pass:"+k]=1;});
   OFURouteMap.render(document.getElementById("h"),cfg,{position:1,xp:900,done:done},{base:""});
-});
+});};document.head.appendChild(sc);
 </script></body></html>

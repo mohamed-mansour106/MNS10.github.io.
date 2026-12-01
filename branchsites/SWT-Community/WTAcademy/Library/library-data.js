@@ -167,6 +167,17 @@ const ACADEMY_MODULES = [
       duration: '45 mins',
       summary: 'What NORM is, where it collects, types of radiation, routes into the body, measuring, protective equipment, waste and cleaning.',
       keywords: ['norm', 'radiation', 'radium', 'alara', 'ppe', 'waste', 'hse']
+    },
+    {
+      id: 'mod-16',
+      code: 'MOD-16',
+      title: '16 - Pressure Ratings, Flow and Safety Devices',
+      category: 'Surface Well Testing',
+      status: 'Available Now',
+      slideCount: 11,
+      duration: '55 mins',
+      summary: 'Working and test pressure, pressure test steps, critical flow and its risks, PSV and PVRV, surge and gauge tanks, force, control valves and fail positions.',
+      keywords: ['test pressure', 'critical flow', 'hydrates', 'erosion', 'psv', 'pvrv', 'pcv', 'fail open', 'surge tank']
     }
 
 

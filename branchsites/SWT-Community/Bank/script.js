@@ -13680,6 +13680,78 @@ const questions =  [
     explanation: "Real data confirms the estimate."
   },
 
+  // --- REFRACTOMETER (added 1 Dec 2026) ---
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "On a percent NaCl scale, a refractometer reads 2 percent. What is the salinity in ppm?",
+    options: ["20,000 ppm","2,000 ppm","200,000 ppm","200 ppm"],
+    correctIndex: 0,
+    explanation: "On a percent NaCl scale, 1 percent is 10,000 ppm, so 2 x 10,000 = 20,000 ppm."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "What does a refractometer measure directly?",
+    options: ["How much light bends in the liquid","The weight of the sample","The color of the sample","The pressure of the sample"],
+    correctIndex: 0,
+    explanation: "It measures how much light bends in the liquid, and shows that on a scale."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "What should you put on the prism to set the zero?",
+    options: ["The water sample","Distilled water","Drilling mud","Salt water"],
+    correctIndex: 1,
+    explanation: "Zero is set with pure water so the reading shows only the effect of the dissolved salt."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "Why wipe the prism clean and dry between samples?",
+    options: ["To make it shine","To cool the sample","Old liquid mixes with the new sample and shifts the reading","To start the timer"],
+    correctIndex: 2,
+    explanation: "Leftover liquid changes the line, so the reading is wrong."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "On a percent NaCl scale, a refractometer reads 0.5 percent. What is the salinity in ppm?",
+    options: ["50 ppm","500 ppm","50,000 ppm","5,000 ppm"],
+    correctIndex: 3,
+    explanation: "0.5 x 10,000 = 5,000 ppm."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "When more salt dissolves in water, what happens to its refractive index?",
+    options: ["It decreases","It stays the same","It increases","It becomes zero"],
+    correctIndex: 2,
+    explanation: "Dissolved salt makes light bend more, so the index and the reading go up."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "Why does temperature matter for a refractometer reading?",
+    options: ["The reading changes with temperature","The prism changes color","The salt evaporates","The scale turns off"],
+    correctIndex: 0,
+    explanation: "Temperature changes how much light bends, so use the temperature the instrument is made for, or one with automatic correction."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "A refractometer is read on a NaCl scale. How are other dissolved solids treated?",
+    options: ["They are ignored","They are read as if they were salt","They cancel the reading","They make the reading zero"],
+    correctIndex: 1,
+    explanation: "The instrument responds to total dissolved material, so the result is an estimate of salt, not a lab analysis."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "To change ppm into mg/L, what else do you need?",
+    options: ["The temperature of the room","The size of the prism","The color of the sample","The density of the sample"],
+    correctIndex: 3,
+    explanation: "mg/L equals ppm times the density in g/cm3. The density must be known."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "Chloride is about 0.607 of the weight of NaCl. A sample has 5,000 ppm NaCl. About how much chloride is that?",
+    options: ["About 3,035 ppm","About 5,000 ppm","About 8,200 ppm","About 607 ppm"],
+    correctIndex: 0,
+    explanation: "5,000 x 0.607 is about 3,035 ppm. The ratio comes from 35.45 divided by 58.44."
+  },
+
 ];
 
 console.log("Total Questions: " + questions.length);

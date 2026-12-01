@@ -15101,6 +15101,204 @@ const questions =  [
     options: ["It makes the oil lighter","It cools the separator","It has no effect","It can send pressure into a line rated lower or not meant to hold it"],
     correctIndex: 3,
     explanation: "Passing is a barrier failure and must be fixed under the procedure."
+  },
+
+  // --- H2S AWARENESS (added 1 Dec 2026) ---
+  {
+    category: "New Material: H2S Awareness",
+    question: "What is H2S?",
+    options: ["A cooling fluid","A pump part","Hydrogen sulfide, a toxic gas with two hydrogen atoms and one sulfur atom","A type of oil"],
+    correctIndex: 2,
+    explanation: "Its formula is H2S."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Can you see H2S?",
+    options: ["Yes, it is yellow","Yes, it is black smoke","Only at night","No, it is colorless"],
+    correctIndex: 3,
+    explanation: "The air can look normal while the gas is present."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Why must you never rely on your nose to detect H2S?",
+    options: ["At high concentration it dulls the sense of smell, so the smell seems to disappear","It has no smell at all","It smells of flowers","The nose is more accurate than a detector"],
+    correctIndex: 0,
+    explanation: "If the smell suddenly stops, the danger may be higher, not lower."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Compared with air, H2S is:",
+    options: ["Always mixed evenly","Slightly heavier, so it collects in low places","Much lighter, so it rises","The same weight"],
+    correctIndex: 1,
+    explanation: "Pits, cellars, tank bottoms and low areas can hold gas."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "What is the main danger of H2S?",
+    options: ["It lowers pressure","It makes noise","It is toxic and harms the body quickly","It makes equipment hot"],
+    correctIndex: 2,
+    explanation: "It is also flammable, but poisoning is the main danger."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Where does H2S in a well come from?",
+    options: ["Only from the air","Only from the choke","From the generator","The reservoir, and sometimes bacteria in water and closed systems"],
+    correctIndex: 3,
+    explanation: "Some wells are sour (contain H2S) and some are sweet."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "A well was clean on earlier jobs. What should you assume now?",
+    options: ["Measure it every time, because H2S can appear later","It is still safe, no need to check","Only check once a year","Ask the neighbour well"],
+    correctIndex: 0,
+    explanation: "Conditions can change with production and water entry."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Which equipment can hold trapped H2S?",
+    options: ["Only the office","Separators, tanks, cellars, pits, lines and hoses","Only the gauge","Only the generator"],
+    correctIndex: 1,
+    explanation: "Gas can be released when you open, disconnect or clean."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "How does H2S harm the body?",
+    options: ["It lowers your temperature","It only dries the skin","It stops cells from using oxygen","It only makes you thirsty"],
+    correctIndex: 2,
+    explanation: "You may be breathing but the body cannot use the oxygen."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Which symptoms mean you should leave the area at once?",
+    options: ["Only hunger","Only a cold hand","Nothing","Burning eyes, headache, dizziness or breathing difficulty"],
+    correctIndex: 3,
+    explanation: "Do not wait. Move away from the gas, warn others and raise the alarm."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "A colleague collapses in a gas area. What is the right first action?",
+    options: ["Raise the alarm and let trained people with breathing apparatus rescue him","Run in without protection","Wait and watch","Take off your mask"],
+    correctIndex: 0,
+    explanation: "Rescuers who enter without protection can become victims too."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "What does ppm mean?",
+    options: ["Pumps per mile","Parts per million","Pounds per minute","Pressure per meter"],
+    correctIndex: 1,
+    explanation: "It is the unit used on H2S detectors."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "A detector alarm starts. What should you do?",
+    options: ["Ignore it","Move the detector to your pocket","Treat it as real, leave as per the plan and report","Switch it off"],
+    correctIndex: 2,
+    explanation: "A detector alarms because it senses gas, even if you cannot smell it."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Where should a personal H2S detector be worn?",
+    options: ["On the ground","In the cabin","In a bag","On the chest, near the breathing zone"],
+    correctIndex: 3,
+    explanation: "It should sense the air you breathe."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "What is a fixed H2S monitor for?",
+    options: ["Watching an area such as the separator, tank or cellar and alarming everyone","Measuring oil volume","Heating the line","Storing data"],
+    correctIndex: 0,
+    explanation: "It covers the place, while personal detectors cover each person."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Which breathing protection is suitable for working in H2S?",
+    options: ["A cap","SCBA supplied with clean air","An ordinary dust mask","A cloth over the mouth"],
+    correctIndex: 1,
+    explanation: "Ordinary filter or dust masks do not protect against H2S."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "What does SCBA stand for?",
+    options: ["Standard Clean Barrel Air","Surface Choke Barrier Assembly","Self Contained Breathing Apparatus","Safe Chemical Boiler Area"],
+    correctIndex: 2,
+    explanation: "It supplies air from a cylinder on your back."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "What should you check before wearing SCBA?",
+    options: ["Only the colour","Only the weight","Nothing","Cylinder pressure, mask fit and no leaks"],
+    correctIndex: 3,
+    explanation: "Also know how long your air lasts and leave before it runs low."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Is it acceptable to remove the SCBA mask in a gas area because you feel hot?",
+    options: ["No, never","Yes, for a short time","Yes, if the wind is strong","Yes, if you are experienced"],
+    correctIndex: 0,
+    explanation: "One breath of high H2S can be fatal."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Where should you stand when H2S may be released?",
+    options: ["Next to the leak","Upwind of the source","Downwind of the source","Inside a pit"],
+    correctIndex: 1,
+    explanation: "Gas moves with the wind."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "What shows the wind direction on a site?",
+    options: ["A choke","A tank table","A windsock","A gauge"],
+    correctIndex: 2,
+    explanation: "Check it before starting work and during work."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "In an H2S release, where should people go?",
+    options: ["Downwind","Into a low pit","Into a closed cabin downwind","Upwind or crosswind, to the muster point"],
+    correctIndex: 3,
+    explanation: "Use the plan agreed before the job."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Why is going into a pit or cellar without measurement dangerous?",
+    options: ["Heavy gas collects there and does not clear easily","It is too bright","It has too much wind","It is warm"],
+    correctIndex: 0,
+    explanation: "Entry needs measurement, permit, protection and a person watching from outside."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Which is a common fatal mistake with H2S?",
+    options: ["Wearing SCBA","Turning off the detector alarm","Checking the detector before work","Standing upwind"],
+    correctIndex: 1,
+    explanation: "The alarm is a last warning."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Which sequence of actions matches the Part 7 escape advice?",
+    options: ["Ignore the wind","Wait in the cabin","Know the wind, the escape route and the muster point before work","Choose the route after a leak"],
+    correctIndex: 2,
+    explanation: "Ask these three questions before every job."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Hydrogen sulfide is also:",
+    options: ["Non-flammable always","A liquid at normal conditions","A solid","Flammable"],
+    correctIndex: 3,
+    explanation: "Poisoning is still the bigger danger."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "A well that contains H2S is called:",
+    options: ["Sour","Sweet","Dry","Neutral"],
+    correctIndex: 0,
+    explanation: "A well without H2S is called sweet."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Which tank is suitable for testing a well with H2S?",
+    options: ["A drum","A closed surge tank whose gas goes through a separate line away from the crew","An open gauge tank","An open pit"],
+    correctIndex: 1,
+    explanation: "A gauge tank is atmospheric and vents gas to the air."
   }
 ];
 

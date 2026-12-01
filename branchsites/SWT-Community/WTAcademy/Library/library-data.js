@@ -112,6 +112,50 @@ const ACADEMY_MODULES = [
       duration: '75 mins',
       summary: 'Effluent atomization, propane pilot ignition, swivel joints, air/oil/water circuits, and Spitfire, Green Dragon, Mud Burner, and Evergreen (Sunflower) systems.',
       keywords: ['burners', 'atomization', 'spitfire', 'green dragon', 'sea dragon', 'mud burner', 'evergreen', 'sunflower', 'swivel joint', 'propane', 'brfi-bb']
+    },
+    {
+      id: 'mod-11',
+      code: 'MOD-11',
+      title: '11 - Well Stimulation Basics',
+      category: 'Reservoir & Well Performance',
+      status: 'Available Now',
+      slideCount: 9,
+      duration: '45 mins',
+      summary: 'Why wells are stimulated, matrix acidizing, hydraulic fracturing, flowback and cleanup, and how a well test shows the result.',
+      keywords: ['stimulation', 'acidizing', 'fracturing', 'proppant', 'flowback', 'skin']
+    },
+    {
+      id: 'mod-12',
+      code: 'MOD-12',
+      title: '12 - Reservoir Engineering Basics',
+      category: 'Reservoir & Well Performance',
+      status: 'Available Now',
+      slideCount: 9,
+      duration: '45 mins',
+      summary: 'Porosity, permeability, pressure and drawdown, fluid types, and how well tests link to rock properties.',
+      keywords: ['reservoir', 'porosity', 'permeability', 'drawdown', 'saturation']
+    },
+    {
+      id: 'mod-13',
+      code: 'MOD-13',
+      title: '13 - Drilling Rig Components',
+      category: 'Drilling',
+      status: 'Available Now',
+      slideCount: 9,
+      duration: '45 mins',
+      summary: 'Hoisting, rotating, circulating and well control systems of a drilling rig, and where well testing meets the rig.',
+      keywords: ['drilling rig', 'derrick', 'mud', 'bop', 'top drive']
+    },
+    {
+      id: 'mod-14',
+      code: 'MOD-14',
+      title: '14 - Refractometer: Water Salinity',
+      category: 'Surface Well Testing',
+      status: 'Available Now',
+      slideCount: 9,
+      duration: '40 mins',
+      summary: 'How a hand refractometer estimates salt in water, zeroing, temperature, reading and converting percent NaCl to ppm, and common errors.',
+      keywords: ['refractometer', 'salinity', 'ppm', 'nacl', 'brine', 'zeroing']
     }
 
 

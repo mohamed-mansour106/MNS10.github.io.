@@ -13927,6 +13927,260 @@ const questions =  [
     options: ["Panic","Ignore it","Respect it and apply the rules","Joke about it"],
     correctIndex: 2,
     explanation: "Calm, informed and careful."
+  },
+
+  // --- PRESSURE, FLOW AND SAFETY DEVICES (added 1 Dec 2026) ---
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "What does WP stand for on equipment?",
+    options: ["Water Pressure","Weight Pressure","Wellhead Position","Working Pressure"],
+    correctIndex: 3,
+    explanation: "WP is the normal operating pressure the equipment is rated for."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "A separator plate shows WP 1,440 psi. What is the common field test pressure (TP = WP x 1.5)?",
+    options: ["1,440 psi","2,160 psi","2,880 psi","1,000 psi"],
+    correctIndex: 1,
+    explanation: "1,440 x 1.5 = 2,160 psi. Confirm the factor in the procedure."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "A line is rated 6,000 psi WP. Using TP = WP x 1.5, what is the test pressure?",
+    options: ["12,000 psi","7,500 psi","6,000 psi","9,000 psi"],
+    correctIndex: 3,
+    explanation: "6,000 x 1.5 = 9,000 psi."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "What is a pressure test normally done with?",
+    options: ["Gas from the well","Mud","Water pumped with a test pump","Compressed air only"],
+    correctIndex: 2,
+    explanation: "Water is used because it stores far less energy than gas."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "What should be done before a pressure test starts?",
+    options: ["Opening all valves","Removing the gauges","Nothing","A JSA and clearing people from the area"],
+    correctIndex: 3,
+    explanation: "Hazards are reviewed and the area is cleared."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "How long is test pressure commonly held?",
+    options: ["10 to 15 minutes","10 seconds","Several days","Until the pump stops"],
+    correctIndex: 0,
+    explanation: "Hold and record on a chart recorder. Follow your procedure."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "During the hold the pressure falls. What does it usually suggest?",
+    options: ["Nothing","A leak (also check temperature change and trapped air)","The test passed","The pump is better"],
+    correctIndex: 1,
+    explanation: "A drop needs investigation before accepting the test."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "In critical flow, the fluid in the choke moves at about what speed?",
+    options: ["Zero","Twice the speed of light","Speed of sound in the fluid","Walking speed"],
+    correctIndex: 2,
+    explanation: "At critical flow the velocity at the choke reaches the sonic limit."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Why is critical flow useful in clean-up?",
+    options: ["It heats the well","It removes the choke","It stops sand","Rate does not change when separator pressure changes"],
+    correctIndex: 3,
+    explanation: "Rate stays steady for a given choke size and upstream pressure."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Which describes sub-critical flow?",
+    options: ["Rate is affected by downstream pressure","Rate is fixed","The well is shut in","The choke is removed"],
+    correctIndex: 0,
+    explanation: "Changing separator pressure changes the rate."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Upstream pressure is 1,000 psi. A common rule says critical flow needs downstream pressure of about:",
+    options: ["1,500 psi","500 psi or less","900 psi","1,000 psi"],
+    correctIndex: 1,
+    explanation: "Roughly half of upstream or less. The exact ratio depends on the fluid."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Upstream 1,000 psi and separator pressure rises to 600 psi. Flow is most likely:",
+    options: ["Zero","Supersonic","Sub-critical","Still critical"],
+    correctIndex: 2,
+    explanation: "The ratio is above about 0.5, so the flow leaves the critical region."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "What can form when pressure drops sharply through a choke and the gas cools?",
+    options: ["Rainbows","Foam only","Crude oil","Hydrates"],
+    correctIndex: 3,
+    explanation: "Cooling from the pressure drop can form hydrates."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Which is commonly injected to help prevent hydrates?",
+    options: ["Methanol or glycol","Fresh water","Diesel","Nitrogen only"],
+    correctIndex: 0,
+    explanation: "Inhibitors lower the hydrate formation temperature."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "What damages a choke when sand passes at high speed?",
+    options: ["Magnetism","Erosion","Condensation","Rust only"],
+    correctIndex: 1,
+    explanation: "Sand acts like a blasting stream on the trim."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "A choke that is washed out will typically cause:",
+    options: ["A cooler well","Nothing","Flow rate to rise without control","Flow rate to fall to zero"],
+    correctIndex: 2,
+    explanation: "The opening grows, so critical flow control is lost."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "What is a flow target?",
+    options: ["A flow meter","A type of choke bean","A pump","A sacrificial target in a T fitting, often lead filled, that takes the erosion"],
+    correctIndex: 3,
+    explanation: "Fluid hits the target instead of the pipe wall."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Which valve is mainly for tanks and protects against pressure and vacuum?",
+    options: ["PVRV","PSV","LCV","SDV"],
+    correctIndex: 0,
+    explanation: "PVRV opens outward for pressure and inward for vacuum."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Where does a PSV on a vessel normally discharge?",
+    options: ["Nowhere","Toward the flare or safe disposal","Into the cabin","Back to the well"],
+    correctIndex: 1,
+    explanation: "PSV protects pressure vessels and is piped to a safe location."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "A PVRV is stuck closed. What is the risk?",
+    options: ["Better readings","None","Tank bulging or collapse","Only a smell"],
+    correctIndex: 2,
+    explanation: "Over-pressure or vacuum cannot be relieved."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "A PVRV is stuck open. What is the common problem?",
+    options: ["Tank explosion","Higher pressure","None","Vapor release and rain or air entering"],
+    correctIndex: 3,
+    explanation: "The tank is no longer closed, so readings and safety suffer."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Which tank is a pressure vessel that acts as a second stage of separation?",
+    options: ["Surge tank","Gauge tank","Dump pit","Day tank"],
+    correctIndex: 0,
+    explanation: "The surge tank is a closed pressure vessel."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Which tank is atmospheric and vented, used for accurate manual measurement?",
+    options: ["Heater","Gauge tank","Surge tank","Separator"],
+    correctIndex: 1,
+    explanation: "Gauge tanks are measured with a dipping tape or sight glass."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Why is a gauge tank a concern with high H2S?",
+    options: ["It is too small","It is pressurized","The vent releases gas toward the crew","It is too cold"],
+    correctIndex: 2,
+    explanation: "Vented gas can reach people working nearby."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "What is the main safety role of a sight glass cock?",
+    options: ["Increase pressure","Heat the oil","Filter sand","Isolate the glass if it breaks"],
+    correctIndex: 3,
+    explanation: "It stops the vessel emptying through a broken glass."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Why should a sight glass cock never be removed because it blocks often?",
+    options: ["It is a safety device for the vessel","It is decoration","It reads pressure","It saves air"],
+    correctIndex: 0,
+    explanation: "Removing it removes the isolation."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Which formula gives force from pressure?",
+    options: ["Force = Pressure + Area","Force = Pressure x Area","Force = Pressure / Area","Force = Area / Pressure"],
+    correctIndex: 1,
+    explanation: "A larger area or higher pressure gives more force."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Why can a high pressure make a gate valve heavy to open?",
+    options: ["The stem is hot","Gravity","Pressure acts over the gate area, giving a large force","The valve is too light"],
+    correctIndex: 2,
+    explanation: "Force = pressure x area."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "A 2 inch bore has an area of about 3.14 square inches. At 5,000 psi the pressure force is about:",
+    options: ["1,570 lbf","157 lbf","157,000 lbf","15,700 lbf"],
+    correctIndex: 3,
+    explanation: "5,000 x 3.14 is about 15,700 lbf."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "What does a PCV do on a separator gas line?",
+    options: ["Holds the separator pressure at a set value","Stops the well in an emergency","Measures level","Samples oil"],
+    correctIndex: 0,
+    explanation: "It opens or closes gradually to keep the set pressure."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "How does a PCV differ from a PSV?",
+    options: ["PCV is a pump","PCV controls gradually, PSV only opens on over-pressure","They are the same","PSV controls level"],
+    correctIndex: 1,
+    explanation: "A PSV is a last-resort safety valve."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "A gas PCV is arranged fail open (air to close). With 0 air it is:",
+    options: ["Half open","Removed","Fully open","Fully closed"],
+    correctIndex: 2,
+    explanation: "The spring opens it when air is lost."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "For an air to close valve, what happens as the air signal rises?",
+    options: ["The valve opens more","Nothing","It leaks","The valve closes more"],
+    correctIndex: 3,
+    explanation: "The relationship is reverse."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "A level control valve on oil is typically fail close (air to open). With 0 air it is:",
+    options: ["Closed","Open","Half open","Spinning"],
+    correctIndex: 0,
+    explanation: "The spring closes it on air failure."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "Which valve is typically fail close on the well inlet?",
+    options: ["Sight glass","SDV","PVRV","Pressure gauge"],
+    correctIndex: 1,
+    explanation: "Shutdown valves go to the safe closed position."
+  },
+  {
+    category: "New Material: Pressure, Flow and Safety Devices",
+    question: "The fail position of a valve is chosen based on:",
+    options: ["Price only","Luck","The design and the safe position for that service","Colour"],
+    correctIndex: 2,
+    explanation: "Always check the design documents."
   }
 ];
 

@@ -6897,7 +6897,112 @@ related:["PT","WHP","ORIFICE"]
         related: [],
         equipment: [],
         equations: []
+    },
+    {
+        abbr: "MWP",
+        full: "Maximum Working Pressure",
+        arabic: "أقصى ضغط تشغيل مسموح",
+        category: "Equipment & Pressure",
+        definition: "The highest pressure at which equipment is allowed to be operated.",
+        working: "On many equipment plates the figure is the same as the working pressure. Normal operating pressure can be lower than this limit. Always follow the plate and the procedure.",
+        uses: ["Checking equipment before rig-up.","Setting alarms and relief devices below the limit."],
+        example: "A separator plate that shows 1,440 psi should not be operated above 1,440 psi.",
+        related: [],
+        equipment: [],
+        equations: []
+    },
+    {
+        abbr: "TP",
+        full: "Test Pressure",
+        arabic: "ضغط الاختبار",
+        category: "Equipment & Pressure",
+        definition: "The pressure used to test equipment before work to prove it holds without leaking.",
+        working: "A common field rule is TP = WP x 1.5. The exact factor comes from the equipment plate, the standard and the company procedure.",
+        uses: ["Pressure testing separators, lines and manifolds before a job.","Recording the hold on a chart recorder."],
+        example: "WP 1,440 psi gives 1,440 x 1.5 = 2,160 psi. WP 6,000 psi gives 9,000 psi.",
+        related: [],
+        equipment: [],
+        equations: [{"title":"Test Pressure","formula":"TP = WP \\times 1.5","description":"Common rule. Confirm the factor in the procedure."}]
+    },
+    {
+        abbr: "MAWP",
+        full: "Maximum Allowable Working Pressure",
+        arabic: "أقصى ضغط تشغيل مسموح به للتصميم",
+        category: "Equipment & Pressure",
+        definition: "The highest pressure a vessel or tank is allowed to hold at its design temperature, as stated on its plate.",
+        working: "Relief and vent devices are set below this value, with a margin set by the design and the procedure.",
+        uses: ["Setting PSV and PVRV pressures.","Checking that a test or operation stays within the plate."],
+        example: "A tank plate shows its MAWP. The PVRV is set below it with a margin.",
+        related: [],
+        equipment: [],
+        equations: []
+    },
+    {
+        abbr: "PVRV",
+        full: "Pressure Vacuum Relief Valve",
+        arabic: "صمام تخفيف الضغط والفاكيوم",
+        category: "Valves & Instrumentation",
+        definition: "A safety valve on a tank that opens to release excess pressure and also opens inward to relieve vacuum.",
+        working: "If the tank heats up or fills fast, it vents vapor. If liquid is pumped out fast, it lets air in so the tank does not collapse. It is used on tanks, while a PSV is used on pressure vessels and discharges to the flare.",
+        uses: ["Protecting atmospheric tanks from over-pressure and vacuum.","Checking for stuck valves, dirty seats and clogged flame arrestors."],
+        example: "A PVRV stuck closed can let a tank bulge or collapse. Stuck open, it gives off vapor and lets rain in.",
+        related: [],
+        equipment: [],
+        equations: []
+    },
+    {
+        abbr: "JSA",
+        full: "Job Safety Analysis",
+        arabic: "تحليل سلامة العمل",
+        category: "HSE & Safety",
+        definition: "A step-by-step review of a job to find hazards and decide controls before work starts.",
+        working: "The team lists the steps, the hazard in each step and the control, then confirms everyone understands before starting.",
+        uses: ["Before pressure tests, rig-up and cleaning.","Making sure people are clear of the test area."],
+        example: "Before a pressure test, the JSA confirms the area is cleared and valves are lined up.",
+        related: [],
+        equipment: [],
+        equations: []
+    },
+    {
+        abbr: "FO",
+        full: "Fail Open",
+        arabic: "يفتح عند فقد الإشارة",
+        category: "Valves & Instrumentation",
+        definition: "A control valve that moves to the open position when its air or signal is lost. It is also called Air to Close.",
+        working: "The spring opens the valve. Air pressure pushes it toward closed, so 0 air means fully open. A gas pressure control valve is often arranged this way so the separator can vent.",
+        uses: ["Pressure control valves on separator gas lines (typical arrangement; check the design).","Understanding valve behaviour on air failure."],
+        example: "With no air, a fail-open gas PCV opens fully and sends gas toward the flare.",
+        related: [],
+        equipment: [],
+        equations: []
+    },
+    {
+        abbr: "FC",
+        full: "Fail Close",
+        arabic: "يقفل عند فقد الإشارة",
+        category: "Valves & Instrumentation",
+        definition: "A control or shutdown valve that moves to the closed position when its air or signal is lost. It is also called Air to Open.",
+        working: "The spring closes the valve. Air pressure pushes it open, so it needs the full signal of its range to be fully open.",
+        uses: ["Level control valves on oil lines.","Inlet shutdown valves (SDV) on the well side."],
+        example: "With no air, a fail-close SDV closes and isolates the well.",
+        related: [],
+        equipment: [],
+        equations: []
+    },
+    {
+        abbr: "ATO",
+        full: "Air to Open",
+        arabic: "الهواء يفتح البلف",
+        category: "Valves & Instrumentation",
+        definition: "An actuator arrangement where air pressure opens the valve. Without air it closes, so it is fail close.",
+        working: "More signal gives more opening. The signal range depends on the actuator, for example 3 to 15 psi or 6 to 30 psi.",
+        uses: ["Level control valves and inlet shutdown valves."],
+        example: "An ATO valve needs the top of its signal range to reach 100 percent open.",
+        related: [],
+        equipment: [],
+        equations: []
     }
+
 ];
 
 

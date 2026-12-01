@@ -178,6 +178,17 @@ const ACADEMY_MODULES = [
       duration: '55 mins',
       summary: 'Working and test pressure, pressure test steps, critical flow and its risks, PSV and PVRV, surge and gauge tanks, force, control valves and fail positions.',
       keywords: ['test pressure', 'critical flow', 'hydrates', 'erosion', 'psv', 'pvrv', 'pcv', 'fail open', 'surge tank']
+    },
+    {
+      id: 'mod-17',
+      code: 'MOD-17',
+      title: '17 - Safe Jobs, Corrections and Measurement',
+      category: 'Surface Well Testing',
+      status: 'Available Now',
+      slideCount: 17,
+      duration: '75 mins',
+      summary: 'JSA, API and SG correction and conversion, NACE sour service, retention time, meter factor and net oil, chart readings, choke combining and equipment order.',
+      keywords: ['jsa', 'api', 'sg', 'nace', 'ssc', 'hic', 'retention time', 'meter factor', 'cmf', 'net oil', 'choke', 'equipment order']
     }
 
 

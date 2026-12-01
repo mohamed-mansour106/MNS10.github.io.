@@ -189,6 +189,17 @@ const ACADEMY_MODULES = [
       duration: '75 mins',
       summary: 'JSA, API and SG correction and conversion, NACE sour service, retention time, meter factor and net oil, chart readings, choke combining and equipment order.',
       keywords: ['jsa', 'api', 'sg', 'nace', 'ssc', 'hic', 'retention time', 'meter factor', 'cmf', 'net oil', 'choke', 'equipment order']
+    },
+    {
+      id: 'mod-18',
+      code: 'MOD-18',
+      title: '18 - Choke Scenarios, Standard Conditions and Emergency',
+      category: 'Surface Well Testing',
+      status: 'Available Now',
+      slideCount: 15,
+      duration: '70 mins',
+      summary: 'Washed-out and plugged choke patterns, erosion and corrosion, standard conditions, KF, chloride and salt conversion, carry-over, ESDV, pressure test and emergency terms.',
+      keywords: ['washed out choke', 'plugged choke', 'erosion', 'corrosion', 'vcf', 'kf', 'nacl', 'carry over', 'esdv', 'hydrotest', 'emergency']
     }
 
 

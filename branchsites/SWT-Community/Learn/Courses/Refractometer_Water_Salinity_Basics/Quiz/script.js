@@ -167,7 +167,7 @@ const questions = [
     "correctIndex": 2,
     "explanation": "Confirm important results with a lab test."
   }
-]];
+];
 
 
 /* ===== State ===== */

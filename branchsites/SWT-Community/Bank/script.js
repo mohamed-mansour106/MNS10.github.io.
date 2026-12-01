@@ -14181,6 +14181,344 @@ const questions =  [
     options: ["Price only","Luck","The design and the safe position for that service","Colour"],
     correctIndex: 2,
     explanation: "Always check the design documents."
+  },
+
+  // --- SAFE JOBS, MEASUREMENT AND CHOKE SCENARIOS (added 1 Dec 2026) ---
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What does JSA stand for?",
+    options: ["Job Sequence Audit","Jacket Safety Alarm","Job Safety Analysis","Joint Site Approval"],
+    correctIndex: 2,
+    explanation: "A JSA analyzes a job step by step to find hazards and set controls."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What are the three steps of making a JSA?",
+    options: ["Buy, install, test","Plan, pay, sign","Open, flow, close","Split the job, find hazards, add controls"],
+    correctIndex: 3,
+    explanation: "Break the job into steps, list the hazard in each step, then add a control for each hazard."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What is the main difference between a JSA and a Toolbox Talk?",
+    options: ["A JSA is written for one specific job, a toolbox talk is a general talk","They are the same","A toolbox talk is signed, a JSA is not","A JSA is only for office work"],
+    correctIndex: 0,
+    explanation: "The toolbox talk is general. The JSA lists steps, hazards and controls for one job and is signed."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "When is the JSA completed relative to the permit to work?",
+    options: ["Only on the next shift","Before the permit is issued","After the job ends","Never"],
+    correctIndex: 1,
+    explanation: "The signed JSA supports the permit to work."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "In a JSA for changing a choke, 'trapped pressure' is an example of what?",
+    options: ["A signature","A permit","A hazard","A control"],
+    correctIndex: 2,
+    explanation: "Hazards are what can hurt people. Controls are how we reduce the risk."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Which is a control for trapped pressure while changing a choke?",
+    options: ["Work faster","Skip the permit","Use a longer wrench","Confirm zero pressure on the gauge"],
+    correctIndex: 3,
+    explanation: "Proving zero pressure before opening is a basic control."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "How is the SG reading from a gravitometer roughly corrected above 60 F?",
+    options: ["Add a correction of about 0.0004 per degree F","Subtract 0.0004 per degree F","No correction needed","Multiply by 60"],
+    correctIndex: 0,
+    explanation: "The rough field rule adds about 0.0004 SG per degree F above 60 F. Reported values use ASTM D1250."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "How is the API reading from a hydrometer roughly corrected above 60 F?",
+    options: ["No correction","Subtract about 0.06 per degree F","Add about 0.06 per degree F","Double it"],
+    correctIndex: 1,
+    explanation: "Above 60 F the rough field rule subtracts about 0.06 API per degree F."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "A hydrometer shows 26.5 API at 90 F. Using 0.06 per degree F above 60 F, what is the rough corrected API?",
+    options: ["26.5","30.1","24.7","28.3"],
+    correctIndex: 2,
+    explanation: "(90 - 60) x 0.06 = 1.8. 26.5 - 1.8 = 24.7."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "A hydrometer shows 31.4 API at 55 F. Using 0.06 per degree F, what is the rough corrected API?",
+    options: ["31.1","30.4","32.4","31.7"],
+    correctIndex: 3,
+    explanation: "(60 - 55) x 0.06 = 0.3. Below 60 F you add: 31.4 + 0.3 = 31.7."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "A gravitometer shows 0.850 SG at 120 F. Using 0.0004 per degree F, what is the rough corrected SG?",
+    options: ["0.874","0.826","0.850","0.900"],
+    correctIndex: 0,
+    explanation: "(120 - 60) x 0.0004 = 0.024. 0.850 + 0.024 = 0.874."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "A gravitometer shows 0.880 SG at 40 F. Using 0.0004 per degree F, what is the rough corrected SG?",
+    options: ["0.860","0.872","0.888","0.880"],
+    correctIndex: 1,
+    explanation: "(60 - 40) x 0.0004 = 0.008. Below 60 F you subtract: 0.880 - 0.008 = 0.872."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Which standard gives the official temperature correction tables for oil gravity?",
+    options: ["API 650","NACE MR0175","ASTM D1250","ISO 9001"],
+    correctIndex: 2,
+    explanation: "The rough shortcuts are only approximations. ASTM D1250 tables are the standard."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What is the formula to convert SG to API?",
+    options: ["API = 131.5 / SG - 141.5","API = SG x 141.5","API = SG + 131.5","API = 141.5 / SG - 131.5"],
+    correctIndex: 3,
+    explanation: "This is the standard conversion, used with values corrected to 60 F."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What is the formula to convert API to SG?",
+    options: ["SG = 141.5 / (API + 131.5)","SG = 131.5 / (API + 141.5)","SG = API / 141.5","SG = API x 131.5"],
+    correctIndex: 0,
+    explanation: "It is the inverse of the API formula."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "A corrected SG of 0.874 is what API gravity (rounded to one decimal)?",
+    options: ["28.1","30.4","24.7","35.2"],
+    correctIndex: 1,
+    explanation: "141.5 / 0.874 - 131.5 = 161.9 - 131.5 = 30.4."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "A corrected API of 24.7 is what SG (rounded to 3 decimals)?",
+    options: ["0.850","0.950","0.906","0.874"],
+    correctIndex: 2,
+    explanation: "141.5 / (24.7 + 131.5) = 141.5 / 156.2 = 0.906."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What does NACE stand for?",
+    options: ["National Authority for Crude Export","North Atlantic Compressor Experts","National Alarm Control Entity","National Association of Corrosion Engineers"],
+    correctIndex: 3,
+    explanation: "NACE is now part of AMPP, but the name is still widely used."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What does NACE MR0175 / ISO 15156 cover?",
+    options: ["Choosing metals for sour (H2S) service","Choke sizes","Fire protection","Tank painting"],
+    correctIndex: 0,
+    explanation: "It guides material selection for environments with H2S."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What does SSC stand for?",
+    options: ["Standard Surface Choke","Sulfide Stress Cracking","Separator Safety Control","Sand Solids Content"],
+    correctIndex: 1,
+    explanation: "SSC is cracking under stress in the presence of H2S."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What does HIC stand for?",
+    options: ["Hot Isolation Control","Heater Inlet Circuit","Hydrogen Induced Cracking","High Inlet Choke"],
+    correctIndex: 2,
+    explanation: "HIC is internal cracking caused by hydrogen in the steel."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "If a well contains H2S, what should be true of the equipment?",
+    options: ["Any steel is fine","It must be painted red","It must be new","It should be suitable for sour service"],
+    correctIndex: 3,
+    explanation: "Equipment not suited for sour service may fail suddenly."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Which formula gives separator retention time in minutes?",
+    options: ["Liquid volume (bbl) / oil rate (bbl per minute)","Oil rate x level","Level / vessel length","Pressure x temperature"],
+    correctIndex: 0,
+    explanation: "Convert the daily rate to a per minute rate by dividing by 1,440."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "A separator holds 8.6 bbl of oil at its working level and the rate is 7,000 bbl per day. What is the retention time?",
+    options: ["About 60 minutes","About 1.8 minutes","About 18 minutes","About 0.2 minutes"],
+    correctIndex: 1,
+    explanation: "7,000 / 1,440 = 4.86 bbl per minute. 8.6 / 4.86 = 1.8 minutes."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Why is the daily oil rate divided by 1,440 in the retention time calculation?",
+    options: ["It converts feet to inches","It is the tank factor","There are 1,440 minutes in a day","It is a pressure constant"],
+    correctIndex: 2,
+    explanation: "1,440 = 24 x 60 minutes."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What must be true before running a meter factor?",
+    options: ["The choke is changing","The tank is empty","The meter is removed","Flow, pressure and level are stable"],
+    correctIndex: 3,
+    explanation: "System stabilization comes first."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What is the formula for meter factor?",
+    options: ["MF = tank volume / meter reading","MF = meter reading x tank volume","MF = meter / pressure","MF = BSW x CMF"],
+    correctIndex: 0,
+    explanation: "It compares the real tank volume with the meter reading."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "How many runs are normally done for a meter factor?",
+    options: ["None","At least 3, then average","One only","Two, use the higher"],
+    correctIndex: 1,
+    explanation: "A single run is not enough to trust the factor."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "A tank rises 47 cm with a tank factor of 0.275 bbl per cm. What is the tank volume?",
+    options: ["171 bbl","1.29 bbl","12.925 bbl","47.275 bbl"],
+    correctIndex: 2,
+    explanation: "47 x 0.275 = 12.925 bbl."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Tank volume is 12.925 bbl and the meter read 14.6 bbl. What is the meter factor?",
+    options: ["1.130","0.600","12.9","0.885"],
+    correctIndex: 3,
+    explanation: "12.925 / 14.6 = 0.885."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Which is a reason to run a new meter factor?",
+    options: ["A new meter, or a large change in rate or oil type","The weather changes","The shift changes","The vessel is painted"],
+    correctIndex: 0,
+    explanation: "Also at the start of a new test and after maintenance or doubt."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What does CMF include beyond MF?",
+    options: ["Nothing","Temperature, pressure and dissolved gas corrections","Only the tank factor","BSW only"],
+    correctIndex: 1,
+    explanation: "CMF = MF x CTL x CPL x (1 - shrinkage)."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What is the net oil formula?",
+    options: ["CMSF / meter reading","MF x BSW","Meter reading x CMSF x (1 - BSW)","Meter reading + BSW"],
+    correctIndex: 2,
+    explanation: "BSW removes water and sediment from the corrected volume."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "How do you convert a pen reading to actual DP in iwc?",
+    options: ["Pen reading x chart range","Pen reading + DPU range","Chart range / DPU range","Pen reading / chart range x DPU range"],
+    correctIndex: 3,
+    explanation: "Divide by the chart range in use and multiply by the DPU range."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "DPU range 0-200, chart 0-100, pen reading 25. What is the DP?",
+    options: ["50 iwc","25 iwc","100 iwc","12.5 iwc"],
+    correctIndex: 0,
+    explanation: "25 / 100 x 200 = 50 iwc."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "DPU range 0-100, chart 0-200, pen reading 50. What is the DP?",
+    options: ["200 iwc","25 iwc","50 iwc","100 iwc"],
+    correctIndex: 1,
+    explanation: "50 / 200 x 100 = 25 iwc."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Two chokes of 24/64 and 32/64 are replaced by one choke with the same total flow area. What size is it (rule of thumb)?",
+    options: ["28/64","48/64","40/64","56/64"],
+    correctIndex: 2,
+    explanation: "Area goes with size squared: 24 squared + 32 squared = 1,600, and its square root is 40."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Why do choke sizes combine with squares and not by simple addition?",
+    options: ["It is a legal rule","Chokes are square","It depends on the color","Flow area depends on the diameter squared"],
+    correctIndex: 3,
+    explanation: "Adding 24 and 32 would give 56, which is too large."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What is the typical order of the surface test package from the wellhead?",
+    options: ["Wellhead and tree, choke manifold, heater, separator, tank, burner","Burner, tank, separator, wellhead","Separator, heater, wellhead, flare","Tank, choke, wellhead, burner"],
+    correctIndex: 0,
+    explanation: "This is a typical order. It varies by job."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Upstream pressure suddenly drops and downstream pressure rises at the choke. What is the likely problem?",
+    options: ["A full separator","A washed-out choke","A plugged choke","A closed wellhead valve"],
+    correctIndex: 1,
+    explanation: "Erosion enlarged the bean, so more flow passes."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Upstream pressure rises and downstream pressure falls at the choke. What is the likely problem?",
+    options: ["A bigger bean installed","Lower reservoir rate","A plugged or partly blocked choke","A washed-out choke"],
+    correctIndex: 2,
+    explanation: "A blockage restricts flow, so pressure builds upstream."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Both upstream and downstream pressures rise together. Where should you look first?",
+    options: ["At the choke bean only","At the wellhead gauge only","At the burner color only","For a restriction downstream of the choke"],
+    correctIndex: 3,
+    explanation: "A downstream restriction, such as a blockage or rising separator pressure, backs up through the system. Confirm and follow procedure."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Both the fixed and adjustable chokes are washed out. What is the safe course?",
+    options: ["Switch to a standby choke line or shut in and replace the bean","Use the heater choke valve as the main control","Open everything fully","Continue and ignore it"],
+    correctIndex: 0,
+    explanation: "A downstream choke valve is not a planned substitute and downstream equipment may have a lower rating. Follow procedure and inform the supervisor."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What is erosion?",
+    options: ["Thermal expansion","Mechanical wear caused by fast fluid or sand","A chemical reaction with the environment","Paint failure"],
+    correctIndex: 1,
+    explanation: "Erosion is impact wear."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What is corrosion?",
+    options: ["Cracking by a hammer","Overheating only","A chemical or electrochemical reaction that destroys metal","Wear from sand impact"],
+    correctIndex: 2,
+    explanation: "Typical causes are H2S, CO2, water and oxygen."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Sand wearing a choke bean is an example of what?",
+    options: ["Corrosion","Hydrate","Cavitation only","Erosion"],
+    correctIndex: 3,
+    explanation: "It is mechanical wear."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "Wet CO2 thinning a carbon steel line is an example of what?",
+    options: ["Corrosion","Erosion","Sand cut","Choke wash"],
+    correctIndex: 0,
+    explanation: "It is a chemical attack on the metal."
+  },
+  {
+    category: "New Material: Safe Jobs, Measurement and Choke Scenarios",
+    question: "What does AMPP relate to?",
+    options: ["A pressure unit","It is the body formed from NACE and another group","A type of choke","A pump brand"],
+    correctIndex: 1,
+    explanation: "The NACE name is still commonly used."
   }
 ];
 

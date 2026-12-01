@@ -14787,6 +14787,162 @@ const questions =  [
     options: ["Closing the well","Starting the flare","Calling the office","Moving people quickly and safely from danger to a safe place"],
     correctIndex: 3,
     explanation: "It needs planning, training and awareness."
+  },
+
+  // --- TANKS, HEADS, RATIOS, FOAM AND HAZARDOUS AREAS (added 1 Dec 2026) ---
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Foam is building up on the liquid in a separator. Which is a typical correct action?",
+    options: ["Open the inlet fully","Remove the level control","Reduce the flow rate and inject antifoam as the procedure allows","Close the gas outlet"],
+    correctIndex: 2,
+    explanation: "Foam reduces separation. Lower the rate to give more retention time and use antifoam chemical if the program allows."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Why does foam cause carry-over?",
+    options: ["It cools the gas","It raises the oil gravity","It lowers the pressure","It takes up space and carries liquid into the gas outlet"],
+    correctIndex: 3,
+    explanation: "Foam reduces the real gas space and liquid goes out with the gas."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Which change helps a foaming separator by giving the liquid more time?",
+    options: ["Lower the flow rate","Raise the flow rate","Remove the inlet device","Cool the vessel"],
+    correctIndex: 0,
+    explanation: "A lower rate increases retention time."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "What is shown by a valve with a main body and a small pilot valve on top connected by sensing lines?",
+    options: ["A gate valve","A pilot-operated safety relief valve","A hand valve","A check valve"],
+    correctIndex: 1,
+    explanation: "The pilot senses the pressure and controls the main valve opening."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "In a pilot-operated PSV, what does the pilot do?",
+    options: ["Holds the valve open always","Filters the fluid","Senses pressure and opens or closes the main valve","Measures temperature"],
+    correctIndex: 2,
+    explanation: "The pilot controls the main valve."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Which tank is atmospheric and cannot be used when H2S is present?",
+    options: ["Surge tank","Separator","Heater","Gauge tank"],
+    correctIndex: 3,
+    explanation: "Gas from a gauge tank goes to the air."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Which tank works under pressure, has a PSV and sends gas away through a separate line?",
+    options: ["Surge tank","Gauge tank","Open pit","Sump"],
+    correctIndex: 0,
+    explanation: "It is suitable when H2S is present."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Why can a surge tank be used when H2S is present?",
+    options: ["It is smaller","Its gas goes through a closed line away from the crew","It has no gas","It is made of plastic"],
+    correctIndex: 1,
+    explanation: "A closed gas path keeps toxic gas away from people."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "How is volume measured in a gauge tank?",
+    options: ["Orifice plate","Weight","Level reading and the tank table","Turbine meter only"],
+    correctIndex: 2,
+    explanation: "The height gives the volume from the table."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Which part is the lower permanent part installed during drilling?",
+    options: ["Flowhead","Choke","Burner","Wellhead"],
+    correctIndex: 3,
+    explanation: "It holds casing and tubing and the well pressure."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "What is a Christmas tree?",
+    options: ["The valve assembly on top of the wellhead that controls production flow","A lighting set","A separator","A pump"],
+    correctIndex: 0,
+    explanation: "It carries master, wing and swab valves."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Which statement is correct about a flowhead used in a well test?",
+    options: ["It is a heater","It is a temporary control head used during the test","It is the permanent wellhead","It is a tank"],
+    correctIndex: 1,
+    explanation: "A flowhead is not the same as the permanent wellhead. Check the equipment used on the job."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "What is the normal unit of GOR?",
+    options: ["bbl per day","psi","scf per STB","STB per MMscf"],
+    correctIndex: 2,
+    explanation: "CGR and OGR are in STB per MMscf."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "What is the unit of CGR?",
+    options: ["scf per STB","psi per ft","bbl per psi","STB per MMscf"],
+    correctIndex: 3,
+    explanation: "It shows how much liquid is made per million cubic feet of gas."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "A gas well gives 50 STB of condensate per MMscf. What is this?",
+    options: ["A CGR of 50 STB/MMscf","A GOR of 50","A water cut","A shrinkage factor"],
+    correctIndex: 0,
+    explanation: "It describes the liquid content of the gas."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "What does 2,000 scf/STB mean?",
+    options: ["2,000 ppm","2,000 cubic feet of gas for each barrel of oil","2,000 barrels per day","2,000 psi"],
+    correctIndex: 1,
+    explanation: "This is a GOR."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Which ATEX zone has an explosive atmosphere present continuously or for long periods?",
+    options: ["Zone 2","Zone 3","Zone 0","Zone 1"],
+    correctIndex: 2,
+    explanation: "For example, inside a storage tank."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Which ATEX zone is likely to have an explosive atmosphere in normal operation?",
+    options: ["Zone 0","Zone 2","None","Zone 1"],
+    correctIndex: 3,
+    explanation: "For example, around tank openings and seals."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "Which ATEX zone is not likely to have an explosive atmosphere in normal operation?",
+    options: ["Zone 2","Zone 0","Zone 1","Zone 5"],
+    correctIndex: 0,
+    explanation: "If it occurs, it is only for a short time."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "What must be true of equipment used in a hazardous zone?",
+    options: ["Nothing","It must be rated for that zone","It must be new","It must be painted"],
+    correctIndex: 1,
+    explanation: "Follow the site area classification."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "What is a dead plug used for?",
+    options: ["To pump fluid","To filter gas","To close an unused port or the end of a line","To measure flow"],
+    correctIndex: 2,
+    explanation: "It seals the opening."
+  },
+  {
+    category: "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+    question: "A blue self-operated device with a spring, a diaphragm and an adjusting screw on top is most likely what?",
+    options: ["A flow meter","A pump","A gauge","A pressure regulator"],
+    correctIndex: 3,
+    explanation: "It holds a set downstream pressure, for example for instrument gas or air."
   }
 ];
 

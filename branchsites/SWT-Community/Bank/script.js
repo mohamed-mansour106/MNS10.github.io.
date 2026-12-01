@@ -14991,9 +14991,9 @@ const questions =  [
   {
     category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
     question: "When is the secondary choke manifold normally used?",
-    options: ["As a standby route when the primary choke is washed out, plugged or needs maintenance","Never","Only for gas","Only for water"],
+    options: ["As a second choke stage in series, to split a large pressure drop (often high-pressure or high-temperature wells)","Only as a spare that is never used","Only for water","As the first filter"],
     correctIndex: 0,
-    explanation: "It lets the flow continue or be diverted without stopping the test, per the job procedure."
+    explanation: "The pressure drop is shared between stages to reduce erosion, noise and hydrate risk. A heater or methanol may be used between stages, per the job procedure. A standby choke is a different arrangement."
   },
   {
     category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",

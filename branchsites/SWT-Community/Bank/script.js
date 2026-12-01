@@ -14943,6 +14943,120 @@ const questions =  [
     options: ["A flow meter","A pump","A gauge","A pressure regulator"],
     correctIndex: 3,
     explanation: "It holds a set downstream pressure, for example for instrument gas or air."
+  },
+
+  // --- SSV, H2S WIND, LEVEL CONTROL, FITTINGS AND TEST TYPES (added 1 Dec 2026) ---
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "How much pressure does an SSV need to open?",
+    options: ["Always 6 to 30 psi","Always 1,000 to 2,000 psi","It depends on the actuator and the manufacturer manual, so follow the procedure","Always 100 to 500 psi"],
+    correctIndex: 2,
+    explanation: "Do not use one fixed number. The opening pressure depends on the actuator model and the manual."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "An H2S leak occurs and the wind blows from west to east. Where is the main danger zone?",
+    options: ["West, upwind","Directly upwind","Any side equally","East, downwind of the leak"],
+    correctIndex: 3,
+    explanation: "Gas is carried downwind. Move crosswind or upwind to a muster point as the plan says."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "In an H2S release, which way should people move to leave the area?",
+    options: ["Crosswind or upwind, away from the gas","Downwind","Toward the leak","Stay in place"],
+    correctIndex: 0,
+    explanation: "Use the wind sock and go to the safe muster point."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "A level controller raises its output signal when the level rises. What is it called?",
+    options: ["Failed","Direct acting","Reverse acting","Proportional only"],
+    correctIndex: 1,
+    explanation: "Reverse acting lowers its output when the level rises."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "A level controller lowers its output signal when the level rises. What is it called?",
+    options: ["Manual","Fixed","Reverse acting","Direct acting"],
+    correctIndex: 2,
+    explanation: "Many pneumatic level controllers can be changed in the field."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "What decides if a level controller should be direct or reverse acting?",
+    options: ["The color of the case","The tank name","The crew size","The control valve action and its fail position"],
+    correctIndex: 3,
+    explanation: "Choose it so the valve moves the correct way for the level and fails safe."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "When is the secondary choke manifold normally used?",
+    options: ["As a standby route when the primary choke is washed out, plugged or needs maintenance","Never","Only for gas","Only for water"],
+    correctIndex: 0,
+    explanation: "It lets the flow continue or be diverted without stopping the test, per the job procedure."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "Why is a standby choke manifold kept on a well test?",
+    options: ["To measure water","To keep control of the well if the main choke has a problem","To heat the oil","To store chemicals"],
+    correctIndex: 1,
+    explanation: "It gives a second controlled route."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "Which fitting joins two tubes of the same size end to end?",
+    options: ["Cross","Plug","Union","Tee"],
+    correctIndex: 2,
+    explanation: "A union connects two tube ends."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "Which tube fitting connects three tubes?",
+    options: ["Union","Elbow","Bulkhead","Union tee"],
+    correctIndex: 3,
+    explanation: "It has three tube connections."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "Which tube fitting connects four tubes?",
+    options: ["Union cross","Union tee","Elbow","Male connector"],
+    correctIndex: 0,
+    explanation: "It has four tube connections."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "Which fitting joins a tube to a threaded male port?",
+    options: ["Cap","Male connector","Union tee","Bulkhead union"],
+    correctIndex: 1,
+    explanation: "One end takes the tube and the other has a male thread."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "Which fitting passes a tube through a panel or wall?",
+    options: ["Cross","Plug","Bulkhead union","Elbow"],
+    correctIndex: 2,
+    explanation: "It is fixed to the panel with a nut."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "What parts make up a two-ferrule tube fitting?",
+    options: ["Only a nut","A gasket and bolt","A spring and diaphragm","Nut, front ferrule, back ferrule and body"],
+    correctIndex: 3,
+    explanation: "The ferrules grip and seal the tube when the nut is tightened."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "What is the main aim of an exploratory well test?",
+    options: ["To find the first indication of the reservoir's production ability and fluid","To fix the well","To clean the tank","To change the choke only"],
+    correctIndex: 0,
+    explanation: "It gives early information about a new reservoir."
+  },
+  {
+    category: "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+    question: "What is the main aim of a development well test?",
+    options: ["To paint equipment","To check current reservoir condition and skin to plan remedial work","To drill a new well","To store oil"],
+    correctIndex: 1,
+    explanation: "The results can support decisions such as stimulation or gravel pack."
   }
 ];
 

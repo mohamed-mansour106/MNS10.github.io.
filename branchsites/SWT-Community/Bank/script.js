@@ -13752,6 +13752,182 @@ const questions =  [
     explanation: "5,000 x 0.607 is about 3,035 ppm. The ratio comes from 35.45 divided by 58.44."
   },
 
+  // --- NORM AWARENESS (added 1 Dec 2026) ---
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What does NORM stand for?",
+    options: ["Naturally Occurring Radioactive Material","New Oil Reservoir Measurement","Natural Oil Rock Mud","Nuclear Operations Risk Management"],
+    correctIndex: 0,
+    explanation: "It is natural material with radioactivity."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Where does NORM come from?",
+    options: ["A nuclear reactor","Rocks and soil, brought up with production","Drilling fluid additives","Weather"],
+    correctIndex: 1,
+    explanation: "It is natural, not man-made."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which senses can detect NORM?",
+    options: ["Sight","Smell","Touch","None of them, only instruments"],
+    correctIndex: 3,
+    explanation: "Use instruments."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which radium property makes it a problem in equipment?",
+    options: ["It evaporates quickly","It can deposit as hard scale and sludge","It is always liquid","It floats on oil"],
+    correctIndex: 1,
+    explanation: "It settles and builds up inside equipment."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Where does NORM commonly collect?",
+    options: ["Only in the cabin","Separator bottoms, chokes, tanks, filters","Only in the sky","Only in drinking water"],
+    correctIndex: 1,
+    explanation: "Narrow, quiet places collect it."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What are the two common forms of NORM deposits?",
+    options: ["Gas and steam","Sludge and scale","Oil and wax only","Sand and glass"],
+    correctIndex: 1,
+    explanation: "Sludge is soft, scale is hard."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which radiation is the most penetrating?",
+    options: ["Alpha","Beta","Gamma","All equal"],
+    correctIndex: 2,
+    explanation: "Control gamma with time, distance and shielding."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Why is alpha a concern in well testing?",
+    options: ["It passes through steel","It is harmful if dust carrying it is inhaled or swallowed","It is visible","It is hot"],
+    correctIndex: 1,
+    explanation: "It harms from inside the body."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which is NOT a route into the body?",
+    options: ["Breathing dust","Swallowing","External exposure","Reading a manual"],
+    correctIndex: 3,
+    explanation: "The three routes are inhale, swallow, external."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which action most helps close the breathing route?",
+    options: ["A suitable respirator and avoiding dust","Drinking water","Wearing a cap","Working faster"],
+    correctIndex: 0,
+    explanation: "Keep dust out of the lungs."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What does a contamination monitor check?",
+    options: ["Surfaces of hands, clothes and equipment","Oil flow rate","Wind speed","Battery level"],
+    correctIndex: 0,
+    explanation: "It checks for contamination on surfaces."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Why take a background reading first?",
+    options: ["To compare the work area with a clean place","To warm the instrument","To set the date","It is not needed"],
+    correctIndex: 0,
+    explanation: "Comparison needs a baseline."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What does ALARA suggest?",
+    options: ["More time, less distance","Less time, more distance, add shielding","Only wear gloves","Ignore small readings"],
+    correctIndex: 1,
+    explanation: "Reduce exposure by time, distance and shielding."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "How should PPE be removed?",
+    options: ["Quickly, any order","Dirtiest to cleanest, without touching your face","Throw it on the floor","Wear it home"],
+    correctIndex: 1,
+    explanation: "Then bag it and wash hands and face."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What should you never use to clean NORM-contaminated equipment?",
+    options: ["Wet methods","Compressed air","Approved procedure","Waste bags"],
+    correctIndex: 1,
+    explanation: "Compressed air throws dust into the air."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Where should NORM waste go?",
+    options: ["Normal rubbish","Any pit","Labelled bags and the designated storage, via the approved route","The desert"],
+    correctIndex: 2,
+    explanation: "Follow the site waste procedure."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which is a typical well testing NORM scenario?",
+    options: ["Opening a separator after flowback","Reading a menu","Parking a car","Charging a phone"],
+    correctIndex: 0,
+    explanation: "Sludge can build up in separators."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What should you do if you think you were exposed?",
+    options: ["Say nothing","Leave the dusty area, report to supervisor and HSE, get checked","Wait a month","Wash only your boots"],
+    correctIndex: 1,
+    explanation: "Report early."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which belongs on the pocket card?",
+    options: ["Measure before you touch","Skip PPE if short of time","Eat near the equipment","Keep problems quiet"],
+    correctIndex: 0,
+    explanation: "Measure first, then work."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Can NORM be passed from person to person like an infection?",
+    options: ["Yes, always","No, but contaminated sludge or dust can be carried on clothes and hands","Only at night","Only by phone"],
+    correctIndex: 1,
+    explanation: "Contamination, not the person, moves."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Does any food or drink protect against radiation?",
+    options: ["Milk","Garlic","No, PPE and good habits protect you","Tea"],
+    correctIndex: 2,
+    explanation: "There is no protective food."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Who decides how to continue work when NORM is found?",
+    options: ["The site procedure, with the supervisor and HSE","Nobody","The newest worker","A guess"],
+    correctIndex: 0,
+    explanation: "Follow the procedure."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Who should you ask about health checks and pregnancy rules?",
+    options: ["Your HSE or occupational health team","A stranger online","Nobody","A friend"],
+    correctIndex: 0,
+    explanation: "They know the rules that apply."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Is NORM controllable?",
+    options: ["No, never","Yes, with understanding, measurement and protection","Only with luck","Only on Sundays"],
+    correctIndex: 1,
+    explanation: "Understand it, measure it, protect yourself."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What is the best attitude toward NORM?",
+    options: ["Panic","Ignore it","Respect it and apply the rules","Joke about it"],
+    correctIndex: 2,
+    explanation: "Calm, informed and careful."
+  }
 ];
 
 console.log("Total Questions: " + questions.length);

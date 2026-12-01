@@ -156,6 +156,17 @@ const ACADEMY_MODULES = [
       duration: '40 mins',
       summary: 'How a hand refractometer estimates salt in water, zeroing, temperature, reading and converting percent NaCl to ppm, and common errors.',
       keywords: ['refractometer', 'salinity', 'ppm', 'nacl', 'brine', 'zeroing']
+    },
+    {
+      id: 'mod-15',
+      code: 'MOD-15',
+      title: '15 - NORM Awareness for Well Testing',
+      category: 'HSE',
+      status: 'Available Now',
+      slideCount: 9,
+      duration: '45 mins',
+      summary: 'What NORM is, where it collects, types of radiation, routes into the body, measuring, protective equipment, waste and cleaning.',
+      keywords: ['norm', 'radiation', 'radium', 'alara', 'ppe', 'waste', 'hse']
     }
 
 

@@ -1,0 +1,66 @@
+// slide-deck for module mod-21 (own wording)
+window.EXTRA_DECKS = window.EXTRA_DECKS || {};
+window.EXTRA_DECKS["mod-21"] = [
+  {
+    num: 1,
+    title: "H2S Awareness",
+    tag: "SLIDE 01 // COVER",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1.25rem;"><div class="inner-box amber-border" style="padding:1.5rem;"><div class="font-mono text-amber" style="font-size:0.75rem; margin-bottom:0.35rem;">WELL TESTING ACADEMY // MODULE 21</div><h2 style="font-size:1.6rem; font-weight:800; color:#fff; margin-bottom:0.5rem;">H2S Awareness</h2><p class="text-muted" style="font-size:0.9rem;">What hydrogen sulfide is, where it hides, what it does, how to detect it and how to stay safe.</p></div><div class="grid-3"><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">GAS</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">H2S</div><p class="text-muted" style="font-size:0.78rem;">Toxic, colorless, heavier than air.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">DETECT</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Detectors</div><p class="text-muted" style="font-size:0.78rem;">Personal and fixed, never the nose.</p></div><div class="inner-box "><div class="font-mono text-sky" style="font-size:0.72rem; margin-bottom:0.3rem;">ACT</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Upwind</div><p class="text-muted" style="font-size:0.78rem;">Wind, muster point and SCBA.</p></div></div></div>`
+  },
+  {
+    num: 2,
+    title: "Contents & Objectives",
+    tag: "SLIDE 02 // CONTENTS",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Contents &amp; Learning Objectives</h3><div class="grid-2"><div class="inner-box"><div class="font-mono text-amber" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">WHAT WE COVER</div><div style="font-size:0.8rem; line-height:1.6;">&bull; What H2S is<br/>&bull; Where it comes from and hides<br/>&bull; Effects on the body<br/>&bull; Concentrations, detectors and SCBA<br/>&bull; Wind, escape and common mistakes</div></div><div class="inner-box"><div class="font-mono text-emerald" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">BY THE END YOU CAN</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Name the main properties of H2S<br/>&bull; Say why the nose cannot be trusted<br/>&bull; Choose where to stand and where to go<br/>&bull; Explain why rescuers need SCBA</div></div></div></div>`
+  },
+  {
+    num: 3,
+    title: "Five Properties",
+    tag: "SLIDE 03 // PROPERTIES",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">What H2S Is</h3><div class="grid-2"><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">COLOR</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Colorless</div><p class="text-muted" style="font-size:0.78rem;">You cannot see it. The air can look normal.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">SMELL</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Rotten eggs, then nothing</div><p class="text-muted" style="font-size:0.78rem;">Low levels smell. High levels dull the nose, so the smell can disappear while the gas is stronger.</p></div><div class="inner-box "><div class="font-mono text-sky" style="font-size:0.72rem; margin-bottom:0.3rem;">WEIGHT</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Slightly heavier than air</div><p class="text-muted" style="font-size:0.78rem;">It collects in pits, cellars, tank bottoms and low areas.</p></div><div class="inner-box "><div class="font-mono text-crimson" style="font-size:0.72rem; margin-bottom:0.3rem;">HAZARD</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Toxic and flammable</div><p class="text-muted" style="font-size:0.78rem;">The main danger is poisoning.</p></div><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">SPEED</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Very fast</div><p class="text-muted" style="font-size:0.78rem;">High levels can cause collapse in seconds.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">RULE</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Assume it is there</div><p class="text-muted" style="font-size:0.78rem;">Treat every well as sour until measured.</p></div></div></div>`
+  },
+  {
+    num: 4,
+    title: "Where It Comes From",
+    tag: "SLIDE 04 // SOURCE",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Source and Hiding Places</h3><div class="grid-2"><div class="inner-box"><div class="font-mono text-amber" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">WHERE IT COMES FROM</div><div style="font-size:0.8rem; line-height:1.6;">&bull; The reservoir<br/>&bull; Bacteria in water, tanks and closed lines<br/>&bull; A sweet well can turn sour later<br/>&bull; Measure every time</div></div><div class="inner-box"><div class="font-mono text-emerald" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">WHERE IT HIDES</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Separator and its gas<br/>&bull; Tank bottoms<br/>&bull; Cellar and pit<br/>&bull; Lines, hoses and connections<br/>&bull; Flare pit and drains</div></div></div></div>`
+  },
+  {
+    num: 5,
+    title: "Effect on the Body",
+    tag: "SLIDE 05 // BODY",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">What It Does</h3><div class="grid-2"><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">MECHANISM</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Blocks oxygen use</div><p class="text-muted" style="font-size:0.78rem;">Cells cannot use oxygen even though you are breathing.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">LOW</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Eyes, head, dizzy</div><p class="text-muted" style="font-size:0.78rem;">Burning eyes, headache, dizziness and nausea. Leave at once.</p></div><div class="inner-box "><div class="font-mono text-sky" style="font-size:0.72rem; margin-bottom:0.3rem;">MEDIUM</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Breathing and thinking</div><p class="text-muted" style="font-size:0.78rem;">Short breath, chest pain, unclear vision and poor judgment.</p></div><div class="inner-box "><div class="font-mono text-crimson" style="font-size:0.72rem; margin-bottom:0.3rem;">HIGH</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Collapse</div><p class="text-muted" style="font-size:0.78rem;">Very high levels can cause collapse within seconds and breathing can stop.</p></div></div></div>`
+  },
+  {
+    num: 6,
+    title: "Detectors",
+    tag: "SLIDE 06 // DETECT",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Personal and Fixed Detectors</h3><div class="grid-2"><div class="inner-box"><div class="font-mono text-amber" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">PERSONAL</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Worn on the chest, near the breathing zone<br/>&bull; Alarms by sound, light and vibration<br/>&bull; Check charge and clean-air zero before work<br/>&bull; Never switch off the alarm</div></div><div class="inner-box"><div class="font-mono text-emerald" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">FIXED MONITOR</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Watches the separator, tank and cellar<br/>&bull; Alarms everyone in the area<br/>&bull; Treat every alarm as real<br/>&bull; Report strange readings, do not use a faulty unit</div></div></div></div>`
+  },
+  {
+    num: 7,
+    title: "Concentrations",
+    tag: "SLIDE 07 // PPM",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Reading ppm</h3><div class="grid-2"><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">LOW</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Alarm range</div><p class="text-muted" style="font-size:0.78rem;">Low and high alarm points are set by the company, often around 10 and 15 to 20 ppm.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">100 PPM</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Dangerous</div><p class="text-muted" style="font-size:0.78rem;">Often treated as immediately dangerous to life and health. The smell can already be dulled.</p></div><div class="inner-box "><div class="font-mono text-sky" style="font-size:0.72rem; margin-bottom:0.3rem;">HIGH</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Hundreds of ppm</div><p class="text-muted" style="font-size:0.78rem;">Rapid collapse is possible. Escape or rescue needs SCBA.</p></div><div class="inner-box "><div class="font-mono text-crimson" style="font-size:0.72rem; margin-bottom:0.3rem;">RULE</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Detector only</div><p class="text-muted" style="font-size:0.78rem;">Do not test your own tolerance. Leave, report and let the supervisor decide.</p></div></div></div>`
+  },
+  {
+    num: 8,
+    title: "SCBA",
+    tag: "SLIDE 08 // SCBA",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Breathing Protection</h3><div class="grid-2"><div class="inner-box"><div class="font-mono text-amber" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">SCBA</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Supplies clean air from your cylinder<br/>&bull; The only suitable protection in H2S<br/>&bull; Check cylinder pressure, mask fit and leaks<br/>&bull; Never remove the mask in gas<br/>&bull; Know your air time and leave early</div></div><div class="inner-box"><div class="font-mono text-crimson" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">NOT PROTECTION</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Dust masks<br/>&bull; Cloth or simple filter masks<br/>&bull; Entering to rescue without SCBA<br/>&bull; Entering a pit, cellar or tank without measurement and a permit</div></div></div></div>`
+  },
+  {
+    num: 9,
+    title: "Wind and Escape",
+    tag: "SLIDE 09 // WIND",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Stand Upwind, Escape Upwind</h3><div class="inner-box" style="padding:0.5rem;"><svg viewBox="0 0 400 190" width="100%" style="max-width:520px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="11">
+<rect x="10" y="10" width="380" height="170" fill="#0b1220" stroke="#334155"/><circle cx="200" cy="100" r="14" fill="#f87171"/><text x="170" y="132" fill="#f87171">LEAK</text><line x1="40" y1="100" x2="150" y2="100" stroke="#34d399" stroke-width="3"/><polygon points="150,95 160,100 150,105" fill="#34d399"/><text x="30" y="85" fill="#34d399">WIND</text><path d="M215 100 L350 70 L350 130 Z" fill="#f87171" fill-opacity="0.25" stroke="#f87171"/><text x="290" y="104" fill="#f87171">GAS</text><text x="40" y="160" fill="#fbbf24">MUSTER POINT: upwind or crosswind, agreed before work</text>
+</svg></div></div>`
+  },
+  {
+    num: 10,
+    title: "Key Points",
+    tag: "SLIDE 10 // SUMMARY",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Key Points to Remember</h3><div class="inner-box"><div class="font-mono text-emerald" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">KEY POINTS</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Do not trust your nose, trust the detector<br/>&bull; H2S is heavier than air and collects low<br/>&bull; Stand upwind and know the muster point<br/>&bull; Only SCBA protects you, and never rescue without it<br/>&bull; Never switch off an alarm</div></div><div class="inner-box crimson-border"><div class="font-mono text-crimson" style="font-size:0.72rem; margin-bottom:0.3rem;">SAFETY</div><p class="text-muted" style="font-size:0.8rem;">Follow your company and site procedures. This is general learning material. Alarm set points, rescue and entry rules depend on your company procedure and local regulation.</p></div></div>`
+  }
+];

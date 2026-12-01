@@ -1,0 +1,60 @@
+// slide-deck for module mod-15 (own wording)
+window.EXTRA_DECKS = window.EXTRA_DECKS || {};
+window.EXTRA_DECKS["mod-15"] = [
+  {
+    num: 1,
+    title: "NORM Awareness for Well Testing",
+    tag: "SLIDE 01 // COVER",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1.25rem;"><div class="inner-box amber-border" style="padding:1.5rem;"><div class="font-mono text-amber" style="font-size:0.75rem; margin-bottom:0.35rem;">WELL TESTING ACADEMY // MODULE 15</div><h2 style="font-size:1.6rem; font-weight:800; color:#fff; margin-bottom:0.5rem;">NORM Awareness for Well Testing</h2><p class="text-muted" style="font-size:0.9rem;">What NORM is, where it collects, how it can reach you and how to work safely around it.</p></div><div class="grid-3"><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">NATURE</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Natural</div><p class="text-muted" style="font-size:0.78rem;">NORM comes from rocks and soil, not from a reactor.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">HAZARD</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Silent</div><p class="text-muted" style="font-size:0.78rem;">You cannot see, smell or feel it, so use instruments.</p></div><div class="inner-box "><div class="font-mono text-sky" style="font-size:0.72rem; margin-bottom:0.3rem;">CONTROL</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Controllable</div><p class="text-muted" style="font-size:0.78rem;">Measure, protect, clean and report.</p></div></div></div>`
+  },
+  {
+    num: 2,
+    title: "Contents & Objectives",
+    tag: "SLIDE 02 // CONTENTS",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Contents &amp; Learning Objectives</h3><div class="grid-2"><div class="inner-box"><div class="font-mono text-amber" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">WHAT WE COVER</div><div style="font-size:0.8rem; line-height:1.6;">&bull; What NORM is and where it collects<br/>&bull; Types of radiation and routes into the body<br/>&bull; Measuring and protecting<br/>&bull; Waste and cleaning<br/>&bull; NORM in well testing jobs</div></div><div class="inner-box"><div class="font-mono text-emerald" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">BY THE END YOU CAN</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Explain what NORM is<br/>&bull; Name where it collects<br/>&bull; List the three routes into the body<br/>&bull; Describe safe habits and reporting</div></div></div></div>`
+  },
+  {
+    num: 3,
+    title: "What and Where",
+    tag: "SLIDE 03 // BASICS",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">What NORM Is and Where It Collects</h3><div class="grid-2"><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">WHAT</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Natural radioactivity</div><p class="text-muted" style="font-size:0.78rem;">Rocks and soil hold small amounts of uranium, thorium and radium.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">COMES UP</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">With production</div><p class="text-muted" style="font-size:0.78rem;">Water, gas and sand can carry some of it to the surface.</p></div><div class="inner-box "><div class="font-mono text-sky" style="font-size:0.72rem; margin-bottom:0.3rem;">WHERE</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Quiet places</div><p class="text-muted" style="font-size:0.78rem;">Separator bottoms, chokes, valves, tanks, pits, filters and flowlines.</p></div><div class="inner-box "><div class="font-mono text-crimson" style="font-size:0.72rem; margin-bottom:0.3rem;">FORM</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Sludge and scale</div><p class="text-muted" style="font-size:0.78rem;">Sludge is dark sticky mud. Scale is a hard layer on inner surfaces.</p></div></div></div>`
+  },
+  {
+    num: 4,
+    title: "Types of Radiation",
+    tag: "SLIDE 04 // TYPES",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Types of Radiation</h3><div class="grid-2"><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">ALPHA</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Harmful inside</div><p class="text-muted" style="font-size:0.78rem;">Cannot pass skin or paper, but harmful if dust is breathed in or swallowed.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">BETA</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Skin effect</div><p class="text-muted" style="font-size:0.78rem;">Travels a little further and can irritate or burn skin.</p></div><div class="inner-box "><div class="font-mono text-sky" style="font-size:0.72rem; margin-bottom:0.3rem;">GAMMA</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Most penetrating</div><p class="text-muted" style="font-size:0.78rem;">Passes through many materials. Control it with time, distance and shielding.</p></div><div class="inner-box "><div class="font-mono text-crimson" style="font-size:0.72rem; margin-bottom:0.3rem;">KEY</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Main worry</div><p class="text-muted" style="font-size:0.78rem;">In well testing, keeping contaminated dust and sludge out of the body matters most.</p></div></div></div>`
+  },
+  {
+    num: 5,
+    title: "Routes into the Body",
+    tag: "SLIDE 05 // ROUTES",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Three Routes into the Body</h3><div class="grid-2"><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">BREATHE</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Dust</div><p class="text-muted" style="font-size:0.78rem;">Scraping or hammering dry scale can raise dust.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">SWALLOW</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Dirty hands</div><p class="text-muted" style="font-size:0.78rem;">Eating, drinking or smoking with dirty hands.</p></div><div class="inner-box "><div class="font-mono text-sky" style="font-size:0.72rem; margin-bottom:0.3rem;">EXTERNAL</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Close and long</div><p class="text-muted" style="font-size:0.78rem;">Staying near a source for a long time.</p></div><div class="inner-box "><div class="font-mono text-crimson" style="font-size:0.72rem; margin-bottom:0.3rem;">CLOSE</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Close the routes</div><p class="text-muted" style="font-size:0.78rem;">Respirator, clean hands and distance.</p></div></div></div>`
+  },
+  {
+    num: 6,
+    title: "Measuring",
+    tag: "SLIDE 06 // MEASURE",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Measuring NORM</h3><div class="grid-2"><div class="inner-box "><div class="font-mono text-amber" style="font-size:0.72rem; margin-bottom:0.3rem;">SURVEY</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Survey meter</div><p class="text-muted" style="font-size:0.78rem;">Shows radiation levels in an area.</p></div><div class="inner-box "><div class="font-mono text-emerald" style="font-size:0.72rem; margin-bottom:0.3rem;">MONITOR</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Contamination monitor</div><p class="text-muted" style="font-size:0.78rem;">Checks hands, clothes and equipment surfaces.</p></div><div class="inner-box "><div class="font-mono text-sky" style="font-size:0.72rem; margin-bottom:0.3rem;">DOSE</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Dosimeter</div><p class="text-muted" style="font-size:0.78rem;">Records the dose a person receives.</p></div><div class="inner-box "><div class="font-mono text-crimson" style="font-size:0.72rem; margin-bottom:0.3rem;">BASE</div><div style="font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Background first</div><p class="text-muted" style="font-size:0.78rem;">Read a clean place first, then compare the work area. Limits come from your procedure and regulator.</p></div></div></div>`
+  },
+  {
+    num: 7,
+    title: "Protect and Clean",
+    tag: "SLIDE 07 // PROTECT",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Protect Yourself and Clean Safely</h3><div class="grid-2"><div class="inner-box"><div class="font-mono text-amber" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">PPE AND HABITS</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Wear the PPE your procedure requires<br/>&bull; Remove it dirtiest to cleanest<br/>&bull; Bag it, wash hands and face<br/>&bull; Less time, more distance, add shielding</div></div><div class="inner-box"><div class="font-mono text-emerald" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">WASTE AND CLEANING</div><div style="font-size:0.8rem; line-height:1.6;">&bull; Separate, bag, label, store, record<br/>&bull; Use the approved waste route<br/>&bull; Wet cleaning only, no compressed air<br/>&bull; Collect wash water and measure again</div></div></div></div>`
+  },
+  {
+    num: 8,
+    title: "Exposure Routes Picture",
+    tag: "SLIDE 08 // DIAGRAM",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Simple Picture of the Routes</h3><div class="inner-box" style="padding:0.5rem;"><svg viewBox="0 0 400 190" width="100%" style="max-width:520px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="11">
+<rect x="10" y="10" width="380" height="170" fill="#0b1220" stroke="#334155"/><rect x="40" y="110" width="90" height="50" fill="#475569"/><text x="45" y="105" fill="#cbd5e1">source</text><circle cx="250" cy="70" r="14" fill="#fbbf24"/><rect x="238" y="84" width="24" height="50" fill="#38bdf8" opacity="0.6"/><path d="M135 120 L235 100" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3"/><text x="150" y="150" fill="#cbd5e1">dust, hands, nearness</text>
+</svg></div></div>`
+  },
+  {
+    num: 9,
+    title: "Key Points",
+    tag: "SLIDE 09 // SUMMARY",
+    render: () => `<div style="display:flex; flex-direction:column; gap:1rem;"><h3 style="font-size:1.2rem; font-weight:700;">Key Points to Remember</h3><div class="inner-box"><div class="font-mono text-emerald" style="font-size:0.72rem; font-weight:700; margin-bottom:0.3rem;">KEY POINTS</div><div style="font-size:0.8rem; line-height:1.6;">&bull; NORM is natural and controllable<br/>&bull; It collects as sludge and scale<br/>&bull; Close the three routes<br/>&bull; Measure before you touch and report any exposure</div></div><div class="inner-box crimson-border"><div class="font-mono text-crimson" style="font-size:0.72rem; margin-bottom:0.3rem;">SAFETY</div><p class="text-muted" style="font-size:0.8rem;">Follow your company and site procedures. This is general learning material. NORM work follows your company NORM procedure, your HSE team and local regulations.</p></div></div>`
+  }
+];

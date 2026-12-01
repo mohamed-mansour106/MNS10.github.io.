@@ -200,6 +200,17 @@ const ACADEMY_MODULES = [
       duration: '70 mins',
       summary: 'Washed-out and plugged choke patterns, erosion and corrosion, standard conditions, KF, chloride and salt conversion, carry-over, ESDV, pressure test and emergency terms.',
       keywords: ['washed out choke', 'plugged choke', 'erosion', 'corrosion', 'vcf', 'kf', 'nacl', 'carry over', 'esdv', 'hydrotest', 'emergency']
+    },
+    {
+      id: 'mod-19',
+      code: 'MOD-19',
+      title: '19 - Weakest Point, Flame Arrestors and Bean Area',
+      category: 'Surface Well Testing',
+      status: 'Available Now',
+      slideCount: 11,
+      duration: '50 mins',
+      summary: 'Maximum test pressure, flame arrestor types, hot well precautions, the bean area rule, carry-under and carry-over, and finding passing between lines.',
+      keywords: ['test pressure', 'flange', 'flame arrestor', 'high temperature', 'bean', 'area', 'carry under', 'passing']
     }
 
 

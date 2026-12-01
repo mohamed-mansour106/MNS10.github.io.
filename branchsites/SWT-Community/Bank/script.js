@@ -14519,6 +14519,274 @@ const questions =  [
     options: ["A pressure unit","It is the body formed from NACE and another group","A type of choke","A pump brand"],
     correctIndex: 1,
     explanation: "The NACE name is still commonly used."
+  },
+
+  // --- NEAR MISS, BEAN RULE, SAFETY DEVICES AND CONVERSIONS (added 1 Dec 2026) ---
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What is a near miss?",
+    options: ["A dangerous condition with no event","An unsafe behavior with no event","An event that could have caused harm but did not","An event that caused an injury"],
+    correctIndex: 2,
+    explanation: "A near miss is an event that happened and almost caused harm."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "A cable with exposed wires is found during inspection and nothing has happened. What is it?",
+    options: ["A near miss","An incident","An unsafe act","A hazard"],
+    correctIndex: 3,
+    explanation: "A dangerous condition with no event is a hazard."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "A worker works without gloves and nothing happens. What is it?",
+    options: ["An unsafe act","A hazard","An incident","A near miss"],
+    correctIndex: 0,
+    explanation: "A wrong behavior with no event is an unsafe act."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "A heavy object falls beside a worker and misses him. What is it?",
+    options: ["An unsafe act","A near miss","A hazard","An incident"],
+    correctIndex: 1,
+    explanation: "An event happened and no harm resulted."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "A scaffold falls and injures a worker. What is it?",
+    options: ["A hazard","An unsafe act","An incident","A near miss"],
+    correctIndex: 2,
+    explanation: "An event that causes harm is an incident."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "Why should near misses be reported?",
+    options: ["They are not important","To blame someone","To stop the job","They warn of problems that may cause a bigger incident later"],
+    correctIndex: 3,
+    explanation: "Finding and fixing the cause prevents future incidents."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "A well flows 1,000 BPD through a 32/64 bean. The bean is changed to 64/64 at the same flowing pressure. What is the rough new rate?",
+    options: ["4,000 BPD","2,000 BPD","1,000 BPD","3,000 BPD"],
+    correctIndex: 0,
+    explanation: "Area goes with the square of the size ratio: (64/32) squared = 4."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "Why is the rate not simply doubled when the bean diameter doubles?",
+    options: ["Oil is lighter in a bigger bean","Flow depends on the opening area, which grows with the square of the diameter","Flow depends only on diameter","The well stops flowing"],
+    correctIndex: 1,
+    explanation: "Doubling the diameter makes the area four times larger."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "A well makes 700 BPD on a 28/64 bean. Using the area rule, what is the rough rate on 36/64?",
+    options: ["About 1,500 BPD","About 800 BPD","About 1,157 BPD","About 900 BPD"],
+    correctIndex: 2,
+    explanation: "(36/28) squared = 1.653. 700 x 1.653 = about 1,157."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What is the first step of the bean area rule?",
+    options: ["Add the two sizes","Multiply the sizes","Subtract the sizes","Divide the new bean by the old bean"],
+    correctIndex: 3,
+    explanation: "Then square the ratio and multiply by the old rate."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What sets the maximum test pressure of a line?",
+    options: ["The weakest component in the line","The strongest pipe","The longest section","The newest valve"],
+    correctIndex: 0,
+    explanation: "A low rated flange limits the whole line even when the pipe is rated higher."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "A line has 10,000 psi pipe but a lower rated flange. What limits the test pressure?",
+    options: ["The pump","The flange","The pipe","The average rating"],
+    correctIndex: 1,
+    explanation: "Use the lowest rating in the line."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "Which flame arrestor is fitted on a tank vent open to air?",
+    options: ["None","Crimped hose","Deflagration end-of-line","Detonation in-line"],
+    correctIndex: 2,
+    explanation: "End-of-line types suit tank and heater vents."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "Which flame arrestor suits long flare or vapor recovery lines?",
+    options: ["Deflagration end-of-line","Deflagration in-line","None","Detonation in-line"],
+    correctIndex: 3,
+    explanation: "A flame in a long line can accelerate to a detonation."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "Which flame arrestor suits a short line near the ignition source, such as a burner?",
+    options: ["Deflagration in-line","Detonation in-line","End-of-line","None"],
+    correctIndex: 0,
+    explanation: "It is for short distances near the source."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What stops the flame inside most flame arrestors?",
+    options: ["A spring","A crimped ribbon element","A rubber seal","A filter bag"],
+    correctIndex: 1,
+    explanation: "The narrow channels cool the flame until it goes out."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "How is an ESDV normally designed to fail?",
+    options: ["Stay in place","Open then close","Fail-safe close","Fail open"],
+    correctIndex: 2,
+    explanation: "A spring closes the valve when hydraulic pressure is vented."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What holds an ESDV open?",
+    options: ["A latch","Gravity","Nitrogen only","Hydraulic pressure in the actuator against a spring"],
+    correctIndex: 3,
+    explanation: "Venting the pressure lets the spring close the valve."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "An ESDV does not close from the button. Which can be a cause?",
+    options: ["A fault in the control circuit such as a stuck solenoid","The spring is too strong","The valve is too small","The tank is full"],
+    correctIndex: 0,
+    explanation: "Check the electrical circuit, solenoid and filter. Use manual venting as the procedure allows."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "Which is a manual way to close an ESDV when the procedure allows?",
+    options: ["Wait","Open the actuator bleed to vent the hydraulic oil","Add more pressure","Close the inlet only"],
+    correctIndex: 1,
+    explanation: "Venting the oil lets the spring close the valve."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What is carry-under?",
+    options: ["Water in the gas","Sand in the oil","Gas leaving with the oil outlet","Oil leaving with the gas outlet"],
+    correctIndex: 2,
+    explanation: "Carry-over is the opposite: liquid in the gas."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "After a carry-over, can the gas line be used as an instrument gas supply?",
+    options: ["Yes always","Yes if cold","Only at night","No, it is contaminated with liquid"],
+    correctIndex: 3,
+    explanation: "Never use it. Any gas supply for instruments needs approval and must be dry and sweet."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What must instrument gas be if it is ever used instead of air?",
+    options: ["Dry, sweet (no H2S) and approved by procedure","Wet and sour","Hot","Any gas"],
+    correctIndex: 0,
+    explanation: "Sour or wet gas damages instruments and is a hazard."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "How can you test a valve for passing without stopping production?",
+    options: ["Ignore it","Isolate the line, then listen, check heat, bleed and watch a gauge or tank","Open it fully","Hit it with a hammer"],
+    correctIndex: 1,
+    explanation: "Several simple checks together confirm passing."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "A closed valve body is hot on the test side. What does it suggest?",
+    options: ["Nothing","The gauge is wrong","Hot fluid may be passing","The valve is new"],
+    correctIndex: 2,
+    explanation: "Combine with other checks, such as bleed and gauge rise."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What is a hydrotest?",
+    options: ["A test with gas","A flow test","A wire test","A pressure test with water"],
+    correctIndex: 3,
+    explanation: "Water stores little energy, so it is safer than gas."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "Why is a pneumatic test riskier than a hydrotest?",
+    options: ["Gas stores much more energy","Gas is heavier","Water is hotter","It is faster"],
+    correctIndex: 0,
+    explanation: "A failure with compressed gas releases far more energy."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "Why are oil volumes corrected to 60 F?",
+    options: ["For fun","Oil expands and contracts with temperature","The law says 60 F is warm","Oil is cold"],
+    correctIndex: 1,
+    explanation: "A standard temperature makes volumes comparable."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "Which correction does stock tank oil need, since its pressure is near atmospheric?",
+    options: ["Only pressure","None","Temperature (VCF or CTL)","Temperature and Z-factor"],
+    correctIndex: 2,
+    explanation: "Gas needs temperature, pressure and the Z-factor."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What does VCF stand for?",
+    options: ["Valve Check Flow","Vessel Cooling Factor","Velocity Check Factor","Volume Correction Factor"],
+    correctIndex: 3,
+    explanation: "It converts volume to 60 F."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What does STB stand for?",
+    options: ["Stock Tank Barrel","Surface Test Basin","Standard Tubing Bar","Separator Tank Base"],
+    correctIndex: 0,
+    explanation: "It is a barrel of oil at standard conditions."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "KF = (K - T) / (K - 60). What is T?",
+    options: ["The time","The oil temperature in F","The tank volume","The API gravity"],
+    correctIndex: 1,
+    explanation: "K depends on the gravity group. It is a rough field formula."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "A light oil, K = 2,070.2, is at 130 F. What is KF?",
+    options: ["About 0.5","About 2.0","About 0.965","About 1.035"],
+    correctIndex: 2,
+    explanation: "(2,070.2 - 130) / 2,010.2 = 0.965."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "How do you convert chloride (Cl) to NaCl in ppm?",
+    options: ["Multiply by 0.606","Divide by 1.65 then add 1","Add 1.65","Multiply by 1.65"],
+    correctIndex: 3,
+    explanation: "NaCl = Cl x 1.65."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "17,000 ppm chloride is how much NaCl?",
+    options: ["28,050 ppm","10,300 ppm","17,000 ppm","14,544 ppm"],
+    correctIndex: 0,
+    explanation: "17,000 x 1.65 = 28,050."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "24,000 ppm NaCl is how much chloride?",
+    options: ["About 28,050 ppm","About 14,544 ppm","About 39,600 ppm","24,000 ppm"],
+    correctIndex: 1,
+    explanation: "24,000 x 0.606 = 14,544, or 24,000 / 1.65 = 14,545."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What is an emergency?",
+    options: ["A routine check","A meeting","A sudden dangerous event needing immediate action","A planned shutdown"],
+    correctIndex: 2,
+    explanation: "It may threaten people, property or the environment."
+  },
+  {
+    category: "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+    question: "What is evacuation?",
+    options: ["Closing the well","Starting the flare","Calling the office","Moving people quickly and safely from danger to a safe place"],
+    correctIndex: 3,
+    explanation: "It needs planning, training and awareness."
   }
 ];
 

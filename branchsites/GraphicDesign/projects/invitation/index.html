@@ -723,6 +723,12 @@
     form.reset();
   });
 
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str == null ? "" : String(str);
+    return div.innerHTML;
+  }
+
   function loadComments() {
     const q = query(
       collection(db, "comments"),
@@ -735,8 +741,8 @@
         const data = docSnap.data();
         container.innerHTML += `
           <div class="comment">
-            <strong>${data.name}</strong>
-            <p>${data.comment}</p>
+            <strong>${escapeHtml(data.name)}</strong>
+            <p>${escapeHtml(data.comment)}</p>
             <button onclick="likeComment('${docSnap.id}')">
               ❤️ ${data.likes || 0}
             </button>
@@ -786,7 +792,7 @@
 
         setTimeout(() => {
             envelopeScreen.style.display = "none";
-            mainSite.style.display = "block";
+            if (mainSite) mainSite.style.display = "block";
             document.body.style.overflow = "auto";
         }, 700);
     }

@@ -460,6 +460,14 @@ function coursesHtml(e){
   });
   return h+'<div class="glab">المراحل: بناء الكورس، الصوت، النشر، كارت Learn</div></div>';
 }
+function reportHtml(e){
+  const r=e.report; if(!r) return "";
+  const lst=(arr)=>(arr||[]).map(x=>'<div class="rule">'+x+'</div>').join("");
+  return '<div class="sect"><h3>آخر تقرير - '+r.date+'</h3>'
+    +'<div class="gtext" style="margin:8px 0 4px">اللي اتعمل</div>'+lst(r.done)
+    +'<div class="gtext" style="margin:8px 0 4px">الأرقام</div>'+lst(r.numbers)
+    +'<div class="gtext" style="margin:8px 0 4px">الجاي</div>'+lst(r.next)+'</div>';
+}
 function openPanel(id){
   const f = findEmployee(id); if(!f) return;
   const e = f.emp;
@@ -484,6 +492,7 @@ function openPanel(id){
     + goalHtml(e)
     + coursesHtml(e)
     + '<div class="sect"><h3>قواعد الشغل</h3>'+e.rules.map(r=>'<div class="rule">'+r+'</div>').join("")+'</div>'
+    + reportHtml(e)
     + '<div class="lastdone">آخر حاجة خلّصها: '+e.lastDone+'</div>'
     + '<button class="closebtn" id="closePanel">قفل</button>';
   document.getElementById("overlay").classList.add("open");

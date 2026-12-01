@@ -211,6 +211,17 @@ const ACADEMY_MODULES = [
       duration: '50 mins',
       summary: 'Maximum test pressure, flame arrestor types, hot well precautions, the bean area rule, carry-under and carry-over, and finding passing between lines.',
       keywords: ['test pressure', 'flange', 'flame arrestor', 'high temperature', 'bean', 'area', 'carry under', 'passing']
+    },
+    {
+      id: 'mod-20',
+      code: 'MOD-20',
+      title: '20 - Tanks, Heads, Ratios and Hazardous Areas',
+      category: 'Surface Well Testing',
+      status: 'Available Now',
+      slideCount: 10,
+      duration: '45 mins',
+      summary: 'Gauge tank and surge tank, wellhead and flowhead, GOR and CGR units, and ATEX hazardous area zones.',
+      keywords: ['gauge tank', 'surge tank', 'wellhead', 'flowhead', 'christmas tree', 'gor', 'cgr', 'ogr', 'atex', 'zone 0']
     }
 
 

@@ -15057,6 +15057,50 @@ const questions =  [
     options: ["To paint equipment","To check current reservoir condition and skin to plan remedial work","To drill a new well","To store oil"],
     correctIndex: 1,
     explanation: "The results can support decisions such as stimulation or gravel pack."
+  },
+
+  // --- CHOKE STAGING AND MANIFOLD PASSING (added 1 Dec 2026) ---
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "What is the difference between a secondary choke and a backup choke manifold?",
+    options: ["A backup works in series, a secondary is closed","A secondary is only for water","A secondary choke works with the primary at the same time in series, a backup manifold is a parallel route kept closed on standby","They are the same thing"],
+    correctIndex: 2,
+    explanation: "Staging the pressure drop is different from keeping a standby route."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "Why is a very large pressure drop sometimes split between two chokes in series?",
+    options: ["To increase the pressure","To heat the oil","To measure water cut","To reduce cooling, hydrate risk and erosion at a single choke"],
+    correctIndex: 3,
+    explanation: "A big single drop cools the gas sharply (Joule-Thomson effect) and speeds up erosion."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "What can be injected between two choke stages to help prevent hydrates, if the procedure allows?",
+    options: ["Methanol","Air","Sand","Brine only"],
+    correctIndex: 0,
+    explanation: "Methanol lowers the hydrate formation temperature."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "On a manifold with many wells, the isolated test header pressure keeps rising by itself. What does this suggest?",
+    options: ["Lower well pressure","Passing through a valve from the production side","A normal reading","A broken gauge only"],
+    correctIndex: 1,
+    explanation: "Pressure is leaking in from a valve that should be holding."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "How can the leaking slot be found without stopping production?",
+    options: ["Stop every well","Ignore it","Check slots one at a time under the procedure, watching the test header pressure and the valves, with double isolation","Open all wells together"],
+    correctIndex: 2,
+    explanation: "Work step by step under the company procedure and permit, and never open or work on a line that is under pressure."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "Why should a leaking valve between the production and test headers be reported?",
+    options: ["It makes the oil lighter","It cools the separator","It has no effect","It can send pressure into a line rated lower or not meant to hold it"],
+    correctIndex: 3,
+    explanation: "Passing is a barrier failure and must be fixed under the procedure."
   }
 ];
 

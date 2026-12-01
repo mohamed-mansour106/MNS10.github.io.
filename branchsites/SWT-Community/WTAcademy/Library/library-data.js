@@ -222,6 +222,17 @@ const ACADEMY_MODULES = [
       duration: '45 mins',
       summary: 'Gauge tank and surge tank, wellhead and flowhead, GOR and CGR units, and ATEX hazardous area zones.',
       keywords: ['gauge tank', 'surge tank', 'wellhead', 'flowhead', 'christmas tree', 'gor', 'cgr', 'ogr', 'atex', 'zone 0']
+    },
+    {
+      id: 'mod-21',
+      code: 'MOD-21',
+      title: '21 - H2S Awareness',
+      category: 'HSE',
+      status: 'Available Now',
+      slideCount: 10,
+      duration: '45 mins',
+      summary: 'What hydrogen sulfide is, where it hides, what it does to the body, detectors, SCBA, wind and escape, and common mistakes.',
+      keywords: ['h2s', 'hydrogen sulfide', 'sour', 'detector', 'scba', 'windsock', 'muster point', 'ppm']
     }
 
 

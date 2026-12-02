@@ -2,7 +2,9 @@ import admin from "firebase-admin";
 
 const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
 if (!raw) { console.error("Missing FIREBASE_SERVICE_ACCOUNT secret"); process.exit(1); }
-admin.initializeApp({ credential: admin.credential.cert(JSON.parse(raw)) });
+const sa = JSON.parse(raw);
+console.log("Service account project_id:", sa.project_id);
+admin.initializeApp({ credential: admin.credential.cert(sa) });
 
 const title = process.env.N_TITLE;
 const body = process.env.N_BODY;

@@ -483,6 +483,7 @@ function openPanel(id){
     + '<div><h2>'+e.name+'</h2><div class="role">'+e.role+' - '+e.office+'</div></div>'
     + '<div class="badge '+e.status+'">'+stAr(e)+'</div></div>'
     + '<div class="sect"><h3>بيشتغل على</h3><div class="nowtask">'+e.currentTask+'</div></div>'
+    + (e.email?'<div class="sect"><h3>الإيميل</h3><div class="nowtask">'+e.email+'</div></div>':'')
     + goalHtml(e)
     + coursesHtml(e)
     + '<div class="sect"><h3>قواعد الشغل</h3>'+e.rules.map(r=>'<div class="rule">'+r+'</div>').join("")+'</div>'

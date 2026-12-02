@@ -126,13 +126,18 @@
       .then(function (reg) {
         return (firebase.messaging ? Promise.resolve() : loadScript("https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js"))
           .then(function () {
+            if (localStorage.getItem("ofu_push_rr") !== "1") {
+              return firebase.messaging().deleteToken().catch(function () {}).then(function () {
+                localStorage.setItem("ofu_push_rr", "1");
+                return firebase.messaging().getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+              });
+            }
             return firebase.messaging().getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
           });
       })
       .then(function (token) {
         if (!token) throw new Error("no token");
-        if (localStorage.getItem("ofu_push_token") === token) { removeBtn("ofuPushBtn"); return; }
-        return firebase.firestore().collection("pushTokens").doc(token).set({
+                return firebase.firestore().collection("pushTokens").doc(token).set({
           token: token,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
           ua: navigator.userAgent.slice(0, 200)

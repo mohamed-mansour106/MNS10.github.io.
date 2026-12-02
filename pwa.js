@@ -101,7 +101,11 @@
       });
       return;
     }
-    if (localStorage.getItem("ofu_push") === "1" && Notification.permission === "granted") return;
+    if (Notification.permission === "granted") {
+      // Already allowed: silently re-register the token (repairs dead or expired registrations).
+      registerToken(true);
+      return;
+    }
     addBtn("ofuPushBtn", "Get notifications", subscribe);
   }
 
@@ -113,35 +117,41 @@
     });
   }
 
-  function subscribe() {
+  function registerToken(silent) {
     if (typeof firebase === "undefined" || !firebase.apps || !firebase.apps.length) {
-      alert("Notifications are not available on this page. Open the OFU home page and try again.");
+      if (!silent) alert("Notifications are not available on this page. Open the OFU home page and try again.");
       return;
     }
+    navigator.serviceWorker.ready
+      .then(function (reg) {
+        return (firebase.messaging ? Promise.resolve() : loadScript("https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js"))
+          .then(function () {
+            return firebase.messaging().getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+          });
+      })
+      .then(function (token) {
+        if (!token) throw new Error("no token");
+        if (localStorage.getItem("ofu_push_token") === token) { removeBtn("ofuPushBtn"); return; }
+        return firebase.firestore().collection("pushTokens").doc(token).set({
+          token: token,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          ua: navigator.userAgent.slice(0, 200)
+        }).then(function () { localStorage.setItem("ofu_push_token", token); });
+      })
+      .then(function () {
+        localStorage.setItem("ofu_push", "1");
+        removeBtn("ofuPushBtn");
+        if (!silent) alert("Done. You will get OFU notifications.");
+      })
+      .catch(function (err) {
+        if (!silent) alert("Could not turn on notifications. Error: " + ((err && (err.code || err.message)) || "unknown"));
+      });
+  }
+
+  function subscribe() {
     Notification.requestPermission().then(function (perm) {
       if (perm !== "granted") return;
-      return navigator.serviceWorker.ready
-        .then(function (reg) {
-          return (firebase.messaging ? Promise.resolve() : loadScript("https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js"))
-            .then(function () {
-              return firebase.messaging().getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
-            });
-        })
-        .then(function (token) {
-          if (!token) throw new Error("no token");
-          return firebase.firestore().collection("pushTokens").doc(token).set({
-            token: token,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-            ua: navigator.userAgent.slice(0, 200)
-          });
-        })
-        .then(function () {
-          localStorage.setItem("ofu_push", "1");
-          removeBtn("ofuPushBtn");
-          alert("Done. You will get OFU notifications.");
-        });
-    }).catch(function (err) {
-      alert("Could not turn on notifications. Error: " + ((err && (err.code || err.message)) || "unknown"));
+      registerToken(false);
     });
   }
 })();

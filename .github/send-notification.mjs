@@ -14,6 +14,7 @@ const db = admin.firestore();
 const snap = await db.collection("pushTokens").get();
 const tokens = snap.docs.map((d) => d.data().token).filter(Boolean);
 console.log("Subscribers:", tokens.length);
+snap.docs.forEach((d) => { const t = String(d.data().token || ""); console.log("TOKEN_SHAPE len=" + t.length, "colon=" + t.includes(":"), "created=" + (d.data().createdAt ? d.data().createdAt.toDate().toISOString() : "n/a")); });
 
 let ok = 0, failed = 0;
 for (let i = 0; i < tokens.length; i += 500) {

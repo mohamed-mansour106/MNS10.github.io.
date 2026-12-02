@@ -12,9 +12,13 @@ const url = process.env.N_URL || "";
 const db = admin.firestore();
 
 const snap = await db.collection("pushTokens").get();
-const tokens = snap.docs.map((d) => d.data().token).filter(Boolean);
+// Remove known junk docs (test/placeholder tokens; admin SDK bypasses rules)
+const junk = snap.docs.filter((d) => String(d.data().token || "").length < 100);
+await Promise.all(junk.map((d) => d.ref.delete().then(() => console.log("PURGED junk doc", d.id.slice(0, 12)))));
+const liveDocs = snap.docs.filter((d) => String(d.data().token || "").length >= 100);
+const tokens = liveDocs.map((d) => d.data().token).filter(Boolean);
 console.log("Subscribers:", tokens.length);
-snap.docs.forEach((d) => { const t = String(d.data().token || ""); console.log("TOKEN_SHAPE len=" + t.length, "colon=" + t.includes(":"), "created=" + (d.data().createdAt ? d.data().createdAt.toDate().toISOString() : "n/a")); });
+liveDocs.forEach((d) => { const t = String(d.data().token || ""); console.log("TOKEN_SHAPE len=" + t.length, "colon=" + t.includes(":"), "created=" + (d.data().createdAt ? d.data().createdAt.toDate().toISOString() : "n/a")); });
 
 let ok = 0, failed = 0;
 for (let i = 0; i < tokens.length; i += 500) {

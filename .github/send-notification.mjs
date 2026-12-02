@@ -26,6 +26,7 @@ for (let i = 0; i < tokens.length; i += 500) {
   const dead = [];
   res.responses.forEach((r, idx) => {
     const code = r.error && r.error.code;
+    if (r.error) console.log("SEND_FAIL", code, String(r.error.message || "").slice(0, 200));
     if (code === "messaging/registration-token-not-registered" || code === "messaging/invalid-registration-token") dead.push(batch[idx]);
   });
   await Promise.all(dead.map((t) => db.collection("pushTokens").doc(t).delete()));

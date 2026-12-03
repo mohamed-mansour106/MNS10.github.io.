@@ -15299,7 +15299,336 @@ const questions =  [
     options: ["A drum","A closed surge tank whose gas goes through a separate line away from the crew","An open gauge tank","An open pit"],
     correctIndex: 1,
     explanation: "A gauge tank is atmospheric and vents gas to the air."
-  }
+  },
+{
+    category: "New Courses: NORM Awareness",
+    question: "Which activity most likely creates breathable NORM dust?",
+    options: ["Scraping or hammering dry scale", "Washing equipment with water", "Painting pipes", "Reading the survey meter"],
+    correctIndex: 0,
+    explanation: "Dry scale breaks into radioactive dust when scraped or hammered. Wet methods and gentle handling avoid this."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "How can NORM enter the body by swallowing?",
+    options: ["Eating, drinking or smoking with dirty hands", "Drinking bottled water", "Wearing a mask", "Standing far from the source"],
+    correctIndex: 0,
+    explanation: "Dirty hands carry contamination to the mouth. Clean hands close this route."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which instrument records the radiation dose you personally receive?",
+    options: ["A personal dosimeter", "A pressure gauge", "A flow meter", "A thermometer"],
+    correctIndex: 0,
+    explanation: "The dosimeter records your own dose; the survey meter and contamination monitor measure the area and surfaces."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What does a survey meter show?",
+    options: ["The radiation level in an area right now", "The salinity of produced water", "The pressure in the separator", "The wind direction"],
+    correctIndex: 0,
+    explanation: "It reads the area level, usually in microsievert per hour or counts per minute."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Your background reading is 0.1 and beside a separator you read 5. What does this mean?",
+    options: ["Clear NORM presence above background", "The instrument is broken", "This is normal everywhere", "The separator is empty"],
+    correctIndex: 0,
+    explanation: "A reading clearly above the background points to NORM. Compare every reading with the background."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Why are two glove layers worn for NORM work?",
+    options: ["If the outer layer tears, the inner layer still protects", "They keep the hands warm", "They look professional", "One layer is for water only"],
+    correctIndex: 0,
+    explanation: "The hand is the main carrier of contamination; double gloves keep a barrier if one layer fails."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Why is an ordinary dust mask not enough for NORM work?",
+    options: ["It does not protect the lungs from alpha contamination", "It is too expensive", "It is too heavy", "It works only at night"],
+    correctIndex: 0,
+    explanation: "Use the suitable respirator the procedure requires; a light dust mask does not close the breathing route."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Where must contaminated coveralls never be worn?",
+    options: ["In the cabin, the car or at home", "Inside the separator", "Under other PPE", "In the designated removal area"],
+    correctIndex: 0,
+    explanation: "Contaminated clothing stays at site in the waste bag, so contamination does not travel with you."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which of these counts as NORM waste?",
+    options: ["Sludge, scale, used PPE, filters, rags and tools", "Only the sludge", "Only unused chemicals", "Only broken gauges"],
+    correctIndex: 0,
+    explanation: "Anything that touched NORM becomes waste: sludge, scale, used PPE, filters, rags and tools."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What is the correct handling of NORM waste?",
+    options: ["Separate it early, use strong labelled bags, store in the designated place and record it", "Mix it with general rubbish", "Bury it behind the location", "Burn it in the flare pit"],
+    correctIndex: 0,
+    explanation: "NORM waste is special waste: separated, bagged, labelled, stored in its place, recorded, and disposed through the approved route."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Why are wet methods used to clean NORM-contaminated equipment?",
+    options: ["They clean without raising contaminated dust", "Water makes the equipment shine", "They are faster than dry methods", "They need no PPE"],
+    correctIndex: 0,
+    explanation: "Water keeps the contamination from becoming dust. Compressed air is never used."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "A choke seems blocked by scale after flowback. What must you never do?",
+    options: ["Hammer it open in the open air", "Measure it first", "Open it wet in a designated place", "Wear full PPE"],
+    correctIndex: 0,
+    explanation: "Hammering dry scale in the open air creates breathable radioactive dust. Open it wet, in a designated place, with full PPE."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "What is the correct sequence for opening a separator after flowback?",
+    options: ["Measure, wear full PPE, work wet, clean gently, bag the waste, measure again", "Open fast, clean with a dry brush, check later", "Open, smell the sludge, then decide", "Clean first, measure only if there is time"],
+    correctIndex: 0,
+    explanation: "The separator bottom can hold the highest NORM concentration on site. Measure first and last, stay wet and protected."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "Which measurement rule belongs on the NORM pocket card?",
+    options: ["Measure before you touch, and trust the instrument not your eyes", "Measure only at the end of the week", "Touch first, measure later", "Measure only when someone is watching"],
+    correctIndex: 0,
+    explanation: "You cannot see, smell or feel NORM, so the instrument comes before the hand."
+  },
+  {
+    category: "New Courses: NORM Awareness",
+    question: "How can NORM contamination travel home with a worker?",
+    options: ["On contaminated clothes, gloves and hands", "It cannot travel at all", "Through phone calls", "Through drinking water from home"],
+    correctIndex: 0,
+    explanation: "Contamination is not passed like an infection, but sludge and dust ride on clothes and hands. Remove and bag PPE at site."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "The rotten-egg smell of H2S suddenly stops. What may this mean?",
+    options: ["The gas may be getting stronger, not weaker", "The danger has passed", "The detector is no longer needed", "The wind changed to safe"],
+    correctIndex: 0,
+    explanation: "High levels dull the nose, so the smell can vanish while the gas gets stronger. Trust the detector, not the nose."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Besides the reservoir, what can produce H2S on site?",
+    options: ["Bacteria in water, tanks and closed lines", "Fresh paint", "New valves", "Cold weather"],
+    correctIndex: 0,
+    explanation: "Bacteria can generate H2S in water, tanks and closed lines, so even a sweet well can turn sour."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "When can trapped H2S be released from equipment?",
+    options: ["When you open, disconnect or clean it", "Only during drilling", "Only at night", "Only when the flare is lit"],
+    correctIndex: 0,
+    explanation: "Gas hides in separators, tank bottoms, cellars, lines and hoses, and comes out when equipment is opened or cleaned."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Which set lists medium-level H2S effects?",
+    options: ["Short breath, chest pain, unclear vision and poor judgment", "Better focus and faster running", "Only a mild cough", "Improved night vision"],
+    correctIndex: 0,
+    explanation: "Medium levels affect breathing, vision and judgment. Poor judgment is part of the danger."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Why is poor judgment part of the H2S danger?",
+    options: ["It affects your decisions, so decisions must be made before the job, not during it", "It makes the gas heavier", "It only affects visitors", "It improves with exposure"],
+    correctIndex: 0,
+    explanation: "Plan the work and the escape before the job; during exposure your judgment may already be harmed."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "How does a personal H2S detector warn you?",
+    options: ["By sound, light and vibration", "By smell", "By a phone call", "By changing color only"],
+    correctIndex: 0,
+    explanation: "The detector alarms three ways so you notice it in noise, in the dark and while working."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "What should you check on a personal H2S detector before work?",
+    options: ["The charge and the clean-air zero", "The color of the case", "The brand name", "That it is switched off"],
+    correctIndex: 0,
+    explanation: "A faulty or unzeroed unit cannot protect you. Check charge and zero in clean air before work."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Around which concentration is H2S often treated as immediately dangerous to life and health?",
+    options: ["About 100 ppm", "About 1 ppm", "About 10,000 ppm", "About 0.1 ppm"],
+    correctIndex: 0,
+    explanation: "Around 100 ppm is dangerous; at hundreds of ppm rapid collapse is possible. Exact limits come from your procedure."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Who sets the exact H2S alarm points on a site?",
+    options: ["The company procedure and local regulation", "The nearest worker", "The equipment color", "The weather forecast"],
+    correctIndex: 0,
+    explanation: "Alarm points are set by the company, often a low alarm near 10 ppm and a high alarm near 15 to 20 ppm."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "Which masks are NOT protection against H2S?",
+    options: ["Dust masks, cloth masks and simple filter masks", "SCBA with a full cylinder", "A checked SCBA", "SCBA with a good mask fit"],
+    correctIndex: 0,
+    explanation: "Only SCBA with clean air from your own cylinder protects you in H2S."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "If the wind carries H2S toward you, which way should you move?",
+    options: ["Sideways to the wind, away from the source", "Straight downwind", "Toward the source", "Into the nearest pit"],
+    correctIndex: 0,
+    explanation: "Escape upwind or crosswind, never downwind, and go to the muster point."
+  },
+  {
+    category: "New Material: H2S Awareness",
+    question: "What should you know before starting work in an H2S area?",
+    options: ["The wind direction and the muster point", "The lunch menu", "The radio channel music", "The color of the tanks"],
+    correctIndex: 0,
+    explanation: "Wind, muster point, then work. Agree the muster point with the team before starting."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "Near which temperature should the refractometer and sample be for a good reading?",
+    options: ["Around 20 C, unless the instrument corrects temperature automatically", "Around 100 C", "Exactly 0 C", "Any temperature, it does not matter"],
+    correctIndex: 0,
+    explanation: "Keep the instrument and sample near its design temperature, often around 20 C, or rely on automatic temperature correction."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "Besides a wrong temperature, what else gives a wrong refractometer reading?",
+    options: ["A dirty prism or air bubbles", "Using distilled water for zero", "Reading toward the light", "A few drops of sample"],
+    correctIndex: 0,
+    explanation: "A dirty prism, air bubbles or a wrong temperature all shift the reading."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "What can very acidic or very basic samples do to a refractometer reading?",
+    options: ["Disturb it, so check the instrument guidance", "Improve its accuracy", "Make it exactly zero", "Double the salt value"],
+    correctIndex: 0,
+    explanation: "Very acidic or basic samples can disturb the reading; follow the instrument guidance."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "When should a lab test confirm a refractometer result?",
+    options: ["When the result matters", "Never, the refractometer is exact", "Only on weekends", "Only for distilled water"],
+    correctIndex: 0,
+    explanation: "The refractometer gives a good estimate, not a lab analysis. Confirm important results with a lab test."
+  },
+  {
+    category: "New Courses: Refractometer and Water Salinity",
+    question: "For low-salt water, why are ppm and mg/L almost equal?",
+    options: ["The sample density is close to 1", "Salt has no weight", "The scale is broken", "They are always exactly equal"],
+    correctIndex: 0,
+    explanation: "mg/L = ppm x density, and for low-salt water the density is close to 1, so the two are close."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "Which two properties must a reservoir rock have?",
+    options: ["Porosity and permeability", "Color and weight", "Hardness and shine", "Age and size"],
+    correctIndex: 0,
+    explanation: "Porosity is the storage space for the fluid; permeability lets the fluid move."
+  },
+  {
+    category: "New Courses: Rock Types and Petroleum Geology Basics",
+    question: "How can faults show up in well test data?",
+    options: ["As boundaries in the pressure data", "As extra gas in the flare", "As changes in the weather", "As noise in the radio"],
+    correctIndex: 0,
+    explanation: "Geology explains well behavior; faults can appear as boundaries in the pressure data."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What can a tubing that is too big cause?",
+    options: ["Liquid loading", "Higher reservoir pressure", "A smaller separator", "More permeability"],
+    correctIndex: 0,
+    explanation: "Bigger tubing lowers friction, but too big tubing can load up with liquid."
+  },
+  {
+    category: "New Courses: Nodal Analysis Basics",
+    question: "What does the outflow curve depend on?",
+    options: ["Tubing size, fluid properties and wellhead pressure", "The color of the choke", "The day of the week", "The rig lights"],
+    correctIndex: 0,
+    explanation: "The outflow side covers lifting the fluid up the tubing and through the surface system, so it depends on tubing size, fluid properties and wellhead pressure."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "Why is less waste also good business?",
+    options: ["It lowers cost", "It increases flaring", "It slows the permit", "It uses more fuel"],
+    correctIndex: 0,
+    explanation: "Clean testing is good safety and good business; less waste means lower cost."
+  },
+  {
+    category: "New Courses: Environmentally Friendly Well Testing Basics",
+    question: "Which separator conditions should be kept under control for clean testing?",
+    options: ["Level, pressure and carryover", "Paint, labels and lights", "Noise only", "The color of the gauges"],
+    correctIndex: 0,
+    explanation: "Accurate separator measurements avoid repeat tests; keep level, pressure and carryover under control."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "What is critical flow through a choke?",
+    options: ["Flow at sonic velocity, where the rate stays fixed whatever the separator pressure does", "Flow that stops completely", "Flow controlled by the separator level", "Flow only in water wells"],
+    correctIndex: 0,
+    explanation: "In critical flow the rate is fixed and does not respond to separator pressure, which is what we want, especially in clean-up jobs."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "Why is critical flow wanted during clean-up jobs?",
+    options: ["The rate stays stable even if separator pressure changes", "It makes the well load up", "It increases sand production", "It stops erosion"],
+    correctIndex: 0,
+    explanation: "Raising or lowering separator pressure does not change the rate, so clean-up stays controlled."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "What is sub-critical (non-critical) flow?",
+    options: ["Slower flow that responds to separator pressure changes", "Flow faster than sound", "Flow with no pressure drop", "Flow only in gas wells"],
+    correctIndex: 0,
+    explanation: "In sub-critical flow, raising separator pressure reduces the rate."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "Which two mechanical problems can sonic-velocity flow with sand create in a choke?",
+    options: ["Erosion and cavitation", "Corrosion and scaling", "Hydrates and emulsion", "Foaming and carryover"],
+    correctIndex: 0,
+    explanation: "At sonic velocity, sand and fluids can erode the trim and cavitation can damage the choke body."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "During clean-up, what turns produced sand into a cutting blast inside the choke?",
+    options: ["Sonic velocity through the choke", "Low separator pressure only", "Cold weather", "The flare pilot"],
+    correctIndex: 0,
+    explanation: "Sand at sonic velocity hits the bean and trim like a grinder and eats the metal piece by piece."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "What does a washed-out choke mean?",
+    options: ["Sand erosion widened the opening by itself, so the rate rises out of control", "The choke was cleaned with water", "The bean is brand new", "The choke is fully closed"],
+    correctIndex: 0,
+    explanation: "Erosion enlarges the opening; critical flow is lost and the rate climbs without control, so clean-up needs close monitoring."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "What is a flow target?",
+    options: ["A tee after the choke whose dead branch is filled with lead or a hard alloy", "A target painted on the separator", "A type of pressure gauge", "A valve before the choke"],
+    correctIndex: 0,
+    explanation: "It is the first line of defense against erosion right after the choke."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "How does a flow target protect the flowline?",
+    options: ["The rushing fluid hits the lead insert instead of the steel wall, and the lead absorbs the impact", "It speeds up the flow", "It cools the gas", "It measures the rate"],
+    correctIndex: 0,
+    explanation: "The fluid strikes the sacrificial lead rather than the pipe wall, protecting the line from erosion."
+  },
+  {
+    category: "New Material: Choke Staging and Manifold Passing",
+    question: "When is a secondary choke manifold used?",
+    options: ["When the pressure drop is too large for one choke to handle safely", "When the well has no pressure", "Only for water injection", "Only when the flare is off"],
+    correctIndex: 0,
+    explanation: "For example from 5,000 psi upstream down to 500 psi downstream: the drop is split between two chokes in series."
+  },
 ];
 
 console.log("Total Questions: " + questions.length);

@@ -15490,6 +15490,13 @@ const questions =  [
     explanation: "Wind, muster point, then work. Agree the muster point with the team before starting."
   },
   {
+    category: "New Material: H2S Awareness",
+    question: "Before approaching the manifold at night, what should you do first?",
+    options: ["Bump test the gas monitor and confirm the wind direction", "Only switch on a torch", "Run to the manifold to save time", "Wait for a radio call"],
+    correctIndex: 0,
+    explanation: "A bump test proves the monitor's sensors and alarms still respond before you trust them, and the wind direction tells you the safe upwind approach. Both matter even more at night when you cannot see the area well."
+  },
+  {
     category: "New Courses: Refractometer and Water Salinity",
     question: "Near which temperature should the refractometer and sample be for a good reading?",
     options: ["Around 20 C, unless the instrument corrects temperature automatically", "Around 100 C", "Exactly 0 C", "Any temperature, it does not matter"],

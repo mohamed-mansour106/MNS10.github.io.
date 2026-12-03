@@ -230,13 +230,18 @@
       if (!box || !byEmail) return;
       box.querySelectorAll(".question-card").forEach(function (c) {
         if (c.getAttribute("data-xp")) return;
-        var m = /Email:\s*(\S+)/.exec(c.textContent), e = m ? m[1].toLowerCase() : "", p = byEmail[e];
+        var m = /Email:\s*(\S+)/.exec(c.textContent), e = m ? m[1].toLowerCase() : "", p = byEmail[e] || { xp: 0, position: 1, done: {} };
+        var passed = Object.keys(p.done || {}).filter(function (k) { return k.indexOf("pass:") === 0; }).length;
+        var cur = cfg.positions.filter(function (x) { return x.id === p.position; })[0] || cfg.positions[0];
+        var nxt = cfg.positions.filter(function (x) { return x.id === p.position + 1; })[0];
+        var pct = nxt ? Math.max(0, Math.min(100, Math.round(100 * (p.xp - cur.xp) / (nxt.xp - cur.xp)))) : 100;
         var line = document.createElement("div"); line.style.cssText = "margin-top:6px;font-size:.9rem;opacity:.9;";
-        if (p) {
-          var passed = Object.keys(p.done || {}).filter(function (k) { return k.indexOf("pass:") === 0; }).length;
-          line.textContent = "Position " + p.position + ": " + posName(p.position) + (subLevel(cfg, p.position, p.xp).tag ? " " + subLevel(cfg, p.position, p.xp).tag : "") + "  |  " + p.xp + " XP  |  " + passed + (passed === 1 ? " course passed" : " courses passed");
-        } else line.textContent = "No XP yet";
+        line.textContent = "Position " + p.position + ": " + posName(p.position) + (subLevel(cfg, p.position, p.xp).tag ? " " + subLevel(cfg, p.position, p.xp).tag : "") + "  |  " + p.xp + " XP  |  " + passed + (passed === 1 ? " course passed" : " courses passed") + (nxt ? "  |  " + pct + "% to " + posName(nxt.id) : "  |  Max position");
+        var track = document.createElement("div"); track.style.cssText = "margin-top:4px;height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;";
+        var fill = document.createElement("div"); fill.style.cssText = "height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#22c98a,#4ade80);transition:width 1.2s ease;";
+        track.appendChild(fill); line.appendChild(track);
         c.setAttribute("data-xp", "1"); c.appendChild(line);
+        setTimeout(function () { fill.style.width = pct + "%"; }, 60);
       });
     }
     function note(msg) {

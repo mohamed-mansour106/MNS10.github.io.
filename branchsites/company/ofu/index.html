@@ -462,6 +462,7 @@ function coursesHtml(e){
   });
   return h+'<div class="glab">المراحل: بناء الكورس، الصوت، النشر، كارت Learn</div></div>';
 }
+function registryHtml(e){var R=e&&e.registry;if(!R||!R.items||!R.items.length)return '';var esc=function(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};var rows=R.items.map(function(i){var n=i.link&&/^https:\/\//.test(i.link)?'<a href="'+esc(i.link)+'" target="_blank" rel="noopener" style="color:#7dd3fc">'+esc(i.name)+'</a>':esc(i.name);return '<div class="rule"><b>'+n+'</b><br><span style="opacity:.8">'+esc(i.date)+' - '+esc(i.status)+(i.note?' - '+esc(i.note):'')+'</span></div>';}).join('');return '<div class="sect"><h3>'+esc(R.title)+'</h3>'+(R.note?'<div class="nowtask" style="margin-bottom:8px">'+esc(R.note)+'</div>':'')+rows+'</div>';}
 function openPanel(id){
   const f = findEmployee(id); if(!f) return;
   const e = f.emp;
@@ -485,6 +486,7 @@ function openPanel(id){
     + '<div class="sect"><h3>بيشتغل على</h3><div class="nowtask">'+e.currentTask+'</div></div>'
     + goalHtml(e)
     + coursesHtml(e)
+    + registryHtml(e)
     + '<div class="sect"><h3>قواعد الشغل</h3>'+e.rules.map(r=>'<div class="rule">'+r+'</div>').join("")+'</div>'
     + '<div class="lastdone">آخر حاجة خلّصها: '+e.lastDone+'</div>'
     + '<button class="closebtn" id="closePanel">قفل</button>';
@@ -528,3 +530,4 @@ fetch("status.json", {cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.j
 </script>
 </body>
 </html>
+

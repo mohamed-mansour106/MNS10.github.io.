@@ -59,6 +59,7 @@
   .card .role{font-size:12px; color:var(--dim)}
   .card .statusline{margin-top:10px; font-size:13px; display:flex; align-items:center; gap:7px}
   .card .task{margin-top:6px; font-size:12.5px; color:var(--dim); line-height:1.6}
+  .card .award{display:inline-block; margin-top:8px; font-size:12px; padding:4px 12px; border-radius:999px; border:1px solid #f59e0b; color:#fbbf24; background:rgba(245,158,11,.08); white-space:nowrap}
   footer{max-width:920px; margin:26px auto 0; padding:0 16px; text-align:center;
          color:var(--dim); font-size:12.5px; line-height:1.9}
   /* pop-up */
@@ -431,6 +432,7 @@ function renderCards(){
       + '<div><div class="name">'+e.name+'</div><div class="role">'+e.role+'</div></div></div>'
       + '<div class="statusline"><span class="dot '+(e.status==="working"?"green":"gray")+'"></span>'
       + '<span style="color:'+stColor+'">'+stAr(e)+'</span></div>'
+      + (e.award?'<div class="award">🏆 '+e.award.text+' - '+e.award.range+'</div>':'')
       + '<div class="task">'+e.currentTask+'</div></div>';
   }).join("");
 }

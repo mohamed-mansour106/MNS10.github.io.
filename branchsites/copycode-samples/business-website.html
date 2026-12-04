@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sample | موقع نشاط تجاري</title>
+<style>
+:root{--b:#1d4e89;--b2:#0f2f55;--y:#f2a900;--g:#f4f7fb;--t:#1d2b3a}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Arabic","Noto Naskh Arabic",sans-serif;color:var(--t);line-height:1.8}
+.tag{background:#222;color:#fff;text-align:center;font-size:12px;padding:4px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#fff;box-shadow:0 2px 10px #0001;position:sticky;top:0;z-index:5;flex-wrap:wrap;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--b);font-size:19px}.logo svg{width:34px;height:34px}
+nav a{color:var(--t);text-decoration:none;margin-inline-start:18px;font-size:15px}
+.hero{background:linear-gradient(135deg,var(--b2),var(--b));color:#fff;padding:70px 5%;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px;line-height:1.4}.hero p{font-size:18px;opacity:.92;margin:0 0 20px}
+.btn{display:inline-block;background:var(--y);color:#111;text-decoration:none;padding:12px 28px;border-radius:10px;font-weight:700;margin-inline-end:10px}
+.btn.o{background:none;color:#fff;border:2px solid #fff}
+.hero svg{width:100%;max-width:340px;justify-self:center}
+section{padding:54px 5%;max-width:1100px;margin:auto}h2{text-align:center;color:var(--b);font-size:28px;margin:0 0 6px}.sub{text-align:center;margin:0 0 28px;color:#5a6b7d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:22px;text-align:center;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #1d4e8922}
+.card svg{width:52px;height:52px}.card h3{margin:8px 0 4px}.card p{margin:0;font-size:15px;color:#5a6b7d}
+.band{background:var(--g)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;text-align:center}.stats b{font-size:32px;color:var(--b);display:block}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.steps div{background:#fff;border-radius:12px;padding:18px;border:1px solid #dfe6ee;position:relative}.steps div:before{counter-increment:s;content:counter(s,arabic-indic);background:var(--y);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}form{display:grid;gap:10px}input,textarea{padding:11px;border:1px solid #cfd8e3;border-radius:8px;font:inherit}
+footer{background:var(--b2);color:#cfe0f5;text-align:center;padding:22px;font-size:14px}
+@media(max-width:720px){.hero,.contact{grid-template-columns:1fr}nav a{display:none}.hero svg{max-width:220px}}
+</style></head><body>
+<div class="tag">نموذج Sample - نشاط تجريبي، البيانات يتم استبدالها ببيانات العميل</div>
+<nav><div class="logo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1d4e89"/><path d="M11 22l9-9 9 9v8H11z" fill="#f2a900"/></svg>مركز النور للصيانة</div><div><a href="#s">خدماتنا</a><a href="#w">طريقة العمل</a><a href="#c">تواصل معنا</a></div></nav>
+<header class="hero"><div><h1>صيانة منزلك على أصولها، بسرعة وبسعر واضح</h1><p>سباكة وكهرباء وتكييف بفنيين مدربين، ونوصلك في نفس اليوم.</p><a class="btn" href="#c">اطلب زيارة</a><a class="btn o" href="#s">شوف الخدمات</a></div>
+<svg viewBox="0 0 300 260"><rect x="40" y="110" width="220" height="130" rx="6" fill="#fff"/><path d="M25 115L150 25l125 90z" fill="#f2a900"/><rect x="130" y="160" width="40" height="80" fill="#1d4e89"/><rect x="62" y="140" width="46" height="40" fill="#cfe0f5"/><rect x="192" y="140" width="46" height="40" fill="#cfe0f5"/><circle cx="150" cy="85" r="14" fill="#1d4e89"/></svg></header>
+<section id="s"><h2>خدماتنا</h2><p class="sub">كل اللي بيعطل في بيتك في مكان واحد</p>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#1d4e89" stroke-width="2.5"><path d="M24 6C24 6 12 20 12 29a12 12 0 0024 0C36 20 24 6 24 6z"/></svg><h3>سباكة</h3><p>تسريب، تركيب أدوات صحية، سخانات</p></div>
+<div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#1d4e89" stroke-width="2.5"><path d="M27 4L12 26h11l-3 18 16-24H25z"/></svg><h3>كهرباء</h3><p>أعطال، لوحات، إنارة وتمديدات</p></div>
+<div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#1d4e89" stroke-width="2.5"><rect x="5" y="9" width="38" height="16" rx="3"/><path d="M14 33v6M24 31v10M34 33v6"/></svg><h3>تكييف</h3><p>تنظيف، شحن غاز، تركيب</p></div>
+</div></section>
+<div class="band"><section><div class="stats"><div><b>١٥٠٠+</b>زيارة (رقم تجريبي)</div><div><b>٤.٨</b>تقييم (تجريبي)</div><div><b>٢٤</b>ساعة وصول</div><div><b>٣٠</b>يوم ضمان</div></div></section></div>
+<section id="w"><h2>طريقة العمل</h2><p class="sub">أربع خطوات بسيطة</p><div class="steps"><div><b>تطلب الخدمة</b><br>اتصال أو واتساب</div><div><b>معاينة وسعر</b><br>سعر واضح قبل البدء</div><div><b>تنفيذ</b><br>فني مدرب ومعدات سليمة</div><div><b>ضمان</b><br>ضمان على الشغل</div></div></section>
+<div class="band"><section id="c"><h2>تواصل معنا</h2><p class="sub">هنرد عليك في أسرع وقت</p><div class="contact"><form onsubmit="event.preventDefault();this.querySelector('p').style.display='block'"><input placeholder="الاسم" required><input placeholder="رقم الهاتف" required><textarea rows="3" placeholder="اوصف المشكلة"></textarea><button class="btn" style="border:0;cursor:pointer;font:inherit">إرسال الطلب</button><p style="display:none;color:#2f7d4a;margin:0">تم الإرسال (تجربة فقط)</p></form><div><p><b>العنوان:</b> أبوظبي (تجريبي)</p><p><b>ساعات العمل:</b> يوميًا ٨ ص - ١٠ م</p><p><b>واتساب:</b> رقم تجريبي</p></div></div></section></div>
+<footer>نموذج تصميم تجريبي من CopyCode - Sample</footer></body></html>

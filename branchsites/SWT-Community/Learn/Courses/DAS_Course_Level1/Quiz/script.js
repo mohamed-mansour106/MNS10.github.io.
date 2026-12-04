@@ -1,248 +1,227 @@
 const QUIZ_KEY = "quizState:" + location.pathname;
 const HIGH_KEY = "highScore:" + location.pathname;
-/* ===== Professional Tank Safety Assessment (20 Questions) ===== */
+/* ===== Data Acquisition System (DAS) Level 1 Assessment (20 Questions) ===== */
 const questions = [
-
   {
-    question: "During indirect fired heater operation, why must the shell be filled with water/glycol above the coil level before start-up?",
+    question: "What is the main job of a Data Acquisition System (DAS) during well testing?",
     options: [
-      "To increase fuel efficiency",
-      "To prevent coil overheating and failure",
-      "To reduce separator pressure",
-      "To increase gas flow rate"
+      "To control the choke manifold",
+      "To collect and record real-time production data from the well and test equipment",
+      "To pump chemicals into the well",
+      "To replace the test separator"
     ],
     correctIndex: 1,
-    explanation: "The water/glycol bath is the heat transfer medium. Without proper level, the coil will overheat and can be permanently damaged due to direct burner heat exposure."
+    explanation: "The DAS continuously monitors and records parameters such as wellhead pressure, temperatures, annulus pressure, flow rates, and differential pressure during the test."
   },
-
   {
-    question: "What is the main purpose of glycol in the heater shell?",
+    question: "Which of these parameter sets is monitored by the DAS?",
     options: [
-      "Increase gas density",
-      "Prevent freezing and improve heat transfer stability",
-      "Increase burner flame temperature",
-      "Reduce coil pressure drop"
+      "Mud weight, hook load, and torque",
+      "Wellhead pressure, flowing temperature, annulus pressure, oil and water flow rates, gas static and differential pressure",
+      "Bit depth and ROP only",
+      "Casing grade and cement bond"
     ],
     correctIndex: 1,
-    explanation: "Glycol is added to prevent freezing in cold environments and to stabilize heat transfer properties of the heating medium."
+    explanation: "The course lists WHSIP, WHFP, WHSIT, WHFT, annulus and re-injection pressures, oil and water flow rates, gas static pressure, differential pressure, and flowing temperature."
   },
-
   {
-    question: "What is the primary risk if heater coil pressure exceeds design limits?",
+    question: "The abbreviation WHSIP stands for:",
     options: [
-      "Improved separation efficiency",
-      "Coil rupture and catastrophic release of hydrocarbons",
-      "Increased burner efficiency",
-      "Reduced temperature control accuracy"
+      "Well Head Shut-In Pressure",
+      "Well Head Safety Isolation Point",
+      "Water Holding System Inlet Pressure",
+      "Wireless Hub Signal Input Port"
     ],
-    correctIndex: 1,
-    explanation: "Coils are high-pressure rated (5K–10K psi). Overpressure can lead to mechanical failure and dangerous hydrocarbon release."
+    correctIndex: 0,
+    explanation: "WHSIP is the Well Head Shut-In Pressure, one of the key parameters recorded by the DAS."
   },
-
   {
-    question: "Why is a bypass line used during heater operation?",
+    question: "Annulus pressure is the pressure:",
     options: [
-      "To increase heating efficiency",
-      "To protect the coil from pressure and allow flow diversion",
-      "To increase gas production",
-      "To reduce fuel consumption"
+      "Inside the flowline after the choke",
+      "Between the tubing and the casing",
+      "At the separator gas outlet",
+      "Of the instrument air supply"
     ],
     correctIndex: 1,
-    explanation: "The bypass line allows fluid to avoid the heater during unstable conditions or startup, protecting the coil from sudden pressure/temperature changes."
+    explanation: "The annulus pressure transmitter measures the pressure in the space between the tubing and the casing."
   },
-
   {
-    question: "What is the typical function of the burner in an indirect fired heater?",
+    question: "Why is the protective cap of each sensor inspected before installation?",
     options: [
-      "Directly heat the oil flow",
-      "Heat the water/glycol bath",
-      "Compress the gas stream",
-      "Measure flow rate"
+      "For cosmetic reasons only",
+      "A cracked or cut cap can let dirt or moisture enter the sensor and affect its performance",
+      "To check the sensor color",
+      "To verify the battery type"
     ],
     correctIndex: 1,
-    explanation: "The burner heats the water/glycol bath, which then indirectly transfers heat to the process fluid through the coil."
+    explanation: "Cracks, cuts, stains, or scratches on the cap can allow contamination inside the sensor, which affects measurement performance."
   },
-
   {
-    question: "What is the consequence of insufficient air in burner combustion?",
+    question: "Why must the serial number and equipment ID tag be verified before a job?",
     options: [
-      "High efficiency flame",
-      "Orange flame and black smoke formation",
-      "Increased gas flow stability",
-      "Lower coil pressure"
+      "To confirm the correct instrument is used and keep proper traceability",
+      "To calculate the gas rate",
+      "To set the MODBUS address",
+      "To price the equipment"
     ],
-    correctIndex: 1,
-    explanation: "Insufficient air leads to incomplete combustion, producing soot (black smoke) and unstable flame conditions."
+    correctIndex: 0,
+    explanation: "Visible serial numbers and ID tags confirm the right instrument is deployed and keep calibration and maintenance records traceable."
   },
-
   {
-    question: "What is the purpose of the ESD system in heater operation?",
+    question: "How is the Data Logger switched ON?",
     options: [
-      "Increase heating rate",
-      "Automatically shut down system during unsafe conditions",
-      "Increase fuel pressure",
-      "Improve gas quality"
+      "By plugging in the USB cable",
+      "By pressing both buttons simultaneously for about 5 seconds",
+      "By shaking the unit twice",
+      "By connecting the antenna"
     ],
     correctIndex: 1,
-    explanation: "ESD (Emergency Shutdown) protects equipment and personnel by stopping operation during abnormal or hazardous conditions."
+    explanation: "The logger powers on by pressing both buttons together for approximately 5 seconds."
   },
-
   {
-    question: "Why is purging required before burner ignition?",
+    question: "Which communication protocol carries live data from the logger to the monitoring computer?",
     options: [
-      "To increase flame size",
-      "To remove accumulated gas and prevent explosion risk",
-      "To increase coil temperature",
-      "To stabilize water level"
+      "MODBUS",
+      "Bluetooth",
+      "HART-IP",
+      "GPS"
     ],
-    correctIndex: 1,
-    explanation: "Purging removes any trapped combustible gases in the firebox, reducing explosion risk during ignition."
+    correctIndex: 0,
+    explanation: "The logger-to-computer communication is verified over the MODBUS protocol before the test can start."
   },
-
   {
-    question: "What is the main reason for maintaining water level above the coil?",
+    question: "During the wireless Link Test with sensors close to the logger, a five-star signal indicates:",
     options: [
-      "To reduce pressure drop",
-      "To ensure proper heat transfer and prevent coil damage",
-      "To increase gas velocity",
-      "To improve fuel injection"
+      "A weak connection that needs a repeater",
+      "Excellent communication quality",
+      "A low battery",
+      "An expired certificate"
     ],
     correctIndex: 1,
-    explanation: "Proper water level ensures full immersion of coils in heating medium, preventing overheating and maintaining efficiency."
+    explanation: "Five stars on the link test mean the sensor-to-logger wireless communication is excellent."
   },
-
   {
-    question: "What is the role of thermostat in heater operation?",
+    question: "Who is permitted to install, remove, or maintain DAS equipment?",
     options: [
-      "Measure gas flow",
-      "Control burner operation based on temperature setpoint",
-      "Increase coil pressure",
-      "Open bypass valve automatically"
+      "Any crew member available",
+      "Only authorized personnel such as a DAS Engineer, DAS Technician, or an approved DAS Operator",
+      "The company man only",
+      "The crane operator"
     ],
     correctIndex: 1,
-    explanation: "The thermostat controls burner on/off cycles to maintain desired water bath temperature."
+    explanation: "Installation and maintenance are restricted to authorized DAS personnel or approved operators."
   },
-
   {
-    question: "What happens if bypass valve is left closed during startup?",
+    question: "Where should the Data Logger be installed on location?",
     options: [
-      "Improved heating efficiency",
-      "Possible overpressure and thermal shock in coil",
-      "Lower fuel consumption",
-      "Increased separator efficiency"
+      "On top of the choke manifold",
+      "Inside the Well Test Safety Caravan, protected from weather and field hazards",
+      "Next to the burner boom",
+      "Inside the diesel tank farm"
     ],
     correctIndex: 1,
-    explanation: "Closing bypass during unstable conditions can trap expanding fluid causing overpressure and thermal stress."
+    explanation: "The logger goes inside the safety caravan so it is protected while receiving all field sensor data."
   },
-
   {
-    question: "What is the purpose of the chimney stack?",
+    question: "The differential pressure transmitter for gas measurement is installed:",
     options: [
-      "Increase burner pressure",
-      "Safely vent combustion gases",
-      "Increase oil temperature",
-      "Reduce coil pressure"
+      "Across the Senior Daniel Gas Meter to calculate gas flow",
+      "On the annulus line",
+      "On the water disposal line",
+      "Inside the logger case"
     ],
-    correctIndex: 1,
-    explanation: "The chimney safely releases combustion gases away from personnel and equipment."
+    correctIndex: 0,
+    explanation: "The DP transmitter sits across the Daniel orifice gas meter, where its reading drives the gas flow calculation."
   },
-
   {
-    question: "What is the effect of excessive primary air in burner?",
+    question: "How are the external surfaces of sensors and the logger cleaned before installation?",
     options: [
-      "Stable flame",
-      "Blasting and unstable flame",
-      "Higher oil rate",
-      "Lower pressure drop"
+      "With a pressure washer",
+      "With a soft brush and a damp cloth",
+      "With diesel and a wire brush",
+      "With sand blasting"
     ],
     correctIndex: 1,
-    explanation: "Too much air disrupts combustion stability, causing flame turbulence and inefficiency."
+    explanation: "A soft brush and damp cloth remove dust, mud, and grease without damaging the equipment."
   },
-
   {
-    question: "What is the purpose of pressure testing the coil?",
+    question: "What is used to flush the inside of a sensor and remove moisture or corrosion?",
     options: [
-      "Increase production rate",
-      "Verify mechanical integrity under design pressure",
-      "Reduce fuel consumption",
-      "Increase gas quality"
+      "Fresh water",
+      "WD-40",
+      "Glycol",
+      "Nitrogen only"
     ],
     correctIndex: 1,
-    explanation: "Pressure testing ensures the coil can safely handle operational pressures without leaks or failure."
+    explanation: "Flushing the sensor with WD-40 removes moisture, corrosion, and contaminants from the sensing area."
   },
-
   {
-    question: "Why is diesel burner rotation direction important?",
+    question: "How are NPT or Autoclave process threads checked for acceptable wear?",
     options: [
-      "To control pressure drop",
-      "To ensure proper air flow and combustion efficiency",
-      "To increase oil API",
-      "To reduce coil thickness"
+      "By visual guess only",
+      "With a thread gauge",
+      "With a hammer test",
+      "With a magnet"
     ],
     correctIndex: 1,
-    explanation: "Incorrect rotation affects air supply from blower, leading to poor combustion."
+    explanation: "A thread gauge verifies that threaded connections are within acceptable wear limits, alongside checking for cracks, corrosion, and damage."
   },
-
   {
-    question: "What is the consequence of overheating the water bath above design temperature?",
+    question: "A pressure sensor's annual calibration tests it at a minimum of how many pressure points across its range?",
     options: [
-      "Improved efficiency",
-      "Boiling, pressure increase, and potential safety shutdown",
-      "Lower gas flow",
-      "Increased shrinkage factor"
+      "Two points",
+      "Five points",
+      "Eight points",
+      "Twenty-two points"
     ],
-    correctIndex: 1,
-    explanation: "Overheating can cause boiling, pressure spikes, and automatic shutdown via HTSD system."
+    correctIndex: 2,
+    explanation: "The annual calibration checks the sensor at a minimum of eight pressure points across its measuring range."
   },
-
   {
-    question: "Why must fuel gas pressure be regulated in stages?",
+    question: "When must a sensor be removed from service and recalibrated?",
     options: [
-      "To increase flame color",
-      "To ensure stable and safe burner operation",
-      "To reduce oil viscosity",
-      "To increase coil diameter"
+      "If its certificate expired or its accuracy is outside +/-1% of full scale",
+      "If the paint is scratched",
+      "If the battery is new",
+      "Once every ten years"
     ],
-    correctIndex: 1,
-    explanation: "Multi-stage regulation ensures safe delivery pressure for pilot and main burner systems."
+    correctIndex: 0,
+    explanation: "Any sensor with an expired certificate or accuracy beyond +/-1% of full scale is pulled from service until recalibrated."
   },
-
   {
-    question: "What is the main function of the firebox?",
+    question: "Pressure sensor recalibration in the workshop is performed using:",
     options: [
-      "Directly heat oil stream",
-      "Contain combustion and transfer heat indirectly",
-      "Measure flow rate",
-      "Increase gas pressure"
+      "A certified Master Dead Weight Tester with the manufacturer's Data Port Manager software",
+      "A hand pump and a field gauge",
+      "The wellhead pressure itself",
+      "A multimeter only"
     ],
-    correctIndex: 1,
-    explanation: "Firebox contains combustion gases and transfers heat to the water bath safely."
+    correctIndex: 0,
+    explanation: "Pressure sensors are tested against a certified Master Dead Weight Tester using the manufacturer's calibration software, then re-stamped and re-certified."
   },
-
   {
-    question: "What is the result of poor fuel/air ratio adjustment?",
+    question: "The Data Logger communicates with all wireless field units using which network layout?",
     options: [
-      "Higher efficiency always",
-      "Smoke, soot, or flame instability",
-      "Lower pressure drop",
-      "Higher API gravity"
+      "A ring network",
+      "A star network, with every sensor sending directly to the logger",
+      "A mesh network with no hub",
+      "A wired daisy chain"
     ],
     correctIndex: 1,
-    explanation: "Incorrect ratio leads to incomplete combustion and unstable burner operation."
+    explanation: "In the star network each wireless field unit talks directly to the logger, which acts as the communication hub of the whole DAS."
   },
-
   {
-    question: "What is the key safety requirement before switching flow into heater coil?",
+    question: "Which statement about field unit batteries is correct?",
     options: [
-      "Increase burner pressure",
-      "Ensure proper pressure testing, stable temperature, and correct valve alignment",
-      "Close all valves",
-      "Increase gas flow rate"
+      "Batteries are changed on the rig floor during the test",
+      "Only the approved TADIRAN TL-2200/S 3.6V lithium battery is used, and replacement is done indoors, never in a hazardous area",
+      "Any AA batteries will work",
+      "A LOW BAT warning can be ignored for a year"
     ],
     correctIndex: 1,
-    explanation: "All safety checks and valve alignment must be verified before introducing process flow into the heater."
+    explanation: "Replacement uses only the approved TADIRAN lithium C-size battery, must be done indoors, within one month of the LOW BAT warning, with correct polarity (red wire positive) and care for the ribbon cable."
   }
-
 ];
 
 

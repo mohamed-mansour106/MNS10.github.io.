@@ -71,6 +71,29 @@
                 </div>
             </div>
 
+            <!-- Leaderboard rank -->
+            <div id="lbProfileCard" class="lbp-card" style="display:none">
+                <div class="lbp-title">Leaderboard</div>
+                <div class="lbp-row">
+                    <div class="lbp-cell"><div class="lbp-big" id="lbpRank">-</div><div class="lbp-lab">Your rank</div></div>
+                    <div class="lbp-cell"><div class="lbp-big" id="lbpXp">-</div><div class="lbp-lab">XP</div></div>
+                    <div class="lbp-cell"><div class="lbp-mid" id="lbpPos">-</div><div class="lbp-lab">Position</div></div>
+                </div>
+                <div class="lbp-note" id="lbpNote"></div>
+                <a class="lbp-btn" href="leaderboard.html">View full leaderboard</a>
+            </div>
+            <style>
+            .lbp-card{margin:16px 0;padding:16px;border-radius:14px;background:#12263f;border:1px solid #2a4a73;color:#e8eefc}
+            .lbp-title{font-weight:700;font-size:1.05rem;margin-bottom:10px}
+            .lbp-row{display:flex;gap:8px}
+            .lbp-cell{flex:1;min-width:0;text-align:center;background:#0e1b2e;border-radius:10px;padding:10px 4px}
+            .lbp-big{font-size:1.4rem;font-weight:700;color:#ffb300}
+            .lbp-mid{font-size:.95rem;font-weight:700;color:#7fc4ff;min-height:1.7rem;display:flex;align-items:center;justify-content:center}
+            .lbp-lab{font-size:.75rem;opacity:.75;margin-top:2px}
+            .lbp-note{font-size:.82rem;opacity:.8;margin:10px 0 0}
+            .lbp-btn{display:block;margin-top:12px;text-align:center;background:#1b6fb5;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:600}
+            </style>
+
             <!-- Profile Tabs -->
             <div class="profile-tabs">
                 <button class="tab-btn active" data-tab="questions">My Questions</button>
@@ -118,5 +141,43 @@
     <script src="js/auth.js"></script>
     <script src="js/firestore.js"></script>
     <script src="js/app.js"></script>
+    <script>
+    /* Leaderboard card on the profile page. Read-only, never touches XP. */
+    (function () {
+      try {
+        var card = document.getElementById("lbProfileCard");
+        if (!card) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cfgUrl = new URL("../../leaderboard-config.json", location.href).href;
+        var progUrl = new URL("../../ofu-progression.json", location.href).href;
+        var shown = false;
+        function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+        function run(u) {
+          fetch(cfgUrl, { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (c) {
+            if (!(c && c.enabled)) return;
+            var names = {};
+            return fetch(progUrl, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (p) { (p.positions || []).forEach(function (x) { names[x.id] = x.name; }); }).catch(function () {}).then(function () {
+              var col = firebase.firestore().collection("leaderboard");
+              return col.doc(u.uid).get().then(function (s) {
+                card.style.display = "block";
+                if (!s.exists) { $("lbpNote").textContent = "You will appear on the leaderboard after your next XP update. Open a course once."; return; }
+                var d = s.data();
+                $("lbpXp").textContent = fmt(d.xp);
+                $("lbpPos").textContent = names[d.position] || ("Position " + d.position);
+                $("lbpNote").textContent = "Shown on the leaderboard as: " + (d.nick || "Trainee");
+                return col.where("xp", ">", d.xp || 0).limit(1000).get().then(function (q) {
+                  $("lbpRank").textContent = "#" + (q.size + 1) + (q.size >= 1000 ? "+" : "");
+                });
+              });
+            });
+          }).catch(function () {});
+        }
+        firebase.auth().onAuthStateChanged(function (u) {
+          if (!u || u.isAnonymous || shown) return;
+          shown = true; run(u);
+        });
+      } catch (e) {}
+    })();
+    </script>
 </body>
 </html>

@@ -25,6 +25,7 @@
 .lb-nick input{flex:1 1 140px;min-height:44px;padding:0 10px;border:1px solid #2a4468;border-radius:8px;font-size:1rem;background:#0d1a2b;color:#fff}
 .lb-nick button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#1b6fb5;color:#fff;font-size:1rem;cursor:pointer}
 .lb-note{font-size:.8rem;color:#9fb0c3}
+body{padding-bottom:64px}
 </style>
 </head>
 <body>
@@ -117,7 +118,7 @@
       if (inList) return setBar("Your rank: #" + inList._rank);
       var q = firebase.firestore().collection("leaderboard").where("xp", ">", myDoc.xp || 0);
       if (typeof q.count === "function") return q.count().get().then(function (c) { setBar("Your rank: #" + (c.data().count + 1)); });
-      setBar("Your rank: outside the top " + rows.length);
+      return q.limit(1000).get().then(function (c) { setBar("Your rank: #" + (c.size + 1) + (c.size >= 1000 ? "+" : "")); }).catch(function () { setBar("Your rank: outside the top " + rows.length); });
     });
   }
   function saveNick() {
@@ -136,7 +137,7 @@
         me = u;
         loadFirst().catch(function () { msg("The leaderboard is not available right now."); });
         $("lbMore").onclick = loadMore; $("lbNickSave").onclick = saveNick;
-        setTimeout(function () { updateMe().catch(function () {}); }, 5000);
+        setTimeout(function () { updateMe().then(function () { if (myDoc && !hasMore && !rows.some(function (r) { return r.uid === me.uid; })) return loadFirst(); }).catch(function () {}); }, 5000);
         timer = setInterval(function () { if (document.visibilityState === "visible") loadFirst().catch(function () {}); }, REFRESH);
       });
     });

@@ -318,7 +318,7 @@
       try { if (/[?&]xptest=1/.test(location.search)) sessionStorage.setItem("ofu_xp_test", "1"); } catch (e) {}
       try { if (c && sessionStorage.getItem("ofu_xp_test") === "1") c.enabled = true; } catch (e) {}
       if (!c || !c.enabled) return;
-      return addScript(base + "ofu-progress.js").then(function () { [hookQuiz, claimDaily, hookProfile, hookAdmin, hookBadge, hookCalc, hookLibrary].forEach(function (f) { try { f(); } catch (e) {} }); });
+      return addScript(base + "ofu-progress.js").then(function () { return addScript(base + "ofu-leaderboard-sync.js").catch(function () {}); }).then(function () { [hookQuiz, claimDaily, hookProfile, hookAdmin, hookBadge, hookCalc, hookLibrary].forEach(function (f) { try { f(); } catch (e) {} }); });
     });
   }
   (root.OFUXP ? Promise.resolve() : addScript(base + "ofu-xp.js")).then(start).catch(function () {});

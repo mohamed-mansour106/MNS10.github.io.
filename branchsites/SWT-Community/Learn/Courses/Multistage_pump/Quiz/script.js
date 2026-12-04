@@ -1,248 +1,227 @@
 const QUIZ_KEY = "quizState:" + location.pathname;
 const HIGH_KEY = "highScore:" + location.pathname;
-/* ===== Professional Tank Safety Assessment (20 Questions) ===== */
+/* ===== Multistage Pump Operations Assessment (20 Questions) ===== */
 const questions = [
-
   {
-    question: "During indirect fired heater operation, why must the shell be filled with water/glycol above the coil level before start-up?",
+    question: "Why are multi-stage pumps used in surface well testing operations?",
     options: [
-      "To increase fuel efficiency",
-      "To prevent coil overheating and failure",
-      "To reduce separator pressure",
-      "To increase gas flow rate"
+      "To drill the well faster",
+      "To re-inject produced fluids such as oil and dissolved gas back into the production line or the sea line",
+      "To separate gas from oil",
+      "To heat the crude before the separator"
     ],
     correctIndex: 1,
-    explanation: "The water/glycol bath is the heat transfer medium. Without proper level, the coil will overheat and can be permanently damaged due to direct burner heat exposure."
+    explanation: "The pumps re-inject produced hydrocarbons back into the production or sea line, supporting the Zero Flaring and Zero Dumping environmental philosophy."
   },
-
   {
-    question: "What is the main purpose of glycol in the heater shell?",
+    question: "The operating philosophy behind re-injection is:",
     options: [
-      "Increase gas density",
-      "Prevent freezing and improve heat transfer stability",
-      "Increase burner flame temperature",
-      "Reduce coil pressure drop"
+      "Maximum flaring",
+      "Zero Flaring and Zero Dumping, with no gas burned and no fluids disposed to the environment",
+      "Dump to the nearest pit",
+      "Vent gas to atmosphere"
     ],
     correctIndex: 1,
-    explanation: "Glycol is added to prevent freezing in cold environments and to stabilize heat transfer properties of the heating medium."
+    explanation: "Zero Flaring and Zero Dumping means nothing is burned and nothing is dumped, reducing pollution of air, sea, and land."
   },
-
   {
-    question: "What is the primary risk if heater coil pressure exceeds design limits?",
+    question: "Where is the center of gravity of a multi-stage pump skid during lifting?",
     options: [
-      "Improved separation efficiency",
-      "Coil rupture and catastrophic release of hydrocarbons",
-      "Increased burner efficiency",
-      "Reduced temperature control accuracy"
+      "Exactly in the middle of the skid",
+      "Closer to the motor end of the skid",
+      "At the suction flange",
+      "At the discharge flange"
     ],
     correctIndex: 1,
-    explanation: "Coils are high-pressure rated (5K–10K psi). Overpressure can lead to mechanical failure and dangerous hydrocarbon release."
+    explanation: "The center of gravity sits closer to the motor end, not the middle; ignoring this can tilt or drop the pump during lifting."
   },
-
   {
-    question: "Why is a bypass line used during heater operation?",
+    question: "Which lifting practice is allowed for the pump?",
     options: [
-      "To increase heating efficiency",
-      "To protect the coil from pressure and allow flow diversion",
-      "To increase gas production",
-      "To reduce fuel consumption"
+      "Chains wrapped directly on the pump body",
+      "Lifting by the motor eyebolts",
+      "Using the proper lifting lugs or designed cross members only",
+      "Straps over the motor"
     ],
-    correctIndex: 1,
-    explanation: "The bypass line allows fluid to avoid the heater during unstable conditions or startup, protecting the coil from sudden pressure/temperature changes."
+    correctIndex: 2,
+    explanation: "Only the designed lifting lugs or cross members may be used; chains on the body, straps over the motor, and motor eyebolts are all forbidden, and pump-motor alignment must never be disturbed."
   },
-
   {
-    question: "What is the typical function of the burner in an indirect fired heater?",
+    question: "If the pump must be stored long-term, the correct preparation is:",
     options: [
-      "Directly heat the oil flow",
-      "Heat the water/glycol bath",
-      "Compress the gas stream",
-      "Measure flow rate"
+      "Leave it full of produced water",
+      "Fill the pump with a proper solvent and seal the inlet and outlet",
+      "Drain it and leave the ports open",
+      "Paint it and store it outdoors open"
     ],
     correctIndex: 1,
-    explanation: "The burner heats the water/glycol bath, which then indirectly transfers heat to the process fluid through the coil."
+    explanation: "For long-term storage the pump is filled with a suitable solvent and the inlet/outlet are sealed to protect it."
   },
-
   {
-    question: "What is the consequence of insufficient air in burner combustion?",
+    question: "How is adequate NPSH maintained when positioning the pump?",
     options: [
-      "High efficiency flame",
-      "Orange flame and black smoke formation",
-      "Increased gas flow stability",
-      "Lower coil pressure"
+      "Place the pump far from the fluid source",
+      "Place the pump close to the fluid source with sufficient liquid head",
+      "Raise the pump above the tank",
+      "Use a smaller suction line"
     ],
     correctIndex: 1,
-    explanation: "Insufficient air leads to incomplete combustion, producing soot (black smoke) and unstable flame conditions."
+    explanation: "Siting the pump close to the source with enough liquid head keeps NPSH healthy; poor NPSH leads to cavitation, vibration, and pump damage."
   },
-
   {
-    question: "What is the purpose of the ESD system in heater operation?",
+    question: "Piping connected to the pump must be installed according to:",
     options: [
-      "Increase heating rate",
-      "Automatically shut down system during unsafe conditions",
-      "Increase fuel pressure",
-      "Improve gas quality"
+      "Hydraulic Institute Standards",
+      "Any convenient site practice",
+      "The drilling contractor's taste",
+      "No standard at all"
     ],
-    correctIndex: 1,
-    explanation: "ESD (Emergency Shutdown) protects equipment and personnel by stopping operation during abnormal or hazardous conditions."
+    correctIndex: 0,
+    explanation: "Following Hydraulic Institute Standards ensures safe operation without vibration or flow problems, with piping properly supported on steel or wood supports."
   },
-
   {
-    question: "Why is purging required before burner ignition?",
+    question: "The suction line should be kept as short as possible because:",
     options: [
-      "To increase flame size",
-      "To remove accumulated gas and prevent explosion risk",
-      "To increase coil temperature",
-      "To stabilize water level"
+      "Long suction lines look untidy",
+      "A longer line means higher friction losses, pressure drop, and a higher risk of cavitation",
+      "Short lines are cheaper only",
+      "The course does not say why"
     ],
     correctIndex: 1,
-    explanation: "Purging removes any trapped combustible gases in the firebox, reducing explosion risk during ignition."
+    explanation: "The suction line directly affects pump performance and NPSH; keeping it short minimizes friction losses and cavitation risk."
   },
-
   {
-    question: "What is the main reason for maintaining water level above the coil?",
+    question: "What is the purpose of a flexible hose or expansion joint in the pump piping?",
     options: [
-      "To reduce pressure drop",
-      "To ensure proper heat transfer and prevent coil damage",
-      "To increase gas velocity",
-      "To improve fuel injection"
+      "To make the line look professional",
+      "To absorb thermal expansion, vibration, and pipe movement",
+      "To increase the flow rate",
+      "To filter the fluid"
     ],
     correctIndex: 1,
-    explanation: "Proper water level ensures full immersion of coils in heating medium, preventing overheating and maintaining efficiency."
+    explanation: "The flexible connection absorbs thermal expansion, vibration, and movement; without it, misalignment, leakage, and even pump failure can follow."
   },
-
   {
-    question: "What is the role of thermostat in heater operation?",
+    question: "The discharge line must be rated to handle:",
     options: [
-      "Measure gas flow",
-      "Control burner operation based on temperature setpoint",
-      "Increase coil pressure",
-      "Open bypass valve automatically"
+      "Only the normal operating pressure",
+      "A pressure higher than the pump shut-off pressure at no-flow condition",
+      "Exactly atmospheric pressure",
+      "Half the suction pressure"
     ],
     correctIndex: 1,
-    explanation: "The thermostat controls burner on/off cycles to maintain desired water bath temperature."
+    explanation: "The discharge line must withstand more than the pump shut-off (no-flow) pressure and suit the operating duty point."
   },
-
   {
-    question: "What happens if bypass valve is left closed during startup?",
+    question: "Where is the relief valve discharge routed, and what must it handle?",
     options: [
-      "Improved heating efficiency",
-      "Possible overpressure and thermal shock in coil",
-      "Lower fuel consumption",
-      "Increased separator efficiency"
+      "To the flare; the full pump flow",
+      "Back to the suction tank; at least the minimum flow of the pump",
+      "To an open drain; the maximum gas rate",
+      "To the annulus; the shut-in pressure"
     ],
     correctIndex: 1,
-    explanation: "Closing bypass during unstable conditions can trap expanding fluid causing overpressure and thermal stress."
+    explanation: "The relief valve protects the system from overpressure and returns to the suction tank, sized to handle at least the pump's minimum flow."
   },
-
   {
-    question: "What is the purpose of the chimney stack?",
+    question: "Why is a check valve installed on the discharge line?",
     options: [
-      "Increase burner pressure",
-      "Safely vent combustion gases",
-      "Increase oil temperature",
-      "Reduce coil pressure"
+      "To increase the discharge pressure",
+      "To prevent backflow of fluid when the pump stops",
+      "To measure the flow rate",
+      "To cool the pump"
     ],
     correctIndex: 1,
-    explanation: "The chimney safely releases combustion gases away from personnel and equipment."
+    explanation: "The check valve stops fluid from flowing backward through the discharge line when the pump is off."
   },
-
   {
-    question: "What is the effect of excessive primary air in burner?",
+    question: "Why is an adjustable choke or VSD used at pump startup?",
     options: [
-      "Stable flame",
-      "Blasting and unstable flame",
-      "Higher oil rate",
-      "Lower pressure drop"
+      "To make startup louder",
+      "Because the pump can start at low pressure, and the auto-choke avoids running it in an unsafe upper thrust condition",
+      "To save diesel only",
+      "It is optional decoration"
     ],
     correctIndex: 1,
-    explanation: "Too much air disrupts combustion stability, causing flame turbulence and inefficiency."
+    explanation: "At startup the pump may run at low pressure, so the choke or VSD controls flow and pressure to keep the pump out of the unsafe upper thrust condition."
   },
-
   {
-    question: "What is the purpose of pressure testing the coil?",
+    question: "The seal pot is pressurized with nitrogen at approximately:",
     options: [
-      "Increase production rate",
-      "Verify mechanical integrity under design pressure",
-      "Reduce fuel consumption",
-      "Increase gas quality"
+      "25 psi above the pump intake pressure",
+      "500 psi above discharge pressure",
+      "Exactly atmospheric pressure",
+      "25 psi below intake pressure"
     ],
-    correctIndex: 1,
-    explanation: "Pressure testing ensures the coil can safely handle operational pressures without leaks or failure."
+    correctIndex: 0,
+    explanation: "Charging the seal pot about 25 psi above intake pressure keeps process fluid out of the seal system and protects the mechanical seal."
   },
-
   {
-    question: "Why is diesel burner rotation direction important?",
+    question: "To keep sufficient NPSH during operation, the surge tank liquid level is kept:",
     options: [
-      "To control pressure drop",
-      "To ensure proper air flow and combustion efficiency",
-      "To increase oil API",
-      "To reduce coil thickness"
+      "At least 500 mm above the pump centerline",
+      "Below the pump centerline",
+      "Exactly at the suction valve",
+      "It does not matter"
     ],
-    correctIndex: 1,
-    explanation: "Incorrect rotation affects air supply from blower, leading to poor combustion."
+    correctIndex: 0,
+    explanation: "Holding the surge tank level at least 500 mm above the pump centerline provides the NPSH needed to prevent vapor formation inside the pump."
   },
-
   {
-    question: "What is the consequence of overheating the water bath above design temperature?",
+    question: "At startup the adjustable choke is initially set at approximately:",
     options: [
-      "Improved efficiency",
-      "Boiling, pressure increase, and potential safety shutdown",
-      "Lower gas flow",
-      "Increased shrinkage factor"
+      "Fully open",
+      "20 percent open",
+      "Fully closed",
+      "90 percent open"
     ],
     correctIndex: 1,
-    explanation: "Overheating can cause boiling, pressure spikes, and automatic shutdown via HTSD system."
+    explanation: "Starting with the choke about 20 percent open gives a controlled startup and a gradual flow increase."
   },
-
   {
-    question: "Why must fuel gas pressure be regulated in stages?",
+    question: "During operation, the pump discharge pressure is kept above the sea line or production line pressure by:",
     options: [
-      "To increase flame color",
-      "To ensure stable and safe burner operation",
-      "To reduce oil viscosity",
-      "To increase coil diameter"
+      "5 to 10 psig",
+      "50 to 100 psig",
+      "1,000 psig minimum",
+      "No differential is needed"
     ],
     correctIndex: 1,
-    explanation: "Multi-stage regulation ensures safe delivery pressure for pilot and main burner systems."
+    explanation: "A differential pressure of 50-100 psig keeps flow moving through the system without overloading the pump."
   },
-
   {
-    question: "What is the main function of the firebox?",
+    question: "What is the minimum allowed choke opening during operation, and why?",
     options: [
-      "Directly heat oil stream",
-      "Contain combustion and transfer heat indirectly",
-      "Measure flow rate",
-      "Increase gas pressure"
+      "24/64 inch; closing below it causes excessive backpressure and equipment damage",
+      "Fully closed is fine at any time",
+      "1 inch; to save power",
+      "There is no minimum"
     ],
-    correctIndex: 1,
-    explanation: "Firebox contains combustion gases and transfers heat to the water bath safely."
+    correctIndex: 0,
+    explanation: "If the differential runs too low, the choke is closed gradually but never below 24/64 inch, because smaller openings create damaging backpressure."
   },
-
   {
-    question: "What is the result of poor fuel/air ratio adjustment?",
+    question: "After about 15 minutes of operation, what is recorded with a temperature gun?",
     options: [
-      "Higher efficiency always",
-      "Smoke, soot, or flame instability",
-      "Lower pressure drop",
-      "Higher API gravity"
+      "Only the ambient temperature",
+      "Pump body, motor housing, thrust chamber, and seal housing temperatures",
+      "The exhaust gas only",
+      "The diesel tank temperature"
     ],
     correctIndex: 1,
-    explanation: "Incorrect ratio leads to incomplete combustion and unstable burner operation."
+    explanation: "Recording pump body, motor housing, thrust chamber, and seal housing temperatures spots lubrication, cooling, or overload problems early; pressures are logged every hour."
   },
-
   {
-    question: "What is the key safety requirement before switching flow into heater coil?",
+    question: "Which of these is one of the key safety points for pump operation?",
     options: [
-      "Increase burner pressure",
-      "Ensure proper pressure testing, stable temperature, and correct valve alignment",
-      "Close all valves",
-      "Increase gas flow rate"
+      "Start the pump with suction valves closed",
+      "Never start the pump with suction valves closed and always keep a dedicated operator supervising pump and generator",
+      "Reduce the choke below the minimum at night",
+      "Skip temperature monitoring to save time"
     ],
     correctIndex: 1,
-    explanation: "All safety checks and valve alignment must be verified before introducing process flow into the heater."
+    explanation: "Key safety points: never start with suction valves closed, maintain NPSH, keep seal pot pressure above intake, watch temperatures, hold 50-100 psig differential, never go below the 24/64 inch choke minimum, and keep a dedicated operator on watch."
   }
-
 ];
 
 

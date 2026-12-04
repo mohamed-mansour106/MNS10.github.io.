@@ -1,226 +1,226 @@
 const QUIZ_KEY = "quizState:" + location.pathname;
 const HIGH_KEY = "highScore:" + location.pathname;
-/* ===== Professional Tank Safety Assessment (20 Questions) ===== */
+/* ===== API Gravity & K-Factor Correction Assessment (20 Questions) ===== */
 const questions = [
   {
-    question: "During high-rate oil transfer, the 'Breather Valve' (PV Valve) fails to open while emptying. What is the immediate physical risk to the tank structure?",
+    question: "What does API gravity describe about a crude oil?",
     options: [
-      "Internal overpressure causing a roof rupture",
-      "Thermal expansion of the remaining crude",
-      "Structural implosion (vacuum collapse) due to atmospheric pressure",
-      "Flame arrestor saturation"
-    ],
-    correctIndex: 2,
-    explanation: "When liquid is removed without air intake, internal pressure drops. External atmospheric pressure (14.7 psi) can easily crush a non-coded atmospheric tank."
-  },
-  {
-    question: "What is the primary function of a Nitrogen (N2) 'Blanketing' system in a storage tank containing high-volatility condensate?",
-    options: [
-      "To increase the flow rate of the transfer pump",
-      "To displace Oxygen and keep the vapor space below the Lower Explosive Limit (LEL)",
-      "To cool the liquid temperature during summer operations",
-      "To act as a chemical scavenger for H2S"
+      "Its reservoir pressure at discovery depth",
+      "How heavy or light the oil is compared to water",
+      "The amount of dissolved gas in the oil",
+      "The water salinity of the produced fluid"
     ],
     correctIndex: 1,
-    explanation: "Nitrogen is inert. By displacing Oxygen, you remove one leg of the fire triangle, preventing internal combustion."
+    explanation: "API gravity compares the density of crude oil to water: higher API means lighter oil, lower API means heavier crude."
   },
   {
-    question: "A tank is rated for 'Atmospheric' service. If the pressure gauge shows 18 psig, what is the status of the vessel?",
+    question: "A crude oil with a high API gravity number is generally:",
     options: [
-      "Normal operating range for well testing",
-      "Slightly high but safe for temporary use",
-      "Critical Condition: The tank is exceeding its design limit and is at risk of catastrophic failure",
-      "Ideal pressure for ensuring the flame arrestor works"
-    ],
-    correctIndex: 2,
-    explanation: "Atmospheric tanks are generally designed for very low pressures (usually <0.5 psi to 15 psi max depending on API code). 18 psig is dangerously high."
-  },
-  {
-    question: "Why must the Vent Line always be directed to a Flare or Burner rather than vented locally at the tank site?",
-    options: [
-      "To prevent the accumulation of heavier-than-air hydrocarbon vapors at ground level",
-      "To reduce the noise of the gas flow",
-      "To save space on the well pad",
-      "Because the gas is too cold for local venting"
+      "Lighter, lower density, and easier to flow",
+      "Heavier, higher density, and harder to flow",
+      "Unrelated to density completely",
+      "Always heavier than water"
     ],
     correctIndex: 0,
-    explanation: "Hydrocarbon vapors (like Propane/Butane) are heavier than air and can pool on the ground, creating a massive explosion risk if they find an ignition source."
+    explanation: "The API scale is inverse to density: the higher the API, the lighter and less dense the oil, with better flow behavior and refinery value."
   },
   {
-    question: "If the Flame Arrestor element becomes fouled with wax or debris, what 'hidden' danger is created?",
+    question: "Which equation converts Specific Gravity (SG) to API gravity?",
     options: [
-      "The tank will become too cold",
-      "The vent line will effectively be blocked, leading to overpressure during filling",
-      "The oil will become contaminated",
-      "The transfer pump will lose suction"
-    ],
-    correctIndex: 1,
-    explanation: "A blocked flame arrestor acts like a closed valve. If you keep pumping fluid in, the gas cannot escape, leading to a tank rupture."
-  },
-  {
-    question: "What is the standard 'Safety Buffer' (Max Fill Level) for an atmospheric tank to prevent liquid carryover?",
-    options: [
-      "95%",
-      "50%",
-      "80%",
-      "100% (until the high-level alarm sounds)"
+      "API = 131.5 / SG - 141.5",
+      "API = SG x 141.5 - 131.5",
+      "API = 141.5 / SG - 131.5",
+      "API = 141.5 - SG x 131.5"
     ],
     correctIndex: 2,
-    explanation: "80% is the industry standard to allow for gas breakout and thermal expansion without pushing liquid into the vent lines."
+    explanation: "API = 141.5/SG - 131.5: divide 141.5 by the specific gravity, then subtract 131.5."
   },
   {
-    question: "During an H2S survey, the tank hatch area measures 50 ppm H2S. What is the immediate requirement before proceeding with manual gauging?",
+    question: "A crude oil has a Specific Gravity of 0.85. Its API gravity is approximately:",
     options: [
-      "Hold your breath while opening the hatch",
-      "Wear a filtered dust mask",
-      "Use Supplied Air Respirator (SCBA) and follow H2S safety protocols",
-      "Stand upwind and use a long stick"
+      "25.0 deg API",
+      "35.0 deg API",
+      "45.0 deg API",
+      "55.0 deg API"
+    ],
+    correctIndex: 1,
+    explanation: "141.5 / 0.85 = 166.47, minus 131.5 gives about 35.0 deg API, a light crude."
+  },
+  {
+    question: "Why does the petroleum industry use 60F as the reference temperature for oil measurements?",
+    options: [
+      "Because all tanks are kept at 60F",
+      "To standardize measurements so volumes and gravities can be compared without temperature bias",
+      "To raise the API number of heavy crudes",
+      "To reduce tank pressure during summer"
+    ],
+    correctIndex: 1,
+    explanation: "Using one reference temperature removes temperature bias, so operations, labs, allocation, and custody transfer all compare the same fluid at the same condition."
+  },
+  {
+    question: "When the temperature of an oil sample increases, what happens to the sample?",
+    options: [
+      "It contracts and its density increases",
+      "Its density stays exactly constant",
+      "It expands, its density decreases, and the observed API reading rises",
+      "It expands and the observed API reading falls"
     ],
     correctIndex: 2,
-    explanation: "50 ppm is above the Short Term Exposure Limit (STEL). SCBA or supplied air is mandatory for life safety."
+    explanation: "Heated oil expands: the same mass occupies more volume, density drops, and the hydrometer reads a higher observed API."
   },
   {
-    question: "You notice the tank walls 'throbbing' or vibrating during a high-rate flow-back. What is the most likely cause?",
+    question: "A sample pulled on a cold morning reads an observed API of 38.5 at 42F. The corrected API at 60F will be:",
     options: [
-      "The pump is running too fast",
-      "Slug flow causing rapid pressure/vacuum cycles (the tank is struggling to breathe)",
-      "The oil is boiling",
-      "Normal operation for this tank type"
+      "Lower than 38.5",
+      "Higher than 38.5",
+      "Exactly 38.5",
+      "Impossible to estimate"
     ],
     correctIndex: 1,
-    explanation: "Vibration or 'panting' indicates the venting system cannot handle the volume of gas/liquid displacement occurring."
+    explanation: "Cold oil is contracted and denser, so the observed API is lower than at standard conditions. Correcting to 60F warms the oil mathematically, it expands, and the API comes out higher."
   },
   {
-    question: "How does the 'Static Electricity' risk change when using a plastic/non-conductive hose for oil transfer?",
+    question: "A tank holds exactly 1000 barrels at 60F. During the day the oil warms to 120F and the gauge shows about 1018 barrels. Why?",
     options: [
-      "It decreases because plastic is an insulator",
-      "It increases significantly as static charge builds up and cannot dissipate safely to ground",
-      "It stays the same",
-      "Static electricity is only a risk with gas, not liquid"
+      "Extra oil entered the tank from the flowline",
+      "Thermal expansion increased the volume; no extra oil was added",
+      "The tank walls shrank in the heat",
+      "Water evaporated from the oil"
     ],
     correctIndex: 1,
-    explanation: "Non-conductive hoses prevent the dissipation of static. Bonding and grounding are essential to prevent sparks."
+    explanation: "Heat makes the oil expand in volume only. This is why API and VCF corrections are critical in custody transfer, tank calibration, and fiscal metering."
   },
   {
-    question: "What is the specific purpose of the 'Vacuum Breaker' internal to a Breather Valve?",
+    question: "What is the purpose of the Volume Correction Factor (VCF / K-Factor)?",
     options: [
-      "To let gas out to the flare",
-      "To let atmospheric air in if the internal pressure drops below a set point",
-      "To measure the level of the tank",
-      "To filter the crude oil"
+      "To correct separator pressure to standard conditions",
+      "To convert an oil volume measured at operating temperature back to standard conditions at 60F",
+      "To measure the gas-oil ratio of the sample",
+      "To increase the measured volume for sales"
     ],
     correctIndex: 1,
-    explanation: "The vacuum breaker is the 'emergency lung' that pulls air in to prevent the tank from being crushed."
+    explanation: "The VCF (K-Factor) converts volumes measured at line temperature back to standard 60F conditions so hot and cold readings can be compared fairly."
   },
   {
-    question: "Which environmental factor can cause a 'Thermal Vacuum' in a tank even if no liquid is being pumped out?",
+    question: "In the VCF equation, what does the coefficient alpha represent?",
     options: [
-      "Heavy rain or a sudden cold front cooling the tank vapor space rapidly",
-      "Extremely high noon-day sun",
-      "High humidity",
-      "Low wind speeds"
+      "The thermal expansion coefficient of the crude oil",
+      "The API gravity of the oil",
+      "The tank diameter correction",
+      "The atmospheric pressure constant"
     ],
     correctIndex: 0,
-    explanation: "Rapid cooling shrinks the vapor inside. If the breather valve is stuck, this shrinkage creates a vacuum that can collapse the tank."
+    explanation: "Alpha is the thermal expansion coefficient of the crude; delta T is the temperature difference from the 60F standard."
   },
   {
-    question: "When offloading to a tanker truck, why do we limit the truck fill to 95%?",
+    question: "In correction calculations, delta T means:",
     options: [
-      "To save weight for road regulations",
-      "To allow room for the fluid to expand as it warms up during transport",
-      "To prevent the truck from tipping over",
-      "To keep the truck pump primed"
+      "The difference between observed temperature and the 60F standard",
+      "The time the sample spent in the lab",
+      "The tank holding time in days",
+      "The pressure drop across the choke"
     ],
-    correctIndex: 1,
-    explanation: "Liquid expansion due to temperature changes can rupture a sealed truck tank if there is no 'ullage' (air space)."
+    correctIndex: 0,
+    explanation: "Delta T is how far the observed temperature sits from the standard 60F condition used for correction."
   },
   {
-    question: "What does 'Flashback' mean in the context of a storage tank?",
+    question: "In which field operations are API and VCF corrections most critical?",
     options: [
-      "When the pump reverses direction",
-      "When a flame from the flare travels back through the vent line into the tank vapor space",
-      "When the operator forgets a step",
-      "When the oil changes color"
+      "Only in classroom training examples",
+      "Custody transfer, tank calibration, and fiscal metering",
+      "Drilling mud mixing",
+      "Pipeline coating inspection"
     ],
     correctIndex: 1,
-    explanation: "Flashback is the movement of a flame front through a flammable mixture. This is what the Flame Arrestor is designed to stop."
+    explanation: "The course highlights custody transfer, tank calibration, and fiscal metering, where uncorrected volumes would create real financial disputes."
   },
   {
-    question: "In a 'Closed Loop' well test, what is the role of the atmospheric tank?",
+    question: "Which set of details must be recorded together with an observed API reading in the field?",
     options: [
-      "It is the primary separator",
-      "It acts as the final stage of separation and surge volume before disposal/sale",
-      "It is used to store high-pressure gas for the compressor",
-      "It is not used in closed-loop systems"
+      "Only the tank name",
+      "Observed sample temperature, instrument correction, sample condition, and reading time",
+      "Only the hydrometer serial number",
+      "The color of the oil"
     ],
     correctIndex: 1,
-    explanation: "The tank allows any remaining gas to break out of the liquid at atmospheric pressure before the liquid is moved off-site."
+    explanation: "Accurate field notes (sample condition, instrument readings and corrections, temperature, and time) make the 60F correction reliable and auditable."
   },
   {
-    question: "You find liquid oil dripping from the Flame Arrestor vent. What should you do?",
+    question: "Why is a glass correction factor applied to the hydrometer at high sample temperatures?",
     options: [
-      "Ignore it; it's normal condensation",
-      "Immediately stop flow, as this indicates overfilling or 'carryover' into the safety system",
-      "Tighten the bolts on the arrestor",
-      "Increase the Nitrogen purge rate"
+      "The glass contracts and traps the oil",
+      "Heat expands the glass hydrometer, making it more buoyant and giving an artificially high API reading",
+      "The glass becomes more dense when hot",
+      "It is only needed below 32F"
     ],
     correctIndex: 1,
-    explanation: "Liquid in the arrestor blocks gas flow and creates a fire hazard. It means the tank level was likely too high or the gas flow was too violent."
+    explanation: "At high temperature the soda-lime glass expands, the instrument displaces more volume than it was calibrated for, and without the correction the reading comes out artificially high."
   },
   {
-    question: "What is 'H2S Scavenging' in a storage tank?",
+    question: "Two samples are both at 60F. Sample A reads 42 API and Sample B reads 32 API. Which has the higher Specific Gravity?",
     options: [
-      "Using a vacuum to pull gas out",
-      "Adding chemicals to the liquid to neutralize Hydrogen Sulfide",
-      "Cleaning the tank with water",
-      "Testing for gas with a hand-held monitor"
+      "Sample A",
+      "Sample B",
+      "Both are equal",
+      "Specific gravity cannot be compared at 60F"
     ],
     correctIndex: 1,
-    explanation: "Scavengers are chemical agents that react with H2S to turn it into a non-toxic liquid byproduct."
+    explanation: "The API scale is inverse: lower API means higher density and specific gravity, so 32 API Sample B is heavier."
   },
   {
-    question: "Which of these is a 'Golden Rule' for tank vent lines?",
+    question: "A lab report lists an oil's Specific Gravity as 0.8251 at 60F. The API gravity is about:",
     options: [
-      "They must have as many bends as possible",
-      "They must NEVER be equipped with a check valve or block valve that can stay closed",
-      "They should be as small as possible to save money",
-      "They should be painted red"
+      "30 deg API",
+      "35 deg API",
+      "40 deg API",
+      "50 deg API"
     ],
-    correctIndex: 1,
-    explanation: "A vent line must remain open and unobstructed. A closed valve on a vent line is a 'bomb' waiting to happen."
+    correctIndex: 2,
+    explanation: "141.5 / 0.8251 = 171.5, minus 131.5 gives about 40 deg API."
   },
   {
-    question: "Before performing a 'Nitrogen Purge', what must be verified regarding the tank hatches?",
+    question: "Why is the API corrected to 60F before the K-Factor is calculated?",
     options: [
-      "They must be wide open",
-      "They must be secured/closed to allow the N2 to displace the oxygen toward the vent line",
-      "They must be removed from the tank",
-      "They must be painted white"
+      "K-Factor does not use temperature at all",
+      "The K-Factor calculation depends on the corrected oil properties together with the line temperature",
+      "Correction doubles the accuracy of the hydrometer",
+      "It is done only to fill the report"
     ],
     correctIndex: 1,
-    explanation: "To purge effectively, the system must be closed so the Nitrogen can push the Oxygen out through the designated vent path."
+    explanation: "The K-Factor workflow feeds on the corrected oil properties (API at 60F) and the actual line temperature, so the correction must come first."
   },
   {
-    question: "What is 'Slug Flow' and how does it affect tank safety?",
+    question: "Where are corrected API and K-Factor values actually used in well testing work?",
     options: [
-      "Very slow moving oil; no risk",
-      "Large bursts of gas and liquid; causes sudden pressure spikes in the tank",
-      "A type of chemical additive",
-      "The sound the pump makes"
+      "Well test reports, tank gauging reconciliation, allocation, and custody transfer",
+      "Only for naming crude samples",
+      "Only in refinery design",
+      "They are never used in the field"
     ],
-    correctIndex: 1,
-    explanation: "Slugs cause 'surges.' An atmospheric tank cannot handle sudden high-volume gas expansion easily."
+    correctIndex: 0,
+    explanation: "Corrected values let engineers report stable oil rates, compare test periods, reconcile tank volumes, and support auditable allocation and sales measurements."
   },
   {
-    question: "If an operator must climb to the top of the tank, what is the most critical atmospheric hazard?",
+    question: "What does correcting a reading to 60F NOT do?",
     options: [
-      "Lack of wind",
-      "Oxygen deficiency or Toxic gas (H2S/HC) clouds near the vents",
-      "The height of the ladder",
-      "The temperature of the metal"
+      "Remove temperature bias from the field reading",
+      "Let different measurements be compared fairly",
+      "Change the actual quality of the oil in the tank",
+      "Support custody transfer records"
     ],
-    correctIndex: 1,
-    explanation: "Vents release gases that can be toxic or can displace oxygen. Operators should always wear personal gas monitors when climbing tanks."
+    correctIndex: 2,
+    explanation: "Correction is a mathematical normalization of the measurement. It never changes the physical oil in the tank."
+  },
+  {
+    question: "A hydrometer floats in a fresh separator sample at 98F. Without applying the glass correction, the observed API will read:",
+    options: [
+      "Artificially high",
+      "Artificially low",
+      "Exactly correct",
+      "Zero"
+    ],
+    correctIndex: 0,
+    explanation: "The hot oil expands the hydrometer glass, the instrument floats higher, and the uncorrected reading comes out artificially high."
   }
 ];
 

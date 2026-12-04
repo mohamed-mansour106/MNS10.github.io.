@@ -1,226 +1,226 @@
 const QUIZ_KEY = "quizState:" + location.pathname;
 const HIGH_KEY = "highScore:" + location.pathname;
-/* ===== Professional Tank Safety Assessment (20 Questions) ===== */
+/* ===== Coriolis Gas Meter & Coflexip Operations Assessment (20 Questions) ===== */
 const questions = [
   {
-    question: "During high-rate oil transfer, the 'Breather Valve' (PV Valve) fails to open while emptying. What is the immediate physical risk to the tank structure?",
+    question: "What does a Gas Coriolis Meter Skid measure during well testing operations?",
     options: [
-      "Internal overpressure causing a roof rupture",
-      "Thermal expansion of the remaining crude",
-      "Structural implosion (vacuum collapse) due to atmospheric pressure",
-      "Flame arrestor saturation"
-    ],
-    correctIndex: 2,
-    explanation: "When liquid is removed without air intake, internal pressure drops. External atmospheric pressure (14.7 psi) can easily crush a non-coded atmospheric tank."
-  },
-  {
-    question: "What is the primary function of a Nitrogen (N2) 'Blanketing' system in a storage tank containing high-volatility condensate?",
-    options: [
-      "To increase the flow rate of the transfer pump",
-      "To displace Oxygen and keep the vapor space below the Lower Explosive Limit (LEL)",
-      "To cool the liquid temperature during summer operations",
-      "To act as a chemical scavenger for H2S"
+      "Only gas pressure",
+      "Gas flow rate, gas density, pressure, and temperature",
+      "Only oil and water rates",
+      "Annulus pressure only"
     ],
     correctIndex: 1,
-    explanation: "Nitrogen is inert. By displacing Oxygen, you remove one leg of the fire triangle, preventing internal combustion."
+    explanation: "The Coriolis skid measures gas flow rate, density, pressure, and temperature, giving more accurate gas measurement than a traditional differential pressure meter."
   },
   {
-    question: "A tank is rated for 'Atmospheric' service. If the pressure gauge shows 18 psig, what is the status of the vessel?",
+    question: "A Coriolis meter fundamentally measures mass flow and line density, which are then converted to:",
     options: [
-      "Normal operating range for well testing",
-      "Slightly high but safe for temporary use",
-      "Critical Condition: The tank is exceeding its design limit and is at risk of catastrophic failure",
-      "Ideal pressure for ensuring the flame arrestor works"
+      "Barrels of oil per day",
+      "Volumetric gas rate in MMSCFD",
+      "Bottomhole pressure in psi",
+      "Percent water cut"
     ],
-    correctIndex: 2,
-    explanation: "Atmospheric tanks are generally designed for very low pressures (usually <0.5 psi to 15 psi max depending on API code). 18 psig is dangerously high."
+    correctIndex: 1,
+    explanation: "The meter measures mass flow per unit time and density, and converts them into volumetric rates expressed in MMSCFD."
   },
   {
-    question: "Why must the Vent Line always be directed to a Flare or Burner rather than vented locally at the tank site?",
+    question: "Why is the Coriolis meter run together with the Senior Daniel orifice meter?",
     options: [
-      "To prevent the accumulation of heavier-than-air hydrocarbon vapors at ground level",
-      "To reduce the noise of the gas flow",
-      "To save space on the well pad",
-      "Because the gas is too cold for local venting"
+      "To replace the separator entirely",
+      "To double check and confirm the gas flow rates measured by the Daniel meter",
+      "To control the choke manifold",
+      "To heat the gas before metering"
+    ],
+    correctIndex: 1,
+    explanation: "The Coriolis meter supports the conventional Senior Daniel meter by verifying its measured gas rates."
+  },
+  {
+    question: "In this metering setup, the Senior Daniel Gas Meter serves as:",
+    options: [
+      "A reference, backup, and verification meter",
+      "The primary mass flow meter",
+      "A pressure relief device",
+      "A density transmitter"
     ],
     correctIndex: 0,
-    explanation: "Hydrocarbon vapors (like Propane/Butane) are heavier than air and can pool on the ground, creating a massive explosion risk if they find an ignition source."
+    explanation: "The Daniel meter is the conventional differential pressure gas meter used as the reference and backup measurement for verification."
   },
   {
-    question: "If the Flame Arrestor element becomes fouled with wax or debris, what 'hidden' danger is created?",
+    question: "What does the DPU (Differential Pressure Unit) measure when used with the Daniel meter?",
     options: [
-      "The tank will become too cold",
-      "The vent line will effectively be blocked, leading to overpressure during filling",
-      "The oil will become contaminated",
-      "The transfer pump will lose suction"
+      "Only temperature",
+      "Differential pressure and static pressure for the Daniel meter calculations",
+      "Mass flow and density",
+      "Oil shrinkage"
     ],
     correctIndex: 1,
-    explanation: "A blocked flame arrestor acts like a closed valve. If you keep pumping fluid in, the gas cannot escape, leading to a tank rupture."
+    explanation: "The DPU supplies the differential pressure and static pressure values used in the Daniel orifice meter flow calculations."
   },
   {
-    question: "What is the standard 'Safety Buffer' (Max Fill Level) for an atmospheric tank to prevent liquid carryover?",
+    question: "What does 'Fail Open' mean for the PCV (Pressure Control Valve)?",
     options: [
-      "95%",
-      "50%",
-      "80%",
-      "100% (until the high-level alarm sounds)"
+      "The valve locks closed on air failure",
+      "If instrument air fails, the valve opens automatically to protect equipment from overpressure",
+      "The valve can only be opened manually",
+      "The valve fails without any effect"
+    ],
+    correctIndex: 1,
+    explanation: "A fail-open PCV opens automatically when instrument air is lost, relieving pressure and protecting the separator and meter skid from overpressure."
+  },
+  {
+    question: "Which layer of a Coflexip hose is the primary component that makes the line leak-proof?",
+    options: [
+      "The interlocked Zeta layer",
+      "The double cross-wound steel armour",
+      "The thermoplastic inner liner",
+      "The stainless steel outer wrap"
     ],
     correctIndex: 2,
-    explanation: "80% is the industry standard to allow for gas breakout and thermal expansion without pushing liquid into the vent lines."
+    explanation: "The thermoplastic inner liner (Rislan in standard lines, Coflon in HPHT lines) is the leak-proof containment layer of the hose."
   },
   {
-    question: "During an H2S survey, the tank hatch area measures 50 ppm H2S. What is the immediate requirement before proceeding with manual gauging?",
+    question: "Which structural layer establishes the strict mechanical bending limits of the hose?",
     options: [
-      "Hold your breath while opening the hatch",
-      "Wear a filtered dust mask",
-      "Use Supplied Air Respirator (SCBA) and follow H2S safety protocols",
-      "Stand upwind and use a long stick"
-    ],
-    correctIndex: 2,
-    explanation: "50 ppm is above the Short Term Exposure Limit (STEL). SCBA or supplied air is mandatory for life safety."
-  },
-  {
-    question: "You notice the tank walls 'throbbing' or vibrating during a high-rate flow-back. What is the most likely cause?",
-    options: [
-      "The pump is running too fast",
-      "Slug flow causing rapid pressure/vacuum cycles (the tank is struggling to breathe)",
-      "The oil is boiling",
-      "Normal operation for this tank type"
-    ],
-    correctIndex: 1,
-    explanation: "Vibration or 'panting' indicates the venting system cannot handle the volume of gas/liquid displacement occurring."
-  },
-  {
-    question: "How does the 'Static Electricity' risk change when using a plastic/non-conductive hose for oil transfer?",
-    options: [
-      "It decreases because plastic is an insulator",
-      "It increases significantly as static charge builds up and cannot dissipate safely to ground",
-      "It stays the same",
-      "Static electricity is only a risk with gas, not liquid"
-    ],
-    correctIndex: 1,
-    explanation: "Non-conductive hoses prevent the dissipation of static. Bonding and grounding are essential to prevent sparks."
-  },
-  {
-    question: "What is the specific purpose of the 'Vacuum Breaker' internal to a Breather Valve?",
-    options: [
-      "To let gas out to the flare",
-      "To let atmospheric air in if the internal pressure drops below a set point",
-      "To measure the level of the tank",
-      "To filter the crude oil"
-    ],
-    correctIndex: 1,
-    explanation: "The vacuum breaker is the 'emergency lung' that pulls air in to prevent the tank from being crushed."
-  },
-  {
-    question: "Which environmental factor can cause a 'Thermal Vacuum' in a tank even if no liquid is being pumped out?",
-    options: [
-      "Heavy rain or a sudden cold front cooling the tank vapor space rapidly",
-      "Extremely high noon-day sun",
-      "High humidity",
-      "Low wind speeds"
+      "The interlocked Zeta layer",
+      "The outer thermoplastic sheath",
+      "The fire resistant layer",
+      "The stainless outer wrap"
     ],
     correctIndex: 0,
-    explanation: "Rapid cooling shrinks the vapor inside. If the breather valve is stuck, this shrinkage creates a vacuum that can collapse the tank."
+    explanation: "The interlocked Zeta layer supports the inner liner and defines the mechanical bending limits; if it opens up from over-bending, the liner loses support."
   },
   {
-    question: "When offloading to a tanker truck, why do we limit the truck fill to 95%?",
+    question: "What is the job of the double cross-wound steel armour layers?",
     options: [
-      "To save weight for road regulations",
-      "To allow room for the fluid to expand as it warms up during transport",
-      "To prevent the truck from tipping over",
-      "To keep the truck pump primed"
+      "Make the hose leak-proof",
+      "Resist axial loads from internal pressure and external tension, and counter torque forces",
+      "Filter the produced gas",
+      "Seal the end fittings"
     ],
     correctIndex: 1,
-    explanation: "Liquid expansion due to temperature changes can rupture a sealed truck tank if there is no 'ullage' (air space)."
+    explanation: "The cross-wound armour wires carry the axial loads generated by operating pressure and tensile pulling, and resist destructive torque."
   },
   {
-    question: "What does 'Flashback' mean in the context of a storage tank?",
+    question: "The thermoplastic outer sheath protects the hose by:",
     options: [
-      "When the pump reverses direction",
-      "When a flame from the flare travels back through the vent line into the tank vapor space",
-      "When the operator forgets a step",
-      "When the oil changes color"
+      "Adding burst pressure strength",
+      "Guarding the armour wires against corrosion and external hydrostatic crushing in subsea service",
+      "Measuring external pressure",
+      "Heating the line in cold water"
     ],
     correctIndex: 1,
-    explanation: "Flashback is the movement of a flame front through a flammable mixture. This is what the Flame Arrestor is designed to stop."
+    explanation: "The leak-proof outer sheath keeps seawater away from the steel armour and resists external hydrostatic crushing forces when deployed subsea."
   },
   {
-    question: "In a 'Closed Loop' well test, what is the role of the atmospheric tank?",
+    question: "True or False: the stainless steel outer wrap (carcass) contributes directly to the hose's internal burst pressure rating.",
     options: [
-      "It is the primary separator",
-      "It acts as the final stage of separation and surge volume before disposal/sale",
-      "It is used to store high-pressure gas for the compressor",
-      "It is not used in closed-loop systems"
+      "True, it is the main pressure layer",
+      "False, it is only a mechanical shield against impact, friction, and cuts",
+      "True, but only subsea",
+      "False, because it carries the gas flow"
     ],
     correctIndex: 1,
-    explanation: "The tank allows any remaining gas to break out of the liquid at atmospheric pressure before the liquid is moved off-site."
+    explanation: "The outer wrap is a rugged mechanical shield for the thermoplastic sheath; it does not add to internal pressure containment."
   },
   {
-    question: "You find liquid oil dripping from the Flame Arrestor vent. What should you do?",
+    question: "The special-order fire resistant layer for choke and kill lines keeps full working pressure containment at temperatures up to:",
     options: [
-      "Ignore it; it's normal condensation",
-      "Immediately stop flow, as this indicates overfilling or 'carryover' into the safety system",
-      "Tighten the bolts on the arrestor",
-      "Increase the Nitrogen purge rate"
+      "200F for 5 minutes",
+      "700C (1,292F) for well over 30 minutes",
+      "1,500C indefinitely",
+      "100C for 10 minutes"
     ],
     correctIndex: 1,
-    explanation: "Liquid in the arrestor blocks gas flow and creates a fire hazard. It means the tank level was likely too high or the gas flow was too violent."
+    explanation: "The fire resistant layer keeps the hose structurally alive at up to 700C for a duration well exceeding 30 minutes on fixed platform choke and kill lines."
   },
   {
-    question: "What is 'H2S Scavenging' in a storage tank?",
+    question: "What is the standard oilfield rule of thumb for the Minimum Bending Radius (MBR) of a Coflexip hose?",
     options: [
-      "Using a vacuum to pull gas out",
-      "Adding chemicals to the liquid to neutralize Hydrogen Sulfide",
-      "Cleaning the tank with water",
-      "Testing for gas with a hand-held monitor"
+      "MBR = 6 x outer diameter",
+      "MBR = 12 x inner diameter",
+      "MBR = 24 x wall thickness",
+      "MBR equals the hose length divided by 10"
     ],
     correctIndex: 1,
-    explanation: "Scavengers are chemical agents that react with H2S to turn it into a non-toxic liquid byproduct."
+    explanation: "MBR = 12 x ID, where ID is the true inner diameter of the flexible line."
   },
   {
-    question: "Which of these is a 'Golden Rule' for tank vent lines?",
+    question: "What happens inside the hose if the Minimum Bending Radius is exceeded?",
     options: [
-      "They must have as many bends as possible",
-      "They must NEVER be equipped with a check valve or block valve that can stay closed",
-      "They should be as small as possible to save money",
-      "They should be painted red"
+      "Nothing, the hose is fully flexible",
+      "The interlocked Zeta layer separates, the inner liner loses support, and the line can perforate under pressure",
+      "The carcass locks the bore shut",
+      "The liner becomes thicker at the bend"
     ],
     correctIndex: 1,
-    explanation: "A vent line must remain open and unobstructed. A closed valve on a vent line is a 'bomb' waiting to happen."
+    explanation: "Over-bending opens the Zeta layer, removing the structural support of the thermoplastic liner, which then fails catastrophically under operating pressure."
   },
   {
-    question: "Before performing a 'Nitrogen Purge', what must be verified regarding the tank hatches?",
+    question: "During handling and deck deployment, over-bending inspection must focus first on:",
     options: [
-      "They must be wide open",
-      "They must be secured/closed to allow the N2 to displace the oxygen toward the vent line",
-      "They must be removed from the tank",
-      "They must be painted white"
+      "The middle of the line only",
+      "The first meter (few feet) of line right next to the rigid end terminations",
+      "The shipping reel only",
+      "The painted sections only"
     ],
     correctIndex: 1,
-    explanation: "To purge effectively, the system must be closed so the Nitrogen can push the Oxygen out through the designated vent path."
+    explanation: "Over-bending typically happens during handling near the stiff end fittings, so the first meter adjacent to the rigid terminations is the critical inspection zone."
   },
   {
-    question: "What is 'Slug Flow' and how does it affect tank safety?",
+    question: "What is the preferred installation profile for Coflexip lines between a vessel and a tower?",
     options: [
-      "Very slow moving oil; no risk",
-      "Large bursts of gas and liquid; causes sudden pressure spikes in the tank",
-      "A type of chemical additive",
-      "The sound the pump makes"
+      "A tight horizontal straight line",
+      "A J or U configuration with the hard-end fittings pointing vertically upward",
+      "A diagonal under constant tension",
+      "Any shape is acceptable"
     ],
     correctIndex: 1,
-    explanation: "Slugs cause 'surges.' An atmospheric tank cannot handle sudden high-volume gas expansion easily."
+    explanation: "The preferred geometry is a J or U profile with end fittings vertical; if a vertical path is impossible, the layout must be secured against over-bending at the fitting."
   },
   {
-    question: "If an operator must climb to the top of the tank, what is the most critical atmospheric hazard?",
+    question: "During a rainstorm, water is seen slowly seeping from the joints of the stainless outer wrap. This means:",
     options: [
-      "Lack of wind",
-      "Oxygen deficiency or Toxic gas (H2S/HC) clouds near the vents",
-      "The height of the ladder",
-      "The temperature of the metal"
+      "The liner has failed and the line must be scrapped",
+      "Nothing structural: the non-bonded wrap naturally lets trapped rainwater drain away from the inner sheath",
+      "The armour wires are dissolving",
+      "The hose is over-pressured"
     ],
     correctIndex: 1,
-    explanation: "Vents release gases that can be toxic or can displace oxygen. Operators should always wear personal gas monitors when climbing tanks."
+    explanation: "Because the outer wrap is non-bonded it expands slightly and lets trapped ambient fluids drain; rain seepage from the carcass is not structural damage."
+  },
+  {
+    question: "Continuous fluid seepage is observed from a hose during pressurized backflow. What is the mandatory first action?",
+    options: [
+      "Increase the backflow rate to flush it",
+      "Isolate the hose immediately, declare it out of service, and bleed down the internal pressure safely",
+      "Disconnect the quick coupling while flowing",
+      "Paint the seepage area and monitor"
+    ],
+    correctIndex: 1,
+    explanation: "Suspected liner leakage means the line is immediately taken out of service and depressurized, then filled with fresh water and checked; if doubts remain, a hydrostatic test to Cold Working Pressure follows."
+  },
+  {
+    question: "Why do HPHT Coflexip hoses use a Coflon inner liner instead of standard Rislan?",
+    options: [
+      "Coflon is cheaper",
+      "Coflon is a fluorinated thermoplastic (PVDF) with superior temperature limits and chemical exposure resistance",
+      "Rislan cannot be manufactured any more",
+      "Coflon adds electrical conductivity"
+    ],
+    correctIndex: 1,
+    explanation: "Coflon (PVDF) handles the higher thermal and chemical exposure of true HPHT service where standard Rislan linings would exceed their limits."
+  },
+  {
+    question: "For a Coflon liner with combined CO2 + H2S between 30% and 50%, the operational limits are:",
+    options: [
+      "15,000 psi and 266F",
+      "10,000 psi and 266F",
+      "10,000 psi and 230F",
+      "No limit applies"
+    ],
+    correctIndex: 2,
+    explanation: "The boundary matrix allows up to 10,000 psi and 230F (110C) when the combined sour gas concentration is between 30% and 50%."
   }
 ];
 

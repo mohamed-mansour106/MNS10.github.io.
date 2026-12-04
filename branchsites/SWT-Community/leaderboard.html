@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard - Well Testing Community</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.lb-wrap{max-width:720px;margin:0 auto;padding:16px 12px 110px}
+.lb-wrap h1{font-size:1.5rem;margin:8px 0 4px}
+.lb-sub{color:#5b6b7b;font-size:.9rem;margin:0 0 14px}
+.lb-msg{background:#f1f6fb;border:1px solid #d3e2f0;border-radius:10px;padding:14px;margin:12px 0;font-size:.95rem}
+.lb-list{list-style:none;margin:0;padding:0}
+.lb-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e3e9ef;border-radius:10px;margin-bottom:8px;background:#fff;min-height:44px}
+.lb-row.me{border-color:#1b6fb5;background:#eef6fd}
+.lb-rank{flex:0 0 42px;text-align:center;font-weight:700;color:#0b3d66}
+.lb-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lb-pos{display:block;font-weight:400;font-size:.78rem;color:#5b6b7b}
+.lb-xp{flex:0 0 auto;font-weight:700;color:#0b3d66}
+.lb-more{display:block;width:100%;min-height:44px;margin:12px 0;border:1px solid #1b6fb5;background:#fff;color:#1b6fb5;border-radius:10px;font-size:1rem;cursor:pointer}
+.lb-me-bar{position:fixed;left:0;right:0;bottom:0;background:#0b3d66;color:#fff;padding:10px 14px;z-index:50;font-size:.95rem;display:none}
+.lb-me-bar b{font-size:1.05rem}
+.lb-nick{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.lb-nick input{flex:1 1 140px;min-height:44px;padding:0 10px;border:1px solid #c5d3e0;border-radius:8px;font-size:1rem}
+.lb-nick button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#1b6fb5;color:#fff;font-size:1rem;cursor:pointer}
+.lb-note{font-size:.8rem;color:#5b6b7b}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo"><div class="logo-icon">W</div><span class="logo-text">Well Testing</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="profile.html" class="nav-link" id="profileNavLink">Profile</a>
+      <a href="login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
+      <button class="nav-link btn-danger" id="logoutNavBtn" style="display:none;">Sign Out</button>
+    </div>
+  </div>
+</nav>
+<main class="lb-wrap">
+  <h1>Leaderboard</h1>
+  <p class="lb-sub">Everyone ranked by XP, highest first. Updates every 5 minutes.</p>
+  <div id="lbMsg" class="lb-msg" style="display:none"></div>
+  <div id="lbNick" class="lb-nick" style="display:none">
+    <input id="lbNickInput" maxlength="16" placeholder="Your nickname" autocomplete="off">
+    <button id="lbNickSave" type="button">Save nickname</button>
+  </div>
+  <div id="lbNickNote" class="lb-note" style="display:none">3 to 16 characters: letters, numbers, space, dot, dash, underscore. Only your nickname is shown, never your email.</div>
+  <ol id="lbList" class="lb-list"></ol>
+  <button id="lbMore" class="lb-more" type="button" style="display:none">Load more</button>
+</main>
+<div id="lbMeBar" class="lb-me-bar"></div>
+<footer class="footer"><div class="container"><p>&copy; 2026 Well Testing Community. All rights reserved.</p></div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="js/auth.js"></script>
+<script>
+(function () {
+  "use strict";
+  try { if (/[?&]lbtest=1/.test(location.search)) sessionStorage.setItem("ofu_lb_test", "1"); } catch (e) {}
+  var testOn = false; try { testOn = sessionStorage.getItem("ofu_lb_test") === "1"; } catch (e) {}
+  var cfgUrl = new URL("../../leaderboard-config.json", location.href).href;
+  var progUrl = new URL("../../ofu-progression.json", location.href).href;
+  var $ = function (id) { return document.getElementById(id); };
+  var PAGE = 50, REFRESH = 5 * 60 * 1000, posNames = {}, rows = [], lastDoc = null, hasMore = false, me = null, myDoc = null, timer = null, loadedPages = 1;
+  var NICK_RE = /^[A-Za-z0-9_ .-]{3,16}$/;
+
+  function msg(t, html) { var m = $("lbMsg"); if (!t) { m.style.display = "none"; return; } m.style.display = "block"; m.textContent = ""; if (html) m.appendChild(html); else m.textContent = t; }
+  function posName(p) { return posNames[p] || ("Position " + p); }
+  function render() {
+    var ul = $("lbList"); ul.textContent = "";
+    var rank = 0, prevXp = null, shown = 0;
+    rows.forEach(function (r, i) {
+      if (r.xp !== prevXp) { rank = i + 1; prevXp = r.xp; }
+      r._rank = rank;
+      var li = document.createElement("li"); li.className = "lb-row" + (me && r.uid === me.uid ? " me" : "");
+      var a = document.createElement("div"); a.className = "lb-rank"; a.textContent = rank === 1 ? "\uD83E\uDD47" : rank === 2 ? "\uD83E\uDD48" : rank === 3 ? "\uD83E\uDD49" : "#" + rank;
+      var b = document.createElement("div"); b.className = "lb-name"; b.textContent = r.nick || "Trainee";
+      var s = document.createElement("span"); s.className = "lb-pos"; s.textContent = posName(r.position); b.appendChild(s);
+      var c = document.createElement("div"); c.className = "lb-xp"; c.textContent = (r.xp || 0).toLocaleString("en-US") + " XP";
+      li.appendChild(a); li.appendChild(b); li.appendChild(c); ul.appendChild(li); shown++;
+    });
+    $("lbMore").style.display = hasMore ? "block" : "none";
+    if (!shown) msg("No one is on the leaderboard yet.");
+  }
+  function fetchPage(startDoc, n) {
+    var q = firebase.firestore().collection("leaderboard").orderBy("xp", "desc").limit(n);
+    if (startDoc) q = q.startAfter(startDoc);
+    return q.get();
+  }
+  function mapDocs(snap) { var out = []; snap.forEach(function (d) { var x = d.data(); out.push({ uid: d.id, nick: x.nick, xp: x.xp, position: x.position }); }); return out; }
+  function loadFirst() {
+    return fetchPage(null, PAGE * loadedPages).then(function (snap) {
+      rows = mapDocs(snap); lastDoc = snap.docs.length ? snap.docs[snap.docs.length - 1] : null; hasMore = snap.docs.length === PAGE * loadedPages;
+      msg(""); render(); return updateMe();
+    });
+  }
+  function loadMore() {
+    $("lbMore").disabled = true;
+    fetchPage(lastDoc, PAGE).then(function (snap) {
+      rows = rows.concat(mapDocs(snap)); if (snap.docs.length) lastDoc = snap.docs[snap.docs.length - 1];
+      hasMore = snap.docs.length === PAGE; loadedPages++; render(); return updateMe();
+    }).catch(function () { msg("Could not load more. Try again later."); }).then(function () { $("lbMore").disabled = false; });
+  }
+  function updateMe() {
+    var bar = $("lbMeBar");
+    return firebase.firestore().collection("leaderboard").doc(me.uid).get().then(function (s) {
+      if (!s.exists) { myDoc = null; $("lbNick").style.display = "none"; $("lbNickNote").style.display = "none"; bar.style.display = "block"; bar.textContent = "You will appear here after your next XP update. Browse a course or open your profile once."; return; }
+      myDoc = s.data(); $("lbNick").style.display = "flex"; $("lbNickNote").style.display = "block";
+      if (!$("lbNickInput").value) $("lbNickInput").value = myDoc.nick || "";
+      var inList = rows.filter(function (r) { return r.uid === me.uid; })[0];
+      var setBar = function (txt) { bar.style.display = "block"; bar.textContent = ""; var b = document.createElement("b"); b.textContent = txt; bar.appendChild(b); bar.appendChild(document.createTextNode("  " + (myDoc.xp || 0).toLocaleString("en-US") + " XP \u00B7 " + posName(myDoc.position))); };
+      if (inList) return setBar("Your rank: #" + inList._rank);
+      var q = firebase.firestore().collection("leaderboard").where("xp", ">", myDoc.xp || 0);
+      if (typeof q.count === "function") return q.count().get().then(function (c) { setBar("Your rank: #" + (c.data().count + 1)); });
+      setBar("Your rank: outside the top " + rows.length);
+    });
+  }
+  function saveNick() {
+    var v = ($("lbNickInput").value || "").trim();
+    if (!NICK_RE.test(v)) { msg("Nickname must be 3 to 16 characters: letters, numbers, space, dot, dash or underscore."); return; }
+    firebase.firestore().collection("leaderboard").doc(me.uid).update({ nick: v, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
+      .then(function () { msg(""); return loadFirst(); }).catch(function () { msg("Could not save the nickname."); });
+  }
+  function start() {
+    fetch(progUrl, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (c) { (c.positions || []).forEach(function (p) { posNames[p.id] = p.name; }); }).catch(function () {}).then(function () {
+      firebase.auth().onAuthStateChanged(function (u) {
+        if (!u || u.isAnonymous) {
+          var a = document.createElement("span"); a.appendChild(document.createTextNode("Sign in to see the leaderboard. "));
+          var l = document.createElement("a"); l.href = "login.html?redirect=" + encodeURIComponent(location.pathname + location.search); l.textContent = "Sign in"; a.appendChild(l); msg("x", a); return;
+        }
+        me = u;
+        loadFirst().catch(function () { msg("The leaderboard is not available right now."); });
+        $("lbMore").onclick = loadMore; $("lbNickSave").onclick = saveNick;
+        setTimeout(function () { updateMe().catch(function () {}); }, 5000);
+        timer = setInterval(function () { if (document.visibilityState === "visible") loadFirst().catch(function () {}); }, REFRESH);
+      });
+    });
+  }
+  fetch(cfgUrl, { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (c) {
+    if (c && c.enabled || testOn) start(); else msg("The leaderboard is coming soon.");
+  });
+})();
+</script>
+</body>
+</html>

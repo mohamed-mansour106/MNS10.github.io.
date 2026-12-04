@@ -1,248 +1,227 @@
 const QUIZ_KEY = "quizState:" + location.pathname;
 const HIGH_KEY = "highScore:" + location.pathname;
-/* ===== Professional Tank Safety Assessment (20 Questions) ===== */
+/* ===== Well Testing Crash Course Assessment (20 Questions) ===== */
 const questions = [
-
   {
-    question: "During indirect fired heater operation, why must the shell be filled with water/glycol above the coil level before start-up?",
+    question: "What is Well Testing?",
     options: [
-      "To increase fuel efficiency",
-      "To prevent coil overheating and failure",
-      "To reduce separator pressure",
-      "To increase gas flow rate"
+      "Drilling a new well to total depth",
+      "The process of measuring and evaluating a well's production under controlled operating conditions",
+      "Cementing the casing in place",
+      "Abandoning a dry well"
     ],
     correctIndex: 1,
-    explanation: "The water/glycol bath is the heat transfer medium. Without proper level, the coil will overheat and can be permanently damaged due to direct burner heat exposure."
+    explanation: "Well testing measures how a well behaves while producing or after being shut in, to understand the reservoir and predict future production."
   },
-
   {
-    question: "What is the main purpose of glycol in the heater shell?",
+    question: "Which three operating parameters are recorded during a well test?",
     options: [
-      "Increase gas density",
-      "Prevent freezing and improve heat transfer stability",
-      "Increase burner flame temperature",
-      "Reduce coil pressure drop"
+      "Depth, weight on bit, and torque",
+      "Pressure, Temperature, and Flow Rate/Volume",
+      "Mud weight, viscosity, and pH",
+      "Casing size, grade, and length"
     ],
     correctIndex: 1,
-    explanation: "Glycol is added to prevent freezing in cold environments and to stabilize heat transfer properties of the heating medium."
+    explanation: "Engineers monitor oil, gas, and water production while recording Pressure (P), Temperature (T), and Flow Rate/Volume (V)."
   },
-
   {
-    question: "What is the primary risk if heater coil pressure exceeds design limits?",
+    question: "Every well test begins by creating a pressure disturbance, which means:",
     options: [
-      "Improved separation efficiency",
-      "Coil rupture and catastrophic release of hydrocarbons",
-      "Increased burner efficiency",
-      "Reduced temperature control accuracy"
+      "Damaging the reservoir on purpose",
+      "Intentionally changing the reservoir pressure by starting, stopping, or changing the production rate",
+      "Injecting gas into the annulus",
+      "Opening every valve on location at once"
     ],
     correctIndex: 1,
-    explanation: "Coils are high-pressure rated (5K–10K psi). Overpressure can lead to mechanical failure and dangerous hydrocarbon release."
+    explanation: "A pressure disturbance is a deliberate change in reservoir pressure, created by opening, shutting, or changing the rate of the well, and the pressure response is then recorded."
   },
-
   {
-    question: "Why is a bypass line used during heater operation?",
+    question: "In a Drawdown test:",
     options: [
-      "To increase heating efficiency",
-      "To protect the coil from pressure and allow flow diversion",
-      "To increase gas production",
-      "To reduce fuel consumption"
+      "A long shut-in well is opened and the reservoir pressure decreases as fluids flow",
+      "A flowing well is shut and the pressure recovers",
+      "Gas is injected to lift the oil",
+      "The choke is never touched"
     ],
-    correctIndex: 1,
-    explanation: "The bypass line allows fluid to avoid the heater during unstable conditions or startup, protecting the coil from sudden pressure/temperature changes."
+    correctIndex: 0,
+    explanation: "Drawdown starts production on a shut-in well; the pressure drops as fluids flow, and the response shows how easily fluids move through the reservoir."
   },
-
   {
-    question: "What is the typical function of the burner in an indirect fired heater?",
+    question: "In a Build-Up test:",
     options: [
-      "Directly heat the oil flow",
-      "Heat the water/glycol bath",
-      "Compress the gas stream",
-      "Measure flow rate"
+      "The well is opened to full production",
+      "A well that has been producing is shut in and the reservoir pressure gradually builds back toward its original value",
+      "The reservoir is fractured",
+      "The separator pressure is increased"
     ],
     correctIndex: 1,
-    explanation: "The burner heats the water/glycol bath, which then indirectly transfers heat to the process fluid through the coil."
+    explanation: "Build-up shuts in a producing well so the pressure recovers; these tests are widely used because they give highly accurate reservoir pressure data."
   },
-
   {
-    question: "What is the consequence of insufficient air in burner combustion?",
+    question: "Why do engineers also change the production rate while a well is flowing?",
     options: [
-      "High efficiency flame",
-      "Orange flame and black smoke formation",
-      "Increased gas flow stability",
-      "Lower coil pressure"
+      "To create a pressure response under different production conditions",
+      "To clean the flowline",
+      "To empty the surge tank",
+      "To test the generator"
     ],
-    correctIndex: 1,
-    explanation: "Insufficient air leads to incomplete combustion, producing soot (black smoke) and unstable flame conditions."
+    correctIndex: 0,
+    explanation: "Increasing or reducing the rate is another way to disturb the reservoir pressure and measure the well's response under different conditions."
   },
-
   {
-    question: "What is the purpose of the ESD system in heater operation?",
+    question: "Why is regular well testing compared to checking on a person over time?",
     options: [
-      "Increase heating rate",
-      "Automatically shut down system during unsafe conditions",
-      "Increase fuel pressure",
-      "Improve gas quality"
+      "Because wells never change",
+      "Because reservoirs continuously change: pressure declines, water production may rise, gas-oil ratio shifts, and productivity falls",
+      "Because wells need medicine",
+      "Because tests are cheap"
     ],
     correctIndex: 1,
-    explanation: "ESD (Emergency Shutdown) protects equipment and personnel by stopping operation during abnormal or hazardous conditions."
+    explanation: "Wells are like people: they change over time, and repeated testing lets engineers follow those changes and make the right production decisions."
   },
-
   {
-    question: "Why is purging required before burner ignition?",
+    question: "Which of these is one of the main objectives of well testing?",
     options: [
-      "To increase flame size",
-      "To remove accumulated gas and prevent explosion risk",
-      "To increase coil temperature",
-      "To stabilize water level"
+      "Determine reservoir characteristics such as pressure, permeability, skin factor, and productivity index",
+      "Pick the color of the Christmas tree",
+      "Count the number of crew on location",
+      "Measure the rig's fuel use"
     ],
-    correctIndex: 1,
-    explanation: "Purging removes any trapped combustible gases in the firebox, reducing explosion risk during ignition."
+    correctIndex: 0,
+    explanation: "Key objectives include reservoir pressure, temperature, permeability, thickness, skin factor, boundaries, productivity index, gas deliverability, and AOFP."
   },
-
   {
-    question: "What is the main reason for maintaining water level above the coil?",
+    question: "The skin factor obtained from a well test indicates:",
     options: [
-      "To reduce pressure drop",
-      "To ensure proper heat transfer and prevent coil damage",
-      "To increase gas velocity",
-      "To improve fuel injection"
+      "The roughness of the flowline",
+      "Formation damage around the wellbore",
+      "The thickness of the separator wall",
+      "The API gravity of the oil"
     ],
     correctIndex: 1,
-    explanation: "Proper water level ensures full immersion of coils in heating medium, preventing overheating and maintaining efficiency."
+    explanation: "Skin factor quantifies formation damage near the wellbore, one of the reservoir properties a test reveals."
   },
-
   {
-    question: "What is the role of thermostat in heater operation?",
+    question: "AOFP stands for:",
     options: [
-      "Measure gas flow",
-      "Control burner operation based on temperature setpoint",
-      "Increase coil pressure",
-      "Open bypass valve automatically"
+      "Absolute Open Flow Potential",
+      "Actual Oil Flowing Pressure",
+      "Annual Operational Field Plan",
+      "Adjusted Orifice Flow Point"
     ],
-    correctIndex: 1,
-    explanation: "The thermostat controls burner on/off cycles to maintain desired water bath temperature."
+    correctIndex: 0,
+    explanation: "AOFP (Absolute Open Flow Potential) is part of the gas deliverability evaluation made possible by well testing."
   },
-
   {
-    question: "What happens if bypass valve is left closed during startup?",
+    question: "Why are fluid samples collected during a well test?",
     options: [
-      "Improved heating efficiency",
-      "Possible overpressure and thermal shock in coil",
-      "Lower fuel consumption",
-      "Increased separator efficiency"
+      "For souvenir bottles",
+      "They are sent to the laboratory for PVT analysis to determine the physical properties of the reservoir fluids",
+      "To check the color only",
+      "To fill the sample catcher for disposal"
     ],
     correctIndex: 1,
-    explanation: "Closing bypass during unstable conditions can trap expanding fluid causing overpressure and thermal stress."
+    explanation: "Representative samples go to PVT analysis, which defines the physical behavior of the reservoir oil, gas, and water."
   },
-
   {
-    question: "What is the purpose of the chimney stack?",
+    question: "Repeated well tests over the life of a field support:",
     options: [
-      "Increase burner pressure",
-      "Safely vent combustion gases",
-      "Increase oil temperature",
-      "Reduce coil pressure"
+      "Nothing, one test is enough",
+      "Reservoir management: optimizing production, monitoring performance, and improving recovery",
+      "Faster drilling only",
+      "Pipeline painting schedules"
     ],
     correctIndex: 1,
-    explanation: "The chimney safely releases combustion gases away from personnel and equipment."
+    explanation: "Good well testing leads to better reservoir management, higher oil recovery, safer operations, and more accurate production forecasting."
   },
-
   {
-    question: "What is the effect of excessive primary air in burner?",
+    question: "Gas hydrates form when:",
     options: [
-      "Stable flame",
-      "Blasting and unstable flame",
-      "Higher oil rate",
-      "Lower pressure drop"
+      "Water vapor is present, pressure drops suddenly, and gas temperature decreases rapidly",
+      "The oil is too hot",
+      "The separator is too large",
+      "The gas contains no water at all"
     ],
-    correctIndex: 1,
-    explanation: "Too much air disrupts combustion stability, causing flame turbulence and inefficiency."
+    correctIndex: 0,
+    explanation: "Hydrates are ice-like crystals that form when a wet gas stream sees a sudden pressure drop and rapid temperature drop, and they can plug chokes, flowlines, and separators."
   },
-
   {
-    question: "What is the purpose of pressure testing the coil?",
+    question: "How does an indirect fired heater prevent hydrate formation?",
     options: [
-      "Increase production rate",
-      "Verify mechanical integrity under design pressure",
-      "Reduce fuel consumption",
-      "Increase gas quality"
+      "By cooling the gas further",
+      "By raising the gas temperature before the pressure reduction point",
+      "By removing all water with a filter",
+      "By increasing the pressure drop"
     ],
     correctIndex: 1,
-    explanation: "Pressure testing ensures the coil can safely handle operational pressures without leaks or failure."
+    explanation: "Heating the gas upstream of the choke keeps its temperature above the hydrate formation zone after the pressure drops."
   },
-
   {
-    question: "Why is diesel burner rotation direction important?",
+    question: "Heating crude oil during cold weather operations helps because it:",
     options: [
-      "To control pressure drop",
-      "To ensure proper air flow and combustion efficiency",
-      "To increase oil API",
-      "To reduce coil thickness"
+      "Dissolves wax deposits, prevents new wax, reduces viscosity, and improves flow",
+      "Increases the wax appearance temperature",
+      "Makes the oil heavier",
+      "Has no effect on flow"
     ],
-    correctIndex: 1,
-    explanation: "Incorrect rotation affects air supply from blower, leading to poor combustion."
+    correctIndex: 0,
+    explanation: "Below the wax appearance temperature, wax deposits in pipelines; heating dissolves wax and lowers viscosity so the crude moves more easily."
   },
-
   {
-    question: "What is the consequence of overheating the water bath above design temperature?",
+    question: "Why does heating help with stable oil-water emulsions?",
     options: [
-      "Improved efficiency",
-      "Boiling, pressure increase, and potential safety shutdown",
-      "Lower gas flow",
-      "Increased shrinkage factor"
+      "It makes the emulsion stronger",
+      "It reduces viscosity and weakens the emulsion so oil and water separate more easily",
+      "It turns the water into gas",
+      "It increases the water cut"
     ],
     correctIndex: 1,
-    explanation: "Overheating can cause boiling, pressure spikes, and automatic shutdown via HTSD system."
+    explanation: "Heat lowers the fluid viscosity and breaks down the emulsion, improving oil-water separation, especially from high water cut wells."
   },
-
   {
-    question: "Why must fuel gas pressure be regulated in stages?",
+    question: "How does heating improve three-phase separator performance with foaming crudes?",
     options: [
-      "To increase flame color",
-      "To ensure stable and safe burner operation",
-      "To reduce oil viscosity",
-      "To increase coil diameter"
+      "It increases foam stability",
+      "It reduces foam stability and improves gas-liquid and oil-water separation",
+      "It plugs the foam breaker",
+      "It has no effect on foam"
     ],
     correctIndex: 1,
-    explanation: "Multi-stage regulation ensures safe delivery pressure for pilot and main burner systems."
+    explanation: "Heating weakens foam, which improves gas-liquid and oil-water separation and raises overall separator efficiency."
   },
-
   {
-    question: "What is the main function of the firebox?",
+    question: "Indirect fired heaters are supplied as:",
     options: [
-      "Directly heat oil stream",
-      "Contain combustion and transfer heat indirectly",
-      "Measure flow rate",
-      "Increase gas pressure"
+      "Skid-mounted, self-contained units needing minimal site installation",
+      "Permanent concrete structures",
+      "Subsea-only equipment",
+      "Truck engines"
     ],
-    correctIndex: 1,
-    explanation: "Firebox contains combustion gases and transfers heat to the water bath safely."
+    correctIndex: 0,
+    explanation: "The heater arrives as a skid-mounted package; typical site work is erecting the chimney, connecting fuel, and filling the water/glycol heating medium."
   },
-
   {
-    question: "What is the result of poor fuel/air ratio adjustment?",
+    question: "After installation, how are the heater process coil and instrument piping pressure tested?",
     options: [
-      "Higher efficiency always",
-      "Smoke, soot, or flame instability",
-      "Lower pressure drop",
-      "Higher API gravity"
+      "No testing is required",
+      "The coil gets a hydrostatic test and the instrument piping is normally air tested at 125 psi",
+      "Both are tested with produced gas",
+      "Only the chimney is tested"
     ],
     correctIndex: 1,
-    explanation: "Incorrect ratio leads to incomplete combustion and unstable burner operation."
+    explanation: "A hydrostatic test verifies the process coil integrity, while the instrument piping is normally air tested at 125 psi for tightness."
   },
-
   {
-    question: "What is the key safety requirement before switching flow into heater coil?",
+    question: "During heater installation, the chimney stack must be:",
     options: [
-      "Increase burner pressure",
-      "Ensure proper pressure testing, stable temperature, and correct valve alignment",
-      "Close all valves",
-      "Increase gas flow rate"
+      "Left in its horizontal shipping cradle",
+      "Raised to the vertical position with a bolted flange connection and a high-temperature gasket",
+      "Removed completely",
+      "Installed inside the heater shell"
     ],
     correctIndex: 1,
-    explanation: "All safety checks and valve alignment must be verified before introducing process flow into the heater."
+    explanation: "The chimney ships horizontally, is lifted vertical, and bolted with a high-temperature gasket so combustion gases are directed safely away from personnel and equipment."
   }
-
 ];
 
 

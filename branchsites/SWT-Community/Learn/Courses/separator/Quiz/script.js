@@ -1,116 +1,116 @@
 const QUIZ_KEY = "quizState:" + location.pathname;
 const HIGH_KEY = "highScore:" + location.pathname;
-/* ===== Quiz Data ===== */
+/* ===== Test Separator Assessment (10 Questions) ===== */
 const questions = [
   {
-    question: "What is the primary difference between a flow head and a Christmas tree?",
+    question: "What is a test separator used for on exploration wells?",
     options: [
-      "The flow head is for permanent production, while the Christmas tree is temporary",
-      "The flow head is a temporary device used during testing before completion",
-      "The Christmas tree is used only for drilling, not production",
-      "There is no difference; they are the exact same equipment"
+      "To drill the surface hole",
+      "To separate, meter, and sample the gas, oil, and water phases of produced fluids, including unknown and varying effluents",
+      "To inject cement into the casing",
+      "To store diesel for the generators"
     ],
     correctIndex: 1,
-    explanation: "A flow head is temporary surface equipment used during the well testing phase, whereas a Christmas tree is the permanent installation for the production life of the well."
+    explanation: "Test separators handle exploration wells where the effluent is unknown or varies, separating and measuring each phase, including foaming oil and fluids with impurities."
   },
   {
-    question: "Which valve is used to isolate the surface equipment from the downhole string?",
+    question: "Phase separation inside the separator happens mainly because of:",
     options: [
-      "Swab valve",
-      "Kill line valve",
-      "Master valve",
-      "Flow line valve"
-    ],
-    correctIndex: 2,
-    explanation: "The master valve is the primary isolation valve that separates the surface equipment from the subsurface test string."
-  },
-  {
-    question: "What is the main function of the Swab valve?",
-    options: [
-      "To allow the entry of high-pressure kill mud",
-      "To divert oil to the burners",
-      "To facilitate the insertion and retrieval of wireline or slickline tools",
-      "To rotate the test string under high pressure"
-    ],
-    correctIndex: 2,
-    explanation: "The swab valve is located at the top of the flow head block and is opened to allow tools to pass into the wellbore."
-  },
-  {
-    question: "Which valve on the flow head is typically connected to the Emergency Shutdown (ESD) system?",
-    options: [
-      "Master valve",
-      "Swab valve",
-      "Flow line (outlet wing) valve",
-      "Kill line (inlet wing) valve"
-    ],
-    correctIndex: 2,
-    explanation: "The flow line valve is usually equipped with a hydraulic actuator linked to the ESD system to shut in the well automatically in case of an emergency."
-  },
-  {
-    question: "What is the primary use of the Kill line (inlet wing) valve?",
-    options: [
-      "To bleed off gas to the atmosphere",
-      "To pump stimulation fluids or heavy mud into the well",
-      "To measure the temperature of the flowing fluid",
-      "To support the weight of the elevators"
+      "Magnetic attraction between the phases",
+      "Density differences: gas separates quickly, while oil and water take longer because their densities are similar",
+      "The color of the fluids",
+      "The vessel temperature only"
     ],
     correctIndex: 1,
-    explanation: "The kill line allows for 'killing' the well (controlling pressure) or pumping treatment fluids like acid into the wellbore."
+    explanation: "Gas breaks out within seconds due to the large density difference, while oil and water, being close in density, need more residence time to separate."
   },
   {
-    question: "What does the swivel component allow the operator to do?",
+    question: "Which set of internals assists the separation process?",
     options: [
-      "Rotate the entire flow head block continuously while drilling",
-      "Rotate the subsurface test string independently of the flow/kill lines",
-      "Increase the pressure rating of the manifold",
-      "Filter out sand before it reaches the master valve"
+      "Inlet deflector plate, coalescing plates, foam breaker, and mist extractor",
+      "Drill bit, stabilizer, and reamer",
+      "Blowout preventer and ram blocks",
+      "Centrifuge bowls and screens"
+    ],
+    correctIndex: 0,
+    explanation: "The inlet deflector plate starts the separation, coalescing plates group oil droplets, the foam breaker prevents foam carryover, and the mist extractor strips fine oil mist from the gas."
+  },
+  {
+    question: "What is the function of the mist extractor?",
+    options: [
+      "To add mist to the gas stream",
+      "To remove fine oil mist from the separated gas before it leaves the vessel",
+      "To spray water into the oil leg",
+      "To measure the gas flow rate"
     ],
     correctIndex: 1,
-    explanation: "The swivel allows the test string to rotate without tangling or disconnecting the surface lines, which is especially important on floating rigs."
+    explanation: "The mist extractor sits in the gas outlet path and catches the fine liquid droplets still carried by the gas."
   },
   {
-    question: "Regarding the swivel, which of the following is a critical operational constraint?",
+    question: "Inside the separator, the weir and the vortex breaker are used to:",
     options: [
-      "It must be rotated at high speeds at all times",
-      "It should NOT be rotated under pressure",
-      "It only works with water-based fluids",
-      "It must be removed before using the master valve"
+      "Heat the fluid and cool the gas",
+      "Control the oil overflow into the oil compartment and prevent gas entrainment in the liquid outlets",
+      "Measure the gas temperature and pressure",
+      "Anchor the vessel to the skid"
     ],
     correctIndex: 1,
-    explanation: "The swivel is designed for low-speed positioning and should not be rotated when the system is under pressure to prevent seal damage."
+    explanation: "The weir manages the oil overflow into its compartment, the vortex breaker stops gas being sucked into liquid outlets, and float-based level controllers regulate the oil and water levels."
   },
   {
-    question: "What is the purpose of using 'subs' above and below the flow head valves?",
+    question: "How is the separated gas metered?",
     options: [
-      "To increase the flow rate of the oil",
-      "To act as a primary seal against high-pressure gas",
-      "To protect threads and make handling with rig elevators easier",
-      "To measure the salinity of the produced water"
-    ],
-    correctIndex: 2,
-    explanation: "Handling subs protect the flow head's internal threads and provide a safe area for the rig's elevators to latch onto."
-  },
-  {
-    question: "In a flow head, the two 'wing' valves serve which two distinct purposes?",
-    options: [
-      "One for oil and one for gas",
-      "One for high pressure and one for low pressure",
-      "One for fluid exit (outlet) and one for fluid entry (inlet)",
-      "One for manual operation and one for remote operation"
-    ],
-    correctIndex: 2,
-    explanation: "The flow line wing is the outlet for production, while the kill line wing is the inlet for pumping fluids into the well."
-  },
-  {
-    question: "Why is the master valve considered a 'fail-safe' or critical component?",
-    options: [
-      "It is the only valve that can be replaced while the well is flowing",
-      "It provides the ultimate surface barrier between the reservoir and the environment",
-      "It automatically cleans the oil as it passes through",
-      "It is the only valve that does not require maintenance"
+      "With a positive displacement meter only",
+      "With a Daniel orifice meter and a Barton chart recorder, after the flow is streamlined by straight pipes and straightening vanes",
+      "With a vortex meter on the gas line",
+      "By counting the bubbles"
     ],
     correctIndex: 1,
-    explanation: "As the lowest valve on the flow head, the master valve is the primary surface barrier used to isolate the entire well's pressure."
+    explanation: "Gas passes through straightening runs and vein bundles, then a Daniel orifice meter; the Barton chart recorder logs differential pressure, static pressure, and gas temperature with different colored pens."
+  },
+  {
+    question: "How are the oil and water phases metered?",
+    options: [
+      "Both phases use orifice meters",
+      "Oil uses a vortex meter at high flow and a positive displacement meter at low flow, while water uses a positive displacement meter",
+      "Oil and water are never metered",
+      "Water uses a Coriolis meter only"
+    ],
+    correctIndex: 1,
+    explanation: "High oil rates go through the vortex meter, low oil rates through a positive displacement meter, and water is metered by its own two-inch positive displacement meter."
+  },
+  {
+    question: "What does the shrinkage tester estimate?",
+    options: [
+      "The vessel wall thickness",
+      "The shrinkage factor of the oil: how much dissolved gas is released when pressure drops from separator conditions to atmospheric",
+      "The shrinkage of the gaskets",
+      "The water salinity"
+    ],
+    correctIndex: 1,
+    explanation: "The shrinkage tester shows how much the oil volume shrinks as dissolved gas comes out of solution at atmospheric pressure, which is needed to report stock-tank volumes."
+  },
+  {
+    question: "Why is the gas feeding the chart recorders passed through scrubbers?",
+    options: [
+      "To cool the gas before flaring",
+      "To filter impurities, and with sour gas the scrubbers may be filled with oil or diesel to protect the recorder from H2S or CO2 damage",
+      "To increase the gas pressure",
+      "To add odor to the gas"
+    ],
+    correctIndex: 1,
+    explanation: "Bottom and top gas scrubbers clean the instrument gas; when the gas contains H2S or CO2, the top scrubbers can be filled with hydraulic oil or diesel to shield the recorder."
+  },
+  {
+    question: "Which overpressure and safety features are found on the test separator?",
+    options: [
+      "No safety devices are fitted",
+      "Pressure relief valves, rupture discs on older systems (opening at about 110% of working pressure and not reclosing), and safety valves protecting the sight glasses",
+      "Only a manual hand wheel",
+      "Only a fire extinguisher"
+    ],
+    correctIndex: 1,
+    explanation: "Relief valves protect against overpressure, older designs use rupture discs that open at about 110% of working pressure and stay open, and sight glasses, being weak points, are guarded by safety valves that close if flow exceeds design limits."
   }
 ];
 

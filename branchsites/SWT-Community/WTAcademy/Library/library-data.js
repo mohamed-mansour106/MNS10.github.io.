@@ -233,6 +233,39 @@ const ACADEMY_MODULES = [
       duration: '45 mins',
       summary: 'What hydrogen sulfide is, where it hides, what it does to the body, detectors, SCBA, wind and escape, and common mistakes.',
       keywords: ['h2s', 'hydrogen sulfide', 'sour', 'detector', 'scba', 'windsock', 'muster point', 'ppm']
+    },
+    {
+      id: 'mod-22',
+      code: 'MOD-22',
+      title: '22 - Permit-to-Work Systems',
+      category: 'HSE',
+      status: 'Available Now',
+      slideCount: 14,
+      duration: '45 mins',
+      summary: 'What a permit-to-work is, what a good system needs, when to use one, the life of a permit, who does what, and lessons from real incidents.',
+      keywords: ['permit to work', 'ptw', 'hse', 'isolation', 'hot work', 'handover', 'piper alpha']
+    },
+    {
+      id: 'mod-23',
+      code: 'MOD-23',
+      title: '23 - Well Control Basics and Surface Safety',
+      category: 'Well Control',
+      status: 'Available Now',
+      slideCount: 13,
+      duration: '45 mins',
+      summary: 'Mud pressure as the first barrier, the BOP, accumulator and choke manifold, the five well control activities, and surface hazards.',
+      keywords: ['well control', 'bop', 'kick', 'mud', 'accumulator', 'choke manifold', 'blowout']
+    },
+    {
+      id: 'mod-24',
+      code: 'MOD-24',
+      title: '24 - Wireline, Logging and Perforating Safety',
+      category: 'Wireline & Special Services',
+      status: 'Available Now',
+      slideCount: 12,
+      duration: '45 mins',
+      summary: 'Wireline basics, hazards from the line, hands, trapped pressure and masts, well logging, perforating and how they link to well testing.',
+      keywords: ['wireline', 'slickline', 'logging', 'perforating', 'special services', 'trapped pressure']
     }
 
 

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>CV Check | OilField University</title><meta name="description" content="Compare your CV with a job ad and see which keywords are missing. Runs in your browser. Nothing is stored.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0b1220;color:#e2e8f0;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;color:#fbbf24;font-size:20px}.back{color:#94a3b8;font-size:14px;text-decoration:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs a{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid #26385c;background:#111b30;color:#94a3b8;text-decoration:none}.tabs a.on{background:#fbbf24;color:#0b1220;border-color:#fbbf24;font-weight:700}
+.hero{background:linear-gradient(135deg,#13203a,#1b2a4a);border:1px solid #22314f;border-radius:16px;padding:20px;margin:8px 0 16px}
+.hero h1{font-size:1.5rem;color:#fff}.hero p{color:#94a3b8;margin-top:6px;font-size:.95rem}
+.priv{display:inline-block;margin-top:10px;font-size:12px;background:#0f1a30;border:1px solid #2a3b5e;color:#86efac;padding:3px 10px;border-radius:99px}
+.panel{background:#111b30;border:1px solid #22314f;border-radius:14px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:1.05rem;color:#fff;margin-bottom:10px}
+label{display:block;font-size:12px;color:#94a3b8;margin:8px 0 3px}
+input,select,textarea{width:100%;background:#0b1220;border:1px solid #26385c;color:#e2e8f0;padding:10px 12px;border-radius:10px;font-size:15px;font-family:inherit}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-block;background:#fbbf24;color:#0b1220;font-weight:700;border:0;cursor:pointer;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:.92rem}
+.btn.ghost{background:#0b1220;color:#fbbf24;border:1px solid #fbbf24}
+.btn.sm{padding:5px 10px;font-size:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{color:#64748b;font-size:12px;margin-top:16px;text-align:center;padding-bottom:20px}
+.chip{font-size:12px;padding:4px 10px;border-radius:99px;display:inline-block;margin:3px 3px 0 0}
+.ok{background:#14532d;color:#86efac}.miss{background:#7f1d1d;color:#fecaca}
+@media(max-width:700px){.row{grid-template-columns:1fr}.hero h1{font-size:1.25rem}}
+.ta{min-height:260px}
+.sc{font-size:2rem;font-weight:800;color:#fbbf24}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<nav><span class="logo">OFU</span><a class="back" href="../../../College/OFU.html">&larr; Back to OFU</a></nav>
+<div class="tabs"><a href="cv-builder.html">CV Builder</a><a href="cv-check.html" class="on">CV Check</a><a href="job-ready.html">Job-ready pack</a><a href="../Jobs/jobs.html">Jobs</a></div>
+<div class="hero"><h1>CV Check</h1><p>Paste your CV and a job ad. The page compares the words and shows which keywords from the ad are missing in your CV. It is a keyword comparison only. It does not predict if you will get the job.</p><span class="priv">Runs in your browser. Nothing is saved or uploaded.</span></div>
+<div class="cols"><div class="panel"><h2>Your CV (plain text)</h2><textarea id="cv" class="ta" placeholder="Paste your CV text here"></textarea></div>
+<div class="panel"><h2>Job ad</h2><textarea id="ad" class="ta" placeholder="Paste the job description here"></textarea></div></div>
+<div class="acts" style="margin:0 0 14px"><button class="btn" id="go" type="button">Compare</button><button class="btn ghost" id="clr" type="button">Clear</button></div>
+<div id="out"></div>
+<div class="note">Only add a keyword to your CV if it is true for you. Free tool by OilField University.</div></div>
+<script>
+var TERMS=["h2s","iwcf","iadc","well control","wellhead","christmas tree","slickline","wireline","coiled tubing","well testing","surface well testing","flowback","separator","choke manifold","heater","sand management","sand detection","pressure test","pressure testing","pressure control","drilling","completion","workover","production testing","mpfm","multiphase flowmeter","data acquisition","bop","hse","hsse","permit to work","ptw","jsa","risk assessment","toolbox","opito","bosiet","huet","stcw","first aid","lifting","rigging","api","nace","pvt","sampling","gor","bsw","scada","scada","dst","drill stem test","pressure transient","nodal analysis","reservoir","offshore","onshore","night shift","rotation","gas lift","esp","artificial lift","frac","fracturing","nitrogen","acidizing","fishing","jar","bha","well intervention","wellsite","supervisor","operator","technician","engineer","report","reporting","well barrier","lockout","loto","safety","compliance","iso","english","arabic"];
+var STOP="the and for with that this from will have are you your our their they them who which what when where while also into over under such than then but not can may must should would could about able all any each other more most some been being was were has had its his her per via etc including within across among both only own same very just".split(" ");
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return " "+s.toLowerCase().replace(/[^a-z0-9+#]+/g," ")+" "}
+function has(t,term){return t.indexOf(" "+term+" ")>-1}
+function words(s){var m={};norm(s).split(" ").forEach(function(w){if(w.length<4||STOP.indexOf(w)>-1||/^\d+$/.test(w))return;m[w]=(m[w]||0)+1});return m}
+$("clr").onclick=function(){$("cv").value="";$("ad").value="";$("out").innerHTML=""};
+$("go").onclick=function(){var cv=norm($("cv").value),ad=norm($("ad").value);if(!$("cv").value.trim()||!$("ad").value.trim()){$("out").innerHTML='<div class="panel">Paste both your CV and the job ad first.</div>';return}
+var seen={},ok=[],miss=[];TERMS.forEach(function(t){if(seen[t])return;seen[t]=1;if(has(ad,t)){(has(cv,t)?ok:miss).push(t)}});
+var aw=words($("ad").value),cw=words($("cv").value),extra=Object.keys(aw).filter(function(w){return aw[w]>=2&&!cw[w]&&!seen[w]&&!TERMS.some(function(t){return t.indexOf(w)>-1&&seen[t]&&has(ad,t)})}).sort(function(a,b){return aw[b]-aw[a]}).slice(0,15);
+var tot=ok.length+miss.length,pc=tot?Math.round(ok.length*100/tot):null;
+var h='<div class="panel"><h2>Result</h2>';
+if(pc===null)h+='<p>No oilfield keywords from the built-in list were found in this job ad. See the repeated words below.</p>';else h+='<div class="sc">'+pc+'%</div><p style="color:#94a3b8;font-size:.9rem">of the oilfield keywords in the ad (' + ok.length + ' of ' + tot + ') also appear in your CV.</p>';
+h+='</div><div class="cols"><div class="panel"><h2>Missing in your CV</h2>'+(miss.length?miss.map(function(t){return'<span class="chip miss">'+esc(t.toUpperCase()==t||t.length<=4?t.toUpperCase():t)+'</span>'}).join(""):'<p style="color:#94a3b8">Nothing missing from the built-in list.</p>')+'</div><div class="panel"><h2>Already in your CV</h2>'+(ok.length?ok.map(function(t){return'<span class="chip ok">'+esc(t.length<=4?t.toUpperCase():t)+'</span>'}).join(""):'<p style="color:#94a3b8">None found.</p>')+'</div></div>';
+h+='<div class="panel"><h2>Other words repeated in the ad but not in your CV</h2>'+(extra.length?extra.map(function(w){return'<span class="chip miss">'+esc(w)+' ('+aw[w]+')</span>'}).join("")+'<p style="color:#94a3b8;font-size:.85rem;margin-top:8px">Some of these are only common words. Use the ones that describe skills, tools or tasks you really have.</p>':'<p style="color:#94a3b8">None.</p>')+'</div>';
+$("out").innerHTML=h};
+</script></body></html>

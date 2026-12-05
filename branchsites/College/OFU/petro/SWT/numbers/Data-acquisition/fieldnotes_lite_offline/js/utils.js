@@ -27,6 +27,19 @@
       return Number.isFinite(n) ? n : fallback;
     },
 
+    fmtHM(min) {
+      const t = Math.max(0, Math.floor(Number(min) || 0));
+      const h = Math.floor(t / 60), m = t % 60;
+      return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+    },
+
+    parseHM(v, fallback = 0) {
+      const s = String(v == null ? "" : v).trim();
+      const mt = /^(\d+):([0-5]?\d)$/.exec(s);
+      if (mt) return Number(mt[1]) * 60 + Number(mt[2]);
+      return Utils.num(s, fallback);
+    },
+
     optNum(v) {
       if (v === "" || v == null) return null;
       const n = Number(v);

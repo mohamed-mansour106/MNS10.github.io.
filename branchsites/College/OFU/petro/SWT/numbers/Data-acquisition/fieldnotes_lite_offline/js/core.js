@@ -589,7 +589,7 @@
         this.pushError(`Validation failed for ${key}: ${value}`);
         return;
       }
-      well.timeSeries[idx][key] = value;
+      well.timeSeries[idx][key] = key === "choke_size" ? Math.max(1, Math.round(value)) : value;
       this.recomputeAll("Ready");
       this.renderAll();
     }
@@ -795,7 +795,8 @@
         oil_rate_bopd: ["oil_rate_bopd", "oil", "oil_bopd", "qo"],
         gas_rate_mscfd: ["gas_rate_mscfd", "gas", "gas_mscfd", "qg"],
         water_rate_bopd: ["water_rate_bopd", "water", "water_bopd", "qw", "water_rate"],
-        temperature_f: ["temperature_f", "temp_f", "temp", "temperature", "wellhead_temp_f"]
+        temperature_f: ["temperature_f", "temp_f", "temp", "temperature", "wellhead_temp_f"],
+        choke_size: ["choke_size", "choke", "choke_64", "choke_size_64"]
       };
 
       const idx = {};
@@ -817,7 +818,8 @@
           water_rate_bopd: AppUtils.num(c[idx.water_rate_bopd], 0),
           water_rate: AppUtils.num(c[idx.water_rate_bopd], 0),
           temperature_f: tF,
-          wellhead_temp_f: tF
+          wellhead_temp_f: tF,
+          choke_size: idx.choke_size >= 0 && c[idx.choke_size] !== "" && Number.isFinite(Number(c[idx.choke_size])) ? Math.max(1, Math.round(Number(c[idx.choke_size]))) : 24
         });
       }
       return out;
@@ -862,7 +864,7 @@
       });
 
       const cols = [
-        "time_min", "pressure_psia", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f",
+        "time_min", "choke_size", "pressure_psia", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f",
         "water_cut", "gor", "delta_p", "pi", "cum_oil_bbl", "cum_gas_mscf", "cum_water_bbl"
       ];
       AppUtils.downloadText("filtered_export.csv", AppUtils.toCSV(filtered, cols), "text/csv");

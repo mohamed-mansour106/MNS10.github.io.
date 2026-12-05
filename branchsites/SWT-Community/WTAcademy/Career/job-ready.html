@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Job-ready pack | OilField University</title><meta name="description" content="Cover letter builder and common oilfield interview questions.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0b1220;color:#e2e8f0;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;color:#fbbf24;font-size:20px}.back{color:#94a3b8;font-size:14px;text-decoration:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs a{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid #26385c;background:#111b30;color:#94a3b8;text-decoration:none}.tabs a.on{background:#fbbf24;color:#0b1220;border-color:#fbbf24;font-weight:700}
+.hero{background:linear-gradient(135deg,#13203a,#1b2a4a);border:1px solid #22314f;border-radius:16px;padding:20px;margin:8px 0 16px}
+.hero h1{font-size:1.5rem;color:#fff}.hero p{color:#94a3b8;margin-top:6px;font-size:.95rem}
+.priv{display:inline-block;margin-top:10px;font-size:12px;background:#0f1a30;border:1px solid #2a3b5e;color:#86efac;padding:3px 10px;border-radius:99px}
+.panel{background:#111b30;border:1px solid #22314f;border-radius:14px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:1.05rem;color:#fff;margin-bottom:10px}
+label{display:block;font-size:12px;color:#94a3b8;margin:8px 0 3px}
+input,select,textarea{width:100%;background:#0b1220;border:1px solid #26385c;color:#e2e8f0;padding:10px 12px;border-radius:10px;font-size:15px;font-family:inherit}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-block;background:#fbbf24;color:#0b1220;font-weight:700;border:0;cursor:pointer;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:.92rem}
+.btn.ghost{background:#0b1220;color:#fbbf24;border:1px solid #fbbf24}
+.btn.sm{padding:5px 10px;font-size:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{color:#64748b;font-size:12px;margin-top:16px;text-align:center;padding-bottom:20px}
+.chip{font-size:12px;padding:4px 10px;border-radius:99px;display:inline-block;margin:3px 3px 0 0}
+.ok{background:#14532d;color:#86efac}.miss{background:#7f1d1d;color:#fecaca}
+@media(max-width:700px){.row{grid-template-columns:1fr}.hero h1{font-size:1.25rem}}
+details{background:#0b1220;border:1px solid #22314f;border-radius:10px;padding:10px 12px;margin-top:8px}summary{cursor:pointer;font-weight:600;color:#fff}details p{color:#cbd5e1;font-size:.92rem;margin-top:6px}
+.letter{min-height:340px;font-family:Georgia,serif;font-size:15px;line-height:1.55}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<nav><span class="logo">OFU</span><a class="back" href="../../../College/OFU.html">&larr; Back to OFU</a></nav>
+<div class="tabs"><a href="cv-builder.html">CV Builder</a><a href="cv-check.html">CV Check</a><a href="job-ready.html" class="on">Job-ready pack</a><a href="../Jobs/jobs.html">Jobs</a></div>
+<div class="hero"><h1>Job-ready pack</h1><p>A cover letter builder and common interview questions for well testing, wellhead and slickline jobs. Find a job on the <a href="../Jobs/jobs.html" style="color:#fbbf24">Jobs page</a>, then use this pack to apply.</p><span class="priv">Runs in your browser. Nothing is saved or uploaded.</span></div>
+<div class="cols"><div class="panel"><h2>Cover letter</h2>
+<label>Your name</label><input id="n"><div class="row"><div><label>Job title you apply for</label><input id="r" placeholder="e.g. Well Testing Operator"></div><div><label>Company</label><input id="c"></div></div>
+<label>Your experience in one line</label><input id="e" placeholder="e.g. 3 years on onshore well testing crews">
+<label>Your 3 strongest skills (commas)</label><input id="s" placeholder="e.g. separator operation, data logging, H2S safety">
+<label>Certificates (optional)</label><input id="ce" placeholder="e.g. IWCF, H2S">
+<label>Why this company (one sentence, optional)</label><input id="w">
+<div class="acts"><button class="btn" id="mk" type="button">Create letter</button></div></div>
+<div class="panel"><h2>Your letter (edit freely)</h2><textarea id="out" class="letter" placeholder="Press Create letter, then edit the text."></textarea><div class="acts"><button class="btn ghost" id="cp" type="button">Copy text</button><span id="ok" style="color:#86efac;font-size:13px;align-self:center"></span></div></div></div>
+<div class="panel"><h2>Common interview questions</h2><p style="color:#94a3b8;font-size:.9rem">Think of a real example for each answer. Short, true and clear is better than a long answer.</p><div id="qs"></div></div>
+<div class="note">Free tool by OilField University. Never pay anyone to get a job or an interview.</div></div>
+<script>
+var Q=[["About you",[["Tell me about yourself and your field experience.","Give 3 parts: where you worked, what you did on location, and what you want next. Keep it under one minute."],["Why do you want to work in well testing (or wellhead, or slickline)?","Talk about the work itself and what you have learned, not only the salary or rotation."],["Are you ready for rotation, remote locations and long shifts?","Be honest. Say what you have done before and how you manage rest and family time."]]],
+["Safety and well control",[["What do you do if you smell H2S on location?","Name the steps you were trained in: alarm, wind direction, move to the muster point, breathing apparatus if trained, report. Use your own course steps."],["What is a permit to work and when do you need one?","Explain it is the written approval for risky work that lists the hazards and controls, and that you stop if conditions change."],["Describe a time you stopped a job because it was not safe.","Use a real case: what you saw, who you told, what changed. If you have none, explain how you would use stop work authority."],["What is the role of barriers in well control?","Say in your own words that barriers are layers that keep well fluids contained, and that you check them before work."]]],
+["Technical",[["Explain how a test separator works.","Say what goes in, what comes out (oil, gas, water), and what you watch: level, pressure, temperature and rates."],["How do you check a pressure test is valid?","Mention the test pressure, hold time, stable gauge reading, no visible leaks and recording the result."],["What would you record during a flow period?","Wellhead pressure and temperature, choke size, rates, separator conditions, samples and any event, with the time."],["Slickline: what do you check before running in the hole?","Wire condition, tool string, stuffing box, pressure control equipment, depth counter and the job plan."],["Wellhead: how do you find a leak and report it?","Describe visual check, gauge trend, leak test, isolating safely, then clear notes to the supervisor."]]],
+["Teamwork and behaviour",[["How do you deal with a disagreement with a supervisor or a crew member?","Show that you listen, give your reason calmly and follow the safe decision."],["Tell me about a mistake you made and what you did.","Pick a small real mistake, say what you fixed and what you do differently now."],["Where do you see yourself in a few years?","Link it to skills: more certificates, more responsibility, leading a crew."]]],
+["Your questions",[["What questions can I ask the interviewer?","Ask about rotation, training, equipment, safety culture and how the crew is evaluated. Do not start with pay."]]]];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var h="";Q.forEach(function(g){h+='<h3 style="margin-top:14px;color:#fbbf24;font-size:.95rem">'+esc(g[0])+'</h3>';g[1].forEach(function(q){h+='<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'})});$("qs").innerHTML=h;
+$("mk").onclick=function(){var n=$("n").value.trim()||"[Your name]",r=$("r").value.trim()||"[Job title]",c=$("c").value.trim()||"[Company]",e=$("e").value.trim(),s=$("s").value.split(",").map(function(x){return x.trim()}).filter(Boolean),ce=$("ce").value.trim(),w=$("w").value.trim();
+var t="Dear Hiring Manager,\n\nI am writing to apply for the position of "+r+" at "+c+".\n\n";
+t+=(e?"My background: "+e+". ":"")+"I work safely, follow procedures and keep clear records during every job.\n\n";
+if(s.length)t+="My strongest skills are "+(s.length>1?s.slice(0,-1).join(", ")+" and "+s[s.length-1]:s[0])+".";
+if(ce)t+=" I hold the following certificates: "+ce+".";
+t+="\n\n";if(w)t+=w+"\n\n";
+t+="I am ready to work on location and to follow the safety and well control rules of your company. I would be glad to talk with you about how I can help your team.\n\nThank you for your time.\n\nSincerely,\n"+n;$("out").value=t};
+$("cp").onclick=function(){var o=$("out");o.select();try{document.execCommand("copy");$("ok").textContent="Copied"}catch(x){$("ok").textContent="Select the text and copy it"}setTimeout(function(){$("ok").textContent=""},2500)};
+</script></body></html>

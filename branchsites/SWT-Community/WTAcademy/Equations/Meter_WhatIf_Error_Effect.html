@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meter What-If: Effect of Errors on Standard Volume</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../AcademyStyle.css">
+    <style>.conv-field label{display:block;margin-bottom:4px}.conv-field input{max-width:100%;box-sizing:border-box}</style>
+</head>
+<body>
+
+
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">W</div>
+                <span class="logo-text">Well Testing</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link">Home</a>
+                <a href="../../ask.html" class="nav-link" id="askNavLink">Ask Question</a>
+                <a href="../../Learn/learn.html" class="nav-link" >Learn</a>
+                <a href="../../News/News.html" class="nav-link" >Posts</a>
+                <a href="../../profile.html" class="nav-link" id="profileNavLink" style="display: none;">Profile</a>
+                <a href="../../login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
+                <button class="nav-link btn-danger" id="logoutNavBtn" style="display: none;">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+         <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-header">
+            <div class="logo-icon">W</div>
+            <button class="close-btn" id="closeMobileMenu">×</button>
+        </div>
+
+        
+
+        <div class="mobile-menu-content">
+            <a href="../../index.html" class="mobile-menu-item btn-primary">
+                Home
+            </a>
+            <a href="../../ask.html" class="mobile-menu-item" >
+                Ask
+            </a>
+            
+            <a href="../../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">
+                Profile
+            </a>
+            <a href="../../login.html" class="mobile-menu-item" id="mobileLoginLink">
+                Login
+            </a>
+            <button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">
+                Sign Out
+            </button>
+        </div>
+    </div>
+
+
+<main class="container main-content" style="width:95%;">
+<header class="hero1-card"><div class="badge">Field Calculator</div><h1>Meter What-If: Effect of Errors on Standard Volume</h1></header>
+<section class="section" style="background:#152238;border:1px solid #3498db;margin-top:20px;border-radius:12px;padding:16px;">
+<p style="color:var(--muted);margin-bottom:16px;">Shows how an error in K-factor, meter factor, temperature or BS&W changes the net standard volume.</p>
+<div class="converter-grid"><div class="conv-field"><label>Oil gravity (API at 60F)</label><input type="number" id="i-api" value="35" step="0.1" inputmode="decimal"></div><div class="conv-field"><label>Flowing temperature (F)</label><input type="number" id="i-T" value="100" step="0.1" inputmode="decimal"></div><div class="conv-field"><label>BS&W (% by volume)</label><input type="number" id="i-bsw" value="1" step="0.1" inputmode="decimal"></div><div class="conv-field"><label>K-factor error (%)</label><input type="number" id="i-ek" value="0.5" step="0.1" inputmode="decimal"></div><div class="conv-field"><label>Meter factor error (%)</label><input type="number" id="i-em" value="0.3" step="0.1" inputmode="decimal"></div><div class="conv-field"><label>Temperature error (F)</label><input type="number" id="i-et" value="2" step="0.1" inputmode="decimal"></div><div class="conv-field"><label>BS&W error (points)</label><input type="number" id="i-eb" value="0.5" step="0.1" inputmode="decimal"></div></div>
+<h3 style="color:#3498db;margin:20px 0 10px;">Results</h3>
+<div class="converter-grid"><div class="conv-field"><label>Effect of K-factor error (%)</label><input type="text" id="o-xk" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Effect of meter factor error (%)</label><input type="text" id="o-xm" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Effect of temperature error (%)</label><input type="text" id="o-xt" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Effect of BS&W error (%)</label><input type="text" id="o-xb" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>All errors together (%)</label><input type="text" id="o-xs" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div></div>
+</section>
+<section class="section" style="background:#152238;border:1px solid #3498db;margin-top:20px;border-radius:12px;padding:16px;">
+<h2 style="color:#3498db;margin-top:0;">Formulas</h2>
+<pre style="color:#fff;background:#0d1624;padding:12px;border-radius:8px;white-space:pre-wrap;border:1px dashed #3498db;">Volume is proportional to 1 / K, to MF, to CTL and to (1 - BS&W).
+Effect (%) = 100 x (Volume with error / Volume without error - 1)</pre>
+<h3 style="color:#3498db;">Assumptions</h3>
+<ul style="color:#a0aec0;line-height:1.6;"><li>A positive K-factor error lowers the volume because volume = pulses / K.</li><li>Temperature effect uses the same CTL estimate as the Turbine / PD page.</li><li>Each effect is shown alone, and the last line shows them all together.</li></ul>
+<p style="color:#f1c40f;font-size:.9em;border-top:1px solid #2c3e50;padding-top:10px;">Training use only. This calculator is for learning and quick checks. It is not an approved procedure and does not replace your company program, your approved kill sheet, or a qualified engineer.</p>
+</section></main>
+<footer class="footer"><div class="container"><p>&copy; 2026 Well Testing Community. All rights reserved.</p></div></footer>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="../../js/auth.js"></script>
+<script>
+const FIELDS=["api", "T", "bsw", "ek", "em", "et", "eb"];const OUTS=[["xk", 3], ["xm", 3], ["xt", 3], ["xb", 3], ["xs", 3]];
+function calc(v){
+const rho60=api=>141.5/(131.5+api)*999.016;
+const ctlF=(api,T)=>{const r=rho60(api),a=341.0957/(r*r),d=T-60;return Math.exp(-a*d*(1+0.8*a*d));};
+const xk=100*(1/(1+v.ek/100)-1);const xm=v.em;const xt=100*(ctlF(v.api,v.T+v.et)/ctlF(v.api,v.T)-1);const xb=100*((1-(v.bsw+v.eb)/100)/(1-v.bsw/100)-1);const xs=100*((1/(1+v.ek/100))*(1+v.em/100)*(ctlF(v.api,v.T+v.et)/ctlF(v.api,v.T))*((1-(v.bsw+v.eb)/100)/(1-v.bsw/100))-1);return {xk,xm,xt,xb,xs};}
+function run(){const v={};FIELDS.forEach(k=>{v[k]=parseFloat(document.getElementById('i-'+k).value);});
+ if(FIELDS.some(k=>!isFinite(v[k]))){OUTS.forEach(o=>{document.getElementById('o-'+o[0]).value='';});return;}
+ const r=calc(v);OUTS.forEach(o=>{const x=r[o[0]];document.getElementById('o-'+o[0]).value=(typeof x==='number')?(isFinite(x)?x.toFixed(o[1]):''):x;});}
+document.querySelectorAll('input[id^=i-]').forEach(e=>e.addEventListener('input',run));
+const ob=document.getElementById('mobileMenuBtn'),cb=document.getElementById('closeMobileMenu'),ov=document.getElementById('mobileMenuOverlay');
+if(ob&&cb&&ov){ob.addEventListener('click',()=>ov.classList.add('active'));cb.addEventListener('click',()=>ov.classList.remove('active'));}
+try{firebase.auth().onAuthStateChanged(u=>{const g=id=>document.getElementById(id);if(u){g('loginNavLink').style.display='none';g('logoutNavBtn').style.display='inline-block';g('profileNavLink').style.display='inline-block';}});
+const lo=document.getElementById('logoutNavBtn');if(lo)lo.addEventListener('click',async()=>{await firebase.auth().signOut();window.location.href='../../login.html';});}catch(e){}
+run();
+</script>
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

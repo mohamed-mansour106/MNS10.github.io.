@@ -28,16 +28,19 @@
     },
 
     fmtHM(min) {
-      const t = Math.max(0, Math.floor(Number(min) || 0));
-      const h = Math.floor(t / 60), m = t % 60;
-      return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+      const t = Math.max(0, Math.round((Number(min) || 0) * 60));
+      const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+      const p = (n) => (n < 10 ? "0" : "") + n;
+      return p(h) + ":" + p(m) + ":" + p(s);
     },
 
     parseHM(v, fallback = 0) {
-      const s = String(v == null ? "" : v).trim();
-      const mt = /^(\d+):([0-5]?\d)$/.exec(s);
+      const str = String(v == null ? "" : v).trim();
+      let mt = /^(\d+):([0-5]?\d):([0-5]?\d(?:\.\d+)?)$/.exec(str);
+      if (mt) return Number(mt[1]) * 60 + Number(mt[2]) + Number(mt[3]) / 60;
+      mt = /^(\d+):([0-5]?\d)$/.exec(str);
       if (mt) return Number(mt[1]) * 60 + Number(mt[2]);
-      return Utils.num(s, fallback);
+      return Utils.num(str, fallback);
     },
 
     optNum(v) {

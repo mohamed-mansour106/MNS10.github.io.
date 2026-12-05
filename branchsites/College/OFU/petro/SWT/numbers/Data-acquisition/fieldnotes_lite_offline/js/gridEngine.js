@@ -1,6 +1,9 @@
 (function () {
   "use strict";
 
+  // Display decimals per column (stored values keep full precision).
+  const DISPLAY_DECIMALS = { choke_size: 0, wellhead_pressure_psia: 1, pressure_psia: 1, wellhead_temp_f: 0, temperature_f: 0 };
+
   class GridEngine {
     constructor(container, pager, columnPanel, filterInput) {
       this.container = container;
@@ -135,7 +138,7 @@
         const tr = document.createElement("tr");
         cols.forEach((c) => {
           const td = document.createElement("td");
-          td.textContent = c.key === "time_min" ? AppUtils.fmtHM(row[c.key]) : (c.key === "choke_size" ? String(Math.round(AppUtils.num(row[c.key], 0))) : String(AppUtils.round(AppUtils.num(row[c.key], 0), 5)));
+          td.textContent = c.key === "time_min" ? AppUtils.fmtHM(row[c.key]) : (DISPLAY_DECIMALS[c.key] != null ? AppUtils.num(row[c.key], 0).toFixed(DISPLAY_DECIMALS[c.key]) : String(AppUtils.round(AppUtils.num(row[c.key], 0), 5)));
           if (this.validator && !this.validator(row, c.key)) td.classList.add("invalid-cell");
           if (c.editable) td.addEventListener("dblclick", () => this.editCell(td, c.key, rows[start + localIndex]));
           tr.appendChild(td);
@@ -168,8 +171,10 @@
       const isT = key === "time_min";
       input.type = isT ? "text" : "number";
       if (isT) input.placeholder = "hh:mm:ss";
-      input.value = isT ? AppUtils.fmtHM(row[key]) : (key === "choke_size" ? String(Math.round(Number(row[key]))) : String(row[key]));
+      input.value = isT ? AppUtils.fmtHM(row[key]) : (DISPLAY_DECIMALS[key] != null ? Number(row[key]).toFixed(DISPLAY_DECIMALS[key]) : String(row[key]));
       if (key === "choke_size") { input.step = "1"; input.min = "1"; }
+      if (key === "wellhead_pressure_psia") input.step = "0.1";
+      if (key === "wellhead_temp_f") input.step = "1";
       input.className = "cell-edit";
       td.innerHTML = "";
       td.appendChild(input);

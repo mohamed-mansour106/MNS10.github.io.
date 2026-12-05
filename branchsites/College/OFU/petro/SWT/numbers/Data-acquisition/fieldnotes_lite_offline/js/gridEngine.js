@@ -118,7 +118,7 @@
       const hr = document.createElement("tr");
       cols.forEach((c) => {
         const th = document.createElement("th");
-        th.textContent = c.label + (this.sortKey === c.key ? (this.sortDir === "asc" ? " ?" : " ?") : "");
+        th.textContent = (c.key === "time_min" ? "Time (hh:mm)" : c.label) + (this.sortKey === c.key ? (this.sortDir === "asc" ? " ?" : " ?") : "");
         th.addEventListener("click", () => {
           if (this.sortKey === c.key) this.sortDir = this.sortDir === "asc" ? "desc" : "asc";
           else { this.sortKey = c.key; this.sortDir = "asc"; }
@@ -134,7 +134,7 @@
         const tr = document.createElement("tr");
         cols.forEach((c) => {
           const td = document.createElement("td");
-          td.textContent = String(AppUtils.round(AppUtils.num(row[c.key], 0), 5));
+          td.textContent = c.key === "time_min" ? AppUtils.fmtHM(row[c.key]) : String(AppUtils.round(AppUtils.num(row[c.key], 0), 5));
           if (this.validator && !this.validator(row, c.key)) td.classList.add("invalid-cell");
           if (c.editable) td.addEventListener("dblclick", () => this.editCell(td, c.key, rows[start + localIndex]));
           tr.appendChild(td);
@@ -164,15 +164,17 @@
 
     editCell(td, key, row) {
       const input = document.createElement("input");
-      input.type = "number";
-      input.value = String(row[key]);
+      const isT = key === "time_min";
+      input.type = isT ? "text" : "number";
+      if (isT) input.placeholder = "hh:mm";
+      input.value = isT ? AppUtils.fmtHM(row[key]) : String(row[key]);
       input.className = "cell-edit";
       td.innerHTML = "";
       td.appendChild(input);
       input.focus();
 
       const commit = () => {
-        const v = AppUtils.num(input.value, NaN);
+        const v = isT ? AppUtils.parseHM(input.value, NaN) : AppUtils.num(input.value, NaN);
         if (!Number.isFinite(v)) {
           if (this.onError) this.onError(`Invalid input for ${key}.`);
           this.render();

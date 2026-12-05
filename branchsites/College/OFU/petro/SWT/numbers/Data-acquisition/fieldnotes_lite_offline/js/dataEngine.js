@@ -7,7 +7,7 @@
         { key: "choke_size", label: "Choke Size (/64\")", min: 8, max: 64 },
         { key: "wellhead_pressure_psia", label: "Wellhead Pressure (psia)", min: 500, max: 5000 },
         { key: "wellhead_temp_f", label: "Wellhead Temperature (F)", min: 40, max: 260 },
-        { key: "sepline_pressure", label: "Sepline Pressure", min: 50, max: 2000 },
+        { key: "sepline_pressure", label: "Sealine Pressure", min: 50, max: 2000 },
         { key: "separator_pressure", label: "Separator Pressure", min: 20, max: 1500 },
         { key: "separator_temperature", label: "Separator Temperature", min: 40, max: 200 },
         { key: "differential_pressure_dp", label: "Differential Pressure (DP)", min: 0.1, max: 800 },

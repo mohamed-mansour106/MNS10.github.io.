@@ -4,7 +4,7 @@
   class DataEngine {
     constructor() {
       this.fieldDefs = [
-        { key: "choke_size", label: "Choke Size", min: 8, max: 64 },
+        { key: "choke_size", label: "Choke Size (/64\")", min: 8, max: 64 },
         { key: "wellhead_pressure_psia", label: "Wellhead Pressure (psia)", min: 500, max: 5000 },
         { key: "wellhead_temp_f", label: "Wellhead Temperature (F)", min: 40, max: 260 },
         { key: "sepline_pressure", label: "Sepline Pressure", min: 50, max: 2000 },
@@ -65,7 +65,7 @@
 
       const g = (k) => this.generateField(config.simulationProfiles[k], idx);
 
-      const choke = Math.max(1e-6, g("choke_size"));
+      const choke = Math.max(1, Math.round(g("choke_size"))); // whole 64ths of an inch
       const orifice = Math.max(0.1, g("orifice_plate_size"));
 
       let oil = Math.max(0.1, g("oil_rate_bopd"));
@@ -102,7 +102,7 @@
 
       const point = {
         time_min: AppUtils.round(tMin, 5),
-        choke_size: AppUtils.round(choke, 5),
+        choke_size: choke,
         wellhead_pressure_psia: AppUtils.round(declineP, 5),
         wellhead_temp_f: AppUtils.round(wellheadTemp, 5),
         sepline_pressure: AppUtils.round(seplineP, 5),
@@ -183,6 +183,7 @@
       for (let i = 0; i < rows.length; i++) {
         const r = rows[i];
         r.pressure_psia = r.wellhead_pressure_psia;
+        if (Number.isFinite(Number(r.choke_size))) r.choke_size = Math.max(1, Math.round(Number(r.choke_size)));
         r.gas_rate_mscfd = AppUtils.num(r.gas_rate_mscfd, 0);
         r.water_rate_bopd = AppUtils.num(r.water_rate, 0);
       }

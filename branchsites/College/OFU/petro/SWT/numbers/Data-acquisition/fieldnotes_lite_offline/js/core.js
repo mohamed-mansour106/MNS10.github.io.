@@ -638,9 +638,9 @@
     }
 
     manualInput() {
-      const text = prompt("Enter: time_min,pressure,oil,gas,water,temp", "0,3200,520,160,200,166");
+      const text = prompt("Enter: time (hh:mm),pressure,oil,gas,water,temp", "00:00,3200,520,160,200,166");
       if (!text) return;
-      const p = text.split(",").map((x) => AppUtils.num(x.trim(), NaN));
+      const p = text.split(",").map((x, i) => (i === 0 ? AppUtils.parseHM(x.trim(), NaN) : AppUtils.num(x.trim(), NaN)));
       if (p.length < 6 || p.some((x) => !Number.isFinite(x))) throw new Error("Invalid manual input format.");
       const row = {
         time_min: p[0],
@@ -809,7 +809,7 @@
         const p = AppUtils.num(c[idx.pressure_psia], 0);
         const tF = AppUtils.num(c[idx.temperature_f], 0);
         out.push({
-          time_min: AppUtils.num(c[idx.time_min], i - 1),
+          time_min: AppUtils.parseHM(c[idx.time_min], i - 1),
           pressure_psia: p,
           wellhead_pressure_psia: p,
           oil_rate_bopd: AppUtils.num(c[idx.oil_rate_bopd], 0),

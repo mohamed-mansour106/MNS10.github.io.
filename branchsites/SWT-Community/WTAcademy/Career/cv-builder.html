@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Oilfield CV Builder | OilField University</title><meta name="description" content="Build a clean, ATS-friendly CV for well testing, wellhead and slickline roles. Runs in your browser. Nothing is stored.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0b1220;color:#e2e8f0;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;color:#fbbf24;font-size:20px}.back{color:#94a3b8;font-size:14px;text-decoration:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs a{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid #26385c;background:#111b30;color:#94a3b8;text-decoration:none}.tabs a.on{background:#fbbf24;color:#0b1220;border-color:#fbbf24;font-weight:700}
+.hero{background:linear-gradient(135deg,#13203a,#1b2a4a);border:1px solid #22314f;border-radius:16px;padding:20px;margin:8px 0 16px}
+.hero h1{font-size:1.5rem;color:#fff}.hero p{color:#94a3b8;margin-top:6px;font-size:.95rem}
+.priv{display:inline-block;margin-top:10px;font-size:12px;background:#0f1a30;border:1px solid #2a3b5e;color:#86efac;padding:3px 10px;border-radius:99px}
+.panel{background:#111b30;border:1px solid #22314f;border-radius:14px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:1.05rem;color:#fff;margin-bottom:10px}
+label{display:block;font-size:12px;color:#94a3b8;margin:8px 0 3px}
+input,select,textarea{width:100%;background:#0b1220;border:1px solid #26385c;color:#e2e8f0;padding:10px 12px;border-radius:10px;font-size:15px;font-family:inherit}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-block;background:#fbbf24;color:#0b1220;font-weight:700;border:0;cursor:pointer;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:.92rem}
+.btn.ghost{background:#0b1220;color:#fbbf24;border:1px solid #fbbf24}
+.btn.sm{padding:5px 10px;font-size:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{color:#64748b;font-size:12px;margin-top:16px;text-align:center;padding-bottom:20px}
+.chip{font-size:12px;padding:4px 10px;border-radius:99px;display:inline-block;margin:3px 3px 0 0}
+.ok{background:#14532d;color:#86efac}.miss{background:#7f1d1d;color:#fecaca}
+@media(max-width:700px){.row{grid-template-columns:1fr}.hero h1{font-size:1.25rem}}
+.pv{background:#fff;color:#111;border-radius:6px;padding:24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.4;min-height:300px;overflow-wrap:anywhere}
+.pv h1{font-size:22px;color:#111;margin:0}.pv .ttl{font-size:14px;margin-top:2px}.pv .ct{font-size:12px;margin-top:4px;color:#333}
+.pv h3{font-size:13px;text-transform:uppercase;border-bottom:1px solid #111;margin:14px 0 5px;padding-bottom:2px;color:#111;letter-spacing:.5px}
+.pv p{margin:3px 0}.pv ul{margin:3px 0 3px 18px}.pv .eh{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.pv.compact{font-size:12px;padding:18px}.pv.compact h3{margin:9px 0 3px}.pv.compact h1{font-size:19px}
+.pv.classic h3{text-align:left}
+.exp{border:1px dashed #26385c;border-radius:10px;padding:10px;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ph{max-height:260px;overflow:auto;border:1px solid #22314f;border-radius:10px;padding:6px}
+.ph div{display:flex;gap:8px;align-items:flex-start;padding:6px;border-bottom:1px solid #1a2744;font-size:13px}.ph div:last-child{border:0}.ph span{flex:1}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+@media print{body{background:#fff}.noprint{display:none!important}.wrap{padding:0;max-width:none}.pv{border-radius:0;padding:0;min-height:0}.cols{display:block}.panel.pvp{border:0;padding:0;background:#fff}@page{margin:14mm}}
+</style></head><body><div class="wrap">
+<div class="noprint">
+<nav><span class="logo">OFU</span><a class="back" href="../../../College/OFU.html">&larr; Back to OFU</a></nav>
+<div class="tabs"><a href="cv-builder.html" class="on">CV Builder</a><a href="cv-check.html">CV Check</a><a href="job-ready.html">Job-ready pack</a><a href="../Jobs/jobs.html">Jobs</a></div>
+<div class="hero"><h1>Oilfield CV Builder</h1><p>Fill the steps, edit the ready-made phrases, and save a plain, ATS-friendly PDF for well testing, wellhead and slickline jobs.</p><span class="priv">Runs in your browser. Nothing is saved or uploaded.</span></div></div>
+<div class="cols">
+<div class="noprint">
+<div class="panel"><h2>1. Template</h2><select id="tpl"><option value="classic">Classic (roomy, one column)</option><option value="compact">Compact (fits more on one page)</option></select></div>
+<div class="panel"><h2>2. Your details</h2>
+<label>Full name</label><input id="name"><div class="row"><div><label>Target job title</label><input id="title" placeholder="e.g. Well Testing Operator"></div><div><label>Location</label><input id="loc"></div></div>
+<div class="row"><div><label>Email</label><input id="email" type="email"></div><div><label>Phone</label><input id="phone"></div></div>
+<label>LinkedIn or portfolio link (optional)</label><input id="link"></div>
+<div class="panel"><h2>3. Summary</h2><textarea id="sum" placeholder="2 to 3 lines about your experience and the role you want."></textarea></div>
+<div class="panel"><h2>4. Skills</h2><label>Separate with commas</label><textarea id="skills" placeholder="e.g. Well testing, Separator operation, Wellhead maintenance, H2S awareness"></textarea></div>
+<div class="panel"><h2>5. Experience</h2><div id="exps"></div><div class="acts"><button class="btn ghost sm" id="addExp" type="button">+ Add job</button></div>
+<h2 style="margin-top:14px">Ready-made phrases</h2><label>Role</label><select id="role"><option value="wt">Well testing</option><option value="wh">Wellhead</option><option value="sl">Slickline</option></select>
+<label>Add into</label><select id="target"></select><div class="ph" id="phrases" style="margin-top:8px"></div>
+<p style="font-size:12px;color:#94a3b8;margin-top:6px">Phrases are starting points. Edit them so they match what you really did and add your own facts such as numbers or equipment names. Only claim what is true.</p></div>
+<div class="panel"><h2>6. Certificates and training</h2><label>One per line</label><textarea id="certs" placeholder="e.g. IWCF Well Control, 2024&#10;H2S Awareness, 2025"></textarea></div>
+<div class="panel"><h2>7. Education</h2><label>One per line</label><textarea id="edu" placeholder="e.g. BSc Petroleum Engineering, University name, 2021"></textarea></div>
+<div class="panel"><h2>8. Languages (optional)</h2><input id="langs" placeholder="e.g. Arabic (native), English (fluent)"></div>
+</div>
+<div><div class="panel pvp"><div class="noprint"><h2>Preview</h2></div><div id="pv" class="pv classic"></div>
+<div class="acts noprint"><button class="btn" id="pdf" type="button">Download PDF</button></div>
+<p class="noprint" style="font-size:12px;color:#94a3b8;margin-top:8px">Tip: in the print window choose "Save as PDF" and turn off headers and footers. The result is real text, so job systems can read it.</p></div></div>
+</div>
+<div class="note noprint">Free tool by OilField University. Your data stays in this page and is gone when you close it.</div>
+</div>
+<script>
+var P={wt:["Operated surface well testing equipment, including separator, choke manifold and heater, following the program and safety procedures.","Recorded wellhead pressure, temperature and flow rates at set intervals and kept clear test logs.","Measured oil, gas and water rates and took samples as requested by the client representative.","Rigged up and rigged down test equipment and carried out pressure tests before start of flowing.","Followed H2S and HSE rules, took part in toolbox talks and reported hazards and near misses.","Worked with the company man, the crew and the control room to keep the test safe and on schedule.","Prepared the end of test report with the data and the main events.","Supported flowback and clean-up operations after the well was completed."],
+wh:["Installed, inspected and maintained wellhead and Christmas tree equipment according to procedure.","Carried out function and pressure tests on valves, gauges and flanges and recorded the results.","Checked ring gaskets, bolts and torque during assembly and handover.","Used the correct tools and lifting methods and followed permit to work rules.","Found leaks and faults early and reported them to the supervisor with clear notes.","Kept spare parts, tools and certificates organised for each job.","Worked safely around live wells, following HSE and well control rules.","Helped the team with rig up, rig down and equipment handover."],
+sl:["Ran slickline tool strings in the well for tasks such as gauge cutting, drifting and tagging.","Set and pulled plugs, valves and other downhole equipment with the right tools.","Operated the slickline unit and kept the wire, stuffing box and BOP in good condition.","Recorded depths, weights and events during each run in the job log.","Prepared the pressure control equipment and carried out pressure tests before the job.","Helped solve stuck tool and wire problems calmly and in line with the job plan.","Followed well control, H2S and HSE rules and joined the pre-job safety meeting.","Looked after tools and kept an up to date record of maintenance."]};
+var exps=[{role:"",co:"",loc:"",from:"",to:"",b:""}];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lines(s){return String(s||"").split(/\n/).map(function(x){return x.trim()}).filter(Boolean)}
+function renderExps(){var h="";exps.forEach(function(e,i){h+='<div class="exp"><div class="row"><div><label>Job title</label><input data-i="'+i+'" data-k="role" value="'+esc(e.role)+'"></div><div><label>Company</label><input data-i="'+i+'" data-k="co" value="'+esc(e.co)+'"></div></div><div class="row"><div><label>Location</label><input data-i="'+i+'" data-k="loc" value="'+esc(e.loc)+'"></div><div class="row"><div><label>From</label><input data-i="'+i+'" data-k="from" value="'+esc(e.from)+'" placeholder="Jan 2022"></div><div><label>To</label><input data-i="'+i+'" data-k="to" value="'+esc(e.to)+'" placeholder="Present"></div></div></div><label>Bullets (one per line)</label><textarea id="b'+i+'" data-i="'+i+'" data-k="b">'+esc(e.b)+'</textarea>'+(exps.length>1?'<div class="acts"><button class="btn ghost sm" type="button" data-del="'+i+'">Remove this job</button></div>':'')+'</div>'});
+$("exps").innerHTML=h;var t="";exps.forEach(function(e,i){t+='<option value="'+i+'">Job '+(i+1)+(e.role?': '+esc(e.role):'')+'</option>'});var cur=$("target").value;$("target").innerHTML=t;if(cur&&cur<exps.length)$("target").value=cur;bind()}
+function bind(){document.querySelectorAll("[data-k]").forEach(function(el){el.oninput=function(){exps[+el.dataset.i][el.dataset.k]=el.value;draw()}});document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){exps.splice(+b.dataset.del,1);renderExps();draw()}})}
+function phr(){var l=P[$("role").value],h="";l.forEach(function(t,i){h+='<div><span>'+esc(t)+'</span><button class="btn sm" type="button" data-p="'+i+'">Add</button></div>'});$("phrases").innerHTML=h;document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){var i=+$("target").value||0,t=P[$("role").value][+b.dataset.p];exps[i].b=(exps[i].b?exps[i].b+"\n":"")+t;$("b"+i).value=exps[i].b;draw()}})}
+function draw(){var ct=[$("loc").value,$("email").value,$("phone").value,$("link").value].map(function(x){return x.trim()}).filter(Boolean).map(esc).join(" | ");
+var h='<h1>'+esc($("name").value||"Your Name")+'</h1>';if($("title").value)h+='<div class="ttl">'+esc($("title").value)+'</div>';if(ct)h+='<div class="ct">'+ct+'</div>';
+if($("sum").value.trim())h+='<h3>Summary</h3><p>'+esc($("sum").value.trim()).replace(/\n/g,"<br>")+'</p>';
+var sk=$("skills").value.split(/,|\n/).map(function(x){return x.trim()}).filter(Boolean);if(sk.length)h+='<h3>Skills</h3><p>'+sk.map(esc).join(", ")+'</p>';
+var eh="";exps.forEach(function(e){if(!(e.role||e.co||e.b))return;var d=[e.from,e.to].filter(Boolean).join(" - ");eh+='<div class="eh"><span>'+esc(e.role)+(e.co?', '+esc(e.co):'')+(e.loc?', '+esc(e.loc):'')+'</span><span>'+esc(d)+'</span></div>';var b=lines(e.b);if(b.length)eh+='<ul>'+b.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>'});if(eh)h+='<h3>Experience</h3>'+eh;
+var c=lines($("certs").value);if(c.length)h+='<h3>Certificates and training</h3><ul>'+c.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>';
+var ed=lines($("edu").value);if(ed.length)h+='<h3>Education</h3><ul>'+ed.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>';
+if($("langs").value.trim())h+='<h3>Languages</h3><p>'+esc($("langs").value.trim())+'</p>';
+$("pv").innerHTML=h;$("pv").className="pv "+$("tpl").value}
+["tpl","name","title","loc","email","phone","link","sum","skills","certs","edu","langs"].forEach(function(i){$(i).oninput=draw;$(i).onchange=draw});
+$("role").onchange=phr;$("addExp").onclick=function(){exps.push({role:"",co:"",loc:"",from:"",to:"",b:""});renderExps();draw()};
+$("pdf").onclick=function(){var n=($("name").value||"CV").trim().replace(/[^\w ]+/g,"");var o=document.title;document.title=n+" CV";window.print();document.title=o};
+renderExps();phr();draw();
+</script></body></html>

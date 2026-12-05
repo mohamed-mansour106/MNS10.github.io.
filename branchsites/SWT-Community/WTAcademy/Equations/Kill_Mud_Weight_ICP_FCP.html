@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kill Mud Weight, ICP and FCP Calculator</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../AcademyStyle.css">
+    <style>.conv-field label{display:block;margin-bottom:4px}.conv-field input{max-width:100%;box-sizing:border-box}</style>
+</head>
+<body>
+
+
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">W</div>
+                <span class="logo-text">Well Testing</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link">Home</a>
+                <a href="../../ask.html" class="nav-link" id="askNavLink">Ask Question</a>
+                <a href="../../Learn/learn.html" class="nav-link" >Learn</a>
+                <a href="../../News/News.html" class="nav-link" >Posts</a>
+                <a href="../../profile.html" class="nav-link" id="profileNavLink" style="display: none;">Profile</a>
+                <a href="../../login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
+                <button class="nav-link btn-danger" id="logoutNavBtn" style="display: none;">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+         <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-header">
+            <div class="logo-icon">W</div>
+            <button class="close-btn" id="closeMobileMenu">×</button>
+        </div>
+
+        
+
+        <div class="mobile-menu-content">
+            <a href="../../index.html" class="mobile-menu-item btn-primary">
+                Home
+            </a>
+            <a href="../../ask.html" class="mobile-menu-item" >
+                Ask
+            </a>
+            
+            <a href="../../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">
+                Profile
+            </a>
+            <a href="../../login.html" class="mobile-menu-item" id="mobileLoginLink">
+                Login
+            </a>
+            <button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">
+                Sign Out
+            </button>
+        </div>
+    </div>
+
+
+<main class="container main-content" style="width:95%;">
+<header class="hero1-card"><div class="badge">Field Calculator</div><h1>Kill Mud Weight, ICP and FCP Calculator</h1></header>
+<section class="section" style="background:#152238;border:1px solid #3498db;margin-top:20px;border-radius:12px;padding:16px;">
+<p style="color:var(--muted);margin-bottom:16px;">Wait-and-weight kill sheet numbers from shut-in pressure and slow circulating rate pressure (US field units).</p>
+<div class="converter-grid"><div class="conv-field"><label>Current mud weight, OMW (ppg)</label><input type="number" id="i-omw" value="10" step="0.1" inputmode="decimal"></div><div class="conv-field"><label>SIDPP (psi)</label><input type="number" id="i-sidpp" value="500" step="1" inputmode="decimal"></div><div class="conv-field"><label>True vertical depth, TVD (ft)</label><input type="number" id="i-tvd" value="10000" step="1" inputmode="decimal"></div><div class="conv-field"><label>Slow circulating rate pressure, SCR (psi)</label><input type="number" id="i-scr" value="800" step="1" inputmode="decimal"></div><div class="conv-field"><label>Round KMW up to next 0.1 ppg (1 = yes, 0 = no)</label><input type="number" id="i-rnd" value="1" step="1" inputmode="decimal"></div></div>
+<h3 style="color:#3498db;margin:20px 0 10px;">Results</h3>
+<div class="converter-grid"><div class="conv-field"><label>Kill mud weight, KMW (ppg)</label><input type="text" id="o-kmwr" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>KMW before rounding (ppg)</label><input type="text" id="o-kmw_exact" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Initial circulating pressure, ICP (psi)</label><input type="text" id="o-icp" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Final circulating pressure, FCP (psi)</label><input type="text" id="o-fcp" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Mud weight increase (ppg)</label><input type="text" id="o-inc" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div></div>
+</section>
+<section class="section" style="background:#152238;border:1px solid #3498db;margin-top:20px;border-radius:12px;padding:16px;">
+<h2 style="color:#3498db;margin-top:0;">Formulas</h2>
+<pre style="color:#fff;background:#0d1624;padding:12px;border-radius:8px;white-space:pre-wrap;border:1px dashed #3498db;">KMW = OMW + SIDPP / (0.052 x TVD)
+ICP = SCR + SIDPP
+FCP = SCR x KMW / OMW</pre>
+<h3 style="color:#3498db;">Assumptions</h3>
+<ul style="color:#a0aec0;line-height:1.6;"><li>Vertical well or TVD used throughout; SIDPP is read after the pressures stabilise.</li><li>SCR is the pressure recorded at the slow rate before the kick.</li><li>Rounding up gives a small safety margin; FCP uses the rounded KMW.</li></ul>
+<p style="color:#f1c40f;font-size:.9em;border-top:1px solid #2c3e50;padding-top:10px;">Training use only. This calculator is for learning and quick checks. It is not an approved procedure and does not replace your company program, your approved kill sheet, or a qualified engineer.</p>
+</section></main>
+<footer class="footer"><div class="container"><p>&copy; 2026 Well Testing Community. All rights reserved.</p></div></footer>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="../../js/auth.js"></script>
+<script>
+const FIELDS=["omw", "sidpp", "tvd", "scr", "rnd"];const OUTS=[["kmwr", 2], ["kmw_exact", 3], ["icp", 0], ["fcp", 0], ["inc", 2]];
+function calc(v){const ex=v.omw+v.sidpp/(0.052*v.tvd);const k=v.rnd==1?Math.ceil(ex*10-1e-9)/10:ex;return {kmwr:k,kmw_exact:ex,icp:v.scr+v.sidpp,fcp:v.scr*k/v.omw,inc:k-v.omw};}
+function run(){const v={};FIELDS.forEach(k=>{v[k]=parseFloat(document.getElementById('i-'+k).value);});
+ if(FIELDS.some(k=>!isFinite(v[k]))){OUTS.forEach(o=>{document.getElementById('o-'+o[0]).value='';});return;}
+ const r=calc(v);OUTS.forEach(o=>{const x=r[o[0]];document.getElementById('o-'+o[0]).value=(typeof x==='number')?(isFinite(x)?x.toFixed(o[1]):''):x;});}
+document.querySelectorAll('input[id^=i-]').forEach(e=>e.addEventListener('input',run));
+const ob=document.getElementById('mobileMenuBtn'),cb=document.getElementById('closeMobileMenu'),ov=document.getElementById('mobileMenuOverlay');
+if(ob&&cb&&ov){ob.addEventListener('click',()=>ov.classList.add('active'));cb.addEventListener('click',()=>ov.classList.remove('active'));}
+try{firebase.auth().onAuthStateChanged(u=>{const g=id=>document.getElementById(id);if(u){g('loginNavLink').style.display='none';g('logoutNavBtn').style.display='inline-block';g('profileNavLink').style.display='inline-block';}});
+const lo=document.getElementById('logoutNavBtn');if(lo)lo.addEventListener('click',async()=>{await firebase.auth().signOut();window.location.href='../../login.html';});}catch(e){}
+run();
+</script>
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

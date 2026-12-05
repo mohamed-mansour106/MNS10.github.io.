@@ -867,7 +867,9 @@
         "time_min", "choke_size", "pressure_psia", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f",
         "water_cut", "gor", "delta_p", "pi", "cum_oil_bbl", "cum_gas_mscf", "cum_water_bbl"
       ];
-      AppUtils.downloadText("filtered_export.csv", AppUtils.toCSV(filtered, cols), "text/csv");
+      const dec = { pressure_psia: 1, temperature_f: 0 };
+      const shown = filtered.map((r) => { const o = Object.assign({}, r); Object.keys(dec).forEach((k) => { if (Number.isFinite(Number(o[k]))) o[k] = Number(o[k]).toFixed(dec[k]); }); return o; });
+      AppUtils.downloadText("filtered_export.csv", AppUtils.toCSV(shown, cols), "text/csv");
       this.log(`Exported CSV rows: ${filtered.length}`);
     }
 

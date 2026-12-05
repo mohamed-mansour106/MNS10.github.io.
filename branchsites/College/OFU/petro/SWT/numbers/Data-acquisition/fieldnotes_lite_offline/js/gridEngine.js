@@ -49,6 +49,7 @@
     }
 
     formatLabel(k) {
+      if (k === "choke_size") return "Choke Size (/64\")";
       return k.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
     }
 
@@ -134,7 +135,7 @@
         const tr = document.createElement("tr");
         cols.forEach((c) => {
           const td = document.createElement("td");
-          td.textContent = c.key === "time_min" ? AppUtils.fmtHM(row[c.key]) : String(AppUtils.round(AppUtils.num(row[c.key], 0), 5));
+          td.textContent = c.key === "time_min" ? AppUtils.fmtHM(row[c.key]) : (c.key === "choke_size" ? String(Math.round(AppUtils.num(row[c.key], 0))) : String(AppUtils.round(AppUtils.num(row[c.key], 0), 5)));
           if (this.validator && !this.validator(row, c.key)) td.classList.add("invalid-cell");
           if (c.editable) td.addEventListener("dblclick", () => this.editCell(td, c.key, rows[start + localIndex]));
           tr.appendChild(td);
@@ -167,14 +168,16 @@
       const isT = key === "time_min";
       input.type = isT ? "text" : "number";
       if (isT) input.placeholder = "hh:mm:ss";
-      input.value = isT ? AppUtils.fmtHM(row[key]) : String(row[key]);
+      input.value = isT ? AppUtils.fmtHM(row[key]) : (key === "choke_size" ? String(Math.round(Number(row[key]))) : String(row[key]));
+      if (key === "choke_size") { input.step = "1"; input.min = "1"; }
       input.className = "cell-edit";
       td.innerHTML = "";
       td.appendChild(input);
       input.focus();
 
       const commit = () => {
-        const v = isT ? AppUtils.parseHM(input.value, NaN) : AppUtils.num(input.value, NaN);
+        let v = isT ? AppUtils.parseHM(input.value, NaN) : AppUtils.num(input.value, NaN);
+        if (key === "choke_size" && Number.isFinite(v)) v = Math.round(v);
         if (!Number.isFinite(v)) {
           if (this.onError) this.onError(`Invalid input for ${key}.`);
           this.render();

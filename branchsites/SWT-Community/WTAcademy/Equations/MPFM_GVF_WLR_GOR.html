@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPFM Phase Fractions: GVF, WLR, Water Cut and GOR</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../AcademyStyle.css">
+    <style>.conv-field label{display:block;margin-bottom:4px}.conv-field input{max-width:100%;box-sizing:border-box}</style>
+</head>
+<body>
+
+
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">W</div>
+                <span class="logo-text">Well Testing</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link">Home</a>
+                <a href="../../ask.html" class="nav-link" id="askNavLink">Ask Question</a>
+                <a href="../../Learn/learn.html" class="nav-link" >Learn</a>
+                <a href="../../News/News.html" class="nav-link" >Posts</a>
+                <a href="../../profile.html" class="nav-link" id="profileNavLink" style="display: none;">Profile</a>
+                <a href="../../login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
+                <button class="nav-link btn-danger" id="logoutNavBtn" style="display: none;">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+         <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-header">
+            <div class="logo-icon">W</div>
+            <button class="close-btn" id="closeMobileMenu">×</button>
+        </div>
+
+        
+
+        <div class="mobile-menu-content">
+            <a href="../../index.html" class="mobile-menu-item btn-primary">
+                Home
+            </a>
+            <a href="../../ask.html" class="mobile-menu-item" >
+                Ask
+            </a>
+            
+            <a href="../../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">
+                Profile
+            </a>
+            <a href="../../login.html" class="mobile-menu-item" id="mobileLoginLink">
+                Login
+            </a>
+            <button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">
+                Sign Out
+            </button>
+        </div>
+    </div>
+
+
+<main class="container main-content" style="width:95%;">
+<header class="hero1-card"><div class="badge">Field Calculator</div><h1>MPFM Phase Fractions: GVF, WLR, Water Cut and GOR</h1></header>
+<section class="section" style="background:#152238;border:1px solid #3498db;margin-top:20px;border-radius:12px;padding:16px;">
+<p style="color:var(--muted);margin-bottom:16px;">Converts standard-condition phase rates to the gas volume fraction and water-liquid ratio at line conditions.</p>
+<div class="converter-grid"><div class="conv-field"><label>Oil rate (STB/d)</label><input type="number" id="i-qo" value="1000" step="10" inputmode="decimal"></div><div class="conv-field"><label>Water rate (bbl/d)</label><input type="number" id="i-qw" value="250" step="10" inputmode="decimal"></div><div class="conv-field"><label>Gas rate (MMscf/d)</label><input type="number" id="i-qg" value="0.8" step="0.01" inputmode="decimal"></div><div class="conv-field"><label>Line pressure (psia)</label><input type="number" id="i-p" value="500" step="1" inputmode="decimal"></div><div class="conv-field"><label>Line temperature (F)</label><input type="number" id="i-t" value="120" step="1" inputmode="decimal"></div><div class="conv-field"><label>Gas Z factor at line conditions</label><input type="number" id="i-z" value="0.9" step="0.001" inputmode="decimal"></div><div class="conv-field"><label>Solution GOR, Rs (scf/STB)</label><input type="number" id="i-rs" value="200" step="1" inputmode="decimal"></div><div class="conv-field"><label>Oil FVF, Bo (rb/STB)</label><input type="number" id="i-bo" value="1.15" step="0.001" inputmode="decimal"></div><div class="conv-field"><label>Water FVF, Bw (rb/bbl)</label><input type="number" id="i-bw" value="1.01" step="0.001" inputmode="decimal"></div></div>
+<h3 style="color:#3498db;margin:20px 0 10px;">Results</h3>
+<div class="converter-grid"><div class="conv-field"><label>Bg (ft3/scf)</label><input type="text" id="o-bg" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Free gas at line conditions (bbl/d)</label><input type="text" id="o-qgl" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Liquid at line conditions (bbl/d)</label><input type="text" id="o-qll" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>GVF (%)</label><input type="text" id="o-gvf" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>WLR (%)</label><input type="text" id="o-wlr" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Water cut, standard (%)</label><input type="text" id="o-wc" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>GOR (scf/STB)</label><input type="text" id="o-gor" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div></div>
+</section>
+<section class="section" style="background:#152238;border:1px solid #3498db;margin-top:20px;border-radius:12px;padding:16px;">
+<h2 style="color:#3498db;margin-top:0;">Formulas</h2>
+<pre style="color:#fff;background:#0d1624;padding:12px;border-radius:8px;white-space:pre-wrap;border:1px dashed #3498db;">Bg = (14.696 / 519.67) x Z x T / P  [ft3/scf, T in R, P in psia]
+Free gas = (Qg - Rs x Qo) x Bg / 5.6146  [bbl/d]
+Liquid = Qo x Bo + Qw x Bw
+GVF = Gas / (Gas + Liquid)
+WLR = Qw x Bw / Liquid</pre>
+<h3 style="color:#3498db;">Assumptions</h3>
+<ul style="color:#a0aec0;line-height:1.6;"><li>Gas dissolved in the oil (Rs) stays in the liquid at line conditions.</li><li>PVT inputs (Z, Rs, Bo, Bw) come from your fluid study.</li><li>Water cut and GOR are at standard conditions. GVF and WLR are at line conditions.</li></ul>
+<p style="color:#f1c40f;font-size:.9em;border-top:1px solid #2c3e50;padding-top:10px;">Training use only. This calculator is for learning and quick checks. It is not an approved procedure and does not replace your company program, your approved kill sheet, or a qualified engineer.</p>
+</section></main>
+<footer class="footer"><div class="container"><p>&copy; 2026 Well Testing Community. All rights reserved.</p></div></footer>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="../../js/auth.js"></script>
+<script>
+const FIELDS=["qo", "qw", "qg", "p", "t", "z", "rs", "bo", "bw"];const OUTS=[["bg", 5], ["qgl", 0], ["qll", 0], ["gvf", 2], ["wlr", 2], ["wc", 2], ["gor", 0]];
+function calc(v){const T=v.t+459.67;const bg=(14.696/519.67)*v.z*T/v.p;const qg=v.qg*1e6;const qgl=Math.max(qg-v.rs*v.qo,0)*bg/5.6146;const qll=v.qo*v.bo+v.qw*v.bw;return {bg,qgl,qll,gvf:100*qgl/(qgl+qll),wlr:100*v.qw*v.bw/qll,wc:100*v.qw/(v.qo+v.qw),gor:qg/v.qo};}
+function run(){const v={};FIELDS.forEach(k=>{v[k]=parseFloat(document.getElementById('i-'+k).value);});
+ if(FIELDS.some(k=>!isFinite(v[k]))){OUTS.forEach(o=>{document.getElementById('o-'+o[0]).value='';});return;}
+ const r=calc(v);OUTS.forEach(o=>{const x=r[o[0]];document.getElementById('o-'+o[0]).value=(typeof x==='number')?(isFinite(x)?x.toFixed(o[1]):''):x;});}
+document.querySelectorAll('input[id^=i-]').forEach(e=>e.addEventListener('input',run));
+const ob=document.getElementById('mobileMenuBtn'),cb=document.getElementById('closeMobileMenu'),ov=document.getElementById('mobileMenuOverlay');
+if(ob&&cb&&ov){ob.addEventListener('click',()=>ov.classList.add('active'));cb.addEventListener('click',()=>ov.classList.remove('active'));}
+try{firebase.auth().onAuthStateChanged(u=>{const g=id=>document.getElementById(id);if(u){g('loginNavLink').style.display='none';g('logoutNavBtn').style.display='inline-block';g('profileNavLink').style.display='inline-block';}});
+const lo=document.getElementById('logoutNavBtn');if(lo)lo.addEventListener('click',async()=>{await firebase.auth().signOut();window.location.href='../../login.html';});}catch(e){}
+run();
+</script>
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

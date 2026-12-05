@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Well Testing Jobs | OilField University</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0b1220;color:#e2e8f0;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.prev{background:#7c2d12;color:#fed7aa;text-align:center;font-size:12px;padding:6px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.logo{font-weight:800;color:#fbbf24;font-size:20px}.back{color:#94a3b8;font-size:14px}
+.hero{background:linear-gradient(135deg,#13203a,#1b2a4a);border:1px solid #22314f;border-radius:16px;padding:22px;margin:8px 0 16px}
+.hero h1{font-size:1.6rem;color:#fff}.hero p{color:#94a3b8;margin-top:6px;font-size:.95rem}
+.upd{display:inline-block;margin-top:10px;font-size:12px;background:#0f1a30;border:1px solid #2a3b5e;color:#fbbf24;padding:3px 10px;border-radius:99px}
+.warn{background:#2a1d0a;border:1px solid #92610e;color:#fcd34d;border-radius:12px;padding:12px 14px;font-size:.88rem;margin-bottom:16px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:12px}
+input,select{width:100%;background:#111b30;border:1px solid #26385c;color:#e2e8f0;padding:11px 12px;border-radius:10px;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid #26385c;background:#111b30;color:#94a3b8}.chip.on{background:#fbbf24;color:#0b1220;border-color:#fbbf24;font-weight:700}
+.count{color:#94a3b8;font-size:13px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#111b30;border:1px solid #22314f;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{font-size:1.02rem;color:#fff}.co{color:#cbd5e1;font-size:.92rem}
+.new{background:#14532d;color:#86efac;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:#94a3b8}.meta span{background:#0b1220;border:1px solid #22314f;padding:3px 9px;border-radius:99px}
+.sample{font-size:11px;color:#f87171}
+.btn{margin-top:4px;display:block;text-align:center;background:#fbbf24;color:#0b1220;font-weight:700;text-decoration:none;padding:10px;border-radius:10px;font-size:.92rem}
+.note{color:#64748b;font-size:12px;margin-top:20px;text-align:center;padding-bottom:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.hero h1{font-size:1.35rem}}
+.empty{background:#111b30;border:1px dashed #26385c;border-radius:14px;padding:24px;text-align:center;color:#94a3b8}</style></head><body>
+<div class="wrap">
+<nav><span class="logo">OFU</span><a class="back" href="../../../College/OFU.html">&larr; Back to OFU</a></nav>
+<div class="hero"><h1>Well Testing Jobs</h1><p>New well testing and oilfield jobs, collected daily. Each card links to the original ad on the employer's or job site.</p><span class="upd" id="upd">Updated daily &middot; listings expire after 30 days</span></div>
+<div class="warn"><b>Stay safe.</b> Real employers never ask you to pay for a job, a visa, training or an interview. Check the company before you apply and never send ID or bank details by chat.</div>
+<div class="filters"><input id="q" placeholder="Search job title or company"><select id="fc"><option value="">All countries</option></select><select id="ft"><option value="">All job types</option></select></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+<p class="note">OFU only lists the job title, company, country and date, and links to the original ad. We do not own these ads.</p>
+</div>
+<script>
+(function(){
+var MAX_DAYS=30,all=[];
+var $=function(i){return document.getElementById(i)};
+function ok(u){return /^https?:\/\//i.test(u||"")}
+function fmt(d){return new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function days(d){return Math.floor((Date.now()-new Date(d+"T00:00:00").getTime())/864e5)}
+function fill(sel,key){var v=Array.from(new Set(all.map(function(j){return j[key]}).filter(Boolean))).sort();v.forEach(function(x){var o=document.createElement("option");o.value=x;o.textContent=x;sel.appendChild(o)})}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function render(){
+ var q=$("q").value.trim().toLowerCase(),c=$("fc").value,t=$("ft").value,g=$("grid");g.innerHTML="";
+ var list=all.filter(function(j){return (!c||j.country===c)&&(!t||j.type===t)&&(!q||(j.title+" "+j.company).toLowerCase().indexOf(q)>-1)});
+ $("count").textContent=list.length+(list.length===1?" job":" jobs");
+ if(!list.length){g.className="";g.appendChild(el("div","empty",all.length?"No jobs match your filters.":"No jobs posted yet. Check back tomorrow."));return}
+ g.className="grid";
+ list.forEach(function(j){
+  var card=el("div","card"),top=el("div","top");top.appendChild(el("h3",null,j.title));
+  if(days(j.postedDate)<=2)top.appendChild(el("span","new","NEW"));
+  card.appendChild(top);card.appendChild(el("div","co",j.company));
+  var m=el("div","meta");[j.country,j.type,"Posted "+fmt(j.postedDate)].forEach(function(x){if(x)m.appendChild(el("span",null,x))});card.appendChild(m);
+  var a=el("a","btn","View original ad \u2192");a.href=j.url;a.target="_blank";a.rel="noopener noreferrer nofollow";card.appendChild(a);g.appendChild(card)});
+}
+fetch("jobs.json?v="+Date.now()).then(function(r){return r.json()}).then(function(d){
+ all=(d.jobs||[]).filter(function(j){return j&&j.title&&j.company&&j.postedDate&&ok(j.url)&&days(j.postedDate)<=MAX_DAYS&&days(j.postedDate)>=-1});
+ all.sort(function(a,b){return a.postedDate<b.postedDate?1:-1});
+ fill($("fc"),"country");fill($("ft"),"type");
+ ["q","fc","ft"].forEach(function(i){$(i).addEventListener("input",render)});render();
+}).catch(function(){$("count").textContent="";$("grid").className="";$("grid").appendChild(el("div","empty","Jobs could not be loaded. Please try again later."))});
+})();
+</script>
+<script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
+</body></html>

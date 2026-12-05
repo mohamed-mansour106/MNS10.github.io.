@@ -118,7 +118,7 @@
       const hr = document.createElement("tr");
       cols.forEach((c) => {
         const th = document.createElement("th");
-        th.textContent = (c.key === "time_min" ? "Time (hh:mm)" : c.label) + (this.sortKey === c.key ? (this.sortDir === "asc" ? " ?" : " ?") : "");
+        th.textContent = (c.key === "time_min" ? "Time (hh:mm:ss)" : c.label) + (this.sortKey === c.key ? (this.sortDir === "asc" ? " ?" : " ?") : "");
         th.addEventListener("click", () => {
           if (this.sortKey === c.key) this.sortDir = this.sortDir === "asc" ? "desc" : "asc";
           else { this.sortKey = c.key; this.sortDir = "asc"; }
@@ -166,7 +166,7 @@
       const input = document.createElement("input");
       const isT = key === "time_min";
       input.type = isT ? "text" : "number";
-      if (isT) input.placeholder = "hh:mm";
+      if (isT) input.placeholder = "hh:mm:ss";
       input.value = isT ? AppUtils.fmtHM(row[key]) : String(row[key]);
       input.className = "cell-edit";
       td.innerHTML = "";

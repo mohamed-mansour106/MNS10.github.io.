@@ -53,6 +53,7 @@
 
     formatLabel(k) {
       if (k === "choke_size") return "Choke Size (/64\")";
+      if (k === "sepline_pressure") return "Sealine Pressure";
       return k.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
     }
 

@@ -638,7 +638,7 @@
     }
 
     manualInput() {
-      const text = prompt("Enter: time (hh:mm),pressure,oil,gas,water,temp", "00:00,3200,520,160,200,166");
+      const text = prompt("Enter: time (hh:mm:ss),pressure,oil,gas,water,temp", "00:00:00,3200,520,160,200,166");
       if (!text) return;
       const p = text.split(",").map((x, i) => (i === 0 ? AppUtils.parseHM(x.trim(), NaN) : AppUtils.num(x.trim(), NaN)));
       if (p.length < 6 || p.some((x) => !Number.isFinite(x))) throw new Error("Invalid manual input format.");

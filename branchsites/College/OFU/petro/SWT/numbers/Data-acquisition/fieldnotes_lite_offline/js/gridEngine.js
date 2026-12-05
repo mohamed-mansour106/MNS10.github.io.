@@ -2,7 +2,7 @@
   "use strict";
 
   // Display decimals per column (stored values keep full precision).
-  const DISPLAY_DECIMALS = { choke_size: 0, wellhead_pressure_psia: 1, pressure_psia: 1, wellhead_temp_f: 0, temperature_f: 0 };
+  const DISPLAY_DECIMALS = { choke_size: 0, wellhead_pressure_psia: 1, pressure_psia: 1, wellhead_temp_f: 0, temperature_f: 0, separator_pressure: 0, separator_temperature: 0 };
 
   class GridEngine {
     constructor(container, pager, columnPanel, filterInput) {

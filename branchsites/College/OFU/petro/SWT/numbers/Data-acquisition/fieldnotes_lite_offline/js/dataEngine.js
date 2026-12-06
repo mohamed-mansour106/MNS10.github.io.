@@ -250,9 +250,9 @@
 
     estimateReservoirPressure(rows, fallbackPr) {
       const pts = [];
-      const tp = rows.length ? rows[Math.max(0, rows.length - 2)].time_min : 0;
+      const tp = rows.length ? rows[rows.length - 1].time_min : 0;
       for (let i = 0; i < rows.length; i++) {
-        const dt = rows[i].time_min - tp;
+        const dt = tp - rows[i].time_min;
         if (dt <= 1e-6 || tp <= 1e-6) continue;
         const x = Math.log10((tp + dt) / dt);
         rows[i].horner_x = x;

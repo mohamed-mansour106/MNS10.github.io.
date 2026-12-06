@@ -127,6 +127,32 @@ button {
 }
 .menu-drop button:last-child { border-bottom: none; }
 .menu-drop button:hover { background: rgba(93, 111, 156, 0.25); color: #ffffff; }
+
+.chart-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 4px;
+  padding: 6px 8px 0;
+  -webkit-overflow-scrolling: touch;
+}
+.chart-tabs button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border: 1px solid #445278;
+  border-bottom: none;
+  background: #1a2238;
+  color: #9fb0d8;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+}
+.chart-tabs button.active {
+  background: #243356;
+  color: #ffffff;
+}
+.chart-tabs button:hover { color: #ffffff; }
 .toolbar button:hover { color: #ffffff; border-color: #7a8cb8; background: linear-gradient(180deg, #3a4563, #2f3851); }
 
 .toolbar button:active { transform: scale(0.98); }

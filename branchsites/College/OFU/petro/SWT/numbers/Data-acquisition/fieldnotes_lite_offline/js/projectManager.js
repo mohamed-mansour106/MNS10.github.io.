@@ -65,7 +65,20 @@
     }
 
     saveToLocalStorage() {
-      localStorage.setItem(this.storageKey, JSON.stringify(this.project));
+      const capRows = (wells, n) => wells.map((w) => Object.assign({}, w, {
+        timeSeries: Array.isArray(w.timeSeries) && w.timeSeries.length > n ? w.timeSeries.slice(-n) : w.timeSeries
+      }));
+      const snapshot = Object.assign({}, this.project, { wells: capRows(this.project.wells, 500) });
+      try {
+        localStorage.setItem(this.storageKey, JSON.stringify(snapshot));
+      } catch (e) {
+        try {
+          const small = Object.assign({}, snapshot, { wells: capRows(snapshot.wells, 100), activity: [], results: {}, aiResults: {} });
+          localStorage.setItem(this.storageKey, JSON.stringify(small));
+        } catch (e2) {
+          /* storage full: skip autosave, never throw */
+        }
+      }
     }
 
     loadFromLocalStorage() {

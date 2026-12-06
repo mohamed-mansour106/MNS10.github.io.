@@ -102,6 +102,31 @@ button {
 }
 
 .menubar button:hover { color: #ffffff; background: rgba(93, 111, 156, 0.2); }
+
+.menu-drop {
+  position: fixed;
+  z-index: 2000;
+  min-width: 180px;
+  background: #1f2840;
+  border: 1px solid #445278;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.menu-drop button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(68, 82, 120, 0.35);
+  color: #d3def6;
+  font-size: 13px;
+  cursor: pointer;
+}
+.menu-drop button:last-child { border-bottom: none; }
+.menu-drop button:hover { background: rgba(93, 111, 156, 0.25); color: #ffffff; }
 .toolbar button:hover { color: #ffffff; border-color: #7a8cb8; background: linear-gradient(180deg, #3a4563, #2f3851); }
 
 .toolbar button:active { transform: scale(0.98); }
@@ -407,7 +432,9 @@ canvas {
   .workspace { display: flex; flex-direction: column; overflow: visible; padding: 6px; }
   .center-area { order: -1; min-width: 0; min-height: 70vh; }
   .left-dock, .right-dock { max-height: none; min-width: 0; }
-  .menubar, .toolbar { flex-wrap: wrap; gap: 4px; }
+  .toolbar { flex-wrap: wrap; gap: 4px; }
+  .menubar { flex-wrap: nowrap; overflow-x: auto; gap: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .menubar button { flex: 0 0 auto; white-space: nowrap; }
   .toolbar button { padding: 5px 8px; }
   .tabs { overflow-x: auto; flex-wrap: nowrap; }
   .tab { flex: 0 0 auto; }

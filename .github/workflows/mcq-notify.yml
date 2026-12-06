@@ -10,6 +10,10 @@ on:
         description: "true = only log, send nothing"
         required: false
         default: "false"
+      force:
+        description: "true = send even if this question was already announced"
+        required: false
+        default: "false"
 
 concurrency:
   group: mcq-notify
@@ -31,4 +35,5 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
         run: node .github/mcq-notify.mjs

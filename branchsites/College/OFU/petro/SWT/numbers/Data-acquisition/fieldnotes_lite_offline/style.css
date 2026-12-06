@@ -182,6 +182,42 @@ button {
 .xl-table td.lbl { text-align: left; color: #9fb0d8; background: #1a2238; }
 .xl-table tr:nth-child(even) td { background: rgba(36, 51, 86, 0.25); }
 .xl-note { padding: 8px; color: #7f8db0; font-size: 12px; }
+
+.fs-list { display: flex; flex-direction: column; gap: 4px; }
+.fs-item { border: 1px solid #3d4c72; border-radius: 4px; background: #1a2238; }
+.fs-item summary {
+  cursor: pointer;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: #cfe0ff;
+  list-style: none;
+}
+.fs-item summary::before { content: "\25B8 "; color: #7f8db0; }
+.fs-item[open] summary::before { content: "\25BE "; }
+.fs-body { padding: 4px 8px 8px; display: flex; flex-direction: column; gap: 6px; }
+.fs-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #9fb0d8; }
+.fs-row span { flex: 0 0 62px; }
+.fs-row input[type="number"], .fs-row input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: #141b2d;
+  border: 1px solid #445278;
+  color: #d3def6;
+  padding: 3px 6px;
+  font-size: 11px;
+}
+.fs-row input[type="color"] { width: 34px; height: 22px; padding: 0; border: 1px solid #445278; background: none; }
+.fs-row select { background: #141b2d; border: 1px solid #445278; color: #d3def6; font-size: 11px; padding: 2px 4px; }
+.fs-reset {
+  align-self: flex-end;
+  background: none;
+  border: 1px solid #445278;
+  color: #7f8db0;
+  font-size: 10px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.fs-reset:hover { color: #ffffff; }
 .toolbar button:hover { color: #ffffff; border-color: #7a8cb8; background: linear-gradient(180deg, #3a4563, #2f3851); }
 
 .toolbar button:active { transform: scale(0.98); }

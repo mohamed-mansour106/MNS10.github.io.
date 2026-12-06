@@ -17,6 +17,7 @@
       this.currentSolver = null;
       this.currentAi = null;
       this.activeTab = "fieldTab";
+      this.activeChartTab = "pressure";
       this.autosave = AppUtils.debounce(() => this.safe(() => this.projectManager.saveToLocalStorage()), 400);
       this._dbgEl = null;
     }
@@ -83,6 +84,7 @@
         tabs: Array.from(document.querySelectorAll(".tab")),
         panels: Array.from(document.querySelectorAll(".tab-panel")),
         menuButtons: Array.from(document.querySelectorAll(".menubar button")),
+        chartTabButtons: Array.from(document.querySelectorAll("#chartTabs button")),
         winMin: document.querySelector('.title-actions .win-control'),
         winMax: document.querySelectorAll('.title-actions .win-control')[1],
         winClose: document.querySelector('.title-actions .win-control.close'),
@@ -270,6 +272,11 @@
       console.log("🔧 Starting mountEvents...");
       this.ui.tabs.forEach((tab) => this.on(tab, "click", () => this.switchTab(tab.dataset.tab), `tab:${tab.dataset.tab}`));
       this.ui.menuButtons.forEach((b) => this.on(b, "click", () => this.onMenu(b.dataset.menu, b), `menu:${b.dataset.menu}`));
+      this.ui.chartTabButtons.forEach((b) => this.on(b, "click", () => {
+        this.activeChartTab = b.dataset.chart;
+        this.ui.chartTabButtons.forEach((x) => x.classList.toggle("active", x === b));
+        this.renderCharts();
+      }, `chartTab:${b.dataset.chart}`));
 
       // Window controls
       if (this.ui.winMin) this.ui.winMin.addEventListener("click", () => this.safe(() => this.toggleMinimize()));
@@ -683,16 +690,37 @@
         overlayRateSeries.push({ name: `${w.name} Oil`, axis: "left", color: colorP, dashed: idx > 0, points: processed.rows.map((r) => ({ x: r.time_display, y: r.oil_rate_bopd })) });
       });
 
-      if (this.activeTab === "fieldTab") this.chartEngine.render(this.ui.mainChart, {
-        title: "Pressure and Rate vs Time",
-        series: overlayPressureSeries.concat(overlayRateSeries.map((s) => ({
-          name: s.name,
-          axis: "right",
-          color: s.color,
-          dashed: true,
-          points: s.points
-        })))
-      }, { logScale: cfg.logScale, xFormat: (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null });
+      if (this.activeTab === "fieldTab") {
+        const hm = (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null;
+        const one = (name, color, yFn) => [{ name: name, axis: "left", color: color, points: rows.map((r) => ({ x: r.time_display, y: yFn(r) })) }];
+        const ctab = this.activeChartTab || "pressure";
+        let payload = null;
+        let popts = { logScale: cfg.logScale, xFormat: hm };
+        if (ctab === "pressure") {
+          payload = {
+            title: "Pressure and Rate vs Time",
+            series: overlayPressureSeries.concat(overlayRateSeries.map((s) => ({
+              name: s.name,
+              axis: "right",
+              color: s.color,
+              dashed: true,
+              points: s.points
+            })))
+          };
+        } else if (ctab === "gor") {
+          payload = { title: "Total GOR vs Time", series: one("GOR", "#f3c96b", (r) => r.total_gor) };
+        } else if (ctab === "oil") {
+          payload = { title: "Oil Rate vs Time (bopd)", series: one("Oil Rate", "#45c0ba", (r) => r.oil_rate_bopd) };
+        } else if (ctab === "gas") {
+          payload = { title: "Gas Rate vs Time (MMscfd)", series: one("Gas Rate", "#7bb2f7", (r) => (r.gas_rate_mscfd || 0) / 1000) };
+        } else if (ctab === "water") {
+          payload = { title: "Water Rate vs Time", series: one("Water Rate", "#7ad0cc", (r) => r.water_rate) };
+        } else if (ctab === "watercut") {
+          payload = { title: "Water Cut vs Time (%)", series: one("Water Cut", "#d47ceb", (r) => (r.water_cut || 0) * 100) };
+          popts = { logScale: false, xFormat: hm };
+        }
+        if (payload) this.chartEngine.render(this.ui.mainChart, payload, popts);
+      }
 
       if (this.activeTab === "summaryTab") this.chartEngine.render(this.ui.hornerChart, {
         title: "Horner Plot",

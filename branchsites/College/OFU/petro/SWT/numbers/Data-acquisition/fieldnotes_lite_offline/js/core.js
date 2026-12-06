@@ -85,6 +85,14 @@
         btnStart: byId("btnStart"),
         btnStop: byId("btnStop"),
         btnManual: byId("btnManual"),
+        manualDialog: byId("manualDialog"),
+        mTime: byId("mTime"),
+        mPressure: byId("mPressure"),
+        mOil: byId("mOil"),
+        mGas: byId("mGas"),
+        mWater: byId("mWater"),
+        mTemp: byId("mTemp"),
+        btnManualAdd: byId("btnManualAdd"),
         btnSolve: byId("btnSolve"),
         btnForecast: byId("btnForecast"),
         btnDemo: byId("btnDemo"),
@@ -279,6 +287,10 @@
       this.on(this.ui.btnStart, "click", () => this.safe(() => this.startAcquisition()), "btnStart");
       this.on(this.ui.btnStop, "click", () => this.safe(() => this.stopAcquisition()), "btnStop");
       this.on(this.ui.btnManual, "click", () => this.safe(() => this.manualInput()), "btnManual");
+      this.on(this.ui.btnManualAdd, "click", (e) => {
+        e.preventDefault();
+        this.safe(() => this.addManualRow());
+      }, "btnManualAdd");
       this.on(this.ui.btnSolve, "click", () => this.safe(() => this.runSolverOnly()), "btnSolve");
       this.on(this.ui.btnForecast, "click", () => this.safe(() => this.runAiOnly()), "btnForecast");
       this.on(this.ui.btnDemo, "click", () => this.safe(() => this.loadDemo()), "btnDemo");
@@ -638,10 +650,28 @@
     }
 
     manualInput() {
-      const text = prompt("Enter: time (hh:mm:ss),pressure,oil,gas,water,temp", "00:00:00,3200,520,160,200,166");
-      if (!text) return;
-      const p = text.split(",").map((x, i) => (i === 0 ? AppUtils.parseHM(x.trim(), NaN) : AppUtils.num(x.trim(), NaN)));
-      if (p.length < 6 || p.some((x) => !Number.isFinite(x))) throw new Error("Invalid manual input format.");
+      const u = this.ui;
+      if (!u.manualDialog) return;
+      u.mTime.value = "00:00:00";
+      u.mPressure.value = "3200";
+      u.mOil.value = "520";
+      u.mGas.value = "160";
+      u.mWater.value = "200";
+      u.mTemp.value = "166";
+      u.manualDialog.showModal();
+    }
+
+    addManualRow() {
+      const u = this.ui;
+      const p = [
+        AppUtils.parseHM(u.mTime.value.trim(), NaN),
+        AppUtils.num(u.mPressure.value, NaN),
+        AppUtils.num(u.mOil.value, NaN),
+        AppUtils.num(u.mGas.value, NaN),
+        AppUtils.num(u.mWater.value, NaN),
+        AppUtils.num(u.mTemp.value, NaN)
+      ];
+      if (p.some((x) => !Number.isFinite(x))) throw new Error("Invalid manual input format.");
       const row = {
         time_min: p[0],
         wellhead_pressure_psia: p[1],
@@ -664,6 +694,7 @@
       };
       this.projectManager.getActiveWell().timeSeries.push(row);
       this.projectManager.getActiveWell().timeSeries.sort((a, b) => a.time_min - b.time_min);
+      this.ui.manualDialog.close();
       this.recomputeAll("Ready");
       this.renderAll();
       this.log("Manual data row added.");

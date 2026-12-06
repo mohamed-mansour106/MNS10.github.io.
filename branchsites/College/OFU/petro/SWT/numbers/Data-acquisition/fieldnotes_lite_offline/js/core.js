@@ -535,8 +535,88 @@
     }
 
     renderLogs() {
-      this.ui.activityLog.textContent = this.projectManager.project.activity.slice(-300).join("\n");
+      this._renderActivityLog();
       this.ui.errorLog.textContent = this.projectManager.project.errors.slice(-300).join("\n");
+    }
+
+    _fmtLogTime(stamp) {
+      const m = /(\d{1,2}):(\d{2}):(\d{2})\s*(AM|PM)?/i.exec(stamp || "");
+      if (!m) return "--:--:--";
+      let h = parseInt(m[1], 10);
+      const ap = (m[4] || "").toUpperCase();
+      if (ap === "PM" && h < 12) h += 12;
+      if (ap === "AM" && h === 12) h = 0;
+      return String(h).padStart(2, "0") + ":" + m[2] + ":" + m[3];
+    }
+
+    _logIcon(msg) {
+      const s = msg.toLowerCase();
+      if (s.indexOf("error") >= 0 || s.indexOf("failed") >= 0) return "\u26A0";
+      if (s.indexOf("auto-saved") >= 0 || s.indexOf("saved") >= 0 || s.indexOf("restored") >= 0 || s.indexOf("loaded") >= 0) return "\uD83D\uDCBE";
+      if (s.indexOf("ui event") >= 0 || s.indexOf("wired") >= 0) return "\uD83D\uDDA5";
+      if (s.indexOf("acquisition started") >= 0) return "\u25B6";
+      if (s.indexOf("acquisition stopped") >= 0) return "\u23F8";
+      if (s.indexOf("demo") >= 0) return "\uD83E\uDDEA";
+      if (s.indexOf("solver") >= 0) return "\uD83E\uDDEE";
+      if (s.indexOf("ai") >= 0 || s.indexOf("forecast") >= 0) return "\uD83E\uDD16";
+      if (s.indexOf("import") >= 0) return "\uD83D\uDCE5";
+      if (s.indexOf("export") >= 0) return "\uD83D\uDCE4";
+      if (s.indexOf("well") >= 0) return "\uD83D\uDEE2";
+      return "\u2022";
+    }
+
+    _renderActivityLog() {
+      const el = this.ui.activityLog;
+      if (!el) return;
+      const entries = this.projectManager.project.activity.slice(-300);
+      if (!entries.length) {
+        el.innerHTML = '<div class="log-empty">No activity yet.</div>';
+        return;
+      }
+      const groups = [];
+      for (let i = 0; i < entries.length; i++) {
+        const raw = entries[i];
+        const sep = raw.indexOf(" | ");
+        const stamp = sep >= 0 ? raw.slice(0, sep) : "";
+        const msg = sep >= 0 ? raw.slice(sep + 3) : raw;
+        let hit = null;
+        for (let g = groups.length - 1; g >= 0 && g >= groups.length - 3; g--) {
+          if (groups[g].msg === msg) { hit = groups[g]; break; }
+        }
+        if (hit) {
+          hit.count++;
+          hit.time = this._fmtLogTime(stamp);
+        } else {
+          groups.push({ msg: msg, time: this._fmtLogTime(stamp), count: 1 });
+        }
+      }
+      const html = [];
+      for (let i = 0; i < groups.length; i++) {
+        const g = groups[i];
+        const row = document.createElement("div");
+        row.className = "log-row";
+        const tm = document.createElement("span");
+        tm.className = "log-time";
+        tm.textContent = g.time;
+        const ic = document.createElement("span");
+        ic.className = "log-ico";
+        ic.textContent = this._logIcon(g.msg);
+        const ms = document.createElement("span");
+        ms.className = "log-msg";
+        ms.textContent = g.msg;
+        row.appendChild(tm);
+        row.appendChild(ic);
+        row.appendChild(ms);
+        if (g.count > 1) {
+          const ct = document.createElement("span");
+          ct.className = "log-count";
+          ct.textContent = "\u00D7" + g.count;
+          row.appendChild(ct);
+        }
+        html.push(row);
+      }
+      el.innerHTML = "";
+      for (let i = 0; i < html.length; i++) el.appendChild(html[i]);
     }
 
     renderCharts() {

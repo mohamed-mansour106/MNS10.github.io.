@@ -371,4 +371,15 @@ canvas {
   .grid-wrap, .tab-panel { overflow: auto; }
   .panel-grid.two { grid-template-columns: 1fr; }
   canvas { max-width: 100%; }
+  /* Fit small phones: nothing wider than the viewport, grids scroll internally */
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  .app-title { width: auto; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .title-actions { flex: 0 0 auto; }
+  .workspace > *, .panel, .dock, .center-area { min-width: 0; }
+  .statusbar { grid-template-columns: 1fr 1fr; }
+  .statusbar #statusMain { grid-column: 1 / -1; }
+  .column-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-actions { grid-template-columns: 1fr; }
+  .grid-toolbar { flex-wrap: wrap; }
+  .grid-toolbar input { max-width: 100%; flex: 1 1 140px; }
 }

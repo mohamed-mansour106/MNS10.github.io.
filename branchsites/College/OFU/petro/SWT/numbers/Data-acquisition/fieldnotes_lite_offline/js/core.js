@@ -19,6 +19,7 @@
       this.activeTab = "fieldTab";
       this.activeChartTab = "pressure";
       this.activeSummaryChart = "rates";
+      this.activeSummaryStab = "main";
       this.autosave = AppUtils.debounce(() => this.safe(() => this.projectManager.saveToLocalStorage()), 400);
       this._dbgEl = null;
     }
@@ -87,6 +88,7 @@
         menuButtons: Array.from(document.querySelectorAll(".menubar button")),
         chartTabButtons: Array.from(document.querySelectorAll("#chartTabs button")),
         summaryChartButtons: Array.from(document.querySelectorAll("#summaryChartTabs button")),
+        summaryStabButtons: Array.from(document.querySelectorAll("#summarySubTabs button")),
         winMin: document.querySelector('.title-actions .win-control'),
         winMax: document.querySelectorAll('.title-actions .win-control')[1],
         winClose: document.querySelector('.title-actions .win-control.close'),
@@ -286,6 +288,15 @@
         this.ui.summaryChartButtons.forEach((x) => x.classList.toggle("active", x === b));
         this.renderCharts();
       }, `summaryChart:${b.dataset.schart}`));
+      this.ui.summaryStabButtons.forEach((b) => this.on(b, "click", () => {
+        this.activeSummaryStab = b.dataset.stab;
+        this.ui.summaryStabButtons.forEach((x) => x.classList.toggle("active", x === b));
+        ["main", "oil", "gas", "charts"].forEach((k) => {
+          const panel = byId("stab" + k.charAt(0).toUpperCase() + k.slice(1));
+          if (panel) panel.classList.toggle("hidden", k !== this.activeSummaryStab);
+        });
+        if (this.activeSummaryStab === "charts") this.renderCharts();
+      }, `summaryStab:${b.dataset.stab}`));
 
       // Window controls
       if (this.ui.winMin) this.ui.winMin.addEventListener("click", () => this.safe(() => this.toggleMinimize()));
@@ -742,7 +753,7 @@
         if (payload) this.chartEngine.render(this.ui.plotChart, payload, popts);
       }
 
-      if (this.activeTab === "summaryTab") {
+      if (this.activeTab === "summaryTab" && !(document.getElementById("stabCharts") || { classList: { contains: () => false } }).classList.contains("hidden")) {
         const shm = (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null;
         if ((this.activeSummaryChart || "rates") === "gor") {
           this.chartEngine.render(this.ui.hornerChart, {
@@ -780,6 +791,132 @@
         aiSeries.push({ name: "AI Pressure", axis: "right", color: "#b08eff", points: this.currentAi.forecast90.map((f) => ({ x: f.day, y: f.pressure })) });
       }
       if (this.activeTab === "aiTab") this.chartEngine.render(this.ui.forecastChart, { title: "AI Forecast", series: aiSeries }, { logScale: false });
+
+      if (this.activeTab === "summaryTab") this._renderReportTables(rows);
+    }
+
+    _xlTable(container, headers, bodyRows) {
+      if (!container) return;
+      container.innerHTML = "";
+      if (!bodyRows.length) {
+        const d = document.createElement("div");
+        d.className = "xl-note";
+        d.textContent = "No data recorded yet.";
+        container.appendChild(d);
+        return;
+      }
+      const table = document.createElement("table");
+      table.className = "xl-table";
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      headers.forEach((h) => {
+        const th = document.createElement("th");
+        th.textContent = h;
+        hr.appendChild(th);
+      });
+      thead.appendChild(hr);
+      table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      bodyRows.forEach((cells) => {
+        const tr = document.createElement("tr");
+        cells.forEach((c, i) => {
+          const td = document.createElement("td");
+          if (i === 0) td.className = "lbl";
+          td.textContent = c;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      container.appendChild(table);
+    }
+
+    _renderReportTables(rows) {
+      const byIdLocal = (id) => document.getElementById(id);
+      const well = this.projectManager.getActiveWell();
+      const data = (rows || []).slice(-200);
+      const NA = "N/A";
+      const num = (v, d) => (v == null || !Number.isFinite(v)) ? "" : String(AppUtils.round(v, d == null ? 2 : d));
+      const last = data.length ? data[data.length - 1] : null;
+
+      const whpVals = data.map((r) => r.wellhead_pressure_psia).filter(Number.isFinite);
+      const sepVals = data.map((r) => r.separator_pressure).filter(Number.isFinite);
+      const range = (arr, unit) => arr.length ? AppUtils.round(Math.min.apply(null, arr), 1) + " - " + AppUtils.round(Math.max.apply(null, arr), 1) + " " + unit : NA;
+
+      const headerRows = [
+        ["COMPANY", NA, "WELL NO.", well ? well.name : NA],
+        ["FIELD", NA, "TOWER", NA],
+        ["COUNTRY", NA, "FLOW PERIOD", last ? AppUtils.fmtHM(last.time_min || 0) : NA],
+        ["DATE", NA, "WELL HEAD PRESSURE RANGE", range(whpVals, "psia")],
+        ["ORIFICE FITTING TYPE", NA, "ORIFICE PLATE SIZE", last ? num(last.orifice_plate_size, 3) : NA],
+        ["GAS FLOW RECORDER TYPE", NA, "GAS SPECIFIC GRAVITY", NA],
+        ["OIL SHRINKAGE", last ? num(last.shrinkage_factor, 3) : NA, "SEPARATOR PRESSURE RANGE", range(sepVals, "psia")],
+        ["OIL GRAVITY OBSERVED API", last ? num(last.api_gravity, 2) : NA, "CORRECTED API @60F", last ? num(last.api_60f, 2) : NA],
+        ["BS&W %", last ? num((last.water_cut || 0) * 100, 2) : NA, "SEPARATOR SIZE / W.P.", NA],
+        ["PTB", NA, "CO2 / H2S", NA]
+      ];
+      const hc = byIdLocal("reportHeader");
+      if (hc) {
+        hc.innerHTML = "";
+        const table = document.createElement("table");
+        table.className = "xl-table";
+        const tbody = document.createElement("tbody");
+        headerRows.forEach((cells) => {
+          const tr = document.createElement("tr");
+          cells.forEach((c, i) => {
+            const td = document.createElement("td");
+            if (i % 2 === 0) td.className = "lbl";
+            else td.style.textAlign = "left";
+            td.textContent = c;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        hc.appendChild(table);
+      }
+
+      const mainRows = data.map((r) => [
+        NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
+        num(r.wellhead_pressure_psia, 1), num(r.wellhead_temp_f, 0),
+        num(r.sepline_pressure, 1), num(r.separator_pressure, 0), num(r.separator_temperature, 0),
+        num(r.differential_pressure_dp, 1), num(r.orifice_plate_size, 3),
+        num((r.gas_rate_mscfd || 0) / 1000, 3), num((r.gas_rate_60f || 0) / 1000, 3), num((r.total_gas_cumulative || 0) / 1000, 3),
+        num(r.oil_rate_bopd, 2), num(r.oil_rate_60f, 2), num(r.water_rate, 2), num((r.water_cut || 0) * 100, 2),
+        num(r.gor1, 2), num(r.gor2, 2), num(r.total_gor, 2), num(r.ogr, 3),
+        num(r.api_gravity, 2), num(r.api_60f, 2), num(r.shrinkage_factor, 3), NA, NA
+      ]);
+      this._xlTable(byIdLocal("reportMainTable"), [
+        "Date", "Time", "Choke", "WHP psia", "WHT F", "SL Press", "Sep Press", "Sep Temp",
+        "D.P.", "Plate Size", "Gas Rate MMscfd", "Gas @60F MMscfd", "Total Gas MMscf",
+        "Oil Rate bbl/d", "Oil @60F", "Water Rate bbl/d", "BS&W %",
+        "GOR1", "GOR2", "Total GOR", "OGR", "API", "API @60F", "Shrinkage", "VCF", "Meter Factors"
+      ], mainRows);
+
+      const oilRows = data.map((r) => [
+        NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
+        num(r.separator_pressure, 0), num(r.separator_temperature, 0),
+        NA, NA, num(r.combined_oil_rate_interval, 2),
+        num(r.oil_rate_bopd, 2), num(r.oil_rate_60f, 2), NA,
+        num(r.shrinkage_factor, 3), num(r.api_60f, 2), num((r.water_cut || 0) * 100, 2), num(r.water_rate, 2)
+      ]);
+      this._xlTable(byIdLocal("reportOilTable"), [
+        "Date", "Time", "Choke", "Sep Press PSIG", "Sep Temp F",
+        "Oil 1st Meter bbl", "Oil 2nd Meter bbl", "Oil Interval",
+        "Oil Rate BBL/d", "Oil @60F", "VCF", "Shrinkage", "API @60", "BS&W %", "Water Rate bbl/d"
+      ], oilRows);
+
+      const gasRows = data.map((r) => [
+        NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
+        num(r.separator_pressure, 0), num(r.differential_pressure_dp, 1), num(r.orifice_plate_size, 3),
+        NA, NA, NA, NA, NA, NA, NA, NA, NA, NA,
+        num((r.gas_rate_60f || 0) / 1000, 3), num((r.total_gas_cumulative || 0) / 1000, 3)
+      ]);
+      this._xlTable(byIdLocal("reportGasTable"), [
+        "Date", "Time", "Choke", "Sep Press", "Diff Press", "Plate Size",
+        "Fn", "Fpb", "Ftb", "Fqr", "Ftf", "Fpv", "Y", "FcFb", "FslFr", "C",
+        "Gas rate @60F MMscfd", "Total Gas MMscf"
+      ], gasRows);
     }
 
     exportActiveChart() {

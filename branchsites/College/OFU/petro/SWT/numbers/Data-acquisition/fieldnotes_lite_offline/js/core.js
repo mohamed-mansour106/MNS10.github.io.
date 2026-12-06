@@ -667,7 +667,7 @@
       this.grid.setSettingsHidden(hidden);
       const mm = { mPressure: "wellhead_pressure_psia", mOil: "oil_rate_bopd", mGas: "gas_rate_mscfd", mWater: "water_rate", mTemp: "wellhead_temp_f" };
       Object.keys(mm).forEach((id) => {
-        const el = byId(id);
+        const el = document.getElementById(id);
         if (el && el.parentElement && el.parentElement.firstChild) {
           el.parentElement.firstChild.nodeValue = this._fs(mm[id]).label || this.grid.formatLabel(mm[id]);
         }

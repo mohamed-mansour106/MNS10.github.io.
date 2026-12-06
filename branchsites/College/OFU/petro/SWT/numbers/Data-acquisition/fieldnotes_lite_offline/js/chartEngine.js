@@ -204,8 +204,13 @@
     }
 
     range(values, logScale) {
-      const rawMin = Math.min.apply(null, values);
-      const rawMax = Math.max.apply(null, values);
+      let rawMin = Math.min.apply(null, values);
+      let rawMax = Math.max.apply(null, values);
+      if (rawMax - rawMin < 1e-9) {
+        const padDeg = Math.max(1, Math.abs(rawMin) * 0.001);
+        rawMin -= padDeg;
+        rawMax += padDeg;
+      }
       let min = rawMin;
       let max = rawMax;
       if (logScale) {

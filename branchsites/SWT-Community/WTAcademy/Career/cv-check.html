@@ -26,14 +26,22 @@ textarea{min-height:90px;resize:vertical}
 .sc{font-size:2rem;font-weight:800;color:#fbbf24}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:800px){.cols{grid-template-columns:1fr}}
+.kc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.kc button{font:inherit;font-size:14px;padding:8px 12px;border-radius:99px;border:1px solid #26385c;background:#0b1220;color:#cbd5e1;cursor:pointer}.kc button.on{background:#14532d;color:#bbf7d0;border-color:#22c55e}
+details.adv{margin-bottom:14px}details.adv summary{cursor:pointer;color:#fbbf24;font-weight:700;padding:10px 0}
 </style></head><body><div class="wrap">
 <nav><span class="logo">OFU</span><a class="back" href="../../../College/OFU.html">&larr; Back to OFU</a></nav>
 <div class="tabs"><a href="cv-builder.html">CV Builder</a><a href="cv-check.html" class="on">CV Check</a><a href="job-ready.html">Job-ready pack</a><a href="../Jobs/jobs.html">Jobs</a></div>
-<div class="hero"><h1>CV Check</h1><p>Paste your CV and a job ad. The page compares the words and shows which keywords from the ad are missing in your CV. It is a keyword comparison only. It does not predict if you will get the job.</p><span class="priv">Runs in your browser. Nothing is saved or uploaded.</span></div>
+<div class="hero"><h1>CV Check</h1><p>Pick your role, tap the keywords that are true for you, and see what is still missing. Pasting a job ad is optional. It is a keyword comparison only. It does not predict if you will get the job.</p><span class="priv">Runs in your browser. Nothing is saved or uploaded.</span></div>
+<div class="panel"><h2>Quick check</h2><label>1. Your role</label><select id="qrole"><option value="wt">Well testing</option><option value="wh">Wellhead</option><option value="sl">Slickline</option></select>
+<label>2. Tap the ones you really have or do</label><div class="kc" id="kc"></div>
+<label style="margin-top:14px">3. Job ad (optional, paste to compare against it)</label><textarea id="qad" placeholder="Optional: paste the job description here"></textarea>
+<div class="acts"><button class="btn" id="qgo" type="button">Check</button><button class="btn ghost" id="qclr" type="button">Clear</button></div></div>
+<div id="qout"></div>
+<details class="adv"><summary>Advanced: paste your full CV text instead</summary>
 <div class="cols"><div class="panel"><h2>Your CV (plain text)</h2><textarea id="cv" class="ta" placeholder="Paste your CV text here"></textarea></div>
 <div class="panel"><h2>Job ad</h2><textarea id="ad" class="ta" placeholder="Paste the job description here"></textarea></div></div>
 <div class="acts" style="margin:0 0 14px"><button class="btn" id="go" type="button">Compare</button><button class="btn ghost" id="clr" type="button">Clear</button></div>
-<div id="out"></div>
+</details><div id="out"></div>
 <div class="note">Only add a keyword to your CV if it is true for you. Free tool by OilField University.</div></div>
 <script>
 var TERMS=["h2s","iwcf","iadc","well control","wellhead","christmas tree","slickline","wireline","coiled tubing","well testing","surface well testing","flowback","separator","choke manifold","heater","sand management","sand detection","pressure test","pressure testing","pressure control","drilling","completion","workover","production testing","mpfm","multiphase flowmeter","data acquisition","bop","hse","hsse","permit to work","ptw","jsa","risk assessment","toolbox","opito","bosiet","huet","stcw","first aid","lifting","rigging","api","nace","pvt","sampling","gor","bsw","scada","scada","dst","drill stem test","pressure transient","nodal analysis","reservoir","offshore","onshore","night shift","rotation","gas lift","esp","artificial lift","frac","fracturing","nitrogen","acidizing","fishing","jar","bha","well intervention","wellsite","supervisor","operator","technician","engineer","report","reporting","well barrier","lockout","loto","safety","compliance","iso","english","arabic"];
@@ -53,4 +61,17 @@ if(pc===null)h+='<p>No oilfield keywords from the built-in list were found in th
 h+='</div><div class="cols"><div class="panel"><h2>Missing in your CV</h2>'+(miss.length?miss.map(function(t){return'<span class="chip miss">'+esc(t.toUpperCase()==t||t.length<=4?t.toUpperCase():t)+'</span>'}).join(""):'<p style="color:#94a3b8">Nothing missing from the built-in list.</p>')+'</div><div class="panel"><h2>Already in your CV</h2>'+(ok.length?ok.map(function(t){return'<span class="chip ok">'+esc(t.length<=4?t.toUpperCase():t)+'</span>'}).join(""):'<p style="color:#94a3b8">None found.</p>')+'</div></div>';
 h+='<div class="panel"><h2>Other words repeated in the ad but not in your CV</h2>'+(extra.length?extra.map(function(w){return'<span class="chip miss">'+esc(w)+' ('+aw[w]+')</span>'}).join("")+'<p style="color:#94a3b8;font-size:.85rem;margin-top:8px">Some of these are only common words. Use the ones that describe skills, tools or tasks you really have.</p>':'<p style="color:#94a3b8">None.</p>')+'</div>';
 $("out").innerHTML=h};
+var KW={wt:["well testing","surface well testing","separator","choke manifold","heater","flowback","pressure testing","production testing","sampling","data acquisition","mpfm","gor","bsw","h2s","well control","hse","permit to work","reporting","offshore","onshore","iwcf","opito","bosiet","huet","first aid","english","arabic"],wh:["wellhead","christmas tree","pressure test","valve","flange","torque","ring gasket","leak","workover","completion","lifting","rigging","api","h2s","well control","hse","permit to work","reporting","iwcf","first aid","english","arabic"],sl:["slickline","wireline","bop","stuffing box","gauge cutting","drifting","tool string","plug","pressure control","well intervention","h2s","well control","hse","permit to work","reporting","offshore","onshore","iwcf","first aid","english","arabic"]};
+var sel={};
+function lab(t){return t.length<=4?t.toUpperCase():t}
+function kcr(){var r=$("qrole").value;sel={};$("kc").innerHTML=KW[r].map(function(t,i){return'<button type="button" data-k="'+i+'" aria-pressed="false">'+esc(lab(t))+'</button>'}).join("");document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){var t=KW[$("qrole").value][+b.dataset.k];sel[t]=!sel[t];b.classList.toggle("on",!!sel[t]);b.setAttribute("aria-pressed",!!sel[t])}})}
+$("qrole").onchange=function(){kcr();$("qout").innerHTML=""};kcr();
+$("qclr").onclick=function(){$("qad").value="";kcr();$("qout").innerHTML=""};
+$("qgo").onclick=function(){var r=$("qrole").value,list=KW[r],have=list.filter(function(t){return sel[t]}),adv=$("qad").value.trim(),h='<div class="panel"><h2>Result</h2>';
+if(!have.length){$("qout").innerHTML='<div class="panel">Tap at least one keyword that is true for you first.</div>';return}
+if(adv){var ad=norm(adv),cand=[];TERMS.concat(list).forEach(function(t){if(cand.indexOf(t)<0&&has(ad,t))cand.push(t)});var ok=cand.filter(function(t){return sel[t]}),miss=cand.filter(function(t){return !sel[t]});
+if(!cand.length)h+='<p>No oilfield keywords from the built-in list were found in this job ad.</p>';else h+='<div class="sc">'+Math.round(ok.length*100/cand.length)+'%</div><p style="color:#94a3b8;font-size:.9rem">of the oilfield keywords in the ad ('+ok.length+' of '+cand.length+') are on your ticked list.</p>';
+h+='</div><div class="cols"><div class="panel"><h2>In the ad, not ticked</h2>'+(miss.length?miss.map(function(t){return'<span class="chip miss">'+esc(lab(t))+'</span>'}).join(""):'<p style="color:#94a3b8">Nothing missing from the built-in list.</p>')+'<p style="color:#94a3b8;font-size:.85rem;margin-top:8px">Add one to your CV only if it is true for you.</p></div><div class="panel"><h2>In the ad and ticked</h2>'+(ok.length?ok.map(function(t){return'<span class="chip ok">'+esc(lab(t))+'</span>'}).join(""):'<p style="color:#94a3b8">None.</p>')+'</div></div>'}
+else{var no=list.filter(function(t){return !sel[t]});h+='<p style="color:#94a3b8;font-size:.9rem">You ticked '+have.length+' of '+list.length+' keywords that job ads for this role often ask for. Paste a job ad above to see what that specific ad asks for.</p></div><div class="cols"><div class="panel"><h2>Ticked</h2>'+have.map(function(t){return'<span class="chip ok">'+esc(lab(t))+'</span>'}).join("")+'</div><div class="panel"><h2>Not ticked</h2>'+no.map(function(t){return'<span class="chip miss">'+esc(lab(t))+'</span>'}).join("")+'<p style="color:#94a3b8;font-size:.85rem;margin-top:8px">Not every ad asks for all of them. Add one to your CV only if it is true for you.</p></div></div>'}
+$("qout").innerHTML=h};
 </script></body></html>

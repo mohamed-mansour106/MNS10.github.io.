@@ -32,6 +32,10 @@
         return;
       }
       node.addEventListener(eventName, handler);
+      if (node.id) {
+        this._boundIds = this._boundIds || new Set();
+        this._boundIds.add(node.id);
+      }
       const msg = `✓ Wired: ${label || eventName}`;
       console.log(msg);
       this._writeDebug(msg);
@@ -227,6 +231,7 @@
       document.addEventListener("click", (evt) => {
         const t = evt.target;
         if (!t || !t.id) return;
+        if (this._boundIds && this._boundIds.has(t.id)) return;
         this.ui.statusMain.textContent = `Click: ${t.id}`;
         const map = {
           btnNew: () => this.resetProject(),
@@ -610,6 +615,135 @@
       ].join("\n");
     }
 
+    _fsDefaults(key) {
+      const colors = {
+        wellhead_pressure_psia: "#45c0ba", pressure_psia: "#45c0ba",
+        oil_rate_bopd: "#45c0ba", gas_rate_mscfd: "#7bb2f7",
+        water_rate: "#7ad0cc", water_cut: "#d47ceb", total_gor: "#f3c96b"
+      };
+      const axes = { oil_rate_bopd: "right", gas_rate_mscfd: "right" };
+      return { decimals: null, label: null, visible: true, color: colors[key] || "#9fb0d8", axis: axes[key] || "left" };
+    }
+
+    _fs(key) {
+      const all = (this.projectManager.project.config && this.projectManager.project.config.fieldSettings) || {};
+      return Object.assign(this._fsDefaults(key), all[key] || {});
+    }
+
+    _updateFieldSetting(key, prop, value) {
+      const cfg = this.projectManager.project.config;
+      cfg.fieldSettings = cfg.fieldSettings || {};
+      cfg.fieldSettings[key] = cfg.fieldSettings[key] || {};
+      if (value === null) delete cfg.fieldSettings[key][prop];
+      else cfg.fieldSettings[key][prop] = value;
+      if (!Object.keys(cfg.fieldSettings[key]).length) delete cfg.fieldSettings[key];
+      this._applyFieldSettings();
+      this.autosave();
+    }
+
+    _resetFieldSetting(key) {
+      const cfg = this.projectManager.project.config;
+      if (cfg.fieldSettings && cfg.fieldSettings[key]) delete cfg.fieldSettings[key];
+      this._buildFieldSettings(true);
+      this._applyFieldSettings();
+      this.autosave();
+    }
+
+    _applyFieldSettings() {
+      this._applyGridSettings();
+      this.renderCharts();
+    }
+
+    _applyGridSettings() {
+      if (!this.gridEngine || !window.GridFieldConfig) return;
+      const hidden = new Set();
+      this.gridEngine.columns.forEach((c) => {
+        const st = this._fs(c.key);
+        window.GridFieldConfig.setDecimals(c.key, st.decimals);
+        window.GridFieldConfig.setLabel(c.key, st.label);
+        if (!st.visible) hidden.add(c.key);
+      });
+      this.gridEngine.refreshLabels();
+      this.gridEngine.setSettingsHidden(hidden);
+      const mm = { mPressure: "wellhead_pressure_psia", mOil: "oil_rate_bopd", mGas: "gas_rate_mscfd", mWater: "water_rate", mTemp: "wellhead_temp_f" };
+      Object.keys(mm).forEach((id) => {
+        const el = byId(id);
+        if (el && el.parentElement && el.parentElement.firstChild) {
+          el.parentElement.firstChild.nodeValue = this._fs(mm[id]).label || this.gridEngine.formatLabel(mm[id]);
+        }
+      });
+    }
+
+    _buildFieldSettings(force) {
+      const host = document.getElementById("fieldSettings");
+      if (!host || !this.gridEngine || !this.gridEngine.columns.length) return;
+      if (!force && host.childElementCount === this.gridEngine.columns.length) return;
+      host.innerHTML = "";
+      this.gridEngine.columns.forEach((c) => {
+        const key = c.key;
+        const st = this._fs(key);
+        const det = document.createElement("details");
+        det.className = "fs-item";
+        const sum = document.createElement("summary");
+        sum.textContent = st.label || c.label;
+        det.appendChild(sum);
+        const body = document.createElement("div");
+        body.className = "fs-body";
+        const mkRow = (name, input) => {
+          const row = document.createElement("div");
+          row.className = "fs-row";
+          const sp = document.createElement("span");
+          sp.textContent = name;
+          row.appendChild(sp);
+          row.appendChild(input);
+          body.appendChild(row);
+        };
+        const lbl = document.createElement("input");
+        lbl.type = "text";
+        lbl.placeholder = c.label;
+        lbl.value = st.label || "";
+        lbl.addEventListener("change", () => this._updateFieldSetting(key, "label", lbl.value.trim() || null));
+        mkRow("Label", lbl);
+        const dec = document.createElement("input");
+        dec.type = "number";
+        dec.min = "0";
+        dec.max = "6";
+        dec.step = "1";
+        dec.placeholder = "default";
+        dec.value = st.decimals == null ? "" : st.decimals;
+        dec.addEventListener("change", () => this._updateFieldSetting(key, "decimals", dec.value === "" ? null : dec.value));
+        mkRow("Decimals", dec);
+        const vis = document.createElement("input");
+        vis.type = "checkbox";
+        vis.checked = st.visible;
+        vis.addEventListener("change", () => this._updateFieldSetting(key, "visible", vis.checked ? null : false));
+        mkRow("Show", vis);
+        const col = document.createElement("input");
+        col.type = "color";
+        col.value = st.color;
+        col.addEventListener("change", () => this._updateFieldSetting(key, "color", col.value));
+        mkRow("Color", col);
+        const ax = document.createElement("select");
+        ["left", "right"].forEach((a) => {
+          const o = document.createElement("option");
+          o.value = a;
+          o.textContent = a === "left" ? "Left axis" : "Right axis";
+          ax.appendChild(o);
+        });
+        ax.value = st.axis;
+        ax.addEventListener("change", () => this._updateFieldSetting(key, "axis", ax.value === this._fsDefaults(key).axis ? null : ax.value));
+        mkRow("Axis", ax);
+        const rst = document.createElement("button");
+        rst.type = "button";
+        rst.className = "fs-reset";
+        rst.textContent = "Reset";
+        rst.addEventListener("click", () => this._resetFieldSetting(key));
+        body.appendChild(rst);
+        det.appendChild(body);
+        host.appendChild(det);
+      });
+    }
+
     renderLogs() {
       this._renderActivityLog();
       this.ui.errorLog.textContent = this.projectManager.project.errors.slice(-300).join("\n");
@@ -705,16 +839,18 @@
       const overlayRateSeries = [];
       allWells.forEach((w, idx) => {
         const processed = w.id === activeWell.id ? this.currentProcessed : this.dataEngine.processWell(w, cfg);
-        const colorP = ["#45c0ba", "#f3c96b", "#7bb2f7", "#d47ceb"][idx % 4];
+        const isActive = w.id === activeWell.id;
+        const colorP = isActive ? this._fs("wellhead_pressure_psia").color : ["#45c0ba", "#f3c96b", "#7bb2f7", "#d47ceb"][idx % 4];
+        const colorR = isActive ? this._fs("oil_rate_bopd").color : colorP;
         overlayPressureSeries.push({ name: `${w.name} P`, axis: "left", color: colorP, points: processed.rows.map((r) => ({ x: r.time_display, y: r.pressure_psia })) });
-        overlayRateSeries.push({ name: `${w.name} Oil`, axis: "left", color: colorP, dashed: idx > 0, points: processed.rows.map((r) => ({ x: r.time_display, y: r.oil_rate_bopd })) });
+        overlayRateSeries.push({ name: `${w.name} Oil`, axis: "left", color: colorR, dashed: idx > 0, points: processed.rows.map((r) => ({ x: r.time_display, y: r.oil_rate_bopd })) });
       });
 
       if (this.activeTab === "fieldTab") this.chartEngine.render(this.ui.mainChart, {
         title: "Pressure and Rate vs Time",
         series: overlayPressureSeries.concat(overlayRateSeries.map((s) => ({
           name: s.name,
-          axis: "right",
+          axis: this._fs("oil_rate_bopd").axis,
           color: s.color,
           dashed: true,
           points: s.points
@@ -739,15 +875,15 @@
             })))
           };
         } else if (ctab === "gor") {
-          payload = { title: "Total GOR vs Time", series: one("GOR", "#f3c96b", (r) => r.total_gor) };
+          payload = { title: "Total GOR vs Time", series: one("GOR", this._fs("total_gor").color, (r) => r.total_gor) };
         } else if (ctab === "oil") {
-          payload = { title: "Oil Rate vs Time (bopd)", series: one("Oil Rate", "#45c0ba", (r) => r.oil_rate_bopd) };
+          payload = { title: "Oil Rate vs Time (bopd)", series: one("Oil Rate", this._fs("oil_rate_bopd").color, (r) => r.oil_rate_bopd) };
         } else if (ctab === "gas") {
-          payload = { title: "Gas Rate vs Time (MMscfd)", series: one("Gas Rate", "#7bb2f7", (r) => (r.gas_rate_mscfd || 0) / 1000) };
+          payload = { title: "Gas Rate vs Time (MMscfd)", series: one("Gas Rate", this._fs("gas_rate_mscfd").color, (r) => (r.gas_rate_mscfd || 0) / 1000) };
         } else if (ctab === "water") {
-          payload = { title: "Water Rate vs Time", series: one("Water Rate", "#7ad0cc", (r) => r.water_rate) };
+          payload = { title: "Water Rate vs Time", series: one("Water Rate", this._fs("water_rate").color, (r) => r.water_rate) };
         } else if (ctab === "watercut") {
-          payload = { title: "Water Cut vs Time (%)", series: one("Water Cut", "#d47ceb", (r) => (r.water_cut || 0) * 100) };
+          payload = { title: "Water Cut vs Time (%)", series: one("Water Cut", this._fs("water_cut").color, (r) => (r.water_cut || 0) * 100) };
           popts = { logScale: false, xFormat: hm };
         }
         if (payload) this.chartEngine.render(this.ui.plotChart, payload, popts);
@@ -758,15 +894,15 @@
         if ((this.activeSummaryChart || "rates") === "gor") {
           this.chartEngine.render(this.ui.hornerChart, {
             title: "GOR vs Time",
-            series: [{ name: "GOR", axis: "left", color: "#f3c96b", points: rows.map((r) => ({ x: r.time_display, y: r.total_gor })) }]
+            series: [{ name: "GOR", axis: "left", color: this._fs("total_gor").color, points: rows.map((r) => ({ x: r.time_display, y: r.total_gor })) }]
           }, { logScale: cfg.logScale, xFormat: shm });
         } else {
           this.chartEngine.render(this.ui.hornerChart, {
             title: "Oil + Gas + Water Rate vs Time",
             series: [
-              { name: "Water", axis: "left", color: "#d47ceb", points: rows.map((r) => ({ x: r.time_display, y: r.water_rate })) },
-              { name: "Oil", axis: "left", color: "#45c0ba", points: rows.map((r) => ({ x: r.time_display, y: r.oil_rate_bopd })) },
-              { name: "Gas (MMscfd)", axis: "right", color: "#7bb2f7", points: rows.map((r) => ({ x: r.time_display, y: (r.gas_rate_mscfd || 0) / 1000 })) }
+              { name: "Water", axis: "left", color: this._fs("water_rate").color, points: rows.map((r) => ({ x: r.time_display, y: r.water_rate })) },
+              { name: "Oil", axis: this._fs("oil_rate_bopd").axis, color: this._fs("oil_rate_bopd").color, points: rows.map((r) => ({ x: r.time_display, y: r.oil_rate_bopd })) },
+              { name: "Gas (MMscfd)", axis: this._fs("gas_rate_mscfd").axis, color: this._fs("gas_rate_mscfd").color, points: rows.map((r) => ({ x: r.time_display, y: (r.gas_rate_mscfd || 0) / 1000 })) }
             ]
           }, { logScale: false, xFormat: shm });
         }
@@ -793,6 +929,8 @@
       if (this.activeTab === "aiTab") this.chartEngine.render(this.ui.forecastChart, { title: "AI Forecast", series: aiSeries }, { logScale: false });
 
       if (this.activeTab === "summaryTab") this._renderReportTables(rows);
+      this._buildFieldSettings();
+      this._applyGridSettings();
     }
 
     _xlTable(container, headers, bodyRows) {
@@ -1243,6 +1381,10 @@
         const o = Object.assign({}, r);
         Object.keys(dec).forEach((k) => { if (Number.isFinite(Number(o[k]))) o[k] = Number(o[k]).toFixed(dec[k]); });
         if (Number.isFinite(Number(o.gas_rate_mscfd))) o.gas_rate_mmscfd = (Number(o.gas_rate_mscfd) / 1000).toFixed(3);
+        cols.forEach((k) => {
+          const d = this._fs(k).decimals;
+          if (d != null && Number.isFinite(Number(o[k]))) o[k] = Number(o[k]).toFixed(d);
+        });
         return o;
       });
       const outCols = cols.slice();

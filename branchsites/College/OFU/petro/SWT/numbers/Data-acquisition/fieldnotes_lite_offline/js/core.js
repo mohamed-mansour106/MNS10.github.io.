@@ -18,6 +18,7 @@
       this.currentAi = null;
       this.activeTab = "fieldTab";
       this.activeChartTab = "pressure";
+      this.activeSummaryChart = "rates";
       this.autosave = AppUtils.debounce(() => this.safe(() => this.projectManager.saveToLocalStorage()), 400);
       this._dbgEl = null;
     }
@@ -85,6 +86,7 @@
         panels: Array.from(document.querySelectorAll(".tab-panel")),
         menuButtons: Array.from(document.querySelectorAll(".menubar button")),
         chartTabButtons: Array.from(document.querySelectorAll("#chartTabs button")),
+        summaryChartButtons: Array.from(document.querySelectorAll("#summaryChartTabs button")),
         winMin: document.querySelector('.title-actions .win-control'),
         winMax: document.querySelectorAll('.title-actions .win-control')[1],
         winClose: document.querySelector('.title-actions .win-control.close'),
@@ -279,6 +281,11 @@
         this.ui.chartTabButtons.forEach((x) => x.classList.toggle("active", x === b));
         this.renderCharts();
       }, `chartTab:${b.dataset.chart}`));
+      this.ui.summaryChartButtons.forEach((b) => this.on(b, "click", () => {
+        this.activeSummaryChart = b.dataset.schart;
+        this.ui.summaryChartButtons.forEach((x) => x.classList.toggle("active", x === b));
+        this.renderCharts();
+      }, `summaryChart:${b.dataset.schart}`));
 
       // Window controls
       if (this.ui.winMin) this.ui.winMin.addEventListener("click", () => this.safe(() => this.toggleMinimize()));
@@ -735,10 +742,24 @@
         if (payload) this.chartEngine.render(this.ui.plotChart, payload, popts);
       }
 
-      if (this.activeTab === "summaryTab") this.chartEngine.render(this.ui.hornerChart, {
-        title: "Horner Plot",
-        series: [{ name: "Horner", axis: "left", color: "#7ad0cc", points: rows.filter((r) => r.horner_x != null).map((r) => ({ x: r.horner_x, y: r.pressure_psia })) }]
-      }, { logScale: false });
+      if (this.activeTab === "summaryTab") {
+        const shm = (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null;
+        if ((this.activeSummaryChart || "rates") === "gor") {
+          this.chartEngine.render(this.ui.hornerChart, {
+            title: "GOR vs Time",
+            series: [{ name: "GOR", axis: "left", color: "#f3c96b", points: rows.map((r) => ({ x: r.time_display, y: r.total_gor })) }]
+          }, { logScale: cfg.logScale, xFormat: shm });
+        } else {
+          this.chartEngine.render(this.ui.hornerChart, {
+            title: "Oil + Gas + Water Rate vs Time",
+            series: [
+              { name: "Water", axis: "left", color: "#d47ceb", points: rows.map((r) => ({ x: r.time_display, y: r.water_rate })) },
+              { name: "Oil", axis: "left", color: "#45c0ba", points: rows.map((r) => ({ x: r.time_display, y: r.oil_rate_bopd })) },
+              { name: "Gas (MMscfd)", axis: "right", color: "#7bb2f7", points: rows.map((r) => ({ x: r.time_display, y: (r.gas_rate_mscfd || 0) / 1000 })) }
+            ]
+          }, { logScale: false, xFormat: shm });
+        }
+      }
 
       if (this.activeTab === "rtaTab") this.chartEngine.render(this.ui.diagnosticChart, {
         title: "Diagnostic Log-Log",

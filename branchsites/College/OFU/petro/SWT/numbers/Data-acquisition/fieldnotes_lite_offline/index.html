@@ -92,6 +92,7 @@
       <main class="center-area">
         <div class="tabs" role="tablist">
           <button class="tab active" data-tab="fieldTab">Field Measurement</button>
+          <button class="tab" data-tab="plotTab">Plots</button>
           <button class="tab" data-tab="summaryTab">Production Summary</button>
           <button class="tab" data-tab="rtaTab">Rate Transient Analysis</button>
           <button class="tab" data-tab="declineTab">Decline Curve</button>
@@ -121,16 +122,23 @@
               <div id="gridPager" class="pager"></div>
             </div>
             <div class="panel">
-              <div class="chart-tabs" id="chartTabs">
-                <button type="button" data-chart="pressure" class="active">Pressure / Rate</button>
-                <button type="button" data-chart="gor">GOR</button>
-                <button type="button" data-chart="oil">Oil Rate</button>
-                <button type="button" data-chart="gas">Gas Rate (MMscfd)</button>
-                <button type="button" data-chart="water">Water Rate</button>
-                <button type="button" data-chart="watercut">Water Cut (%)</button>
-              </div>
+              <div class="panel-title">Pressure vs Time / Rate vs Time</div>
               <canvas id="mainChart" width="1100" height="260"></canvas>
             </div>
+          </div>
+        </section>
+
+        <section id="plotTab" class="tab-panel">
+          <div class="panel">
+            <div class="chart-tabs" id="chartTabs">
+              <button type="button" data-chart="pressure" class="active">Pressure / Rate</button>
+              <button type="button" data-chart="gor">GOR</button>
+              <button type="button" data-chart="oil">Oil Rate</button>
+              <button type="button" data-chart="gas">Gas Rate (MMscfd)</button>
+              <button type="button" data-chart="water">Water Rate</button>
+              <button type="button" data-chart="watercut">Water Cut (%)</button>
+            </div>
+            <canvas id="plotChart" width="1100" height="260"></canvas>
           </div>
         </section>
 

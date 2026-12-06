@@ -29,6 +29,15 @@ button, input, select, textarea {
   color: var(--text);
 }
 
+/* Default themed look for buttons outside the toolbars so text stays readable on light UA backgrounds */
+button {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #2d3754, #242d45);
+  color: var(--text);
+  padding: 5px 11px;
+  cursor: pointer;
+}
+
 .desktop-window {
   width: 100%;
   height: 100%;

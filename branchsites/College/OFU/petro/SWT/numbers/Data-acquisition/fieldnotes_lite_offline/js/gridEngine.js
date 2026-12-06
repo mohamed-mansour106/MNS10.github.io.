@@ -2,7 +2,22 @@
   "use strict";
 
   // Display decimals per column (stored values keep full precision).
-  const DISPLAY_DECIMALS = { choke_size: 0, wellhead_pressure_psia: 1, pressure_psia: 1, wellhead_temp_f: 0, temperature_f: 0, separator_pressure: 0, separator_temperature: 0 };
+  const DISPLAY_DECIMALS = { choke_size: 0, wellhead_pressure_psia: 1, pressure_psia: 1, wellhead_temp_f: 0, temperature_f: 0, separator_pressure: 0, separator_temperature: 0,
+    sepline_pressure: 1, differential_pressure_dp: 1, orifice_plate_size: 3,
+    oil_rate_bopd: 2, oil_rate_60f: 2, combined_oil_rate_interval: 2,
+    api_gravity: 2, api_temperature: 0, api_60f: 2,
+    shrinkage_factor: 3, water_rate: 2, water_rate_bopd: 2 };
+  // Display-only transforms: stored values never change, only what the grid shows.
+  const DISPLAY_TRANSFORM = { gas_rate_mscfd: (v) => v / 1000, water_cut: (v) => v * 100 };
+  const DISPLAY_TRANSFORM_DECIMALS = { gas_rate_mscfd: 3, water_cut: 2 };
+  const DISPLAY_SUFFIX = { water_cut: "%" };
+  function fmtCell(key, val) {
+    const n = AppUtils.num(val, 0);
+    const t = DISPLAY_TRANSFORM[key] ? DISPLAY_TRANSFORM[key](n) : n;
+    const d = DISPLAY_DECIMALS[key] != null ? DISPLAY_DECIMALS[key] : DISPLAY_TRANSFORM_DECIMALS[key];
+    const s = d != null ? t.toFixed(d) : String(AppUtils.round(t, 5));
+    return DISPLAY_SUFFIX[key] ? s + DISPLAY_SUFFIX[key] : s;
+  }
 
   class GridEngine {
     constructor(container, pager, columnPanel, filterInput) {
@@ -54,6 +69,8 @@
     formatLabel(k) {
       if (k === "choke_size") return "Choke Size (/64\")";
       if (k === "sepline_pressure") return "Sealine Pressure";
+      if (k === "gas_rate_mscfd") return "Gas Rate (MMscfd)";
+      if (k === "water_cut") return "Water Cut (%)";
       return k.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
     }
 
@@ -139,7 +156,7 @@
         const tr = document.createElement("tr");
         cols.forEach((c) => {
           const td = document.createElement("td");
-          td.textContent = c.key === "time_min" ? AppUtils.fmtHM(row[c.key]) : (DISPLAY_DECIMALS[c.key] != null ? AppUtils.num(row[c.key], 0).toFixed(DISPLAY_DECIMALS[c.key]) : String(AppUtils.round(AppUtils.num(row[c.key], 0), 5)));
+          td.textContent = c.key === "time_min" ? AppUtils.fmtHM(row[c.key]) : fmtCell(c.key, row[c.key]);
           if (this.validator && !this.validator(row, c.key)) td.classList.add("invalid-cell");
           if (c.editable) td.addEventListener("dblclick", () => this.editCell(td, c.key, rows[start + localIndex]));
           tr.appendChild(td);
@@ -172,7 +189,7 @@
       const isT = key === "time_min";
       input.type = isT ? "text" : "number";
       if (isT) input.placeholder = "hh:mm:ss";
-      input.value = isT ? AppUtils.fmtHM(row[key]) : (DISPLAY_DECIMALS[key] != null ? Number(row[key]).toFixed(DISPLAY_DECIMALS[key]) : String(row[key]));
+      input.value = isT ? AppUtils.fmtHM(row[key]) : (DISPLAY_TRANSFORM[key] ? String(row[key]) : (DISPLAY_DECIMALS[key] != null ? Number(row[key]).toFixed(DISPLAY_DECIMALS[key]) : String(row[key])));
       if (key === "choke_size") { input.step = "1"; input.min = "1"; }
       if (key === "wellhead_pressure_psia") input.step = "0.1";
       if (key === "wellhead_temp_f") input.step = "1";

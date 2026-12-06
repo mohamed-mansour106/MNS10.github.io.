@@ -164,7 +164,8 @@
       ctx.setLineDash([]);
 
       this.legend(ctx, series, W - pad.r - 180, pad.t + 12);
-      this.axisTicks(ctx, xMin, xMax, pad.l, W - pad.r, H - pad.b, true);
+      const xFmt = options.xFormat === "hm" ? AppUtils.fmtHM : null;
+      this.axisTicks(ctx, xMin, xMax, pad.l, W - pad.r, H - pad.b, true, xFmt);
       this.axisTicks(ctx, lRange.rawMin, lRange.rawMax, pad.t, H - pad.b, 6, false);
       this.axisTicks(ctx, rRange.rawMin, rRange.rawMax, pad.t, H - pad.b, W - pad.r + 6, false);
 
@@ -183,7 +184,8 @@
         const tx = xMin + ((x - pad.l) / plotW) * (xMax - xMin);
         const nearest = this.findNearest(series, tx);
         if (nearest) {
-          const box = `${nearest.name}: x=${AppUtils.round(nearest.p.x, 3)} y=${AppUtils.round(nearest.p.y, 3)}`;
+          const xs = options.xFormat === "hm" ? AppUtils.fmtHM(nearest.p.x) : AppUtils.round(nearest.p.x, 3);
+          const box = `${nearest.name}: x=${xs} y=${AppUtils.round(nearest.p.y, 3)}`;
           ctx.fillStyle = "rgba(20,26,43,0.92)";
           ctx.fillRect(12, H - 26, Math.min(W - 20, box.length * 6.4), 18);
           ctx.strokeStyle = "#4e6aa3";
@@ -214,15 +216,15 @@
       return { min, max, rawMin, rawMax };
     }
 
-    axisTicks(ctx, min, max, p0, p1, fixed, horizontal) {
+    axisTicks(ctx, min, max, p0, p1, fixed, horizontal, fmt) {
       ctx.fillStyle = "#91a3c8";
       ctx.font = "10px Consolas";
       for (let i = 0; i <= 5; i++) {
         const v = min + (i / 5) * (max - min);
-        const txt = String(AppUtils.round(v, 2));
+        const txt = fmt ? fmt(v) : String(AppUtils.round(v, 2));
         if (horizontal) {
           const x = p0 + (i / 5) * (p1 - p0);
-          ctx.fillText(txt, x - 10, fixed + 12);
+          ctx.fillText(txt, x - (fmt ? 24 : 10), fixed + 12);
         } else {
           const y = p1 - (i / 5) * (p1 - p0);
           ctx.fillText(txt, fixed, y + 4);

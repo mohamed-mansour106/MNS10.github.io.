@@ -27,7 +27,7 @@
       canvas.addEventListener("mouseup", (e) => {
         const end = this.getPos(canvas, e);
         if (st.dragStart && Math.abs(end.x - st.dragStart.x) > 8 && st.seriesCache) {
-          const xr = this.selectX(st.seriesCache, canvas.width, st.dragStart.x, end.x);
+          const xr = this.selectX(st.seriesCache, st.view ? st.view.w : canvas.width, st.dragStart.x, end.x);
           if (xr) st.zoom = xr;
         }
         st.dragStart = null;
@@ -60,8 +60,16 @@
     draw(canvas, payload, options) {
       const st = this.states.get(canvas);
       const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const W = Math.max(280, Math.round(rect.width || canvas.width));
+      const H = Math.max(160, Math.round(rect.height || canvas.height));
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      st.view = { w: W, h: H };
       const pad = { l: 58, r: 58, t: 18, b: 34 };
       const plotW = W - pad.l - pad.r;
       const plotH = H - pad.t - pad.b;
@@ -266,9 +274,12 @@
 
     getPos(canvas, evt) {
       const r = canvas.getBoundingClientRect();
+      const st = this.states.get(canvas);
+      const vw = st && st.view ? st.view.w : canvas.width;
+      const vh = st && st.view ? st.view.h : canvas.height;
       return {
-        x: ((evt.clientX - r.left) / r.width) * canvas.width,
-        y: ((evt.clientY - r.top) / r.height) * canvas.height
+        x: ((evt.clientX - r.left) / r.width) * vw,
+        y: ((evt.clientY - r.top) / r.height) * vh
       };
     }
   }

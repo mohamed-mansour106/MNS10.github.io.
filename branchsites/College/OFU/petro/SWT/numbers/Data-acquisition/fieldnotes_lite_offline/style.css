@@ -174,6 +174,36 @@ textarea { resize: vertical; }
 
 .mono-box.tall { min-height: 340px; max-height: 460px; }
 
+.log-list {
+  border: 1px solid #445278;
+  background: #141b2d;
+  color: #bdc7df;
+  overflow-y: auto;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+.log-list.tall { min-height: 340px; max-height: 460px; }
+.log-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(68, 82, 120, 0.35);
+}
+.log-row:last-child { border-bottom: none; }
+.log-time { color: #7f8db0; flex: 0 0 auto; }
+.log-ico { flex: 0 0 auto; }
+.log-msg { flex: 1 1 auto; word-break: break-word; }
+.log-count {
+  flex: 0 0 auto;
+  background: #243356;
+  color: #9fd8d4;
+  border-radius: 8px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+.log-empty { padding: 8px; color: #7f8db0; }
+
 .center-area {
   display: flex;
   flex-direction: column;

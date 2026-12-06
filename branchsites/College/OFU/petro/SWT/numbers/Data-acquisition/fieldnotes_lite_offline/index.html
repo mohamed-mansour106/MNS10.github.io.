@@ -260,6 +260,24 @@
     </form>
   </dialog>
 
+  <dialog id="manualDialog" class="wizard-dialog manual-dialog">
+    <form method="dialog" id="manualForm">
+      <div class="panel-title">Add Manual Measurement</div>
+      <div class="config-form">
+        <label>Time (hh:mm:ss)<input id="mTime" type="text" inputmode="numeric" placeholder="00:00:00"></label>
+        <label>Pressure (psia)<input id="mPressure" type="number" step="any" inputmode="decimal"></label>
+        <label>Oil (bopd)<input id="mOil" type="number" step="any" inputmode="decimal"></label>
+        <label>Gas (mscfd)<input id="mGas" type="number" step="any" inputmode="decimal"></label>
+        <label>Water (bopd)<input id="mWater" type="number" step="any" inputmode="decimal"></label>
+        <label>Temp (F)<input id="mTemp" type="number" step="any" inputmode="decimal"></label>
+      </div>
+      <div class="wizard-actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button id="btnManualAdd" value="add">Add Row</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="js/utils.js"></script>
   <script src="js/projectManager.js"></script>
   <script src="js/configEngine.js"></script>

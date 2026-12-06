@@ -15636,6 +15636,80 @@ const questions =  [
     correctIndex: 0,
     explanation: "For example from 5,000 psi upstream down to 500 psi downstream: the drop is split between two chokes in series."
   },
+  // --- MODULE: H2S SAFETY (8 Questions) ---
+  {
+    question: "You enter an area and smell rotten eggs. What should you trust?",
+    options: ["Your nose, and keep working", "Your personal detector, and leave the area", "The color of the flare", "The sound of the wind"],
+    correctIndex: 1,
+    explanation: "H2S numbs the sense of smell within minutes, so odor is never a safe indicator. Trust the detector."
+  },
+  {
+    question: "Your detector reads 15 ppm H2S. Which zone are you in under the common site scheme?",
+    options: ["Green Zone", "Yellow Zone", "Red Zone", "Safe Zone"],
+    correctIndex: 1,
+    explanation: "A common site scheme uses Green below 10 ppm, Yellow from 10 to 100 ppm and Red above 100 ppm. Always follow your own site rules."
+  },
+  {
+    question: "A colleague falls inside a cellar and the detector reads 120 ppm. What do you do first?",
+    options: ["Enter quickly and pull him out", "Hold your breath and drag him", "Stay out, raise the alarm and call the rescue team", "Throw him a rope from the edge"],
+    correctIndex: 2,
+    explanation: "Entering without SCBA makes a second victim. Stay upwind, raise the alarm, and rescue only with SCBA."
+  },
+  {
+    question: "Why must SCBA be worn before any rescue attempt in an H2S area?",
+    options: ["Because it looks professional", "Because even a very short distance inside the gas area without protection can be fatal", "Because company photos require it", "Because it helps you run faster"],
+    correctIndex: 1,
+    explanation: "H2S acts extremely fast. Rescuers who entered without breathing protection have become victims themselves."
+  },
+  {
+    question: "The gas alarm sounds while you are almost done with a small job. What is the correct action?",
+    options: ["Finish the job quickly, then leave", "Leave everything, check the windsock and move upwind to the muster point", "Silence the alarm and continue", "Wait for a second alarm to be sure"],
+    correctIndex: 1,
+    explanation: "An alarm means gas. Work can be repeated; a life cannot. Move crosswind or upwind to high ground and the muster point."
+  },
+  {
+    question: "Can you enter a Red Zone alone if you are wearing SCBA?",
+    options: ["Yes, SCBA is enough", "Yes, if the job is short", "No, entry alone is forbidden; a team, a permit and a rescue plan are required", "Only during day shift"],
+    correctIndex: 2,
+    explanation: "Red Zone entry needs a special permit, full SCBA, a standby rescue team and a written rescue plan. Never alone."
+  },
+  {
+    question: "After rescue, the casualty says he feels fine and wants to go back to work. What is correct?",
+    options: ["Let him work if he feels fine", "Send him to hospital anyway, because H2S effects can return hours later", "Give him water and rest for five minutes", "Ask him to sign a waiver"],
+    correctIndex: 1,
+    explanation: "Pulmonary edema and other effects can be delayed, so every H2S casualty needs medical evaluation even if he looks fine."
+  },
+  {
+    question: "Why are H2S detectors placed in low spots like the cellar or under the separator?",
+    options: ["To protect them from rain", "Because H2S is slightly heavier than air and collects in low areas", "Because the cables are short", "Because high places are windy"],
+    correctIndex: 1,
+    explanation: "H2S is about 1.19 times as heavy as air, so it accumulates in low, poorly ventilated spots first."
+  },
+  // --- MODULE: PRESSURE TEST BASICS (4 Questions) ---
+  {
+    question: "What is the main purpose of a pressure test before opening the well?",
+    options: ["To clean the line with water", "To prove the equipment holds a pressure above its working pressure while everyone is still safe", "To measure the oil rate", "To warm up the pump"],
+    correctIndex: 1,
+    explanation: "The test makes the equipment prove itself under a pressure higher than real work, before the well is opened on it."
+  },
+  {
+    question: "What is the difference between working pressure and test pressure?",
+    options: ["They are always equal", "Test pressure is always lower", "Test pressure is higher than working pressure to provide a safety margin", "Working pressure applies only to pumps"],
+    correctIndex: 2,
+    explanation: "Test pressure exceeds working pressure so the equipment keeps a margin against surges, sudden closures and temperature effects."
+  },
+  {
+    question: "During the hold period, the chart shows the pressure slowly dropping. What does this mean?",
+    options: ["Normal, ignore it", "The test fails; find and fix the leak now, while still in a safe condition", "The gauge is broken", "The well is flowing"],
+    correctIndex: 1,
+    explanation: "A falling pressure during the hold means a leak or a problem. Fixing it now, with no open well, is the best possible time."
+  },
+  {
+    question: "Why is a hydrostatic (water) test preferred over a pneumatic (gas) test?",
+    options: ["Water is cheaper", "A liquid stores far less energy than compressed gas, so a failure is much less violent", "Gas is hard to find", "Water shows the leaks better"],
+    correctIndex: 1,
+    explanation: "Compressed gas stores large energy that releases violently on failure; water stores little, making hydrostatic testing the safer choice."
+  }
 ];
 
 console.log("Total Questions: " + questions.length);

@@ -106,7 +106,25 @@
       registerToken(true);
       return;
     }
-    addBtn("ofuPushBtn", "Get notifications", subscribe);
+    // Permission is "default": only nag when this device is not already subscribed.
+    // Android PWA/Chrome can report "default" while a subscription exists, and the
+    // local flag remembers a successful subscribe on this device.
+    var settled = false;
+    var showBtn = function () { if (!settled) { settled = true; addBtn("ofuPushBtn", "Get notifications", subscribe); } };
+    var slow = setTimeout(showBtn, 3000);
+    navigator.serviceWorker.ready
+      .then(function (reg) { return reg.pushManager.getSubscription(); })
+      .then(function (sub) {
+        clearTimeout(slow);
+        if (sub || localStorage.getItem("ofu_push") === "1") {
+          settled = true;
+          removeBtn("ofuPushBtn"); // in case the slow path already showed it
+          if (sub) registerToken(true); // refresh the stored token silently
+          return;
+        }
+        showBtn();
+      })
+      .catch(function () { clearTimeout(slow); showBtn(); });
   }
 
   function loadScript(src) {

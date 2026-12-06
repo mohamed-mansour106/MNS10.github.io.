@@ -41,18 +41,29 @@
       d.style.position = 'fixed';
       d.style.right = '8px';
       d.style.bottom = '8px';
-      d.style.width = '340px';
-      d.style.maxHeight = '240px';
+      d.style.width = 'auto';
+      d.style.maxWidth = 'calc(100vw - 16px)';
+      d.style.maxHeight = 'none';
       d.style.overflow = 'auto';
       d.style.fontFamily = 'Segoe UI, Tahoma, sans-serif';
       d.style.fontSize = '12px';
       d.style.background = 'rgba(10,12,18,0.85)';
       d.style.color = '#cfe8ff';
       d.style.border = '1px solid #345';
-      d.style.padding = '8px';
+      d.style.padding = '4px 8px';
       d.style.zIndex = 99999;
-      d.innerHTML = '<strong>Debug</strong><div id="app-debug-log"></div>';
+      d.innerHTML = '<div id="app-debug-head" style="cursor:pointer;user-select:none;">Debug &#9656;</div><div id="app-debug-log" style="display:none;margin-top:4px;"></div>';
       document.body.appendChild(d);
+      const head = d.querySelector('#app-debug-head');
+      const log = d.querySelector('#app-debug-log');
+      head.addEventListener('click', () => {
+        const open = log.style.display !== 'none';
+        log.style.display = open ? 'none' : 'block';
+        head.textContent = open ? 'Debug \u25B8' : 'Debug \u25BE';
+        d.style.width = open ? 'auto' : '340px';
+        d.style.maxHeight = open ? 'none' : '240px';
+        d.style.padding = open ? '4px 8px' : '8px';
+      });
       this._dbgEl = document.getElementById('app-debug-log');
     }
 

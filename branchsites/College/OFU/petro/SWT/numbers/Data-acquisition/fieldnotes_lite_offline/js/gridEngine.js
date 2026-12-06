@@ -11,6 +11,20 @@
   const DISPLAY_TRANSFORM = { gas_rate_mscfd: (v) => v / 1000, water_cut: (v) => v * 100 };
   const DISPLAY_TRANSFORM_DECIMALS = { gas_rate_mscfd: 3, water_cut: 2 };
   const DISPLAY_SUFFIX = { water_cut: "%" };
+  const ORIG_DECIMALS = Object.assign({}, DISPLAY_DECIMALS);
+  const LABEL_OVERRIDES = {};
+  window.GridFieldConfig = {
+    setDecimals: function (k, d) {
+      if (d == null || d === "") {
+        if (ORIG_DECIMALS[k] != null) DISPLAY_DECIMALS[k] = ORIG_DECIMALS[k]; else delete DISPLAY_DECIMALS[k];
+      } else {
+        DISPLAY_DECIMALS[k] = Math.max(0, Math.min(6, parseInt(d, 10) || 0));
+      }
+    },
+    setLabel: function (k, l) {
+      if (!l) delete LABEL_OVERRIDES[k]; else LABEL_OVERRIDES[k] = l;
+    }
+  };
   function fmtCell(key, val) {
     const n = AppUtils.num(val, 0);
     const t = DISPLAY_TRANSFORM[key] ? DISPLAY_TRANSFORM[key](n) : n;
@@ -35,6 +49,7 @@
       this.onEdit = null;
       this.onError = null;
       this.validator = null;
+      this.settingsHidden = new Set();
 
       this.filterInput.addEventListener("input", () => {
         this.page = 1;
@@ -44,6 +59,17 @@
 
     setValidator(fn) {
       this.validator = fn;
+    }
+
+    refreshLabels() {
+      this.columns.forEach((c) => { c.label = this.formatLabel(c.key); });
+      this.buildColumnPanel();
+      this.render();
+    }
+
+    setSettingsHidden(set) {
+      this.settingsHidden = set || new Set();
+      this.render();
     }
 
     inferColumns(rows) {
@@ -67,6 +93,7 @@
     }
 
     formatLabel(k) {
+      if (LABEL_OVERRIDES[k]) return LABEL_OVERRIDES[k];
       if (k === "choke_size") return "Choke Size (/64\")";
       if (k === "sepline_pressure") return "Sealine Pressure";
       if (k === "gas_rate_mscfd") return "Gas Rate (MMscfd)";
@@ -106,7 +133,7 @@
     }
 
     getVisibleColumns() {
-      return this.columns.filter((c) => this.visible.has(c.key));
+      return this.columns.filter((c) => this.visible.has(c.key) && !this.settingsHidden.has(c.key));
     }
 
     getFilteredSortedRows() {
@@ -115,7 +142,7 @@
       if (text) {
         list = this.rows.filter((r) => {
           for (const c of this.columns) {
-            if (!this.visible.has(c.key)) continue;
+            if (!this.visible.has(c.key) || this.settingsHidden.has(c.key)) continue;
             const v = String(r[c.key] == null ? "" : r[c.key]).toLowerCase();
             if (v.includes(text)) return true;
           }

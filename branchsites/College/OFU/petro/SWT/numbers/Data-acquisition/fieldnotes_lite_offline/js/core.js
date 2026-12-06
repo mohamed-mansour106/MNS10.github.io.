@@ -655,31 +655,31 @@
     }
 
     _applyGridSettings() {
-      if (!this.gridEngine || !window.GridFieldConfig) return;
+      if (!this.grid || !window.GridFieldConfig) return;
       const hidden = new Set();
-      this.gridEngine.columns.forEach((c) => {
+      this.grid.columns.forEach((c) => {
         const st = this._fs(c.key);
         window.GridFieldConfig.setDecimals(c.key, st.decimals);
         window.GridFieldConfig.setLabel(c.key, st.label);
         if (!st.visible) hidden.add(c.key);
       });
-      this.gridEngine.refreshLabels();
-      this.gridEngine.setSettingsHidden(hidden);
+      this.grid.refreshLabels();
+      this.grid.setSettingsHidden(hidden);
       const mm = { mPressure: "wellhead_pressure_psia", mOil: "oil_rate_bopd", mGas: "gas_rate_mscfd", mWater: "water_rate", mTemp: "wellhead_temp_f" };
       Object.keys(mm).forEach((id) => {
         const el = byId(id);
         if (el && el.parentElement && el.parentElement.firstChild) {
-          el.parentElement.firstChild.nodeValue = this._fs(mm[id]).label || this.gridEngine.formatLabel(mm[id]);
+          el.parentElement.firstChild.nodeValue = this._fs(mm[id]).label || this.grid.formatLabel(mm[id]);
         }
       });
     }
 
     _buildFieldSettings(force) {
       const host = document.getElementById("fieldSettings");
-      if (!host || !this.gridEngine || !this.gridEngine.columns.length) return;
-      if (!force && host.childElementCount === this.gridEngine.columns.length) return;
+      if (!host || !this.grid || !this.grid.columns.length) return;
+      if (!force && host.childElementCount === this.grid.columns.length) return;
       host.innerHTML = "";
-      this.gridEngine.columns.forEach((c) => {
+      this.grid.columns.forEach((c) => {
         const key = c.key;
         const st = this._fs(key);
         const det = document.createElement("details");

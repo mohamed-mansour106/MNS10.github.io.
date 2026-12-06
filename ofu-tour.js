@@ -41,7 +41,7 @@
   }
   function start() { i = 0; end(); show(); }
   root.OFUTour = { start: start, reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} } };
-  function ofuPage() { var p = decodeURIComponent(location.pathname), k = p.indexOf("/MNS10.github.io./"), rel = k >= 0 ? p.slice(k + 18) : p.replace(/^\//, ""); return rel === "" || rel === "index.html" || /^branchsites\/(SWT-Community|College)\//.test(rel); }
+  function ofuPage() { var p = decodeURIComponent(location.pathname), k = p.indexOf("/MNS10.github.io./"), rel = k >= 0 ? p.slice(k + 18) : p.replace(/^\//, ""); return /^branchsites\/(SWT-Community|College)\//.test(rel); }
   function boot() { if (/[?&]tour=1\b/.test(location.search) || (root.OFU_TOUR_AUTO && ofuPage() && !seen())) start(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })(window);

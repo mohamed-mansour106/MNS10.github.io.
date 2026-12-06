@@ -563,7 +563,7 @@
           dashed: true,
           points: s.points
         })))
-      }, { logScale: cfg.logScale });
+      }, { logScale: cfg.logScale, xFormat: (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null });
 
       if (this.activeTab === "summaryTab") this.chartEngine.render(this.ui.hornerChart, {
         title: "Horner Plot",

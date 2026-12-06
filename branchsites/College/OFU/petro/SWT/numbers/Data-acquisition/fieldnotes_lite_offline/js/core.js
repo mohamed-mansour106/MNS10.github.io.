@@ -269,7 +269,7 @@
     mountEvents() {
       console.log("🔧 Starting mountEvents...");
       this.ui.tabs.forEach((tab) => this.on(tab, "click", () => this.switchTab(tab.dataset.tab), `tab:${tab.dataset.tab}`));
-      this.ui.menuButtons.forEach((b) => this.on(b, "click", () => this.onMenu(b.dataset.menu), `menu:${b.dataset.menu}`));
+      this.ui.menuButtons.forEach((b) => this.on(b, "click", () => this.onMenu(b.dataset.menu, b), `menu:${b.dataset.menu}`));
 
       // Window controls
       if (this.ui.winMin) this.ui.winMin.addEventListener("click", () => this.safe(() => this.toggleMinimize()));
@@ -382,7 +382,7 @@
       this.renderCharts();
     }
 
-    onMenu(name) {
+    onMenu(name, btn) {
       const map = {
         file: "projectTab",
         data: "fieldTab",
@@ -395,8 +395,57 @@
         report: "summaryTab",
         help: "logTab"
       };
+      if (name !== "measurement") this._closeMeasureMenu();
       this.switchTab(map[name] || "fieldTab");
+      if (name === "measurement" && btn) this._toggleMeasureMenu(btn);
       if (name === "help") this.log("Help: Use Start or Demo, then Solve/Forecast.");
+    }
+
+    _toggleMeasureMenu(anchor) {
+      if (this._measureMenu) {
+        this._closeMeasureMenu();
+        return;
+      }
+      const items = [
+        ["\u25B6 Start acquisition", () => this.startAcquisition()],
+        ["\u23F8 Stop acquisition", () => this.stopAcquisition()],
+        ["\u270F Manual entry", () => this.manualInput()],
+        ["\u2699 Simulation setup", () => this.openSimulationWizard()]
+      ];
+      const drop = document.createElement("div");
+      drop.className = "menu-drop";
+      items.forEach((pair) => {
+        const it = document.createElement("button");
+        it.type = "button";
+        it.textContent = pair[0];
+        it.addEventListener("click", () => {
+          this._closeMeasureMenu();
+          this.safe(pair[1]);
+        });
+        drop.appendChild(it);
+      });
+      document.body.appendChild(drop);
+      const r = anchor.getBoundingClientRect();
+      drop.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 190)) + "px";
+      drop.style.top = (r.bottom + 4) + "px";
+      this._measureMenu = drop;
+      setTimeout(() => {
+        this._measureOutside = (e) => {
+          if (!drop.contains(e.target) && e.target !== anchor) this._closeMeasureMenu();
+        };
+        document.addEventListener("click", this._measureOutside);
+      }, 0);
+    }
+
+    _closeMeasureMenu() {
+      if (this._measureMenu) {
+        this._measureMenu.remove();
+        this._measureMenu = null;
+      }
+      if (this._measureOutside) {
+        document.removeEventListener("click", this._measureOutside);
+        this._measureOutside = null;
+      }
     }
 
     recomputeAll(status) {

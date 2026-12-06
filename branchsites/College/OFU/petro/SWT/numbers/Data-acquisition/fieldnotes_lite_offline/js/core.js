@@ -910,8 +910,15 @@
         "water_cut", "gor", "delta_p", "pi", "cum_oil_bbl", "cum_gas_mscf", "cum_water_bbl"
       ];
       const dec = { pressure_psia: 1, temperature_f: 0 };
-      const shown = filtered.map((r) => { const o = Object.assign({}, r); Object.keys(dec).forEach((k) => { if (Number.isFinite(Number(o[k]))) o[k] = Number(o[k]).toFixed(dec[k]); }); return o; });
-      AppUtils.downloadText("filtered_export.csv", AppUtils.toCSV(shown, cols), "text/csv");
+      const shown = filtered.map((r) => {
+        const o = Object.assign({}, r);
+        Object.keys(dec).forEach((k) => { if (Number.isFinite(Number(o[k]))) o[k] = Number(o[k]).toFixed(dec[k]); });
+        if (Number.isFinite(Number(o.gas_rate_mscfd))) o.gas_rate_mmscfd = (Number(o.gas_rate_mscfd) / 1000).toFixed(3);
+        return o;
+      });
+      const outCols = cols.slice();
+      outCols.splice(outCols.indexOf("gas_rate_mscfd") + 1, 0, "gas_rate_mmscfd");
+      AppUtils.downloadText("filtered_export.csv", AppUtils.toCSV(shown, outCols), "text/csv");
       this.log(`Exported CSV rows: ${filtered.length}`);
     }
 

@@ -130,6 +130,7 @@
         btnToggleColumns: byId("btnToggleColumns"),
         columnPanel: byId("columnPanel"),
         mainChart: byId("mainChart"),
+        plotChart: byId("plotChart"),
         hornerChart: byId("hornerChart"),
         diagnosticChart: byId("diagnosticChart"),
         declineChart: byId("declineChart"),
@@ -194,6 +195,7 @@
         this.mountEvents();
         this.mountFallbackDelegates();
         this.chartEngine.attach(this.ui.mainChart);
+        this.chartEngine.attach(this.ui.plotChart);
         this.chartEngine.attach(this.ui.hornerChart);
         this.chartEngine.attach(this.ui.diagnosticChart);
         this.chartEngine.attach(this.ui.declineChart);
@@ -395,7 +397,7 @@
         data: "fieldTab",
         measurement: "fieldTab",
         analysis: "summaryTab",
-        plot: "declineTab",
+        plot: "plotTab",
         grid: "fieldTab",
         solver: "declineTab",
         ai: "aiTab",
@@ -690,7 +692,18 @@
         overlayRateSeries.push({ name: `${w.name} Oil`, axis: "left", color: colorP, dashed: idx > 0, points: processed.rows.map((r) => ({ x: r.time_display, y: r.oil_rate_bopd })) });
       });
 
-      if (this.activeTab === "fieldTab") {
+      if (this.activeTab === "fieldTab") this.chartEngine.render(this.ui.mainChart, {
+        title: "Pressure and Rate vs Time",
+        series: overlayPressureSeries.concat(overlayRateSeries.map((s) => ({
+          name: s.name,
+          axis: "right",
+          color: s.color,
+          dashed: true,
+          points: s.points
+        })))
+      }, { logScale: cfg.logScale, xFormat: (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null });
+
+      if (this.activeTab === "plotTab") {
         const hm = (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null;
         const one = (name, color, yFn) => [{ name: name, axis: "left", color: color, points: rows.map((r) => ({ x: r.time_display, y: yFn(r) })) }];
         const ctab = this.activeChartTab || "pressure";
@@ -719,7 +732,7 @@
           payload = { title: "Water Cut vs Time (%)", series: one("Water Cut", "#d47ceb", (r) => (r.water_cut || 0) * 100) };
           popts = { logScale: false, xFormat: hm };
         }
-        if (payload) this.chartEngine.render(this.ui.mainChart, payload, popts);
+        if (payload) this.chartEngine.render(this.ui.plotChart, payload, popts);
       }
 
       if (this.activeTab === "summaryTab") this.chartEngine.render(this.ui.hornerChart, {
@@ -751,6 +764,7 @@
     exportActiveChart() {
       const map = {
         fieldTab: this.ui.mainChart,
+        plotTab: this.ui.plotChart,
         summaryTab: this.ui.hornerChart,
         rtaTab: this.ui.diagnosticChart,
         declineTab: this.ui.declineChart,

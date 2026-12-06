@@ -16,9 +16,10 @@ const ok = q.active !== false && q.id && typeof q.question === "string" && Array
   && Date.now() < pub + (Number(q.hours) > 0 ? Number(q.hours) : 24) * 3600 * 1000;
 if (!ok) { console.log("No active, unexpired question. Nothing to send."); process.exit(0); }
 
+const FORCE = process.env.FORCE === "true";
 const metaRef = db.collection("meta").doc("mcqNotifier");
 const m = await metaRef.get();
-if (m.exists && m.data().lastId === q.id) { console.log(`Question ${q.id} was already announced. Nothing to send.`); process.exit(0); }
+if (!FORCE && m.exists && m.data().lastId === q.id) { console.log(`Question ${q.id} was already announced. Nothing to send.`); process.exit(0); }
 
 const clip = (s, n) => { s = String(s).replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 const title = "Question of the day";
@@ -34,6 +35,7 @@ for (let i = 0; i < tokens.length; i += 500) {
   sent += res.successCount; failed += res.failureCount;
   const dead = [];
   res.responses.forEach((r, idx) => {
+    if (!r.success) console.log(`send failed for token #${idx}: code=${r.error && r.error.code} msg=${r.error && r.error.message}`);
     const c = r.error && r.error.code;
     if (c === "messaging/registration-token-not-registered" || c === "messaging/invalid-registration-token") dead.push(batch[idx]);
   });

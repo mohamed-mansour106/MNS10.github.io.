@@ -31,6 +31,34 @@
             </div>
         </div>
     </nav>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-header">
+            <div class="logo-icon">W</div>
+            <button class="close-btn" id="closeMobileMenu">×</button>
+        </div>
+
+        <div class="mobile-menu-content">
+            <a href="WTAcademy/Academy.html" class="mobile-menu-item btn-primary">
+                Home
+            </a>
+            <a href="Learn/learn.html" class="mobile-menu-item" >
+                Learn
+            </a>
+            <a href="News/News.html" class="mobile-menu-item" >
+                Posts
+            </a>
+            <a href="profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">
+                Profile
+            </a>
+            <a href="login.html" class="mobile-menu-item" id="mobileLoginLink">
+                Login
+            </a>
+            <button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">
+                Sign Out
+            </button>
+        </div>
+    </div>
 
     <!-- Main Content -->
     <main class="container main-content">
@@ -177,6 +205,20 @@
           shown = true; run(u);
         });
       } catch (e) {}
+    })();
+    </script>
+    <script>
+    /* Mobile menu overlay toggle */
+    (function () {
+      var openBtn = document.getElementById("mobileMenuBtn");
+      var closeBtn = document.getElementById("closeMobileMenu");
+      var overlay = document.getElementById("mobileMenuOverlay");
+      if (openBtn && overlay) {
+        openBtn.addEventListener("click", function () { overlay.classList.add("active"); });
+      }
+      if (closeBtn && overlay) {
+        closeBtn.addEventListener("click", function () { overlay.classList.remove("active"); });
+      }
     })();
     </script>
 </body>

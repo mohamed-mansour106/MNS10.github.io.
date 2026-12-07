@@ -1,42 +1,144 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>ملابس | محل ملابس - زمورة</title>
+<meta name="robots" content="noindex,nofollow"><title>ملابس | Malabis</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fff7fa;color:#3a2230}
-header{background:#d81b60;color:#fff;text-align:center;padding:24px 16px}header h1{margin:0 0 6px;font-size:2rem}header p{margin:0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fff7fa;color:#3a2230;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+#sample{background:#3a2230;color:#ffd9e6;font-size:.7rem;text-align:center;padding:5px 8px}
+#offer{background:linear-gradient(90deg,#ff8f00,#e53935);color:#fff;text-align:center;padding:9px 10px;font-weight:bold;font-size:.9rem}
+#offer small{display:block;font-weight:normal;opacity:.95;margin-top:2px;font-size:.78rem}
+header{background:#d81b60;color:#fff;padding:18px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:1.8rem}header p{margin:2px 0 0;font-size:.85rem}
+#lang{background:#fff;color:#d81b60;border:0;border-radius:16px;padding:6px 14px;font-weight:bold}
 .bar{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 6px #0002}
 .bar input{display:block;width:calc(100% - 24px);margin:10px 12px 4px;padding:10px 14px;border:2px solid #f3c9d8;border-radius:22px;font:inherit;font-size:1rem;outline:0}
 .bar input:focus{border-color:#d81b60}
-nav{display:flex;overflow-x:auto;white-space:nowrap}nav a,nav button{flex:1;padding:9px 8px;text-align:center;color:#d81b60;text-decoration:none;font-weight:bold;font-size:.8rem}
-section{max-width:960px;margin:auto;padding:20px 14px;scroll-margin-top:110px}
-h2{color:#d81b60;margin:0 0 12px;border-right:5px solid #d81b60;padding-right:10px}
+nav{display:flex;overflow-x:auto;white-space:nowrap}
+nav button,nav a{flex:1;border:0;background:#fff;color:#d81b60;font-weight:bold;font-size:.74rem;padding:9px 5px;border-bottom:3px solid transparent;text-decoration:none;text-align:center}
+nav button.on{border-bottom-color:#d81b60;background:#fff0f5}
+#new{max-width:960px;margin:auto;padding:14px 14px 0}
+#new h3{margin:0 0 8px;color:#d81b60;font-size:1rem}
+#strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+#strip div{flex:0 0 84px;text-align:center;font-size:.7rem;position:relative}
+#strip img{width:84px;height:84px;object-fit:cover;border-radius:12px;display:block;background:#f3c9d8}
+#strip i{position:absolute;top:4px;inset-inline-start:4px;background:#e53935;color:#fff;border-radius:8px;font-size:.6rem;font-style:normal;padding:1px 6px}
+.fb{display:inline-block;margin-top:6px;color:#d81b60;font-size:.8rem;font-weight:bold}
+section{max-width:960px;margin:auto;padding:16px 14px;scroll-margin-top:110px}
+.cat{display:none}.cat.on,.cat.s{display:block}body.searching .cat.on:not(.s){display:none}
+h2{color:#d81b60;margin:0 0 12px;border-inline-start:5px solid #d81b60;padding-inline-start:10px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:#fff;border:1px solid #f3d3df;border-radius:14px;padding:8px;text-align:center;font-size:.85rem}
-.card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px;background:#f3c9d8}
-.price{color:#d81b60;font-weight:bold;margin:4px 0}.mini{display:inline-block;background:#d81b60;color:#fff;padding:5px 16px;border-radius:16px;text-decoration:none;font-size:.8rem}
+.card{background:#fff;border:1px solid #f3d3df;border-radius:14px;padding:8px;text-align:center;font-size:.82rem;position:relative}
+.card img.p{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px;background:#f3c9d8;cursor:zoom-in}
+.heart{position:absolute;top:12px;inset-inline-end:12px;background:#fffc;border:0;border-radius:50%;width:32px;height:32px;font-size:1.1rem;color:#d81b60}
+.price{color:#d81b60;font-weight:bold;margin:4px 0}
+.opts{display:flex;gap:4px;margin:4px 0}.opts select{flex:1;min-width:0;font:inherit;font-size:.74rem;padding:4px 2px;border:1px solid #f3c9d8;border-radius:8px;background:#fff;color:#3a2230}
+.acts{display:flex;gap:4px;margin-top:4px}
+.b1,.b2{flex:1;border:0;border-radius:14px;padding:7px 4px;font-size:.74rem;font-weight:bold}
+.b1{background:#25d366;color:#fff}.b2{background:#fff0f5;color:#d81b60;border:1px solid #d81b60}
 #none{display:none;text-align:center;padding:30px;color:#a0476b}
-.btn{display:inline-block;background:#d81b60;color:#fff;padding:12px 24px;border-radius:24px;text-decoration:none;font-weight:bold}
-footer{background:#3a2230;color:#fff;text-align:center;padding:18px 16px}small{display:block;text-align:center;color:#999;padding:8px}
-nav button{flex:1;border:0;background:#fff;font:inherit;cursor:pointer;border-bottom:3px solid transparent;color:#d81b60;font-weight:bold;font-size:.74rem;padding:9px 5px;white-space:nowrap}nav button.on{border-bottom-color:#d81b60;background:#fff0f5}.cat{display:none}.cat.on,.cat.s{display:block}body.searching .cat.on:not(.s){display:none}</style></head><body>
-<header><h1>ملابس</h1><p>محل ملابس، أسعار في متناول الجميع</p></header>
-<div class="bar"><input id="q" type="search" placeholder="ابحثي عن منتج... (فستان، بيجامة، أطفال)" autocomplete="off"><nav><button class="tab" data-t="kn">كارديجان وصوف</button><button class="tab" data-t="dr">فساتين وعبايات</button><button class="tab" data-t="pj">بيجامات نسائية</button><button class="tab" data-t="kd">ملابس أطفال</button><button class="tab" data-t="bb">رضّع وجوارب</button><a href="#order">اطلبي</a></nav></div>
-<section class="cat" id="kn"><h2>كارديجان وصوف</h2><div class="grid"><div class="card" data-n="كارديجان مطرز بُردي كارديجان وصوف"><img loading="lazy" data-k="p01" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="كارديجان مطرز بُردي"><b>كارديجان مطرز بُردي</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="كارديجان أحمر بالورود كارديجان وصوف"><img loading="lazy" data-k="p02" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="كارديجان أحمر بالورود"><b>كارديجان أحمر بالورود</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="كارديجان أخضر بالورود كارديجان وصوف"><img loading="lazy" data-k="p04" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="كارديجان أخضر بالورود"><b>كارديجان أخضر بالورود</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="كارديجان بيج مطرز كارديجان وصوف"><img loading="lazy" data-k="p05" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="كارديجان بيج مطرز"><b>كارديجان بيج مطرز</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="جاكيت صوف بني كارديجان وصوف"><img loading="lazy" data-k="p06" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="جاكيت صوف بني"><b>جاكيت صوف بني</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="كارديجان رمادي بالورود كارديجان وصوف"><img loading="lazy" data-k="p07" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="كارديجان رمادي بالورود"><b>كارديجان رمادي بالورود</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div></div></section><section class="cat" id="dr"><h2>فساتين وعبايات</h2><div class="grid"><div class="card" data-n="فستان منزلي كاروهات فساتين وعبايات"><img loading="lazy" data-k="p12" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="فستان منزلي كاروهات"><b>فستان منزلي كاروهات</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="فستان أسود منقوش فساتين وعبايات"><img loading="lazy" data-k="p14" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="فستان أسود منقوش"><b>فستان أسود منقوش</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="عبايات مخمل شتوية فساتين وعبايات"><img loading="lazy" data-k="p19" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="عبايات مخمل شتوية"><b>عبايات مخمل شتوية</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="فساتين مخمل طويلة فساتين وعبايات"><img loading="lazy" data-k="p26" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="فساتين مخمل طويلة"><b>فساتين مخمل طويلة</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="فستان بيج طويل فساتين وعبايات"><img loading="lazy" data-k="p34" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="فستان بيج طويل"><b>فستان بيج طويل</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="فستان مخمل بني فساتين وعبايات"><img loading="lazy" data-k="p38" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="فستان مخمل بني"><b>فستان مخمل بني</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="فساتين مخمل بوردو وأزرق فساتين وعبايات"><img loading="lazy" data-k="p40" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="فساتين مخمل بوردو وأزرق"><b>فساتين مخمل بوردو وأزرق</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div></div></section><section class="cat" id="pj"><h2>بيجامات نسائية</h2><div class="grid"><div class="card" data-n="بيجامة مخمل بُردي ووردي بيجامات نسائية"><img loading="lazy" data-k="p21" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="بيجامة مخمل بُردي ووردي"><b>بيجامة مخمل بُردي ووردي</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="طقم مخمل أسود بيجامات نسائية"><img loading="lazy" data-k="p29" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم مخمل أسود"><b>طقم مخمل أسود</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div></div></section><section class="cat" id="kd"><h2>ملابس أطفال</h2><div class="grid"><div class="card" data-n="طقم بنات رياضي ملابس أطفال"><img loading="lazy" data-k="p15" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم بنات رياضي"><b>طقم بنات رياضي</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="طقم أولاد صوف ملابس أطفال"><img loading="lazy" data-k="p16" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم أولاد صوف"><b>طقم أولاد صوف</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="فستان بنات بالكرز ملابس أطفال"><img loading="lazy" data-k="p17" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="فستان بنات بالكرز"><b>فستان بنات بالكرز</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="بيجامة بنات شتوية ملابس أطفال"><img loading="lazy" data-k="p18" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="بيجامة بنات شتوية"><b>بيجامة بنات شتوية</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="طقم أولاد رياضي أسود ملابس أطفال"><img loading="lazy" data-k="p24" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم أولاد رياضي أسود"><b>طقم أولاد رياضي أسود</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="طقم أولاد بقبعة ملابس أطفال"><img loading="lazy" data-k="p28" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم أولاد بقبعة"><b>طقم أولاد بقبعة</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="طقم أولاد جيليه ملابس أطفال"><img loading="lazy" data-k="p30" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم أولاد جيليه"><b>طقم أولاد جيليه</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="جيليه بنات ملابس أطفال"><img loading="lazy" data-k="p31" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="جيليه بنات"><b>جيليه بنات</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="طقم بنات وردي ملابس أطفال"><img loading="lazy" data-k="p35" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم بنات وردي"><b>طقم بنات وردي</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="طقم أولاد أزرق ملابس أطفال"><img loading="lazy" data-k="p39" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم أولاد أزرق"><b>طقم أولاد أزرق</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="طقم أولاد أخضر ملابس أطفال"><img loading="lazy" data-k="p42" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم أولاد أخضر"><b>طقم أولاد أخضر</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="طقم أولاد شتوي ملابس أطفال"><img loading="lazy" data-k="p43" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم أولاد شتوي"><b>طقم أولاد شتوي</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div></div></section><section class="cat" id="bb"><h2>رضّع وجوارب</h2><div class="grid"><div class="card" data-n="طقم رضيع رضّع وجوارب"><img loading="lazy" data-k="p11" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="طقم رضيع"><b>طقم رضيع</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="أطقم بودي رضّع رضّع وجوارب"><img loading="lazy" data-k="p22" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="أطقم بودي رضّع"><b>أطقم بودي رضّع</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div><div class="card" data-n="جوارب أطفال رضّع وجوارب"><img loading="lazy" data-k="p09" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="جوارب أطفال"><b>جوارب أطفال</b><div class="price">السعر: ___ دج</div><a class="mini" href="#order">اطلبي</a></div></div></section>
-<div id="none">لا توجد نتائج. جربي كلمة أخرى.</div>
-<section id="order"><h2>اطلبي / تواصلي معنا</h2><p>راسلينا على ماسنجر بصورة المنتج الذي أعجبك، أو زوري المحل في زمورة، غليزان، الجزائر.</p><p><a class="btn" href="#">راسلينا على فيسبوك</a></p></section>
-<footer>ملابس، زمورة، غليزان، الجزائر</footer>
-<small>نموذج تجريبي خاص بصور من صفحتكم. الأسعار تضاف من صاحب المحل.</small>
+.loc{background:#fff;border-radius:14px;padding:14px;border:1px solid #f3d3df;line-height:1.9}
+.btn{display:inline-block;background:#d81b60;color:#fff;padding:10px 20px;border-radius:22px;text-decoration:none;font-weight:bold;margin:4px 4px 0 0;font-size:.85rem}
+.btn.g{background:#25d366}.btn.m{background:#0084ff}
+footer{background:#3a2230;color:#fff;text-align:center;padding:18px 16px}
+#fab{position:fixed;bottom:16px;inset-inline-start:14px;z-index:20;background:#d81b60;color:#fff;border:0;border-radius:26px;padding:12px 18px;font-weight:bold;box-shadow:0 3px 10px #0004}
+#fab b{background:#fff;color:#d81b60;border-radius:10px;padding:0 7px;margin-inline-start:4px}
+.ov{position:fixed;inset:0;background:#0007;z-index:30;display:none}.ov.on{display:block}
+#drawer{position:absolute;bottom:0;left:0;right:0;max-height:85vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px}
+#drawer h3{color:#d81b60;margin:10px 0 6px;font-size:1rem}
+.row{display:flex;gap:8px;align-items:center;border-bottom:1px solid #f3d3df;padding:6px 0;font-size:.8rem}
+.row img{width:44px;height:44px;border-radius:8px;object-fit:cover}.row span{flex:1}
+.row button{border:1px solid #d81b60;background:#fff;color:#d81b60;border-radius:10px;padding:2px 9px}
+.x{float:inline-end;background:none;border:0;font-size:1.4rem;color:#999}
+#modal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
+#mbox{background:#fff;border-radius:16px;width:100%;max-width:420px;max-height:96vh;overflow:auto;padding:10px;text-align:center;position:relative}
+#mimg{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#f3c9d8;touch-action:pan-y}
+.nv{position:absolute;top:34%;background:#fffd;border:0;border-radius:50%;width:38px;height:38px;font-size:1.3rem;color:#d81b60}
+#pv{inset-inline-start:14px}#nx{inset-inline-end:14px}
+</style></head><body>
+<div id="sample"></div>
+<div id="offer"></div>
+<header><div><h1 id="shop">ملابس</h1><p id="tag"></p></div><button id="lang">Français</button></header>
+<div class="bar"><input id="q" type="search" autocomplete="off"><nav id="nav"></nav></div>
+<div id="new"><h3 id="newh"></h3><div id="strip"></div><a class="fb" id="fbl" href="https://www.facebook.com/Abdelnour.nou" target="_blank" rel="noopener"></a></div>
+<div id="cats"></div>
+<div id="none"></div>
+<section id="order"><h2 id="oh"></h2><div class="loc" id="loc"></div></section>
+<footer id="foot"></footer>
+<button id="fab"></button>
+<div class="ov" id="dov"><div id="drawer"></div></div>
+<div class="ov" id="mov"><div id="modal"><div id="mbox"></div></div></div>
 <script>
-const q=document.getElementById("q"),cs=[...document.querySelectorAll(".card")],ss=[...document.querySelectorAll(".cat")],tabs=[...document.querySelectorAll(".tab")];
-const norm=s=>s.replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
+const WA="213000000000";
+const CAT=[{"id": "kn", "a": "كارديجان وصوف", "f": "Gilets et laine", "p": [{"k": "p01", "a": "كارديجان مطرز بُردي", "f": "Gilet brodé bordeaux"}, {"k": "p02", "a": "كارديجان أحمر بالورود", "f": "Gilet rouge à fleurs"}, {"k": "p04", "a": "كارديجان أخضر بالورود", "f": "Gilet vert à fleurs"}, {"k": "p05", "a": "كارديجان بيج مطرز", "f": "Gilet brodé beige"}, {"k": "p06", "a": "جاكيت صوف بني", "f": "Veste en laine marron"}, {"k": "p07", "a": "كارديجان رمادي بالورود", "f": "Gilet gris à fleurs"}]}, {"id": "dr", "a": "فساتين وعبايات", "f": "Robes et abayas", "p": [{"k": "p12", "a": "فستان منزلي كاروهات", "f": "Robe d'intérieur à carreaux"}, {"k": "p14", "a": "فستان أسود منقوش", "f": "Robe noire à motifs"}, {"k": "p19", "a": "عبايات مخمل شتوية", "f": "Abayas en velours d'hiver"}, {"k": "p26", "a": "فساتين مخمل طويلة", "f": "Longues robes en velours"}, {"k": "p34", "a": "فستان بيج طويل", "f": "Longue robe beige"}, {"k": "p38", "a": "فستان مخمل بني", "f": "Robe en velours marron"}, {"k": "p40", "a": "فساتين مخمل بوردو وأزرق", "f": "Robes velours bordeaux et bleu"}]}, {"id": "pj", "a": "بيجامات نسائية", "f": "Pyjamas femme", "p": [{"k": "p21", "a": "بيجامة مخمل بُردي ووردي", "f": "Pyjama velours bordeaux et rose"}, {"k": "p29", "a": "طقم مخمل أسود", "f": "Ensemble velours noir"}]}, {"id": "kd", "a": "ملابس أطفال", "f": "Vêtements enfants", "p": [{"k": "p15", "a": "طقم بنات رياضي", "f": "Survêtement fille"}, {"k": "p16", "a": "طقم أولاد صوف", "f": "Ensemble garçon en laine"}, {"k": "p17", "a": "فستان بنات بالكرز", "f": "Robe fille aux cerises"}, {"k": "p18", "a": "بيجامة بنات شتوية", "f": "Pyjama fille d'hiver"}, {"k": "p24", "a": "طقم أولاد رياضي أسود", "f": "Survêtement garçon noir"}, {"k": "p28", "a": "طقم أولاد بقبعة", "f": "Ensemble garçon à capuche"}, {"k": "p30", "a": "طقم أولاد جيليه", "f": "Ensemble garçon avec gilet"}, {"k": "p31", "a": "جيليه بنات", "f": "Gilets filles"}, {"k": "p35", "a": "طقم بنات وردي", "f": "Ensemble fille rose"}, {"k": "p39", "a": "طقم أولاد أزرق", "f": "Ensemble garçon bleu"}, {"k": "p42", "a": "طقم أولاد أخضر", "f": "Ensemble garçon vert"}, {"k": "p43", "a": "طقم أولاد شتوي", "f": "Ensemble garçon d'hiver"}]}, {"id": "bb", "a": "رضّع وجوارب", "f": "Bébés et chaussettes", "p": [{"k": "p11", "a": "طقم رضيع", "f": "Ensemble bébé"}, {"k": "p22", "a": "أطقم بودي رضّع", "f": "Bodys bébé"}, {"k": "p09", "a": "جوارب أطفال", "f": "Chaussettes enfants"}]}];
+const T={
+ar:{dir:"rtl",lang:"Français",tag:"محل ملابس، أسعار في متناول الجميع",sample:"نموذج تجريبي: رقم واتساب وهمي، الأسعار والعرض والمواعيد أمثلة يضعها صاحب المحل",offer:"عرض الشتاء: خصم على الكارديجان والبيجامات",ends:"ينتهي خلال",d:"ي",ph:"ابحثي عن منتج... (فستان، بيجامة، أطفال)",none:"لا توجد نتائج. جربي كلمة أخرى.",newh:"وصل حديثا",fb:"المزيد على صفحتنا في فيسبوك",price:"السعر: ___ دج",size:"المقاس",color:"اللون",wa:"اطلبي بواتساب",add:"للسلة",cart:"طلبي",wish:"المفضلة",empty:"لا شيء بعد",send:"أرسلي الطلب عبر واتساب",oh:"موقعنا وطرق الطلب",addr:"العنوان: زمورة، غليزان، الجزائر",hours:"المواعيد (مثال): كل يوم 9:00 إلى 20:00",maps:"افتحي الخريطة",msg:"راسلينا على ماسنجر",tonew:"طلب",hi:"السلام عليكم، أريد طلب:",foot:"ملابس، زمورة، غليزان، الجزائر",order:"اطلبي",qty:"العدد",mine:"ملاحظة: لا شيء يُرسل إلا بعد ضغطك على زر واتساب"},
+fr:{dir:"ltr",lang:"العربية",tag:"Boutique de vêtements, prix pour tous",sample:"Modèle d'essai : faux numéro WhatsApp, prix, offre et horaires sont des exemples à remplir par la boutique",offer:"Offre d'hiver : remise sur les gilets et les pyjamas",ends:"Se termine dans",d:"j",ph:"Chercher un article... (robe, pyjama, enfants)",none:"Aucun résultat. Essayez un autre mot.",newh:"Nouveautés",fb:"Plus sur notre page Facebook",price:"Prix : ___ DA",size:"Taille",color:"Couleur",wa:"Commander (WhatsApp)",add:"Panier",cart:"Ma commande",wish:"Favoris",empty:"Rien pour l'instant",send:"Envoyer la commande sur WhatsApp",oh:"Où nous trouver et commander",addr:"Adresse : Zemmoura, Relizane, Algérie",hours:"Horaires (exemple) : tous les jours 9h à 20h",maps:"Ouvrir la carte",msg:"Écrivez-nous sur Messenger",tonew:"Commander",hi:"Bonjour, je souhaite commander :",foot:"Malabis, Zemmoura, Relizane, Algérie",order:"Commander",qty:"Qté",mine:"Rien n'est envoyé avant que vous appuyiez sur WhatsApp"}};
+const COL={ar:["أسود","بيج","بُردي","أزرق","أخضر","وردي"],fr:["Noir","Beige","Bordeaux","Bleu","Vert","Rose"]};
+const SZ={w:["S","M","L","XL","XXL"],k:{ar:["2-4 سنوات","4-6 سنوات","6-8 سنوات","8-10 سنوات","10-12 سنة"],fr:["2-4 ans","4-6 ans","6-8 ans","8-10 ans","10-12 ans"]},b:{ar:["0-3 أشهر","3-6 أشهر","6-12 شهرا"],fr:["0-3 mois","3-6 mois","6-12 mois"]}};
+let L=localStorage.mb_lang||"ar",cart=JSON.parse(localStorage.mb_cart||"[]"),wish=JSON.parse(localStorage.mb_wish||"[]"),cur="kn",mi=null,mlist=[];
+const $=id=>document.getElementById(id),t=k=>T[L][k];
+const save=()=>{localStorage.mb_cart=JSON.stringify(cart);localStorage.mb_wish=JSON.stringify(wish)};
+const nm=p=>L==="ar"?p.a:p.f, secName=s=>L==="ar"?s.a:s.f;
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const prod=k=>{for(const s of CAT)for(const p of s.p)if(p.k===k)return [p,s]};
+const szOf=s=>s.id==="kd"?SZ.k[L]:s.id==="bb"?SZ.b[L]:SZ.w;
+const opt=(a,sel)=>a.map(x=>`<option${x===sel?" selected":""}>${x}</option>`).join("");
+const img=k=>(window.IMG&&window.IMG[k])||"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const done={};
-function ld(id){if(done[id])return;done[id]=1;const s=document.createElement("script");s.src="d_"+id+".js";s.onload=()=>document.querySelectorAll("#"+id+" img[data-k]").forEach(i=>{i.src=window.IMG[i.dataset.k]});document.body.appendChild(s)}
-function show(id){ss.forEach(s=>s.classList.toggle("on",s.id===id));tabs.forEach(t=>t.classList.toggle("on",t.dataset.t===id));ld(id)}
-tabs.forEach(t=>t.addEventListener("click",()=>{q.value="";run();show(t.dataset.t);window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"})}));
-function run(){const v=norm(q.value.trim());let t=0;
-cs.forEach(c=>{const m=!v||norm(c.dataset.n).includes(v);c.style.display=m?"":"none";if(m)t++});
-ss.forEach(s=>{const any=[...s.querySelectorAll(".card")].some(c=>c.style.display!=="none");s.classList.toggle("s",!!v&&any);if(v&&any)ld(s.id)});
-document.body.classList.toggle("searching",!!v);
-document.getElementById("none").style.display=v&&!t?"block":"none"}
-q.addEventListener("input",run);
-show("kn");
+function ld(id){if(done[id])return;done[id]=1;const s=document.createElement("script");s.src="d_"+id+".js";s.onload=()=>{paintImgs()};document.body.appendChild(s)}
+function paintImgs(){document.querySelectorAll("img[data-k]").forEach(i=>{if(window.IMG&&window.IMG[i.dataset.k])i.src=window.IMG[i.dataset.k]})}
+function render(){
+ const D=T[L];document.documentElement.lang=L;document.documentElement.dir=D.dir;
+ $("sample").textContent=D.sample;$("tag").textContent=D.tag;$("lang").textContent=D.lang;$("q").placeholder=D.ph;$("newh").textContent=D.newh;$("fbl").textContent=D.fb;$("none").textContent=D.none;$("oh").textContent=D.oh;$("foot").textContent=D.foot;$("shop").textContent=L==="ar"?"ملابس":"Malabis";
+ $("nav").innerHTML=CAT.map(s=>`<button data-t="${s.id}" class="${s.id===cur?"on":""}">${secName(s)}</button>`).join("")+`<a href="#order">${D.order}</a>`;
+ $("cats").innerHTML=CAT.map(s=>`<section class="cat${s.id===cur?" on":""}" id="${s.id}"><h2>${secName(s)}</h2><div class="grid">${s.p.map(p=>`<div class="card" data-k="${p.k}" data-n="${norm(p.a+" "+p.f+" "+s.a+" "+s.f)}"><button class="heart" data-h="${p.k}">${wish.includes(p.k)?"♥":"♡"}</button><img class="p" data-k="${p.k}" data-z="${p.k}" alt="${nm(p)}" src="${img(p.k)}"><b>${nm(p)}</b><div class="price">${D.price}</div><div class="opts"><select class="sz">${opt(szOf(s))}</select><select class="co">${opt(COL[L])}</select></div><div class="acts"><button class="b1" data-o="${p.k}">${D.wa}</button><button class="b2" data-c="${p.k}">${D.add}</button></div></div>`).join("")}</div></section>`).join("");
+ const nw=["p21","p29","p02","p04","p11","p22"];
+ $("strip").innerHTML=nw.map(k=>{const [p]=prod(k);return `<div data-z="${k}"><i>${L==="ar"?"جديد":"Nouveau"}</i><img data-k="${k}" src="${img(k)}" alt=""><span>${nm(p)}</span></div>`}).join("");
+ $("loc").innerHTML=`${D.addr}<br>${D.hours}<br><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Zemmoura%2C+Relizane%2C+Algeria">${D.maps}</a><a class="btn m" target="_blank" rel="noopener" href="https://m.me/Abdelnour.nou">${D.msg}</a><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/${WA}">WhatsApp (${L==="ar"?"مثال":"exemple"})</a>`;
+ cnt();paintImgs();ld(cur);["kn","pj","bb"].forEach(ld);run();
+}
+function cnt(){const n=cart.reduce((a,c)=>a+c.n,0);$("fab").innerHTML=`${t("cart")} <b>${n}</b>`}
+function lineText(c){const [p]=prod(c.k);return `- ${nm(p)} (${t("size")}: ${c.s}, ${t("color")}: ${c.c}) x${c.n}`}
+function waLink(lines){return `https://wa.me/${WA}?text=${encodeURIComponent(t("hi")+"\n"+lines.join("\n"))}`}
+function pick(k,root){return {k,s:root.querySelector(".sz").value,c:root.querySelector(".co").value,n:1}}
+function addCart(it){const f=cart.find(c=>c.k===it.k&&c.s===it.s&&c.c===it.c);f?f.n++:cart.push(it);save();cnt()}
+function openDrawer(){
+ const D=t,row=(k,extra)=>{const [p]=prod(k);return `<div class="row"><img src="${img(k)}"><span>${nm(p)}${extra||""}</span>`};
+ $("drawer").innerHTML=`<button class="x" id="dx">×</button><h3>${D("cart")}</h3>`+(cart.length?cart.map((c,i)=>row(c.k,`<br><small>${c.s} · ${c.c}</small>`)+`<button data-m="${i}">-</button> ${c.n} <button data-p="${i}">+</button></div>`).join("")+`<p><a class="btn g" style="display:block;text-align:center" target="_blank" rel="noopener" href="${waLink(cart.map(lineText))}">${D("send")}</a><small>${D("mine")}</small></p>`:`<p>${D("empty")}</p>`)+`<h3>${D("wish")}</h3>`+(wish.length?wish.map(k=>row(k)+`<button data-w="${k}">${D("add")}</button></div>`).join(""):`<p>${D("empty")}</p>`);
+ $("dov").classList.add("on");
+}
+function openModal(k){
+ mlist=[...document.querySelectorAll(".cat.on .card,.cat.s .card")].filter(c=>c.style.display!=="none").map(c=>c.dataset.k);if(!mlist.includes(k))mlist=[k];mi=mlist.indexOf(k);drawModal();$("mov").classList.add("on")}
+function drawModal(){const k=mlist[mi],[p,s]=prod(k),D=t;
+ $("mbox").innerHTML=`<button class="x" id="mx">×</button><div style="position:relative"><img id="mimg" src="${img(k)}" alt=""><button class="nv" id="pv">‹</button><button class="nv" id="nx">›</button></div><h3 style="margin:8px 0 2px;color:#d81b60">${nm(p)}</h3><div>${secName(s)} · ${mi+1}/${mlist.length}</div><div class="price">${D("price")}</div><div class="opts"><select class="sz">${opt(szOf(s))}</select><select class="co">${opt(COL[L])}</select></div><div class="acts"><button class="b1" data-mo="${k}">${D("wa")}</button><button class="b2" data-mc="${k}">${D("add")}</button><button class="b2" data-h="${k}">${wish.includes(k)?"♥":"♡"}</button></div>`}
+function step(d){mi=(mi+d+mlist.length)%mlist.length;drawModal()}
+function show(id){cur=id;document.querySelectorAll(".cat").forEach(s=>s.classList.toggle("on",s.id===id));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));ld(id)}
+function run(){const v=norm($("q").value.trim());let n=0;
+ document.querySelectorAll(".card").forEach(c=>{const m=!v||c.dataset.n.includes(v);c.style.display=m?"":"none";if(m)n++});
+ document.querySelectorAll(".cat").forEach(s=>{const any=[...s.querySelectorAll(".card")].some(c=>c.style.display!=="none");s.classList.toggle("s",!!v&&any);if(v&&any)ld(s.id)});
+ document.body.classList.toggle("searching",!!v);$("none").style.display=v&&!n?"block":"none"}
+document.addEventListener("click",e=>{const g=a=>e.target.closest("["+a+"]"),d=g;
+ let x;
+ if(x=g("data-t")){$("q").value="";show(x.dataset.t);run();window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"})}
+ else if(x=g("data-o")){const c=x.closest(".card");window.open(waLink([lineText(pick(x.dataset.o,c))]),"_blank")}
+ else if(x=g("data-c")){addCart(pick(x.dataset.c,x.closest(".card")));x.textContent="✓";setTimeout(()=>x.textContent=t("add"),900)}
+ else if(x=g("data-h")){const k=x.dataset.h;wish=wish.includes(k)?wish.filter(z=>z!==k):[...wish,k];save();document.querySelectorAll(`[data-h="${k}"]`).forEach(b=>b.textContent=wish.includes(k)?"♥":"♡")}
+ else if(x=g("data-z")){openModal(x.dataset.z)}
+ else if(x=g("data-mo")){window.open(waLink([lineText(pick(x.dataset.mo,$("mbox")))]),"_blank")}
+ else if(x=g("data-mc")){addCart(pick(x.dataset.mc,$("mbox")));x.textContent="✓"}
+ else if(x=g("data-m")){const i=+x.dataset.m;cart[i].n--;if(cart[i].n<1)cart.splice(i,1);save();cnt();openDrawer()}
+ else if(x=g("data-p")){cart[+x.dataset.p].n++;save();cnt();openDrawer()}
+ else if(x=g("data-w")){const k=x.dataset.w;addCart({k,s:szOf(prod(k)[1])[1]||szOf(prod(k)[1])[0],c:COL[L][0],n:1});openDrawer()}
+ else if(e.target.id==="fab")openDrawer();
+ else if(e.target.id==="dx"||e.target.id==="dov")$("dov").classList.remove("on");
+ else if(e.target.id==="mx"||e.target.id==="modal"||e.target.id==="mov")$("mov").classList.remove("on");
+ else if(e.target.id==="pv")step(-1);else if(e.target.id==="nx")step(1);
+ else if(e.target.id==="lang"){L=L==="ar"?"fr":"ar";localStorage.mb_lang=L;render()}
+});
+let tx=null;$("mov").addEventListener("touchstart",e=>{tx=e.touches[0].clientX});
+$("mov").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50&&$("mov").classList.contains("on"))step(dx<0?(T[L].dir==="rtl"?-1:1):(T[L].dir==="rtl"?1:-1))});
+$("q").addEventListener("input",run);
+let end=+localStorage.mb_end;if(!end||end<Date.now()){end=Date.now()+3*864e5;localStorage.mb_end=end}
+setInterval(()=>{const r=Math.max(0,end-Date.now()),d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),s=Math.floor(r%6e4/1e3),p=n=>String(n).padStart(2,"0");$("offer").innerHTML=`${t("offer")}<small>${t("ends")} ${d}${t("d")} ${p(h)}:${p(m)}:${p(s)}</small>`},1000);
+render();
 </script></body></html>

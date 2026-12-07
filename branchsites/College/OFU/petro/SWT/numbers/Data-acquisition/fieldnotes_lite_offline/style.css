@@ -400,9 +400,9 @@ textarea { resize: vertical; }
 .grid-toolbar input { max-width: 220px; }
 
 .column-panel {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(130px, 1fr));
-  gap: 6px;
+  display: block;
+  max-height: 60vh;
+  overflow-y: auto;
   border: 1px solid var(--line-soft);
   padding: 6px;
   margin-bottom: 6px;
@@ -539,7 +539,7 @@ canvas {
   .workspace > *, .panel, .dock, .center-area { min-width: 0; }
   .statusbar { grid-template-columns: 1fr 1fr; }
   .statusbar #statusMain { grid-column: 1 / -1; }
-  .column-panel { grid-template-columns: 1fr; gap: 4px; max-height: 45vh; overflow-y: auto; }
+  .column-panel { max-height: 55vh; }
   .column-panel .row-check { align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 0; padding: 6px 8px; border: 1px solid var(--line-soft); border-radius: 6px; background: #18213a; text-align: left; font-size: 12px; line-height: 1.25; white-space: nowrap; }
   .column-panel .row-check input { width: auto; flex: 0 0 auto; margin: 0; }
   .project-actions { grid-template-columns: 1fr; }

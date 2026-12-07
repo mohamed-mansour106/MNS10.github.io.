@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Well Test Report Generator (DRAFT)</title>
+<style>
+  :root { --bg:#0e1424; --panel:#141b2e; --line:#26314f; --line-soft:#1d2742; --text:#dfe6f5; --dim:#8fa0c3; --accent:#45c0ba; --warn:#f3c96b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.45 "Segoe UI", Arial, sans-serif; }
+  header.top { padding:12px 14px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header.top h1 { margin:0; font-size:16px; }
+  .draft-banner { margin:10px 14px; padding:8px 10px; border:1px dashed var(--warn); color:var(--warn); border-radius:6px; font-weight:600; text-align:center; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; padding:0 14px 10px; align-items:center; }
+  .controls button, .controls .file-label { background:#1c2742; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 12px; cursor:pointer; font-size:13px; }
+  .controls button:hover, .controls .file-label:hover { border-color:var(--accent); }
+  .controls .note { color:var(--dim); font-size:12px; width:100%; }
+  #fileInput { display:none; }
+  #status { color:var(--dim); padding:0 14px 10px; font-size:12px; }
+  #report { margin:0 14px 20px; display:none; }
+  .rep-title { text-align:center; margin:14px 0 8px; }
+  .rep-title h2 { margin:0; font-size:15px; letter-spacing:1px; }
+  .rep-title .sub { color:var(--dim); font-size:12px; }
+  table.xl { width:100%; border-collapse:collapse; margin:8px 0 14px; background:#10172a; }
+  table.xl th, table.xl td { border:1px solid var(--line); padding:4px 6px; font-size:12px; text-align:center; }
+  table.xl th { background:#1a2340; font-weight:600; }
+  table.xl td.lbl { background:#16203a; font-weight:600; text-align:left; }
+  .tbl-wrap { overflow-x:auto; }
+  .sec-title { font-size:13px; font-weight:700; letter-spacing:.5px; margin:14px 0 4px; color:var(--accent); }
+  canvas.chart { width:100%; height:220px; background:#10172a; border:1px solid var(--line); border-radius:6px; margin-bottom:12px; display:block; }
+  .na { color:var(--dim); }
+  @media print {
+    body { background:#fff; color:#000; }
+    header.top, .controls, #status { display:none !important; }
+    .draft-banner { color:#000; border-color:#000; margin:0 0 8px; }
+    #report { margin:0; display:block !important; }
+    table.xl th, table.xl td { border-color:#000; color:#000; background:#fff; }
+    table.xl th { background:#e8e8e8; }
+    table.xl td.lbl { background:#f2f2f2; }
+    .sec-title, .rep-title .sub, .na { color:#000; }
+    canvas.chart { border-color:#000; background:#fff; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><h1>Well Test Report Generator</h1></header>
+<div class="draft-banner">DRAFT PREVIEW — for review only, not an official report</div>
+<div class="controls">
+  <label class="file-label" for="fileInput">Load FieldNotes project (.json) or CSV</label>
+  <input id="fileInput" type="file" accept=".json,.csv">
+  <button id="btnSample" type="button">Load synthetic sample data</button>
+  <button id="btnPrint" type="button" disabled>Print / Save PDF</button>
+  <span class="note">Source: a project saved from FieldNotes Pro, or its CSV export. Values are shown as recorded; missing fields show N/A. Synthetic sample is fake data for layout testing only.</span>
+</div>
+<div id="status">No data loaded.</div>
+<div id="report">
+  <div class="rep-title"><h2>PRODUCTION SUMMARY — WELL TEST REPORT</h2><div class="sub">DRAFT generated from recorded measurements</div></div>
+  <div class="sec-title">HEADER</div>
+  <div class="tbl-wrap"><table class="xl" id="hdrTable"></table></div>
+  <div class="sec-title">READINGS</div>
+  <div class="tbl-wrap"><table class="xl" id="readTable"></table></div>
+  <div class="sec-title">WELLHEAD PRESSURE VS TIME</div>
+  <canvas class="chart" id="chartP"></canvas>
+  <div class="sec-title">RATES VS TIME</div>
+  <canvas class="chart" id="chartR"></canvas>
+</div>
+<script>
+(function () {
+  "use strict";
+  var NA = "N/A";
+  var rows = [];
+  var wellName = "";
+
+  function $(id) { return document.getElementById(id); }
+  function num(v, d) {
+    var n = Number(v);
+    if (v == null || v === "" || !isFinite(n)) return NA;
+    return n.toFixed(d == null ? 2 : d);
+  }
+  function fmtHM(min) {
+    var t = Math.max(0, Math.round((Number(min) || 0) * 60));
+    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return p(h) + ":" + p(m) + ":" + p(s);
+  }
+  function range(arr, unit) {
+    var vals = arr.filter(function (v) { return isFinite(Number(v)); }).map(Number);
+    if (!vals.length) return NA;
+    return Math.min.apply(null, vals).toFixed(1) + " - " + Math.max.apply(null, vals).toFixed(1) + " " + unit;
+  }
+
+  // Canonical field extraction: FieldNotes project rows and CSV exports use different keys.
+  function canon(r) {
+    function pick() { for (var i = 0; i < arguments.length; i++) { var v = r[arguments[i]]; if (v != null && v !== "") return v; } return null; }
+    var gasMscfd = pick("gas_rate_mscfd", "gas");
+    var gasMm = pick("gas_rate_mmscfd");
+    if (gasMm == null && gasMscfd != null && isFinite(Number(gasMscfd))) gasMm = Number(gasMscfd) / 1000;
+    return {
+      date: pick("date", "date_display", "day"),
+      time_min: Number(pick("time_min", "time", "minutes")) || 0,
+      choke: pick("choke_size", "choke", "choke_64"),
+      whp: pick("wellhead_pressure_psia", "pressure_psia", "pressure", "pwf"),
+      wht: pick("wellhead_temp_f", "temperature_f", "temp_f", "temp"),
+      slp: pick("sepline_pressure"),
+      sepP: pick("separator_pressure"),
+      sepT: pick("separator_temperature"),
+      dp: pick("differential_pressure_dp"),
+      orifice: pick("orifice_plate_size"),
+      gasMm: gasMm,
+      oil: pick("oil_rate_bopd", "oil", "qo"),
+      water: pick("water_rate_bopd", "water_rate", "water", "qw"),
+      api: pick("api_gravity"),
+      shrink: pick("shrinkage_factor"),
+      waterCut: pick("water_cut")
+    };
+  }
+
+  function parseCsv(text) {
+    var lines = text.split(/\r?\n/).filter(function (l) { return l.trim(); });
+    if (lines.length < 2) return [];
+    var headers = lines[0].split(",").map(function (h) { return h.trim().toLowerCase(); });
+    var out = [];
+    for (var i = 1; i < lines.length; i++) {
+      var c = lines[i].split(",");
+      var o = {};
+      headers.forEach(function (h, j) { o[h] = (c[j] || "").trim(); });
+      out.push(o);
+    }
+    return out;
+  }
+
+  function parseProject(text) {
+    var p = JSON.parse(text);
+    var wells = p.wells || [];
+    if (!wells.length) throw new Error("no wells in project file");
+    var active = wells.filter(function (w) { return w.id === p.activeWell; })[0] || wells[0];
+    wellName = active.name || "";
+    return active.timeSeries || [];
+  }
+
+  function loadRows(raw) {
+    rows = raw.map(canon).sort(function (a, b) { return a.time_min - b.time_min; });
+    render();
+  }
+
+  function headerRows() {
+    var last = rows.length ? rows[rows.length - 1] : null;
+    function L(v) { return v == null || v === "" ? NA : String(v); }
+    return [
+      ["COMPANY", NA, "WELL NO.", wellName || NA],
+      ["FIELD", NA, "TOWER", NA],
+      ["COUNTRY", NA, "FLOW PERIOD", last ? fmtHM(last.time_min) : NA],
+      ["DATE", last ? L(last.date) : NA, "WELL HEAD PRESSURE RANGE", range(rows.map(function (r) { return r.whp; }), "psia")],
+      ["ORIFICE FITTING TYPE", NA, "ORIFICE PLATE SIZE", last ? num(last.orifice, 3) + ' in' : NA],
+      ["GAS FLOW RECORDER TYPE", NA, "GAS SPECIFIC GRAVITY", NA],
+      ["OIL SHRINKAGE", last ? num(last.shrink, 3) : NA, "SEPARATOR PRESSURE RANGE", range(rows.map(function (r) { return r.sepP; }), "psia")],
+      ["OIL GRAVITY OBSERVED API", last ? num(last.api, 2) : NA, "SEPARATOR SIZE / W.P.", NA],
+      ["BS&W %", last && last.waterCut != null && isFinite(Number(last.waterCut)) ? num(Number(last.waterCut) * 100, 2) : NA, "PTB / CO2 / H2S", NA]
+    ];
+  }
+
+  function buildTable(el, matrix, headerAsFirstRow) {
+    el.innerHTML = "";
+    matrix.forEach(function (row, ri) {
+      var tr = document.createElement("tr");
+      row.forEach(function (cell, ci) {
+        var td = document.createElement(headerAsFirstRow && ri === 0 ? "th" : "td");
+        if (!headerAsFirstRow && ci % 2 === 0) td.className = "lbl";
+        td.textContent = cell == null || cell === "" ? NA : cell;
+        if (td.textContent === NA) td.classList.add("na");
+        tr.appendChild(td);
+      });
+      el.appendChild(tr);
+    });
+  }
+
+  function readingsMatrix() {
+    var head = ["Date", "Time (hh:mm:ss)", "Choke (/64 in)", "WHP (psia)", "WHT (F)", "SL Press (psia)", "Sep Press (psia)", "Sep Temp (F)", "D.P. (in H2O)", "Orifice (in)", "Gas Rate (MMscfd)", "Oil Rate (bbl/d)", "Water Rate (bbl/d)"];
+    var body = rows.map(function (r) {
+      return [
+        r.date || NA, fmtHM(r.time_min), num(r.choke, 0), num(r.whp, 1), num(r.wht, 0),
+        num(r.slp, 1), num(r.sepP, 1), num(r.sepT, 0), num(r.dp, 1), num(r.orifice, 3),
+        r.gasMm == null ? NA : num(r.gasMm, 3), num(r.oil, 2), num(r.water, 2)
+      ];
+    });
+    return [head].concat(body);
+  }
+
+  function drawChart(canvas, series) {
+    var dpr = window.devicePixelRatio || 1;
+    var W = canvas.clientWidth, H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    var ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+    var padL = 46, padR = 46, padT = 14, padB = 26;
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var xmin = Infinity, xmax = -Infinity;
+    series.forEach(function (s) { s.points.forEach(function (p) { if (p.x < xmin) xmin = p.x; if (p.x > xmax) xmax = p.x; }); });
+    if (!isFinite(xmin) || xmin === xmax) { xmin = 0; xmax = Math.max(1, xmax); }
+    function yRange(side) {
+      var lo = Infinity, hi = -Infinity, any = false;
+      series.forEach(function (s) {
+        if (s.axis !== side) return;
+        s.points.forEach(function (p) { any = true; if (p.y < lo) lo = p.y; if (p.y > hi) hi = p.y; });
+      });
+      if (!any) return null;
+      if (lo === hi) { var d = Math.max(1, Math.abs(lo) * 0.001); lo -= d; hi += d; }
+      return { lo: lo, hi: hi };
+    }
+    var yl = yRange("left"), yr = yRange("right");
+    // axes
+    ctx.strokeStyle = "#3a4a75"; ctx.lineWidth = 1;
+    ctx.strokeRect(padL, padT, iw, ih);
+    ctx.font = "10px sans-serif"; ctx.fillStyle = "#8fa0c3";
+    function yTicks(rg, x, align) {
+      if (!rg) return;
+      for (var i = 0; i <= 4; i++) {
+        var v = rg.lo + (rg.hi - rg.lo) * i / 4;
+        var y = padT + ih - ih * i / 4;
+        ctx.textAlign = align;
+        ctx.fillText(v >= 100 ? v.toFixed(0) : v.toFixed(2), x, y + 3);
+        ctx.strokeStyle = "#1d2742";
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + iw, y); ctx.stroke();
+      }
+    }
+    yTicks(yl, padL - 5, "right");
+    yTicks(yr, padL + iw + 5, "left");
+    // x ticks (time)
+    ctx.textAlign = "center";
+    for (var k = 0; k <= 4; k++) {
+      var xv = xmin + (xmax - xmin) * k / 4;
+      var x = padL + iw * k / 4;
+      ctx.fillText(fmtHM(xv), x, padT + ih + 14);
+    }
+    // series
+    series.forEach(function (s) {
+      var rg = s.axis === "right" ? yr : yl;
+      if (!rg || s.points.length < 2) return;
+      ctx.strokeStyle = s.color; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      s.points.forEach(function (p, i) {
+        var x = padL + iw * (p.x - xmin) / (xmax - xmin);
+        var y = padT + ih - ih * (p.y - rg.lo) / (rg.hi - rg.lo);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    });
+    // legend
+    ctx.textAlign = "left";
+    var lx = padL + 6;
+    series.forEach(function (s) {
+      ctx.fillStyle = s.color;
+      ctx.fillRect(lx, padT + 6, 10, 3);
+      ctx.fillText(" " + s.name + (s.axis === "right" ? " (right)" : ""), lx + 12, padT + 10);
+      lx += 12 + ctx.measureText(s.name).width + 46;
+    });
+  }
+
+  function render() {
+    if (!rows.length) { $("status").textContent = "No usable rows found in the file."; return; }
+    $("report").style.display = "block";
+    $("btnPrint").disabled = false;
+    $("status").textContent = "Loaded " + rows.length + " rows" + (wellName ? " from well '" + wellName + "'" : "") + ".";
+    buildTable($("hdrTable"), headerRows(), false);
+    buildTable($("readTable"), readingsMatrix(), true);
+    drawChart($("chartP"), [{ name: "WHP psia", axis: "left", color: "#45c0ba", points: rows.map(function (r) { return { x: r.time_min, y: Number(r.whp) }; }).filter(function (p) { return isFinite(p.y); }) }]);
+    var gasPts = rows.map(function (r) { return { x: r.time_min, y: Number(r.gasMm) }; }).filter(function (p) { return isFinite(p.y); });
+    var series = [
+      { name: "Water bbl/d", axis: "left", color: "#6ea8fe", points: rows.map(function (r) { return { x: r.time_min, y: Number(r.water) }; }).filter(function (p) { return isFinite(p.y); }) },
+      { name: "Oil bbl/d", axis: "left", color: "#f3c96b", points: rows.map(function (r) { return { x: r.time_min, y: Number(r.oil) }; }).filter(function (p) { return isFinite(p.y); }) }
+    ];
+    if (gasPts.length) series.push({ name: "Gas MMscfd", axis: "right", color: "#ff8a80", points: gasPts });
+    drawChart($("chartR"), series);
+  }
+
+  // Synthetic sample: fake data for layout testing only.
+  function sample() {
+    wellName = "SAMPLE-1 (synthetic)";
+    var out = [];
+    for (var i = 0; i < 48; i++) {
+      var t = i * 5;
+      out.push(canon({
+        date: "2026-12-07",
+        time_min: t,
+        choke_size: 24 + Math.round(6 * Math.sin(i / 6)),
+        wellhead_pressure_psia: 2400 - i * 4 + 60 * Math.sin(i / 3),
+        wellhead_temp_f: 140 + Math.round(8 * Math.sin(i / 5)),
+        sepline_pressure: 1500 - i * 2 + 40 * Math.sin(i / 4),
+        separator_pressure: 900 - i + 30 * Math.sin(i / 4),
+        separator_temperature: 118 + Math.round(6 * Math.sin(i / 5)),
+        differential_pressure_dp: 40 + 8 * Math.sin(i / 3),
+        orifice_plate_size: 2.5,
+        gas_rate_mscfd: 8000 + 500 * Math.sin(i / 6),
+        oil_rate_bopd: 1500 - i * 3 + 40 * Math.sin(i / 4),
+        water_rate: 220 + i * 2,
+        api_gravity: 35,
+        shrinkage_factor: 0.92,
+        water_cut: 0.12 + i * 0.001
+      }));
+    }
+    rows = out;
+    render();
+  }
+
+  $("fileInput").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var text = String(reader.result || "");
+        if (/\.json$/i.test(f.name)) loadRows(parseProject(text));
+        else { wellName = ""; loadRows(parseCsv(text)); }
+      } catch (err) {
+        $("status").textContent = "Could not read that file: " + err.message;
+      }
+    };
+    reader.readAsText(f);
+  });
+  $("btnSample").addEventListener("click", sample);
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+  window.addEventListener("resize", function () { if (rows.length) render(); });
+})();
+</script>
+</body>
+</html>

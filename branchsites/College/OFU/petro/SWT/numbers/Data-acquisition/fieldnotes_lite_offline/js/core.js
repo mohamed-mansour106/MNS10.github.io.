@@ -1172,11 +1172,12 @@
       if (!u.manualDialog) return;
       u.mTime.value = "00:00:00";
       u.mPressure.value = "3200";
-      u.mOil.value = "520";
-      u.mGas.value = "160";
-      u.mWater.value = "200";
+      u.mOil.value = "";
+      u.mGas.value = "";
+      u.mWater.value = "";
       u.mTemp.value = "166";
       u.manualDialog.showModal();
+      this.updateManualDerived();
     }
 
     manualInputs() {
@@ -1185,15 +1186,15 @@
       const wellOrifice = wellSpec && Number.isFinite(Number(wellSpec.orifice_plate_size)) ? Number(wellSpec.orifice_plate_size) : null;
       const n = (el) => (el && el.value !== "" && Number.isFinite(Number(el.value))) ? Number(el.value) : null;
       return {
-        choke: n(u.mChoke),
+        choke: n(u.mChoke) != null ? n(u.mChoke) : 24,
         whp: n(u.mPressure),
         sealine: n(u.mSealine),
         h2s: n(u.mH2S),
         co2: n(u.mCO2),
         api: n(u.mAPI),
-        apiTemp: n(u.mAPITemp),
+        apiTemp: n(u.mAPITemp) != null ? n(u.mAPITemp) : n(u.mTemp),
         bsw: n(u.mBSW),
-        gasSG: n(u.mGasSG),
+        gasSG: n(u.mGasSG) != null ? n(u.mGasSG) : 0.65,
         orifice: n(u.mOrifice) != null ? n(u.mOrifice) : wellOrifice,
         pipeSize: u.mPipeSize ? u.mPipeSize.value : "6"
       };

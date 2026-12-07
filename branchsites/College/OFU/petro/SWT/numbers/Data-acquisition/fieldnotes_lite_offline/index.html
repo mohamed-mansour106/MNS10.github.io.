@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FieldNotes Pro - Production Data Acquisition</title>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -82,6 +82,28 @@
           </div>
           <select id="wellSelector" size="7"></select>
           <label class="row-check">Orifice Plate (in) <input id="wellOrifice" type="number" step="0.001" min="0" inputmode="decimal" placeholder="e.g. 2.500"></label>
+        </div>
+
+        <div class="dock-header">Report Header</div>
+        <div class="dock-body">
+          <div class="config-form">
+            <label>Company<input id="rh_company" type="text"></label>
+            <label>Field<input id="rh_field" type="text"></label>
+            <label>Country<input id="rh_country" type="text"></label>
+            <label>Well No.<input id="rh_wellNo" type="text"></label>
+            <label>Tower<input id="rh_tower" type="text"></label>
+            <label>Date<input id="rh_date" type="text" placeholder="e.g. 2026-12-07"></label>
+            <label>Flow Period<input id="rh_flowPeriod" type="text"></label>
+            <label>Orifice Fitting Type<input id="rh_orificeType" type="text"></label>
+            <label>Orifice Plate Size<input id="rh_orificeSize" type="text" placeholder="e.g. 2.500 in"></label>
+            <label>Gas Flow Recorder Type<input id="rh_recorderType" type="text"></label>
+            <label>Gas Specific Gravity<input id="rh_gasSG" type="text"></label>
+            <label>Oil Shrinkage<input id="rh_shrinkage" type="text"></label>
+            <label>Oil Gravity Observed API<input id="rh_api" type="text"></label>
+            <label>BS&W %<input id="rh_bsw" type="text"></label>
+            <label>Separator Size / W.P.<input id="rh_sepSize" type="text"></label>
+            <label>PTB / CO2 / H2S<input id="rh_ptb" type="text"></label>
+          </div>
         </div>
 
         <div class="dock-header">Quick Stats</div>
@@ -326,15 +348,15 @@
     </form>
   </dialog>
 
-  <script src="js/utils.js?v=10"></script>
-  <script src="js/projectManager.js?v=10"></script>
-  <script src="js/configEngine.js?v=10"></script>
-  <script src="js/dataEngine.js?v=10"></script>
-  <script src="js/solverEngine.js?v=10"></script>
-  <script src="js/aiEngine.js?v=10"></script>
-  <script src="js/gridEngine.js?v=10"></script>
-  <script src="js/chartEngine.js?v=10"></script>
-  <script src="js/core.js?v=10"></script>
+  <script src="js/utils.js?v=11"></script>
+  <script src="js/projectManager.js?v=11"></script>
+  <script src="js/configEngine.js?v=11"></script>
+  <script src="js/dataEngine.js?v=11"></script>
+  <script src="js/solverEngine.js?v=11"></script>
+  <script src="js/aiEngine.js?v=11"></script>
+  <script src="js/gridEngine.js?v=11"></script>
+  <script src="js/chartEngine.js?v=11"></script>
+  <script src="js/core.js?v=11"></script>
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
 </body>
 </html>

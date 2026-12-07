@@ -1204,9 +1204,9 @@
       if (!window.fieldnotesCalc || !u.mDerived) return;
       const res = window.fieldnotesCalc.derive(this.manualInputs());
       const d = res.derived;
-      if (d.gasRate != null && u.mGas && (u.mGas.value === "" || u.mGas.dataset.auto === "1")) { u.mGas.value = Math.round(d.gasRate); u.mGas.dataset.auto = "1"; }
-      if (d.oilRate != null && u.mOil && (u.mOil.value === "" || u.mOil.dataset.auto === "1")) { u.mOil.value = d.oilRate.toFixed(1); u.mOil.dataset.auto = "1"; }
-      if (d.waterRate != null && u.mWater && (u.mWater.value === "" || u.mWater.dataset.auto === "1")) { u.mWater.value = d.waterRate.toFixed(1); u.mWater.dataset.auto = "1"; }
+      if (d.gasRate != null && u.mGas) u.mGas.value = Math.round(d.gasRate);
+      if (d.oilRate != null && u.mOil) u.mOil.value = d.oilRate.toFixed(1);
+      if (d.waterRate != null && u.mWater) u.mWater.value = d.waterRate.toFixed(1);
       const lines = [];
       if (d.gasRate != null) lines.push("Gas rate ~ " + Math.round(d.gasRate) + " Mscf/d (Gas_Flow_Rate_Estimation)");
       if (d.oilRate != null) lines.push("Oil rate ~ " + d.oilRate.toFixed(1) + " bbl/d (Gilbert, solved with GOR = gas/oil)");

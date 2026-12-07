@@ -364,6 +364,17 @@
           this.renderCharts();
         }
       }), "wellOrifice");
+      this._rhKeys = ["company", "field", "country", "wellNo", "tower", "date", "flowPeriod", "orificeType", "orificeSize", "recorderType", "gasSG", "shrinkage", "api", "bsw", "sepSize", "ptb"];
+      this._rhKeys.forEach((k) => {
+        const el = document.getElementById("rh_" + k);
+        if (!el) return;
+        this.on(el, "change", () => this.safe(() => {
+          if (!this.projectManager.project.header) this.projectManager.project.header = {};
+          this.projectManager.project.header[k] = el.value.trim();
+          this.autosave();
+          this.renderCharts();
+        }), "rh_" + k);
+      });
       this.on(this.ui.wellSelector, "change", () => this.safe(() => {
         this.projectManager.setActiveWell(this.ui.wellSelector.value);
         this.recomputeAll("Ready");
@@ -993,17 +1004,19 @@
       const sepVals = data.map((r) => r.separator_pressure).filter(Number.isFinite);
       const range = (arr, unit) => arr.length ? AppUtils.round(Math.min.apply(null, arr), 1) + " - " + AppUtils.round(Math.max.apply(null, arr), 1) + " " + unit : NA;
 
+      const ph = this.projectManager.project.header || {};
+      const hv = (k, fallback) => (ph[k] != null && String(ph[k]).trim() !== "") ? String(ph[k]).trim() : fallback;
       const headerRows = [
-        ["COMPANY", NA, "WELL NO.", well ? well.name : NA],
-        ["FIELD", NA, "TOWER", NA],
-        ["COUNTRY", NA, "FLOW PERIOD", last ? AppUtils.fmtHM(last.time_min || 0) : NA],
-        ["DATE", last && last.date_display ? last.date_display : NA, "WELL HEAD PRESSURE RANGE", range(whpVals, "psia")],
-        ["ORIFICE FITTING TYPE", NA, "ORIFICE PLATE SIZE", last ? num(last.orifice_plate_size, 3) : NA],
-        ["GAS FLOW RECORDER TYPE", NA, "GAS SPECIFIC GRAVITY", NA],
-        ["OIL SHRINKAGE", last ? num(last.shrinkage_factor, 3) : NA, "SEPARATOR PRESSURE RANGE", range(sepVals, "psia")],
-        ["OIL GRAVITY OBSERVED API", last ? num(last.api_gravity, 2) : NA, "CORRECTED API @60F", last ? num(last.api_60f, 2) : NA],
-        ["BS&W %", last ? num((last.water_cut || 0) * 100, 2) : NA, "SEPARATOR SIZE / W.P.", NA],
-        ["PTB", NA, "CO2 / H2S", NA]
+        ["COMPANY", hv("company", NA), "WELL NO.", hv("wellNo", well ? well.name : NA)],
+        ["FIELD", hv("field", NA), "TOWER", hv("tower", NA)],
+        ["COUNTRY", hv("country", NA), "FLOW PERIOD", hv("flowPeriod", last ? AppUtils.fmtHM(last.time_min || 0) : NA)],
+        ["DATE", hv("date", last && last.date_display ? last.date_display : NA), "WELL HEAD PRESSURE RANGE", range(whpVals, "psia")],
+        ["ORIFICE FITTING TYPE", hv("orificeType", NA), "ORIFICE PLATE SIZE", hv("orificeSize", last ? num(last.orifice_plate_size, 3) : NA)],
+        ["GAS FLOW RECORDER TYPE", hv("recorderType", NA), "GAS SPECIFIC GRAVITY", hv("gasSG", NA)],
+        ["OIL SHRINKAGE", hv("shrinkage", last ? num(last.shrinkage_factor, 3) : NA), "SEPARATOR PRESSURE RANGE", range(sepVals, "psia")],
+        ["OIL GRAVITY OBSERVED API", hv("api", last ? num(last.api_gravity, 2) : NA), "CORRECTED API @60F", last ? num(last.api_60f, 2) : NA],
+        ["BS&W %", hv("bsw", last ? num((last.water_cut || 0) * 100, 2) : NA), "SEPARATOR SIZE / W.P.", hv("sepSize", NA)],
+        ["PTB", hv("ptb", NA), "CO2 / H2S", hv("ptb", NA)]
       ];
       const hc = byIdLocal("reportHeader");
       if (hc) {
@@ -1314,10 +1327,25 @@
       });
       const aw = this.projectManager.getActiveWell();
       if (this.ui.wellOrifice) this.ui.wellOrifice.value = aw && Number.isFinite(Number(aw.orifice_plate_size)) ? Number(aw.orifice_plate_size).toFixed(3) : "";
+      const hdr = this.projectManager.project.header || {};
+      (this._rhKeys || []).forEach((k) => {
+        const el = document.getElementById("rh_" + k);
+        if (el && document.activeElement !== el) el.value = hdr[k] || "";
+      });
     }
 
     parseCsv(text) {
-      const lines = text.split(/\r?\n/).filter((l) => l.trim());
+      const lines = [];
+      text.split(/\r?\n/).forEach((l) => {
+        const s = l.trim();
+        if (!s) return;
+        if (s.indexOf("#fieldnotes-header ") === 0) {
+          try { this.projectManager.project.header = JSON.parse(s.slice(19)) || {}; } catch (e) {}
+          return;
+        }
+        if (s.charAt(0) === "#") return;
+        lines.push(s);
+      });
       if (lines.length < 2) return [];
       const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
       const keyMap = {
@@ -1415,7 +1443,8 @@
       });
       const outCols = cols.slice();
       outCols.splice(outCols.indexOf("gas_rate_mscfd") + 1, 0, "gas_rate_mmscfd");
-      AppUtils.downloadText("filtered_export.csv", AppUtils.toCSV(shown, outCols), "text/csv");
+      const hdrLine = "#fieldnotes-header " + JSON.stringify(this.projectManager.project.header || {});
+      AppUtils.downloadText("filtered_export.csv", hdrLine + "\n" + AppUtils.toCSV(shown, outCols), "text/csv");
       this.log(`Exported CSV rows: ${filtered.length}`);
     }
 

@@ -297,7 +297,7 @@
         this.activeSummaryStab = b.dataset.stab;
         this.ui.summaryStabButtons.forEach((x) => x.classList.toggle("active", x === b));
         ["main", "oil", "gas", "charts"].forEach((k) => {
-          const panel = byId("stab" + k.charAt(0).toUpperCase() + k.slice(1));
+          const panel = document.getElementById("stab" + k.charAt(0).toUpperCase() + k.slice(1));
           if (panel) panel.classList.toggle("hidden", k !== this.activeSummaryStab);
         });
         if (this.activeSummaryStab === "charts") this.renderCharts();

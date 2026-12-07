@@ -113,6 +113,8 @@
         mGas: byId("mGas"),
         mWater: byId("mWater"),
         mTemp: byId("mTemp"),
+        mChoke: byId("mChoke"),
+        wellOrifice: byId("wellOrifice"),
         btnManualAdd: byId("btnManualAdd"),
         btnSolve: byId("btnSolve"),
         btnForecast: byId("btnForecast"),
@@ -352,6 +354,16 @@
         this.recomputeAll("Ready");
         this.renderAll();
       }), "btnRemoveWell");
+      this.on(this.ui.wellOrifice, "change", () => this.safe(() => {
+        const w = this.projectManager.getActiveWell();
+        const v = AppUtils.num(this.ui.wellOrifice.value, NaN);
+        if (w && Number.isFinite(v) && v > 0) {
+          w.orifice_plate_size = Math.round(v * 1000) / 1000;
+          this.log(`Orifice plate size set to ${w.orifice_plate_size} in for ${w.name}.`);
+          this.autosave();
+          this.renderCharts();
+        }
+      }), "wellOrifice");
       this.on(this.ui.wellSelector, "change", () => this.safe(() => {
         this.projectManager.setActiveWell(this.ui.wellSelector.value);
         this.recomputeAll("Ready");
@@ -665,7 +677,7 @@
       });
       this.grid.refreshLabels();
       this.grid.setSettingsHidden(hidden);
-      const mm = { mPressure: "wellhead_pressure_psia", mOil: "oil_rate_bopd", mGas: "gas_rate_mscfd", mWater: "water_rate", mTemp: "wellhead_temp_f" };
+      const mm = { mPressure: "wellhead_pressure_psia", mOil: "oil_rate_bopd", mGas: "gas_rate_mscfd", mWater: "water_rate", mTemp: "wellhead_temp_f", mChoke: "choke_size" };
       Object.keys(mm).forEach((id) => {
         const el = document.getElementById(id);
         if (el && el.parentElement && el.parentElement.firstChild) {
@@ -1151,6 +1163,9 @@
         AppUtils.num(u.mTemp.value, NaN)
       ];
       if (p.some((x) => !Number.isFinite(x))) throw new Error("Invalid manual input format.");
+      const chokeIn = AppUtils.num(this.ui.mChoke ? this.ui.mChoke.value : "", NaN);
+      const wellSpec = this.projectManager.getActiveWell();
+      const wellOrifice = wellSpec && Number.isFinite(Number(wellSpec.orifice_plate_size)) ? Number(wellSpec.orifice_plate_size) : 2.5;
       const row = {
         time_min: p[0],
         wellhead_pressure_psia: p[1],
@@ -1161,12 +1176,12 @@
         water_rate_bopd: p[4],
         wellhead_temp_f: p[5],
         temperature_f: p[5],
-        choke_size: 24,
+        choke_size: Number.isFinite(chokeIn) ? Math.max(1, Math.round(chokeIn)) : 24,
         sepline_pressure: Math.max(5, p[1] * 0.65),
         separator_pressure: Math.max(5, p[1] * 0.4),
         separator_temperature: Math.max(1, p[5] - 8),
         differential_pressure_dp: Math.max(0.1, p[3] / 20),
-        orifice_plate_size: 2.5,
+        orifice_plate_size: wellOrifice,
         shrinkage_factor: 0.92,
         api_gravity: 35,
         api_temperature: p[5],
@@ -1297,6 +1312,8 @@
         if (w.id === activeId) opt.selected = true;
         this.ui.wellSelector.appendChild(opt);
       });
+      const aw = this.projectManager.getActiveWell();
+      if (this.ui.wellOrifice) this.ui.wellOrifice.value = aw && Number.isFinite(Number(aw.orifice_plate_size)) ? Number(aw.orifice_plate_size).toFixed(3) : "";
     }
 
     parseCsv(text) {
@@ -1381,7 +1398,7 @@
       });
 
       const cols = [
-        "date", "time_min", "choke_size", "pressure_psia", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f",
+        "date", "time_min", "choke_size", "orifice_plate_size", "pressure_psia", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f",
         "water_cut", "gor", "delta_p", "pi", "cum_oil_bbl", "cum_gas_mscf", "cum_water_bbl"
       ];
       const dec = { pressure_psia: 1, temperature_f: 0 };

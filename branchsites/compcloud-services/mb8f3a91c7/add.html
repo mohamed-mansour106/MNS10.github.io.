@@ -19,11 +19,20 @@ input:focus,select:focus{border-color:#d81b60}
 #go:disabled{opacity:.6}
 #msg{margin-top:12px;text-align:center;font-weight:bold;font-size:.9rem;line-height:1.7}
 .ok{color:#1b8a3a}.er{color:#c62828}
-.note{font-size:.72rem;color:#8a6a78;text-align:center;margin:10px 0}
+.tb{flex:1;border:2px solid #f3c9d8;background:#fff;color:#d81b60;border-radius:20px;padding:9px;font:inherit;font-weight:bold}.tb.on{background:#d81b60;color:#fff;border-color:#d81b60}
+#e{max-width:520px;margin:0 auto;padding:14px}.note{font-size:.72rem;color:#8a6a78;text-align:center;margin:10px 0}
 a{color:#d81b60}
 </style></head><body>
 <div id="sample">صفحة تجريبية: مثال فقط. ليست متجراً حقيقياً.</div>
 <header><h1>إضافة منتج جديد</h1><p>املئي الحقول وأرسلي، يظهر المنتج في المتجر خلال ثوانٍ</p></header>
+<div id="tabs" style="display:flex;max-width:520px;margin:12px auto 0;padding:0 14px;gap:8px"><button id="t1" type="button" class="tb on">إضافة منتج</button><button id="t2" type="button" class="tb">تعديل منتج</button></div>
+<form id="e" autocomplete="off" style="display:none">
+<div class="card"><h2>اختاري المنتج</h2><select id="ep"></select>
+<div class="row"><div><label>السعر (دج)</label><input id="epr" type="number" inputmode="numeric" min="1" required></div><div><label>السعر القديم <small>(اتركيه فارغاً للإلغاء)</small></label><input id="eold" type="number" inputmode="numeric" min="1"></div></div>
+<label>الحالة</label><select id="est"><option value="in">متوفر</option><option value="low">آخر القطع</option><option value="out">نفد</option><option value="hidden">إخفاء من المتجر</option></select></div>
+<div class="card"><h2>الرمز السري</h2><input id="epin" type="password" inputmode="numeric" required placeholder="الرمز السري" autocomplete="off"></div>
+<button id="ego" type="submit" style="width:100%;border:0;border-radius:26px;background:#d81b60;color:#fff;font:inherit;font-weight:bold;font-size:1.05rem;padding:14px">حفظ التعديل</button>
+<div id="emsg" style="margin-top:12px;text-align:center;font-weight:bold;font-size:.9rem"></div></form>
 <form id="f" autocomplete="off">
 <div class="card"><h2>١. القسم والاسم</h2>
 <label>القسم</label><select id="sec"></select>
@@ -72,4 +81,14 @@ $("f").onsubmit=async e=>{e.preventDefault();
   else msg(j.err==="pin"?"الرمز السري غير صحيح":j.err==="photo"?"الصورة مطلوبة":"تحقّقي من الحقول: الاسم والسعر والقسم","er")
  }catch(x){msg("تعذّر الإرسال. تأكدي من الإنترنت وأعيدي المحاولة.","er")}
  $("go").disabled=false};
+
+let ROWS=[];const csvp=s=>{const rows=[];let r=[],c="",q=false;for(let i=0;i<s.length;i++){const h=s[i];if(q){if(h==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=h}else if(h==='"')q=true;else if(h===","){r.push(c);c=""}else if(h==="\n"||h==="\r"){if(h==="\r"&&s[i+1]==="\n")i++;r.push(c);c="";rows.push(r);r=[]}else c+=h}if(c!==""||r.length){r.push(c);rows.push(r)}return rows};
+async function loadRows(){try{const r=await fetch(window.SHEET_CSV+"?t="+Date.now());ROWS=csvp(await r.text()).slice(1).filter(x=>x[0]);$("ep").innerHTML=ROWS.map((x,i)=>`<option value="${i}">${x[1]}</option>`).join("");fillE()}catch(e){}}
+function fillE(){const x=ROWS[$("ep").value];if(!x)return;$("epr").value=x[3];$("eold").value=x[4]||"";$("est").value=x[5]||"in"}
+$("ep").onchange=fillE;
+$("t1").onclick=()=>{$("f").style.display="block";$("e").style.display="none";$("t1").className="tb on";$("t2").className="tb"};
+$("t2").onclick=()=>{$("f").style.display="none";$("e").style.display="block";$("t2").className="tb on";$("t1").className="tb";loadRows()};
+$("e").onsubmit=async ev=>{ev.preventDefault();const m=(t,c)=>{$("emsg").className=c;$("emsg").textContent=t};if(!window.ADD_URL)return m("غير مفعّل","er");const x=ROWS[$("ep").value];$("ego").disabled=true;m("جارٍ الحفظ…","");
+ try{const r=await fetch(window.ADD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"edit",pin:$("epin").value,key:x[0],price:$("epr").value,old_price:$("eold").value,status:$("est").value})});const j=await r.json();
+ if(j.ok)m("✓ تم حفظ التعديل. يظهر في المتجر خلال لحظات.","ok");else m(j.err==="pin"?"الرمز السري غير صحيح":"تحقّقي من السعر","er")}catch(e){m("تعذّر الحفظ. أعيدي المحاولة.","er")}$("ego").disabled=false};
 </script></body></html>

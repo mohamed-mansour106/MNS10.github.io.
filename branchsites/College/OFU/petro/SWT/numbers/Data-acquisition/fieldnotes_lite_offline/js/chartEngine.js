@@ -164,7 +164,7 @@
       ctx.setLineDash([]);
 
       this.legend(ctx, series, W - pad.r - 180, pad.t + 12);
-      const xFmt = options.xFormat === "hm" ? AppUtils.fmtHM : null;
+      const xFmt = options.xFormat === "hm" ? AppUtils.fmtMS : null;
       this.axisTicks(ctx, xMin, xMax, pad.l, W - pad.r, H - pad.b, true, xFmt);
       this.axisTicks(ctx, lRange.rawMin, lRange.rawMax, pad.t, H - pad.b, 6, false);
       this.axisTicks(ctx, rRange.rawMin, rRange.rawMax, pad.t, H - pad.b, W - pad.r + 6, false);
@@ -224,12 +224,18 @@
     axisTicks(ctx, min, max, p0, p1, fixed, horizontal, fmt) {
       ctx.fillStyle = "#91a3c8";
       ctx.font = "10px Consolas";
-      for (let i = 0; i <= 5; i++) {
-        const v = min + (i / 5) * (max - min);
+      let count = 5;
+      if (horizontal && fmt) {
+        // adaptive: mm:ss labels ~32px at 10px Consolas; keep at least ~20px spacing
+        count = Math.max(2, Math.min(5, Math.floor((p1 - p0) / 55) - 1));
+      }
+      for (let i = 0; i <= count; i++) {
+        const v = min + (i / count) * (max - min);
         const txt = fmt ? fmt(v) : String(AppUtils.round(v, 2));
         if (horizontal) {
-          const x = p0 + (i / 5) * (p1 - p0);
-          ctx.fillText(txt, x - (fmt ? 24 : 10), fixed + 12);
+          const x = p0 + (i / count) * (p1 - p0);
+          const half = fmt ? ctx.measureText(txt).width / 2 : 10;
+          ctx.fillText(txt, x - half, fixed + 12);
         } else {
           const y = p1 - (i / 5) * (p1 - p0);
           ctx.fillText(txt, fixed, y + 4);

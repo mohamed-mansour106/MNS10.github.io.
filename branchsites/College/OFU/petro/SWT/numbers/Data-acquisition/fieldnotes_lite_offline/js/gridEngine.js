@@ -102,6 +102,7 @@
     }
 
     buildColumnPanel() {
+      if (this.columnPanel.querySelector("#fieldSettings")) return;
       this.columnPanel.innerHTML = "";
       this.columns.forEach((c) => {
         const label = document.createElement("label");

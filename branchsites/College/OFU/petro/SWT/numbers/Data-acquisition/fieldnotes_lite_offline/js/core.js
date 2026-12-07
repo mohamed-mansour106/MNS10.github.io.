@@ -114,6 +114,16 @@
         mWater: byId("mWater"),
         mTemp: byId("mTemp"),
         mChoke: byId("mChoke"),
+        mSealine: byId("mSealine"),
+        mH2S: byId("mH2S"),
+        mCO2: byId("mCO2"),
+        mAPI: byId("mAPI"),
+        mAPITemp: byId("mAPITemp"),
+        mBSW: byId("mBSW"),
+        mGasSG: byId("mGasSG"),
+        mOrifice: byId("mOrifice"),
+        mPipeSize: byId("mPipeSize"),
+        mDerived: byId("mDerived"),
         wellOrifice: byId("wellOrifice"),
         btnManualAdd: byId("btnManualAdd"),
         btnSolve: byId("btnSolve"),
@@ -335,7 +345,11 @@
       this.on(this.ui.btnManualAdd, "click", (e) => {
         e.preventDefault();
         this.safe(() => this.addManualRow());
-      }, "btnManualAdd");
+      });
+      ["mChoke", "mPressure", "mSealine", "mH2S", "mCO2", "mAPI", "mAPITemp", "mBSW", "mGasSG", "mOrifice", "mPipeSize"].forEach((k) => {
+        const el = this.ui[k];
+        if (el) el.addEventListener("input", () => this.updateManualDerived());
+      });
       this.on(this.ui.btnSolve, "click", () => this.safe(() => this.runSolverOnly()), "btnSolve");
       this.on(this.ui.btnForecast, "click", () => this.safe(() => this.runAiOnly()), "btnForecast");
       this.on(this.ui.btnDemo, "click", () => this.safe(() => this.loadDemo()), "btnDemo");
@@ -1165,6 +1179,44 @@
       u.manualDialog.showModal();
     }
 
+    manualInputs() {
+      const u = this.ui;
+      const wellSpec = this.projectManager.getActiveWell();
+      const wellOrifice = wellSpec && Number.isFinite(Number(wellSpec.orifice_plate_size)) ? Number(wellSpec.orifice_plate_size) : null;
+      const n = (el) => (el && el.value !== "" && Number.isFinite(Number(el.value))) ? Number(el.value) : null;
+      return {
+        choke: n(u.mChoke),
+        whp: n(u.mPressure),
+        sealine: n(u.mSealine),
+        h2s: n(u.mH2S),
+        co2: n(u.mCO2),
+        api: n(u.mAPI),
+        apiTemp: n(u.mAPITemp),
+        bsw: n(u.mBSW),
+        gasSG: n(u.mGasSG),
+        orifice: n(u.mOrifice) != null ? n(u.mOrifice) : wellOrifice,
+        pipeSize: u.mPipeSize ? u.mPipeSize.value : "6"
+      };
+    }
+
+    updateManualDerived() {
+      const u = this.ui;
+      if (!window.fieldnotesCalc || !u.mDerived) return;
+      const res = window.fieldnotesCalc.derive(this.manualInputs());
+      const d = res.derived;
+      if (d.gasRate != null && u.mGas && (u.mGas.value === "" || u.mGas.dataset.auto === "1")) { u.mGas.value = Math.round(d.gasRate); u.mGas.dataset.auto = "1"; }
+      if (d.oilRate != null && u.mOil && (u.mOil.value === "" || u.mOil.dataset.auto === "1")) { u.mOil.value = d.oilRate.toFixed(1); u.mOil.dataset.auto = "1"; }
+      if (d.waterRate != null && u.mWater && (u.mWater.value === "" || u.mWater.dataset.auto === "1")) { u.mWater.value = d.waterRate.toFixed(1); u.mWater.dataset.auto = "1"; }
+      const lines = [];
+      if (d.gasRate != null) lines.push("Gas rate ~ " + Math.round(d.gasRate) + " Mscf/d (Gas_Flow_Rate_Estimation)");
+      if (d.oilRate != null) lines.push("Oil rate ~ " + d.oilRate.toFixed(1) + " bbl/d (Gilbert, solved with GOR = gas/oil)");
+      if (d.waterRate != null) lines.push("Water rate ~ " + d.waterRate.toFixed(1) + " bbl/d (from BS&W)");
+      if (d.api60 != null) lines.push("API @60F = " + d.api60.toFixed(1) + " (API_Gravity_Correction)");
+      if (d.beta != null) lines.push("Beta ratio = " + d.beta.toFixed(4) + " (pipe ID " + d.pipeID + ' in, sch 40)');
+      if (d.shrinkage != null) lines.push("Shrinkage (1-Shr) = " + d.shrinkage.toFixed(4) + " (Estimate_of_Shrinkage_Factor)");
+      u.mDerived.textContent = lines.length ? "Derived from well test inputs:\n" + lines.join("\n") : "";
+    }
+
     addManualRow() {
       const u = this.ui;
       const p = [
@@ -1177,8 +1229,11 @@
       ];
       if (p.some((x) => !Number.isFinite(x))) throw new Error("Invalid manual input format.");
       const chokeIn = AppUtils.num(this.ui.mChoke ? this.ui.mChoke.value : "", NaN);
+      const inp = this.manualInputs();
+      const calc = window.fieldnotesCalc ? window.fieldnotesCalc.derive(inp) : { derived: {} };
+      const cd = calc.derived || {};
       const wellSpec = this.projectManager.getActiveWell();
-      const wellOrifice = wellSpec && Number.isFinite(Number(wellSpec.orifice_plate_size)) ? Number(wellSpec.orifice_plate_size) : 2.5;
+      const wellOrifice = inp.orifice != null ? inp.orifice : (wellSpec && Number.isFinite(Number(wellSpec.orifice_plate_size)) ? Number(wellSpec.orifice_plate_size) : 2.5);
       const row = {
         time_min: p[0],
         wellhead_pressure_psia: p[1],
@@ -1190,14 +1245,22 @@
         wellhead_temp_f: p[5],
         temperature_f: p[5],
         choke_size: Number.isFinite(chokeIn) ? Math.max(1, Math.round(chokeIn)) : 24,
-        sepline_pressure: Math.max(5, p[1] * 0.65),
+        sepline_pressure: inp.sealine != null ? inp.sealine : Math.max(5, p[1] * 0.65),
         separator_pressure: Math.max(5, p[1] * 0.4),
         separator_temperature: Math.max(1, p[5] - 8),
         differential_pressure_dp: Math.max(0.1, p[3] / 20),
         orifice_plate_size: wellOrifice,
-        shrinkage_factor: 0.92,
-        api_gravity: 35,
-        api_temperature: p[5],
+        shrinkage_factor: cd.shrinkage != null ? cd.shrinkage : 0.92,
+        api_gravity: inp.api != null ? inp.api : 35,
+        api_temperature: inp.apiTemp != null ? inp.apiTemp : p[5],
+        h2s_ppm: inp.h2s,
+        co2_percent: inp.co2,
+        bsw_percent: inp.bsw,
+        gas_specific_gravity: inp.gasSG,
+        gas_line_pipe_size: inp.pipeSize,
+        api_60f: cd.api60 != null ? cd.api60 : null,
+        beta_ratio: cd.beta != null ? cd.beta : null,
+        choke_coefficient: cd.chokeCoefficient != null ? cd.chokeCoefficient : null,
         date_display: AppUtils.todayStr()
       };
       this.projectManager.getActiveWell().timeSeries.push(row);
@@ -1356,7 +1419,19 @@
         gas_rate_mscfd: ["gas_rate_mscfd", "gas", "gas_mscfd", "qg"],
         water_rate_bopd: ["water_rate_bopd", "water", "water_bopd", "qw", "water_rate"],
         temperature_f: ["temperature_f", "temp_f", "temp", "temperature", "wellhead_temp_f"],
-        choke_size: ["choke_size", "choke", "choke_64", "choke_size_64"]
+        choke_size: ["choke_size", "choke", "choke_64", "choke_size_64"],
+        orifice_plate_size: ["orifice_plate_size", "orifice"],
+        sepline_pressure: ["sepline_pressure", "sealine_pressure", "sealine"],
+        h2s_ppm: ["h2s_ppm", "h2s"],
+        co2_percent: ["co2_percent", "co2"],
+        bsw_percent: ["bsw_percent", "bsw", "bs&w"],
+        gas_specific_gravity: ["gas_specific_gravity", "gas_sg", "sg"],
+        gas_line_pipe_size: ["gas_line_pipe_size", "pipe_size"],
+        api_gravity: ["api_gravity", "api"],
+        api_temperature: ["api_temperature", "api_temp"],
+        api_60f: ["api_60f", "api60"],
+        beta_ratio: ["beta_ratio", "beta"],
+        shrinkage_factor: ["shrinkage_factor", "shrinkage"]
       };
 
       const idx = {};
@@ -1370,7 +1445,7 @@
         const p = AppUtils.num(c[idx.pressure_psia], 0);
         const tF = AppUtils.num(c[idx.temperature_f], 0);
         const dateVal = idx.date >= 0 && c[idx.date] ? c[idx.date] : "";
-        out.push({
+        const row = {
           date_display: dateVal,
           time_min: AppUtils.parseHM(c[idx.time_min], i - 1),
           pressure_psia: p,
@@ -1382,7 +1457,12 @@
           temperature_f: tF,
           wellhead_temp_f: tF,
           choke_size: idx.choke_size >= 0 && c[idx.choke_size] !== "" && Number.isFinite(Number(c[idx.choke_size])) ? Math.max(1, Math.round(Number(c[idx.choke_size]))) : 24
+        };
+        ["orifice_plate_size", "sepline_pressure", "h2s_ppm", "co2_percent", "bsw_percent", "gas_specific_gravity", "api_gravity", "api_temperature", "api_60f", "beta_ratio", "shrinkage_factor"].forEach((k) => {
+          if (idx[k] >= 0 && c[idx[k]] !== "") { const v = Number(c[idx[k]]); if (Number.isFinite(v)) row[k] = v; }
         });
+        if (idx.gas_line_pipe_size >= 0 && c[idx.gas_line_pipe_size]) row.gas_line_pipe_size = c[idx.gas_line_pipe_size];
+        out.push(row);
       }
       return out;
     }
@@ -1426,7 +1506,7 @@
       });
 
       const cols = [
-        "date", "time_min", "choke_size", "orifice_plate_size", "pressure_psia", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f",
+        "date", "time_min", "choke_size", "orifice_plate_size", "pressure_psia", "sepline_pressure", "h2s_ppm", "co2_percent", "bsw_percent", "gas_specific_gravity", "gas_line_pipe_size", "api_gravity", "api_temperature", "api_60f", "beta_ratio", "shrinkage_factor", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f",
         "water_cut", "gor", "delta_p", "pi", "cum_oil_bbl", "cum_gas_mscf", "cum_water_bbl"
       ];
       const dec = { pressure_psia: 1, temperature_f: 0 };

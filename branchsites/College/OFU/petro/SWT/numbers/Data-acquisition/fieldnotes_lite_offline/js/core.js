@@ -1195,7 +1195,7 @@
         co2: n(u.mCO2),
         api: n(u.mAPI),
         apiTemp: n(u.mAPITemp) != null ? n(u.mAPITemp) : n(u.mTemp),
-        bsw: n(u.mBSW),
+        bsw: n(u.mBSW) != null ? n(u.mBSW) : 0,
         gasSG: n(u.mGasSG) != null ? n(u.mGasSG) : 0.65,
         orifice: n(u.mOrifice) != null ? n(u.mOrifice) : wellOrifice,
         pipeSize: u.mPipeSize ? u.mPipeSize.value : "6"

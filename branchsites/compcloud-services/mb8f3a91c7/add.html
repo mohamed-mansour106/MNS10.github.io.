@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>إضافة منتج | Malabis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fff7fa;color:#3a2230;-webkit-text-size-adjust:100%}
+#sample{background:#3a2230;color:#ffd9e6;font-size:.7rem;text-align:center;padding:5px 8px}
+header{background:#d81b60;color:#fff;padding:16px 14px;text-align:center}header h1{margin:0;font-size:1.4rem}header p{margin:4px 0 0;font-size:.82rem;opacity:.95}
+form{max-width:520px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 10px #d81b6014;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:.95rem;color:#d81b60}
+label{display:block;font-size:.82rem;font-weight:bold;margin:10px 0 4px}label small{font-weight:normal;color:#8a6a78}
+input,select{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border:2px solid #f3c9d8;border-radius:12px;background:#fff;outline:0}
+input:focus,select:focus{border-color:#d81b60}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{border:1px solid #f3c9d8;background:#fff0f5;color:#d81b60;border-radius:14px;padding:4px 11px;font:inherit;font-size:.78rem}
+#ph{display:block;border:2px dashed #e7a9c0;border-radius:14px;text-align:center;padding:18px 10px;color:#d81b60;font-weight:bold;cursor:pointer;background:#fff0f5}
+#ph input{display:none}#pv{display:none;width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:8px}
+#go{width:100%;border:0;border-radius:26px;background:#d81b60;color:#fff;font:inherit;font-weight:bold;font-size:1.05rem;padding:14px;box-shadow:0 4px 12px #d81b6040}
+#go:disabled{opacity:.6}
+#msg{margin-top:12px;text-align:center;font-weight:bold;font-size:.9rem;line-height:1.7}
+.ok{color:#1b8a3a}.er{color:#c62828}
+.note{font-size:.72rem;color:#8a6a78;text-align:center;margin:10px 0}
+a{color:#d81b60}
+</style></head><body>
+<div id="sample">صفحة تجريبية: مثال فقط. ليست متجراً حقيقياً.</div>
+<header><h1>إضافة منتج جديد</h1><p>املئي الحقول وأرسلي، يظهر المنتج في المتجر خلال ثوانٍ</p></header>
+<form id="f" autocomplete="off">
+<div class="card"><h2>١. القسم والاسم</h2>
+<label>القسم</label><select id="sec"></select>
+<input id="secn" placeholder="اسم القسم الجديد (بالعربية)" style="display:none;margin-top:8px">
+<label>اسم المنتج بالعربية</label><input id="na" required maxlength="80" placeholder="مثال: كارديجان وردي">
+<label>الاسم بالفرنسية <small>(اختياري)</small></label><input id="nf" maxlength="80" dir="ltr" placeholder="Gilet rose">
+</div>
+<div class="card"><h2>٢. السعر</h2><div class="row">
+<div><label>السعر (دج)</label><input id="pr" type="number" inputmode="numeric" min="1" required placeholder="2500"></div>
+<div><label>السعر القديم <small>(اختياري)</small></label><input id="old" type="number" inputmode="numeric" min="1" placeholder="3000"></div></div>
+<label>الحالة</label><select id="st"><option value="in">متوفر</option><option value="low">آخر القطع</option><option value="out">نفد</option></select>
+</div>
+<div class="card"><h2>٣. المقاسات والألوان <small style="font-weight:normal;color:#8a6a78">(اختياري)</small></h2>
+<label>المقاسات <small>(افصلي بينها بـ /)</small></label><input id="sz" maxlength="80" dir="ltr" placeholder="S/M/L/XL">
+<div class="chips" data-for="sz"><button type="button">S/M/L</button><button type="button">M/L/XL</button><button type="button">2/4/6/8</button></div>
+<label>الألوان <small>(افصلي بينها بـ /)</small></label><input id="co" maxlength="80" placeholder="أسود/بيج/وردي">
+<div class="chips" data-for="co"><button type="button">أسود/بيج</button><button type="button">وردي/أبيض</button><button type="button">أزرق/رمادي</button></div>
+</div>
+<div class="card"><h2>٤. الصورة</h2>
+<label id="ph" for="im">📷 اضغطي لالتقاط صورة أو اختيارها من الهاتف<input id="im" type="file" accept="image/*"></label>
+<img id="pv" alt="">
+</div>
+<div class="card"><h2>٥. رمز الإضافة</h2><input id="pin" type="password" inputmode="numeric" required placeholder="الرمز السري" autocomplete="off"></div>
+<button id="go" type="submit">أضيفي المنتج</button>
+<div id="msg"></div>
+<p class="note">الصورة تُصغَّر تلقائياً وتُحفظ. لتعديل سعر أو إخفاء منتج موجود، استعملي جدول المنتجات.</p>
+</form>
+<script src="config.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const SECS=["كارديجان وصوف","فساتين وعبايات","بيجامات نسائية","ملابس أطفال","رضّع وجوارب"];
+$("sec").innerHTML=SECS.map(s=>`<option>${s}</option>`).join("")+`<option value="__new">+ قسم جديد</option>`;
+$("sec").onchange=()=>{$("secn").style.display=$("sec").value==="__new"?"block":"none"};
+document.querySelectorAll(".chips").forEach(c=>c.onclick=e=>{if(e.target.tagName==="BUTTON")$(c.dataset.for).value=e.target.textContent});
+let img="";
+$("im").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const m=800,k=Math.min(1,m/Math.max(i.width,i.height));const c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);img=c.toDataURL("image/jpeg",.8);$("pv").src=img;$("pv").style.display="block";$("ph").firstChild.textContent="✓ تم اختيار الصورة (اضغطي لتغييرها)"};i.src=r.result};r.readAsDataURL(f)};
+const msg=(t,c)=>{$("msg").className=c;$("msg").textContent=t};
+$("f").onsubmit=async e=>{e.preventDefault();
+ if(!window.ADD_URL)return msg("الإضافة غير مفعّلة بعد","er");
+ const sec=$("sec").value==="__new"?$("secn").value.trim():$("sec").value;
+ if(!sec)return msg("اكتبي اسم القسم","er");if(!img)return msg("أضيفي صورة للمنتج","er");
+ $("go").disabled=true;msg("جارٍ الإرسال… قد يستغرق بضع ثوانٍ","");
+ try{const r=await fetch(window.ADD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({pin:$("pin").value,section:sec,name_ar:$("na").value,name_fr:$("nf").value,price:$("pr").value,old_price:$("old").value,status:$("st").value,sizes:$("sz").value,colours:$("co").value,image:img})});
+  const j=await r.json();
+  if(j.ok){msg("✓ تمت إضافة المنتج. سيظهر في المتجر خلال لحظات.","ok");$("f").reset();img="";$("pv").style.display="none";$("ph").firstChild.textContent="📷 اضغطي لالتقاط صورة أو اختيارها من الهاتف";$("secn").style.display="none"}
+  else msg(j.err==="pin"?"الرمز السري غير صحيح":j.err==="photo"?"الصورة مطلوبة":"تحقّقي من الحقول: الاسم والسعر والقسم","er")
+ }catch(x){msg("تعذّر الإرسال. تأكدي من الإنترنت وأعيدي المحاولة.","er")}
+ $("go").disabled=false};
+</script></body></html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FieldNotes Pro - Production Data Acquisition</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -81,6 +81,7 @@
             <button id="btnRemoveWell">Remove</button>
           </div>
           <select id="wellSelector" size="7"></select>
+          <label class="row-check">Orifice Plate (in) <input id="wellOrifice" type="number" step="0.001" min="0" inputmode="decimal" placeholder="e.g. 2.500"></label>
         </div>
 
         <div class="dock-header">Quick Stats</div>
@@ -316,6 +317,7 @@
         <label>Gas (mscfd)<input id="mGas" type="number" step="any" inputmode="decimal"></label>
         <label>Water (bopd)<input id="mWater" type="number" step="any" inputmode="decimal"></label>
         <label>Temp (F)<input id="mTemp" type="number" step="any" inputmode="decimal"></label>
+        <label>Choke Size (/64")<input id="mChoke" type="number" step="1" min="1" max="128" inputmode="numeric" placeholder="24"></label>
       </div>
       <div class="wizard-actions">
         <button value="cancel" formnovalidate>Cancel</button>
@@ -324,15 +326,15 @@
     </form>
   </dialog>
 
-  <script src="js/utils.js?v=9"></script>
-  <script src="js/projectManager.js?v=9"></script>
-  <script src="js/configEngine.js?v=9"></script>
-  <script src="js/dataEngine.js?v=9"></script>
-  <script src="js/solverEngine.js?v=9"></script>
-  <script src="js/aiEngine.js?v=9"></script>
-  <script src="js/gridEngine.js?v=9"></script>
-  <script src="js/chartEngine.js?v=9"></script>
-  <script src="js/core.js?v=9"></script>
+  <script src="js/utils.js?v=10"></script>
+  <script src="js/projectManager.js?v=10"></script>
+  <script src="js/configEngine.js?v=10"></script>
+  <script src="js/dataEngine.js?v=10"></script>
+  <script src="js/solverEngine.js?v=10"></script>
+  <script src="js/aiEngine.js?v=10"></script>
+  <script src="js/gridEngine.js?v=10"></script>
+  <script src="js/chartEngine.js?v=10"></script>
+  <script src="js/core.js?v=10"></script>
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
 </body>
 </html>

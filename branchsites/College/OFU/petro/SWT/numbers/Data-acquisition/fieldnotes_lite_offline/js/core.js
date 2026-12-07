@@ -985,7 +985,7 @@
         ["COMPANY", NA, "WELL NO.", well ? well.name : NA],
         ["FIELD", NA, "TOWER", NA],
         ["COUNTRY", NA, "FLOW PERIOD", last ? AppUtils.fmtHM(last.time_min || 0) : NA],
-        ["DATE", NA, "WELL HEAD PRESSURE RANGE", range(whpVals, "psia")],
+        ["DATE", last && last.date_display ? last.date_display : NA, "WELL HEAD PRESSURE RANGE", range(whpVals, "psia")],
         ["ORIFICE FITTING TYPE", NA, "ORIFICE PLATE SIZE", last ? num(last.orifice_plate_size, 3) : NA],
         ["GAS FLOW RECORDER TYPE", NA, "GAS SPECIFIC GRAVITY", NA],
         ["OIL SHRINKAGE", last ? num(last.shrinkage_factor, 3) : NA, "SEPARATOR PRESSURE RANGE", range(sepVals, "psia")],
@@ -1015,7 +1015,7 @@
       }
 
       const mainRows = data.map((r) => [
-        NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
+        r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
         num(r.wellhead_pressure_psia, 1), num(r.wellhead_temp_f, 0),
         num(r.sepline_pressure, 1), num(r.separator_pressure, 0), num(r.separator_temperature, 0),
         num(r.differential_pressure_dp, 1), num(r.orifice_plate_size, 3),
@@ -1032,7 +1032,7 @@
       ], mainRows);
 
       const oilRows = data.map((r) => [
-        NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
+        r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
         num(r.separator_pressure, 0), num(r.separator_temperature, 0),
         NA, NA, num(r.combined_oil_rate_interval, 2),
         num(r.oil_rate_bopd, 2), num(r.oil_rate_60f, 2), NA,
@@ -1045,7 +1045,7 @@
       ], oilRows);
 
       const gasRows = data.map((r) => [
-        NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
+        r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
         num(r.separator_pressure, 0), num(r.differential_pressure_dp, 1), num(r.orifice_plate_size, 3),
         NA, NA, NA, NA, NA, NA, NA, NA, NA, NA,
         num((r.gas_rate_60f || 0) / 1000, 3), num((r.total_gas_cumulative || 0) / 1000, 3)
@@ -1104,6 +1104,7 @@
         this.safe(() => {
           const well = this.projectManager.getActiveWell();
           const point = this.dataEngine.simulateNextPoint(well, this.projectManager.project.config);
+          point.date_display = AppUtils.todayStr();
           well.timeSeries.push(point);
           this.recomputeAll("Acquiring");
           this.renderAll();
@@ -1168,7 +1169,8 @@
         orifice_plate_size: 2.5,
         shrinkage_factor: 0.92,
         api_gravity: 35,
-        api_temperature: p[5]
+        api_temperature: p[5],
+        date_display: AppUtils.todayStr()
       };
       this.projectManager.getActiveWell().timeSeries.push(row);
       this.projectManager.getActiveWell().timeSeries.sort((a, b) => a.time_min - b.time_min);
@@ -1211,8 +1213,11 @@
       }
       const well = this.projectManager.getActiveWell();
       well.timeSeries = [];
+      const demoStepMin = this.projectManager.project.config.sampleIntervalSec / 60;
       for (let i = 0; i < 10000; i++) {
-        well.timeSeries.push(this.dataEngine.simulateNextPoint(well, this.projectManager.project.config));
+        const pt = this.dataEngine.simulateNextPoint(well, this.projectManager.project.config);
+        pt.date_display = AppUtils.dateDaysBack(Math.floor((9999 - i) * demoStepMin / 1440));
+        well.timeSeries.push(pt);
       }
       this.recomputeAll("Ready");
       this.renderAll();
@@ -1299,6 +1304,7 @@
       if (lines.length < 2) return [];
       const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
       const keyMap = {
+        date: ["date", "day"],
         time_min: ["time_min", "time", "minutes", "t"],
         pressure_psia: ["pressure_psia", "pressure", "pwf", "p", "wellhead_pressure_psia"],
         oil_rate_bopd: ["oil_rate_bopd", "oil", "oil_bopd", "qo"],
@@ -1318,7 +1324,9 @@
         const c = lines[i].split(",").map((x) => x.trim());
         const p = AppUtils.num(c[idx.pressure_psia], 0);
         const tF = AppUtils.num(c[idx.temperature_f], 0);
+        const dateVal = idx.date >= 0 && c[idx.date] ? c[idx.date] : "";
         out.push({
+          date_display: dateVal,
           time_min: AppUtils.parseHM(c[idx.time_min], i - 1),
           pressure_psia: p,
           wellhead_pressure_psia: p,
@@ -1373,12 +1381,13 @@
       });
 
       const cols = [
-        "time_min", "choke_size", "pressure_psia", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f",
+        "date", "time_min", "choke_size", "pressure_psia", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f",
         "water_cut", "gor", "delta_p", "pi", "cum_oil_bbl", "cum_gas_mscf", "cum_water_bbl"
       ];
       const dec = { pressure_psia: 1, temperature_f: 0 };
       const shown = filtered.map((r) => {
         const o = Object.assign({}, r);
+        o.date = r.date_display || "";
         Object.keys(dec).forEach((k) => { if (Number.isFinite(Number(o[k]))) o[k] = Number(o[k]).toFixed(dec[k]); });
         if (Number.isFinite(Number(o.gas_rate_mscfd))) o.gas_rate_mmscfd = (Number(o.gas_rate_mscfd) / 1000).toFixed(3);
         cols.forEach((k) => {

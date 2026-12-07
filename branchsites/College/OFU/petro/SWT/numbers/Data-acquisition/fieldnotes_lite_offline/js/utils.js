@@ -34,6 +34,21 @@
       return p(h) + ":" + p(m) + ":" + p(s);
     },
 
+    dateStr(d) {
+      const p = (n) => (n < 10 ? "0" : "") + n;
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+    },
+
+    todayStr() {
+      return this.dateStr(new Date());
+    },
+
+    dateDaysBack(daysBack) {
+      const d = new Date();
+      d.setDate(d.getDate() - Math.max(0, Math.floor(Number(daysBack) || 0)));
+      return this.dateStr(d);
+    },
+
     parseHM(v, fallback = 0) {
       const str = String(v == null ? "" : v).trim();
       let mt = /^(\d+):([0-5]?\d):([0-5]?\d(?:\.\d+)?)$/.exec(str);

@@ -1179,6 +1179,7 @@
       u.manualDialog.showModal();
       this.updateManualDerived();
       this._updateFlowPeriod();
+      this._syncHeaderFromInputs();
     }
 
     manualInputs() {
@@ -1194,7 +1195,7 @@
         co2: n(u.mCO2),
         api: n(u.mAPI),
         apiTemp: n(u.mAPITemp) != null ? n(u.mAPITemp) : n(u.mTemp),
-        bsw: n(u.mBSW) != null ? n(u.mBSW) : 0,
+        bsw: n(u.mBSW),
         gasSG: n(u.mGasSG) != null ? n(u.mGasSG) : 0.65,
         orifice: n(u.mOrifice) != null ? n(u.mOrifice) : wellOrifice,
         pipeSize: u.mPipeSize ? u.mPipeSize.value : "6"
@@ -1217,6 +1218,33 @@
       this.autosave();
     }
 
+    _syncHeaderFromInputs() {
+      const u = this.ui;
+      if (!this.projectManager.project.header) this.projectManager.project.header = {};
+      const hdr = this.projectManager.project.header;
+      const setHdr = (id, key, val) => {
+        if (val == null || val === "") return;
+        const el = document.getElementById(id);
+        if (el) el.value = String(val);
+        hdr[key] = String(val);
+      };
+      setHdr("rh_gasSG", "gasSG", u.mGasSG && u.mGasSG.value !== "" ? u.mGasSG.value : "0.65");
+      if (u.mAPI && u.mAPI.value !== "") setHdr("rh_api", "api", u.mAPI.value);
+      setHdr("rh_bsw", "bsw", u.mBSW && u.mBSW.value !== "" ? u.mBSW.value : "0");
+      const sepEl = document.getElementById("rh_sepSize");
+      if (sepEl && sepEl.value.trim() === "") { sepEl.value = "1440 psi"; hdr.sepSize = "1440 psi"; }
+      const co2 = u.mCO2 && u.mCO2.value !== "" ? u.mCO2.value : null;
+      const h2s = u.mH2S && u.mH2S.value !== "" ? u.mH2S.value : null;
+      const ptbEl = document.getElementById("rh_ptb");
+      if (ptbEl && ptbEl.value.trim() === "" && (co2 != null || h2s != null)) {
+        const parts = [];
+        if (co2 != null) parts.push("CO2 " + co2 + "%");
+        if (h2s != null) parts.push("H2S " + h2s + " ppm");
+        ptbEl.value = parts.join(" / ");
+        hdr.ptb = ptbEl.value;
+      }
+    }
+
     updateManualDerived() {
       const u = this.ui;
       if (!window.fieldnotesCalc || !u.mDerived) return;
@@ -1233,6 +1261,7 @@
       if (d.beta != null) lines.push("Beta ratio = " + d.beta.toFixed(4) + " (pipe ID " + d.pipeID + ' in, sch 40)');
       if (d.shrinkage != null) lines.push("Shrinkage (1-Shr) = " + d.shrinkage.toFixed(4) + " (Estimate_of_Shrinkage_Factor)");
       u.mDerived.textContent = lines.length ? "Derived from well test inputs:\n" + lines.join("\n") : "";
+      this._syncHeaderFromInputs();
     }
 
     addManualRow() {

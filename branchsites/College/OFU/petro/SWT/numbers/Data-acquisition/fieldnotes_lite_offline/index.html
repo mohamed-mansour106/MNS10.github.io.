@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FieldNotes Pro - Production Data Acquisition</title>
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -343,7 +343,14 @@
         <label>Date<input id="rh_date" type="text" placeholder="e.g. 2026-12-07"></label>
         <label>Flow Period (auto from readings)<input id="rh_flowPeriod" type="text" readonly placeholder="Auto from test duration" style="opacity:0.85"></label>
         <label>Orifice Fitting Type<input id="rh_orificeType" type="text"></label>
-        <label>Gas Flow Recorder Type<input id="rh_recorderType" type="text"></label>
+        <label>Gas Flow Recorder Type<input id="rh_recorderType" type="text" list="rh_recorderTypes" placeholder="e.g. Barton chart recorder"></label>
+        <datalist id="rh_recorderTypes">
+          <option value="Barton chart recorder"></option>
+          <option value="Daniel"></option>
+          <option value="ABB"></option>
+          <option value="Foxboro"></option>
+          <option value="Other"></option>
+        </datalist>
         <label>Gas Specific Gravity<input id="rh_gasSG" type="text"></label>
         <label>Oil Shrinkage<input id="rh_shrinkage" type="text"></label>
         <label>Oil Gravity Observed API<input id="rh_api" type="text"></label>
@@ -358,16 +365,16 @@
     </form>
   </dialog>
 
-  <script src="js/calcEngine.js?v=17"></script>
-  <script src="js/utils.js?v=17"></script>
-  <script src="js/projectManager.js?v=17"></script>
-  <script src="js/configEngine.js?v=17"></script>
-  <script src="js/dataEngine.js?v=17"></script>
-  <script src="js/solverEngine.js?v=17"></script>
-  <script src="js/aiEngine.js?v=17"></script>
-  <script src="js/gridEngine.js?v=17"></script>
-  <script src="js/chartEngine.js?v=17"></script>
-  <script src="js/core.js?v=17"></script>
+  <script src="js/calcEngine.js?v=18"></script>
+  <script src="js/utils.js?v=18"></script>
+  <script src="js/projectManager.js?v=18"></script>
+  <script src="js/configEngine.js?v=18"></script>
+  <script src="js/dataEngine.js?v=18"></script>
+  <script src="js/solverEngine.js?v=18"></script>
+  <script src="js/aiEngine.js?v=18"></script>
+  <script src="js/gridEngine.js?v=18"></script>
+  <script src="js/chartEngine.js?v=18"></script>
+  <script src="js/core.js?v=18"></script>
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
 </body>
 </html>

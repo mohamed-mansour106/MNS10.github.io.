@@ -29,15 +29,6 @@
   .sec-title { font-size:13px; font-weight:700; letter-spacing:.5px; margin:14px 0 4px; color:var(--accent); }
   canvas.chart { width:100%; height:220px; background:#10172a; border:1px solid var(--line); border-radius:6px; margin-bottom:12px; display:block; }
   .na { color:var(--dim); }
-  #hdrEditor { display:none; margin:0 14px 14px; padding:10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); }
-  #hdrEditor.open { display:block; }
-  #hdrEditor .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  #hdrEditor label { display:flex; flex-direction:column; font-size:11px; color:var(--dim); gap:3px; }
-  #hdrEditor input { background:#10172a; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:6px 8px; font-size:13px; }
-  #hdrEditor .actions { margin-top:10px; display:flex; gap:8px; }
-  #hdrEditor .actions button { background:#1c2742; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 12px; cursor:pointer; font-size:13px; }
-  @media (max-width:480px) { #hdrEditor .grid { grid-template-columns:1fr; } }
-  @media print { #hdrEditor { display:none !important; } }
   @media print {
     body { background:#fff; color:#000; }
     header.top, .controls, #status { display:none !important; }
@@ -59,17 +50,9 @@
   <input id="fileInput" type="file" accept=".json,.csv">
   <button id="btnSample" type="button">Load synthetic sample data</button>
   <button id="btnPrint" type="button" disabled>Print / Save PDF</button>
-  <button id="btnEditHdr" type="button">Edit Header</button>
   <span class="note">Source: a project saved from FieldNotes Pro, or its CSV export. Values are shown as recorded; missing fields show N/A. Synthetic sample is fake data for layout testing only.</span>
 </div>
 <div id="status">No data loaded.</div>
-<div id="hdrEditor">
-  <div class="grid" id="hdrFields"></div>
-  <div class="actions">
-    <button id="btnHdrSave" type="button">Save Header</button>
-    <button id="btnHdrClear" type="button">Clear Overrides</button>
-  </div>
-</div>
 <div id="report">
   <div class="rep-title"><h2>PRODUCTION SUMMARY — WELL TEST REPORT</h2><div class="sub">DRAFT generated from recorded measurements</div></div>
   <div class="sec-title">HEADER</div>
@@ -87,6 +70,7 @@
   var NA = "N/A";
   var rows = [];
   var wellName = "";
+  var fileHeader = {};
 
   function $(id) { return document.getElementById(id); }
   function num(v, d) {
@@ -133,7 +117,16 @@
   }
 
   function parseCsv(text) {
-    var lines = text.split(/\r?\n/).filter(function (l) { return l.trim(); });
+    var rawLines = text.split(/\r?\n/).filter(function (l) { return l.trim(); });
+    var lines = [];
+    rawLines.forEach(function (l) {
+      if (l.indexOf("#fieldnotes-header ") === 0) {
+        try { fileHeader = JSON.parse(l.slice(19)) || {}; } catch (e) {}
+        return;
+      }
+      if (l.charAt(0) === "#") return;
+      lines.push(l);
+    });
     if (lines.length < 2) return [];
     var headers = lines[0].split(",").map(function (h) { return h.trim().toLowerCase(); });
     var out = [];
@@ -152,6 +145,7 @@
     if (!wells.length) throw new Error("no wells in project file");
     var active = wells.filter(function (w) { return w.id === p.activeWell; })[0] || wells[0];
     wellName = active.name || "";
+    fileHeader = p.header || {};
     return active.timeSeries || [];
   }
 
@@ -160,82 +154,24 @@
     render();
   }
 
-  var HDR_FIELDS = [
-    ["company", "Company"], ["field", "Field"], ["country", "Country"], ["date", "Date"],
-    ["wellNo", "Well No."], ["tower", "Tower"], ["flowPeriod", "Flow Period"],
-    ["orificeType", "Orifice Fitting Type"], ["orificeSize", "Orifice Plate Size"],
-    ["recorderType", "Gas Flow Recorder Type"], ["gasSG", "Gas Specific Gravity"],
-    ["shrinkage", "Oil Shrinkage"], ["api", "Oil Gravity Observed API"], ["bsw", "BS&W %"],
-    ["whpRange", "Well Head Pressure Range"], ["sepRange", "Separator Pressure Range"],
-    ["sepSize", "Separator Size / W.P."], ["ptb", "PTB / CO2 / H2S"]
-  ];
-  var OVR_KEY = "wtg_header_overrides";
-
-  function getOverrides() {
-    try { return JSON.parse(localStorage.getItem(OVR_KEY) || "{}") || {}; } catch (e) { return {}; }
-  }
-
-  function computedHeader() {
+  function headerRows() {
     var last = rows.length ? rows[rows.length - 1] : null;
     function L(v) { return v == null || v === "" ? NA : String(v); }
-    return {
-      company: NA, field: NA, country: NA,
-      date: last ? L(last.date) : NA,
-      wellNo: wellName || NA,
-      tower: NA,
-      flowPeriod: last ? fmtHM(last.time_min) : NA,
-      orificeType: NA,
-      orificeSize: last && last.orifice != null && last.orifice !== "" ? num(last.orifice, 3) + " in" : NA,
-      recorderType: NA, gasSG: NA,
-      shrinkage: last ? num(last.shrink, 3) : NA,
-      api: last ? num(last.api, 2) : NA,
-      bsw: last && last.waterCut != null && isFinite(Number(last.waterCut)) ? num(Number(last.waterCut) * 100, 2) : NA,
-      whpRange: rows.length ? range(rows.map(function (r) { return r.whp; }), "psia") : NA,
-      sepRange: rows.length ? range(rows.map(function (r) { return r.sepP; }), "psia") : NA,
-      sepSize: NA, ptb: NA
-    };
-  }
-
-  function effectiveHeader() {
-    var base = computedHeader();
-    var ovr = getOverrides();
-    HDR_FIELDS.forEach(function (f) {
-      var v = ovr[f[0]];
-      if (v != null && String(v).trim() !== "") base[f[0]] = String(v).trim();
-    });
-    return base;
-  }
-
-  function headerRows() {
-    var v = effectiveHeader();
+    function hv(key, fallback) {
+      var v = fileHeader[key];
+      return v != null && String(v).trim() !== "" ? String(v).trim() : fallback;
+    }
     return [
-      ["COMPANY", v.company, "WELL NO.", v.wellNo],
-      ["FIELD", v.field, "TOWER", v.tower],
-      ["COUNTRY", v.country, "FLOW PERIOD", v.flowPeriod],
-      ["DATE", v.date, "WELL HEAD PRESSURE RANGE", v.whpRange],
-      ["ORIFICE FITTING TYPE", v.orificeType, "ORIFICE PLATE SIZE", v.orificeSize],
-      ["GAS FLOW RECORDER TYPE", v.recorderType, "GAS SPECIFIC GRAVITY", v.gasSG],
-      ["OIL SHRINKAGE", v.shrinkage, "SEPARATOR PRESSURE RANGE", v.sepRange],
-      ["OIL GRAVITY OBSERVED API", v.api, "SEPARATOR SIZE / W.P.", v.sepSize],
-      ["BS&W %", v.bsw, "PTB / CO2 / H2S", v.ptb]
+      ["COMPANY", hv("company", NA), "WELL NO.", hv("wellNo", wellName || NA)],
+      ["FIELD", hv("field", NA), "TOWER", hv("tower", NA)],
+      ["COUNTRY", hv("country", NA), "FLOW PERIOD", hv("flowPeriod", last ? fmtHM(last.time_min) : NA)],
+      ["DATE", hv("date", last ? L(last.date) : NA), "WELL HEAD PRESSURE RANGE", range(rows.map(function (r) { return r.whp; }), "psia")],
+      ["ORIFICE FITTING TYPE", hv("orificeType", NA), "ORIFICE PLATE SIZE", hv("orificeSize", last ? num(last.orifice, 3) + ' in' : NA)],
+      ["GAS FLOW RECORDER TYPE", hv("recorderType", NA), "GAS SPECIFIC GRAVITY", hv("gasSG", NA)],
+      ["OIL SHRINKAGE", hv("shrinkage", last ? num(last.shrink, 3) : NA), "SEPARATOR PRESSURE RANGE", range(rows.map(function (r) { return r.sepP; }), "psia")],
+      ["OIL GRAVITY OBSERVED API", hv("api", last ? num(last.api, 2) : NA), "SEPARATOR SIZE / W.P.", hv("sepSize", NA)],
+      ["BS&W %", hv("bsw", last && last.waterCut != null && isFinite(Number(last.waterCut)) ? num(Number(last.waterCut) * 100, 2) : NA), "PTB / CO2 / H2S", hv("ptb", NA)]
     ];
-  }
-
-  function buildEditor() {
-    var host = $("hdrFields");
-    host.innerHTML = "";
-    var eff = effectiveHeader();
-    HDR_FIELDS.forEach(function (f) {
-      var lab = document.createElement("label");
-      lab.textContent = f[1];
-      var inp = document.createElement("input");
-      inp.type = "text";
-      inp.id = "hdr_" + f[0];
-      var cur = eff[f[0]];
-      if (cur && cur !== NA) inp.value = cur;
-      lab.appendChild(inp);
-      host.appendChild(lab);
-    });
   }
 
   function buildTable(el, matrix, headerAsFirstRow) {
@@ -389,6 +325,7 @@
     reader.onload = function () {
       try {
         var text = String(reader.result || "");
+        fileHeader = {};
         if (/\.json$/i.test(f.name)) loadRows(parseProject(text));
         else { wellName = ""; loadRows(parseCsv(text)); }
       } catch (err) {
@@ -399,27 +336,6 @@
   });
   $("btnSample").addEventListener("click", sample);
   $("btnPrint").addEventListener("click", function () { window.print(); });
-  $("btnEditHdr").addEventListener("click", function () {
-    var ed = $("hdrEditor");
-    if (!ed.classList.contains("open")) buildEditor();
-    ed.classList.toggle("open");
-  });
-  $("btnHdrSave").addEventListener("click", function () {
-    var ovr = {};
-    HDR_FIELDS.forEach(function (f) {
-      var inp = $("hdr_" + f[0]);
-      if (inp && inp.value.trim() !== "") ovr[f[0]] = inp.value.trim();
-    });
-    try { localStorage.setItem(OVR_KEY, JSON.stringify(ovr)); } catch (e) {}
-    $("hdrEditor").classList.remove("open");
-    if (rows.length) render(); else buildTable($("hdrTable"), headerRows(), false);
-    $("status").textContent = ($("status").textContent || "") + " Header overrides saved.";
-  });
-  $("btnHdrClear").addEventListener("click", function () {
-    try { localStorage.removeItem(OVR_KEY); } catch (e) {}
-    buildEditor();
-    if (rows.length) render(); else buildTable($("hdrTable"), headerRows(), false);
-  });
   window.addEventListener("resize", function () { if (rows.length) render(); });
 })();
 </script>

@@ -34,6 +34,13 @@
       return p(h) + ":" + p(m) + ":" + p(s);
     },
 
+    fmtMS(min) {
+      const t = Math.max(0, Math.round((Number(min) || 0) * 60));
+      const m = Math.floor(t / 60), s = t % 60;
+      const p = (n) => (n < 10 ? "0" : "") + n;
+      return p(m) + ":" + p(s);
+    },
+
     dateStr(d) {
       const p = (n) => (n < 10 ? "0" : "") + n;
       return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());

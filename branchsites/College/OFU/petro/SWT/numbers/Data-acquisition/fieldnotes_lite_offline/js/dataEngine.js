@@ -65,9 +65,8 @@
 
       const g = (k) => this.generateField(config.simulationProfiles[k], idx);
 
-      const firstPt = idx ? well.timeSeries[0] : null;
-      const choke = firstPt && Number.isFinite(Number(firstPt.choke_size)) ? Math.max(1, Math.round(Number(firstPt.choke_size))) : Math.max(1, Math.round(g("choke_size"))); // whole 64ths of an inch, constant within one flow test
-      const orifice = Number.isFinite(Number(well.orifice_plate_size)) && Number(well.orifice_plate_size) > 0 ? Number(well.orifice_plate_size) : (firstPt && Number.isFinite(Number(firstPt.orifice_plate_size)) && Number(firstPt.orifice_plate_size) > 0 ? Number(firstPt.orifice_plate_size) : Math.max(0.1, g("orifice_plate_size"))); // constant within one flow test
+      const choke = Math.max(1, Math.round(g("choke_size"))); // whole 64ths of an inch
+      const orifice = Number.isFinite(Number(well.orifice_plate_size)) && Number(well.orifice_plate_size) > 0 ? Number(well.orifice_plate_size) : Math.max(0.1, g("orifice_plate_size"));
 
       let oil = Math.max(0.1, g("oil_rate_bopd"));
       let gas = Math.max(0.1, g("gas_rate_mscfd"));

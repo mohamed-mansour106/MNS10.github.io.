@@ -91,6 +91,7 @@ textarea{width:100%;height:150px;font:inherit;font-size:.78rem;border:1px solid 
 <div class="ov" id="gov" style="z-index:40"><div id="gmod"><div id="gbox"></div></div></div>
 <div id="toast"></div>
 <script src="products.js"></script>
+<script src="config.js"></script>
 <script>
 const WA="213000000000",PAGE="https://www.facebook.com/Abdelnour.nou";
 let CAT=window.CATALOG;
@@ -207,6 +208,16 @@ $("mov").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedT
 ["q","sort","maxp","sale"].forEach(i=>$(i).addEventListener("input",run));
 let end=+localStorage.mb_end;if(!end||end<Date.now()){end=Date.now()+3*864e5;localStorage.mb_end=end}
 setInterval(()=>{const r=Math.max(0,end-Date.now()),d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),s=Math.floor(r%6e4/1e3),p=n=>String(n).padStart(2,"0");$("offer").innerHTML=`${t("offer")}<small>${t("ends")} ${d}${t("d")} ${p(h)}:${p(m)}:${p(s)}</small>`},1000);
+
+const STMAP={in:"in",low:"low",out:"out",hidden:"hidden","متوفر":"in","آخر القطع":"low","نفد":"out","مخفي":"hidden","disponible":"in","dernieres pieces":"low","epuise":"out","cache":"hidden"};
+function parseCSV(s){const rows=[];let r=[],c="",q=false;for(let i=0;i<s.length;i++){const ch=s[i];if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&s[i+1]==="\n")i++;r.push(c);c="";rows.push(r);r=[]}else c+=ch}if(c!==""||r.length){r.push(c);rows.push(r)}return rows}
+function applyCSV(text){const rows=parseCSV(text).filter(r=>r.some(x=>x.trim()!==""));if(rows.length<2)return 0;const hd=rows[0].map(x=>x.trim().toLowerCase());const ix=n=>hd.indexOf(n);const K=ix("key");if(K<0)return 0;let n=0;
+ rows.slice(1).forEach(r=>{const k=(r[K]||"").trim();const f=prod(k);if(!f)return;const p=f[0];const g=c=>{const i=ix(c);return i<0?null:(r[i]||"").trim()};
+  const a=g("name_ar"),fr=g("name_fr"),pr=g("price"),old=g("old_price"),st=g("status");
+  if(a)p.a=a;if(fr)p.f=fr;if(pr!==null)p.pr=pr===""?null:(isNaN(+pr)?p.pr:+pr);if(old!==null)p.old=old===""?null:(isNaN(+old)?p.old:+old);
+  if(st){const m=STMAP[st.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")]||STMAP[st];if(m)p.st=m}n++});return n}
+async function loadSheet(){if(!window.SHEET_CSV||/preview/.test(location.search))return;try{const r=await fetch(window.SHEET_CSV+(window.SHEET_CSV.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const n=applyCSV(await r.text());if(n){render()}}catch(e){}}
 render();
+loadSheet();
 if(/^#p\d+$/.test(location.hash)&&prod(location.hash.slice(1)))setTimeout(()=>openModal(location.hash.slice(1)),400);
 </script></body></html>

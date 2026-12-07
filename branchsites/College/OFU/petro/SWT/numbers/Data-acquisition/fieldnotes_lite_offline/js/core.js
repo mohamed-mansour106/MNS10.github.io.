@@ -1178,6 +1178,7 @@
       u.mTemp.value = "166";
       u.manualDialog.showModal();
       this.updateManualDerived();
+      this._updateFlowPeriod();
     }
 
     manualInputs() {
@@ -1198,6 +1199,22 @@
         orifice: n(u.mOrifice) != null ? n(u.mOrifice) : wellOrifice,
         pipeSize: u.mPipeSize ? u.mPipeSize.value : "6"
       };
+    }
+
+    _updateFlowPeriod() {
+      const el = document.getElementById("rh_flowPeriod");
+      const well = this.projectManager.getActiveWell();
+      if (!el || !well || !well.timeSeries || !well.timeSeries.length) return;
+      const ts = well.timeSeries.map((r) => Number(r.time_min)).filter((x) => Number.isFinite(x));
+      if (!ts.length) return;
+      const span = Math.max.apply(null, ts) - Math.min.apply(null, ts);
+      const totalMin = Math.round(span);
+      const h = Math.floor(totalMin / 60), m = totalMin % 60;
+      const txt = h > 0 ? h + " hr " + m + " min" : m + " min";
+      el.value = txt;
+      if (!this.projectManager.project.header) this.projectManager.project.header = {};
+      this.projectManager.project.header.flowPeriod = txt;
+      this.autosave();
     }
 
     updateManualDerived() {
@@ -1269,6 +1286,7 @@
       this.ui.manualDialog.close();
       this.recomputeAll("Ready");
       this.renderAll();
+      this._updateFlowPeriod();
       this.log("Manual data row added.");
     }
 

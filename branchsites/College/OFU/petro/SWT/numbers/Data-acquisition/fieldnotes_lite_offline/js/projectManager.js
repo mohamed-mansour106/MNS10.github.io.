@@ -13,6 +13,7 @@
   class Project {
     constructor() {
       this.config = {};
+      this.header = {};
       this.wells = [];
       this.activeWell = null;
       this.results = {};

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>تعديل المنتجات | Malabis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fff7fa;color:#3a2230;padding:12px}
+h1{color:#d81b60;font-size:1.2rem;margin:0 0 4px}p{margin:4px 0;font-size:.85rem}
+.sec{background:#fff;border:1px solid #f3d3df;border-radius:12px;margin:10px 0;padding:8px}.sec h2{margin:0 0 6px;color:#d81b60;font-size:1rem}
+.it{border-top:1px solid #f3d3df;padding:6px 0;display:grid;grid-template-columns:44px 1fr 1fr;gap:4px;align-items:center}
+.it img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#f3c9d8;grid-row:span 2}
+input,select{font:inherit;font-size:.8rem;padding:5px;border:1px solid #f3c9d8;border-radius:8px;width:100%;min-width:0}
+.r2{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+button{font:inherit;border:0;border-radius:18px;padding:10px 16px;font-weight:bold;margin:4px 4px 4px 0;background:#d81b60;color:#fff;cursor:pointer}
+button.w{background:#fff;color:#d81b60;border:1px solid #d81b60}
+textarea{width:100%;height:120px;direction:ltr;font-size:.7rem}
+.bar{position:sticky;top:0;background:#fff7fa;padding:6px 0;z-index:2}
+label{font-size:.68rem;color:#a0476b}
+</style></head><body>
+<h1>تعديل المنتجات (نموذج تجريبي)</h1>
+<p>غيّري الاسم أو السعر أو حالة التوفر، ثم اضغطي «معاينة» لتري التغيير على موقعك، ثم «انسخي الملف» وأرسليه لنا لننشره. الصور يغيّرها فريق CopyCode.</p>
+<div class="bar"><button id="pv">معاينة</button><button class="w" id="cp">انسخي الملف</button><button class="w" id="rs">إرجاع الأصل</button><span id="msg"></span></div>
+<div id="list"></div>
+<p>الملف الناتج (للنسخ):</p><textarea id="out" readonly></textarea>
+<script src="products.js"></script>
+<script src="d_kn.js"></script><script src="d_dr.js"></script><script src="d_pj.js"></script><script src="d_kd.js"></script><script src="d_bb.js"></script>
+<script>
+const ST={in:"متوفر",low:"آخر القطع",out:"نفد",hidden:"مخفي"};
+let C=JSON.parse(JSON.stringify(window.CATALOG));try{const o=JSON.parse(localStorage.mb_override||"null");if(o)C=o}catch(e){}
+const $=id=>document.getElementById(id);
+function draw(){$("list").innerHTML=C.map((s,si)=>`<div class="sec"><h2>${s.a}</h2>${s.p.map((p,pi)=>`<div class="it"><img src="${(window.IMG||{})[p.k]||""}"><div><label>الاسم بالعربية</label><input data-f="a" data-s="${si}" data-p="${pi}" value="${p.a}"></div><div><label>Nom en français</label><input data-f="f" data-s="${si}" data-p="${pi}" value="${p.f}"></div><div class="r2"><div><label>السعر دج</label><input type="number" data-f="pr" data-s="${si}" data-p="${pi}" value="${p.pr??""}"></div><div><label>السعر القديم (تخفيض)</label><input type="number" data-f="old" data-s="${si}" data-p="${pi}" value="${p.old??""}"></div><div><label>الحالة</label><select data-f="st" data-s="${si}" data-p="${pi}">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${p.st===k?" selected":""}>${v}</option>`).join("")}</select></div></div></div>`).join("")}</div>`).join("");gen()}
+function gen(){$("out").value="window.CATALOG="+JSON.stringify(C,null,0)+";\n"}
+document.addEventListener("input",e=>{const d=e.target.dataset;if(!d.f)return;const p=C[+d.s].p[+d.p];let v=e.target.value;if(d.f==="pr"||d.f==="old")v=v===""?null:+v;p[d.f]=v;localStorage.mb_override=JSON.stringify(C);gen()});
+$("pv").onclick=()=>{localStorage.mb_override=JSON.stringify(C);location.href="index.html?preview=1"};
+$("cp").onclick=()=>{gen();$("out").select();(navigator.clipboard?navigator.clipboard.writeText($("out").value):Promise.reject()).then(()=>$("msg").textContent="تم النسخ",()=>{document.execCommand("copy");$("msg").textContent="تم النسخ"})};
+$("rs").onclick=()=>{localStorage.removeItem("mb_override");C=JSON.parse(JSON.stringify(window.CATALOG));draw();$("msg").textContent="تم الإرجاع"};
+draw();
+</script></body></html>

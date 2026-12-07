@@ -655,8 +655,8 @@
     _fsDefaults(key) {
       const colors = {
         wellhead_pressure_psia: "#45c0ba", pressure_psia: "#45c0ba",
-        oil_rate_bopd: "#45c0ba", gas_rate_mscfd: "#7bb2f7",
-        water_rate: "#7ad0cc", water_cut: "#d47ceb", total_gor: "#f3c96b"
+        oil_rate_bopd: "#22c55e", gas_rate_mscfd: "#ef4444",
+        water_rate: "#3b82f6", water_cut: "#d47ceb", total_gor: "#f3c96b"
       };
       const axes = { oil_rate_bopd: "right", gas_rate_mscfd: "right" };
       return { decimals: null, label: null, visible: true, color: colors[key] || "#9fb0d8", axis: axes[key] || "left" };
@@ -950,7 +950,7 @@
         series: [{ name: "RTA", axis: "left", color: "#f3c96b", points: rows.map((r) => ({ x: Math.max(1e-6, r.rta_t), y: Math.max(1e-6, r.rta_dqdt) })) }]
       }, { logScale: true });
 
-      const declineSeries = [{ name: "Actual Oil", axis: "left", color: "#45c0ba", points: rows.map((r) => ({ x: r.time_min / 1440, y: r.oil_rate_bopd })) }];
+      const declineSeries = [{ name: "Actual Oil", axis: "left", color: "#22c55e", points: rows.map((r) => ({ x: r.time_min / 1440, y: r.oil_rate_bopd })) }];
       if (this.currentSolver && this.currentSolver.ok) {
         declineSeries.push({ name: "Decline Fit", axis: "left", color: "#f3c96b", dashed: true, points: this.currentSolver.fitSeries.map((p) => ({ x: p.t, y: p.q })) });
         declineSeries.push({ name: "Forecast", axis: "left", color: "#7bb2f7", dashed: true, points: this.currentSolver.forecast.map((p) => ({ x: p.t, y: p.q })) });
@@ -960,7 +960,7 @@
       const aiSeries = [];
       if (this.currentAi && this.currentAi.ok) {
         aiSeries.push({ name: "AI 30d Oil", axis: "left", color: "#f3c96b", points: this.currentAi.forecast30.map((f) => ({ x: f.day, y: f.oil })) });
-        aiSeries.push({ name: "AI 90d Oil", axis: "left", color: "#45c0ba", points: this.currentAi.forecast90.map((f) => ({ x: f.day, y: f.oil })) });
+        aiSeries.push({ name: "AI 90d Oil", axis: "left", color: "#22c55e", points: this.currentAi.forecast90.map((f) => ({ x: f.day, y: f.oil })) });
         aiSeries.push({ name: "AI Pressure", axis: "right", color: "#b08eff", points: this.currentAi.forecast90.map((f) => ({ x: f.day, y: f.pressure })) });
       }
       if (this.activeTab === "aiTab") this.chartEngine.render(this.ui.forecastChart, { title: "AI Forecast", series: aiSeries }, { logScale: false });

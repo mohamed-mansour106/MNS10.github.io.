@@ -1,2 +1,3 @@
-/* Published Google Sheet (CSV). Empty = use products.js only. */
-window.SHEET_CSV="https://docs.google.com/spreadsheets/d/1Ta3ixsoW7eQflhJq_Nwi26x8SntvTGdZID2ZCK9HrtQ/export?format=csv&gid=0";
+/* Product sheet (served by a small web app) and add-product endpoint. Empty SHEET_CSV = products.js only. */
+window.SHEET_CSV="https://script.google.com/macros/s/AKfycbzI_gVetsoYa43IWMGlIFau2lIm3PawITly1l8h0n9IDaYdcFYzRzW9c7MUmLyOWAQs9A/exec";
+window.ADD_URL="https://script.google.com/macros/s/AKfycbzI_gVetsoYa43IWMGlIFau2lIm3PawITly1l8h0n9IDaYdcFYzRzW9c7MUmLyOWAQs9A/exec";

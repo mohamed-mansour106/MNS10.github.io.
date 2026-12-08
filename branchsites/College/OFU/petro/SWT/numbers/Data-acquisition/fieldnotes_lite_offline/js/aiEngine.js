@@ -18,8 +18,15 @@
 
       const avgOil = AppUtils.movingAverage(oil, Math.min(15, Math.max(3, Math.floor(rows.length / 20))));
       const lastT = t[t.length - 1];
-      const f30 = this.forecast(lastT, 30, oilReg, pReg, gorReg);
-      const f90 = this.forecast(lastT, 90, oilReg, pReg, gorReg);
+      const spanDays = lastT - t[0];
+      const forecastValid = Number.isFinite(spanDays) && spanDays >= 1;
+      const lim = {
+        oilMax: Math.max.apply(null, oil.filter(Number.isFinite)) * 1.5,
+        pMax: Math.max.apply(null, pressure.filter(Number.isFinite)) * 1.5,
+        gorMax: Math.max.apply(null, gor.filter(Number.isFinite)) * 1.5
+      };
+      const f30 = this.forecast(lastT, 30, oilReg, pReg, gorReg, lim);
+      const f90 = this.forecast(lastT, 90, oilReg, pReg, gorReg, lim);
 
       const pressureAlerts = this.detectPressureAnomaly(pressure);
       const outliers = this.detectOutliers(oil);
@@ -32,6 +39,8 @@
         pressureReg: pReg,
         gorReg,
         movingAvgOil: avgOil,
+        forecastValid,
+        spanMinutes: spanDays * 1440,
         forecast30: f30,
         forecast90: f90,
         pressureAlerts,
@@ -42,15 +51,17 @@
       };
     }
 
-    forecast(startT, days, oilReg, pReg, gorReg) {
+    forecast(startT, days, oilReg, pReg, gorReg, lim) {
+      lim = lim || {};
+      const cl = (v, lo, hi) => (Number.isFinite(hi) ? Math.min(hi, Math.max(lo, v)) : Math.max(lo, v));
       const out = [];
       for (let i = 1; i <= days; i++) {
         const tx = startT + i;
         out.push({
           day: i,
-          oil: Math.max(0, oilReg.intercept + oilReg.slope * tx),
-          pressure: pReg.intercept + pReg.slope * tx,
-          gor: Math.max(0, gorReg.intercept + gorReg.slope * tx)
+          oil: cl(oilReg.intercept + oilReg.slope * tx, 0, lim.oilMax),
+          pressure: cl(pReg.intercept + pReg.slope * tx, 0, lim.pMax),
+          gor: cl(gorReg.intercept + gorReg.slope * tx, 0, lim.gorMax)
         });
       }
       return out;

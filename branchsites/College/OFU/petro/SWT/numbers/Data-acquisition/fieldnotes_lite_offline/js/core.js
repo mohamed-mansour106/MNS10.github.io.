@@ -603,6 +603,16 @@
       }
       const f30 = ai.forecast30[ai.forecast30.length - 1];
       const f90 = ai.forecast90[ai.forecast90.length - 1];
+      if (ai.forecastValid === false) {
+        this.ui.aiSummary.textContent = [
+          ai.message,
+          "Forecast: insufficient data (records cover only " + AppUtils.round(ai.spanMinutes, 1) + " min; need at least 1 day).",
+          `Pressure anomalies: ${ai.pressureAlerts.length}`,
+          `Outliers: ${ai.outliers.length}`,
+          `Trend: ${ai.declineClass}`
+        ].join("\n");
+        return;
+      }
       this.ui.aiSummary.textContent = [
         ai.message,
         `30-day Oil: ${AppUtils.round(f30.oil, 2)}`,
@@ -632,7 +642,7 @@
         `b: ${AppUtils.round(s.b, 4)}`,
         `EUR: ${AppUtils.round(s.eur, 2)} bbl`,
         `Pressure Trend: ${s.pressureBuild}`,
-        `Solved Pr: ${AppUtils.round(s.solvedReservoirPressure, 2)}`
+        `Solved Pr: ${s.solvedReservoirPressure === null ? "n/a" : AppUtils.round(s.solvedReservoirPressure, 2)}`
       ].join("\n");
     }
 
@@ -643,6 +653,15 @@
         return;
       }
       const last90 = ai.forecast90[ai.forecast90.length - 1];
+      if (ai.forecastValid === false) {
+        this.ui.aiPanelSummary.textContent = [
+          "90-Day Forecast: insufficient data",
+          "(records cover only " + AppUtils.round(ai.spanMinutes, 1) + " min, need at least 1 day)",
+          `Trend: ${ai.declineClass}`,
+          `Pressure alerts: ${ai.pressureAlerts.length}`
+        ].join("\n");
+        return;
+      }
       this.ui.aiPanelSummary.textContent = [
         `90-Day Forecast: ${AppUtils.round(last90.oil, 2)} bbl/d`,
         `Trend: ${ai.declineClass}`,
@@ -958,7 +977,7 @@
       if (this.activeTab === "declineTab") this.chartEngine.render(this.ui.declineChart, { title: "Decline Curve", series: declineSeries }, { logScale: cfg.logScale });
 
       const aiSeries = [];
-      if (this.currentAi && this.currentAi.ok) {
+      if (this.currentAi && this.currentAi.ok && this.currentAi.forecastValid !== false) {
         aiSeries.push({ name: "AI 30d Oil", axis: "left", color: "#f3c96b", points: this.currentAi.forecast30.map((f) => ({ x: f.day, y: f.oil })) });
         aiSeries.push({ name: "AI 90d Oil", axis: "left", color: "#22c55e", points: this.currentAi.forecast90.map((f) => ({ x: f.day, y: f.oil })) });
         aiSeries.push({ name: "AI Pressure", axis: "right", color: "#b08eff", points: this.currentAi.forecast90.map((f) => ({ x: f.day, y: f.pressure })) });

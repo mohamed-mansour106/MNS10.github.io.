@@ -18,6 +18,16 @@
       const t0 = clean[0].t;
       const norm = clean.map((d) => ({ t: Math.max(0, d.t - t0), q: d.q, p: d.p }));
 
+      const spanDays = norm[norm.length - 1].t;
+      if (spanDays < 1) {
+        return { ok: false, message: "Insufficient data: the records cover only " + AppUtils.round(spanDays * 1440, 1) + " min. A decline fit needs at least 1 day of production history." };
+      }
+      const qMin = Math.min.apply(null, norm.map((d) => d.q));
+      const qMax = Math.max.apply(null, norm.map((d) => d.q));
+      if (qMax - qMin < 1e-6 * Math.max(1, qMax)) {
+        return { ok: false, message: "Insufficient data: oil rate is constant, so no decline can be fitted." };
+      }
+
       const fits = [
         this.fitExponential(norm),
         this.fitHarmonic(norm),
@@ -28,11 +38,15 @@
 
       fits.sort((a, b) => a.rmse - b.rmse);
       const best = fits[0];
+      if (!Number.isFinite(best.r2) || best.r2 < 0.3 || !Number.isFinite(best.qi) || !Number.isFinite(best.di)) {
+        return { ok: false, message: "Insufficient data: no decline model fits these records well enough (best R2 = " + AppUtils.round(best.r2, 3) + ")." };
+      }
 
       const forecast = this.forecast(best, norm[norm.length - 1].t, 365);
       const eur = this.estimateEUR(best, norm[norm.length - 1].t);
       const pressureBuild = this.pressureBuildupTrend(clean);
-      const reservoirPressure = this.solveReservoirPressure(clean);
+      let reservoirPressure = this.solveReservoirPressure(clean);
+      if (!Number.isFinite(reservoirPressure)) reservoirPressure = null;
 
       return {
         ok: true,

@@ -85,6 +85,24 @@
     }
 
     injectTestUi() {
+      if (!document.getElementById("fnMobileCss")) {
+        const st = document.createElement("style");
+        st.id = "fnMobileCss";
+        st.textContent = "@media (max-width: 900px) {" +
+          " .menubar { flex-wrap: wrap; overflow: visible; row-gap: 2px; }" +
+          " .menubar button { padding: 5px 9px; font-size: 13px; }" +
+          " .tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; }" +
+          " .tab { flex: 1 1 auto; padding: 6px 8px; font-size: 12px; text-align: center; }" +
+          " .title-actions { display: none; }" +
+          " .app-title { text-overflow: clip; white-space: normal; font-size: 14px; }" +
+          " .center-area { min-height: 0; }" +
+          " .tab-panel { min-height: 0; }" +
+          " #diagnosticChart, #declineChart, #forecastChart, #hornerChart { height: 340px; }" +
+          " .report-scroll, .grid-wrap { background: linear-gradient(to right, #0f1627 30%, rgba(15,22,39,0)) 0 0 / 28px 100% no-repeat local, linear-gradient(to left, #0f1627 30%, rgba(15,22,39,0)) 100% 0 / 28px 100% no-repeat local, linear-gradient(to right, rgba(110,150,230,0.45), rgba(110,150,230,0)) 0 0 / 10px 100% no-repeat scroll, linear-gradient(to left, rgba(110,150,230,0.45), rgba(110,150,230,0)) 100% 0 / 10px 100% no-repeat scroll; }" +
+          " .report-scroll::before, .grid-wrap::before { content: 'Swipe sideways for more columns \\203A'; display: block; position: sticky; left: 0; font-size: 10px; color: #8fa2c6; padding: 2px 6px; }" +
+          "}";
+        document.head.appendChild(st);
+      }
       const form = document.querySelector(".config-form");
       if (form && !document.getElementById("cfgTestType")) {
         const box = document.createElement("div");

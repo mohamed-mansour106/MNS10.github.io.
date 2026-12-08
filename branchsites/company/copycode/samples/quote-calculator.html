@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Quote Calculator (Sample by CopyCode)</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,"Noto Sans Arabic",sans-serif;margin:0;background:#f3f5f9;color:#1b2430}.w{max-width:820px;margin:auto;padding:16px}
+h1{font-size:22px;margin:6px 0}.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 6px #0001}label{font-size:13px;color:#567;display:block;margin-bottom:3px}
+input{width:100%;padding:9px;border:1px solid #cdd5e0;border-radius:8px;font-size:15px}.r{display:grid;grid-template-columns:3fr 1fr 1.3fr auto;gap:8px;margin-bottom:8px;align-items:end}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{padding:10px 16px;border:0;border-radius:8px;background:#2457d6;color:#fff;font-size:15px;cursor:pointer}button.g{background:#e3e8f2;color:#223}.tot{text-align:right;font-size:15px;line-height:1.9}.tot b{font-size:20px}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #e3e8f0;text-align:left}th:nth-child(n+2),td:nth-child(n+2){text-align:right}.tag{font-size:12px;background:#fff3cd;color:#7a5b00;padding:2px 8px;border-radius:8px}
+@media(max-width:560px){.r{grid-template-columns:1fr 1fr}.r>:first-child{grid-column:1/-1}.two{grid-template-columns:1fr}}
+@media print{body{background:#fff}.noprint{display:none}.card{box-shadow:none;padding:0}}</style></head><body><div class="w">
+<h1>Quote Calculator <span class="tag">Sample by CopyCode</span></h1>
+<div class="card noprint"><div class="two"><div><label>Your business name</label><input id="biz" value="Your Business" oninput="draw()"></div><div><label>Client name</label><input id="cli" value="Client Name" oninput="draw()"></div>
+<div><label>Currency</label><input id="cur" value="USD" oninput="draw()"></div><div><label>Valid for (days)</label><input id="val" type="number" value="14" oninput="draw()"></div>
+<div><label>Discount %</label><input id="dis" type="number" value="0" oninput="draw()"></div><div><label>Tax %</label><input id="tax" type="number" value="0" oninput="draw()"></div></div></div>
+<div class="card noprint"><div id="rows"></div><button class="g" onclick="add()">+ Add item</button></div>
+<div class="card" id="out"></div>
+<div class="noprint"><button onclick="window.print()">Print / Save as PDF</button> <span style="font-size:12px;color:#678">Runs in your browser. Nothing is stored or sent.</span></div></div>
+<script>
+let items=[{n:"Website design",q:1,p:300},{n:"Logo",q:1,p:80}];
+function rows(){document.getElementById('rows').innerHTML=items.map((it,i)=>`<div class="r"><div><label>Item</label><input value="${it.n}" oninput="items[${i}].n=this.value;draw()"></div><div><label>Qty</label><input type="number" value="${it.q}" oninput="items[${i}].q=+this.value;draw()"></div><div><label>Unit price</label><input type="number" value="${it.p}" oninput="items[${i}].p=+this.value;draw()"></div><button class="g" onclick="items.splice(${i},1);rows();draw()">✕</button></div>`).join('')}
+function add(){items.push({n:"",q:1,p:0});rows();draw()}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function f(x){return x.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function draw(){const g=id=>document.getElementById(id).value;const cur=esc(g('cur'));let sub=items.reduce((a,i)=>a+i.q*i.p,0);const d=sub*(+g('dis')||0)/100;const tx=(sub-d)*(+g('tax')||0)/100;const t=sub-d+tx;
+const date=new Date().toISOString().slice(0,10);
+document.getElementById('out').innerHTML=`<h2 style="margin:0">QUOTE</h2><p>${esc(g('biz'))}<br>Prepared for: ${esc(g('cli'))}<br>Date: ${date} &middot; Valid ${esc(g('val'))} days</p><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>${items.map(i=>`<tr><td>${esc(i.n)||'-'}</td><td>${i.q}</td><td>${f(i.p)}</td><td>${f(i.q*i.p)}</td></tr>`).join('')}</table><div class="tot">Subtotal: ${f(sub)} ${cur}<br>${d?`Discount: -${f(d)} ${cur}<br>`:''}${tx?`Tax: ${f(tx)} ${cur}<br>`:''}<b>Total: ${f(t)} ${cur}</b></div>`}
+rows();draw();
+</script></body></html>

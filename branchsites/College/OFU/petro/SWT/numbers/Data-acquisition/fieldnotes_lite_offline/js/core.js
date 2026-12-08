@@ -572,15 +572,15 @@
 
       this.ui.quickStats.textContent = [
         `Records: ${s.records}`,
-        `Pavg: ${AppUtils.round(s.pAvg, 2)}`,
-        `Pmin: ${AppUtils.round(s.pMin, 2)}`,
-        `Pmax: ${AppUtils.round(s.pMax, 2)}`,
-        `Qo avg: ${AppUtils.round(s.qoAvg, 2)}`,
+        `Pavg: ${AppUtils.round(s.pAvg, 2)} psia`,
+        `Pmin: ${AppUtils.round(s.pMin, 2)} psia`,
+        `Pmax: ${AppUtils.round(s.pMax, 2)} psia`,
+        `Qo avg: ${AppUtils.round(s.qoAvg, 2)} bopd`,
         `GOR avg: ${AppUtils.round(s.gorAvg, 4)}`,
         `WC avg: ${AppUtils.round(100 * s.wcAvg, 2)}%`,
-        `Cum Oil: ${AppUtils.round(s.cumulativeOil, 2)}`,
-        `Cum Gas: ${AppUtils.round(s.cumulativeGas, 2)}`,
-        `Pr est: ${AppUtils.round(s.reservoirPressure, 2)}`
+        `Cum Oil: ${AppUtils.round(s.cumulativeOil, 2)} bbl`,
+        `Cum Gas: ${AppUtils.round(s.cumulativeGas, 2)} mscf`,
+        `Pr est: ${AppUtils.round(s.reservoirPressure, 2)} psia`
       ].join("\n");
 
       this.ui.productionSummary.textContent = [

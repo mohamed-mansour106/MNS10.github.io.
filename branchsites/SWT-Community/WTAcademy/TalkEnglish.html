@@ -9,6 +9,22 @@
     <link rel="stylesheet" href="AcademyStyle.css">
     <link rel="canonical" href="https://mohamed-mansour106.github.io/MNS10.github.io./branchsites/SWT-Community/WTAcademy/TalkEnglish.html">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.te-jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px;padding:0;list-style:none}
+.te-jump a{display:inline-block;padding:8px 14px;border:1px solid var(--border-color,#334155);border-radius:999px;font-size:.9rem;text-decoration:none;line-height:1.2}
+.te-tip{margin:0 0 18px;padding:12px 14px;border-left:3px solid var(--primary-color,#3b82f6);border-radius:6px;background:rgba(59,130,246,.08);line-height:1.7}
+.notes .note-card{scroll-margin-top:84px}
+.notes .note-card li{margin-bottom:6px}
+.te-say{display:block;margin:0 0 4px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+@media (max-width:600px){
+ .main-content{width:100%!important;padding-left:12px;padding-right:12px}
+ .notes .note-card{padding:16px 14px}
+ .notes .note-card h3{font-size:1.15rem;line-height:1.35}
+ .notes .note-card ul{padding-left:18px;font-size:1rem;line-height:1.75!important;overflow-wrap:anywhere}
+ .te-jump{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+ .te-jump a{white-space:nowrap;padding:10px 14px}
+}
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -73,27 +89,59 @@
       <section class="section notes">
         <h2 class="section-title">Talk English</h2>
         <p class="section-subtitle">Practical English for oilfield and well testing engineers. Short phrases you can use on shift, in reports and in meetings.</p>
-        <article class="note-card">
+        <ul class="te-jump" aria-label="Sections"><li><a href="#daily">Daily report</a></li><li><a href="#describe">Well test</a></li><li><a href="#safety">Safety</a></li><li><a href="#radio">Radio</a></li><li><a href="#meetings">Meetings</a></li><li><a href="#pretask">Pre-job</a></li><li><a href="#troubleshoot">Troubleshooting</a></li><li><a href="#rigup">Rig-up</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#interview">Interviews</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#email">Emails</a></li><li><a href="#practice">Practice</a></li></ul>
+        <p class="te-tip">How to use this page: pick the situation you face on shift, read the phrases aloud, then change the numbers and names to match your own job.</p>
+        <article class="note-card" id="daily">
           <h3>1. Daily report and shift handover</h3>
           <ul style="line-height:1.9;color:var(--muted)"><li>"The well was flowing at a stable rate of 1,200 bbl/d at the end of my shift."</li><li>"We shut in at 14:30 and recorded the pressure build-up for six hours."</li><li>"Nothing to report on safety. No incidents, no near misses."</li><li>"Please check the choke size and the separator pressure when you take over."</li></ul>
         </article>
-        <article class="note-card">
+        <article class="note-card" id="describe">
           <h3>2. Describing a well test</h3>
           <ul style="line-height:1.9;color:var(--muted)"><li>"We ran a drawdown test followed by a build-up."</li><li>"The pressure derivative shows radial flow after wellbore storage ends."</li><li>"The data quality is good, but the gauge drifted during the last hour."</li><li>"The rate was not constant, so we need to correct for rate changes."</li></ul>
         </article>
-        <article class="note-card">
+        <article class="note-card" id="safety">
           <h3>3. Safety and stopping the job</h3>
           <ul style="line-height:1.9;color:var(--muted)"><li>"I am stopping the job. The pressure is above the approved limit."</li><li>"Is this equipment rated for this working pressure?"</li><li>"Can we do a toolbox talk before we start?"</li><li>"Everyone clear of the high-pressure line, please."</li><li>"Gas alarm! Leave everything and move to the muster point, upwind."</li><li>"Do not enter without SCBA. Wait for the rescue team."</li><li>"My detector reads 15 ppm. We are in the yellow zone."</li><li>"Where is the windsock? We need to stay upwind of the leak."</li><li>"Nobody works alone here. Where is your buddy?"</li><li>"The line is under test pressure. Please stay behind the barricade."</li></ul>
         </article>
-        <article class="note-card">
+        <article class="note-card" id="radio">
           <h3>4. Radio and phone calls</h3>
           <ul style="line-height:1.9;color:var(--muted)"><li>"Control, this is the test unit. Do you copy?" Reply: "Copy" means I understood.</li><li>"Say again" means please repeat. "Stand by" means wait.</li><li>"Over" means I finished speaking. "Out" means the conversation is finished.</li><li>Spell names and numbers clearly: "Well A-3, one-two-zero-zero barrels per day".</li></ul>
         </article>
-        <article class="note-card">
+        <article class="note-card" id="meetings">
           <h3>5. Meetings and emails</h3>
           <ul style="line-height:1.9;color:var(--muted)"><li>"Could you clarify what you mean by stabilised flow?"</li><li>"My recommendation is to extend the build-up by four hours."</li><li>"Please find attached the test report. Let me know if you have any questions."</li><li>"I will send you the updated data by the end of the day."</li></ul>
         </article>
-        <article class="note-card">
+        <article class="note-card" id="pretask">
+          <h3>6. Pre-job and toolbox meetings</h3>
+          <ul style="line-height:1.9;color:var(--muted)"><li>"Today we will rig up the test separator and pressure test the lines."</li><li>"The main hazards are high pressure, hydrocarbons, and hot surfaces."</li><li>"Who is the permit holder for this job?"</li><li>"Is everyone clear on their role? Please say so if you are not."</li><li>"Stop work authority applies to everyone. Anyone can stop the job."</li><li>"If the alarm sounds, go to the muster point. Do not go back for tools."</li><li>"Any questions before we start?"</li></ul>
+        </article>
+        <article class="note-card" id="troubleshoot">
+          <h3>7. Equipment troubleshooting</h3>
+          <p class="te-tip">Say what you see, then what you think the cause is, then what you want to do.</p>
+          <ul style="line-height:1.9;color:var(--muted)"><li>"The separator pressure is rising, but the level is not changing. I think the gas outlet is restricted."</li><li>"The choke manifold is vibrating. Can you check the choke size?"</li><li>"The flow meter reading looks wrong. Let us compare it with the tank gauge."</li><li>"The pressure gauge is stuck at zero. We need to replace it."</li><li>"There is a small leak at the union. Please depressurise the line first."</li><li>"The level control valve is not responding. Is the supply air on?"</li><li>"I think the sensor is faulty. Do we have a spare in the container?"</li><li>"We fixed it and the readings are stable again. I will note it in the log."</li></ul>
+        </article>
+        <article class="note-card" id="rigup">
+          <h3>8. Rig-up, pressure test and start-up</h3>
+          <ul style="line-height:1.9;color:var(--muted)"><li>"Rig-up is complete. We are ready for the pressure test."</li><li>"We will test to the approved test pressure and hold for the agreed time."</li><li>"The pressure test passed. There was no drop on the chart."</li><li>"The test failed. We have a leak. Bleed off the pressure before anyone goes near it."</li><li>"Open the well slowly and watch the pressure."</li><li>"We are lined up to the separator. Ready to flow when you give the go-ahead."</li><li>"Shut in the well. Confirm that the valve is closed and the pressure is holding."</li></ul>
+        </article>
+        <article class="note-card" id="instructions">
+          <h3>9. Giving and confirming instructions</h3>
+          <ul style="line-height:1.9;color:var(--muted)"><li>"Open the valve a quarter turn, then wait for the reading."</li><li>"Do not touch that valve until I tell you."</li><li>"Please repeat the instruction back to me."</li><li>"So, to confirm: you will close the wing valve and report the pressure. Is that right?"</li><li>"I did not understand. Could you say it more slowly?"</li><li>"I am not sure. Let me check with the supervisor."</li><li>"Done. The valve is closed."</li></ul>
+        </article>
+        <article class="note-card" id="interview">
+          <h3>10. Job interviews</h3>
+          <p class="te-tip">Answer with a short example: the situation, what you did, and the result.</p>
+          <ul style="line-height:1.9;color:var(--muted)"><li>"I have worked as a well test operator on onshore and offshore jobs."</li><li>"My main duties were rigging up the equipment, running the test, and recording the data."</li><li>"One challenge was a high gas rate. We reduced the choke size and kept the pressure within the limit."</li><li>"I always follow the permit to work and use stop work authority if something is unsafe."</li><li>"I work well in a team, and I report problems early."</li><li>"I am keen to learn, and I have been studying well test interpretation."</li><li>"Could you tell me about the rotation and the training you provide?"</li><li>"Thank you for your time. I look forward to hearing from you."</li></ul>
+        </article>
+        <article class="note-card" id="numbers">
+          <h3>11. Saying numbers, units, and times clearly</h3>
+          <ul style="line-height:1.9;color:var(--muted)"><li>1,200 bbl/d: "one thousand two hundred barrels per day". 0.5 inch: "half an inch".</li><li>2,850 psi: "two thousand eight hundred fifty psi". On the radio: "two-eight-five-zero psi".</li><li>14:30: "fourteen thirty". Say "AM" or "PM" when you use the 12-hour clock.</li><li>Say "approximately" or "about" for estimates, and "exactly" only when you are sure.</li><li>In a written report, "increasing" and "decreasing" are clearer than "up" and "down".</li></ul>
+        </article>
+        <article class="note-card" id="email">
+          <h3>12. Short email templates</h3>
+          <ul style="line-height:1.9;color:var(--muted)"><li><span class="te-say">Sending a report</span>"Hello team, please find attached the test report for Well A-3. The main result is a stable rate after four hours. Let me know if you need more detail. Regards, [your name]"</li><li><span class="te-say">Asking for information</span>"Hello, could you please send me the gauge calibration certificate before the job starts? Thank you."</li><li><span class="te-say">Reporting a delay</span>"Hello, the build-up will start two hours later than planned because the pressure test failed. I will update you when we restart."</li><li><span class="te-say">Following up</span>"Hello, I am following up on my earlier email. Could you confirm the start date? Thank you."</li></ul>
+        </article>
+        <article class="note-card" id="practice">
           <h3>A simple practice routine</h3>
           <ul style="line-height:1.9;color:var(--muted)"><li>Write your daily report in English, even if you also write it in Arabic.</li><li>Read one page of a well testing book aloud each day.</li><li>Record yourself explaining one test result in 60 seconds and listen back.</li><li>Learn the terms in the <a href="Dictionary.html">dictionary</a> and <a href="Terms.html">terms and abbreviations</a> pages.</li></ul>
         </article>

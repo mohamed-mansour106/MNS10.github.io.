@@ -26,6 +26,7 @@
     }
   };
   function fmtCell(key, val) {
+    if ((key === "pi" || key === "material_balance_pr") && val == null) return "-";
     const n = AppUtils.num(val, 0);
     const t = DISPLAY_TRANSFORM[key] ? DISPLAY_TRANSFORM[key](n) : n;
     const d = DISPLAY_DECIMALS[key] != null ? DISPLAY_DECIMALS[key] : DISPLAY_TRANSFORM_DECIMALS[key];

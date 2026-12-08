@@ -572,6 +572,7 @@
 
       this.ui.quickStats.textContent = [
         `Records: ${s.records}`,
+        `Pwf (last flowing): ${s.pwfLast == null ? "n/a" : AppUtils.round(s.pwfLast, 2) + " psia"}`,
         `Pavg: ${AppUtils.round(s.pAvg, 2)} psia`,
         `Pmin: ${AppUtils.round(s.pMin, 2)} psia`,
         `Pmax: ${AppUtils.round(s.pMax, 2)} psia`,
@@ -580,19 +581,26 @@
         `WC avg: ${AppUtils.round(100 * s.wcAvg, 2)}%`,
         `Cum Oil: ${AppUtils.round(s.cumulativeOil, 2)} bbl`,
         `Cum Gas: ${AppUtils.round(s.cumulativeGas, 2)} mscf`,
-        `Pr est: ${AppUtils.round(s.reservoirPressure, 2)} psia`
+        this._prLine(s)
       ].join("\n");
 
       this.ui.productionSummary.textContent = [
         "Production Summary",
         `Active Well: ${this.projectManager.getActiveWell().name}`,
-        `Reservoir Pressure Estimate: ${AppUtils.round(s.reservoirPressure, 2)} psia`,
+        this._prLine(s, true),
         `Cumulative Oil: ${AppUtils.round(s.cumulativeOil, 2)} bbl`,
         `Cumulative Water: ${AppUtils.round(s.cumulativeWater, 2)} bbl`,
         `Cumulative Gas: ${AppUtils.round(s.cumulativeGas, 2)} mscf`,
         "Material Balance model active.",
         "Rate transient diagnostics updated."
       ].join("\n");
+    }
+
+    _prLine(s, long) {
+      const label = long ? "Reservoir Pressure (Pr)" : "Pr";
+      if (s.reservoirPressure == null || s.prStatus === "needs_shutin") return `${label}: needs shut-in (buildup) data`;
+      const v = `${AppUtils.round(s.reservoirPressure, 2)} psia`;
+      return s.prStatus === "unreliable" ? `${label}: ${v} (UNRELIABLE: below measured pressure)` : `${label}: ${v} (Horner, shut-in)`;
     }
 
     renderSummaryPanels() {
@@ -641,8 +649,7 @@
         `Di: ${AppUtils.round(s.di, 6)}`,
         `b: ${AppUtils.round(s.b, 4)}`,
         `EUR: ${AppUtils.round(s.eur, 2)} bbl`,
-        `Pressure Trend: ${s.pressureBuild}`,
-        `Solved Pr: ${s.solvedReservoirPressure === null ? "n/a" : AppUtils.round(s.solvedReservoirPressure, 2)}`
+        `Pressure Trend: ${s.pressureBuild}`
       ].join("\n");
     }
 

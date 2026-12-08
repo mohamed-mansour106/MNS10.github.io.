@@ -237,30 +237,103 @@
         out.push(src);
       }
 
-      const pr = this.estimateReservoirPressure(out, config.initialReservoirPressure);
+      const prInfo = this.estimateReservoirPressure(rows, out, config);
+      const pr = prInfo.pr;
       this.applyDerived(out, pr, config);
       this.applyRta(out);
 
-      return this.packSummary(out, pr);
+      return this.packSummary(out, pr, prInfo);
     }
 
     emptyResult() {
       return { rows: [], summary: null, horner: { points: [] }, diagnostic: [] };
     }
 
-    estimateReservoirPressure(rows, fallbackPr) {
-      const pts = [];
-      const tp = rows.length ? rows[rows.length - 1].time_min : 0;
-      for (let i = 0; i < rows.length; i++) {
-        const dt = tp - rows[i].time_min;
-        if (dt <= 1e-6 || tp <= 1e-6) continue;
-        const x = Math.log10((tp + dt) / dt);
-        rows[i].horner_x = x;
-        pts.push([x, rows[i].wellhead_pressure_psia]);
+    // Horner analysis, only on a real shut-in (buildup) period.
+    // raw = sorted raw records, out = processed rows (get horner_x inside the buildup).
+    // Returns { pr, status, message, pwf, tp, shutinStart, points }.
+    //   status: "ok" | "unreliable" | "needs_shutin"
+    estimateReservoirPressure(raw, out, config) {
+      const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+      const P = (r) => num(r.wellhead_pressure_psia);
+      const q = (r) => num(r.oil_rate_bopd);
+      const g = (r) => num(r.gas_rate_mscfd);
+      const median = (a) => { const s = a.slice().sort((x, y) => x - y); const m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
+      const res = { pr: null, status: "needs_shutin", message: "Needs shut-in (buildup) data", pwf: null, tp: null, shutinStart: null, points: 0 };
+      if (!raw || raw.length < 5) { res.message = "Needs shut-in (buildup) data (too few records)"; return res; }
+      const qmax = Math.max.apply(null, raw.map(q));
+      const gmax = Math.max.apply(null, raw.map(g));
+      const shut = raw.map((r) => q(r) <= Math.max(0.01 * qmax, 1e-6) && g(r) <= Math.max(0.01 * gmax, 1e-6));
+
+      // last stable flowing Pwf: median of up to 5 flowing points (before the last shut-in if any, else at the end)
+      const flowIdx = [];
+      for (let i = 0; i < raw.length; i++) if (!shut[i]) flowIdx.push(i);
+      if (!(qmax > 0) || !flowIdx.length) { res.message = "Needs shut-in (buildup) data (no flow recorded)"; return res; }
+
+      // find last shut-in segment (>= 4 points) preceded by >= 3 flowing points
+      let seg = null;
+      let i = raw.length - 1;
+      while (i >= 0) {
+        if (!shut[i]) { i--; continue; }
+        let e = i;
+        while (i >= 0 && shut[i]) i--;
+        const s = i + 1;
+        const flowBefore = flowIdx.filter((k) => k < s).length;
+        if (e - s + 1 >= 4 && flowBefore >= 3) { seg = { s: s, e: e }; break; }
       }
-      if (pts.length < 3) return Math.max(fallbackPr, Math.max.apply(null, rows.map((r) => r.wellhead_pressure_psia)) + 40);
-      const reg = this.linearRegression(pts);
-      return Number.isFinite(reg.intercept) ? reg.intercept : fallbackPr;
+      const lastFlow = seg ? flowIdx.filter((k) => k < seg.s) : flowIdx;
+      const lf = lastFlow.slice(-5).map((k) => P(raw[k]));
+      res.pwf = median(lf);
+      if (!seg) return res;
+
+      const iFlow = seg.s - 1;
+      const tLastFlow = num(raw[iFlow].time_min);
+      let np = 0;
+      for (let k = 1; k <= iFlow; k++) {
+        const dt = Math.max(0, num(raw[k].time_min) - num(raw[k - 1].time_min)) / 1440;
+        np += 0.5 * (q(raw[k]) + q(raw[k - 1])) * dt;
+      }
+      const qLast = AppUtils.average(lastFlow.slice(-5).map((k) => q(raw[k])));
+      let tp = (np > 0 && qLast > 0) ? (np / qLast) * 1440 : (tLastFlow - num(raw[0].time_min));
+      if (!(tp > 0)) { res.message = "Needs shut-in (buildup) data (flow time before shut-in is zero)"; return res; }
+      res.tp = tp;
+      res.shutinStart = tLastFlow;
+
+      const pts = [];
+      let pwsMax = -Infinity;
+      for (let k = seg.s; k <= seg.e; k++) {
+        const dt = num(raw[k].time_min) - tLastFlow;
+        if (dt <= 1e-9) continue;
+        pts.push([Math.log10((tp + dt) / dt), P(raw[k]), num(raw[k].time_min)]);
+        pwsMax = Math.max(pwsMax, P(raw[k]));
+      }
+      if (pts.length < 3) { res.message = "Needs shut-in (buildup) data (shut-in too short)"; return res; }
+      const reg = this.linearRegression(pts.map((p) => [p[0], p[1]]));
+      const rise = pts[pts.length - 1][1] - pts[0][1];
+      if (!Number.isFinite(reg.intercept) || !(reg.slope < 0) || !(rise > 0.002 * Math.max(1, pts[0][1]))) {
+        res.message = "Needs shut-in (buildup) data (pressure is not rising after shut-in)";
+        return res;
+      }
+      res.points = pts.length;
+      res.pr = reg.intercept;
+      const pwsLast = pts[pts.length - 1][1];
+      // mark Horner x on processed rows that fall inside the buildup
+      const tFirst = pts[0][2];
+      const tEnd = pts[pts.length - 1][2];
+      out.forEach((r) => {
+        if (r.time_min >= tFirst && r.time_min <= tEnd) {
+          const dt = r.time_min - tLastFlow;
+          if (dt > 1e-9) r.horner_x = Math.log10((tp + dt) / dt);
+        }
+      });
+      if (res.pr < pwsMax || (res.pwf != null && res.pr < res.pwf)) {
+        res.status = "unreliable";
+        res.message = "Horner Pr is below measured pressure (unreliable)";
+      } else {
+        res.status = "ok";
+        res.message = "Horner buildup (" + pts.length + " points)";
+      }
+      return res;
     }
 
     applyDerived(rows, pr, config) {
@@ -268,9 +341,10 @@
       const bo = Math.max(0.1, config.bo);
       for (let i = 0; i < rows.length; i++) {
         const r = rows[i];
-        r.reservoir_pressure_est = pr;
-        r.pi = r.oil_rate_bopd / Math.max(1e-6, pr - r.wellhead_pressure_psia);
-        r.material_balance_pr = pr - (r.cum_oil_bbl * bo / ctv) * pr;
+        r.reservoir_pressure_est = Number.isFinite(pr) ? pr : null;
+        const okPr = Number.isFinite(pr) && pr > r.wellhead_pressure_psia;
+        r.pi = okPr ? r.oil_rate_bopd / (pr - r.wellhead_pressure_psia) : null;
+        r.material_balance_pr = Number.isFinite(pr) ? pr - (r.cum_oil_bbl * bo / ctv) * pr : null;
         r.pressure_psia = r.wellhead_pressure_psia;
       }
     }
@@ -289,7 +363,8 @@
       }
     }
 
-    packSummary(rows, pr) {
+    packSummary(rows, pr, prInfo) {
+      prInfo = prInfo || { status: "needs_shutin", message: "Needs shut-in (buildup) data", pwf: null };
       const s = {
         records: rows.length,
         pAvg: AppUtils.average(rows.map((r) => r.wellhead_pressure_psia)),
@@ -301,7 +376,10 @@
         cumulativeOil: rows[rows.length - 1].cum_oil_bbl,
         cumulativeGas: rows[rows.length - 1].cum_gas_mscf,
         cumulativeWater: rows[rows.length - 1].cum_water_bbl,
-        reservoirPressure: pr
+        reservoirPressure: Number.isFinite(pr) ? pr : null,
+        prStatus: prInfo.status,
+        prMessage: prInfo.message,
+        pwfLast: prInfo.pwf
       };
       return {
         rows,

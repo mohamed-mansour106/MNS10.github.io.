@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد متجر واتساب - نموذج (Sample by CopyCode)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{--bg:#0d1220;--card:#161e32;--line:#263353;--txt:#eef2ff;--dim:#94a3c7;--acc:#22c55e;--acc2:#16a34a}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1000px 500px at 70% -10%,#1b2b52 0%,var(--bg) 55%);color:var(--txt);min-height:100vh}
+  .samplebar{background:#b45309;color:#fff;text-align:center;font-size:13px;padding:6px 10px;font-weight:600}
+  .wrap{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
+  .hero{text-align:center;margin-bottom:26px}
+  .hero h1{font-size:27px;margin-bottom:6px}
+  .hero h1 span{color:var(--acc)}
+  .hero p{color:var(--dim);font-size:15px;max-width:560px;margin:0 auto}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  @media(max-width:880px){.cols{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .panel h2{font-size:16px;margin-bottom:14px;color:var(--dim);font-weight:600}
+  label{display:block;font-size:12.5px;color:var(--dim);margin:10px 0 4px}
+  input,select{width:100%;background:#0f1626;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:14.5px;font-family:inherit}
+  input:focus,select:focus{outline:none;border-color:var(--acc)}
+  .prow{display:grid;grid-template-columns:1fr 90px 34px;gap:8px;margin-bottom:8px;align-items:center}
+  .prow button{height:38px}
+  .addbtn{width:100%;background:#0f1626;color:var(--acc);border:1px dashed var(--acc);border-radius:10px;padding:9px;font-size:14px;cursor:pointer;font-family:inherit;margin-top:2px}
+  .iconbtn{background:#2a1a1a;border:1px solid #7f1d1d;color:#fca5a5;border-radius:10px;cursor:pointer;font-size:14px}
+  .accents{display:flex;gap:8px;margin-top:4px}
+  .sw{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+  .sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
+  .publish{margin-top:18px;width:100%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04120a;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .12s}
+  .publish:hover{transform:translateY(-1px)}
+  .linkout{margin-top:10px;display:none;background:#0f1626;border:1px solid var(--acc);border-radius:10px;padding:10px;font-size:12.5px;word-break:break-all;color:#a7f3d0}
+  /* phone preview */
+  .phone{width:320px;margin:0 auto;background:#f8fafc;border-radius:34px;border:10px solid #101827;overflow:hidden;box-shadow:0 20px 50px #0008;color:#1e293b}
+  .phead{padding:22px 16px 16px;color:#fff;text-align:center;transition:background .3s}
+  .phead .av{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin:0 auto 6px}
+  .phead b{font-size:17px}
+  .phead small{opacity:.85;font-size:11.5px;display:block}
+  .pitems{padding:12px;max-height:330px;overflow-y:auto;min-height:200px}
+  .pitem{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .pitem b{font-size:13.5px;display:block}
+  .pitem span{font-size:12px;color:#64748b}
+  .padd{border:0;color:#fff;border-radius:9px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit;transition:transform .15s}
+  .padd.tick{transform:scale(1.12)}
+  .pcartbar{display:none;margin:0 12px 12px;color:#fff;border:0;border-radius:12px;width:calc(100% - 24px);padding:12px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  /* storefront mode */
+  .storewrap{max-width:430px;margin:0 auto;min-height:100vh;background:#f8fafc;color:#1e293b;display:none}
+  .shead{padding:34px 18px 20px;color:#fff;text-align:center}
+  .shead .av{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;margin:0 auto 8px}
+  .shead h1{font-size:22px}
+  .shead small{opacity:.85}
+  .sitems{padding:14px}
+  .sitem{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px 14px;margin-bottom:10px;animation:pop .25s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .sitem b{font-size:14.5px;display:block}
+  .sitem span{font-size:12.5px;color:#64748b}
+  .cartfab{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(398px,calc(100vw - 32px));color:#fff;border:0;border-radius:14px;padding:14px;font-size:15.5px;font-weight:700;cursor:pointer;display:none;font-family:inherit;box-shadow:0 8px 24px #0004;z-index:30}
+  .cartfab.bump{animation:bump .3s}
+  @keyframes bump{40%{transform:translateX(-50%) scale(1.05)}}
+  .drawer{position:fixed;inset:0;background:#0009;z-index:40;display:none}
+  .drawer.open{display:block}
+  .sheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100vw);background:#fff;color:#1e293b;border-radius:22px 22px 0 0;padding:20px;z-index:50;display:none;max-height:78vh;overflow-y:auto}
+  .sheet.open{display:block}
+  .sheet h3{font-size:17px;margin-bottom:12px}
+  .crow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:14px}
+  .qty{display:flex;align-items:center;gap:9px}
+  .qty button{width:26px;height:26px;border-radius:8px;border:1px solid #cbd5e1;background:#f1f5f9;cursor:pointer;font-size:15px}
+  .stotal{display:flex;justify-content:space-between;font-size:17px;font-weight:700;padding:14px 0}
+  .wa{width:100%;background:#22c55e;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+  .sfooter{text-align:center;font-size:11.5px;color:#94a3b8;padding:18px 10px 90px}
+  .sfooter b{color:#b45309}
+</style>
+</head>
+<body>
+
+<div class="samplebar">نموذج تجريبي من CopyCode (Sample) - بيانات المتجر المعروضة مش حقيقية</div>
+
+<!-- ===== BUILDER MODE ===== -->
+<div class="wrap" id="builder">
+  <div class="hero">
+    <h1>حوّل محلك لمتجر أونلاين <span>في دقيقة</span></h1>
+    <p>اكتب اسم محلك ومنتجاتك، وخد لينك متجر جاهز. الزبون يختار ويطلب، والطلب يوصلك رسالة واتساب منسقة. من غير سيرفر ولا اشتراك.</p>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <h2>بيانات المتجر</h2>
+      <label>اسم المتجر</label>
+      <input id="fName" value="عطارة النيل">
+      <label>رقم الواتساب (بكود الدولة، مثال: 2010XXXXXXXX)</label>
+      <input id="fWa" value="2010XXXXXXXX" dir="ltr">
+      <label>العملة</label>
+      <input id="fCur" value="ج.م">
+      <label>لون المتجر</label>
+      <div class="accents" id="fAcc">
+        <div class="sw on" data-c="#16a34a" style="background:#16a34a"></div>
+        <div class="sw" data-c="#0e7490" style="background:#0e7490"></div>
+        <div class="sw" data-c="#7c3aed" style="background:#7c3aed"></div>
+        <div class="sw" data-c="#b45309" style="background:#b45309"></div>
+        <div class="sw" data-c="#1d4ed8" style="background:#1d4ed8"></div>
+      </div>
+      <label>المنتجات</label>
+      <div id="fItems"></div>
+      <button class="addbtn" onclick="addRow()">+ أضف منتج</button>
+      <button class="publish" onclick="publish()">انشر المتجر وخد اللينك</button>
+      <div class="linkout" id="linkOut"></div>
+    </div>
+    <div>
+      <div class="phone" id="phone">
+        <div class="phead" id="pHead">
+          <div class="av" id="pAv">ع</div>
+          <b id="pName">عطارة النيل</b>
+          <small>اطلب أونلاين - الدفع عند الاستلام</small>
+        </div>
+        <div class="pitems" id="pItems"></div>
+        <button class="pcartbar" id="pCartBar" onclick="alert('في المتجر المنشور، الزرار ده بيفتح سلة الطلب ويبعتها واتساب.')">السلة (0)</button>
+      </div>
+      <p style="text-align:center;color:var(--dim);font-size:12.5px;margin-top:12px">معاينة لايف: أي تعديل في البيانات بيظهر هنا فورا</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STOREFRONT MODE ===== -->
+<div class="storewrap" id="store">
+  <div class="shead" id="sHead">
+    <div class="av" id="sAv"></div>
+    <h1 id="sName"></h1>
+    <small>اطلب أونلاين - الدفع عند الاستلام</small>
+  </div>
+  <div class="sitems" id="sItems"></div>
+  <div class="sfooter"><b>Sample</b> - متجر تجريبي مولّد بواسطة CopyCode</div>
+</div>
+
+<button class="cartfab" id="cartFab" onclick="openCart()">السلة</button>
+<div class="drawer" id="drawer" onclick="closeCart()"></div>
+<div class="sheet" id="sheet">
+  <h3>سلة الطلب</h3>
+  <div id="cartRows"></div>
+  <div class="stotal"><span>الإجمالي</span><span id="cartTotal"></span></div>
+  <button class="wa" onclick="checkout()">ابعت الطلب واتساب</button>
+</div>
+
+<script>
+const DEFAULT_ITEMS=[["نعناع مجفف 100جم",25],["بابونج 100جم",30],["زيت زيتون بكر 250مل",95],["عسل نحل 500جم",180]];
+let acc='#16a34a';
+let cart={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function rows(){return [...document.querySelectorAll('#fItems .prow')].map(r=>[r.children[0].value,r.children[1].value]);}
+function addRow(n='',p=''){
+  const d=document.createElement('div');d.className='prow';
+  d.innerHTML=`<input placeholder="اسم المنتج" value="${esc(n)}"><input placeholder="السعر" type="number" value="${esc(p)}"><button class="iconbtn" onclick="this.parentElement.remove();preview()">✕</button>`;
+  $('fItems').appendChild(d);
+  d.children[0].oninput=preview;d.children[1].oninput=preview;
+}
+function preview(){
+  const name=$('fName').value||'اسم المتجر',cur=$('fCur').value||'ج.م';
+  $('pName').textContent=name;$('pAv').textContent=name.trim()[0]||'م';
+  $('pHead').style.background=acc;
+  document.querySelectorAll('.padd').forEach(b=>b.style.background=acc);
+  const items=rows().filter(r=>r[0]);
+  $('pItems').innerHTML=items.map(r=>`<div class="pitem"><div><b>${esc(r[0])}</b><span>${esc(r[1]||0)} ${esc(cur)}</span></div><button class="padd" style="background:${acc}" onclick="this.classList.add('tick');setTimeout(()=>this.classList.remove('tick'),180)">أضف</button></div>`).join('')||'<p style="text-align:center;color:#94a3b8;font-size:13px;padding:20px">أضف منتجاتك من اليمين</p>';
+}
+function publish(){
+  const data={n:$('fName').value||'متجري',w:$('fWa').value.replace(/[^0-9]/g,''),c:$('fCur').value||'ج.م',a:acc,p:rows().filter(r=>r[0]).map(r=>[r[0],+r[1]||0])};
+  if(!data.p.length){alert('أضف منتج واحد على الأقل');return}
+  const hash='#s='+btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const url=location.origin+location.pathname+hash;
+  const out=$('linkOut');out.style.display='block';
+  out.innerHTML='لينك متجرك جاهز - انسخه وابعته لزباينك:<br><a href="'+url+'" style="color:#a7f3d0" dir="ltr">'+url+'</a>';
+  history.replaceState(null,'',hash);
+  window.scrollTo(0,0);
+}
+/* ===== storefront ===== */
+let STORE=null;
+function renderStore(d){
+  STORE=d;cart={};
+  document.body.style.background='#f8fafc';
+  document.querySelector('.samplebar').style.display='none';
+  $('builder').style.display='none';$('store').style.display='block';
+  $('sHead').style.background=d.a;$('sName').textContent=d.n;$('sAv').textContent=d.n.trim()[0]||'م';
+  $('sItems').innerHTML=d.p.map((r,i)=>`<div class="sitem" style="animation-delay:${i*40}ms"><div><b>${esc(r[0])}</b><span>${r[1]} ${esc(d.c)}</span></div><button class="padd" style="background:${d.a}" onclick="addCart(${i},this)">أضف</button></div>`).join('');
+  const fab=$('cartFab');fab.style.background=d.a;fab.style.display='none';
+  document.title=d.n+' - اطلب أونلاين';
+}
+function addCart(i,btn){
+  cart[i]=(cart[i]||0)+1;
+  btn.classList.add('tick');setTimeout(()=>btn.classList.remove('tick'),180);
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  const fab=$('cartFab');fab.style.display='block';
+  fab.textContent='السلة ('+n+') - أكمل الطلب';
+  fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump');
+}
+function openCart(){
+  if(!STORE)return;
+  $('cartRows').innerHTML=Object.keys(cart).map(i=>{
+    const r=STORE.p[i];return `<div class="crow"><span>${esc(r[0])}<br><small style="color:#64748b">${r[1]} ${esc(STORE.c)}</small></span><span class="qty"><button onclick="qty(${i},1)">+</button>${cart[i]}<button onclick="qty(${i},-1)">-</button></span></div>`;
+  }).join('');
+  $('cartTotal').textContent=total()+' '+STORE.c;
+  $('drawer').classList.add('open');$('sheet').classList.add('open');
+}
+function closeCart(){$('drawer').classList.remove('open');$('sheet').classList.remove('open')}
+function qty(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];
+  if(!Object.keys(cart).length){closeCart();$('cartFab').style.display='none';return}
+  openCart();
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  $('cartFab').textContent='السلة ('+n+') - أكمل الطلب';
+}
+const total=()=>Object.keys(cart).reduce((a,i)=>a+STORE.p[i][1]*cart[i],0);
+function checkout(){
+  const lines=Object.keys(cart).map(i=>'- '+cart[i]+' × '+STORE.p[i][0]+' ('+STORE.p[i][1]*cart[i]+' '+STORE.c+')');
+  const msg='طلب جديد من متجر '+STORE.n+':\n'+lines.join('\n')+'\n\nالإجمالي: '+total()+' '+STORE.c;
+  window.open('https://wa.me/'+STORE.w+'?text='+encodeURIComponent(msg),'_blank');
+}
+/* boot */
+if(location.hash.startsWith('#s=')){
+  try{renderStore(JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3).replace(/-/g,'+').replace(/_/g,'/'))))))}catch(e){}
+}
+if(!STORE){
+  DEFAULT_ITEMS.forEach(r=>addRow(r[0],r[1]));
+  ['fName','fWa','fCur'].forEach(id=>$(id).oninput=preview);
+  $('fAcc').addEventListener('click',e=>{
+    if(!e.target.dataset.c)return;
+    document.querySelectorAll('.sw').forEach(s=>s.classList.remove('on'));
+    e.target.classList.add('on');acc=e.target.dataset.c;preview();
+  });
+  preview();
+}
+</script>
+</body>
+</html>

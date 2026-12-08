@@ -8,8 +8,8 @@
     api_gravity: 2, api_temperature: 0, api_60f: 2,
     shrinkage_factor: 3, water_rate: 2, water_rate_bopd: 2 };
   // Display-only transforms: stored values never change, only what the grid shows.
-  const DISPLAY_TRANSFORM = { gas_rate_mscfd: (v) => v / 1000, water_cut: (v) => v * 100 };
-  const DISPLAY_TRANSFORM_DECIMALS = { gas_rate_mscfd: 3, water_cut: 2 };
+  const DISPLAY_TRANSFORM = { gas_rate_mscfd: (v) => v / 1000, water_cut: (v) => v * 100, gor1: (v) => v * 1000, gor2: (v) => v * 1000, total_gor: (v) => v * 1000 };
+  const DISPLAY_TRANSFORM_DECIMALS = { gas_rate_mscfd: 3, water_cut: 2, gor1: 0, gor2: 0, total_gor: 0 };
   const DISPLAY_SUFFIX = { water_cut: "%" };
   const ORIG_DECIMALS = Object.assign({}, DISPLAY_DECIMALS);
   const LABEL_OVERRIDES = {};
@@ -99,6 +99,10 @@
       if (k === "sepline_pressure") return "Sealine Pressure";
       if (k === "gas_rate_mscfd") return "Gas Rate (MMscfd)";
       if (k === "water_cut") return "Water Cut (%)";
+      if (k === "gor1") return "GOR1 (scf/stb)";
+      if (k === "gor2") return "GOR2 (scf/stb)";
+      if (k === "total_gor") return "Total GOR (scf/stb)";
+      if (k === "ogr") return "OGR (stb/Mscf)";
       return k.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
     }
 

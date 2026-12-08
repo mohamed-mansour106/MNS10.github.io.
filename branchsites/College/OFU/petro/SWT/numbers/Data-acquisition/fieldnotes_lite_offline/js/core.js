@@ -608,7 +608,7 @@
         `Pmin: ${AppUtils.round(s.pMin, 2)} psia`,
         `Pmax: ${AppUtils.round(s.pMax, 2)} psia`,
         `Qo avg: ${AppUtils.round(s.qoAvg, 2)} bopd`,
-        `GOR avg: ${AppUtils.round(s.gorAvg, 4)}`,
+        `GOR avg: ${AppUtils.round(s.gorAvg * 1000, 0)} scf/stb`,
         `WC avg: ${AppUtils.round(100 * s.wcAvg, 2)}%`,
         `Cum Oil: ${AppUtils.round(s.cumulativeOil, 2)} bbl`,
         `Cum Gas: ${AppUtils.round(s.cumulativeGas, 2)} mscf`,
@@ -726,7 +726,7 @@
       this.ui.aiPanelSummary.textContent = [
         `90-Day Forecast: ${AppUtils.round(last90.oil, 2)} bbl/d`,
         `Trend: ${ai.declineClass}`,
-        `GOR slope: ${AppUtils.round(ai.gorReg.slope, 6)}`,
+        `GOR slope: ${AppUtils.round(ai.gorReg.slope, 6)} (GOR in Mscf/bbl per time unit)`,
         `Pressure projection: ${AppUtils.round(last90.pressure, 2)} psia`,
         `Pressure alerts: ${ai.pressureAlerts.length}`
       ].join("\n");
@@ -995,7 +995,7 @@
             })))
           };
         } else if (ctab === "gor") {
-          payload = { title: "Total GOR vs Time", series: one("GOR", this._fs("total_gor").color, (r) => r.total_gor) };
+          payload = { title: "Total GOR vs Time (scf/stb)", axisLabels: { left: "GOR (scf/stb)" }, series: [{ name: "GOR", axis: "left", color: this._fs("total_gor").color, points: rows.filter((r) => r.oil_rate_bopd > 0).map((r) => ({ x: r.time_display, y: r.total_gor * 1000 })) }] };
         } else if (ctab === "oil") {
           payload = { title: "Oil Rate vs Time (bopd)", series: one("Oil Rate", this._fs("oil_rate_bopd").color, (r) => r.oil_rate_bopd) };
         } else if (ctab === "gas") {
@@ -1034,8 +1034,9 @@
           this.chartEngine.render(this.ui.hornerChart, payload, { logScale: sc === "deriv" });
         } else if (sc === "gor") {
           this.chartEngine.render(this.ui.hornerChart, {
-            title: "GOR vs Time",
-            series: [{ name: "GOR", axis: "left", color: this._fs("total_gor").color, points: rows.map((r) => ({ x: r.time_display, y: r.total_gor })) }]
+            title: "GOR vs Time (scf/stb)",
+            axisLabels: { left: "GOR (scf/stb)" },
+            series: [{ name: "GOR", axis: "left", color: this._fs("total_gor").color, points: rows.filter((r) => r.oil_rate_bopd > 0).map((r) => ({ x: r.time_display, y: r.total_gor * 1000 })) }]
           }, { logScale: cfg.logScale, xFormat: shm });
         } else {
           this.chartEngine.render(this.ui.hornerChart, {
@@ -1050,9 +1051,9 @@
       }
 
       if (this.activeTab === "rtaTab") this.chartEngine.render(this.ui.diagnosticChart, {
-        title: "Diagnostic Log-Log",
-        series: [{ name: "RTA", axis: "left", color: "#f3c96b", points: rows.map((r) => ({ x: Math.max(1e-6, r.rta_t), y: Math.max(1e-6, r.rta_dqdt) })) }]
-      }, { logScale: true });
+        title: "Diagnostic Log-Log (t in days, |d ln q / d ln t|)",
+        series: [{ name: "RTA", axis: "left", color: "#f3c96b", points: rows.slice(1).filter((r) => r.oil_rate_bopd > 0 && r.rta_dqdt > 1e-5).map((r) => ({ x: Math.max(1e-6, r.rta_t), y: r.rta_dqdt })) }]
+      }, { logScale: true, logX: true });
 
       const declineSeries = [{ name: "Actual Oil", axis: "left", color: "#22c55e", points: rows.map((r) => ({ x: r.time_min / 1440, y: r.oil_rate_bopd })) }];
       if (this.currentSolver && this.currentSolver.ok) {
@@ -1164,14 +1165,14 @@
         num(r.differential_pressure_dp, 1), num(r.orifice_plate_size, 3),
         num((r.gas_rate_mscfd || 0) / 1000, 3), num((r.gas_rate_60f || 0) / 1000, 3), num((r.total_gas_cumulative || 0) / 1000, 3),
         num(r.oil_rate_bopd, 2), num(r.oil_rate_60f, 2), num(r.water_rate, 2), num((r.water_cut || 0) * 100, 2),
-        num(r.gor1, 2), num(r.gor2, 2), num(r.total_gor, 2), num(r.ogr, 3),
+        num(r.gor1 * 1000, 0), num(r.gor2 * 1000, 0), num(r.total_gor * 1000, 0), num(r.ogr, 3),
         num(r.api_gravity, 2), num(r.api_60f, 2), num(r.shrinkage_factor, 3), NA, NA
       ]);
       this._xlTable(byIdLocal("reportMainTable"), [
         "Date", "Time", "Choke", "WHP psia", "WHT F", "SL Press", "Sep Press", "Sep Temp",
         "D.P.", "Plate Size", "Gas Rate MMscfd", "Gas @60F MMscfd", "Total Gas MMscf",
         "Oil Rate bbl/d", "Oil @60F", "Water Rate bbl/d", "BS&W %",
-        "GOR1", "GOR2", "Total GOR", "OGR", "API", "API @60F", "Shrinkage", "VCF", "Meter Factors"
+        "GOR1 scf/stb", "GOR2 scf/stb", "Total GOR scf/stb", "OGR stb/Mscf", "API", "API @60F", "Shrinkage", "VCF", "Meter Factors"
       ], mainRows);
 
       const oilRows = data.map((r) => [

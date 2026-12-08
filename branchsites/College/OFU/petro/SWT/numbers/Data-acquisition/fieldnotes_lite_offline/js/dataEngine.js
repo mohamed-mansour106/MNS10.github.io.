@@ -58,17 +58,16 @@
     }
 
     // Realistic, deterministic Demo test: 4-rate flow test (stable steps) followed by a shut-in buildup.
-    // Physics: Pr 3600, PI 2 bopd/psi, gas back-pressure n=0.9, buildup follows Horner with kh=1000 md-ft.
+    // Physics: Pr 3600, PI 2 bopd/psi, GOR rising 800 to 920 scf/stb with rate, buildup follows Horner with kh=1000 md-ft.
     // Same numbers every time (seeded). Only a tiny measurement noise (0.2% pressure, 0.5% rate).
     buildDemoSeries(config) {
       let seed = 20260101;
       const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
       const noise = (amp) => (rnd() * 2 - 1) * amp;
-      const Pr = 3600, PI = 2, B = 1.2, MU = 0.8, KH = 1000, N = 0.9, GOR0 = 800;
-      const steps = [{ q: 800, ck: 24 }, { q: 1200, ck: 32 }, { q: 1600, ck: 40 }, { q: 2000, ck: 48 }];
+      const Pr = 3600, PI = 2, B = 1.2, MU = 0.8, KH = 1000;
+      const steps = [{ q: 800, ck: 24, gor: 800 }, { q: 1200, ck: 32, gor: 830 }, { q: 1600, ck: 40, gor: 870 }, { q: 2000, ck: 48, gor: 920 }]; // GOR (scf/stb) rises a little with drawdown
       const STEP_PTS = 36, SHUT_PTS = 48, DT = 5; // minutes
       const dp2 = (pw) => Pr * Pr - pw * pw;
-      const cg = (GOR0 / 1000 * steps[0].q) / Math.pow(dp2(Pr - steps[0].q / PI), N);
       const rows = [];
       let t = 0; let prevP = Pr; let cumGas = 0; let np = 0; let lastQ = 0;
       const mk = (ex) => Object.assign({
@@ -84,7 +83,7 @@
           const pw = target + (prevP - target) * Math.exp(-k / 2.5);
           const pr = pw * (1 + noise(0.002));
           const q = s.q * (1 + noise(0.005));
-          const gas = cg * Math.pow(dp2(target), N) * (1 + noise(0.005));
+          const gas = s.q * s.gor / 1000 * (1 + noise(0.005));
           const water = q * wc / (1 - wc);
           const temp = 150 + 25 * (1 - Math.exp(-(rows.length) / 30)) + noise(0.3);
           const dpv = 0.008 * gas / (2.5 * 2.5);
@@ -516,7 +515,7 @@
             if (n >= 0.4 && n <= 1.1) {
               const C = Math.pow(10, reg.intercept);
               F.bp = { n: n, C: C, aof: C * Math.pow(pr * pr - 14.7 * 14.7, n) };
-            } else F.notes.push("Back-pressure exponent n=" + n.toFixed(2) + " is outside 0.5-1.0: deliverability not reported.");
+            } else F.notes.push("Gas back-pressure deliverability not reported: exponent n=" + n.toFixed(2) + " is outside 0.4-1.1 (typical of an oil well whose gas is solution gas; use the oil Vogel AOF).");
           } else F.notes.push("Back-pressure deliverability (C, n, AOF) needs 3+ stable steps with different gas rates (found " + distinct.length + ").");
         }
         A.flow = F;

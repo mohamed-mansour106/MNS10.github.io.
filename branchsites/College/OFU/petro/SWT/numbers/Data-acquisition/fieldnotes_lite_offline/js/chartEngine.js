@@ -27,12 +27,59 @@
       canvas.addEventListener("mouseup", (e) => {
         const end = this.getPos(canvas, e);
         if (st.dragStart && Math.abs(end.x - st.dragStart.x) > 8 && st.seriesCache) {
-          const xr = this.selectX(st.seriesCache, st.view ? st.view.w : canvas.width, st.dragStart.x, end.x);
+          const xr = this.selectX(st.seriesCache, st.view ? st.view.w : canvas.width, st.dragStart.x, end.x, !!(st.options && st.options.logX));
           if (xr) st.zoom = xr;
         }
         st.dragStart = null;
         st.dragCurrent = null;
         if (st.seriesCache) this.draw(canvas, st.seriesCache, st.options || {});
+      });
+      // Touch: one finger = crosshair + tooltip (tap or drag), two fingers = pinch zoom / pan, double-tap = reset zoom
+      canvas.style.touchAction = "pan-y";
+      const redraw = () => { if (st.seriesCache) this.draw(canvas, st.seriesCache, st.options || {}); };
+      const tpos = (t) => this.getPos(canvas, t);
+      let lastTap = 0; let pinch = null; let moved = false;
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2 && st.full && st.pad) {
+          const a = tpos(e.touches[0]); const b = tpos(e.touches[1]);
+          const mid = (a.x + b.x) / 2; const lx = st.lx || ((x) => x); const ix = st.ix || ((x) => x);
+          const r0 = st.curRange;
+          const plotW = st.view.w - st.pad.l - st.pad.r;
+          pinch = { d0: Math.max(10, Math.abs(a.x - b.x)), r0: r0, midData: ix(lx(r0[0]) + ((mid - st.pad.l) / plotW) * (lx(r0[1]) - lx(r0[0]))) };
+          st.cross = null; e.preventDefault();
+        } else if (e.touches.length === 1) {
+          moved = false; st.cross = tpos(e.touches[0]); redraw();
+        }
+      }, { passive: false });
+      canvas.addEventListener("touchmove", (e) => {
+        if (pinch && e.touches.length === 2) {
+          e.preventDefault();
+          const a = tpos(e.touches[0]); const b = tpos(e.touches[1]);
+          const d = Math.max(10, Math.abs(a.x - b.x)); const mid = (a.x + b.x) / 2;
+          const lx = st.lx || ((x) => x); const ix = st.ix || ((x) => x);
+          const plotW = st.view.w - st.pad.l - st.pad.r;
+          const w0 = lx(pinch.r0[1]) - lx(pinch.r0[0]);
+          const w = Math.max(w0 * (pinch.d0 / d), (st.full[1] - st.full[0]) * 1e-4 || 1e-9);
+          const m = lx(pinch.midData);
+          let lo = m - ((mid - st.pad.l) / plotW) * w; let hi = lo + w;
+          const fl = lx(st.full[0]); const fh = lx(st.full[1]);
+          if (hi - lo >= fh - fl) { st.zoom = null; } else {
+            if (lo < fl) { hi += fl - lo; lo = fl; } if (hi > fh) { lo -= hi - fh; hi = fh; }
+            st.zoom = { x0: ix(lo), x1: ix(hi) };
+          }
+          redraw();
+        } else if (e.touches.length === 1 && !pinch) {
+          moved = true; st.cross = tpos(e.touches[0]);
+          redraw();
+        }
+      }, { passive: false });
+      canvas.addEventListener("touchend", (e) => {
+        if (e.touches.length < 2) pinch = null;
+        if (e.touches.length === 0 && !moved) {
+          const now = Date.now();
+          if (now - lastTap < 320) { st.zoom = null; st.cross = null; redraw(); }
+          lastTap = now;
+        }
       });
       canvas.addEventListener("dblclick", () => {
         st.zoom = null;
@@ -116,9 +163,12 @@
         points: AppUtils.downsampleStride(s.points || [], 2200)
       }));
 
+      const logX = !!options.logX;
       const xAll = [];
-      series.forEach((s) => s.points.forEach((p) => xAll.push(p.x)));
+      series.forEach((s) => s.points.forEach((p) => { if (!logX || p.x > 0) xAll.push(p.x); }));
       if (!xAll.length) return;
+      const lx = logX ? ((x) => Math.log10(Math.max(x, 1e-12))) : ((x) => x);
+      const ix = logX ? ((x) => Math.pow(10, x)) : ((x) => x);
 
       let xMin = Math.min.apply(null, xAll);
       let xMax = Math.max.apply(null, xAll);
@@ -126,15 +176,18 @@
         xMin = st.zoom.x0;
         xMax = st.zoom.x1;
       }
-      if (xMax - xMin < 1e-9) xMax = xMin + 1;
+      st.full = [Math.min.apply(null, xAll), Math.max.apply(null, xAll)];
+      st.lx = lx; st.ix = ix;
+      if (xMax - xMin < 1e-9) xMax = logX ? xMin * 10 : xMin + 1;
+      st.curRange = [xMin, xMax];
 
       const leftValues = [];
       const rightValues = [];
       series.forEach((s) => {
         for (let i = 0; i < s.points.length; i++) {
           const p = s.points[i];
-          if (p.x < xMin || p.x > xMax) continue;
-          if (!Number.isFinite(p.y)) continue;
+          if (p.x < xMin || p.x > xMax || (logX && p.x <= 0)) continue;
+          if (!Number.isFinite(p.y) || (logScale && p.y <= 0)) continue;
           if (s.axis === "right") rightValues.push(p.y);
           else leftValues.push(p.y);
         }
@@ -145,7 +198,7 @@
       const lRange = this.range(leftValues, logScale);
       const rRange = this.range(rightValues, logScale);
       if (!logScale) { this.nice(lRange); this.nice(rRange); }
-      const xToPx = (x) => pad.l + ((x - xMin) / (xMax - xMin)) * plotW;
+      const xToPx = (x) => pad.l + ((lx(x) - lx(xMin)) / (lx(xMax) - lx(xMin))) * plotW;
       const yToPx = (y, axis) => {
         const range = axis === "right" ? rRange : lRange;
         const v = logScale ? Math.log10(Math.max(y, 1e-6)) : y;
@@ -153,13 +206,20 @@
       };
 
       ctx.strokeStyle = "#273451";
-      for (let i = 0; i <= 5; i++) {
-        const y = pad.t + (i / 5) * plotH;
-        ctx.beginPath();
-        ctx.moveTo(pad.l, y);
-        ctx.lineTo(W - pad.r, y);
-        ctx.stroke();
+      const lTicks = logScale ? this.logTicks(lRange.rawMin, lRange.rawMax) : null;
+      const xTicks = logX ? this.logTicks(xMin, xMax) : null;
+      if (lTicks) {
+        lTicks.forEach((v) => { const y = yToPx(v, "left"); ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke(); });
+      } else {
+        for (let i = 0; i <= 5; i++) {
+          const y = pad.t + (i / 5) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(pad.l, y);
+          ctx.lineTo(W - pad.r, y);
+          ctx.stroke();
+        }
       }
+      if (xTicks) xTicks.forEach((v) => { const x = xToPx(v); ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, H - pad.b); ctx.stroke(); });
 
       ctx.strokeStyle = "#4a5b82";
       ctx.strokeRect(pad.l, pad.t, plotW, plotH);
@@ -173,7 +233,7 @@
         let started = false;
         for (let i = 0; i < sr.points.length; i++) {
           const p = sr.points[i];
-          if (p.x < xMin || p.x > xMax || !Number.isFinite(p.y)) continue;
+          if (p.x < xMin || p.x > xMax || !Number.isFinite(p.y) || (logX && p.x <= 0) || (logScale && p.y <= 0)) continue;
           const px = xToPx(p.x);
           const py = yToPx(p.y, sr.axis);
           if (!started) {
@@ -190,11 +250,17 @@
       if (legendRows) this.legendTop(ctx, series, W, hasTwo, small);
       else this.legend(ctx, series, W - pad.r - 180, pad.t + 12);
       const xFmt = options.xFormat === "hm" ? AppUtils.fmtMS : null;
-      this.axisTicks(ctx, xMin, xMax, pad.l, W - pad.r, H - pad.b, true, xFmt);
       const lc = payload.axisLabels ? payload.axisLabels.leftColor : null;
       const rc = payload.axisLabels ? payload.axisLabels.rightColor : null;
-      this.axisTicks(ctx, lRange.rawMin, lRange.rawMax, pad.t, H - pad.b, small ? 4 : 6, false, null, lc);
-      if (hasTwo) this.axisTicks(ctx, rRange.rawMin, rRange.rawMax, pad.t, H - pad.b, W - pad.r + 4, false, null, rc);
+      if (xTicks) this.drawLogTicks(ctx, xTicks, xToPx, H - pad.b + 25, true, "#91a3c8", xTicks.length > 6 ? 2 : 1);
+      else this.axisTicks(ctx, xMin, xMax, pad.l, W - pad.r, H - pad.b, true, xFmt);
+      if (lTicks) this.drawLogTicks(ctx, lTicks, (v) => yToPx(v, "left"), small ? 4 : 6, false, lc || "#91a3c8", 1);
+      else this.axisTicks(ctx, lRange.rawMin, lRange.rawMax, pad.t, H - pad.b, small ? 4 : 6, false, null, lc);
+      if (hasTwo) {
+        const rTicks = logScale ? this.logTicks(rRange.rawMin, rRange.rawMax) : null;
+        if (rTicks) this.drawLogTicks(ctx, rTicks, (v) => yToPx(v, "right"), W - pad.r + 4, false, rc || "#91a3c8", 1);
+        else this.axisTicks(ctx, rRange.rawMin, rRange.rawMax, pad.t, H - pad.b, W - pad.r + 4, false, null, rc);
+      }
       if (payload.axisLabels) {
         ctx.font = "bold 11px sans-serif";
         ctx.fillStyle = lc || "#a6b6d8";
@@ -219,7 +285,7 @@
         ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y);
         ctx.stroke();
 
-        const tx = xMin + ((x - pad.l) / plotW) * (xMax - xMin);
+        const tx = ix(lx(xMin) + ((x - pad.l) / plotW) * (lx(xMax) - lx(xMin)));
         const nearest = this.findNearest(series, tx);
         if (nearest) {
           const xs = options.xFormat === "hm" ? AppUtils.fmtHM(nearest.p.x) : AppUtils.round(nearest.p.x, 3);
@@ -239,6 +305,33 @@
         ctx.fillStyle = "rgba(79,130,230,0.25)";
         ctx.fillRect(Math.min(x0, x1), pad.t, Math.abs(x1 - x0), plotH);
       }
+    }
+
+    // Decade ticks (1, 2, 5 x 10^k when the span is short) for a log axis, values in data units.
+    logTicks(min, max) {
+      const lo = Math.max(min, 1e-12); const hi = Math.max(max, lo * 1.0001);
+      const k0 = Math.floor(Math.log10(lo)); const k1 = Math.ceil(Math.log10(hi));
+      const out = [];
+      const mults = (k1 - k0) <= 2 ? [1, 2, 5] : [1];
+      for (let k = k0; k <= k1; k++) mults.forEach((m) => { const v = m * Math.pow(10, k); if (v >= lo * 0.9999 && v <= hi * 1.0001) out.push(v); });
+      if (out.length < 2) { for (let k = k0; k <= k1; k++) for (let m = 1; m < 10; m++) { const v = m * Math.pow(10, k); if (v >= lo * 0.9999 && v <= hi * 1.0001) out.push(v); } }
+      return out;
+    }
+
+    fmtLog(v) {
+      if (v >= 1e6 || v < 1e-3) return v.toExponential(0).replace("e+", "e");
+      if (v >= 100) return String(Math.round(v));
+      return String(+v.toPrecision(2));
+    }
+
+    drawLogTicks(ctx, ticks, toPx, fixed, horizontal, color, every) {
+      ctx.fillStyle = color; ctx.font = "11px Consolas, monospace";
+      ticks.forEach((v, i) => {
+        if (every > 1 && i % every) return;
+        const txt = this.fmtLog(v); const p = toPx(v);
+        if (horizontal) ctx.fillText(txt, p - ctx.measureText(txt).width / 2, fixed);
+        else ctx.fillText(txt, fixed, p + 4);
+      });
     }
 
     range(values, logScale) {
@@ -345,16 +438,18 @@
       return best;
     }
 
-    selectX(payload, width, x0, x1) {
+    selectX(payload, width, x0, x1, logX) {
       const all = [];
-      payload.series.forEach((s) => s.points.forEach((p) => all.push(p.x)));
+      payload.series.forEach((s) => s.points.forEach((p) => { if (!logX || p.x > 0) all.push(p.x); }));
       if (!all.length) return null;
       const min = Math.min.apply(null, all);
       const max = Math.max.apply(null, all);
       const pd = (this.states.get ? null : null);
       const left = this._lastPad ? this._lastPad.l : 58;
       const right = this._lastPad ? this._lastPad.r : 58;
-      const toData = (px) => min + ((px - left) / (width - left - right)) * (max - min);
+      const toData = logX
+        ? (px) => Math.pow(10, Math.log10(min) + ((px - left) / (width - left - right)) * (Math.log10(max) - Math.log10(min)))
+        : (px) => min + ((px - left) / (width - left - right)) * (max - min);
       const a = AppUtils.clamp(toData(Math.min(x0, x1)), min, max);
       const b = AppUtils.clamp(toData(Math.max(x0, x1)), min, max);
       if (Math.abs(b - a) < 1e-6) return null;

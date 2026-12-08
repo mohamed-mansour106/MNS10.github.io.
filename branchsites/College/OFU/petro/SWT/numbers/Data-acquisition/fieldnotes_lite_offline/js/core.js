@@ -1450,21 +1450,21 @@
 
     loadDemo() {
       this.stopAcquisition();
-      if (!this.projectManager.project.config.simulationConfigured) {
-        this.projectManager.project.config.simulationConfigured = true;
-        this.dataEngine.ensureProfiles(this.projectManager.project.config);
+      const cfg = this.projectManager.project.config;
+      if (!cfg.simulationConfigured) {
+        cfg.simulationConfigured = true;
+        this.dataEngine.ensureProfiles(cfg);
       }
       const well = this.projectManager.getActiveWell();
-      well.timeSeries = [];
-      const demoStepMin = this.projectManager.project.config.sampleIntervalSec / 60;
-      for (let i = 0; i < 10000; i++) {
-        const pt = this.dataEngine.simulateNextPoint(well, this.projectManager.project.config);
-        pt.date_display = AppUtils.dateDaysBack(Math.floor((9999 - i) * demoStepMin / 1440));
-        well.timeSeries.push(pt);
-      }
+      const series = this.dataEngine.buildDemoSeries(cfg);
+      series.forEach((pt, i) => { pt.date_display = AppUtils.dateDaysBack(Math.floor((series.length - 1 - i) * 5 / 1440)); });
+      well.timeSeries = series;
+      // Demo reservoir inputs (so kh / k / skin show) and a fresh analysis mode
+      Object.assign(cfg, { testType: "auto", knownPr: null, h: 20, mu: 0.8, bo: 1.2, rw: 0.35, phi: 0.15, ct: 0.00001, smoothing: 1 });
+      this.configEngine.applyToUi(cfg, this.ui);
       this.recomputeAll("Ready");
       this.renderAll();
-      this.log("Demo data loaded (10,000 rows)." );
+      this.log("Demo loaded (" + series.length + " rows): synthetic 4-rate flow test + buildup. Illustrative data, not a real well.");
     }
 
     buildSimulationWizard() {

@@ -57,6 +57,68 @@
       });
     }
 
+    // Realistic, deterministic Demo test: 4-rate flow test (stable steps) followed by a shut-in buildup.
+    // Physics: Pr 3600, PI 2 bopd/psi, gas back-pressure n=0.9, buildup follows Horner with kh=1000 md-ft.
+    // Same numbers every time (seeded). Only a tiny measurement noise (0.2% pressure, 0.5% rate).
+    buildDemoSeries(config) {
+      let seed = 20260101;
+      const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const noise = (amp) => (rnd() * 2 - 1) * amp;
+      const Pr = 3600, PI = 2, B = 1.2, MU = 0.8, KH = 1000, N = 0.9, GOR0 = 800;
+      const steps = [{ q: 800, ck: 24 }, { q: 1200, ck: 32 }, { q: 1600, ck: 40 }, { q: 2000, ck: 48 }];
+      const STEP_PTS = 36, SHUT_PTS = 48, DT = 5; // minutes
+      const dp2 = (pw) => Pr * Pr - pw * pw;
+      const cg = (GOR0 / 1000 * steps[0].q) / Math.pow(dp2(Pr - steps[0].q / PI), N);
+      const rows = [];
+      let t = 0; let prevP = Pr; let cumGas = 0; let np = 0; let lastQ = 0;
+      const mk = (ex) => Object.assign({
+        time_min: t, choke_size: 0, wellhead_pressure_psia: Pr, wellhead_temp_f: 0, sepline_pressure: 0, separator_pressure: 0, separator_temperature: 0,
+        differential_pressure_dp: 0, orifice_plate_size: 2.5, gas_rate_mscfd: 0, gas_rate_60f: 0, gas_cumulative: 0, total_gas_rate: 0, total_gas_cumulative: 0,
+        oil_rate_bopd: 0, oil_rate_60f: 0, combined_oil_rate_interval: 0, api_gravity: 38, api_temperature: 110, api_60f: 38, shrinkage_factor: 0.92,
+        water_rate: 0, water_cut: 0, gor1: 0, gor2: 0, total_gor: 0, ogr: 0
+      }, ex);
+      steps.forEach((s, si) => {
+        const target = Pr - s.q / PI;
+        const wc = 0.02 + 0.01 * si;
+        for (let k = 0; k < STEP_PTS; k++) {
+          const pw = target + (prevP - target) * Math.exp(-k / 2.5);
+          const pr = pw * (1 + noise(0.002));
+          const q = s.q * (1 + noise(0.005));
+          const gas = cg * Math.pow(dp2(target), N) * (1 + noise(0.005));
+          const water = q * wc / (1 - wc);
+          const temp = 150 + 25 * (1 - Math.exp(-(rows.length) / 30)) + noise(0.3);
+          const dpv = 0.008 * gas / (2.5 * 2.5);
+          if (rows.length) { const dtd = DT / 1440; cumGas += gas * dtd; np += q * dtd; }
+          rows.push(mk({
+            time_min: t, choke_size: s.ck, wellhead_pressure_psia: AppUtils.round(pr, 3), wellhead_temp_f: AppUtils.round(temp, 2),
+            sepline_pressure: AppUtils.round(260 + 0.01 * (Pr - pr), 2), separator_pressure: AppUtils.round(180, 2), separator_temperature: AppUtils.round(105 + 0.004 * temp, 2),
+            differential_pressure_dp: AppUtils.round(dpv, 3), gas_rate_mscfd: AppUtils.round(gas, 3), gas_rate_60f: AppUtils.round(gas * ((temp + 460) / 520), 3),
+            gas_cumulative: cumGas, total_gas_rate: AppUtils.round(gas, 3), total_gas_cumulative: cumGas,
+            oil_rate_bopd: AppUtils.round(q, 3), oil_rate_60f: AppUtils.round(q * 0.92, 3), combined_oil_rate_interval: AppUtils.round(q, 3),
+            water_rate: AppUtils.round(water, 3), water_cut: AppUtils.round(water / (q + water), 6),
+            gor1: AppUtils.round(gas * 1000 / q, 3), gor2: AppUtils.round(gas * 1000 / q, 3), total_gor: AppUtils.round(gas * 1000 / q, 3), ogr: AppUtils.round(q / (gas * 1000), 8)
+          }));
+          lastQ = s.q;
+          t += DT; prevP = pw;
+        }
+      });
+      // buildup: Horner with tp from the app's own definition (Np / last rate)
+      const m = 162.6 * lastQ * B * MU / KH;
+      const tpMin = (np / lastQ) * 1440;
+      const tShut = t - DT;
+      for (let k = 1; k <= SHUT_PTS; k++) {
+        const dt = k * DT;
+        const pws = (Pr - m * Math.log10((tpMin + dt) / dt)) * (1 + noise(0.001));
+        t = tShut + dt;
+        const temp = 175 - 8 * (1 - Math.exp(-k / 20));
+        rows.push(mk({
+          time_min: t, choke_size: 0, wellhead_pressure_psia: AppUtils.round(pws, 3), wellhead_temp_f: AppUtils.round(temp, 2),
+          sepline_pressure: 0, separator_pressure: 0, separator_temperature: 0, gas_cumulative: cumGas, total_gas_cumulative: cumGas
+        }));
+      }
+      return rows;
+    }
+
     simulateNextPoint(well, config) {
       this.ensureProfiles(config);
       const idx = well.timeSeries.length;

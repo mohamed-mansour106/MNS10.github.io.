@@ -904,6 +904,7 @@
 
       if (this.activeTab === "fieldTab") this.chartEngine.render(this.ui.mainChart, {
         title: "Pressure and Rate vs Time",
+        axisLabels: { left: "Pressure (psia)", right: "Oil rate (bopd)", leftColor: "#45c0ba", rightColor: "#f3c96b" },
         series: overlayPressureSeries.concat(overlayRateSeries.map((s) => ({
           name: s.name,
           axis: this._fs("oil_rate_bopd").axis,
@@ -911,7 +912,7 @@
           dashed: true,
           points: s.points
         })))
-      }, { logScale: cfg.logScale, xFormat: (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null });
+      }, { logScale: cfg.logScale, xFormat: (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null, tall: true });
 
       if (this.activeTab === "plotTab") {
         const hm = (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null;
@@ -920,8 +921,10 @@
         let payload = null;
         let popts = { logScale: cfg.logScale, xFormat: hm };
         if (ctab === "pressure") {
+          popts.tall = true;
           payload = {
             title: "Pressure and Rate vs Time",
+            axisLabels: { left: "Pressure (psia)", right: "Oil rate (bopd)", leftColor: "#45c0ba", rightColor: "#f3c96b" },
             series: overlayPressureSeries.concat(overlayRateSeries.map((s) => ({
               name: s.name,
               axis: "right",

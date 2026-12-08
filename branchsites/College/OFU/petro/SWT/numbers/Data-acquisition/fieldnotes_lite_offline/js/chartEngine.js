@@ -61,6 +61,10 @@
       const st = this.states.get(canvas);
       const ctx = canvas.getContext("2d");
       const dpr = window.devicePixelRatio || 1;
+      if (options.tall) {
+        const cw = canvas.getBoundingClientRect().width || 600;
+        canvas.style.height = (cw < 600 ? 380 : 320) + "px";
+      }
       const rect = canvas.getBoundingClientRect();
       const W = Math.max(280, Math.round(rect.width || canvas.width));
       const H = Math.max(160, Math.round(rect.height || canvas.height));
@@ -70,7 +74,26 @@
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       st.view = { w: W, h: H };
-      const pad = { l: 58, r: 58, t: 18, b: 34 };
+      const small = W < 560;
+      const pad = { l: small ? 50 : 58, r: small ? 50 : 58, t: 18, b: 40 };
+      const hasTwo = payload && payload.series && payload.series.some((s) => s.axis === "right") && payload.series.some((s) => s.axis !== "right");
+      if (!hasTwo) { pad.r = Math.min(pad.r, 20); }
+      st.pad = pad;
+      this._lastPad = pad;
+      let legendRows = 0;
+      if (options.legendOutside !== false && payload && payload.series && payload.series.length > 1) {
+        ctx.font = (small ? "11px" : "11px") + " sans-serif";
+        const maxW = W - 16;
+        let x = 0;
+        legendRows = 1;
+        payload.series.forEach((s) => {
+          const w = ctx.measureText(s.name + (hasTwo ? (s.axis === "right" ? " (R)" : " (L)") : "")).width + 28;
+          if (x + w > maxW) { legendRows++; x = 0; }
+          x += w;
+        });
+        pad.t = 22 + legendRows * 16;
+      }
+      if (payload && payload.axisLabels) pad.t += 14;
       const plotW = W - pad.l - pad.r;
       const plotH = H - pad.t - pad.b;
       const logScale = !!options.logScale;
@@ -121,6 +144,7 @@
 
       const lRange = this.range(leftValues, logScale);
       const rRange = this.range(rightValues, logScale);
+      if (!logScale) { this.nice(lRange); this.nice(rRange); }
       const xToPx = (x) => pad.l + ((x - xMin) / (xMax - xMin)) * plotW;
       const yToPx = (y, axis) => {
         const range = axis === "right" ? rRange : lRange;
@@ -129,8 +153,8 @@
       };
 
       ctx.strokeStyle = "#273451";
-      for (let i = 0; i <= 6; i++) {
-        const y = pad.t + (i / 6) * plotH;
+      for (let i = 0; i <= 5; i++) {
+        const y = pad.t + (i / 5) * plotH;
         ctx.beginPath();
         ctx.moveTo(pad.l, y);
         ctx.lineTo(W - pad.r, y);
@@ -163,12 +187,26 @@
       }
       ctx.setLineDash([]);
 
-      this.legend(ctx, series, W - pad.r - 180, pad.t + 12);
+      if (legendRows) this.legendTop(ctx, series, W, hasTwo, small);
+      else this.legend(ctx, series, W - pad.r - 180, pad.t + 12);
       const xFmt = options.xFormat === "hm" ? AppUtils.fmtMS : null;
       this.axisTicks(ctx, xMin, xMax, pad.l, W - pad.r, H - pad.b, true, xFmt);
-      this.axisTicks(ctx, lRange.rawMin, lRange.rawMax, pad.t, H - pad.b, 6, false);
-      this.axisTicks(ctx, rRange.rawMin, rRange.rawMax, pad.t, H - pad.b, W - pad.r + 6, false);
+      const lc = payload.axisLabels ? payload.axisLabels.leftColor : null;
+      const rc = payload.axisLabels ? payload.axisLabels.rightColor : null;
+      this.axisTicks(ctx, lRange.rawMin, lRange.rawMax, pad.t, H - pad.b, small ? 4 : 6, false, null, lc);
+      if (hasTwo) this.axisTicks(ctx, rRange.rawMin, rRange.rawMax, pad.t, H - pad.b, W - pad.r + 4, false, null, rc);
+      if (payload.axisLabels) {
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillStyle = lc || "#a6b6d8";
+        ctx.fillText(payload.axisLabels.left || "", 6, pad.t - 8);
+        if (hasTwo) {
+          ctx.fillStyle = rc || "#a6b6d8";
+          const t = payload.axisLabels.right || "";
+          ctx.fillText(t, W - 6 - ctx.measureText(t).width, pad.t - 8);
+        }
+      }
 
+      ctx.font = "11px sans-serif";
       ctx.fillStyle = "#a6b6d8";
       ctx.fillText(payload.title || "", 8, 14);
 
@@ -221,9 +259,45 @@
       return { min, max, rawMin, rawMax };
     }
 
-    axisTicks(ctx, min, max, p0, p1, fixed, horizontal, fmt) {
-      ctx.fillStyle = "#91a3c8";
-      ctx.font = "10px Consolas";
+    nice(r) {
+      const span = r.rawMax - r.rawMin;
+      if (!(span > 0)) return;
+      const raw = span / 5;
+      const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      const f = raw / mag;
+      const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag;
+      const lo = Math.floor(r.rawMin / step) * step;
+      r.rawMin = lo;
+      r.rawMax = lo + step * 5;
+      if (r.rawMax < r.min + span - 1e-9) r.rawMax += step;
+      r.min = r.rawMin;
+      r.max = r.rawMax;
+      r.step = step;
+    }
+
+    legendTop(ctx, series, W, hasTwo, small) {
+      ctx.font = "11px sans-serif";
+      let x = 8;
+      let y = 32;
+      const maxW = W - 16;
+      series.forEach((s) => {
+        const label = s.name + (hasTwo ? (s.axis === "right" ? " (R)" : " (L)") : "");
+        const w = ctx.measureText(label).width + 28;
+        if (x - 8 + w > maxW && x > 8) { x = 8; y += 16; }
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash(s.dashed ? [4, 3] : []);
+        ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x + 16, y - 4); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#cdd8f0";
+        ctx.fillText(label, x + 20, y);
+        x += w;
+      });
+    }
+
+    axisTicks(ctx, min, max, p0, p1, fixed, horizontal, fmt, color) {
+      ctx.fillStyle = color || "#91a3c8";
+      ctx.font = "11px Consolas, monospace";
       let count = 5;
       if (horizontal && fmt) {
         // adaptive: mm:ss labels ~32px at 10px Consolas; keep at least ~20px spacing
@@ -231,14 +305,15 @@
       }
       for (let i = 0; i <= count; i++) {
         const v = min + (i / count) * (max - min);
-        const txt = fmt ? fmt(v) : String(AppUtils.round(v, 2));
+        const txt = fmt ? fmt(v) : (Math.abs(max - min) >= 20 ? String(Math.round(v)) : String(AppUtils.round(v, 2)));
         if (horizontal) {
           const x = p0 + (i / count) * (p1 - p0);
           const half = fmt ? ctx.measureText(txt).width / 2 : 10;
-          ctx.fillText(txt, x - half, fixed + 12);
+          ctx.fillText(txt, x - half, fixed + 25);
         } else {
           const y = p1 - (i / 5) * (p1 - p0);
-          ctx.fillText(txt, fixed, y + 4);
+          const tw = ctx.measureText(txt).width;
+          ctx.fillText(txt, fixed, i === 0 ? y : y + 4);
         }
       }
     }
@@ -276,8 +351,9 @@
       if (!all.length) return null;
       const min = Math.min.apply(null, all);
       const max = Math.max.apply(null, all);
-      const left = 58;
-      const right = 58;
+      const pd = (this.states.get ? null : null);
+      const left = this._lastPad ? this._lastPad.l : 58;
+      const right = this._lastPad ? this._lastPad.r : 58;
       const toData = (px) => min + ((px - left) / (width - left - right)) * (max - min);
       const a = AppUtils.clamp(toData(Math.min(x0, x1)), min, max);
       const b = AppUtils.clamp(toData(Math.max(x0, x1)), min, max);

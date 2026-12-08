@@ -238,11 +238,21 @@
       }
 
       const prInfo = this.estimateReservoirPressure(rows, out, config);
+      const knownPr = Number(config.knownPr);
+      if (prInfo.pr == null && Number.isFinite(knownPr) && knownPr > 0) {
+        prInfo.pr = knownPr;
+        prInfo.status = (prInfo.pwf != null && knownPr < prInfo.pwf) ? "unreliable" : "input";
+        prInfo.message = prInfo.status === "input" ? "Pr entered by user" : "Entered Pr is below measured pressure (unreliable)";
+      }
       const pr = prInfo.pr;
       this.applyDerived(out, pr, config);
       this.applyRta(out);
+      const analysis = this.analyzeTest(rows, config, prInfo);
 
-      return this.packSummary(out, pr, prInfo);
+      const res = this.packSummary(out, pr, prInfo);
+      res.analysis = analysis;
+      res.summary.testMode = analysis.mode;
+      return res;
     }
 
     emptyResult() {
@@ -284,6 +294,7 @@
       const lastFlow = seg ? flowIdx.filter((k) => k < seg.s) : flowIdx;
       const lf = lastFlow.slice(-5).map((k) => P(raw[k]));
       res.pwf = median(lf);
+      if (config && config.testType === "flow") { res.message = "Flow test mode (Pr is not computed from a shut-in)"; return res; }
       if (!seg) return res;
 
       const iFlow = seg.s - 1;
@@ -316,6 +327,7 @@
       }
       res.points = pts.length;
       res.pr = reg.intercept;
+      res.build = { slope: reg.slope, intercept: reg.intercept, tp: tp, qLast: qLast, pwfShut: P(raw[iFlow]), pts: pts, tShut: tLastFlow };
       const pwsLast = pts[pts.length - 1][1];
       // mark Horner x on processed rows that fall inside the buildup
       const tFirst = pts[0][2];
@@ -334,6 +346,120 @@
         res.message = "Horner buildup (" + pts.length + " points)";
       }
       return res;
+    }
+
+    // Test analysis: buildup (Horner, derivative, kh/k/skin) and flow (steps, PI, Vogel, back-pressure).
+    // Pressure used = the recorded pressure column (wellhead). kh/skin from wellhead pressure are indicative only.
+    analyzeTest(raw, config, prInfo) {
+      const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+      const median = (a) => { const s = a.slice().sort((x, y) => x - y); const m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
+      const hasBuild = !!(prInfo && prInfo.build && (prInfo.status === "ok" || prInfo.status === "unreliable"));
+      const want = config.testType || "auto";
+      const mode = want === "flow" ? "flow" : (want === "buildup" ? "buildup" : (hasBuild ? "buildup+flow" : "flow"));
+      const A = { mode: mode, build: null, flow: null, notes: [] };
+
+      if (mode.indexOf("buildup") === 0) {
+        if (!hasBuild) {
+          A.notes.push("Buildup mode selected but no usable shut-in period was found.");
+        } else {
+          const b = prInfo.build;
+          const m = -b.slope;
+          const B = {
+            m: m, pwfShut: b.pwfShut, tpHr: b.tp / 60, q: b.qLast, missing: [],
+            horner: b.pts.map((p) => [p[0], p[1]]),
+            line: [[Math.min.apply(null, b.pts.map((p) => p[0])), b.intercept + b.slope * Math.min.apply(null, b.pts.map((p) => p[0]))], [0, b.intercept]]
+          };
+          // Bourdet derivative dP/d ln(dt) on the buildup points
+          const dts = b.pts.map((p) => p[2] - b.tShut);
+          const dP = b.pts.map((p) => p[1] - b.pwfShut);
+          const lx = dts.map((t) => Math.log(t));
+          const der = [];
+          for (let i = 1; i < dts.length - 1; i++) {
+            const dx1 = lx[i] - lx[i - 1]; const dx2 = lx[i + 1] - lx[i];
+            if (dx1 <= 0 || dx2 <= 0) continue;
+            const s1 = (dP[i] - dP[i - 1]) / dx1; const s2 = (dP[i + 1] - dP[i]) / dx2;
+            der.push([dts[i] / 60, Math.max(1e-6, (s1 * dx2 + s2 * dx1) / (dx1 + dx2))]);
+          }
+          B.deltaP = dts.map((t, i) => [t / 60, Math.max(1e-6, dP[i])]);
+          B.derivative = der;
+          const mu = Number(config.mu); const h = Number(config.h); const rw = Number(config.rw);
+          const phi = Number(config.phi); const ct = Number(config.ct); const bo = Number(config.bo);
+          if (!(m > 0)) B.missing.push("valid Horner slope");
+          if (!(mu > 0)) B.missing.push("viscosity mu (cp)");
+          if (!(h > 0)) B.missing.push("thickness h (ft)");
+          if (!(bo > 0)) B.missing.push("Bo");
+          if (!(b.qLast > 0)) B.missing.push("flow rate before shut-in");
+          if (m > 0 && mu > 0 && bo > 0 && b.qLast > 0) {
+            B.kh = 162.6 * b.qLast * bo * mu / m;
+            if (h > 0) {
+              B.k = B.kh / h;
+              if (rw > 0 && phi > 0 && ct > 0) {
+                const p1 = b.intercept + b.slope * Math.log10((B.tpHr + 1) / 1);
+                B.p1hr = p1;
+                B.skin = 1.1513 * ((p1 - b.pwfShut) / m - Math.log10(B.k / (phi * mu * ct * rw * rw)) + 3.2275);
+              } else B.missing.push("rw (ft), porosity, ct (1/psi) for skin");
+            }
+          }
+          A.build = B;
+        }
+      }
+
+      if (mode === "flow" || mode === "buildup+flow") {
+        // flow steps: consecutive flowing points with similar oil rate and same choke
+        const qmax = Math.max.apply(null, raw.map((r) => num(r.oil_rate_bopd)).concat([0]));
+        const gmax = Math.max.apply(null, raw.map((r) => num(r.gas_rate_mscfd)).concat([0]));
+        const isShut = (r) => num(r.oil_rate_bopd) <= Math.max(0.01 * qmax, 1e-6) && num(r.gas_rate_mscfd) <= Math.max(0.01 * gmax, 1e-6);
+        const steps = []; let cur = null;
+        for (let i = 0; i < raw.length; i++) {
+          const r = raw[i];
+          if (isShut(r)) { cur = null; continue; }
+          const q = num(r.oil_rate_bopd);
+          if (!cur || Math.abs(q - cur.qm) > 0.15 * Math.max(cur.qm, 1e-6) || num(r.choke_size) !== cur.choke) {
+            cur = { choke: num(r.choke_size), qm: q, idx: [] }; steps.push(cur);
+          }
+          cur.idx.push(i);
+          cur.qm = cur.idx.reduce((a, k) => a + num(raw[k].oil_rate_bopd), 0) / cur.idx.length;
+        }
+        const good = steps.filter((s) => s.idx.length >= 5).map((s) => {
+          const tail = s.idx.slice(Math.floor(s.idx.length / 2));
+          return {
+            q: median(tail.map((k) => num(raw[k].oil_rate_bopd))),
+            qg: median(tail.map((k) => num(raw[k].gas_rate_mscfd))),
+            pwf: median(tail.map((k) => num(raw[k].wellhead_pressure_psia))),
+            choke: s.choke, n: s.idx.length
+          };
+        }).slice(-12);
+        const F = { steps: good, pr: prInfo.pr, notes: [] };
+        const pr = prInfo.pr;
+        if (!good.length) F.notes.push("No stable flow step found (needs 5+ flowing points at a steady rate).");
+        if (good.length && !(pr > 0)) F.notes.push("PI / IPR / deliverability need Pr: run a buildup or enter Pr in Test settings.");
+        if (good.length && pr > 0) {
+          good.forEach((s) => { s.dd = pr - s.pwf; s.pi = s.dd > 0 ? s.q / s.dd : null; });
+          const last = good[good.length - 1];
+          F.drawdown = last.dd;
+          F.pi = last.pi;
+          if (last.pwf > 0 && last.pwf < pr && last.q > 0) {
+            const r = last.pwf / pr;
+            F.vogelQmax = last.q / (1 - 0.2 * r - 0.8 * r * r);
+            F.ipr = [];
+            for (let k = 0; k <= 20; k++) { const pw = pr * (1 - k / 20); const rr = pw / pr; F.ipr.push([F.vogelQmax * (1 - 0.2 * rr - 0.8 * rr * rr), pw]); }
+          } else F.notes.push("Vogel IPR not computed: last Pwf is not below Pr.");
+          // back-pressure (gas): q = C (Pr^2 - Pwf^2)^n, needs 3+ distinct rates, all Pwf < Pr
+          const bp = good.filter((s) => s.qg > 0 && s.pwf > 0 && s.pwf < pr);
+          const distinct = [];
+          bp.slice().sort((a, b) => a.qg - b.qg).forEach((s) => { if (!distinct.length || s.qg > distinct[distinct.length - 1].qg * 1.1) distinct.push(s); });
+          if (distinct.length >= 3) {
+            const reg = this.linearRegression(distinct.map((s) => [Math.log10(pr * pr - s.pwf * s.pwf), Math.log10(s.qg)]));
+            const n = reg.slope;
+            if (n >= 0.4 && n <= 1.1) {
+              const C = Math.pow(10, reg.intercept);
+              F.bp = { n: n, C: C, aof: C * Math.pow(pr * pr - 14.7 * 14.7, n) };
+            } else F.notes.push("Back-pressure exponent n=" + n.toFixed(2) + " is outside 0.5-1.0: deliverability not reported.");
+          } else F.notes.push("Back-pressure deliverability (C, n, AOF) needs 3+ stable steps with different gas rates (found " + distinct.length + ").");
+        }
+        A.flow = F;
+      }
+      return A;
     }
 
     applyDerived(rows, pr, config) {

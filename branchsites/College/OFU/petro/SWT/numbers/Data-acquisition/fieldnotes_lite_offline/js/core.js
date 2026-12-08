@@ -84,7 +84,35 @@
       } catch (e) { console.warn('debug write failed', e); }
     }
 
+    injectTestUi() {
+      const form = document.querySelector(".config-form");
+      if (form && !document.getElementById("cfgTestType")) {
+        const box = document.createElement("div");
+        box.id = "testSettings";
+        box.style.cssText = "grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;border-top:1px solid #2c3b4a;padding-top:6px;margin-top:4px";
+        box.innerHTML = '<div style="grid-column:1/-1;font-weight:600">Test analysis (flow / buildup)</div>' +
+          '<label>Test type<select id="cfgTestType"><option value="auto">Auto-detect</option><option value="flow">Flow test</option><option value="buildup">Buildup test</option></select></label>' +
+          '<label>Known Pr (psia, optional)<input id="cfgKnownPr" type="number" min="0" step="any"></label>' +
+          '<label>Thickness h (ft)<input id="cfgH" type="number" min="0" step="any"></label>' +
+          '<label>Viscosity mu (cp)<input id="cfgMu" type="number" min="0" step="any"></label>' +
+          '<label>Bo (rb/stb)<input id="cfgBo" type="number" min="0" step="any"></label>' +
+          '<label>Wellbore rw (ft)<input id="cfgRw" type="number" min="0" step="any"></label>' +
+          '<label>Porosity (fraction)<input id="cfgPhi" type="number" min="0" step="any"></label>' +
+          '<label>Total compress. ct (1/psi)<input id="cfgCt" type="number" min="0" step="any"></label>';
+        form.appendChild(box);
+      }
+      const tabs = document.getElementById("summaryChartTabs");
+      if (tabs && !tabs.querySelector('[data-schart="horner"]')) {
+        [["horner", "Horner"], ["deriv", "Derivative"], ["ipr", "IPR"]].forEach((p) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.dataset.schart = p[0]; b.textContent = p[1];
+          tabs.appendChild(b);
+        });
+      }
+    }
+
     mapUi() {
+      this.injectTestUi();
       const byId = (id) => document.getElementById(id);
       const ui = {
         tabs: Array.from(document.querySelectorAll(".tab")),
@@ -142,6 +170,8 @@
         cfgEnableSolver: byId("cfgEnableSolver"),
         cfgLogScale: byId("cfgLogScale"),
         cfgOverlayWells: byId("cfgOverlayWells"),
+        cfgTestType: byId("cfgTestType"), cfgKnownPr: byId("cfgKnownPr"), cfgH: byId("cfgH"), cfgMu: byId("cfgMu"),
+        cfgBo: byId("cfgBo"), cfgRw: byId("cfgRw"), cfgPhi: byId("cfgPhi"), cfgCt: byId("cfgCt"),
         quickStats: byId("quickStats"),
         gridContainer: byId("gridContainer"),
         gridPager: byId("gridPager"),
@@ -323,8 +353,9 @@
       const cfgInputs = [
         this.ui.cfgSampleInterval, this.ui.cfgNoiseLevel, this.ui.cfgSmoothing, this.ui.cfgDownsample,
         this.ui.cfgTimeUnit, this.ui.cfgUnitSystem, this.ui.cfgEnableAi, this.ui.cfgEnableSolver,
-        this.ui.cfgLogScale, this.ui.cfgOverlayWells
-      ];
+        this.ui.cfgLogScale, this.ui.cfgOverlayWells,
+        this.ui.cfgTestType, this.ui.cfgKnownPr, this.ui.cfgH, this.ui.cfgMu, this.ui.cfgBo, this.ui.cfgRw, this.ui.cfgPhi, this.ui.cfgCt
+      ].filter(Boolean);
       cfgInputs.forEach((el, idx) => this.on(el, "change", () => this.safe(() => {
         this.configEngine.updateFromUi(this.projectManager.project.config, this.ui);
         this.ui.statusUnit.textContent = this.projectManager.project.config.unitSystem === "field" ? "Field" : "Metric";
@@ -592,14 +623,37 @@
         `Cumulative Water: ${AppUtils.round(s.cumulativeWater, 2)} bbl`,
         `Cumulative Gas: ${AppUtils.round(s.cumulativeGas, 2)} mscf`,
         "Material Balance model active.",
-        "Rate transient diagnostics updated."
+        "Rate transient diagnostics updated.",
+        ...this._analysisLines(this.currentProcessed.analysis)
       ].join("\n");
+    }
+
+    _analysisLines(a) {
+      if (!a) return [];
+      const R = (v, d) => (v == null || !Number.isFinite(v) ? "n/a" : String(AppUtils.round(v, d)));
+      const L = ["", "Test analysis (mode: " + a.mode + ")", "Pressure used = recorded pressure column (wellhead); kh/skin are indicative, bottom-hole pressure is needed for design values."];
+      if (a.build) {
+        const b = a.build;
+        L.push("Buildup: Horner slope m = " + R(b.m, 2) + " psi/cycle, tp = " + R(b.tpHr, 2) + " hr, q before shut-in = " + R(b.q, 1) + " bopd");
+        L.push("kh = " + (b.kh == null ? "needs inputs" : R(b.kh, 1) + " md-ft") + ", k = " + (b.k == null ? "needs h" : R(b.k, 2) + " md") + ", skin = " + (b.skin == null ? "needs inputs" : R(b.skin, 2)));
+        if (b.missing.length) L.push("Enter in Test settings: " + b.missing.join(", "));
+      } else if (a.notes.length) a.notes.forEach((n) => L.push(n));
+      if (a.flow) {
+        const f = a.flow;
+        L.push("Flow: " + f.steps.length + " stable step(s)" + (f.steps.length ? " (last: q " + R(f.steps[f.steps.length - 1].q, 1) + " bopd at Pwf " + R(f.steps[f.steps.length - 1].pwf, 1) + " psia)" : ""));
+        if (f.pi != null) L.push("Drawdown = " + R(f.drawdown, 1) + " psi, PI = " + R(f.pi, 4) + " bopd/psi");
+        if (f.vogelQmax != null) L.push("Vogel AOF (oil IPR) = " + R(f.vogelQmax, 1) + " bopd");
+        if (f.bp) L.push("Back-pressure: n = " + R(f.bp.n, 3) + ", C = " + R(f.bp.C, 6) + ", AOF = " + R(f.bp.aof, 0) + " mscf/d");
+        f.notes.forEach((n) => L.push(n));
+      }
+      return L;
     }
 
     _prLine(s, long) {
       const label = long ? "Reservoir Pressure (Pr)" : "Pr";
-      if (s.reservoirPressure == null || s.prStatus === "needs_shutin") return `${label}: needs shut-in (buildup) data`;
+      if (s.reservoirPressure == null || s.prStatus === "needs_shutin") return `${label}: ${s.prMessage && /^Flow test/.test(s.prMessage) ? "not computed (flow test mode)" : "needs shut-in (buildup) data"}`;
       const v = `${AppUtils.round(s.reservoirPressure, 2)} psia`;
+      if (s.prStatus === "input") return `${label}: ${v} (entered by user)`;
       return s.prStatus === "unreliable" ? `${label}: ${v} (UNRELIABLE: below measured pressure)` : `${label}: ${v} (Horner, shut-in)`;
     }
 
@@ -957,7 +1011,28 @@
 
       if (this.activeTab === "summaryTab" && !(document.getElementById("stabCharts") || { classList: { contains: () => false } }).classList.contains("hidden")) {
         const shm = (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null;
-        if ((this.activeSummaryChart || "rates") === "gor") {
+        const sc = this.activeSummaryChart || "rates";
+        const an = this.currentProcessed && this.currentProcessed.analysis;
+        if (sc === "horner" || sc === "deriv" || sc === "ipr") {
+          let payload;
+          if (sc === "horner" && an && an.build) {
+            payload = { title: "Horner plot: P vs log10((tp+dt)/dt)", axisLabels: { left: "Pressure (psia)" }, series: [
+              { name: "Buildup", axis: "left", color: "#45c0ba", points: an.build.horner.map((p) => ({ x: p[0], y: p[1] })) },
+              { name: "Horner line", axis: "left", color: "#f3c96b", dashed: true, points: an.build.line.map((p) => ({ x: p[0], y: p[1] })) }] };
+          } else if (sc === "deriv" && an && an.build && an.build.derivative.length) {
+            payload = { title: "Buildup: dP and derivative vs dt (hr)", axisLabels: { left: "psi" }, series: [
+              { name: "dP", axis: "left", color: "#45c0ba", points: an.build.deltaP.map((p) => ({ x: p[0], y: p[1] })) },
+              { name: "dP/dln(dt)", axis: "left", color: "#f3c96b", points: an.build.derivative.map((p) => ({ x: p[0], y: p[1] })) }] };
+          } else if (sc === "ipr" && an && an.flow && an.flow.ipr) {
+            payload = { title: "Vogel IPR: Pwf vs oil rate", axisLabels: { left: "Pwf (psia)" }, series: [
+              { name: "IPR", axis: "left", color: "#45c0ba", points: an.flow.ipr.map((p) => ({ x: p[0], y: p[1] })) },
+              { name: "Test steps", axis: "left", color: "#f3c96b", points: an.flow.steps.map((s) => ({ x: s.q, y: s.pwf })) }] };
+          } else {
+            const msg = sc === "ipr" ? "IPR needs flow steps and Pr (run a buildup or enter Pr)" : "Needs shut-in (buildup) data";
+            payload = { title: msg, series: [{ name: "-", axis: "left", color: "#888", points: [{ x: 0, y: 0 }, { x: 1, y: 0 }] }] };
+          }
+          this.chartEngine.render(this.ui.hornerChart, payload, { logScale: sc === "deriv" });
+        } else if (sc === "gor") {
           this.chartEngine.render(this.ui.hornerChart, {
             title: "GOR vs Time",
             series: [{ name: "GOR", axis: "left", color: this._fs("total_gor").color, points: rows.map((r) => ({ x: r.time_display, y: r.total_gor })) }]

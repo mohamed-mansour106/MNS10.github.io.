@@ -18,6 +18,13 @@
         initialReservoirPressure: 3300,
         materialBalanceCtV: 80000,
         bo: 1.2,
+        testType: "auto",
+        knownPr: null,
+        h: null,
+        mu: null,
+        rw: null,
+        phi: null,
+        ct: null,
         simulationConfigured: true,
         simulationProfiles: {}
       };
@@ -40,6 +47,9 @@
       config.enableSolver = el.cfgEnableSolver.checked;
       config.logScale = el.cfgLogScale.checked;
       config.overlayWells = el.cfgOverlayWells.checked;
+      const nv = (e) => { if (!e || e.value === "" || e.value == null) return null; const n = Number(e.value); return Number.isFinite(n) && n > 0 ? n : null; };
+      if (el.cfgTestType) config.testType = ["auto", "flow", "buildup"].indexOf(el.cfgTestType.value) >= 0 ? el.cfgTestType.value : "auto";
+      if (el.cfgKnownPr) { config.knownPr = nv(el.cfgKnownPr); config.h = nv(el.cfgH); config.mu = nv(el.cfgMu); config.rw = nv(el.cfgRw); config.phi = nv(el.cfgPhi); config.ct = nv(el.cfgCt); const b = nv(el.cfgBo); if (b) config.bo = b; }
       this.validate(config);
       return config;
     }
@@ -55,6 +65,8 @@
       el.cfgEnableSolver.checked = !!config.enableSolver;
       el.cfgLogScale.checked = !!config.logScale;
       el.cfgOverlayWells.checked = !!config.overlayWells;
+      if (el.cfgTestType) el.cfgTestType.value = config.testType || "auto";
+      if (el.cfgKnownPr) { const sv = (e, v) => { e.value = v == null ? "" : v; }; sv(el.cfgKnownPr, config.knownPr); sv(el.cfgH, config.h); sv(el.cfgMu, config.mu); sv(el.cfgRw, config.rw); sv(el.cfgPhi, config.phi); sv(el.cfgCt, config.ct); sv(el.cfgBo, config.bo); }
     }
 
     validate(config) {

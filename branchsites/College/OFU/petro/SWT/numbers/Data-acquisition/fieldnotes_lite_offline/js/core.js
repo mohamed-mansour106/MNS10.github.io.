@@ -116,7 +116,14 @@
           '<label>Bo (rb/stb)<input id="cfgBo" type="number" min="0" step="any"></label>' +
           '<label>Wellbore rw (ft)<input id="cfgRw" type="number" min="0" step="any"></label>' +
           '<label>Porosity (fraction)<input id="cfgPhi" type="number" min="0" step="any"></label>' +
-          '<label>Total compress. ct (1/psi)<input id="cfgCt" type="number" min="0" step="any"></label>';
+          '<label>Total compress. ct (1/psi)<input id="cfgCt" type="number" min="0" step="any"></label>' +
+          '<div style="grid-column:1/-1;font-weight:600;margin-top:4px">Gas meter and oil basis</div>' +
+          '<label>Oil rate basis<select id="cfgOilBasis"><option value="stocktank">Stock-tank (no shrinkage)</option><option value="separator">Separator (apply shrinkage)</option></select></label>' +
+          '<label>Gas SG (air = 1)<input id="cfgGasSG" type="number" min="0" step="any"></label>' +
+          '<label>Gas line ID (in)<input id="cfgLineId" type="number" min="0" step="any"></label>' +
+          '<label>Orifice Cd (assumed 0.6)<input id="cfgCd" type="number" min="0" step="any"></label>' +
+          '<label>Gas Z (assumed 1.0)<input id="cfgGasZ" type="number" min="0" step="any"></label>' +
+          '<label>Gas cp/cv k (assumed 1.3)<input id="cfgGasK" type="number" min="0" step="any"></label>';
         form.appendChild(box);
       }
       const tabs = document.getElementById("summaryChartTabs");
@@ -189,6 +196,7 @@
         cfgLogScale: byId("cfgLogScale"),
         cfgOverlayWells: byId("cfgOverlayWells"),
         cfgTestType: byId("cfgTestType"), cfgKnownPr: byId("cfgKnownPr"), cfgH: byId("cfgH"), cfgMu: byId("cfgMu"),
+        cfgOilBasis: byId("cfgOilBasis"), cfgGasSG: byId("cfgGasSG"), cfgLineId: byId("cfgLineId"), cfgCd: byId("cfgCd"), cfgGasZ: byId("cfgGasZ"), cfgGasK: byId("cfgGasK"),
         cfgBo: byId("cfgBo"), cfgRw: byId("cfgRw"), cfgPhi: byId("cfgPhi"), cfgCt: byId("cfgCt"),
         quickStats: byId("quickStats"),
         gridContainer: byId("gridContainer"),
@@ -372,7 +380,8 @@
         this.ui.cfgSampleInterval, this.ui.cfgNoiseLevel, this.ui.cfgSmoothing, this.ui.cfgDownsample,
         this.ui.cfgTimeUnit, this.ui.cfgUnitSystem, this.ui.cfgEnableAi, this.ui.cfgEnableSolver,
         this.ui.cfgLogScale, this.ui.cfgOverlayWells,
-        this.ui.cfgTestType, this.ui.cfgKnownPr, this.ui.cfgH, this.ui.cfgMu, this.ui.cfgBo, this.ui.cfgRw, this.ui.cfgPhi, this.ui.cfgCt
+        this.ui.cfgTestType, this.ui.cfgKnownPr, this.ui.cfgH, this.ui.cfgMu, this.ui.cfgBo, this.ui.cfgRw, this.ui.cfgPhi, this.ui.cfgCt,
+        this.ui.cfgOilBasis, this.ui.cfgGasSG, this.ui.cfgLineId, this.ui.cfgCd, this.ui.cfgGasZ, this.ui.cfgGasK
       ].filter(Boolean);
       cfgInputs.forEach((el, idx) => this.on(el, "change", () => this.safe(() => {
         this.configEngine.updateFromUi(this.projectManager.project.config, this.ui);
@@ -642,8 +651,21 @@
         `Cumulative Gas: ${AppUtils.round(s.cumulativeGas, 2)} mscf`,
         "Material Balance model active.",
         "Rate transient diagnostics updated.",
-        ...this._analysisLines(this.currentProcessed.analysis)
+        ...this._analysisLines(this.currentProcessed.analysis),
+        ...this._formulaNotes()
       ].join("\n");
+    }
+
+    _formulaNotes() {
+      const cfg = this.projectManager.project.config;
+      const rows = (this.currentProcessed && this.currentProcessed.rows) || [];
+      const calc = rows.filter((r) => r.dp_source === "calculated").length;
+      const L = ["", "Calculation basis (engineering assumptions, edit in Test settings):"];
+      L.push("Gas @60F = recorded gas rate x 520/(T+460), T = wellhead temperature; pressure assumed already at base.");
+      L.push("API @60F = full API gravity correction (same equation as the API Gravity Correction calculator).");
+      L.push("Oil @60F: rate basis = " + (cfg.oilRateBasis === "separator" ? "separator condition (shrinkage applied)" : "stock-tank (shrinkage NOT applied)") + "; no temperature (VCF) correction is applied.");
+      L.push("Differential pressure: recorded DP is kept. " + (calc ? calc + " missing DP value(s) computed with the orifice equation (ISO 5167 / AGA-3 form), Cd " + (cfg.orificeCd || 0.6) + ", Z " + (cfg.gasZ || 1) + ", k " + (cfg.gasK || 1.3) + ", static pressure = sealine pressure (psia), T = separator or wellhead temperature." : "Missing DP is computed only if gas SG, gas line ID and orifice size are entered."));
+      return L;
     }
 
     _analysisLines(a) {
@@ -1475,6 +1497,7 @@
         this.dataEngine.ensureProfiles(cfg);
       }
       const well = this.projectManager.getActiveWell();
+      Object.assign(cfg, { gasSG: 0.7, gasLineId: 6.065, orificeCd: 0.6, gasZ: 1, gasK: 1.3, oilRateBasis: "stocktank" });
       const series = this.dataEngine.buildDemoSeries(cfg);
       series.forEach((pt, i) => { pt.date_display = AppUtils.dateDaysBack(Math.floor((series.length - 1 - i) * 5 / 1440)); });
       well.timeSeries = series;

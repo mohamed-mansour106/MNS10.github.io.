@@ -86,7 +86,8 @@
           const gas = s.q * s.gor / 1000 * (1 + noise(0.005));
           const water = q * wc / (1 - wc);
           const temp = 150 + 25 * (1 - Math.exp(-(rows.length) / 30)) + noise(0.3);
-          const dpv = 0.008 * gas / (2.5 * 2.5);
+          const demoCfg = Object.assign({ gasSG: 0.7, gasLineId: 6.065 }, config);
+          const dpv = this.orificeDpFromRate({ gas_rate_mscfd: gas, orifice_plate_size: 2.5, sepline_pressure: 260 + 0.01 * (Pr - pw), separator_temperature: 105 + 0.004 * temp, wellhead_temp_f: temp }, demoCfg) || 0;
           if (rows.length) { const dtd = DT / 1440; cumGas += gas * dtd; np += q * dtd; }
           rows.push(mk({
             time_min: t, choke_size: s.ck, wellhead_pressure_psia: AppUtils.round(pr, 3), wellhead_temp_f: AppUtils.round(temp, 2),
@@ -131,6 +132,52 @@
       const calc = window.fieldnotesCalc && window.fieldnotesCalc.apiCorrection;
       const r = calc ? calc(a, Number.isFinite(Number(tF)) ? Number(tF) : 60) : null;
       return r && Number.isFinite(r.api60) ? r.api60 : a;
+    }
+
+    // ---- Orifice gas meter (ISO 5167-2 / AGA-3 equation form, constant discharge coefficient) ----
+    // Inputs per row: sepline_pressure (psia, static pressure upstream of the plate), separator_temperature or wellhead_temp_f (F),
+    // orifice_plate_size d (in), gas line ID D (in), gas SG, and config: orificeCd, gasZ, gasK.
+    orificeInputs(row, config) {
+      const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : null; };
+      const calc = window.fieldnotesCalc;
+      const d = num(row.orifice_plate_size);
+      let D = null;
+      if (row.gas_line_pipe_size != null && calc && calc.PIPE_ID && calc.PIPE_ID[String(row.gas_line_pipe_size)]) D = calc.PIPE_ID[String(row.gas_line_pipe_size)];
+      if (!(D > 0)) D = num(config.gasLineId);
+      let sg = num(row.gas_specific_gravity);
+      if (!(sg > 0)) sg = num(config.gasSG);
+      const P1 = num(row.sepline_pressure);
+      let T = num(row.separator_temperature);
+      if (!(T > 0)) T = num(row.wellhead_temp_f);
+      if (!(d > 0 && D > d && sg > 0 && P1 > 0 && T != null)) return null;
+      return { d: d, D: D, sg: sg, P1: P1, T: T, Cd: num(config.orificeCd) > 0 ? Number(config.orificeCd) : 0.6, Z: num(config.gasZ) > 0 ? Number(config.gasZ) : 1, k: num(config.gasK) > 1 ? Number(config.gasK) : 1.3 };
+    }
+
+    // DP in inches of water (60F) -> standard gas rate in Mscf/d.
+    orificeRateFromDp(dpIn, inp) {
+      const IN = 0.0254, PSI = 6894.757, INH2O = 248.84;
+      const d = inp.d * IN; const D = inp.D * IN; const beta = d / D;
+      const P1 = inp.P1 * PSI; const dp = dpIn * INH2O;
+      if (!(dp > 0) || dp >= P1) return 0;
+      const T = (inp.T - 32) / 1.8 + 273.15;
+      const M = 28.9625 * inp.sg; const R = 8314.46;
+      const rho1 = P1 * M / (inp.Z * R * T);
+      const b4 = Math.pow(beta, 4);
+      const eps = 1 - (0.351 + 0.256 * b4 + 0.93 * b4 * b4) * (1 - Math.pow(1 - dp / P1, 1 / inp.k));
+      const qm = inp.Cd / Math.sqrt(1 - b4) * eps * Math.PI / 4 * d * d * Math.sqrt(2 * dp * rho1);
+      const rhoStd = 101325 * (14.696 / 14.696) * M / (R * 288.706); // 14.696 psia, 60F, Z = 1
+      return qm / rhoStd * 86400 / 0.0283168466 / 1000;
+    }
+
+    // Gas rate (Mscf/d, as recorded) -> DP (in H2O) by bisection. Returns null when inputs are missing.
+    orificeDpFromRate(row, config) {
+      const inp = this.orificeInputs(row, config);
+      const q = Number(row.gas_rate_mscfd);
+      if (!inp || !(q > 0)) return null;
+      let lo = 1e-6; let hi = inp.P1 * 6894.757 / 248.84 * 0.5; // up to half of the static pressure
+      if (this.orificeRateFromDp(hi, inp) < q) return null;
+      for (let i = 0; i < 80; i++) { const mid = 0.5 * (lo + hi); if (this.orificeRateFromDp(mid, inp) < q) lo = mid; else hi = mid; }
+      return 0.5 * (lo + hi);
     }
 
     simulateNextPoint(well, config) {
@@ -288,10 +335,18 @@
         src.gor2 = src.gor1;
         src.total_gor = src.gor1;
         src.ogr = src.oil_rate_bopd / Math.max(1e-6, src.gas_rate_mscfd);
-        src.oil_rate_60f = src.oil_rate_bopd * AppUtils.num(src.shrinkage_factor, 1);
+        src.oil_rate_60f = src.oil_rate_bopd * (config.oilRateBasis === "separator" ? AppUtils.num(src.shrinkage_factor, 1) : 1); // ENGINEERING CHANGE: shrinkage only if the rate is a separator-condition rate
         src.gas_rate_60f = this.gasTo60F(src.gas_rate_mscfd, AppUtils.num(src.wellhead_temp_f, 60)); // ENGINEERING CHANGE: x 520/(T+460)
         src.api_60f = this.api60(src.api_gravity, src.api_temperature); // ENGINEERING CHANGE: full API correction (calcEngine)
-        src.differential_pressure_dp = 0.5 * AppUtils.num(src.differential_pressure_dp, 0) + 0.5 * (0.008 * src.gas_rate_mscfd / Math.max(0.2, src.orifice_plate_size * src.orifice_plate_size));
+        {
+          // ENGINEERING CHANGE: a recorded DP is kept as measured. When it is missing (0) and the orifice inputs are
+          // entered, DP is computed from the gas rate with the orifice equation (ISO 5167 / AGA-3 form, constant Cd).
+          const dpRec = AppUtils.num(src.differential_pressure_dp, 0);
+          if (!(dpRec > 0) && src.gas_rate_mscfd > 0) {
+            const dpc = this.orificeDpFromRate(src, config);
+            if (dpc != null) { src.differential_pressure_dp = dpc; src.dp_source = "calculated"; }
+          } else src.dp_source = "recorded";
+        }
 
         src.delta_p = src.oil_rate_bopd * (config.unitSystem === "field" ? config.pressureDropR : 0.0042);
         src.time_display = config.timeUnit === "hr" ? src.time_min / 60 : (config.timeUnit === "day" ? src.time_min / 1440 : src.time_min);

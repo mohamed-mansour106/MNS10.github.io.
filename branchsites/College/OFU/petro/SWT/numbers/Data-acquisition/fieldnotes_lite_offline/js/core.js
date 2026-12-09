@@ -1813,9 +1813,33 @@
       });
     }
 
-    parseCsv(text) {
+    _csvSplit(line, d) {
+      const out = []; let cur = "", q = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line.charAt(i);
+        if (q) {
+          if (ch === '"') { if (line.charAt(i + 1) === '"') { cur += '"'; i++; } else q = false; } else cur += ch;
+        } else if (ch === '"') q = true;
+        else if (ch === d) { out.push(cur.trim()); cur = ""; } else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    _csvNum(s) {
+      let t = String(s == null ? "" : s).trim().replace(/^\uFEFF/, "").replace(/\s+/g, "");
+      if (t === "") return NaN;
+      if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, "");
+      else if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, "").replace(",", ".");
+      else if (/^-?\d*,\d+$/.test(t)) t = t.replace(",", ".");
+      t = t.replace(/%$/, "");
+      return /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t) ? Number(t) : NaN;
+    }
+
+    parseCsvDetailed(text) {
+      const info = { delimiter: ",", total: 0, accepted: 0, rejected: [], recognized: [], ignored: [], badCells: 0, noTime: false, error: "" };
       const lines = [];
-      text.split(/\r?\n/).forEach((l) => {
+      String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/).forEach((l) => {
         const s = l.trim();
         if (!s) return;
         if (s.indexOf("#fieldnotes-header ") === 0) {
@@ -1825,22 +1849,29 @@
         if (s.charAt(0) === "#") return;
         lines.push(s);
       });
-      if (lines.length < 2) return [];
-      const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+      if (lines.length < 2) { info.error = "The file needs a header line and at least one data row."; return { rows: [], info }; }
+      const cnt = (s, d) => this._csvSplit(s, d).length;
+      let best = ",", bestN = 0;
+      [",", ";", "\t", "|"].forEach((d) => { const n = cnt(lines[0], d); if (n > bestN) { bestN = n; best = d; } });
+      info.delimiter = best;
+      const norm = (h) => String(h).toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, " ").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      const rawHeaders = this._csvSplit(lines[0], best);
+      const headers = rawHeaders.map((h) => String(h).replace(/^\uFEFF/, "").toLowerCase().trim());
+      const nheaders = rawHeaders.map(norm);
       const keyMap = {
         date: ["date", "day"],
-        time_min: ["time_min", "time", "minutes", "t"],
-        pressure_psia: ["pressure_psia", "pressure", "pwf", "p", "wellhead_pressure_psia"],
-        oil_rate_bopd: ["oil_rate_bopd", "oil", "oil_bopd", "qo"],
-        gas_rate_mscfd: ["gas_rate_mscfd", "gas", "gas_mscfd", "qg"],
+        time_min: ["time_min", "time", "minutes", "t", "elapsed_time", "elapsed", "min"],
+        pressure_psia: ["pressure_psia", "pressure", "pwf", "p", "wellhead_pressure_psia", "wellhead_pressure", "whp", "fwhp", "wh_pressure"],
+        oil_rate_bopd: ["oil_rate_bopd", "oil", "oil_bopd", "qo", "oil_rate"],
+        gas_rate_mscfd: ["gas_rate_mscfd", "gas", "gas_mscfd", "qg", "gas_rate"],
         water_rate_bopd: ["water_rate_bopd", "water", "water_bopd", "qw", "water_rate"],
-        temperature_f: ["temperature_f", "temp_f", "temp", "temperature", "wellhead_temp_f"],
+        temperature_f: ["temperature_f", "temp_f", "temp", "temperature", "wellhead_temp_f", "wellhead_temp", "wellhead_temperature", "fwht"],
         choke_size: ["choke_size", "choke", "choke_64", "choke_size_64"],
-        orifice_plate_size: ["orifice_plate_size", "orifice"],
-        sepline_pressure: ["sepline_pressure", "sealine_pressure", "sealine"],
+        orifice_plate_size: ["orifice_plate_size", "orifice", "plate_size"],
+        sepline_pressure: ["sepline_pressure", "sealine_pressure", "sealine", "sealine_pressure_psia"],
         h2s_ppm: ["h2s_ppm", "h2s"],
         co2_percent: ["co2_percent", "co2"],
-        bsw_percent: ["bsw_percent", "bsw", "bs&w"],
+        bsw_percent: ["bsw_percent", "bsw", "bs_w", "bs_and_w", "bsandw"],
         gas_specific_gravity: ["gas_specific_gravity", "gas_sg", "sg"],
         gas_line_pipe_size: ["gas_line_pipe_size", "pipe_size"],
         api_gravity: ["api_gravity", "api"],
@@ -1849,54 +1880,117 @@
         beta_ratio: ["beta_ratio", "beta"],
         shrinkage_factor: ["shrinkage_factor", "shrinkage"]
       };
-
       const idx = {};
+      const used = {};
       Object.keys(keyMap).forEach((k) => {
-        idx[k] = headers.findIndex((h) => keyMap[k].includes(h));
+        let i = headers.findIndex((h) => keyMap[k].includes(h));
+        if (i < 0) i = nheaders.findIndex((h) => keyMap[k].includes(h));
+        idx[k] = i;
+        if (i >= 0) { used[i] = true; info.recognized.push(rawHeaders[i] + " \u2192 " + k); }
       });
-
+      rawHeaders.forEach((h, i) => { if (!used[i] && String(h).trim()) info.ignored.push(h); });
+      const meas = ["pressure_psia", "oil_rate_bopd", "gas_rate_mscfd", "water_rate_bopd", "temperature_f"];
+      if (!meas.some((k) => idx[k] >= 0)) {
+        info.error = "No known columns found in the header (" + rawHeaders.join(" | ") + "). Expected names like time, pressure, oil, gas, water, temp.";
+        return { rows: [], info };
+      }
+      info.noTime = idx.time_min < 0;
       const out = [];
+      const numCols = ["orifice_plate_size", "sepline_pressure", "h2s_ppm", "co2_percent", "bsw_percent", "gas_specific_gravity", "api_gravity", "api_temperature", "api_60f", "beta_ratio", "shrinkage_factor"];
       for (let i = 1; i < lines.length; i++) {
-        const c = lines[i].split(",").map((x) => x.trim());
-        const p = AppUtils.num(c[idx.pressure_psia], 0);
-        const tF = AppUtils.num(c[idx.temperature_f], 0);
-        const dateVal = idx.date >= 0 && c[idx.date] ? c[idx.date] : "";
-        const row = {
-          date_display: dateVal,
-          time_min: AppUtils.parseHM(c[idx.time_min], i - 1),
-          pressure_psia: p,
-          wellhead_pressure_psia: p,
-          oil_rate_bopd: AppUtils.num(c[idx.oil_rate_bopd], 0),
-          gas_rate_mscfd: AppUtils.num(c[idx.gas_rate_mscfd], 0),
-          water_rate_bopd: AppUtils.num(c[idx.water_rate_bopd], 0),
-          water_rate: AppUtils.num(c[idx.water_rate_bopd], 0),
-          temperature_f: tF,
-          wellhead_temp_f: tF,
-          choke_size: idx.choke_size >= 0 && c[idx.choke_size] !== "" && Number.isFinite(Number(c[idx.choke_size])) ? Math.max(1, Math.round(Number(c[idx.choke_size]))) : 24
-        };
-        ["orifice_plate_size", "sepline_pressure", "h2s_ppm", "co2_percent", "bsw_percent", "gas_specific_gravity", "api_gravity", "api_temperature", "api_60f", "beta_ratio", "shrinkage_factor"].forEach((k) => {
-          if (idx[k] >= 0 && c[idx[k]] !== "") { const v = Number(c[idx[k]]); if (Number.isFinite(v)) row[k] = v; }
+        info.total++;
+        const c = this._csvSplit(lines[i], best);
+        const get = (k) => (idx[k] >= 0 ? c[idx[k]] : undefined);
+        const v = {};
+        let good = 0;
+        meas.forEach((k) => {
+          const raw = get(k);
+          if (raw === undefined || raw === "") { v[k] = 0; return; }
+          const n = this._csvNum(raw);
+          if (Number.isFinite(n)) { v[k] = n; good++; } else { v[k] = 0; info.badCells++; }
         });
+        if (!good) { info.rejected.push({ line: i + 1, text: lines[i].slice(0, 60) }); continue; }
+        const tRaw = get("time_min");
+        let tm = i - 1;
+        if (tRaw !== undefined && tRaw !== "") { const tn = AppUtils.parseHM(tRaw, NaN); const tc = Number.isFinite(tn) ? tn : this._csvNum(tRaw); tm = Number.isFinite(tc) ? tc : i - 1; }
+        const row = {
+          date_display: idx.date >= 0 && c[idx.date] ? c[idx.date] : "",
+          time_min: tm,
+          pressure_psia: v.pressure_psia,
+          wellhead_pressure_psia: v.pressure_psia,
+          oil_rate_bopd: v.oil_rate_bopd,
+          gas_rate_mscfd: v.gas_rate_mscfd,
+          water_rate_bopd: v.water_rate_bopd,
+          water_rate: v.water_rate_bopd,
+          temperature_f: v.temperature_f,
+          wellhead_temp_f: v.temperature_f,
+          choke_size: (() => { const n = this._csvNum(get("choke_size")); return Number.isFinite(n) ? Math.max(1, Math.round(n)) : 24; })()
+        };
+        numCols.forEach((k) => { const n = this._csvNum(get(k)); if (Number.isFinite(n)) row[k] = n; });
         if (idx.gas_line_pipe_size >= 0 && c[idx.gas_line_pipe_size]) row.gas_line_pipe_size = c[idx.gas_line_pipe_size];
         out.push(row);
+        info.accepted++;
       }
-      return out;
+      return { rows: out, info };
+    }
+
+    parseCsv(text) {
+      return this.parseCsvDetailed(text).rows;
+    }
+
+    _csvDialog(info, rows, hasData, done) {
+      const old = document.getElementById("fnCsvPrev");
+      if (old) old.remove();
+      const ov = document.createElement("div");
+      ov.id = "fnCsvPrev";
+      ov.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:10px;";
+      const box = document.createElement("div");
+      box.style.cssText = "background:#1f2840;color:#d3def6;border:1px solid #445278;border-radius:6px;max-width:460px;width:100%;max-height:90vh;overflow:auto;padding:14px;font-size:13px;";
+      const esc = (s) => String(s).replace(/[&<>]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+      const dn = { ",": "comma", ";": "semicolon", "\t": "tab", "|": "pipe" }[info.delimiter] || info.delimiter;
+      let h = '<div style="font-weight:700;margin-bottom:6px;">Import CSV preview</div>';
+      h += "<div>Separator detected: " + dn + "<br>Rows found: " + info.total + " | accepted: <b>" + info.accepted + "</b> | skipped: <b>" + info.rejected.length + "</b></div>";
+      if (info.recognized.length) h += '<div style="margin-top:6px;">Columns used:<br>' + info.recognized.map(esc).join("<br>") + "</div>";
+      if (info.ignored.length) h += '<div style="margin-top:6px;color:#9fb3c8;">Ignored columns: ' + info.ignored.map(esc).join(", ") + "</div>";
+      if (info.noTime) h += '<div style="margin-top:6px;color:#ffcc66;">No time column found: rows are numbered 0,1,2... in file order.</div>';
+      if (info.badCells) h += '<div style="margin-top:6px;color:#ffcc66;">' + info.badCells + " cell(s) were not numbers and were set to 0.</div>";
+      if (info.rejected.length) h += '<div style="margin-top:6px;color:#ff9b9b;">Skipped rows (no numeric values): ' + info.rejected.slice(0, 5).map((r) => "line " + r.line + ' "' + esc(r.text) + '"').join("; ") + (info.rejected.length > 5 ? " ..." : "") + "</div>";
+      if (info.error) h += '<div style="margin-top:8px;color:#ff9b9b;">' + esc(info.error) + "</div>";
+      h += '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"></div>';
+      box.innerHTML = h;
+      const bar = box.lastChild;
+      const mk = (txt, mode) => { const b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.style.cssText = "padding:7px 12px;background:#2d3754;color:#fff;border:1px solid #445278;border-radius:4px;cursor:pointer;"; b.addEventListener("click", () => { ov.remove(); done(mode); }); bar.appendChild(b); };
+      if (rows.length) {
+        if (hasData) { mk("Add to existing data", "append"); mk("Replace existing data", "replace"); } else mk("Import " + rows.length + " rows", "append");
+      }
+      mk("Cancel", null);
+      ov.appendChild(box);
+      document.body.appendChild(ov);
     }
 
     importCsv(evt) {
       const file = evt.target.files && evt.target.files[0];
       if (!file) return;
+      const input = evt.target;
       const reader = new FileReader();
       reader.onload = () => {
         this.safe(() => {
-          const rows = this.parseCsv(String(reader.result || ""));
+          const res = this.parseCsvDetailed(String(reader.result || ""));
+          input.value = "";
           const well = this.projectManager.getActiveWell();
-          this._undoPush();
-          Array.prototype.push.apply(well.timeSeries, rows);
-          well.timeSeries.sort((a, b) => a.time_min - b.time_min);
-          this.recomputeAll("Ready");
-          this.renderAll();
-          this.log(`Imported CSV rows: ${rows.length}`);
+          const hasData = !!(well.timeSeries && well.timeSeries.length);
+          this._csvDialog(res.info, res.rows, hasData, (mode) => {
+            this.safe(() => {
+              if (!mode) { this.log("CSV import cancelled."); return; }
+              this._undoPush();
+              if (mode === "replace") well.timeSeries.length = 0;
+              Array.prototype.push.apply(well.timeSeries, res.rows);
+              well.timeSeries.sort((a, b) => a.time_min - b.time_min);
+              this.recomputeAll("Ready");
+              this.renderAll();
+              this.log(`Imported CSV rows: ${res.rows.length} (${mode === "replace" ? "replaced existing" : "added"}), skipped: ${res.info.rejected.length}.`);
+            });
+          });
         });
       };
       reader.readAsText(file);

@@ -491,7 +491,7 @@
           this.renderCharts();
         }
       }), "wellOrifice");
-      this._rhKeys = ["company", "field", "country", "wellNo", "tower", "date", "flowPeriod", "orificeType", "orificeSize", "recorderType", "gasSG", "shrinkage", "api", "bsw", "sepSize", "ptb"];
+      this._rhKeys = ["company", "field", "country", "wellNo", "tower", "date", "flowPeriod", "orificeType", "orificeSize", "recorderType", "gasSG", "shrinkage", "api", "bsw", "sepSize", "ptb"].concat(["mps", "flangeTaps", "diffRange", "calibBy", "calibDate", "om2", "om1", "wm2", "shVol", "shTime", "shTemp", "shRec", "shPct", "liqCap", "gasCap", "liqMeter", "gFn", "gFpb", "gFtb", "gFgr", "gFtf", "gFpv", "gY", "gFcFb", "gFslFr", "gC"]);
       this._rhKeys.forEach((k) => {
         const el = document.getElementById("rh_" + k);
         if (!el) return;
@@ -1498,14 +1498,47 @@
           shrinkage: hv("shrinkage", last ? num(last.shrinkage_factor, 3) : ""), api: hv("api", last ? num(last.api_gravity, 2) : ""),
           apiCorr: last ? num(last.api_60f, 2) : "", bsw: hv("bsw", last ? num((last.water_cut || 0) * 100, 2) : ""), sepSize: hv("sepSize", ""),
           whpRange: blank(range(whpVals, "psia")), sepRange: blank(range(sepVals, "psia")),
-          ptb: (coOk || h2Ok) ? "" : hv("ptb", ""), co2: coOk ? coOk[1] + " %" : "", h2s: h2Ok ? h2Ok[1] + " ppm" : ""
+          ...this._calH(ph), ptb: (coOk || h2Ok) ? "" : hv("ptb", ""), co2: coOk ? coOk[1] + " %" : "", h2s: h2Ok ? h2Ok[1] + " ppm" : ""
         },
         mainHead: mainHead, mainRows: mainRows,
         oilHead: ["Date", "Time", "Choke Size", "Sep Press (PSIG)", "Sep Temp (F)", "Oil 1\" meter volume (bbl)", "Oil 2\" meter volume (bbl)", "Oil interval (bbl)", "VCF", "Shrinkage", "API @60", "BS&W (%)", "Oil Rate @60F (BBL/d)", "Water Rate (bbl/d)"],
         oilRows: data.map((r) => [r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0), num(r.separator_pressure, 0), num(r.separator_temperature, 0), NA, NA, num(r.combined_oil_rate_interval, 2), NA, num(r.shrinkage_factor, 3), num(r.api_60f, 2), num((r.water_cut || 0) * 100, 2), num(r.oil_rate_60f, 2), num(r.water_rate, 2)]),
         gasHead: ["Date", "Time", "Choke Size", "Sep Press", "Diff Press", "Fn", "Fpb", "Ftb", "Fgr", "Ftf", "Fpv", "Y", "Fc/Fb", "Fsl/Fr", "C", "Gas rate @60F (MMscfd)", "Total Gas rate (MMscfd)"],
-        gasRows: data.map((r) => [r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0), num(r.separator_pressure, 0), num(r.differential_pressure_dp, 1), NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, num((r.gas_rate_60f || 0) / 1000, 3), num((r.total_gas_rate || 0) / 1000, 3)])
+        gasRows: data.map((r) => [r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0), num(r.separator_pressure, 0), num(r.differential_pressure_dp, 1), ...this._gasConst(ph, r), num((r.gas_rate_60f || 0) / 1000, 3), num((r.total_gas_rate || 0) / 1000, 3)])
       };
+    }
+
+    _calH(ph) {
+      const g = (k) => (ph[k] != null ? String(ph[k]).trim() : "");
+      const o = {};
+      ["mps", "flangeTaps", "diffRange", "calibBy", "calibDate", "om2", "om1", "wm2", "shVol", "shTime", "shTemp", "shRec", "shPct", "liqCap", "gasCap", "liqMeter"].forEach((k) => { o[k] = g(k); });
+      ["om2", "om1", "wm2"].forEach((k) => { if (!o[k]) o[k] = "1.000"; });
+      o.calNote = "Typical placeholders when left empty (verify): meter factors 1.000; gas factors Fpb/Ftb 1 (14.73 psia, 60F base), Fgr=1/sqrt(G) (G 0.65 if empty), Ftf from separator temp, Fn=338.196*d^2 (AGA-3), Fpv 1.000, Y 0.998, Fc 0.60, Fsl 0. C and shrinkage test values are not defaulted.";
+      const vol = Number(o.shVol), rec = Number(o.shRec);
+      if (!o.shPct && o.shVol && o.shRec && Number.isFinite(vol) && Number.isFinite(rec) && vol > 0) o.shPct = (Math.round(rec / vol * 10000) / 100) + " %";
+      return o;
+    }
+
+    _gasConst(ph, r) {
+      // Typical placeholders (AGA-3 conventions) used only when the field is left empty; editable in Calibration Constants.
+      const g = (k) => (ph[k] != null ? String(ph[k]).trim() : "");
+      const sg = Number(g("gasSG")) > 0 ? Number(g("gasSG")) : 0.65;
+      const d = Number(r && r.orifice_plate_size);
+      const tf = Number(r && r.separator_temperature);
+      const def = {
+        gFn: Number.isFinite(d) && d > 0 ? (Math.round(338.196 * d * d * 10) / 10) : "",
+        gFpb: "1.0000", gFtb: "1.0000",
+        gFgr: (Math.round(Math.sqrt(1 / sg) * 10000) / 10000).toFixed(4),
+        gFtf: Number.isFinite(tf) ? Math.sqrt(519.67 / (tf + 459.67)).toFixed(4) : "",
+        gFpv: "1.0000", gY: "0.9980", gFcFb: "0.6000", gFslFr: "0.0000", gC: ""
+      };
+      const out = [];
+      ["gFn", "gFpb", "gFtb", "gFgr", "gFtf", "gFpv", "gY", "gFcFb", "gFslFr", "gC"].forEach((k) => {
+        const s = g(k) !== "" ? g(k) : def[k];
+        const n = Number(s);
+        out.push(s === "" ? "N/A" : (g(k) === "" && Number.isFinite(n) ? n : s));
+      });
+      return out;
     }
 
     _panelsPng(panels, panelH) {

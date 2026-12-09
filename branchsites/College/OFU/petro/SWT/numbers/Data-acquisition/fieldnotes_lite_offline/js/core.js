@@ -1924,7 +1924,7 @@
       const last = series.length ? series[series.length - 1].time_min : 0;
       series.forEach((pt) => { pt.date_display = AppUtils.dateDaysBack(Math.floor(Math.max(0, last - pt.time_min) / 1440)); });
       well.timeSeries = series;
-      Object.assign(cfg, { testType: "auto", knownPr: null, h: 20, mu: 0.8, bo: 1.2, rw: 0.35, phi: 0.15, ct: 0.00001, smoothing: 3 });
+      Object.assign(cfg, { testType: "auto", knownPr: null, h: 20, mu: 0.8, bo: 1.2, rw: 0.35, phi: 0.15, ct: 0.00001, smoothing: 3, sampleIntervalSec: 60 }); // demo data is 1 reading/min, so Start continues at 1 min, not 5 s
       this.configEngine.applyToUi(cfg, this.ui);
       this.recomputeAll("Ready");
       this.renderAll();
@@ -1946,7 +1946,7 @@
       series.forEach((pt, i) => { pt.date_display = AppUtils.dateDaysBack(Math.floor((series.length - 1 - i) * 1 / 1440)); });
       well.timeSeries = series;
       // Demo reservoir inputs (so kh / k / skin show) and a fresh analysis mode
-      Object.assign(cfg, { testType: "auto", knownPr: null, h: 20, mu: 0.8, bo: 1.2, rw: 0.35, phi: 0.15, ct: 0.00001, smoothing: 1 });
+      Object.assign(cfg, { testType: "auto", knownPr: null, h: 20, mu: 0.8, bo: 1.2, rw: 0.35, phi: 0.15, ct: 0.00001, smoothing: 1, sampleIntervalSec: 60 }); // demo data is 1 reading/min, so Start continues at 1 min, not 5 s
       this.configEngine.applyToUi(cfg, this.ui);
       this.recomputeAll("Ready");
       this.renderAll();

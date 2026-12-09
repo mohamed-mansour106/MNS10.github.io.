@@ -1,4 +1,4 @@
-/* FieldNotes guided tour: 6 short steps over the existing screen. Adds a "Tour" button to the toolbar.
+/* FieldNotes guided tour: 5 short steps over the existing screen. Adds a "Tour" button to the toolbar.
    Only reads and highlights the page. It loads the Demo (by pressing the existing Demo button) when the grid is empty. */
 (function () {
   "use strict";
@@ -6,9 +6,8 @@
     { sel: "#btnDemo", tab: "fieldTab", title: "1. Load a demo test", text: "Demo loads a 2-hour synthetic well test: four flow rates and a shut-in buildup, one reading per minute. It is illustrative data, not a real well." },
     { sel: "#gridContainer", tab: "fieldTab", title: "2. Your readings", text: "Every reading is one row: time, choke, pressure, rates and more. Swipe sideways for more columns." },
     { sel: '.tab[data-tab="plotTab"]', tab: "plotTab", title: "3. Plots", text: "Pressure and rates against time. The four flow steps and the buildup show up clearly here." },
-    { sel: "#btnSolve", tab: "plotTab", title: "4. Solve", text: "Solve analyses the test data and gives the reservoir results it can calculate from it, such as permeability and skin." },
-    { sel: '.tab[data-tab="summaryTab"]', tab: "summaryTab", title: "5. Production Summary", text: "A report-style view of the test with oil and gas calculation tabs. Excel export is available from here and the menus." },
-    { sel: "#btnExportCsv", tab: "fieldTab", title: "6. Take your data with you", text: "Export the readings as CSV, or export a chart as an image. Everything runs in your browser and nothing is uploaded." }
+    { sel: '.tab[data-tab="summaryTab"]', tab: "summaryTab", title: "4. Production Summary", text: "Test analysis in one place: the buildup gives kh, permeability and skin, and the flow steps give PI and Vogel AOF. Indicative values, from wellhead pressure." },
+    { sel: "#btnExportCsv", tab: "fieldTab", title: "5. Take your data with you", text: "Export the readings as CSV, or the report as Excel or PDF. Use Replay to watch the test play back. Everything runs in your browser and nothing is uploaded." }
   ];
   var i = 0, box, card, hl, running = false;
 
@@ -71,7 +70,7 @@
     if ($("#btnTour")) return;
     var bar = $(".toolbar"), demo = $("#btnDemo");
     if (!bar) return;
-    var b = document.createElement("button"); b.id = "btnTour"; b.type = "button"; b.textContent = "Tour"; b.title = "Guided tour in 6 steps";
+    var b = document.createElement("button"); b.id = "btnTour"; b.type = "button"; b.textContent = "Tour"; b.title = "Guided tour in 5 steps";
     b.addEventListener("click", start);
     if (demo && demo.parentNode === bar) demo.insertAdjacentElement("afterend", b); else bar.appendChild(b);
   }

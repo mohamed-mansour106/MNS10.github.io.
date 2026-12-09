@@ -551,3 +551,20 @@ canvas {
 .fs-config { padding: 8px 10px 10px; border-bottom: 1px solid #2a3a55; margin-bottom: 6px; }
 .fs-config .config-form label { font-size: 11px; }
 .fs-config .row-check { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+
+/* Slim, dark, subtle scrollbars (grid, tabs, toolbar). Swiping still works. */
+html, * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+@supports selector(::-webkit-scrollbar) {
+  html, *, .toolbar, .menubar, .tabs, .chart-tabs, .grid-wrap, .tab-panel { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+  *::-webkit-scrollbar, html::-webkit-scrollbar { width: 4px; height: 4px; background: transparent; }
+  *::-webkit-scrollbar-track, html::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb, html::-webkit-scrollbar-thumb { background: transparent; border-radius: 4px; transition: background .4s ease; }
+  *::-webkit-scrollbar-button, html::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  *::-webkit-scrollbar-corner, html::-webkit-scrollbar-corner { background: transparent; }
+}
+/* Auto-hide: thumb appears only while scrolling (class set by js/scrollhide.js) */
+.sb-on { scrollbar-color: rgba(120,140,175,.55) transparent !important; }
+@supports selector(::-webkit-scrollbar) {
+  .sb-on { scrollbar-color: auto !important; }
+  .sb-on::-webkit-scrollbar-thumb { background: rgba(120,140,175,.55) !important; }
+}

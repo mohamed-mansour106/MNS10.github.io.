@@ -1902,3 +1902,15 @@ mark {
     height: 100%;
     
 }
+
+/* Mobile: keep the long hero name inside the screen (no clipping on narrow phones) */
+@media (max-width: 520px) {
+  .hero-copy h1 span {
+    font-size: clamp(32px, 10.5vw, 52px) !important;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .hero-copy h1 span[dir="rtl"] {
+    font-size: clamp(28px, 9vw, 44px) !important;
+  }
+}

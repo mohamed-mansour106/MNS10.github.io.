@@ -1923,7 +1923,7 @@
       const well = this.projectManager.getActiveWell();
       Object.assign(cfg, { gasSG: 0.7, gasLineId: 6.065, orificeCd: 0.6, gasZ: 1, gasK: 1.3, oilRateBasis: "stocktank" });
       const series = this.dataEngine.buildDemoSeries(cfg);
-      series.forEach((pt, i) => { pt.date_display = AppUtils.dateDaysBack(Math.floor((series.length - 1 - i) * 5 / 1440)); });
+      series.forEach((pt, i) => { pt.date_display = AppUtils.dateDaysBack(Math.floor((series.length - 1 - i) * 1 / 1440)); });
       well.timeSeries = series;
       // Demo reservoir inputs (so kh / k / skin show) and a fresh analysis mode
       Object.assign(cfg, { testType: "auto", knownPr: null, h: 20, mu: 0.8, bo: 1.2, rw: 0.35, phi: 0.15, ct: 0.00001, smoothing: 1 });

@@ -66,7 +66,7 @@
       const noise = (amp) => (rnd() * 2 - 1) * amp;
       const Pr = 3600, PI = 2, B = 1.2, MU = 0.8, KH = 1000;
       const steps = [{ q: 800, ck: 24, gor: 800 }, { q: 1200, ck: 32, gor: 830 }, { q: 1600, ck: 40, gor: 870 }, { q: 2000, ck: 48, gor: 920 }]; // GOR (scf/stb) rises a little with drawdown
-      const STEP_PTS = 36, SHUT_PTS = 48, DT = 5; // minutes
+      const STEP_PTS = 14, SHUT_PTS = 35, DT = 1; // minutes: 4 x 14 min flow + 35 min buildup = 90 min (1.5 h), 1 reading per minute
       const dp2 = (pw) => Pr * Pr - pw * pw;
       const rows = [];
       let t = 0; let prevP = Pr; let cumGas = 0; let np = 0; let lastQ = 0;
@@ -121,19 +121,19 @@
 
     // Extra illustrative scenarios (synthetic, seeded, not real wells): decline, gas, water, faults.
     scenarioList() {
-      return [["decline", "Oil well, 60-day decline"], ["gas", "Gas-condensate (high GOR)"], ["water", "High water-cut well"], ["faults", "Data with deliberate faults"]];
+      return [["decline", "Oil well, decline (1.5 h demo)"], ["gas", "Gas-condensate (high GOR)"], ["water", "High water-cut well"], ["faults", "Data with deliberate faults"]];
     }
 
     buildScenarioSeries(name, config) {
       let seed = 777 + name.length * 131;
       const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
       const noise = (a) => (rnd() * 2 - 1) * a;
-      const P = { decline: { n: 240, dt: 360 }, gas: { n: 150, dt: 120 }, water: { n: 240, dt: 180 }, faults: { n: 120, dt: 60 } }[name];
+      const P = { decline: { n: 91, dt: 1, days: 60 }, gas: { n: 91, dt: 1, days: 12.4 }, water: { n: 91, dt: 1, days: 30 }, faults: { n: 80, dt: 1, days: 0 } }[name];
       if (!P) return [];
       const demoCfg = Object.assign({ gasSG: 0.7, gasLineId: 6.065 }, config);
       const rows = []; let cumGas = 0;
       for (let i = 0; i < P.n; i++) {
-        const tMin = i * P.dt, d = tMin / 1440, f = i / (P.n - 1);
+        const tMin = i * P.dt, f = i / (P.n - 1), d = f * P.days; // demo spans 1.5 h of readings; the decline shape is kept by mapping the span onto P.days
         let q, gor, wc, whp, temp, ck;
         if (name === "decline") { const b = 0.4, di = 0.02; q = 1500 / Math.pow(1 + b * di * d, 1 / b); gor = 700 + 200 * f; wc = 0.03 + 0.09 * f; whp = 2800 - 500 * f; temp = 170; ck = 32; }
         else if (name === "gas") { q = 640 * Math.exp(-0.012 * d); gor = 8000 + 300 * f; wc = 0.005; whp = 4200 - 300 * f; temp = 190; ck = 24; }
@@ -142,13 +142,13 @@
         q *= 1 + noise(0.01); whp *= 1 + noise(0.002); temp += noise(0.5);
         let gas = q * gor / 1000; const water = q * wc / (1 - wc);
         if (name === "faults") {
-          if (i >= 10 && i < 50) gas = 600; // stuck gas sensor
-          if (i === 30) whp *= 3;            // pressure spike
-          if (i === 55) q = -20;             // negative oil rate
-          if (i === 80) gas = NaN;           // missing gas reading
+          if (i >= 8 && i < 30) gas = 600; // stuck gas sensor
+          if (i === 20) whp *= 3;            // pressure spike
+          if (i === 38) q = -20;             // negative oil rate
+          if (i === 55) gas = NaN;           // missing gas reading
         }
         let tm = tMin;
-        if (name === "faults") { if (i === 70) tm = (i - 1) * P.dt; if (i > 90) tm += 12 * 60; } // duplicate time, then a 12 h gap
+        if (name === "faults") { if (i === 48) tm = (i - 1) * P.dt; if (i > 62) tm += 10; } // duplicate time, then a 10 min gap
         const seplineP = 260 + 0.01 * (3600 - whp);
         const dpv = Number.isFinite(gas) ? (this.orificeDpFromRate({ gas_rate_mscfd: gas, orifice_plate_size: 2.5, sepline_pressure: seplineP, separator_temperature: 105, wellhead_temp_f: temp }, demoCfg) || 0) : 0;
         if (Number.isFinite(gas)) cumGas += gas * P.dt / 1440;

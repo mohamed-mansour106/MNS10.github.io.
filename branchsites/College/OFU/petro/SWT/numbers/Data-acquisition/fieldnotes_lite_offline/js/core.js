@@ -123,8 +123,8 @@
           " .menubar button { flex: 0 0 auto; white-space: nowrap; }" +
           " #app-debug-panel { opacity: 0.7; font-size: 10px !important; padding: 2px 6px !important; }" +
           " .menubar button { padding: 5px 9px; font-size: 13px; }" +
-          " .tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; }" +
-          " .tab { flex: 1 1 auto; padding: 6px 8px; font-size: 12px; text-align: center; }" +
+          " .tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }" +
+          " .tab { flex: 0 0 auto; white-space: nowrap; padding: 6px 10px; font-size: 12px; text-align: center; }" +
           " .title-actions { display: none; }" +
           " .app-title { text-overflow: clip; white-space: normal; font-size: 14px; }" +
           " .center-area { min-height: 0; }" +
@@ -1400,6 +1400,7 @@
       const well = this.projectManager.getActiveWell();
       const allRows = rows || [];
       const data = (this._modelOnly || allRows.length <= 200) ? allRows : allRows.slice(-200);
+      const tdata = this._modelOnly ? this._bucketRows(allRows, this._xlBucketMin || 15) : data;
       const NA = "N/A";
       const num = (v, d) => (v == null || !Number.isFinite(v)) ? "" : String(AppUtils.round(v, d == null ? 2 : d));
       const last = data.length ? data[data.length - 1] : null;
@@ -1443,7 +1444,7 @@
         hc.appendChild(table);
       }
 
-      const mainRows = data.map((r) => [
+      const mainRows = tdata.map((r) => [
         r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
         num(r.wellhead_pressure_psia, 1), num(r.wellhead_temp_f, 0),
         num(r.sepline_pressure, 1), num(r.separator_pressure, 0), num(r.separator_temperature, 0),
@@ -1461,7 +1462,7 @@
       ];
       this._xlTable(byIdLocal("reportMainTable"), mainHead, mainRows);
 
-      const oilRows = data.map((r) => [
+      const oilRows = tdata.map((r) => [
         r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
         num(r.separator_pressure, 0), num(r.separator_temperature, 0),
         NA, NA, num(r.combined_oil_rate_interval, 2),
@@ -1474,7 +1475,7 @@
         "Oil Rate BBL/d", "Oil @60F", "VCF", "Shrinkage", "API @60", "BS&W %", "Water Rate bbl/d"
       ], oilRows);
 
-      const gasRows = data.map((r) => [
+      const gasRows = tdata.map((r) => [
         r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
         num(r.separator_pressure, 0), num(r.differential_pressure_dp, 1), num(r.orifice_plate_size, 3),
         NA, NA, NA, NA, NA, NA, NA, NA, NA, NA,
@@ -1502,10 +1503,33 @@
         },
         mainHead: mainHead, mainRows: mainRows,
         oilHead: ["Date", "Time", "Choke Size", "Sep Press (PSIG)", "Sep Temp (F)", "Oil 1\" meter volume (bbl)", "Oil 2\" meter volume (bbl)", "Oil interval (bbl)", "VCF", "Shrinkage", "API @60", "BS&W (%)", "Oil Rate @60F (BBL/d)", "Water Rate (bbl/d)"],
-        oilRows: data.map((r) => [r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0), num(r.separator_pressure, 0), num(r.separator_temperature, 0), NA, NA, num(r.combined_oil_rate_interval, 2), NA, num(r.shrinkage_factor, 3), num(r.api_60f, 2), num((r.water_cut || 0) * 100, 2), num(r.oil_rate_60f, 2), num(r.water_rate, 2)]),
+        oilRows: tdata.map((r) => [r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0), num(r.separator_pressure, 0), num(r.separator_temperature, 0), NA, NA, num(r.combined_oil_rate_interval, 2), NA, num(r.shrinkage_factor, 3), num(r.api_60f, 2), num((r.water_cut || 0) * 100, 2), num(r.oil_rate_60f, 2), num(r.water_rate, 2)]),
         gasHead: ["Date", "Time", "Choke Size", "Sep Press", "Diff Press", "Fn", "Fpb", "Ftb", "Fgr", "Ftf", "Fpv", "Y", "Fc/Fb", "Fsl/Fr", "C", "Gas rate @60F (MMscfd)", "Total Gas rate (MMscfd)"],
-        gasRows: data.map((r) => [r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0), num(r.separator_pressure, 0), num(r.differential_pressure_dp, 1), ...this._gasConst(ph, r), num((r.gas_rate_60f || 0) / 1000, 3), num((r.total_gas_rate || 0) / 1000, 3)])
+        gasRows: tdata.map((r) => [r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0), num(r.separator_pressure, 0), num(r.differential_pressure_dp, 1), ...this._gasConst(ph, r), num((r.gas_rate_60f || 0) / 1000, 3), num((r.total_gas_rate || 0) / 1000, 3)])
       };
+    }
+
+    _bucketRows(rows, minutes) {
+      // Average every numeric column over fixed time buckets (default 15 min). Cumulative columns keep the last value of the bucket.
+      const out = [], map = new Map();
+      (rows || []).forEach((r) => {
+        const t = Number(r.time_min);
+        if (!Number.isFinite(t)) return;
+        const k = Math.floor(t / minutes + 1e-9);
+        let b = map.get(k);
+        if (!b) { b = { k: k, first: r, n: {}, s: {}, last: r }; map.set(k, b); out.push(b); }
+        b.last = r;
+        Object.keys(r).forEach((f) => {
+          const v = r[f];
+          if (typeof v === "number" && Number.isFinite(v)) { b.s[f] = (b.s[f] || 0) + v; b.n[f] = (b.n[f] || 0) + 1; }
+        });
+      });
+      return out.map((b) => {
+        const o = Object.assign({}, b.first);
+        Object.keys(b.s).forEach((f) => { o[f] = /cumulative/i.test(f) ? b.last[f] : b.s[f] / b.n[f]; });
+        o.time_min = b.k * minutes;
+        return o;
+      });
     }
 
     _calH(ph) {

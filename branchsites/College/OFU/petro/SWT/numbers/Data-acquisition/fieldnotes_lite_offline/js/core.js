@@ -571,7 +571,7 @@
       const tab = (id) => () => this.switchTab(id);
       const chart = (c) => () => { this.switchTab("plotTab"); const el = document.querySelector('#chartTabs [data-chart="' + c + '"]'); if (el) el.click(); };
       const menus = {
-        file: [["New project", click("btnNew")], ["Open project", click("btnOpen")], ["Save project", click("btnSave")], ["Import CSV", click("btnImportCsv")], ["Export CSV", click("btnExportCsv")], ["Export chart", click("btnExportChart")], ["Project settings", tab("projectTab")]],
+        file: [["New project", click("btnNew")], ["Open project", click("btnOpen")], ["Save project", click("btnSave")], ["Import CSV", click("btnImportCsv")], ["Export CSV", click("btnExportCsv")], ["Export Excel report", click("btnExportXlsx")], ["Export chart", click("btnExportChart")], ["Project settings", tab("projectTab")]],
         data: [["Field measurement", tab("fieldTab")], ["Load demo data", click("btnDemo")], ["Import CSV", click("btnImportCsv")], ["Export CSV", click("btnExportCsv")], ["Undo", click("btnUndo")], ["Redo", click("btnRedo")]],
         measurement: [["\u25B6 Start acquisition", () => this.startAcquisition()], ["\u23F8 Stop acquisition", () => this.stopAcquisition()], ["\u270F Manual entry", () => this.manualInput()], ["\u2699 Simulation setup", () => this.openSimulationWizard()]],
         analysis: [["Production summary", tab("summaryTab")], ["Rate transient analysis", tab("rtaTab")], ["Decline curve", tab("declineTab")]],
@@ -579,7 +579,7 @@
         grid: [["Field measurement grid", tab("fieldTab")], ["Field settings (columns)", () => { this.switchTab("fieldTab"); click("btnToggleColumns")(); }]],
         solver: [["Solve", click("btnSolve")], ["Forecast", click("btnForecast")], ["Decline curve", tab("declineTab")]],
         ai: [["AI forecast", tab("aiTab")]],
-        report: [["PDF report", click("btnPdfReport")], ["Production summary", tab("summaryTab")]],
+        report: [["Export Excel report", click("btnExportXlsx")], ["PDF report", click("btnPdfReport")], ["Production summary", tab("summaryTab")]],
         help: [["Activity log", () => { this.switchTab("logTab"); this.log("Help: Use Start or Demo, then Solve/Forecast."); }]]
       };
       this._openMenu(name, btn, menus[name] || []);
@@ -853,6 +853,7 @@
       const demo = document.getElementById("btnDemo");
       if (demo && !document.getElementById("btnUndo")) {
         const mk = (id, txt, fn) => { const b = document.createElement("button"); b.id = id; b.textContent = txt; b.disabled = true; b.addEventListener("click", () => this.safe(fn)); demo.parentNode.insertBefore(b, demo.nextSibling); return b; };
+        { const b = document.createElement("button"); b.id = "btnExportXlsx"; b.textContent = "Export Excel"; b.addEventListener("click", () => this.safe(() => this.exportExcel())); demo.parentNode.insertBefore(b, demo.nextSibling); }
         { const b = document.createElement("button"); b.id = "btnPdfReport"; b.textContent = "PDF Report"; b.addEventListener("click", () => this.safe(() => this.openReport())); demo.parentNode.insertBefore(b, demo.nextSibling); }
         mk("btnRedo", "Redo", () => this.redo());
         mk("btnUndo", "Undo", () => this.undo());
@@ -1395,9 +1396,10 @@
     }
 
     _renderReportTables(rows) {
-      const byIdLocal = (id) => document.getElementById(id);
+      const byIdLocal = (id) => (this._modelOnly ? null : document.getElementById(id));
       const well = this.projectManager.getActiveWell();
-      const data = (rows || []).slice(-200);
+      const allRows = rows || [];
+      const data = (this._modelOnly || allRows.length <= 200) ? allRows : allRows.slice(-200);
       const NA = "N/A";
       const num = (v, d) => (v == null || !Number.isFinite(v)) ? "" : String(AppUtils.round(v, d == null ? 2 : d));
       const last = data.length ? data[data.length - 1] : null;
@@ -1451,12 +1453,13 @@
         num(r.gor1 * 1000, 0), num(r.gor2 * 1000, 0), num(r.total_gor * 1000, 0), num(r.ogr, 3),
         num(r.api_gravity, 2), num(r.api_60f, 2), num(r.shrinkage_factor, 3), NA, NA
       ]);
-      this._xlTable(byIdLocal("reportMainTable"), [
+      const mainHead = [
         "Date", "Time", "Choke", "WHP psia", "WHT F", "SL Press", "Sep Press", "Sep Temp",
         "D.P.", "Plate Size", "Gas Rate MMscfd", "Gas @60F MMscfd", "Total Gas MMscf",
         "Oil Rate bbl/d", "Oil @60F", "Water Rate bbl/d", "BS&W %",
         "GOR1 scf/stb", "GOR2 scf/stb", "Total GOR scf/stb", "OGR stb/Mscf", "API", "API @60F", "Shrinkage", "VCF", "Meter Factors"
-      ], mainRows);
+      ];
+      this._xlTable(byIdLocal("reportMainTable"), mainHead, mainRows);
 
       const oilRows = data.map((r) => [
         r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0),
@@ -1482,6 +1485,92 @@
         "Fn", "Fpb", "Ftb", "Fqr", "Ftf", "Fpv", "Y", "FcFb", "FslFr", "C",
         "Gas rate @60F MMscfd", "Total Gas MMscf"
       ], gasRows);
+
+      // Model for the Excel export (layout follows the user's well test workbook).
+      const coOk = /CO2\s*([\d.]+)\s*%/i.exec(hv("ptb", "")), h2Ok = /H2S\s*([\d.]+)\s*ppm/i.exec(hv("ptb", ""));
+      const blank = (v) => (v === NA ? "" : v);
+      this._rm = {
+        H: {
+          company: blank(hv("company", "")), field: blank(hv("field", "")), country: blank(hv("country", "")),
+          date: blank(hv("date", last && last.date_display ? last.date_display : "")), wellNo: hv("wellNo", well ? well.name : ""), tower: hv("tower", ""),
+          flowPeriod: hv("flowPeriod", last ? AppUtils.fmtHM(last.time_min || 0) : ""), orificeType: hv("orificeType", ""),
+          orificeSize: hv("orificeSize", last ? num(last.orifice_plate_size, 3) : ""), recorderType: hv("recorderType", ""), gasSG: hv("gasSG", ""),
+          shrinkage: hv("shrinkage", last ? num(last.shrinkage_factor, 3) : ""), api: hv("api", last ? num(last.api_gravity, 2) : ""),
+          apiCorr: last ? num(last.api_60f, 2) : "", bsw: hv("bsw", last ? num((last.water_cut || 0) * 100, 2) : ""), sepSize: hv("sepSize", ""),
+          whpRange: blank(range(whpVals, "psia")), sepRange: blank(range(sepVals, "psia")),
+          ptb: (coOk || h2Ok) ? "" : hv("ptb", ""), co2: coOk ? coOk[1] + " %" : "", h2s: h2Ok ? h2Ok[1] + " ppm" : ""
+        },
+        mainHead: mainHead, mainRows: mainRows,
+        oilHead: ["Date", "Time", "Choke Size", "Sep Press (PSIG)", "Sep Temp (F)", "Oil 1\" meter volume (bbl)", "Oil 2\" meter volume (bbl)", "Oil interval (bbl)", "VCF", "Shrinkage", "API @60", "BS&W (%)", "Oil Rate @60F (BBL/d)", "Water Rate (bbl/d)"],
+        oilRows: data.map((r) => [r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0), num(r.separator_pressure, 0), num(r.separator_temperature, 0), NA, NA, num(r.combined_oil_rate_interval, 2), NA, num(r.shrinkage_factor, 3), num(r.api_60f, 2), num((r.water_cut || 0) * 100, 2), num(r.oil_rate_60f, 2), num(r.water_rate, 2)]),
+        gasHead: ["Date", "Time", "Choke Size", "Sep Press", "Diff Press", "Fn", "Fpb", "Ftb", "Fgr", "Ftf", "Fpv", "Y", "Fc/Fb", "Fsl/Fr", "C", "Gas rate @60F (MMscfd)", "Total Gas rate (MMscfd)"],
+        gasRows: data.map((r) => [r.date_display || NA, AppUtils.fmtHM(r.time_min || 0), num(r.choke_size, 0), num(r.separator_pressure, 0), num(r.differential_pressure_dp, 1), NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, num((r.gas_rate_60f || 0) / 1000, 3), num((r.total_gas_rate || 0) / 1000, 3)])
+      };
+    }
+
+    _panelsPng(panels, panelH) {
+      const dpr = window.devicePixelRatio || 1;
+      const W = 1200;
+      const out = document.createElement("canvas");
+      out.width = Math.round(W * dpr); out.height = Math.round(panelH * panels.length * dpr);
+      const octx = out.getContext("2d");
+      octx.fillStyle = "#0f1424"; octx.fillRect(0, 0, out.width, out.height);
+      panels.forEach((p, i) => {
+        const cv = document.createElement("canvas");
+        cv.width = W; cv.height = panelH;
+        this.chartEngine.attach(cv);
+        try { this.chartEngine.render(cv, p.payload, p.opts); } finally { this.chartEngine.states.delete(cv); }
+        octx.drawImage(cv, 0, i * panelH * dpr, out.width, panelH * dpr);
+      });
+      const url = out.toDataURL("image/png");
+      const bin = atob(url.slice(url.indexOf(",") + 1));
+      const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      return { png: u8, w: W, h: panelH * panels.length };
+    }
+
+    _xlChartSets(rows) {
+      const cfg = this.projectManager.project.config;
+      const hm = (!cfg.timeUnit || cfg.timeUnit === "min") ? "hm" : null;
+      const opts = { logScale: false, xFormat: hm };
+      const col = (k, d) => { try { return this._fs(k).color || d; } catch (e) { return d; } };
+      const ser = (name, axis, color, fn) => ({ name: name, axis: axis, color: color, points: rows.map((r) => ({ x: r.time_display, y: fn(r) })).filter((p) => Number.isFinite(p.y)) });
+      const wn = (this.projectManager.getActiveWell() || {}).name || "";
+      const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : NaN);
+      return [
+        { name: "chart1-pressure-rate", title: "Pressure and Rate vs Time - " + wn, h: 520, panels: [{ opts: opts, payload: { title: "Pressure and Rate vs Time", axisLabels: { left: "Pressure (psia)", right: "Rate (bopd)", leftColor: "#45c0ba", rightColor: "#f3c96b" }, series: [ser("Wellhead pressure", "left", "#45c0ba", (r) => num(r.wellhead_pressure_psia)), ser("Oil rate", "right", col("oil_rate_bopd", "#f3c96b"), (r) => num(r.oil_rate_bopd))] } }] },
+        { name: "chart2-GOR-BSW", title: "GOR and BS&W vs Time - " + wn, h: 520, panels: [{ opts: opts, payload: { title: "GOR and BS&W vs Time", axisLabels: { left: "GOR (scf/stb)", right: "BS&W (%)", leftColor: "#f3c96b", rightColor: "#d47ceb" }, series: [ser("Total GOR", "left", col("total_gor", "#f3c96b"), (r) => num(r.total_gor) * 1000), ser("BS&W %", "right", col("water_cut", "#d47ceb"), (r) => num(r.water_cut) * 100)] } }] },
+        { name: "chart3-separator", title: "Separator pressure, temperature and differential pressure vs Time - " + wn, h: 300, panels: [
+          { opts: opts, payload: { title: "Separator pressure vs Time", axisLabels: { left: "Separator pressure (psia)" }, series: [ser("Separator pressure", "left", "#45c0ba", (r) => num(r.separator_pressure))] } },
+          { opts: opts, payload: { title: "Separator temperature vs Time", axisLabels: { left: "Separator temperature (F)" }, series: [ser("Separator temperature", "left", "#f08a5d", (r) => num(r.separator_temperature))] } },
+          { opts: opts, payload: { title: "Differential pressure vs Time", axisLabels: { left: "Differential pressure (D.P.)" }, series: [ser("Differential pressure", "left", "#9b8cff", (r) => num(r.differential_pressure_dp))] } }] },
+        { name: "chart4-gas-oil-water", title: "Gas, oil and water rate vs Time - " + wn, h: 520, panels: [{ opts: opts, payload: { title: "Gas, oil and water rate vs Time", axisLabels: { left: "Oil / water rate (bopd)", right: "Gas rate (MMscfd)", leftColor: "#f3c96b", rightColor: "#e06666" }, series: [ser("Oil rate", "left", col("oil_rate_bopd", "#f3c96b"), (r) => num(r.oil_rate_bopd)), ser("Water rate", "left", col("water_rate", "#3b82f6"), (r) => num(r.water_rate)), ser("Gas rate", "right", col("gas_rate_mscfd", "#e06666"), (r) => num(r.gas_rate_mscfd) / 1000)] } }] }
+      ];
+    }
+
+    exportExcel() {
+      if (!window.XlsxExport) throw new Error("Excel export module did not load.");
+      const rows = this.currentProcessed ? this.currentProcessed.rows : [];
+      if (!rows || !rows.length) throw new Error("No data to export yet. Add or import readings first.");
+      this._modelOnly = true;
+      try { this._renderReportTables(rows); } finally { this._modelOnly = false; }
+      const m = this._rm;
+      const X = window.XlsxExport;
+      const sheets = [
+        X.reportSheet("main-report", m.H, m.mainHead, m.mainRows, m.mainHead.length),
+        X.reportSheet("oil calc", m.H, m.oilHead, m.oilRows, m.oilHead.length),
+        X.reportSheet("gas calc", m.H, m.gasHead, m.gasRows, m.gasHead.length)
+      ];
+      this._xlChartSets(rows).forEach((s) => {
+        const img = this._panelsPng(s.panels, s.h / s.panels.length);
+        sheets.push(X.chartSheet(s.name, s.title, img.png, img.w, img.h));
+      });
+      const wellName = (this.projectManager.getActiveWell() || {}).name || "well";
+      const bytes = X.buildWorkbook(sheets);
+      this._lastXlsx = bytes;
+      const safe = String(wellName).replace(/[^A-Za-z0-9_-]+/g, "_");
+      AppUtils.downloadText("well_test_" + safe + "_" + AppUtils.todayStr() + ".xlsx", bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      this.log("Excel report exported: " + rows.length + " rows, 7 sheets.");
     }
 
     exportActiveChart() {

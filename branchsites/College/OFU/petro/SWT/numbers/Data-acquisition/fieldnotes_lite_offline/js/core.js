@@ -789,6 +789,7 @@
     }
 
     openReport() {
+      this.requireData("report on");
       const html = this.buildReportHtml();
       const win = window.open("", "_blank");
       if (win && win.document) {
@@ -1627,6 +1628,7 @@
     }
 
     exportActiveChart() {
+      this.requireData("export a chart for");
       const map = {
         fieldTab: this.ui.mainChart,
         plotTab: this.ui.plotChart,
@@ -1820,7 +1822,23 @@
         AppUtils.num(u.mWater.value, NaN),
         AppUtils.num(u.mTemp.value, NaN)
       ];
-      if (p.some((x) => !Number.isFinite(x))) throw new Error("Invalid manual input format.");
+      { // validate before anything is added: name each problem field, keep the dialog open
+        const names = ["Time (use hh:mm:ss, e.g. 00:30:00)", "Pressure", "Oil", "Gas", "Water", "Temperature"];
+        const fields = [u.mTime, u.mPressure, u.mOil, u.mGas, u.mWater, u.mTemp];
+        const bad = [];
+        p.forEach((x, i) => {
+          const raw = String(fields[i].value == null ? "" : fields[i].value).trim();
+          if (raw === "" || !Number.isFinite(x)) bad.push(names[i] + (raw === "" ? " is empty" : " is not valid"));
+        });
+        if (bad.length) throw new Error("Row not added: " + bad.join("; ") + ".");
+        const neg = [];
+        if (p[0] < 0) neg.push("Time");
+        if (p[1] <= 0) neg.push("Pressure (must be above 0)");
+        if (p[2] < 0) neg.push("Oil");
+        if (p[3] < 0) neg.push("Gas");
+        if (p[4] < 0) neg.push("Water");
+        if (neg.length) throw new Error("Row not added: " + neg.join(", ") + " cannot be negative.");
+      }
       const chokeIn = AppUtils.num(this.ui.mChoke ? this.ui.mChoke.value : "", NaN);
       const inp = this.manualInputs();
       const calc = window.fieldnotesCalc ? window.fieldnotesCalc.derive(inp) : { derived: {} };
@@ -1867,6 +1885,7 @@
     }
 
     runSolverOnly() {
+      this.requireData("solve");
       this.setStatus("Solving", 0);
       const t0 = performance.now();
       { const c2 = this.configEngine.ensure(this.projectManager.project); this.solverEngine.eurLimit = c2.eurLimit; this.solverEngine.eurHorizon = c2.eurHorizon; }
@@ -1880,6 +1899,7 @@
     }
 
     runAiOnly() {
+      this.requireData("forecast");
       this.setStatus("Forecasting", 0);
       const t0 = performance.now();
       this.currentAi = this.aiEngine.run(this.currentProcessed ? this.currentProcessed.rows : []);
@@ -2199,6 +2219,7 @@
     }
 
     exportCsvFiltered() {
+      this.requireData("export");
       const rows = this.currentProcessed ? this.currentProcessed.rows : [];
       const f = {
         tMin: AppUtils.optNum(this.ui.expTimeMin.value),
@@ -2299,7 +2320,34 @@
       this.renderLogs();
     }
 
+    notify(msg, kind) {
+      try {
+        const now = Date.now();
+        if (this._lastToast && this._lastToast.msg === msg && now - this._lastToast.t < 1500) return;
+        this._lastToast = { msg: msg, t: now };
+        const host = document.querySelector("dialog[open]") || document.body;
+        if (this._toastEl && this._toastEl.parentNode) this._toastEl.parentNode.removeChild(this._toastEl);
+        const el = document.createElement("div");
+        el.setAttribute("role", "alert");
+        el.textContent = msg;
+        el.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:56px;max-width:min(92vw,520px);z-index:2147483000;padding:10px 14px;border-radius:8px;font:14px/1.35 Arial,sans-serif;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.45);background:" + (kind === "info" ? "#1f5f8b" : "#b3261e") + ";";
+        host.appendChild(el);
+        this._toastEl = el;
+        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 5000);
+      } catch (e) { /* toast is best effort */ }
+    }
+
+    hasData() {
+      const rows = this.currentProcessed ? this.currentProcessed.rows : null;
+      return !!(rows && rows.length);
+    }
+
+    requireData(what) {
+      if (!this.hasData()) throw new Error("No data to " + what + " yet. Load Demo, press Start, import a CSV or add a row first.");
+    }
+
     pushError(msg) {
+      this.notify(msg, "error");
       const stamp = new Date().toLocaleString();
       this.projectManager.project.errors.push(`${stamp} | ${msg}`);
       if (this.projectManager.project.errors.length > 500) {

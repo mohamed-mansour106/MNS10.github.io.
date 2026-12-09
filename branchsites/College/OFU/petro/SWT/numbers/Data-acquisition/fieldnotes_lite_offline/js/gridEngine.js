@@ -232,10 +232,10 @@
       input.focus();
 
       const commit = () => {
-        let v = isT ? AppUtils.parseHM(input.value, NaN) : AppUtils.num(input.value, NaN);
+        let v = String(input.value).trim() === "" ? NaN : (isT ? AppUtils.parseHM(input.value, NaN) : AppUtils.num(input.value, NaN)); // empty or non-numeric text is rejected, never stored as 0
         if (key === "choke_size" && Number.isFinite(v)) v = Math.round(v);
         if (!Number.isFinite(v)) {
-          if (this.onError) this.onError(`Invalid input for ${key}.`);
+          if (this.onError) this.onError(isT ? "Invalid time. Use hh:mm:ss, for example 00:30:00. The old value was kept." : `Invalid number for ${String(key).replace(/_/g, " ")}. Type digits only. The old value was kept.`);
           this.render();
           return;
         }

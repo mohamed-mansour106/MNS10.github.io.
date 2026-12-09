@@ -96,12 +96,14 @@
       p.results = obj.results || {};
       p.aiResults = obj.aiResults || {};
       p.notes = obj.notes || "";
+      p.header = (obj.header && typeof obj.header === "object") ? obj.header : {};
       p.activity = Array.isArray(obj.activity) ? obj.activity : [];
       p.errors = Array.isArray(obj.errors) ? obj.errors : [];
       p.wells = obj.wells.map((w, i) => {
         const well = new Well(w.name || `Well_${i + 1}`);
         well.id = w.id || well.id;
         well.timeSeries = Array.isArray(w.timeSeries) ? w.timeSeries : [];
+        if (w.orifice_plate_size != null && Number.isFinite(Number(w.orifice_plate_size))) well.orifice_plate_size = Number(w.orifice_plate_size);
         return well;
       });
       p.activeWell = obj.activeWell && p.wells.some((w) => w.id === obj.activeWell)

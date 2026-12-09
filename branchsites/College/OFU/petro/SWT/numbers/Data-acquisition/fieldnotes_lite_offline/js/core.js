@@ -1601,7 +1601,7 @@
       if (d.gasRate != null) lines.push("Gas rate ~ " + Math.round(d.gasRate) + " Mscf/d (Gas_Flow_Rate_Estimation)");
       if (d.oilRate != null) lines.push("Oil rate ~ " + d.oilRate.toFixed(1) + " bbl/d (Gilbert, solved with GOR = gas/oil)");
       if (d.waterRate != null) lines.push("Water rate ~ " + d.waterRate.toFixed(1) + " bbl/d (from BS&W)");
-      if (d.api60 != null) lines.push("API @60F = " + d.api60.toFixed(1) + " (API_Gravity_Correction)");
+      if (d.api60 != null && this.manualInputs().api != null) lines.push("API @60F = " + d.api60.toFixed(1) + " (API_Gravity_Correction)");
       if (d.beta != null) lines.push("Beta ratio = " + d.beta.toFixed(4) + " (pipe ID " + d.pipeID + ' in, sch 40)');
       if (d.shrinkage != null) lines.push("Shrinkage (1-Shr) = " + d.shrinkage.toFixed(4) + " (Estimate_of_Shrinkage_Factor)");
       u.mDerived.textContent = lines.length ? "Derived from well test inputs:\n" + lines.join("\n") : "";

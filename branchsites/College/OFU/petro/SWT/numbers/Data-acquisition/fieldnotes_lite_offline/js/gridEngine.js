@@ -97,7 +97,7 @@
       if (LABEL_OVERRIDES[k]) return LABEL_OVERRIDES[k];
       if (k === "choke_size") return "Choke Size (/64\")";
       if (k === "sepline_pressure") return "Sealine Pressure";
-      if (k === "gas_rate_mscfd") return "Gas Rate (MMscfd)";
+      if (k === "gas_rate_mscfd") return "Gas Rate (Mscf/d)";
       if (k === "water_cut") return "Water Cut (%)";
       if (k === "gor1") return "GOR1 (scf/stb)";
       if (k === "gor2") return "GOR2 (scf/stb)";

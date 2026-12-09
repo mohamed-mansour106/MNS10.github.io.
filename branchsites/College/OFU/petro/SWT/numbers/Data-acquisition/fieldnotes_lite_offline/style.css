@@ -568,16 +568,3 @@ html, * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
   .sb-on { scrollbar-color: auto !important; }
   .sb-on::-webkit-scrollbar-thumb { background: rgba(120,140,175,.55) !important; }
 }
-
-/* Mobile top strip: wrapped menu bar and a tidy 3-column button grid (no sideways scrolling), collapsible */
-#fnBarToggle { display: none; }
-@media (max-width: 900px) {
-  body .menubar { flex-wrap: wrap; overflow: visible; gap: 2px 2px; padding: 4px 6px; }
-  body .menubar button { padding: 7px 10px; font-size: 13px; }
-  #fnBarToggle { display: block; width: 100%; padding: 8px 10px; font: 600 13px Arial, sans-serif; text-align: left; color: #d3def6; background: #1f2840; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
-  body .toolbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px; overflow: visible; flex-wrap: wrap; }
-  body .toolbar.fn-bar-closed { display: none; }
-  body .toolbar > * { min-width: 0; width: 100%; white-space: normal; text-align: center; }
-  body .toolbar > button, body .toolbar > select { padding: 8px 4px; font-size: 12.5px; line-height: 1.2; min-height: 38px; border-radius: 8px; }
-  body .toolbar > #btnDemo { order: -4; } body .toolbar > #btnTour { order: -3; } body .toolbar > #btnReplay { order: -2; } body .toolbar > #btnOnePage { order: -1; }
-}

@@ -81,6 +81,15 @@
           lastTap = now;
         }
       });
+      canvas.addEventListener("click", (e) => {
+        if (!st.legendHits || !st.legendHits.length || !st.seriesCache) return;
+        const p = this.getPos(canvas, e);
+        const hit = st.legendHits.find((h) => p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h);
+        if (!hit) return;
+        if (st.hidden.has(hit.name)) st.hidden.delete(hit.name);
+        else if (st.legendHits.length - st.hidden.size > 1) st.hidden.add(hit.name);
+        this.draw(canvas, st.seriesCache, st.options || {});
+      });
       canvas.addEventListener("dblclick", () => {
         st.zoom = null;
         if (st.seriesCache) this.draw(canvas, st.seriesCache, st.options || {});
@@ -155,6 +164,7 @@
         return;
       }
 
+      if (!st.hidden) st.hidden = new Set();
       let series = payload.series.map((s) => ({
         name: s.name,
         axis: s.axis || "left",
@@ -162,6 +172,10 @@
         dashed: !!s.dashed,
         points: AppUtils.downsampleStride(s.points || [], 2200)
       }));
+      // Legend toggle: click a legend entry to hide/show that curve (the last visible curve cannot be hidden).
+      const legendSeries = series;
+      { const vis = series.filter((s) => !st.hidden.has(s.name)); if (vis.length) series = vis; else st.hidden.clear(); }
+      st.legendHits = [];
 
       const logX = !!options.logX;
       const xAll = [];
@@ -247,7 +261,7 @@
       }
       ctx.setLineDash([]);
 
-      if (legendRows) this.legendTop(ctx, series, W, hasTwo, small);
+      if (legendRows) this.legendTop(ctx, legendSeries, W, hasTwo, small, st);
       else this.legend(ctx, series, W - pad.r - 180, pad.t + 12);
       const xFmt = options.xFormat === "hm" ? AppUtils.fmtMS : null;
       const lc = payload.axisLabels ? payload.axisLabels.leftColor : null;
@@ -368,7 +382,7 @@
       r.step = step;
     }
 
-    legendTop(ctx, series, W, hasTwo, small) {
+    legendTop(ctx, series, W, hasTwo, small, st) {
       ctx.font = "11px sans-serif";
       let x = 8;
       let y = 32;
@@ -377,6 +391,9 @@
         const label = s.name + (hasTwo ? (s.axis === "right" ? " (R)" : " (L)") : "");
         const w = ctx.measureText(label).width + 28;
         if (x - 8 + w > maxW && x > 8) { x = 8; y += 16; }
+        const off = !!(st && st.hidden && st.hidden.has(s.name));
+        if (st && st.legendHits) st.legendHits.push({ x: x - 2, y: y - 13, w: w - 6, h: 17, name: s.name });
+        ctx.globalAlpha = off ? 0.35 : 1;
         ctx.strokeStyle = s.color;
         ctx.lineWidth = 2.5;
         ctx.setLineDash(s.dashed ? [4, 3] : []);
@@ -384,6 +401,8 @@
         ctx.setLineDash([]);
         ctx.fillStyle = "#cdd8f0";
         ctx.fillText(label, x + 20, y);
+        if (off) { const tw = ctx.measureText(label).width; ctx.fillRect(x + 20, y - 4, tw, 1); }
+        ctx.globalAlpha = 1;
         x += w;
       });
     }

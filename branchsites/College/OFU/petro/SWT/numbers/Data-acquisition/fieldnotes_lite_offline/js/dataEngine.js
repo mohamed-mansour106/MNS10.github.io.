@@ -279,6 +279,61 @@
       AppUtils.rng = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     }
 
+    // Data quality check: reports problems, never edits the data.
+    dataQuality(rows) {
+      const out = [];
+      if (!Array.isArray(rows) || rows.length < 3) return out;
+      const num = (v) => (v === "" || v == null ? NaN : Number(v));
+      const t = rows.map((r) => num(r.time_min));
+      const badT = t.filter((x) => !Number.isFinite(x)).length;
+      if (badT) out.push(badT + " row(s) have no valid time.");
+      let dup = 0; const dts = [];
+      for (let i = 1; i < t.length; i++) { const d = t[i] - t[i - 1]; if (Number.isFinite(d)) { if (d <= 0) dup++; else dts.push(d); } }
+      if (dup) out.push(dup + " row(s) have a repeated or out-of-order time.");
+      if (dts.length) {
+        const s = dts.slice().sort((a, b) => a - b); const med = s[Math.floor(s.length / 2)];
+        const gaps = dts.filter((d) => d > 5 * med).length;
+        if (gaps) out.push(gaps + " time gap(s) longer than 5x the normal interval (" + AppUtils.round(med, 2) + " min).");
+      }
+      const cols = [
+        { k: "wellhead_pressure_psia", n: "wellhead pressure", lo: 0, hi: 20000 },
+        { k: "wellhead_temp_f", n: "wellhead temperature", lo: -40, hi: 500 },
+        { k: "oil_rate_bopd", n: "oil rate", lo: 0, hi: 1e6 },
+        { k: "gas_rate_mscfd", n: "gas rate", lo: 0, hi: 1e6 },
+        { k: "water_rate", n: "water rate", lo: 0, hi: 1e6 },
+        { k: "choke_size", n: "choke size", lo: 0, hi: 128 }
+      ];
+      cols.forEach((c) => {
+        const v = rows.map((r) => num(r[c.k]));
+        const have = v.filter((x) => Number.isFinite(x));
+        if (!have.length) return;
+        const missing = rows.length - have.length;
+        if (missing > 0 && missing < rows.length) out.push(c.n + ": " + missing + " missing value(s).");
+        const neg = have.filter((x) => x < c.lo).length, big = have.filter((x) => x > c.hi).length;
+        if (neg) out.push(c.n + ": " + neg + " value(s) below " + c.lo + " (check sign/units).");
+        if (big) out.push(c.n + ": " + big + " value(s) above " + c.hi + " (check units).");
+        // spikes: far from the local median (window of 5), judged against the series' own scatter
+        let spikes = 0;
+        if (have.length >= 12) {
+          const dev = []; const med = (a) => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+          for (let i = 2; i < v.length - 2; i++) { const w = v.slice(i - 2, i + 3).filter(Number.isFinite); if (w.length >= 4 && Number.isFinite(v[i])) dev.push({ i, d: Math.abs(v[i] - med(w)) }); }
+          const mad = med(dev.map((x) => x.d)) || 0;
+          const rng = Math.max.apply(null, have) - Math.min.apply(null, have);
+          const thr = Math.max(8 * mad, 0.25 * rng, 1e-9);
+          spikes = dev.filter((x) => x.d > thr).length;
+        }
+        if (spikes) out.push(c.n + ": " + spikes + " isolated spike(s) (far from neighbours), possible bad reading.");
+        // flat-lined sensor
+        if (have.length >= 20 && c.k !== "choke_size") {
+          let run = 1, mx = 1; for (let i = 1; i < v.length; i++) { if (v[i] === v[i - 1] && Number.isFinite(v[i]) && v[i] !== 0) { run++; if (run > mx) mx = run; } else run = 1; }
+          if (mx >= Math.max(20, Math.floor(rows.length * 0.5))) out.push(c.n + ": " + mx + " identical readings in a row (stuck sensor or copied value?).");
+        }
+      });
+      const wc = rows.map((r) => num(r.water_cut)).filter(Number.isFinite).filter((x) => x < 0 || x > 1).length;
+      if (wc) out.push("water cut: " + wc + " value(s) outside 0 to 1 (fraction expected).");
+      return out;
+    }
+
     generateField(profile, i) {
       const p = profile || { mode: "range", min: 0, max: 1, avg: 0.5, std: 0.1, trend: "static", noise: 0.2 };
       let base;

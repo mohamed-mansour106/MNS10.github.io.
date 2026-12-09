@@ -661,8 +661,16 @@
         "Material Balance model active.",
         "Rate transient diagnostics updated.",
         ...this._analysisLines(this.currentProcessed.analysis),
+        ...this._qualityLines(),
         ...this._formulaNotes()
       ].join("\n");
+    }
+
+    _qualityLines() {
+      const w = this.projectManager.getActiveWell();
+      const rows = (w && w.timeSeries) || [];
+      const q = this.dataEngine.dataQuality(rows);
+      return ["", "Data quality check (" + rows.length + " raw rows; nothing is changed):"].concat(q.length ? q.map((x) => "- " + x) : ["No problems found."]);
     }
 
     _formulaNotes() {

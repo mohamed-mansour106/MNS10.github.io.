@@ -89,7 +89,9 @@
         const st = document.createElement("style");
         st.id = "fnMobileCss";
         st.textContent = "@media (max-width: 900px) {" +
-          " .menubar { flex-wrap: wrap; overflow: visible; row-gap: 2px; }" +
+          " .menubar { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 2px; -webkit-overflow-scrolling: touch; }" +
+          " .menubar button { flex: 0 0 auto; white-space: nowrap; }" +
+          " #app-debug-panel { opacity: 0.7; font-size: 10px !important; padding: 2px 6px !important; }" +
           " .menubar button { padding: 5px 9px; font-size: 13px; }" +
           " .tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; }" +
           " .tab { flex: 1 1 auto; padding: 6px 8px; font-size: 12px; text-align: center; }" +
@@ -519,35 +521,27 @@
     }
 
     onMenu(name, btn) {
-      const map = {
-        file: "projectTab",
-        data: "fieldTab",
-        measurement: "fieldTab",
-        analysis: "summaryTab",
-        plot: "plotTab",
-        grid: "fieldTab",
-        solver: "declineTab",
-        ai: "aiTab",
-        report: "summaryTab",
-        help: "logTab"
+      if (this._measureMenu && this._measureMenuName === name) { this._closeMeasureMenu(); return; }
+      this._closeMeasureMenu();
+      const click = (id) => () => { const el = document.getElementById(id); if (el && !el.disabled) el.click(); };
+      const tab = (id) => () => this.switchTab(id);
+      const chart = (c) => () => { this.switchTab("plotTab"); const el = document.querySelector('#chartTabs [data-chart="' + c + '"]'); if (el) el.click(); };
+      const menus = {
+        file: [["New project", click("btnNew")], ["Open project", click("btnOpen")], ["Save project", click("btnSave")], ["Import CSV", click("btnImportCsv")], ["Export CSV", click("btnExportCsv")], ["Export chart", click("btnExportChart")], ["Project settings", tab("projectTab")]],
+        data: [["Field measurement", tab("fieldTab")], ["Load demo data", click("btnDemo")], ["Import CSV", click("btnImportCsv")], ["Export CSV", click("btnExportCsv")], ["Undo", click("btnUndo")], ["Redo", click("btnRedo")]],
+        measurement: [["\u25B6 Start acquisition", () => this.startAcquisition()], ["\u23F8 Stop acquisition", () => this.stopAcquisition()], ["\u270F Manual entry", () => this.manualInput()], ["\u2699 Simulation setup", () => this.openSimulationWizard()]],
+        analysis: [["Production summary", tab("summaryTab")], ["Rate transient analysis", tab("rtaTab")], ["Decline curve", tab("declineTab")]],
+        plot: [["Pressure / Rate", chart("pressure")], ["GOR", chart("gor")], ["Oil rate", chart("oil")], ["Gas rate", chart("gas")], ["Water rate", chart("water")], ["Water cut", chart("watercut")]],
+        grid: [["Field measurement grid", tab("fieldTab")], ["Field settings (columns)", () => { this.switchTab("fieldTab"); click("btnToggleColumns")(); }]],
+        solver: [["Solve", click("btnSolve")], ["Forecast", click("btnForecast")], ["Decline curve", tab("declineTab")]],
+        ai: [["AI forecast", tab("aiTab")]],
+        report: [["PDF report", click("btnPdfReport")], ["Production summary", tab("summaryTab")]],
+        help: [["Activity log", () => { this.switchTab("logTab"); this.log("Help: Use Start or Demo, then Solve/Forecast."); }]]
       };
-      if (name !== "measurement") this._closeMeasureMenu();
-      this.switchTab(map[name] || "fieldTab");
-      if (name === "measurement" && btn) this._toggleMeasureMenu(btn);
-      if (name === "help") this.log("Help: Use Start or Demo, then Solve/Forecast.");
+      this._openMenu(name, btn, menus[name] || []);
     }
 
-    _toggleMeasureMenu(anchor) {
-      if (this._measureMenu) {
-        this._closeMeasureMenu();
-        return;
-      }
-      const items = [
-        ["\u25B6 Start acquisition", () => this.startAcquisition()],
-        ["\u23F8 Stop acquisition", () => this.stopAcquisition()],
-        ["\u270F Manual entry", () => this.manualInput()],
-        ["\u2699 Simulation setup", () => this.openSimulationWizard()]
-      ];
+    _openMenu(name, anchor, items) {
       const drop = document.createElement("div");
       drop.className = "menu-drop";
       items.forEach((pair) => {
@@ -562,12 +556,15 @@
       });
       document.body.appendChild(drop);
       const r = anchor.getBoundingClientRect();
-      drop.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 190)) + "px";
+      drop.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 200)) + "px";
       drop.style.top = (r.bottom + 4) + "px";
       this._measureMenu = drop;
+      this._measureMenuName = name;
+      const bar = anchor.parentNode;
+      if (bar) { this._menuScrollBar = bar; this._menuScrollFn = () => this._closeMeasureMenu(); bar.addEventListener("scroll", this._menuScrollFn, { passive: true }); }
       setTimeout(() => {
         this._measureOutside = (e) => {
-          if (!drop.contains(e.target) && e.target !== anchor) this._closeMeasureMenu();
+          if (!drop.contains(e.target) && !anchor.contains(e.target)) this._closeMeasureMenu();
         };
         document.addEventListener("click", this._measureOutside);
       }, 0);
@@ -577,6 +574,8 @@
       if (this._measureMenu) {
         this._measureMenu.remove();
         this._measureMenu = null;
+        this._measureMenuName = null;
+        if (this._menuScrollBar) { this._menuScrollBar.removeEventListener("scroll", this._menuScrollFn); this._menuScrollBar = null; }
       }
       if (this._measureOutside) {
         document.removeEventListener("click", this._measureOutside);

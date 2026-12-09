@@ -84,7 +84,30 @@
       } catch (e) { console.warn('debug write failed', e); }
     }
 
+    _polishProjectTab() {
+      const lab = (id, txt) => { const el = document.getElementById(id); const l = el && el.parentElement; if (l && l.firstChild && l.firstChild.nodeType === 3) l.firstChild.nodeValue = txt; };
+      lab("projectFile", "Open project file (.json)");
+      lab("csvFile", "Import CSV file (preview first)");
+      lab("expTimeMin", "Export filter: time from (min)");
+      lab("expTimeMax", "Export filter: time to (min)");
+      lab("expPressureMin", "Export filter: pressure from (psia)");
+      lab("expPressureMax", "Export filter: pressure to (psia)");
+      lab("expOilMin", "Export filter: oil from (bopd)");
+      lab("expOilMax", "Export filter: oil to (bopd)");
+      const t = document.getElementById("expTimeMin");
+      const row = t && t.parentElement && t.parentElement.parentElement;
+      if (row && !document.getElementById("fnExportHint")) {
+        const h = document.createElement("div");
+        h.id = "fnExportHint";
+        h.style.cssText = "font-size:11px;color:#9fb3c8;margin:2px 0 6px;";
+        h.textContent = "The Export filter boxes only limit what Export CSV writes. Leave them empty to export all rows.";
+        const first = t.parentElement;
+        row.insertBefore(h, first);
+      }
+    }
+
     injectTestUi() {
+      try { this._polishProjectTab(); } catch (e) { /* cosmetic */ }
       if (!document.getElementById("fnMobileCss")) {
         const st = document.createElement("style");
         st.id = "fnMobileCss";
@@ -402,7 +425,8 @@
       }), `config:${idx}`));
 
       this.on(this.ui.btnNew, "click", () => this.safe(() => this.resetProject()), "btnNew");
-      this.on(this.ui.btnOpen, "click", () => this.switchTab("projectTab"), "btnOpen");
+      this.on(this.ui.btnOpen, "click", () => { this.switchTab("projectTab"); if (this.ui.projectFile) this.ui.projectFile.click(); }, "btnOpen");
+      if (this.ui.projectFile) this.on(this.ui.projectFile, "change", () => this.safe(() => { if (this.ui.projectFile.files && this.ui.projectFile.files[0]) this.loadProjectFromFile(); }), "projectFile");
       this.on(this.ui.btnSave, "click", () => this.safe(() => this.saveProject()), "btnSave");
       this.on(this.ui.btnImportCsv, "click", () => this.ui.csvFile && this.ui.csvFile.click(), "btnImportCsv");
       this.on(this.ui.btnExportCsv, "click", () => this.safe(() => this.exportCsvFiltered()), "btnExportCsv");
@@ -1483,12 +1507,26 @@
       }
       this.configEngine.updateFromUi(this.projectManager.project.config, this.ui);
       const interval = Math.max(200, this.projectManager.project.config.sampleIntervalSec * 1000);
+      this._tickN = 0;
       const tick = () => {
         this.safe(() => {
           const well = this.projectManager.getActiveWell();
           const point = this.dataEngine.simulateNextPoint(well, this.projectManager.project.config);
           point.date_display = AppUtils.todayStr();
           well.timeSeries.push(point);
+          const n = well.timeSeries.length;
+          if (n >= 100000) {
+            this.stopAcquisition();
+            this.log("Acquisition stopped automatically at 100,000 rows. Save the project, then start a new well or project to continue.");
+            return;
+          }
+          // Full recompute reprocesses every row, so on long runs do it every few ticks only.
+          const every = n <= 3000 ? 1 : Math.min(12, Math.ceil(n / 3000));
+          this._tickN = (this._tickN || 0) + 1;
+          if (this._tickN % every !== 0 && this._tickN > 1) {
+            this.setStatus("Acquiring (" + n + " rows, display refresh every " + every + " ticks)", 0);
+            return;
+          }
           this.recomputeAll("Acquiring");
           this.renderAll();
         });
@@ -1507,6 +1545,7 @@
       this.timer = null;
       this.ui.btnStart.disabled = false;
       this.ui.btnStop.disabled = true;
+      try { this.recomputeAll("Ready"); this.renderAll(); } catch (e) { /* keep stopping */ }
       this.setStatus("Ready", 0);
       this.log("Acquisition stopped.");
     }

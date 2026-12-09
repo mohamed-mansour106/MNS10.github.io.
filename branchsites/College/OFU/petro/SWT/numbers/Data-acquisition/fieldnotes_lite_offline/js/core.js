@@ -250,6 +250,7 @@
 
     init() {
       this.safe(() => {
+        this._initUndoCompare();
         // Honest labels: this tab extrapolates trends, it is not a trained AI model.
         const ren = { "AI Forecast": "Trend Extrapolation", "AI Forecast Curves": "Trend Extrapolation Curves", "AI Insights": "Trend Insights", "AI Prediction Panel": "Trend Extrapolation Panel" };
         document.querySelectorAll(".tab,.panel-title,.dock-header").forEach((el) => { const t = el.textContent.trim(); if (ren[t]) el.textContent = ren[t]; });
@@ -651,6 +652,7 @@
         this._prLine(s)
       ].join("\n");
 
+      this._renderCompare();
       this.ui.productionSummary.textContent = [
         "Production Summary",
         `Active Well: ${this.projectManager.getActiveWell().name}`,
@@ -664,6 +666,125 @@
         ...this._qualityLines(),
         ...this._formulaNotes()
       ].join("\n");
+    }
+
+    // ---------- Undo / Redo (data edits: cell edit, manual row, CSV import, Demo) ----------
+    _snap() {
+      const w = this.projectManager.getActiveWell();
+      return w ? { wid: w.id, ts: JSON.stringify(w.timeSeries || []) } : null;
+    }
+
+    _undoPush() {
+      const s = this._snap(); if (!s) return;
+      (this._undoStack = this._undoStack || []).push(s);
+      if (this._undoStack.length > 30) this._undoStack.shift();
+      this._redoStack = [];
+      this._undoBtns();
+    }
+
+    _undoRestore(s) {
+      const w = (this.projectManager.project.wells || []).find((x) => x.id === s.wid);
+      if (!w) return false;
+      this.stopAcquisition();
+      w.timeSeries = JSON.parse(s.ts);
+      this.recomputeAll("Ready");
+      this.renderAll();
+      return true;
+    }
+
+    undo() {
+      const st = this._undoStack || [];
+      if (!st.length) { this.log("Nothing to undo."); return; }
+      const cur = this._snap(); const s = st.pop();
+      if (this._undoRestore(s)) { (this._redoStack = this._redoStack || []).push(cur); this.log("Undo."); }
+      this._undoBtns();
+    }
+
+    redo() {
+      const st = this._redoStack || [];
+      if (!st.length) { this.log("Nothing to redo."); return; }
+      const cur = this._snap(); const s = st.pop();
+      if (this._undoRestore(s)) { (this._undoStack = this._undoStack || []).push(cur); this.log("Redo."); }
+      this._undoBtns();
+    }
+
+    _undoBtns() {
+      const u = document.getElementById("btnUndo"), r = document.getElementById("btnRedo");
+      if (u) u.disabled = !(this._undoStack && this._undoStack.length);
+      if (r) r.disabled = !(this._redoStack && this._redoStack.length);
+    }
+
+    // ---------- Well comparison ----------
+    _compareData() {
+      const cfg = this.projectManager.project.config;
+      const active = this.projectManager.getActiveWell();
+      const rowsOut = [];
+      (this.projectManager.project.wells || []).forEach((w) => {
+        let res = null;
+        if (active && w.id === active.id && this.currentProcessed) res = this.currentProcessed;
+        else { try { res = this.dataEngine.processWell(w, cfg); } catch (e) { res = null; } }
+        const s = res && res.summary;
+        if (!s) { rowsOut.push({ well: w.name, records: (w.timeSeries || []).length }); return; }
+        const r = res.rows || [];
+        const a = res.analysis || {};
+        rowsOut.push({
+          well: w.name, records: s.records,
+          hours: r.length ? AppUtils.round((r[r.length - 1].time_min - r[0].time_min) / 60, 2) : 0,
+          qo_avg: AppUtils.round(s.qoAvg, 1), qo_last: r.length ? AppUtils.round(r[r.length - 1].oil_rate_bopd, 1) : null,
+          pwf_last: s.pwfLast == null ? null : AppUtils.round(s.pwfLast, 1), p_avg: AppUtils.round(s.pAvg, 1),
+          gor_scf_stb: AppUtils.round(s.gorAvg * 1000, 0), wc_pct: AppUtils.round(100 * s.wcAvg, 2),
+          cum_oil_bbl: AppUtils.round(s.cumulativeOil, 1), cum_gas_mscf: AppUtils.round(s.cumulativeGas, 1),
+          pi_bopd_psi: a.flow && a.flow.pi != null ? AppUtils.round(a.flow.pi, 3) : null,
+          skin: a.build && a.build.skin != null ? AppUtils.round(a.build.skin, 2) : null
+        });
+      });
+      return rowsOut;
+    }
+
+    _compareCols() {
+      return [["well", "Well"], ["records", "Records"], ["hours", "Span (h)"], ["qo_avg", "Qo avg (bopd)"], ["qo_last", "Qo last (bopd)"], ["pwf_last", "Pwf last (psia)"], ["p_avg", "P avg (psia)"], ["gor_scf_stb", "GOR (scf/stb)"], ["wc_pct", "WC (%)"], ["cum_oil_bbl", "Cum oil (bbl)"], ["cum_gas_mscf", "Cum gas (mscf)"], ["pi_bopd_psi", "PI (bopd/psi)"], ["skin", "Skin"]];
+    }
+
+    _renderCompare() {
+      const box = document.getElementById("compareBox");
+      if (!box) return;
+      const cols = this._compareCols(); const data = this._compareData();
+      const esc = (v) => String(v == null ? "n/a" : v).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+      box.innerHTML = '<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:12px;width:100%"><thead><tr>' +
+        cols.map((c) => '<th style="text-align:left;padding:4px 8px;border-bottom:1px solid #3a4a70;white-space:nowrap">' + c[1] + "</th>").join("") + "</tr></thead><tbody>" +
+        data.map((r) => "<tr>" + cols.map((c) => '<td style="padding:4px 8px;border-bottom:1px solid #26314f;white-space:nowrap">' + esc(r[c[0]]) + "</td>").join("") + "</tr>").join("") +
+        "</tbody></table></div>" + (data.length < 2 ? '<div style="margin-top:6px;color:#8fa2c6;font-size:12px">Add more wells (Well Manager) to compare them side by side. PI and skin appear when the well has a flow test / buildup.</div>' : "");
+    }
+
+    exportCompareCsv() {
+      const cols = this._compareCols(); const data = this._compareData();
+      AppUtils.downloadText("well_comparison.csv", AppUtils.toCSV(data, cols.map((c) => c[0])), "text/csv");
+      this.log("Exported well comparison (" + data.length + " well(s)).");
+    }
+
+    _initUndoCompare() {
+      const demo = document.getElementById("btnDemo");
+      if (demo && !document.getElementById("btnUndo")) {
+        const mk = (id, txt, fn) => { const b = document.createElement("button"); b.id = id; b.textContent = txt; b.disabled = true; b.addEventListener("click", () => this.safe(fn)); demo.parentNode.insertBefore(b, demo.nextSibling); return b; };
+        mk("btnRedo", "Redo", () => this.redo());
+        mk("btnUndo", "Undo", () => this.undo());
+      }
+      document.addEventListener("keydown", (e) => {
+        const t = e.target && e.target.tagName;
+        if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || (e.target && e.target.isContentEditable)) return;
+        if (!(e.ctrlKey || e.metaKey)) return;
+        const k = String(e.key).toLowerCase();
+        if (k === "z" && !e.shiftKey) { e.preventDefault(); this.safe(() => this.undo()); }
+        else if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); this.safe(() => this.redo()); }
+      });
+      const ps = document.getElementById("productionSummary");
+      const panel = ps && ps.closest ? ps.closest(".panel") : null;
+      if (panel && !document.getElementById("compareBox")) {
+        const d = document.createElement("div"); d.className = "panel";
+        d.innerHTML = '<div class="panel-title">Well Comparison</div><div id="compareBox"></div><div class="mini-actions" style="margin-top:8px"><button id="btnCompareCsv">Export comparison CSV</button></div>';
+        panel.parentNode.insertBefore(d, panel.nextSibling);
+        document.getElementById("btnCompareCsv").addEventListener("click", () => this.safe(() => this.exportCompareCsv()));
+      }
     }
 
     _qualityLines() {
@@ -1290,6 +1411,7 @@
         this.pushError(`Validation failed for ${key}: ${value}`);
         return;
       }
+      this._undoPush();
       well.timeSeries[idx][key] = key === "choke_size" ? Math.max(1, Math.round(value)) : value;
       this.recomputeAll("Ready");
       this.renderAll();
@@ -1482,6 +1604,7 @@
         choke_coefficient: cd.chokeCoefficient != null ? cd.chokeCoefficient : null,
         date_display: AppUtils.todayStr()
       };
+      this._undoPush();
       this.projectManager.getActiveWell().timeSeries.push(row);
       this.projectManager.getActiveWell().timeSeries.sort((a, b) => a.time_min - b.time_min);
       this.ui.manualDialog.close();
@@ -1519,6 +1642,7 @@
 
     loadDemo() {
       this.stopAcquisition();
+      this._undoPush();
       const cfg = this.projectManager.project.config;
       if (!cfg.simulationConfigured) {
         cfg.simulationConfigured = true;
@@ -1697,6 +1821,7 @@
         this.safe(() => {
           const rows = this.parseCsv(String(reader.result || ""));
           const well = this.projectManager.getActiveWell();
+          this._undoPush();
           Array.prototype.push.apply(well.timeSeries, rows);
           well.timeSeries.sort((a, b) => a.time_min - b.time_min);
           this.recomputeAll("Ready");

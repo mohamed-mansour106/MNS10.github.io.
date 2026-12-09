@@ -119,6 +119,53 @@
       return rows;
     }
 
+    // Extra illustrative scenarios (synthetic, seeded, not real wells): decline, gas, water, faults.
+    scenarioList() {
+      return [["decline", "Oil well, 60-day decline"], ["gas", "Gas-condensate (high GOR)"], ["water", "High water-cut well"], ["faults", "Data with deliberate faults"]];
+    }
+
+    buildScenarioSeries(name, config) {
+      let seed = 777 + name.length * 131;
+      const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const noise = (a) => (rnd() * 2 - 1) * a;
+      const P = { decline: { n: 240, dt: 360 }, gas: { n: 150, dt: 120 }, water: { n: 240, dt: 180 }, faults: { n: 120, dt: 60 } }[name];
+      if (!P) return [];
+      const demoCfg = Object.assign({ gasSG: 0.7, gasLineId: 6.065 }, config);
+      const rows = []; let cumGas = 0;
+      for (let i = 0; i < P.n; i++) {
+        const tMin = i * P.dt, d = tMin / 1440, f = i / (P.n - 1);
+        let q, gor, wc, whp, temp, ck;
+        if (name === "decline") { const b = 0.4, di = 0.02; q = 1500 / Math.pow(1 + b * di * d, 1 / b); gor = 700 + 200 * f; wc = 0.03 + 0.09 * f; whp = 2800 - 500 * f; temp = 170; ck = 32; }
+        else if (name === "gas") { q = 640 * Math.exp(-0.012 * d); gor = 8000 + 300 * f; wc = 0.005; whp = 4200 - 300 * f; temp = 190; ck = 24; }
+        else if (name === "water") { q = 900 - 500 * f; gor = 450; wc = 0.4 + 0.45 * f; whp = 1800 - 250 * f; temp = 150; ck = 40; }
+        else { q = 1000 + 20 * Math.sin(i / 9); gor = 600; wc = 0.05; whp = 2500 - 0.5 * i; temp = 160; ck = 32; }
+        q *= 1 + noise(0.01); whp *= 1 + noise(0.002); temp += noise(0.5);
+        let gas = q * gor / 1000; const water = q * wc / (1 - wc);
+        if (name === "faults") {
+          if (i >= 10 && i < 50) gas = 600; // stuck gas sensor
+          if (i === 30) whp *= 3;            // pressure spike
+          if (i === 55) q = -20;             // negative oil rate
+          if (i === 80) gas = NaN;           // missing gas reading
+        }
+        let tm = tMin;
+        if (name === "faults") { if (i === 70) tm = (i - 1) * P.dt; if (i > 90) tm += 12 * 60; } // duplicate time, then a 12 h gap
+        const seplineP = 260 + 0.01 * (3600 - whp);
+        const dpv = Number.isFinite(gas) ? (this.orificeDpFromRate({ gas_rate_mscfd: gas, orifice_plate_size: 2.5, sepline_pressure: seplineP, separator_temperature: 105, wellhead_temp_f: temp }, demoCfg) || 0) : 0;
+        if (Number.isFinite(gas)) cumGas += gas * P.dt / 1440;
+        rows.push({
+          time_min: tm, choke_size: ck, wellhead_pressure_psia: AppUtils.round(whp, 3), wellhead_temp_f: AppUtils.round(temp, 2),
+          sepline_pressure: AppUtils.round(seplineP, 2), separator_pressure: 180, separator_temperature: 105,
+          differential_pressure_dp: AppUtils.round(dpv, 3), orifice_plate_size: 2.5, gas_rate_mscfd: Number.isFinite(gas) ? AppUtils.round(gas, 3) : "",
+          gas_rate_60f: Number.isFinite(gas) ? AppUtils.round(this.gasTo60F(gas, temp), 3) : 0, gas_cumulative: cumGas, total_gas_rate: Number.isFinite(gas) ? AppUtils.round(gas, 3) : 0, total_gas_cumulative: cumGas,
+          oil_rate_bopd: AppUtils.round(q, 3), oil_rate_60f: AppUtils.round(q * 0.92, 3), combined_oil_rate_interval: AppUtils.round(q, 3),
+          api_gravity: name === "gas" ? 52 : 36, api_temperature: 110, api_60f: this.api60(name === "gas" ? 52 : 36, 110), shrinkage_factor: 0.92,
+          water_rate: AppUtils.round(water, 3), water_cut: AppUtils.round(wc, 6),
+          gor1: AppUtils.round(gor, 3), gor2: AppUtils.round(gor, 3), total_gor: AppUtils.round(gor, 3), ogr: AppUtils.round(1 / (gor * 1000), 8)
+        });
+      }
+      return rows;
+    }
+
     // Gas volume at flowing temperature -> 60F base (520 R): V60 = V x 520/(T+460). Pressure assumed already at base.
     gasTo60F(rate, tF) {
       const t = Number(tF);
@@ -326,7 +373,7 @@
         // flat-lined sensor
         if (have.length >= 20 && c.k !== "choke_size") {
           let run = 1, mx = 1; for (let i = 1; i < v.length; i++) { if (v[i] === v[i - 1] && Number.isFinite(v[i]) && v[i] !== 0) { run++; if (run > mx) mx = run; } else run = 1; }
-          if (mx >= Math.max(20, Math.floor(rows.length * 0.5))) out.push(c.n + ": " + mx + " identical readings in a row (stuck sensor or copied value?).");
+          if (mx >= Math.max(20, Math.floor(rows.length * 0.15))) out.push(c.n + ": " + mx + " identical readings in a row (stuck sensor or copied value?).");
         }
       });
       const wc = rows.map((r) => num(r.water_cut)).filter(Number.isFinite).filter((x) => x < 0 || x > 1).length;

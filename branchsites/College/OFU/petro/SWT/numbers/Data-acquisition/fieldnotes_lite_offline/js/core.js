@@ -714,6 +714,50 @@
       if (r) r.disabled = !(this._redoStack && this._redoStack.length);
     }
 
+    // ---------- One-click report (opens a print-ready page: use Print > Save as PDF) ----------
+    buildReportHtml() {
+      const esc = (v) => String(v == null ? "" : v).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+      const prevTab = this.activeTab;
+      const charts = [];
+      [["plotTab", this.ui.mainChart, "Plots"], ["rtaTab", this.ui.diagnosticChart, "Rate transient diagnostic"], ["declineTab", this.ui.declineChart, "Decline curve"], ["aiTab", this.ui.forecastChart, "Trend extrapolation"]].forEach((c) => {
+        try { this.switchTab(c[0]); if (c[1] && c[1].width > 0) charts.push({ title: c[2], img: c[1].toDataURL("image/png") }); } catch (e) { /* skip chart */ }
+      });
+      try { this.switchTab(prevTab); } catch (e) { /* ignore */ }
+      const w = this.projectManager.getActiveWell();
+      const cols = this._compareCols(); const data = this._compareData();
+      const table = '<table><thead><tr>' + cols.map((c) => "<th>" + esc(c[1]) + "</th>").join("") + "</tr></thead><tbody>" +
+        data.map((r) => "<tr>" + cols.map((c) => "<td>" + esc(r[c[0]] == null ? "n/a" : r[c[0]]) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+      const summary = esc(this.ui.productionSummary.textContent);
+      const stats = esc(this.ui.quickStats.textContent);
+      const ai = esc(this.ui.aiSummary ? this.ui.aiSummary.textContent : "");
+      const sol = esc(this.ui.solverSummary ? this.ui.solverSummary.textContent : "");
+      return '<!doctype html><html><head><meta charset="utf-8"><title>FieldNotes report - ' + esc(w ? w.name : "") + '</title><style>' +
+        'body{font-family:Arial,Helvetica,sans-serif;color:#111;background:#fff;margin:24px;max-width:900px}h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;border-bottom:1px solid #999;padding-bottom:3px;margin:22px 0 8px}' +
+        'pre{font-family:Consolas,monospace;font-size:11.5px;white-space:pre-wrap;background:#f4f4f4;padding:8px;border:1px solid #ddd}table{border-collapse:collapse;font-size:11px;width:100%}th,td{border:1px solid #bbb;padding:3px 6px;text-align:left}th{background:#eee}' +
+        'img{max-width:100%;border:1px solid #bbb;margin:6px 0;page-break-inside:avoid}.note{color:#555;font-size:11px}@media print{h2{page-break-after:avoid}}</style></head><body>' +
+        '<h1>FieldNotes Pro report</h1><div class="note">Well: ' + esc(w ? w.name : "") + ' | Generated: ' + esc(new Date().toLocaleString()) + ' | Indicative analysis, see assumptions below.</div>' +
+        '<h2>Production summary and calculation basis</h2><pre>' + summary + '</pre>' +
+        '<h2>Quick stats</h2><pre>' + stats + '</pre>' +
+        '<h2>Well comparison</h2>' + table +
+        '<h2>Decline fit</h2><pre>' + sol + '</pre>' +
+        '<h2>Trend extrapolation</h2><pre>' + ai + '</pre>' +
+        '<h2>Charts</h2>' + (charts.length ? charts.map((c) => "<div><b>" + esc(c.title) + '</b><br><img src="' + c.img + '"></div>').join("") : "<div>No chart data.</div>") +
+        "</body></html>";
+    }
+
+    openReport() {
+      const html = this.buildReportHtml();
+      const win = window.open("", "_blank");
+      if (win && win.document) {
+        win.document.open(); win.document.write(html); win.document.close();
+        setTimeout(() => { try { win.focus(); win.print(); } catch (e) { /* user can print manually */ } }, 500);
+        this.log("Report opened (choose Save as PDF in the print dialog).");
+      } else {
+        AppUtils.downloadText("fieldnotes_report.html", html, "text/html");
+        this.log("Pop-up blocked: report downloaded as HTML (open it, then Print > Save as PDF).");
+      }
+    }
+
     // ---------- Well comparison ----------
     _compareData() {
       const cfg = this.projectManager.project.config;
@@ -766,8 +810,15 @@
       const demo = document.getElementById("btnDemo");
       if (demo && !document.getElementById("btnUndo")) {
         const mk = (id, txt, fn) => { const b = document.createElement("button"); b.id = id; b.textContent = txt; b.disabled = true; b.addEventListener("click", () => this.safe(fn)); demo.parentNode.insertBefore(b, demo.nextSibling); return b; };
+        { const b = document.createElement("button"); b.id = "btnPdfReport"; b.textContent = "PDF Report"; b.addEventListener("click", () => this.safe(() => this.openReport())); demo.parentNode.insertBefore(b, demo.nextSibling); }
         mk("btnRedo", "Redo", () => this.redo());
         mk("btnUndo", "Undo", () => this.undo());
+      }
+      if (demo && !document.getElementById("scenarioSel")) {
+        const sel = document.createElement("select"); sel.id = "scenarioSel"; sel.title = "Load an extra illustrative scenario";
+        sel.innerHTML = '<option value="">Scenarios...</option>' + this.dataEngine.scenarioList().map((x) => '<option value="' + x[0] + '">' + x[1] + "</option>").join("");
+        sel.addEventListener("change", () => { const v = sel.value; sel.value = ""; if (v) this.safe(() => this.loadScenario(v)); });
+        demo.parentNode.insertBefore(sel, demo.nextSibling);
       }
       document.addEventListener("keydown", (e) => {
         const t = e.target && e.target.tagName;
@@ -1638,6 +1689,26 @@
       this.renderAiPanel();
       this.renderCharts();
       this.autosave();
+    }
+
+    loadScenario(name) {
+      this.stopAcquisition();
+      const cfg = this.projectManager.project.config;
+      if (!cfg.simulationConfigured) { cfg.simulationConfigured = true; this.dataEngine.ensureProfiles(cfg); }
+      Object.assign(cfg, { gasSG: name === "gas" ? 0.75 : 0.7, gasLineId: 6.065, orificeCd: 0.6, gasZ: 1, gasK: 1.3, oilRateBasis: "stocktank" });
+      const series = this.dataEngine.buildScenarioSeries(name, cfg);
+      if (!series.length) return;
+      this._undoPush();
+      const well = this.projectManager.getActiveWell();
+      const last = series.length ? series[series.length - 1].time_min : 0;
+      series.forEach((pt) => { pt.date_display = AppUtils.dateDaysBack(Math.floor(Math.max(0, last - pt.time_min) / 1440)); });
+      well.timeSeries = series;
+      Object.assign(cfg, { testType: "auto", knownPr: null, h: 20, mu: 0.8, bo: 1.2, rw: 0.35, phi: 0.15, ct: 0.00001, smoothing: 3 });
+      this.configEngine.applyToUi(cfg, this.ui);
+      this.recomputeAll("Ready");
+      this.renderAll();
+      const label = (this.dataEngine.scenarioList().find((x) => x[0] === name) || [0, name])[1];
+      this.log("Scenario loaded: " + label + " (" + series.length + " rows). Synthetic, illustrative data, not a real well.");
     }
 
     loadDemo() {

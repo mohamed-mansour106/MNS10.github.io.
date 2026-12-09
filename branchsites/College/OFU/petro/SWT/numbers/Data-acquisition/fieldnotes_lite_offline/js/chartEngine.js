@@ -288,7 +288,8 @@
 
       ctx.font = "11px sans-serif";
       ctx.fillStyle = "#a6b6d8";
-      ctx.fillText(payload.title || "", 8, 14);
+      const xu = this.xUnit;
+      ctx.fillText((payload.title || "") + ((xu === "hr" || xu === "day") ? "  (x axis: " + (xu === "hr" ? "hours" : "days") + ")" : ""), 8, 14);
 
       if (st.cross) {
         const x = AppUtils.clamp(st.cross.x, pad.l, W - pad.r);

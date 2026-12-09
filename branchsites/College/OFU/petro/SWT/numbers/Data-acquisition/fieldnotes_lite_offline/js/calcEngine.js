@@ -52,7 +52,7 @@
     }
 
     // Nominal pipe ID (inches) for the gas line pipe size choice (schedule 40 standard).
-    const PIPE_ID = { '3': 3.068, '6': 6.065 };
+    const PIPE_ID = { '2': 2.067, '3': 3.068, '4': 4.026, '6': 6.065, '8': 7.981, '10': 10.020, '12': 11.938 };
 
     // Source: Estimate_of_Shrinkage_Factor.html (sh-sep-p, sh-sep-t, sh-gas-sg, sh-oil-api, sh-obs-t -> 1/C19)
     function shrinkageFactor(sepP, sepT, gasSG, oilAPI, obsT) {

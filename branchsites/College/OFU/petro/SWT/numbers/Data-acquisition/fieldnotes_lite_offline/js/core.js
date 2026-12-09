@@ -84,7 +84,14 @@
       } catch (e) { console.warn('debug write failed', e); }
     }
 
+    _polishPipeSizes() {
+      const sel = document.getElementById("mPipeSize");
+      if (!sel || sel.options.length > 2) return;
+      sel.innerHTML = ["2", "3", "4", "6", "8", "10", "12"].map((v) => '<option value="' + v + '"' + (v === "6" ? " selected" : "") + ">" + v + " in (sch 40)</option>").join("");
+    }
+
     _polishProjectTab() {
+      try { this._polishPipeSizes(); } catch (e) { /* cosmetic */ }
       const lab = (id, txt) => { const el = document.getElementById(id); const l = el && el.parentElement; if (l && l.firstChild && l.firstChild.nodeType === 3) l.firstChild.nodeValue = txt; };
       lab("projectFile", "Open project file (.json)");
       lab("csvFile", "Import CSV file (preview first)");
@@ -321,6 +328,19 @@
         this.configEngine.applyToUi(this.projectManager.project.config, this.ui);
         this.buildSimulationWizard();
         if (loaded) this.log("Auto-saved project restored.");
+        this.projectManager.onWarn = (m) => this.log(m);
+        if (loaded) this.projectManager.restoreFullFromIdb().then((ok) => {
+          if (!ok) return;
+          this.safe(() => {
+            this.configEngine.ensure(this.projectManager.project);
+            this.dataEngine.ensureProfiles(this.projectManager.project.config);
+            this.configEngine.applyToUi(this.projectManager.project.config, this.ui);
+            this.refreshWellSelector();
+            this.recomputeAll("Ready");
+            this.renderAll();
+            this.log("Full autosaved project restored from browser database.");
+          });
+        });
 
         this.refreshWellSelector();
         this.recomputeAll("Ready");
@@ -1209,6 +1229,7 @@
 
     renderCharts() {
       const cfg = this.projectManager.project.config;
+      this.chartEngine.xUnit = cfg.timeUnit;
       const activeWell = this.projectManager.getActiveWell();
       const rows = (this.currentProcessed && this.currentProcessed.rows) ? this.currentProcessed.rows : [];
       const allWells = cfg.overlayWells ? this.projectManager.project.wells : [activeWell];

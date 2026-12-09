@@ -65,28 +65,84 @@
       this.project.activeWell = id;
     }
 
+    _idb(fn) {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { reject(new Error("IndexedDB unavailable")); return; }
+        const req = indexedDB.open("fieldnotes_pro_db", 1);
+        req.onupgradeneeded = () => { req.result.createObjectStore("kv"); };
+        req.onerror = () => reject(req.error || new Error("IndexedDB open failed"));
+        req.onsuccess = () => {
+          const db = req.result;
+          let out;
+          try { out = fn(db.transaction("kv", "readwrite").objectStore("kv")); } catch (e) { db.close(); reject(e); return; }
+          out.onsuccess = () => { const v = out.result; db.close(); resolve(v); };
+          out.onerror = () => { db.close(); reject(out.error || new Error("IndexedDB request failed")); };
+        };
+      });
+    }
+
+    _totalRows() {
+      return this.project.wells.reduce((n, w) => n + (Array.isArray(w.timeSeries) ? w.timeSeries.length : 0), 0);
+    }
+
     saveToLocalStorage() {
+      // Large projects: save at most every 20 s (a full JSON write per tick would freeze the page).
+      const now = Date.now();
+      if (this._totalRows() > 2000 && this._lastSave && now - this._lastSave < 20000) {
+        if (!this._saveTimer) this._saveTimer = setTimeout(() => { this._saveTimer = null; try { this.saveToLocalStorage(); } catch (e) { /* ignore */ } }, 20000 - (now - this._lastSave));
+        return;
+      }
+      this._lastSave = now;
+      const warn = (m) => { if (typeof this.onWarn === "function") this.onWarn(m); };
+      let json;
+      try { json = JSON.stringify(this.project); } catch (e) { return; }
+      try {
+        localStorage.setItem(this.storageKey, json);
+        return;
+      } catch (e) { /* too big for localStorage: fall back below */ }
+      // Keep the full project in IndexedDB, and a small copy (last rows) in localStorage as an index.
       const capRows = (wells, n) => wells.map((w) => Object.assign({}, w, {
         timeSeries: Array.isArray(w.timeSeries) && w.timeSeries.length > n ? w.timeSeries.slice(-n) : w.timeSeries
       }));
-      const snapshot = Object.assign({}, this.project, { wells: capRows(this.project.wells, 500) });
-      try {
-        localStorage.setItem(this.storageKey, JSON.stringify(snapshot));
-      } catch (e) {
+      const total = this._totalRows();
+      const small = Object.assign({}, this.project, { wells: capRows(this.project.wells, 500), _fullRows: total });
+      let wroteSmall = false;
+      try { localStorage.setItem(this.storageKey, JSON.stringify(small)); wroteSmall = true; } catch (e) {
         try {
-          const small = Object.assign({}, snapshot, { wells: capRows(snapshot.wells, 100), activity: [], results: {}, aiResults: {} });
-          localStorage.setItem(this.storageKey, JSON.stringify(small));
-        } catch (e2) {
-          /* storage full: skip autosave, never throw */
-        }
+          const tiny = Object.assign({}, small, { wells: capRows(this.project.wells, 100), activity: [], results: {}, aiResults: {} });
+          localStorage.setItem(this.storageKey, JSON.stringify(tiny)); wroteSmall = true;
+        } catch (e2) { /* storage full */ }
       }
+      this._idb((st) => st.put(json, "project")).then(() => {
+        if (!this._idbWarned) { this._idbWarned = true; warn("Large project (" + total + " rows) is autosaved in browser database storage."); }
+      }).catch(() => {
+        if (!this._saveWarned) { this._saveWarned = true; warn("Autosave could not store all " + total + " rows (browser storage full). Only the last rows are kept after refresh. Use Save to download the project file."); }
+      });
+      if (!wroteSmall && !this._saveWarned) { this._saveWarned = true; warn("Autosave failed: browser storage is full. Use Save to download the project file."); }
     }
 
     loadFromLocalStorage() {
       const raw = localStorage.getItem(this.storageKey);
       if (!raw) return false;
-      this.loadFromObject(JSON.parse(raw));
+      const obj = JSON.parse(raw);
+      this.loadFromObject(obj);
+      if (obj && obj._fullRows) this._pendingFull = obj._fullRows;
       return true;
+    }
+
+    // If the small copy was loaded, fetch the full project from IndexedDB. Resolves to true when replaced.
+    restoreFullFromIdb() {
+      if (!this._pendingFull) return Promise.resolve(false);
+      const want = this._pendingFull;
+      this._pendingFull = null;
+      return this._idb((st) => st.get("project")).then((json) => {
+        if (!json) return false;
+        const obj = JSON.parse(json);
+        const n = (obj.wells || []).reduce((a, w) => a + (Array.isArray(w.timeSeries) ? w.timeSeries.length : 0), 0);
+        if (n < this._totalRows() || n < want * 0.5) return false;
+        this.loadFromObject(obj);
+        return true;
+      }).catch(() => false);
     }
 
     loadFromObject(obj) {

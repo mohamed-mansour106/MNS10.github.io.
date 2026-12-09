@@ -73,7 +73,7 @@
       const mk = (ex) => Object.assign({
         time_min: t, choke_size: 0, wellhead_pressure_psia: Pr, wellhead_temp_f: 0, sepline_pressure: 0, separator_pressure: 0, separator_temperature: 0,
         differential_pressure_dp: 0, orifice_plate_size: 2.5, gas_rate_mscfd: 0, gas_rate_60f: 0, gas_cumulative: 0, total_gas_rate: 0, total_gas_cumulative: 0,
-        oil_rate_bopd: 0, oil_rate_60f: 0, combined_oil_rate_interval: 0, api_gravity: 38, api_temperature: 110, api_60f: 38, shrinkage_factor: 0.92,
+        oil_rate_bopd: 0, oil_rate_60f: 0, combined_oil_rate_interval: 0, api_gravity: 38, api_temperature: 110, api_60f: this.api60(38, 110), shrinkage_factor: 0.92,
         water_rate: 0, water_cut: 0, gor1: 0, gor2: 0, total_gor: 0, ogr: 0
       }, ex);
       steps.forEach((s, si) => {
@@ -91,7 +91,7 @@
           rows.push(mk({
             time_min: t, choke_size: s.ck, wellhead_pressure_psia: AppUtils.round(pr, 3), wellhead_temp_f: AppUtils.round(temp, 2),
             sepline_pressure: AppUtils.round(260 + 0.01 * (Pr - pr), 2), separator_pressure: AppUtils.round(180, 2), separator_temperature: AppUtils.round(105 + 0.004 * temp, 2),
-            differential_pressure_dp: AppUtils.round(dpv, 3), gas_rate_mscfd: AppUtils.round(gas, 3), gas_rate_60f: AppUtils.round(gas * ((temp + 460) / 520), 3),
+            differential_pressure_dp: AppUtils.round(dpv, 3), gas_rate_mscfd: AppUtils.round(gas, 3), gas_rate_60f: AppUtils.round(this.gasTo60F(gas, temp), 3),
             gas_cumulative: cumGas, total_gas_rate: AppUtils.round(gas, 3), total_gas_cumulative: cumGas,
             oil_rate_bopd: AppUtils.round(q, 3), oil_rate_60f: AppUtils.round(q * 0.92, 3), combined_oil_rate_interval: AppUtils.round(q, 3),
             water_rate: AppUtils.round(water, 3), water_cut: AppUtils.round(water / (q + water), 6),
@@ -116,6 +116,21 @@
         }));
       }
       return rows;
+    }
+
+    // Gas volume at flowing temperature -> 60F base (520 R): V60 = V x 520/(T+460). Pressure assumed already at base.
+    gasTo60F(rate, tF) {
+      const t = Number(tF);
+      return Number(rate) * 520 / ((Number.isFinite(t) ? t : 60) + 460);
+    }
+
+    // Corrected API gravity at 60F, using the same equation as the API Gravity Correction calculator (calcEngine).
+    api60(api, tF) {
+      const a = Number(api);
+      if (!(a > 0)) return Number.isFinite(a) ? a : 0;
+      const calc = window.fieldnotesCalc && window.fieldnotesCalc.apiCorrection;
+      const r = calc ? calc(a, Number.isFinite(Number(tF)) ? Number(tF) : 60) : null;
+      return r && Number.isFinite(r.api60) ? r.api60 : a;
     }
 
     simulateNextPoint(well, config) {
@@ -151,11 +166,11 @@
 
       const shrink = AppUtils.clamp(g("shrinkage_factor"), 0.4, 1.5);
       const oil60 = oil * shrink;
-      const gas60 = gas * ((wellheadTemp + 460) / 520);
+      const gas60 = this.gasTo60F(gas, wellheadTemp);
 
       const api = Math.max(1, g("api_gravity"));
       const apiTemp = g("api_temperature");
-      const api60 = api + 0.001 * (apiTemp - 60);
+      const api60 = this.api60(api, apiTemp);
 
       const waterCut = water / Math.max(1e-6, oil + water);
       const gor = gas / Math.max(1e-6, oil);
@@ -274,8 +289,8 @@
         src.total_gor = src.gor1;
         src.ogr = src.oil_rate_bopd / Math.max(1e-6, src.gas_rate_mscfd);
         src.oil_rate_60f = src.oil_rate_bopd * AppUtils.num(src.shrinkage_factor, 1);
-        src.gas_rate_60f = src.gas_rate_mscfd * ((AppUtils.num(src.wellhead_temp_f, 60) + 460) / 520);
-        src.api_60f = AppUtils.num(src.api_gravity, 0) + 0.001 * (AppUtils.num(src.api_temperature, 60) - 60);
+        src.gas_rate_60f = this.gasTo60F(src.gas_rate_mscfd, AppUtils.num(src.wellhead_temp_f, 60)); // ENGINEERING CHANGE: x 520/(T+460)
+        src.api_60f = this.api60(src.api_gravity, src.api_temperature); // ENGINEERING CHANGE: full API correction (calcEngine)
         src.differential_pressure_dp = 0.5 * AppUtils.num(src.differential_pressure_dp, 0) + 0.5 * (0.008 * src.gas_rate_mscfd / Math.max(0.2, src.orifice_plate_size * src.orifice_plate_size));
 
         src.delta_p = src.oil_rate_bopd * (config.unitSystem === "field" ? config.pressureDropR : 0.0042);

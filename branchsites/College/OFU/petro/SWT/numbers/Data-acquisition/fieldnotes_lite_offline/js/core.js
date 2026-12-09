@@ -1400,7 +1400,7 @@
       const well = this.projectManager.getActiveWell();
       const allRows = rows || [];
       const data = (this._modelOnly || allRows.length <= 200) ? allRows : allRows.slice(-200);
-      const tdata = this._modelOnly ? this._bucketRows(allRows, this._xlBucketMin || 15) : data;
+      const tdata = this._modelOnly ? this._bucketRows(allRows, this._xlBucketN || 15) : data;
       const NA = "N/A";
       const num = (v, d) => (v == null || !Number.isFinite(v)) ? "" : String(AppUtils.round(v, d == null ? 2 : d));
       const last = data.length ? data[data.length - 1] : null;
@@ -1509,27 +1509,23 @@
       };
     }
 
-    _bucketRows(rows, minutes) {
-      // Average every numeric column over fixed time buckets (default 15 min). Cumulative columns keep the last value of the bucket.
-      const out = [], map = new Map();
-      (rows || []).forEach((r) => {
-        const t = Number(r.time_min);
-        if (!Number.isFinite(t)) return;
-        const k = Math.floor(t / minutes + 1e-9);
-        let b = map.get(k);
-        if (!b) { b = { k: k, first: r, n: {}, s: {}, last: r }; map.set(k, b); out.push(b); }
-        b.last = r;
-        Object.keys(r).forEach((f) => {
-          const v = r[f];
-          if (typeof v === "number" && Number.isFinite(v)) { b.s[f] = (b.s[f] || 0) + v; b.n[f] = (b.n[f] || 0) + 1; }
+    _bucketRows(rows, size) {
+      // Average every numeric column over each block of `size` consecutive readings (default 15).
+      // The block is labelled with its last reading (time/date). Cumulative columns keep the last value.
+      const list = (rows || []).filter((r) => Number.isFinite(Number(r.time_min)));
+      const out = [];
+      for (let i = 0; i < list.length; i += size) {
+        const blk = list.slice(i, i + size), last = blk[blk.length - 1];
+        const o = Object.assign({}, last);
+        Object.keys(last).forEach((f) => {
+          if (typeof last[f] !== "number") return;
+          if (/cumulative/i.test(f) || f === "time_min") return;
+          const vs = blk.map((r) => r[f]).filter((v) => typeof v === "number" && Number.isFinite(v));
+          if (vs.length) o[f] = vs.reduce((a, b) => a + b, 0) / vs.length;
         });
-      });
-      return out.map((b) => {
-        const o = Object.assign({}, b.first);
-        Object.keys(b.s).forEach((f) => { o[f] = /cumulative/i.test(f) ? b.last[f] : b.s[f] / b.n[f]; });
-        o.time_min = b.k * minutes;
-        return o;
-      });
+        out.push(o);
+      }
+      return out;
     }
 
     _calH(ph) {

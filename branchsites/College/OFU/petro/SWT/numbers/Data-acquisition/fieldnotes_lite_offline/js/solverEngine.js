@@ -191,21 +191,27 @@
       return out;
     }
 
+    // Remaining recoverable oil from tNow to the economic limit (or the horizon, whichever is first).
+    // Limit (bopd) and horizon (days) are adjustable: this.eurLimit, this.eurHorizon.
     estimateEUR(fit, tNow) {
-      const qLimit = 1;
+      const qLimit = Math.max(1e-6, Number(this.eurLimit) > 0 ? Number(this.eurLimit) : 1);
+      const horizon = Number(this.eurHorizon) > 0 ? Number(this.eurHorizon) : 100000;
       const qNow = this.rate(fit, tNow);
       if (qNow <= qLimit) return 0;
-
-      let np = 0;
-      if (fit.type === "Exponential") {
-        np = (fit.qi / fit.di) * (Math.exp(-fit.di * tNow) - qLimit / fit.qi);
-      } else if (fit.type === "Harmonic") {
-        const term = Math.log((1 + fit.di * 100000) / (1 + fit.di * tNow));
-        np = (fit.qi / fit.di) * Math.max(0, term);
-      } else {
-        const b = fit.b;
-        const a = Math.pow(1 + b * fit.di * tNow, (b - 1) / b);
-        np = fit.qi / ((1 - b) * fit.di) * Math.max(0, 1 - a);
+      const qi = Math.max(1e-12, fit.qi), di = Math.max(1e-12, fit.di);
+      let tLim;
+      if (fit.type === "Exponential") tLim = Math.log(qi / qLimit) / di;
+      else if (fit.type === "Harmonic") tLim = (qi / qLimit - 1) / di;
+      else { const b = Math.max(1e-6, fit.b); tLim = (Math.pow(qi / qLimit, b) - 1) / (b * di); }
+      const t2 = Math.min(tNow + horizon, tLim);
+      if (!(t2 > tNow)) return 0;
+      let np;
+      if (fit.type === "Exponential") np = (qi / di) * (Math.exp(-di * tNow) - Math.exp(-di * t2));
+      else if (fit.type === "Harmonic") np = (qi / di) * Math.log((1 + di * t2) / (1 + di * tNow));
+      else {
+        const b = Math.max(1e-6, fit.b);
+        if (Math.abs(1 - b) < 1e-6) np = (qi / di) * Math.log((1 + di * t2) / (1 + di * tNow));
+        else { const e = (b - 1) / b; np = qi / ((1 - b) * di) * (Math.pow(1 + b * di * tNow, e) - Math.pow(1 + b * di * t2, e)); }
       }
       return Math.max(0, np);
     }

@@ -186,7 +186,11 @@
       const last = idx ? well.timeSeries[idx - 1] : null;
       const tMin = last ? last.time_min + config.sampleIntervalSec / 60 : 0;
 
-      const g = (k) => this.generateField(config.simulationProfiles[k], idx);
+      // Trends use elapsed time (expressed in reference-sample units), not the row number.
+      if (!(config.simRefSec > 0)) config.simRefSec = Math.max(1, Number(config.sampleIntervalSec) || 1);
+      const ie = tMin * 60 / config.simRefSec;
+      if (idx === 0 || this._seedKey !== String(config.simSeed)) this.applySeed(config.simSeed);
+      const g = (k) => this.generateField(config.simulationProfiles[k], ie);
 
       const choke = Math.max(1, Math.round(g("choke_size"))); // whole 64ths of an inch
       const orifice = Number.isFinite(Number(well.orifice_plate_size)) && Number(well.orifice_plate_size) > 0 ? Number(well.orifice_plate_size) : Math.max(0.1, g("orifice_plate_size"));
@@ -266,6 +270,15 @@
       return point;
     }
 
+    // Seed: a number gives a repeatable simulation; blank/0 uses true random numbers.
+    applySeed(seedVal) {
+      this._seedKey = String(seedVal);
+      const n = Number(seedVal);
+      if (!Number.isFinite(n) || seedVal === "" || seedVal == null || n === 0) { AppUtils.rng = Math.random; return; }
+      let s = (n | 0);
+      AppUtils.rng = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    }
+
     generateField(profile, i) {
       const p = profile || { mode: "range", min: 0, max: 1, avg: 0.5, std: 0.1, trend: "static", noise: 0.2 };
       let base;
@@ -273,14 +286,14 @@
       else {
         const mn = AppUtils.num(p.min, 0);
         const mx = AppUtils.num(p.max, mn + 1);
-        base = mn + Math.random() * (mx - mn);
+        base = mn + (AppUtils.rng ? AppUtils.rng() : Math.random()) * (mx - mn);
       }
 
       const trend = p.trend || "static";
       if (trend === "declining") base *= Math.max(0.01, 1 - 0.0015 * i);
       else if (trend === "increasing") base *= (1 + 0.0015 * i);
       else if (trend === "step") {
-        const step = i > 120 ? 1.25 : 1;
+        const step = i > (Number(p.stepAfter) > 0 ? Number(p.stepAfter) : 120) ? 1.25 : 1; // elapsed, in reference samples
         base *= step;
       } else if (trend === "random") {
         base += AppUtils.num(p.std, Math.max(1, Math.abs(base * 0.1))) * AppUtils.gaussian();

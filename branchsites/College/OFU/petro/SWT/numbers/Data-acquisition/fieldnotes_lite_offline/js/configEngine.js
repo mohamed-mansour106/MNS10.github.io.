@@ -20,6 +20,9 @@
         bo: 1.2,
         testType: "auto",
         oilRateBasis: "stocktank",
+        eurLimit: 1,
+        eurHorizon: 100000,
+        simSeed: null,
         gasSG: null,
         gasLineId: null,
         orificeCd: 0.6,
@@ -56,6 +59,7 @@
       const nv = (e) => { if (!e || e.value === "" || e.value == null) return null; const n = Number(e.value); return Number.isFinite(n) && n > 0 ? n : null; };
       if (el.cfgTestType) config.testType = ["auto", "flow", "buildup"].indexOf(el.cfgTestType.value) >= 0 ? el.cfgTestType.value : "auto";
       if (el.cfgOilBasis) { config.oilRateBasis = el.cfgOilBasis.value === "separator" ? "separator" : "stocktank"; config.gasSG = nv(el.cfgGasSG); config.gasLineId = nv(el.cfgLineId); config.orificeCd = nv(el.cfgCd) || 0.6; config.gasZ = nv(el.cfgGasZ) || 1; config.gasK = nv(el.cfgGasK) || 1.3; }
+      if (el.cfgEurLimit) { config.eurLimit = nv(el.cfgEurLimit) > 0 ? nv(el.cfgEurLimit) : 1; config.eurHorizon = nv(el.cfgEurHorizon) > 0 ? nv(el.cfgEurHorizon) : 100000; config.simSeed = el.cfgSimSeed.value === "" ? null : Number(el.cfgSimSeed.value); }
       if (el.cfgKnownPr) { config.knownPr = nv(el.cfgKnownPr); config.h = nv(el.cfgH); config.mu = nv(el.cfgMu); config.rw = nv(el.cfgRw); config.phi = nv(el.cfgPhi); config.ct = nv(el.cfgCt); const b = nv(el.cfgBo); if (b) config.bo = b; }
       this.validate(config);
       return config;
@@ -74,6 +78,7 @@
       el.cfgOverlayWells.checked = !!config.overlayWells;
       if (el.cfgTestType) el.cfgTestType.value = config.testType || "auto";
       if (el.cfgOilBasis) { const sv2 = (e, v) => { e.value = v == null ? "" : v; }; el.cfgOilBasis.value = config.oilRateBasis || "stocktank"; sv2(el.cfgGasSG, config.gasSG); sv2(el.cfgLineId, config.gasLineId); sv2(el.cfgCd, config.orificeCd); sv2(el.cfgGasZ, config.gasZ); sv2(el.cfgGasK, config.gasK); }
+      if (el.cfgEurLimit) { el.cfgEurLimit.value = config.eurLimit == null ? 1 : config.eurLimit; el.cfgEurHorizon.value = config.eurHorizon == null ? 100000 : config.eurHorizon; el.cfgSimSeed.value = config.simSeed == null ? "" : config.simSeed; }
       if (el.cfgKnownPr) { const sv = (e, v) => { e.value = v == null ? "" : v; }; sv(el.cfgKnownPr, config.knownPr); sv(el.cfgH, config.h); sv(el.cfgMu, config.mu); sv(el.cfgRw, config.rw); sv(el.cfgPhi, config.phi); sv(el.cfgCt, config.ct); sv(el.cfgBo, config.bo); }
     }
 

@@ -110,15 +110,27 @@
       return "Stable";
     }
 
+    // Compares the recent slope with the earlier slope (per sample). Rates fall when slope < 0.
+    // Decline is "Accelerating" when the recent slope is clearly steeper (more negative) than before.
     declineAcceleration(values) {
       if (values.length < 12) return "Insufficient";
       const n = values.length;
       const mid = Math.floor(n * 0.65);
       const s1 = this.simpleSlope(values.slice(0, mid));
       const s2 = this.simpleSlope(values.slice(mid));
-      if (s2 < s1 * 1.35) return "Accelerating";
-      if (s2 > s1 * 0.85) return "Flattening";
-      return "Steady";
+      const scale = Math.max(1e-9, Math.abs(AppUtils.average(values)));
+      const tol = 0.0005 * scale; // slopes within 0.05% of mean rate per sample count as equal
+      if (Math.abs(s1) < tol && Math.abs(s2) < tol) return "Steady";
+      if (s1 >= 0 && s2 >= 0) return s2 > s1 + tol ? "Rising faster" : (s2 < s1 - tol ? "Rise slowing" : "Steady");
+      if (s1 < 0 && s2 >= 0) return "Flattening / recovering";
+      if (s1 >= 0 && s2 < 0) return "Declining (turned down)";
+      // Compare fractional decline (slope / mean rate) so a normal exponential decline reads "Steady".
+      const m1 = Math.max(1e-9, Math.abs(AppUtils.average(values.slice(0, mid))));
+      const m2 = Math.max(1e-9, Math.abs(AppUtils.average(values.slice(mid))));
+      const r1 = s1 / m1, r2 = s2 / m2;
+      if (r2 < r1 * 1.15) return "Accelerating decline";
+      if (r2 > r1 * 0.85) return "Flattening decline";
+      return "Steady decline";
     }
 
     simpleSlope(values) {

@@ -123,7 +123,11 @@
           '<label>Gas line ID (in)<input id="cfgLineId" type="number" min="0" step="any"></label>' +
           '<label>Orifice Cd (assumed 0.6)<input id="cfgCd" type="number" min="0" step="any"></label>' +
           '<label>Gas Z (assumed 1.0)<input id="cfgGasZ" type="number" min="0" step="any"></label>' +
-          '<label>Gas cp/cv k (assumed 1.3)<input id="cfgGasK" type="number" min="0" step="any"></label>';
+          '<label>Gas cp/cv k (assumed 1.3)<input id="cfgGasK" type="number" min="0" step="any"></label>' +
+          '<div style="grid-column:1/-1;font-weight:600;margin-top:4px">Decline limits and simulation</div>' +
+          '<label>EUR economic limit (bopd)<input id="cfgEurLimit" type="number" min="0" step="any"></label>' +
+          '<label>EUR horizon (days)<input id="cfgEurHorizon" type="number" min="0" step="any"></label>' +
+          '<label>Simulation seed (blank = random)<input id="cfgSimSeed" type="number" step="1"></label>';
         form.appendChild(box);
       }
       const tabs = document.getElementById("summaryChartTabs");
@@ -196,7 +200,7 @@
         cfgLogScale: byId("cfgLogScale"),
         cfgOverlayWells: byId("cfgOverlayWells"),
         cfgTestType: byId("cfgTestType"), cfgKnownPr: byId("cfgKnownPr"), cfgH: byId("cfgH"), cfgMu: byId("cfgMu"),
-        cfgOilBasis: byId("cfgOilBasis"), cfgGasSG: byId("cfgGasSG"), cfgLineId: byId("cfgLineId"), cfgCd: byId("cfgCd"), cfgGasZ: byId("cfgGasZ"), cfgGasK: byId("cfgGasK"),
+        cfgOilBasis: byId("cfgOilBasis"), cfgGasSG: byId("cfgGasSG"), cfgLineId: byId("cfgLineId"), cfgCd: byId("cfgCd"), cfgGasZ: byId("cfgGasZ"), cfgGasK: byId("cfgGasK"), cfgEurLimit: byId("cfgEurLimit"), cfgEurHorizon: byId("cfgEurHorizon"), cfgSimSeed: byId("cfgSimSeed"),
         cfgBo: byId("cfgBo"), cfgRw: byId("cfgRw"), cfgPhi: byId("cfgPhi"), cfgCt: byId("cfgCt"),
         quickStats: byId("quickStats"),
         gridContainer: byId("gridContainer"),
@@ -246,6 +250,10 @@
 
     init() {
       this.safe(() => {
+        // Honest labels: this tab extrapolates trends, it is not a trained AI model.
+        const ren = { "AI Forecast": "Trend Extrapolation", "AI Forecast Curves": "Trend Extrapolation Curves", "AI Insights": "Trend Insights", "AI Prediction Panel": "Trend Extrapolation Panel" };
+        document.querySelectorAll(".tab,.panel-title,.dock-header").forEach((el) => { const t = el.textContent.trim(); if (ren[t]) el.textContent = ren[t]; });
+        document.querySelectorAll("label").forEach((el) => { if (el.textContent.trim() === "Enable AI Prediction") { const n = Array.from(el.childNodes).find((c) => c.nodeType === 3 && /AI Prediction/.test(c.nodeValue)); if (n) n.nodeValue = " Enable trend extrapolation"; } });
         window.addEventListener("error", (e) => {
           this.pushError(`Runtime error: ${e.message}`);
         });
@@ -381,7 +389,7 @@
         this.ui.cfgTimeUnit, this.ui.cfgUnitSystem, this.ui.cfgEnableAi, this.ui.cfgEnableSolver,
         this.ui.cfgLogScale, this.ui.cfgOverlayWells,
         this.ui.cfgTestType, this.ui.cfgKnownPr, this.ui.cfgH, this.ui.cfgMu, this.ui.cfgBo, this.ui.cfgRw, this.ui.cfgPhi, this.ui.cfgCt,
-        this.ui.cfgOilBasis, this.ui.cfgGasSG, this.ui.cfgLineId, this.ui.cfgCd, this.ui.cfgGasZ, this.ui.cfgGasK
+        this.ui.cfgOilBasis, this.ui.cfgGasSG, this.ui.cfgLineId, this.ui.cfgCd, this.ui.cfgGasZ, this.ui.cfgGasK, this.ui.cfgEurLimit, this.ui.cfgEurHorizon, this.ui.cfgSimSeed
       ].filter(Boolean);
       cfgInputs.forEach((el, idx) => this.on(el, "change", () => this.safe(() => {
         this.configEngine.updateFromUi(this.projectManager.project.config, this.ui);
@@ -585,6 +593,7 @@
       const result = this.dataEngine.processWell(active, cfg);
       this.currentProcessed = result;
 
+      this.solverEngine.eurLimit = cfg.eurLimit; this.solverEngine.eurHorizon = cfg.eurHorizon;
       if (cfg.enableSolver) {
         this.currentSolver = this.solverEngine.solve(result.rows);
         project.results[active.id] = this.currentSolver;
@@ -717,10 +726,11 @@
       }
       this.ui.aiSummary.textContent = [
         ai.message,
-        `30-day Oil: ${AppUtils.round(f30.oil, 2)}`,
-        `90-day Oil: ${AppUtils.round(f90.oil, 2)}`,
-        `30-day Pressure: ${AppUtils.round(f30.pressure, 2)}`,
-        `90-day Pressure: ${AppUtils.round(f90.pressure, 2)}`,
+        `Trend extrapolation (not a reservoir model). Oil basis: ${this._oilForecast(30).src}; pressure/GOR: linear trend.`,
+        `30-day Oil: ${AppUtils.round(this._oilForecast(30).pts.slice(-1)[0].oil, 2)}`,
+        `90-day Oil: ${AppUtils.round(this._oilForecast(90).pts.slice(-1)[0].oil, 2)}`,
+        `30-day Pressure (linear): ${AppUtils.round(f30.pressure, 2)}`,
+        `90-day Pressure (linear): ${AppUtils.round(f90.pressure, 2)}`,
         `Pressure anomalies: ${ai.pressureAlerts.length}`,
         `Outliers: ${ai.outliers.length}`,
         `Trend: ${ai.declineClass}`,
@@ -742,9 +752,17 @@
         `qi: ${AppUtils.round(s.qi, 4)}`,
         `Di: ${AppUtils.round(s.di, 6)}`,
         `b: ${AppUtils.round(s.b, 4)}`,
-        `EUR: ${AppUtils.round(s.eur, 2)} bbl`,
+        `EUR (remaining, to ${this.solverEngine.eurLimit || 1} bopd limit, horizon ${this.solverEngine.eurHorizon || 100000} d): ${AppUtils.round(s.eur, 2)} bbl`,
+        "Note: fits run on moving-average smoothed rates (window = Smoothing setting).",
         `Pressure Trend: ${s.pressureBuild}`
       ].join("\n");
+    }
+
+    // Oil forecast for the trend tab: uses the decline-curve fit when it exists, else the linear trend.
+    _oilForecast(days) {
+      const s = this.currentSolver, ai = this.currentAi;
+      if (s && s.ok && Array.isArray(s.forecast) && s.forecast.length >= days) return { src: "decline fit (" + s.model + ")", pts: s.forecast.slice(0, days).map((p) => ({ day: p.day, oil: p.q })) };
+      return { src: "linear trend (no decline fit)", pts: ai.forecast90.slice(0, days).map((f) => ({ day: f.day, oil: f.oil })) };
     }
 
     renderAiPanel() {
@@ -764,7 +782,7 @@
         return;
       }
       this.ui.aiPanelSummary.textContent = [
-        `90-Day Forecast: ${AppUtils.round(last90.oil, 2)} bbl/d`,
+        `90-Day Oil: ${AppUtils.round(this._oilForecast(90).pts.slice(-1)[0].oil, 2)} bbl/d [${this._oilForecast(90).src}]`,
         `Trend: ${ai.declineClass}`,
         `GOR slope: ${AppUtils.round(ai.gorReg.slope, 6)} (GOR in Mscf/bbl per time unit)`,
         `Pressure projection: ${AppUtils.round(last90.pressure, 2)} psia`,
@@ -1104,11 +1122,12 @@
 
       const aiSeries = [];
       if (this.currentAi && this.currentAi.ok && this.currentAi.forecastValid !== false) {
-        aiSeries.push({ name: "AI 30d Oil", axis: "left", color: "#f3c96b", points: this.currentAi.forecast30.map((f) => ({ x: f.day, y: f.oil })) });
-        aiSeries.push({ name: "AI 90d Oil", axis: "left", color: "#22c55e", points: this.currentAi.forecast90.map((f) => ({ x: f.day, y: f.oil })) });
-        aiSeries.push({ name: "AI Pressure", axis: "right", color: "#b08eff", points: this.currentAi.forecast90.map((f) => ({ x: f.day, y: f.pressure })) });
+        const o30 = this._oilForecast(30), o90 = this._oilForecast(90);
+        aiSeries.push({ name: "Oil 30d (" + o30.src + ")", axis: "left", color: "#f3c96b", points: o30.pts.map((f) => ({ x: f.day, y: f.oil })) });
+        aiSeries.push({ name: "Oil 90d (" + o90.src + ")", axis: "left", color: "#22c55e", points: o90.pts.map((f) => ({ x: f.day, y: f.oil })) });
+        aiSeries.push({ name: "Pressure (linear trend)", axis: "right", color: "#b08eff", points: this.currentAi.forecast90.map((f) => ({ x: f.day, y: f.pressure })) });
       }
-      if (this.activeTab === "aiTab") this.chartEngine.render(this.ui.forecastChart, { title: "AI Forecast", series: aiSeries }, { logScale: false });
+      if (this.activeTab === "aiTab") this.chartEngine.render(this.ui.forecastChart, { title: "Trend Extrapolation", series: aiSeries }, { logScale: false });
 
       if (this.activeTab === "summaryTab") this._renderReportTables(rows);
       this._buildFieldSettings();
@@ -1467,6 +1486,7 @@
     runSolverOnly() {
       this.setStatus("Solving", 0);
       const t0 = performance.now();
+      { const c2 = this.configEngine.ensure(this.projectManager.project); this.solverEngine.eurLimit = c2.eurLimit; this.solverEngine.eurHorizon = c2.eurHorizon; }
       this.currentSolver = this.solverEngine.solve(this.currentProcessed ? this.currentProcessed.rows : []);
       if (this.currentSolver.ok) this.log("Solver executed.");
       const dt = performance.now() - t0;

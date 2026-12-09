@@ -37,7 +37,7 @@
       arrow.style.left = Math.max(4, Math.min(window.innerWidth - 40, r.left + r.width / 2 - 14)) + "px";
       arrow.style.top = (below ? r.bottom + 2 : r.top - 40) + "px";
       box.style.top = below ? (r.bottom + 40) + "px" : "auto"; if (!below) box.style.bottom = (window.innerHeight - r.top + 44) + "px";
-    } else { box.style.top = "30%"; }
+    } else { box.style.top = "auto"; box.style.bottom = "16px"; }
   }
   function start() { i = 0; end(); show(); }
   root.OFUTour = { start: start, reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} } };

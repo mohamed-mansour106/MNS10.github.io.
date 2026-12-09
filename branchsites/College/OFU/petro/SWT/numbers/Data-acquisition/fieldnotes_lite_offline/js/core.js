@@ -905,7 +905,7 @@
     _analysisLines(a) {
       if (!a) return [];
       const R = (v, d) => (v == null || !Number.isFinite(v) ? "n/a" : String(AppUtils.round(v, d)));
-      const L = ["", "Test analysis (mode: " + a.mode + ")", "Pressure used = recorded pressure column (wellhead); kh/skin are indicative, bottom-hole pressure is needed for design values."];
+      const L = ["", "Test analysis (mode: " + a.mode + ")", (a.pressureBasis ? "Pressure used = estimated bottom-hole pressure from the wellhead reading (" + a.pressureBasis + " estimate, static, no friction); kh/skin are indicative." : "Pressure used = recorded pressure column (wellhead); kh/skin are indicative, bottom-hole pressure is needed for design values.")];
       if (a.build) {
         const b = a.build;
         L.push("Buildup: Horner slope m = " + R(b.m, 2) + " psi/cycle, tp = " + R(b.tpHr, 2) + " hr, q before shut-in = " + R(b.q, 1) + " bopd");

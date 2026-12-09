@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FieldNotes Pro - Production Data Acquisition</title>
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -358,6 +358,35 @@
         <label>Separator Size / W.P.<input id="rh_sepSize" type="text"></label>
         <label>PTB / CO2 / H2S<input id="rh_ptb" type="text"></label>
       </div>
+      <div class="panel-title" style="margin-top:8px;">Calibration Constants (fixed values for Export Excel; empty = typical placeholder, verify)</div>
+      <div class="config-form">
+        <label>MPS Supervisor<input id="rh_mps" type="text"></label>
+        <label>Flange Taps<input id="rh_flangeTaps" type="text"></label>
+        <label>Differential Range<input id="rh_diffRange" type="text"></label>
+        <label>Calibrated By<input id="rh_calibBy" type="text"></label>
+        <label>Date of Calibration<input id="rh_calibDate" type="text"></label>
+        <label>2in Oil Meter factor<input id="rh_om2" type="text"></label>
+        <label>1in Oil Meter factor<input id="rh_om1" type="text"></label>
+        <label>2in Water Meter factor<input id="rh_wm2" type="text"></label>
+        <label>Shrinkage: Meter Volume (cc)<input id="rh_shVol" type="text"></label>
+        <label>Shrinkage: Time (hour)<input id="rh_shTime" type="text"></label>
+        <label>Shrinkage: Temp (F)<input id="rh_shTemp" type="text"></label>
+        <label>Shrinkage: Recovery (cc)<input id="rh_shRec" type="text"></label>
+        <label>Shrinkage: Percent Recovered<input id="rh_shPct" type="text"></label>
+        <label>Liquid Volume Cap.<input id="rh_liqCap" type="text"></label>
+        <label>Gas Volume Cap.<input id="rh_gasCap" type="text"></label>
+        <label>Type Liquid Meter<input id="rh_liqMeter" type="text"></label>
+        <label>Gas factor Fn<input id="rh_gFn" type="text"></label>
+        <label>Gas factor Fpb<input id="rh_gFpb" type="text"></label>
+        <label>Gas factor Ftb<input id="rh_gFtb" type="text"></label>
+        <label>Gas factor Fgr<input id="rh_gFgr" type="text"></label>
+        <label>Gas factor Ftf<input id="rh_gFtf" type="text"></label>
+        <label>Gas factor Fpv<input id="rh_gFpv" type="text"></label>
+        <label>Gas factor Y<input id="rh_gY" type="text"></label>
+        <label>Gas factor Fc/Fb<input id="rh_gFcFb" type="text"></label>
+        <label>Gas factor Fsl/Fr<input id="rh_gFslFr" type="text"></label>
+        <label>Gas factor C<input id="rh_gC" type="text"></label>
+      </div>
       <div class="wizard-actions">
         <button value="cancel" formnovalidate>Cancel</button>
         <button id="btnManualAdd" value="add">Add Row</button>
@@ -365,17 +394,17 @@
     </form>
   </dialog>
 
-  <script src="js/calcEngine.js?v=19"></script>
-  <script src="js/utils.js?v=19"></script>
-  <script src="js/projectManager.js?v=19"></script>
-  <script src="js/configEngine.js?v=19"></script>
-  <script src="js/dataEngine.js?v=19"></script>
-  <script src="js/solverEngine.js?v=19"></script>
-  <script src="js/aiEngine.js?v=19"></script>
-  <script src="js/gridEngine.js?v=19"></script>
-  <script src="js/chartEngine.js?v=19"></script>
-  <script src="js/xlsxExport.js?v=19"></script>
-  <script src="js/core.js?v=19"></script>
+  <script src="js/calcEngine.js?v=20"></script>
+  <script src="js/utils.js?v=20"></script>
+  <script src="js/projectManager.js?v=20"></script>
+  <script src="js/configEngine.js?v=20"></script>
+  <script src="js/dataEngine.js?v=20"></script>
+  <script src="js/solverEngine.js?v=20"></script>
+  <script src="js/aiEngine.js?v=20"></script>
+  <script src="js/gridEngine.js?v=20"></script>
+  <script src="js/chartEngine.js?v=20"></script>
+  <script src="js/xlsxExport.js?v=20"></script>
+  <script src="js/core.js?v=20"></script>
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
 </body>
 </html>

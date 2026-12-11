@@ -122,6 +122,73 @@
             .lbp-btn{display:block;margin-top:12px;text-align:center;background:#1b6fb5;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:600}
             </style>
 
+            <div id="ofuCertificateTracker" hidden></div>
+            <template id="ofuCertificateTemplate"><style>[hidden]{display:none!important}.cert-body{margin:16px 0 22px;line-height:1.45;color:#203639}.cert-body h2{font-size:20px;margin:18px 0 10px}.cert-body h2 span{font-size:14px;color:#486861;margin-left:6px}.cert-body h3{font-size:17px;margin:0 0 5px;overflow-wrap:anywhere}.cert-body p{margin:0 0 13px;overflow-wrap:anywhere}.cert-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cert-body button,.cert-body input,.cert-body textarea{font:inherit;box-sizing:border-box}.cert-body button{min-height:44px;border:1px solid #a7c0b9;border-radius:9px;background:white;padding:7px 12px;color:#174c43;cursor:pointer}.cert-body button.cert-primary{background:#205f54;color:white;border:1px solid #205f54;font-weight:650}.cert-body button:disabled{opacity:.55;cursor:default}.cert-form,.cert-item,.cert-empty{padding:13px;border:1px solid #d1e0dd;border-radius:12px;margin:10px 0;background:#f3f9f7}.cert-form h2{margin-top:0}.cert-body label{display:block;font-weight:650;margin-bottom:10px}.cert-body small{font-weight:400}.cert-body input,.cert-body textarea{color:#203639;background:white;border:1px solid #90a9a5;border-radius:8px;width:100%;min-width:0;min-height:43px;padding:7px 9px;margin-top:4px;font-size:16px}.cert-body textarea{min-height:58px;resize:vertical}.cert-body .cert-status{color:#205f54;margin:7px 0;min-height:1.1em}
+.cert-document-actions{margin:10px 0 12px;padding:10px 0;border-top:1px solid #d1e0dd;border-bottom:1px solid #d1e0dd}.cert-document-actions button{flex:1 1 130px}.cert-document-status{color:#486861;font-size:14px}.cert-document-actions+.cert-actions button{font-size:14px}.cert-document-actions button{min-height:55px}.cert-file-note{margin-top:5px!important;color:#486861;font-size:14px}dialog{margin:0;box-sizing:border-box;width:min(92%,700px);max-height:90dvh;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);border:1px solid #90a9a5;border-radius:13px;color:#203639;padding:14px}dialog::backdrop{background:#172b2bcc}dialog h2{margin-top:0!important;overflow-wrap:anywhere}#viewerMedia canvas,#viewerMedia img{display:block;max-width:100%;max-height:65dvh;object-fit:contain;margin:auto}#viewerMedia canvas{height:auto}#viewerMedia .cert-actions{margin-top:8px}#viewerHelp{margin-top:9px} .cert-body{background:white;border:1px solid #d1e0dd;border-radius:14px;padding:16px}.cert-body .cert-heading{margin:0 0 10px}.cert-body dialog{background:white}.cert-body .cert-status{display:block}.cert-foot{font-size:13px;color:#486861;margin:10px 0 0}</style><section class="cert-body" aria-labelledby="certHeading"><h2 id="certHeading" class="cert-heading">Certificate Tracker</h2><p>Add certificates by hand. Their details stay in IndexedDB in this browser. You can choose a PDF or photo from your device. Nothing is uploaded or synced.</p><button id="add" class="cert-primary" disabled>+ Add certificate</button><form id="form" class="cert-form" hidden><h2 id="formTitle">New certificate</h2><label>Certificate name<input name="title" required maxlength="150"></label><label>Issuer<input name="issuer" required maxlength="120"></label><label>Issue date <small>(optional)</small><input type="date" name="date"></label><label>Certificate link <small>(optional)</small><input type="url" name="link" placeholder="https://" maxlength="400"></label><label>Certificate file <small>(optional, up to 10 MB)</small><input id="certFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp"></label><p id="currentFile" class="cert-file-note" hidden></p><div id="removeExisting" hidden><label><input id="removeFile" type="checkbox" style="width:auto;min-height:auto"> Remove attached file</label></div><label>Notes <small>(optional)</small><textarea name="notes" maxlength="500"></textarea></label><div class="cert-actions"><button class="cert-primary" id="save">Save certificate</button><button id="cancel" type="button">Cancel</button></div></form><p id="status" class="cert-status" role="status"></p><h2>Your certificates <span id="count">0</span></h2><div id="list"></div><p class="cert-foot">Available in this browser only. Clearing site data can erase your cards and files.</p><dialog id="viewer" class="cert-body" aria-labelledby="viewerTitle"><h2 id="viewerTitle"></h2><div id="viewerMedia"></div><p id="viewerHelp" hidden>If this browser does not display the PDF, use Download certificate on the card.</p><button id="closeViewer" type="button">Close viewer</button></dialog></section></template>
+            <script type="module">
+            const host=document.getElementById('ofuCertificateTracker'), template=document.getElementById('ofuCertificateTemplate'), scope=host.attachShadow({mode:'open'});
+            let activeOwner='', cleanup=()=>{};
+            function initTracker(owner){
+              scope.replaceChildren(template.content.cloneNode(true));
+
+const $=id=>scope.getElementById(id), form=$('form'), add=$('add');let db,edit='',busy=false,existing=null,viewerUrl='';
+const note=text=>{$('status').textContent=text};
+function tx(mode,op){return new Promise((ok,no)=>{const t=db.transaction('cards',mode);let r=op(t.objectStore('cards'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error);});}
+function dom(tag,txt,cls){let e=document.createElement(tag);e.textContent=txt;e.className=cls||'';return e;}
+function button(txt,fn){let b=dom('button',txt);b.type='button';b.onclick=fn;return b;}
+function certificateActions(view,download,detail=''){const group=dom('div','','cert-document-actions'), row=dom('div','','cert-actions');if(detail)group.append(dom('p',detail,'cert-document-status'));for(const [label,handler] of [['View certificate',view],['Download certificate',download]]){const b=button(label,handler||null);b.disabled=!handler;row.append(b);}group.append(row);return group;}
+async function selectedAttachment(f){
+ if(f.size>10*1024*1024)throw new Error('Choose a file up to 10 MB.');
+ const a=new Uint8Array(await f.slice(0,12).arrayBuffer()), t=String.fromCharCode(...a);let type;
+ if(t.startsWith('%PDF-'))type='application/pdf';else if(a[0]===255&&a[1]===216&&a[2]===255)type='image/jpeg';else if(a[0]===137&&t.slice(1,4)==='PNG'&&a[4]===13&&a[5]===10&&a[6]===26&&a[7]===10)type='image/png';else if(t.startsWith('RIFF')&&t.slice(8,12)==='WEBP')type='image/webp';
+ if(!type)throw new Error('Choose a PDF, PNG, JPEG, or WebP certificate.');
+ return {name:f.name.slice(0,180),blob:f.slice(0,f.size,type)};
+}
+let pdfModule, viewNonce=0, pdfJob;
+function pdfLibrary(){
+ if(!pdfModule){pdfModule=(async()=>{
+ const root='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.7.284/build/';
+ async function verified(name,digest){const r=await fetch(root+name,{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error('PDF viewer unavailable');const data=await r.arrayBuffer();const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');if(sha!==digest)throw new Error('PDF viewer integrity check failed');return URL.createObjectURL(new Blob([data],{type:'text/javascript'}));}
+ const [main,worker]=await Promise.all([verified('pdf.min.mjs','b0fc97331dc1fc03c4a381ebdd88f751a4d12de4ec97fa1faf18bb37721a4b5b'),verified('pdf.worker.min.mjs','52fadd5b81b6abd1eb665bab0c3749a8ad6a293fcb6ee9d9e0309f29d4f82619')]);
+ try{const lib=await import(main);lib.GlobalWorkerOptions.workerSrc=worker;return lib;}finally{URL.revokeObjectURL(main);}
+ })().catch(error=>{pdfModule=null;throw error;});}
+ return pdfModule;
+}
+async function renderPdf(a, token){
+ const area=$('viewerMedia'), status=dom('p','Opening PDF…');area.append(status);
+ try{const lib=await pdfLibrary(), data=new Uint8Array(await a.blob.arrayBuffer());if(token!==viewNonce)return;
+ const job=lib.getDocument({data,isEvalSupported:false,useSystemFonts:true,useWasm:false,enableXfa:false,maxImageSize:16777216});pdfJob=job;
+ const doc=await job.promise;if(token!==viewNonce)return;
+ const screen=dom('canvas',''),prev=button('Previous page',()=>paint(pageNo-1)),next=button('Next page',()=>paint(pageNo+1)),counter=dom('span',''),row=dom('div','','cert-actions');row.append(prev,counter,next);let pageNo=1,rendering=false;
+ async function paint(n){if(rendering||token!==viewNonce||n<1||n>doc.numPages)return;rendering=true;prev.disabled=next.disabled=true;
+ try{const page=await doc.getPage(n);if(token!==viewNonce)return;const unit=page.getViewport({scale:1});const vp=page.getViewport({scale:Math.min(2,Math.max(0.05,Math.min(1400/unit.width,2200/unit.height)))});screen.width=vp.width;screen.height=vp.height;await page.render({canvas:screen,viewport:vp}).promise;if(token!==viewNonce)return;pageNo=n;screen.setAttribute('aria-label','PDF page '+n);counter.textContent=n+' / '+doc.numPages;area.replaceChildren(screen,row);row.hidden=doc.numPages===1;}
+ catch{if(token===viewNonce)area.replaceChildren(dom('p','Could not display this PDF page. Download the original from the card.'));}
+ finally{rendering=false;prev.disabled=pageNo===1;next.disabled=pageNo===doc.numPages;}}
+ await paint(1);
+ }catch{if(token===viewNonce)area.replaceChildren(dom('p','Could not display this PDF. Download the original from the card.'));}
+}
+function viewAttachment(a){
+ const modal=$('viewer');$('viewerTitle').textContent=a.name;$('viewerHelp').hidden=true;const token=++viewNonce;
+ modal.showModal();if(a.blob.type==='application/pdf'){void renderPdf(a,token);return;}
+ const media=document.createElement('img');media.alt='Certificate preview';viewerUrl=URL.createObjectURL(a.blob);media.src=viewerUrl;
+ media.onerror=()=>{if(token===viewNonce)$('viewerMedia').replaceChildren(dom('p','Could not display this image. Download the original from the card.'));};$('viewerMedia').replaceChildren(media);
+}
+$('closeViewer').onclick=()=>$('viewer').close();$('viewer').onclose=()=>{viewNonce++;if(pdfJob){void pdfJob.destroy().catch(()=>{});pdfJob=null;}$('viewerMedia').replaceChildren();if(viewerUrl)URL.revokeObjectURL(viewerUrl);viewerUrl='';};
+function downloadAttachment(a){const url=URL.createObjectURL(a.blob), link=document.createElement('a');link.href=url;link.download=a.name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function show(c={}){if(busy)return;edit=c.id||'';form.reset();existing=c.attachment||null;$('removeFile').checked=false;$('currentFile').hidden=$('removeExisting').hidden=!existing;$('currentFile').textContent=existing?'Current file: '+existing.name:'';for(const k of ['title','issuer','date','link','notes'])form.elements[k].value=c[k]||'';$('formTitle').textContent=edit?'Edit certificate':'New certificate';form.hidden=false;add.hidden=true;note('');form.elements.title.focus();}
+function close(){form.hidden=true;add.hidden=false;edit='';existing=null;}
+async function draw(){const rows=await tx('readonly',s=>s.getAll());$('count').textContent=rows.length;const list=$('list');list.replaceChildren();if(!rows.length){list.append(dom('div','No certificates yet. Add one to try the tracker.','cert-empty'));return;}for(const c of rows.sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title))){let a=dom('article','','cert-item'), actions=dom('div','','cert-actions');a.append(dom('h3',c.title),dom('p',c.issuer+(c.date?' · '+c.date:'')));if(c.notes)a.append(dom('p',c.notes));if(c.link){const p=dom('p',''),link=dom('a','Open certificate link');link.href=c.link;link.target='_blank';link.rel='noopener noreferrer';p.append(link);a.append(p);}a.append(c.attachment?certificateActions(()=>viewAttachment(c.attachment),()=>downloadAttachment(c.attachment),c.attachment.name):certificateActions(null,null,'No certificate document added.'),actions);function normal(){actions.replaceChildren(button('Edit',()=>show(c)),button('Delete',()=>{if(busy)return;actions.replaceChildren(dom('span','Delete this card?'),button('Confirm delete',async()=>{if(busy)return;busy=true;try{await tx('readwrite',s=>s.delete(c.id));if(edit===c.id)close();await draw();note('Certificate deleted.');}catch{note('Could not delete this card.');}finally{busy=false;}}),button('Keep card',normal));}));}normal();list.append(a);}}
+add.onclick=()=>show();$('cancel').onclick=()=>{close();note('');};form.onsubmit=async e=>{e.preventDefault();if(busy)return;let d=Object.fromEntries(new FormData(form));for(const k in d)d[k]=d[k].trim();if(!d.title||!d.issuer){note('Enter a name and issuer.');return;}if(d.link){try{let u=new URL(d.link);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)throw 0;}catch{note('Enter an http or https website link.');return;}}d.id=edit||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);busy=$('save').disabled=true;try{const file=$('certFile').files[0];d.attachment=file?await selectedAttachment(file):$('removeFile').checked?null:existing;await tx('readwrite',s=>s.put(d));close();await draw();note('Saved on this browser.');}catch(err){note(err instanceof Error && err.message.startsWith('Choose ') ? err.message : 'Could not save. Your form is still open.');}finally{busy=$('save').disabled=false;}};
+try{let active=true;const r=indexedDB.open('ofu-profile-certificates-v1:'+owner,1);cleanup=()=>{active=false;if($('viewer').open)$('viewer').close();if(db)db.close();};r.onupgradeneeded=()=>r.result.createObjectStore('cards',{keyPath:'id'});r.onsuccess=async()=>{db=r.result;if(!active){db.close();return;}try{await draw();add.disabled=false;}catch{note('Could not read device storage.');}};r.onerror=r.onblocked=()=>note('This browser blocked storage. Try opening this Profile in your browser.');}catch{note('This browser blocked storage. Try opening this Profile in your browser.');}
+            }
+            if(window.firebase?.apps?.length)window.firebase.auth().onAuthStateChanged(user=>{
+              const owner=user&&!user.isAnonymous?user.uid:'';
+              if(owner===activeOwner)return;
+              cleanup();scope.replaceChildren();activeOwner=owner;host.hidden=!owner;
+              if(owner)initTracker(owner);
+            });
+            </script>
+
             <!-- Profile Tabs -->
             <div class="profile-tabs">
                 <button class="tab-btn active" data-tab="questions">My Questions</button>

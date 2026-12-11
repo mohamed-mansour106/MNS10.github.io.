@@ -26,7 +26,7 @@ input,select{width:100%;background:#111b30;border:1px solid #26385c;color:#e2e8f
 .empty{background:#111b30;border:1px dashed #26385c;border-radius:14px;padding:24px;text-align:center;color:#94a3b8}</style></head><body>
 <div class="wrap">
 <nav><span class="logo">OFU</span><a class="back" href="../../../College/OFU.html">&larr; Back to OFU</a></nav>
-<div class="hero"><h1>Well Testing Jobs</h1><p>New well testing and oilfield jobs, collected daily. Each card links to the original ad on the employer's or job site.</p><span class="upd" id="upd">Updated daily &middot; listings expire after 30 days</span></div>
+<div class="hero"><h1>Well Testing Jobs</h1><p>Well testing and related oilfield jobs. Older openings stay listed when recently verified. Each card links to the original ad.</p><span class="upd" id="upd">Updated daily &middot; older listings are rechecked</span></div>
 <div class="warn"><b>Stay safe.</b> Real employers never ask you to pay for a job, a visa, training or an interview. Check the company before you apply and never send ID or bank details by chat.</div>
 <div style="background:#111b30;border:1px solid #22314f;border-radius:14px;padding:14px 16px;margin-bottom:16px"><b style="color:#fff">Get job-ready</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn" style="margin:0;padding:8px 14px" href="../Career/cv-builder.html">CV Builder</a><a class="btn" style="margin:0;padding:8px 14px" href="../Career/cv-check.html">CV Check</a><a class="btn" style="margin:0;padding:8px 14px" href="../Career/job-ready.html">Cover letter &amp; interview questions</a></div><div style="color:#94a3b8;font-size:12px;margin-top:8px">Free tools. They run in your browser and store nothing.</div></div>
 <div class="filters"><input id="q" placeholder="Search job title or company"><select id="fc"><option value="">All countries</option></select><select id="ft"><option value="">All job types</option></select></div>
@@ -36,11 +36,12 @@ input,select{width:100%;background:#111b30;border:1px solid #26385c;color:#e2e8f
 </div>
 <script>
 (function(){
-var MAX_DAYS=30,all=[];
+var MAX_DAYS=30,RECHECK_DAYS=7,all=[];
 var $=function(i){return document.getElementById(i)};
 function ok(u){return /^https?:\/\//i.test(u||"")}
 function fmt(d){return new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
 function days(d){return Math.floor((Date.now()-new Date(d+"T00:00:00").getTime())/864e5)}
+function recentlyVerified(j){var age=days(j.verifiedOpenOn);return age>=0&&age<RECHECK_DAYS}
 function fill(sel,key){var v=Array.from(new Set(all.map(function(j){return j[key]}).filter(Boolean))).sort();v.forEach(function(x){var o=document.createElement("option");o.value=x;o.textContent=x;sel.appendChild(o)})}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function render(){
@@ -53,11 +54,11 @@ function render(){
   var card=el("div","card"),top=el("div","top");top.appendChild(el("h3",null,j.title));
   if(days(j.postedDate)<=2)top.appendChild(el("span","new","NEW"));
   card.appendChild(top);card.appendChild(el("div","co",j.company));
-  var m=el("div","meta");[j.country,j.type,"Posted "+fmt(j.postedDate)].forEach(function(x){if(x)m.appendChild(el("span",null,x))});card.appendChild(m);
+  var m=el("div","meta");[j.country,j.type,"Posted "+fmt(j.postedDate),recentlyVerified(j)?"Application checked "+fmt(j.verifiedOpenOn):null].forEach(function(x){if(x)m.appendChild(el("span",null,x))});card.appendChild(m);
   var a=el("a","btn","View original ad \u2192");a.href=j.url;a.target="_blank";a.rel="noopener noreferrer nofollow";card.appendChild(a);g.appendChild(card)});
 }
 fetch("jobs.json?v="+Date.now()).then(function(r){return r.json()}).then(function(d){
- all=(d.jobs||[]).filter(function(j){return j&&j.title&&j.company&&j.postedDate&&ok(j.url)&&days(j.postedDate)<=MAX_DAYS&&days(j.postedDate)>=-1});
+ all=(d.jobs||[]).filter(function(j){return j&&j.title&&j.company&&j.postedDate&&ok(j.url)&&days(j.postedDate)>=-1&&(days(j.postedDate)<=MAX_DAYS||recentlyVerified(j))});
  all.sort(function(a,b){return a.postedDate<b.postedDate?1:-1});
  fill($("fc"),"country");fill($("ft"),"type");
  ["q","fc","ft"].forEach(function(i){$(i).addEventListener("input",render)});render();

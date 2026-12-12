@@ -7,6 +7,24 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../AcademyStyle.css">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <style id="pressure-mobile-layout">
+      @media (max-width: 680px) {
+        main.main-content { width: 100% !important; padding-inline: 14px; }
+        #gauge_div, #gauge_div table, #gauge_div svg { max-width: 100%; }
+        .pressure-tools { background: transparent !important; border: 0; box-shadow: none; padding: 0 !important; }
+        .pressure-tools > .section-title, .pressure-tools > .section-subtitle { padding-inline: 3px; }
+        .pressure-converter { margin: 16px 0 0 !important; padding: 16px !important; background: var(--card-bg) !important; border: 1px solid var(--border-color); border-radius: 12px; min-width: 0; }
+        .pressure-converter > .section-title { margin: 0 0 6px; font-size: clamp(1.2rem, 5.7vw, 1.45rem); line-height: 1.25; }
+        .pressure-converter > p { margin: 0 0 16px !important; color: var(--text-secondary) !important; font-size: .9rem; line-height: 1.45; }
+        .pressure-converter .converter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .pressure-converter .conv-field { display: grid; gap: 4px; align-content: start; min-width: 0; }
+        .pressure-converter .conv-field:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .pressure-converter .conv-field label { font-size: .875rem; font-weight: 600; color: var(--text-primary); line-height: 1.35; }
+        .pressure-converter .conv-field input { width: 100%; min-width: 0; min-height: 46px; margin: 0; font-size: 16px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); color: var(--text-primary); background: var(--dark-bg); color-scheme: dark; }
+        .pressure-converter .conv-field input::placeholder { color: var(--text-secondary); opacity: 1; }
+        .pressure-converter .conv-field input:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+      }
+    </style>
 </head>
 <body>
 
@@ -81,26 +99,26 @@
 
 
 
-      <section class="section tools">
+      <section class="section tools pressure-tools">
         <h2 class="section-title">Interactive Tools</h2>
         <p class="section-subtitle">Engineering calculators and conversion utilities for field work.</p>
 
 
         <!---------------Pressure---------------->
-      <section class="section" style="background: #101b2e;">
+      <section class="section pressure-converter" style="background: #101b2e;">
         <h2 class="section-title">Pressure Units Converter</h2>
         <p style="color: var(--muted); margin-bottom: 20px;">Type in any field to convert all units simultaneously.</p>
         
         <div class="converter-grid">
-            <div class="conv-field"><label>Psig</label><input type="number" id="c-psig" placeholder="0"></div>
-            <div class="conv-field"><label>Bar</label><input type="number" id="c-bar" placeholder="0"></div>
-            <div class="conv-field"><label>Kpa</label><input type="number" id="c-kpa" placeholder="0"></div>
-            <div class="conv-field"><label>atms</label><input type="number" id="c-atms" placeholder="0"></div>
-            <div class="conv-field"><label>inH2O</label><input type="number" id="c-inh2o" placeholder="0"></div>
-            <div class="conv-field"><label>ftH2O</label><input type="number" id="c-fth2o" placeholder="0"></div>
-            <div class="conv-field"><label>inHg</label><input type="number" id="c-inhg" placeholder="0"></div>
-            <div class="conv-field"><label>mmHg</label><input type="number" id="c-mmhg" placeholder="0"></div>
-            <div class="conv-field"><label>Kgs/cm²</label><input type="number" id="c-kgcm2" placeholder="0"></div>
+            <div class="conv-field"><label for="c-psig">Psig</label><input type="number" id="c-psig" placeholder="0"></div>
+            <div class="conv-field"><label for="c-bar">Bar</label><input type="number" id="c-bar" placeholder="0"></div>
+            <div class="conv-field"><label for="c-kpa">Kpa</label><input type="number" id="c-kpa" placeholder="0"></div>
+            <div class="conv-field"><label for="c-atms">atms</label><input type="number" id="c-atms" placeholder="0"></div>
+            <div class="conv-field"><label for="c-inh2o">inH2O</label><input type="number" id="c-inh2o" placeholder="0"></div>
+            <div class="conv-field"><label for="c-fth2o">ftH2O</label><input type="number" id="c-fth2o" placeholder="0"></div>
+            <div class="conv-field"><label for="c-inhg">inHg</label><input type="number" id="c-inhg" placeholder="0"></div>
+            <div class="conv-field"><label for="c-mmhg">mmHg</label><input type="number" id="c-mmhg" placeholder="0"></div>
+            <div class="conv-field"><label for="c-kgcm2">Kgs/cm²</label><input type="number" id="c-kgcm2" placeholder="0"></div>
         </div>
     </section>
       <!------------------------------->

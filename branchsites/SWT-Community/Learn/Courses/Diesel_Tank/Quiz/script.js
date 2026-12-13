@@ -1,226 +1,226 @@
 const QUIZ_KEY = "quizState:" + location.pathname;
 const HIGH_KEY = "highScore:" + location.pathname;
-/* ===== Professional Tank Safety Assessment (20 Questions) ===== */
+/* ===== Diesel Tank Transfer Concepts (20 Questions) ===== */
 const questions = [
   {
-    question: "During high-rate oil transfer, the 'Breather Valve' (PV Valve) fails to open while emptying. What is the immediate physical risk to the tank structure?",
-    options: [
-      "Internal overpressure causing a roof rupture",
-      "Thermal expansion of the remaining crude",
-      "Structural implosion (vacuum collapse) due to atmospheric pressure",
-      "Flame arrestor saturation"
+    "question": "What is the main job of the pump in this lesson?",
+    "options": [
+      "Measure the diesel density",
+      "Store compressed air",
+      "Move diesel from one location to another",
+      "Separate oil and water"
     ],
-    correctIndex: 2,
-    explanation: "When liquid is removed without air intake, internal pressure drops. External atmospheric pressure (14.7 psi) can easily crush a non-coded atmospheric tank."
+    "correctIndex": 2,
+    "explanation": "A transfer pump moves the liquid. It does not measure or separate it."
   },
   {
-    question: "What is the primary function of a Nitrogen (N2) 'Blanketing' system in a storage tank containing high-volatility condensate?",
-    options: [
-      "To increase the flow rate of the transfer pump",
-      "To displace Oxygen and keep the vapor space below the Lower Explosive Limit (LEL)",
-      "To cool the liquid temperature during summer operations",
-      "To act as a chemical scavenger for H2S"
+    "question": "What provides the energy to the pump described in the lesson?",
+    "options": [
+      "Electric resistance heat",
+      "Compressed air",
+      "A diesel burner",
+      "Gravity alone"
     ],
-    correctIndex: 1,
-    explanation: "Nitrogen is inert. By displacing Oxygen, you remove one leg of the fire triangle, preventing internal combustion."
+    "correctIndex": 1,
+    "explanation": "The pump in this lesson is air driven."
   },
   {
-    question: "A tank is rated for 'Atmospheric' service. If the pressure gauge shows 18 psig, what is the status of the vessel?",
-    options: [
-      "Normal operating range for well testing",
-      "Slightly high but safe for temporary use",
-      "Critical Condition: The tank is exceeding its design limit and is at risk of catastrophic failure",
-      "Ideal pressure for ensuring the flame arrestor works"
+    "question": "What does diaphragm mean in the name of this pump?",
+    "options": [
+      "A rigid tank wall",
+      "A device that reads tank level",
+      "An exhaust muffler",
+      "A flexible membrane that moves as part of the pumping action"
     ],
-    correctIndex: 2,
-    explanation: "Atmospheric tanks are generally designed for very low pressures (usually <0.5 psi to 15 psi max depending on API code). 18 psig is dangerously high."
+    "correctIndex": 3,
+    "explanation": "The diaphragm is the flexible part associated with moving liquid."
   },
   {
-    question: "Why must the Vent Line always be directed to a Flare or Burner rather than vented locally at the tank site?",
-    options: [
-      "To prevent the accumulation of heavier-than-air hydrocarbon vapors at ground level",
-      "To reduce the noise of the gas flow",
-      "To save space on the well pad",
-      "Because the gas is too cold for local venting"
+    "question": "Which term identifies the side where diesel enters the pump?",
+    "options": [
+      "Suction",
+      "Discharge",
+      "Air exhaust",
+      "Tank vent"
     ],
-    correctIndex: 0,
-    explanation: "Hydrocarbon vapors (like Propane/Butane) are heavier than air and can pool on the ground, creating a massive explosion risk if they find an ignition source."
+    "correctIndex": 0,
+    "explanation": "Suction is the liquid inlet side."
   },
   {
-    question: "If the Flame Arrestor element becomes fouled with wax or debris, what 'hidden' danger is created?",
-    options: [
-      "The tank will become too cold",
-      "The vent line will effectively be blocked, leading to overpressure during filling",
-      "The oil will become contaminated",
-      "The transfer pump will lose suction"
+    "question": "What does discharge mean here?",
+    "options": [
+      "The source of compressed air",
+      "The tank level indicator",
+      "The side where liquid leaves the pump",
+      "The electrical supply"
     ],
-    correctIndex: 1,
-    explanation: "A blocked flame arrestor acts like a closed valve. If you keep pumping fluid in, the gas cannot escape, leading to a tank rupture."
+    "correctIndex": 2,
+    "explanation": "Discharge refers to the liquid outlet side."
   },
   {
-    question: "What is the standard 'Safety Buffer' (Max Fill Level) for an atmospheric tank to prevent liquid carryover?",
-    options: [
-      "95%",
-      "50%",
-      "80%",
-      "100% (until the high-level alarm sounds)"
+    "question": "Which statement distinguishes the air line from the liquid hoses?",
+    "options": [
+      "Both carry diesel from the same source",
+      "The air line measures diesel volume",
+      "The liquid hoses only carry exhaust air",
+      "The air line supplies energy; the liquid hoses carry diesel"
     ],
-    correctIndex: 2,
-    explanation: "80% is the industry standard to allow for gas breakout and thermal expansion without pushing liquid into the vent lines."
+    "correctIndex": 3,
+    "explanation": "The drive-air path and the diesel path have different purposes."
   },
   {
-    question: "During an H2S survey, the tank hatch area measures 50 ppm H2S. What is the immediate requirement before proceeding with manual gauging?",
-    options: [
-      "Hold your breath while opening the hatch",
-      "Wear a filtered dust mask",
-      "Use Supplied Air Respirator (SCBA) and follow H2S safety protocols",
-      "Stand upwind and use a long stick"
+    "question": "What is the main purpose of inspecting the hoses and fittings?",
+    "options": [
+      "Change the pump’s rated capacity",
+      "Identify damage or leakage that could affect containment",
+      "Measure the density of the diesel",
+      "Confirm the fuel grade"
     ],
-    correctIndex: 2,
-    explanation: "50 ppm is above the Short Term Exposure Limit (STEL). SCBA or supplied air is mandatory for life safety."
+    "correctIndex": 1,
+    "explanation": "Damage or leakage can compromise the liquid or air path."
   },
   {
-    question: "You notice the tank walls 'throbbing' or vibrating during a high-rate flow-back. What is the most likely cause?",
-    options: [
-      "The pump is running too fast",
-      "Slug flow causing rapid pressure/vacuum cycles (the tank is struggling to breathe)",
-      "The oil is boiling",
-      "Normal operation for this tank type"
+    "question": "What does visible leakage tell you about the system?",
+    "options": [
+      "Containment may be compromised",
+      "The transfer has reached its target",
+      "The diesel density is correct",
+      "The pump has automatically stopped"
     ],
-    correctIndex: 1,
-    explanation: "Vibration or 'panting' indicates the venting system cannot handle the volume of gas/liquid displacement occurring."
+    "correctIndex": 0,
+    "explanation": "A visible leak is a warning about containment, not normal performance."
   },
   {
-    question: "How does the 'Static Electricity' risk change when using a plastic/non-conductive hose for oil transfer?",
-    options: [
-      "It decreases because plastic is an insulator",
-      "It increases significantly as static charge builds up and cannot dissipate safely to ground",
-      "It stays the same",
-      "Static electricity is only a risk with gas, not liquid"
+    "question": "Which component is primarily a storage vessel rather than a means of moving the liquid?",
+    "options": [
+      "Diaphragm pump",
+      "Liquid hose",
+      "Diesel tank",
+      "Hose fitting"
     ],
-    correctIndex: 1,
-    explanation: "Non-conductive hoses prevent the dissipation of static. Bonding and grounding are essential to prevent sparks."
+    "correctIndex": 2,
+    "explanation": "The tank holds diesel; the pump moves it."
   },
   {
-    question: "What is the specific purpose of the 'Vacuum Breaker' internal to a Breather Valve?",
-    options: [
-      "To let gas out to the flare",
-      "To let atmospheric air in if the internal pressure drops below a set point",
-      "To measure the level of the tank",
-      "To filter the crude oil"
+    "question": "Which term refers to the parts that join a hose to other equipment?",
+    "options": [
+      "Diaphragms",
+      "Fittings",
+      "Gauges",
+      "Exhausts"
     ],
-    correctIndex: 1,
-    explanation: "The vacuum breaker is the 'emergency lung' that pulls air in to prevent the tank from being crushed."
+    "correctIndex": 1,
+    "explanation": "A fitting is a connection component."
   },
   {
-    question: "Which environmental factor can cause a 'Thermal Vacuum' in a tank even if no liquid is being pumped out?",
-    options: [
-      "Heavy rain or a sudden cold front cooling the tank vapor space rapidly",
-      "Extremely high noon-day sun",
-      "High humidity",
-      "Low wind speeds"
+    "question": "Why are suction and discharge labelled separately?",
+    "options": [
+      "They describe different functions in the liquid path",
+      "They describe two fuel grades",
+      "They refer to two different PPE categories",
+      "They are two names for the same side"
     ],
-    correctIndex: 0,
-    explanation: "Rapid cooling shrinks the vapor inside. If the breather valve is stuck, this shrinkage creates a vacuum that can collapse the tank."
+    "correctIndex": 0,
+    "explanation": "Inlet and outlet are different roles even when both carry the same fuel."
   },
   {
-    question: "When offloading to a tanker truck, why do we limit the truck fill to 95%?",
-    options: [
-      "To save weight for road regulations",
-      "To allow room for the fluid to expand as it warms up during transport",
-      "To prevent the truck from tipping over",
-      "To keep the truck pump primed"
+    "question": "What does air supply available tell you by itself?",
+    "options": [
+      "Diesel is definitely flowing",
+      "All fittings are leak-free",
+      "The transfer is complete",
+      "The pump has a potential source of drive energy"
     ],
-    correctIndex: 1,
-    explanation: "Liquid expansion due to temperature changes can rupture a sealed truck tank if there is no 'ullage' (air space)."
+    "correctIndex": 3,
+    "explanation": "Available drive energy does not confirm fuel movement or the condition of the hoses."
   },
   {
-    question: "What does 'Flashback' mean in the context of a storage tank?",
-    options: [
-      "When the pump reverses direction",
-      "When a flame from the flare travels back through the vent line into the tank vapor space",
-      "When the operator forgets a step",
-      "When the oil changes color"
+    "question": "What is the purpose of the hose as described in this lesson?",
+    "options": [
+      "Provide permanent fuel storage",
+      "Carry fluid between connected points",
+      "Calculate the total volume transferred",
+      "Separate dissolved gas from diesel"
     ],
-    correctIndex: 1,
-    explanation: "Flashback is the movement of a flame front through a flammable mixture. This is what the Flame Arrestor is designed to stop."
+    "correctIndex": 1,
+    "explanation": "A hose is part of the path between equipment, not a measurement or storage system."
   },
   {
-    question: "In a 'Closed Loop' well test, what is the role of the atmospheric tank?",
-    options: [
-      "It is the primary separator",
-      "It acts as the final stage of separation and surge volume before disposal/sale",
-      "It is used to store high-pressure gas for the compressor",
-      "It is not used in closed-loop systems"
+    "question": "Which statement about personal protective equipment is correct?",
+    "options": [
+      "It makes a damaged hose safe",
+      "It changes how the diaphragm moves",
+      "It helps protect the person but does not fix faulty equipment",
+      "It proves a line is depressurized"
     ],
-    correctIndex: 1,
-    explanation: "The tank allows any remaining gas to break out of the liquid at atmospheric pressure before the liquid is moved off-site."
+    "correctIndex": 2,
+    "explanation": "Personal protection and equipment condition address different risks."
   },
   {
-    question: "You find liquid oil dripping from the Flame Arrestor vent. What should you do?",
-    options: [
-      "Ignore it; it's normal condensation",
-      "Immediately stop flow, as this indicates overfilling or 'carryover' into the safety system",
-      "Tighten the bolts on the arrestor",
-      "Increase the Nitrogen purge rate"
+    "question": "Why does the lesson distinguish a secure connection from an undamaged hose?",
+    "options": [
+      "Connection security and hose condition are separate checks",
+      "Only the hose label matters",
+      "A secure connection proves the whole hose is undamaged",
+      "Hose condition only affects the tank colour"
     ],
-    correctIndex: 1,
-    explanation: "Liquid in the arrestor blocks gas flow and creates a fire hazard. It means the tank level was likely too high or the gas flow was too violent."
+    "correctIndex": 0,
+    "explanation": "One condition does not prove the other."
   },
   {
-    question: "What is 'H2S Scavenging' in a storage tank?",
-    options: [
-      "Using a vacuum to pull gas out",
-      "Adding chemicals to the liquid to neutralize Hydrogen Sulfide",
-      "Cleaning the tank with water",
-      "Testing for gas with a hand-held monitor"
+    "question": "Which pair compares one item of equipment with its purpose correctly?",
+    "options": [
+      "Diaphragm pump: measures density; tank: produces compressed air",
+      "Diaphragm pump: stores liquid; tank: changes pump speed",
+      "Diaphragm pump: provides PPE; tank: measures flow",
+      "Diaphragm pump: moves liquid; tank: stores liquid"
     ],
-    correctIndex: 1,
-    explanation: "Scavengers are chemical agents that react with H2S to turn it into a non-toxic liquid byproduct."
+    "correctIndex": 3,
+    "explanation": "The pump and tank have distinct transfer and storage roles."
   },
   {
-    question: "Which of these is a 'Golden Rule' for tank vent lines?",
-    options: [
-      "They must have as many bends as possible",
-      "They must NEVER be equipped with a check valve or block valve that can stay closed",
-      "They should be as small as possible to save money",
-      "They should be painted red"
+    "question": "What does rigged up mean in the context of the lesson?",
+    "options": [
+      "The fuel has changed grade",
+      "The tank is a different shape",
+      "Equipment is arranged and connected for the task",
+      "The assessment is complete"
     ],
-    correctIndex: 1,
-    explanation: "A vent line must remain open and unobstructed. A closed valve on a vent line is a 'bomb' waiting to happen."
+    "correctIndex": 2,
+    "explanation": "Rig-up describes equipment arrangement and connections."
   },
   {
-    question: "Before performing a 'Nitrogen Purge', what must be verified regarding the tank hatches?",
-    options: [
-      "They must be wide open",
-      "They must be secured/closed to allow the N2 to displace the oxygen toward the vent line",
-      "They must be removed from the tank",
-      "They must be painted white"
+    "question": "Which observation describes loss of containment rather than normal liquid movement?",
+    "options": [
+      "Fuel present inside the intended hose",
+      "Fuel visible outside a hose or connection",
+      "Diesel held in the storage tank",
+      "A liquid path labelled discharge"
     ],
-    correctIndex: 1,
-    explanation: "To purge effectively, the system must be closed so the Nitrogen can push the Oxygen out through the designated vent path."
+    "correctIndex": 1,
+    "explanation": "Fuel outside its intended path is a containment concern."
   },
   {
-    question: "What is 'Slug Flow' and how does it affect tank safety?",
-    options: [
-      "Very slow moving oil; no risk",
-      "Large bursts of gas and liquid; causes sudden pressure spikes in the tank",
-      "A type of chemical additive",
-      "The sound the pump makes"
+    "question": "What distinction is important when describing this equipment as diesel transfer equipment?",
+    "options": [
+      "Diesel and compressed air are the same input",
+      "Diesel describes the air supply type",
+      "Diesel is the name of the pump’s flexible membrane",
+      "Diesel is the liquid handled, while compressed air powers this pump"
     ],
-    correctIndex: 1,
-    explanation: "Slugs cause 'surges.' An atmospheric tank cannot handle sudden high-volume gas expansion easily."
+    "correctIndex": 3,
+    "explanation": "The transferred liquid and the drive source are not the same thing."
   },
   {
-    question: "If an operator must climb to the top of the tank, what is the most critical atmospheric hazard?",
-    options: [
-      "Lack of wind",
-      "Oxygen deficiency or Toxic gas (H2S/HC) clouds near the vents",
-      "The height of the ladder",
-      "The temperature of the metal"
+    "question": "Which best describes the scope of this course?",
+    "options": [
+      "A diesel transfer setup centred on an air-driven diaphragm pump",
+      "Nitrogen blanketing of a condensate storage vessel",
+      "Gas output from a well test separator",
+      "Downhole reservoir pressure interpretation"
     ],
-    correctIndex: 1,
-    explanation: "Vents release gases that can be toxic or can displace oxygen. Operators should always wear personal gas monitors when climbing tanks."
+    "correctIndex": 0,
+    "explanation": "The lesson is about the diesel tank transfer pump, not those other subjects."
   }
 ];
 

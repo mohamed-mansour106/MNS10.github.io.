@@ -1,1 +1,649 @@
-Add Research Notes section to Digital Library
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Well Testing Academy // Technical Knowledge Library</title>
+  <!-- Link to the main industrial dark-theme stylesheet -->
+  <link rel="stylesheet" href="copy.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../AcademyStyle.css">
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- STICKY TOP NAVIGATION BAR                  -->
+  <!-- ========================================== -->
+  
+
+   <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../../index.html" class="logo">
+                <div class="logo-icon">W</div>
+                <span class="logo-text">Well Testing</span>
+            </a>
+
+            <!-- Global Academy Completion Progress Tracker -->
+            <div class="progress-box">
+              <div style="text-align:right;">
+                <div class="progress-label font-mono">Academy Progress</div>
+                <div id="header-progress-text" class="progress-val font-mono">0% Complete</div>
+              </div>
+              <div class="progress-track">
+                <div id="header-progress-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="../Academy.html" class="nav-link">Home</a>
+                <a href="../../ask.html" class="nav-link" id="askNavLink">Ask Question</a>
+                <a href="../../Learn/learn.html" class="nav-link" >Learn</a>
+                <a href="../../News/News.html" class="nav-link" >Posts</a>
+                <a href="../../profile.html" class="nav-link" id="profileNavLink" style="display: none;">Profile</a>
+                <a href="../../login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
+                <button class="nav-link btn-danger" id="logoutNavBtn" style="display: none;">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+         <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-header">
+            <div class="logo-icon">W</div>
+            <button class="close-btn" id="closeMobileMenu">&times;</button>
+        </div>
+
+        
+
+        <div class="mobile-menu-content">
+            <a href="../Academy.html" class="mobile-menu-item btn-primary">
+                Home
+            </a>
+            <a href="../../ask.html" class="mobile-menu-item" >
+                Ask
+            </a>
+            
+            <a href="../../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">
+                Profile
+            </a>
+            <a href="../../login.html" class="mobile-menu-item" id="mobileLoginLink">
+                Login
+            </a>
+            <button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">
+                Sign Out
+            </button>
+        </div>
+    </div>
+  
+  
+
+  <!-- ========================================== -->
+  <!-- MAIN CONTENT CONTAINER                     -->
+  <!-- ========================================== -->
+  <main class="container" >
+
+    <!-- 1. HERO & REAL-TIME SEARCH SECTION -->
+    <section class="card-panel">
+      <div style="max-width: 780px;">
+        <div class="badge badge-pill">
+          <span class="dot dot-emerald animate-telemetry"></span>
+          <span>CURRICULUM EDITION 2026 // OFFLINE FIELD EDITION</span>
+        </div>
+        <h1 class="hero-title">
+          Well Testing Academy <span class="text-amber">Technical Knowledge Library</span>
+        </h1>
+        <p class="text-muted" style="font-size: 0.95rem;">
+          Interactive field manuals, P&amp;ID schematics, fail-safe barrier matrices, and surface well testing equipment modules engineered for field specialists and well test supervisors.
+        </p>
+      </div>
+
+      <!-- Search Bar & Bookmark Filter Controls -->
+      <div class="search-bar-wrap">
+        <div class="search-row">
+          <div class="search-input-box">
+            <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+            </svg>
+            <input
+              id="library-search"
+              type="text"
+              placeholder="Search modules, pressures (e.g. 6000 psi, H2S, Hi-Pilot, SSV, POM, Separator)..."
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" class="clear-btn font-mono hidden">ESC</button>
+          </div>
+
+          <!-- Bookmark Toggle Filter Button -->
+          <button id="bookmark-filter-btn" onclick="toggleBookmarkFilter()" class="btn font-mono">
+            <svg width="15" height="15" class="text-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+            </svg>
+            <span>Bookmarked (<span id="bookmark-count">0</span>)</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Category Pills Row (Populated by app.js) -->
+        <div id="category-pills" class="pills-row"></div>
+      </div>
+    </section>
+
+    <!-- 2. FEATURED MODULE 01 SPOTLIGHT -->
+    <section class="featured-banner">
+      <div class="featured-flex">
+        <div style="max-width: 740px;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+            <span class="badge badge-pill badge-emerald">
+              <span class="dot dot-emerald animate-telemetry"></span>
+              AVAILABLE NOW // FULL 16-SLIDE DECK
+            </span>
+            <span class="badge text-amber">MODULE 01 // SAFETY &amp; ESD</span>
+            <span id="mod01-progress-badge" class="badge">0 / 16 SLIDES COMPLETED</span>
+          </div>
+
+          <h2 style="font-size: 1.65rem; font-weight: 800; color: #fff; margin-bottom: 0.65rem;">
+            01 â Emergency Shut Down (ESD) System
+          </h2>
+
+          <p class="text-muted" style="font-size: 0.92rem;">
+            Comprehensive technical reference covering fail-safe hydraulic actuator mechanics, pneumatic/hydraulic circuit architecture (<span class="font-mono text-amber">6000 psi</span> hydraulic / <span class="font-mono text-amber">30 psi</span> pilot loop), remote ESD stations, Hi &amp; Lo Pilot spring principles, ESD-BB control panel gauges/valves, and the mandatory <span class="font-mono text-emerald">POM Rule</span> barrier matrix.
+          </p>
+
+          <!-- Module Specifications Quick Grid -->
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="spec-label">CLOSURE TIME</div>
+              <div class="spec-val text-emerald">&lt; 10 Seconds</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">MAX HYDRAULIC</div>
+              <div class="spec-val text-amber">6,000 psi</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">OPERATING HYD.</div>
+              <div class="spec-val">1,500â3,000 psi</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">PILOT / ESD LOOP</div>
+              <div class="spec-val text-sky">~30 psi Air</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spotlight Call-to-Action Buttons -->
+        <div class="cta-col">
+          <button onclick="openModuleModal('mod-01', 0)" class="btn btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Open Interactive Study Deck</span>
+          </button>
+
+          <button onclick="openModuleModal('mod-01', 6)" class="btn font-mono">
+            <span>Jump to Slide 07: POM Matrix</span>
+            <span>&rarr;</span>
+          </button>
+
+          <button onclick="openModuleModal('mod-01', 15)" class="btn btn-emerald font-mono">
+            <span>Slide 16: ESD Knowledge Quiz</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CURRICULUM CATALOG GRID SECTION -->
+    <section>
+      <div class="section-header">
+        <div>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: #fff;">Academy Curriculum Modules</h2>
+          <p class="font-mono text-muted" style="font-size: 0.72rem;">SELECT ANY MODULE TO LAUNCH THE STUDY DECK OR SYLLABUS SPECIFICATION</p>
+        </div>
+        <div id="results-counter" class="badge">Showing 8 of 8 modules</div>
+        <button id="exam-open-btn" class="btn btn-primary" type="button" onclick="openLibraryExam()">Take the 10-question check</button>
+      </div>
+
+      <!-- Dynamically Rendered Curriculum Modules Grid -->
+      <div id="modules-grid" class="modules-grid"></div>
+
+      <!-- Empty Search Result Fallback State -->
+      <div id="empty-search-state" class="card-panel hidden" style="text-align:center; padding: 2.5rem;">
+        <div class="badge badge-amber" style="margin-bottom:0.75rem;">0 RESULTS</div>
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:0.4rem;">No matching technical modules found</h3>
+        <p class="text-muted" style="font-size:0.85rem; margin-bottom:1rem;">
+          Try clearing your search query or switching back to "All Modules" to inspect the complete Well Testing Academy catalog.
+        </p>
+        <button onclick="clearSearch()" class="btn btn-primary" style="padding:0.55rem 1rem; font-size:0.8rem;">Reset Filters</button>
+      </div>
+    </section>
+
+    <section id="research-notes" aria-labelledby="research-notes-title">
+      <div class="section-header">
+        <div>
+          <h2 id="research-notes-title" style="font-size: 1.25rem; font-weight: 700; color: #fff;">Research Notes (PDF)</h2>
+          <p class="font-mono text-muted" style="font-size: 0.72rem;">SHORT NOTES BASED ON PUBLISHED SOURCES</p>
+        </div>
+        <div class="badge">1 note</div>
+      </div>
+      <a id="shift-handover-well-testing" class="card-panel" href="research-notes/shift-handover-in-well-testing.pdf" style="display:block; text-decoration:none;">
+        <div class="badge" style="margin-bottom:0.75rem;">RESEARCH NOTE Â· 1 PAGE</div>
+        <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:0.4rem;">Shift Handover as a Data-Quality Barrier in Well Testing: An Operator's Perspective</h3>
+        <p class="text-muted" style="font-size:0.85rem; margin:0;">How recording what changed, when it happened and why helps the next shift interpret well test data.</p>
+        <p style="color:#7dd3fc; font-size:0.85rem; margin:0.65rem 0 0;">Read the research note (PDF) â</p>
+      </a>
+    </section>
+
+    <!-- 3.5 CONCEPT BRIEFS PDF SECTION -->
+    <section>
+      <div class="section-header">
+        <div>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: #fff;">Concept Briefs (PDF)</h2>
+          <p class="font-mono text-muted" style="font-size: 0.72rem;">SHORT SOURCED ONE-PAGE REFERENCES FOR CORE FIELD CONCEPTS</p>
+        </div>
+        <div class="badge">3 briefs</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem;">
+        <a class="card-panel" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93d3cuYm9lbS5nb3Yvc2l0ZXMvZGVmYXVsdC9maWxlcy9kb2N1bWVudHMvYWJvdXQtYm9lbS9EZWVwd2F0ZXItR3VsZi1vZi1NZXhpY28tUmVwb3J0LTIwMTkucGRmKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDI4IDEwNCAzODkgMTE2IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL3d3dy5kYXRhLmJvZW0uZ292L1dlbGwvQm9yZWhvbGUvRmllbGREZWZpbml0aW9ucy5hc3B4KQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDI4IDkwIDM4OSAxMDIgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0Fubm90cyBbIDQgMCBSIDUgMCBSIF0gL0NvbnRlbnRzIDEwIDAgUiAvTWVkaWFCb3ggWyAwIDAgNDIwIDcyMCBdIC9QYXJlbnQgOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDkgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9BdXRob3IgKE9pbEZpZWxkIFVuaXZlcnNpdHkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMTMxNDQwNTUrMDAnMDAnKSAvQ3JlYXRvciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gd3d3LnJlcG9ydGxhYi5jb20pIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIxMzE0NDA1NSswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gd3d3LnJlcG9ydGxhYi5jb20pIAogIC9TdWJqZWN0ICh1bnNwZWNpZmllZCkgL1RpdGxlIChEZWVwd2F0ZXIgdnMgb2Zmc2hvcmUpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOSAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDYgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxMzUxCj4+CnN0cmVhbQpHYXUwQzlsSmNHJkFAc0JiVjpdVFdeb3VvaCxFKWdKSDw1XzM4LHFrcGQuVlFVZzcrWzcoUS5tcj0yQ1pHKFZidCgwVWl0IkdhbT8xXDliUlIiMTVeYDtcIl8hOTRKT2glMVxDWjRbSDcoaD5GaUEwV2FlUCkuLTlWJFJNODFYQ15ZK2BuNmllZiRAMDZdQWROSkZfYUFvNCloTzREKFpdSGoxYGdnJFgqRDJdLjIyb1BrN3AhcUBpYmc7Q2EmOFdUQWcmMScmQS8lRSpZYz5LTUNmZXJeJ0Q+TWpwSVF1KSshLjRqWFQmKjVLV3U5LVlqOCU3J2BzOV1iTD90WkVNaFcmUkwoYVxFJT80ajlaXUguZDo5QG1cOTQlPzQtLl9bU101TSUnSXExNyk6RkEqWlA9JC8jOFE1WzIjci4vL1ViKTVXb1k8bidAZ2YkXzRUczhcXC8mUGVqXVpjcTtoNkptPFFTIkssOC4obD9wYjc2LEVALlwqRyhMXEpqUUVLWC1XbUZcaCQ4dD1xLydDZ0JbQmgpT1lZUGI4LD4sSjQhOmxbQkAvMDBNMUsrJCdHRkxMYyVRKnBkJU1YcCFGTTQkJjZWV1hfXkstNEBlQjpdWW9FcUBgUGRAInQwNCheRSQyKFUoS1xsMEZENiJoXFxDbTdlXlBfT2BZNE9gOmlTNzFaUUJAbUNmJ2pyLEdhTig4NihWT2FGbzFEN1lubmlhJzNDWDVOXSNsSXRDdF41MjZpcyVXK28nQGBkYU1XMFNRMHEzYT1BakBlSyc/bT4lNlgkIkQ6JUQ+Yz4hUidMWSVTYHBBWlAtPyw4O1t0LEliYTMhVTxwYyM6WCczQjY2Tl8lJSIoTXJNUCtAP0pIP1laSWM7S1s6KzhCWDk8SSxOQ0MhPWtNITpEXnBUJERLO2pUcVtocGpML1o9T2MtP0BjS05KXis+PElwJWgiTXUqNVZhNkxGLlluMkUlcT5RbWkwaydgaWo8cmxoJU0/TSZkO1pQOXEkUWg6PWhMRTphX09qRDMhVyphZClcUmQmOTpfOWtwajhUXUgyazRoLDc4cigwMVxNPlNJSjxgNVc7TW1ANmRTZCVQLCRKYWlMJENoTC5fNSVLREImWyEsSG9Mai5pZlVGcWMtU0pJV0dBK0ZNKUVpa1ZbTFpCbUE7PVBeOzx0QT1RXj07YyEjO2UmaEZHImRQYiNLXEMqVnBJR11mWCV1aSZebUJhOy5IbFBQNCVvPmxuYzkhcVFaMjlKJ2xuUTw4Sm09JVRAdC9yQDlUZVh0OXFzZkxnRzlUVUUqNUdwRUtoTjJWdXQmPTk1KC9WOWo7K2suLEdAQU03SkFeMnFpKDhLNiEiYzJfIW1AKE08LDVydD5FKWw8PEJZPDM8OE4xVF1gXWQtaytfRyxxNDpIXG1vZm42RmxIMCc8VTdsLVJbTCcpSl1nJWElUUg6aE8wTy1SX18mblljVy4+JkVnO1ojdGwlbGZUX2plJ08xI2YsJkpeXG01S1dcI1gzcUlgSDg0OSwmI25kcjZxQ0dsJlYiTU4wPGZcQmotNmpzPVgwMW4sdDRULkRsXiNkSElJRUpPW08ubkU7ImdLVCRfUjlya3UlR1hEdTJkSiViYWo1ZyVhYmJyU0JXbVsvSnBZZGxHZU1KMUgqOmpNbFw1TWckZ0hPSihgP1EiIzAxLihSYzctWWhTa0FqcGU2YHJAM01lIW1XJTBlRTdOJ00tOSJgKVRNXU1zSjNCV0cxNWpzOV05TllXPFNdLlxEPVgkPEAuWiwkPDJAXH4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTEKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDczIDAwMDAwIG4gCjAwMDAwMDAxMTQgMDAwMDAgbiAKMDAwMDAwMDIyMSAwMDAwMCBuIAowMDAwMDAwMzMzIDAwMDAwIG4gCjAwMDAwMDA1NjYgMDAwMDAgbiAKMDAwMDAwMDc1NyAwMDAwMCBuIAowMDAwMDAwOTc1IDAwMDAwIG4gCjAwMDAwMDEwNDMgMDAwMDAgbiAKMDAwMDAwMTM2MiAwMDAwMCBuIAowMDAwMDAxNDIxIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGQ3ODAwM2FhN2YzM2E5OGY4NDZkY2Q2MjA3MzU0ZGRmPjxkNzgwMDNhYTdmMzNhOThmODQ2ZGNkNjIwNzM1NGRkZj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChodHRwOi8vd3d3LnJlcG9ydGxhYi5jb20pCgovSW5mbyA4IDAgUgovUm9vdCA3IDAgUgovU2l6ZSAxMQo+PgpzdGFydHhyZWYKMjg2NAolJUVPRgo=" download="deepwater-vs-offshore.pdf" style="display:block; text-decoration:none;">
+          <div class="badge" style="margin-bottom:0.75rem;">CONCEPT BRIEF 01</div>
+          <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:0.4rem;">Deepwater vs Offshore</h3>
+          <p class="text-muted" style="font-size:0.85rem; margin:0;">Water depth vs well depth, and why one report's depth thresholds are not universal definitions.</p>
+        </a>
+        <a class="card-panel" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93d3cuZ2xvc3Nhcnkub2lsZmllbGQuc2xiLmNvbS9lbi90ZXJtcy9tL21lYXN1cmVkX2RlcHRoLmFzcHgpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMjggMTQ4IDM4OSAxNjAgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2xvc3Nhcnkuc2xiLmNvbS90ZXJtcy90L3RydWVfdmVydGljYWxfZGVwdGgpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMjggMTM0IDM4OSAxNDYgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vd3d3LmRhdGEuYm9lbS5nb3YvV2VsbC9Cb3JlaG9sZS9GaWVsZERlZmluaXRpb25zLmFzcHgpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMjggMTIwIDM4OSAxMzIgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0Fubm90cyBbIDQgMCBSIDUgMCBSIDYgMCBSIF0gL0NvbnRlbnRzIDExIDAgUiAvTWVkaWFCb3ggWyAwIDAgNDIwIDcyMCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAxMCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0F1dGhvciAoT2lsRmllbGQgVW5pdmVyc2l0eSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIxMzE0NDA1NSswMCcwMCcpIC9DcmVhdG9yIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSB3d3cucmVwb3J0bGFiLmNvbSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjEzMTQ0MDU1KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSB3d3cucmVwb3J0bGFiLmNvbSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKE1lYXN1cmVkIGRlcHRoIHZzIHRydWUgdmVydGljYWwgZGVwdGgpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTAgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA3IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTI1MQo+PgpzdHJlYW0KR2F1MEI/I0xXQSdSZi5HU0IjSV1cUlVdYGxTMChkVHF0PGFaXVFhIWA+TUA6ZVU0JFghQjB0LFlBSVo9JFY+Jjg3RHA3al4/PTs7RjcxdUE3dDk9bmNVc2smaW1TPkEoSipgSVAiREhaJSs/N2pfRGk1QT07IjkhOS9GVCkmKCFINS5YUDgpJWhcYVlOVlVVOW8tMUxPOVVcbFxOSUR1X1xfQTBmImBrZjZKJUkhUF5jYj1dRCFCOnJoX0ghJl9EamtjaWZFdWFwZ3U/JiYrSjMsa1s/SD1ObV9qXS1YXFg+Kk1xQHROKDxpZ3AjT2o0VWpqV2ZCXGE6JXEqRkhESU8ic3MvMFl1JCI1cSxXSDdWNz8qNiZjaW9EUk0uaVJcZUJhXzVvJDpFMl1HLTtabEMlayopZiQ1bitURVdHJyZodSl0J0poSltsKFRsQ2tVTSN0WUFbZklkXWM5RyUzJSk6TFY2U1RHUVkzPTszK21vJTctISQoIm1jQGNcQG5fcm1edDAwSElKVG1CUF9jZkAmXl5ANlY8dC5YWWhNdF1CdTM5N0BETTdfZG8oQlNaNEhpJVpTTVs4K0JzbmwmWG1wM3FyUD8zOHI6Xy42KiNZT3M4c15dPG1WaCtdclBQWWZKLTNwQlVbak5KJjgpQTJ1S0hWYm5ldFJmRmghQHJnPnFaKFkpUS1kRi1iNnEuSWlFKSkvKV5zJUJBMTVLVGpHUUs8U01WZSEkQClzViYtSSQuOG80TypePDE2XmkjZVxPKEk6K0FWa2RiUmZMJldcTUYpRFM7RnBwX0xmPnQ5OGwsMkdFaDAwN04pZzNPSEUwbDwzajRaWjYjUUE9MDBiV3NoTWAiTTJMOT4uMzNqNi1kSmc7cDdHYlNxRU51dERPTzYjLVdMW3UtUVlcOU1ANjY9LDpAaSlZazJWNFVaXHBFMzxuIzdYckdJQENYSVxORWQjI1txRj8xI2VNbSpfW3ItY0M6L1FWXGY6KkNZTWBXXG0xXlk9cyxdVztHPWI5bitfIydSSjNual5Ucksvai9MOkcqaF5QblwpXWFLakxmNFk6RmZFV15CRSddSk0yaUQyK0BpRGhgJTxYKEcnX2xAczE/LytTU1stRHVzKSQ7VlIwMFtwX2s6MVxTPUNHIkxOPXNBdSZHRDRxZkhrRXJTUnFPWigtaDgmTCsmc3FPOT8xKChRWXRDdDBnRnVBKElTM3BHVE4sa1dhRGNwNiFPVGVQPnBfUEAsaCNJPmRZK3FkOlRDX1BtaGp0XCh1SjckSGRwW28iVy46XXUkTiM6YTUsIlVTNjRtQTReNkQpPy1HXjk2OSlGLyJZdCRAMCdYQEZ0WkwqQHExaTY/WWtOTVspcy9fPG9vTl8/R0AvUFREOCUkTl9UTzQlZ0k9X2FRVDpOYG8naG44c25kb1JDTmgoPjdZI1JJNnBabzxLbFxATiFAPlswY1tdajlaTVBpLyk8PiZpM29UPTxdKU9UakFDVF5YbD1ySkllWWhqT19ULy1GUSdPJUltPGtqaTsxcmEoM01uWDE9cTZNRytNZEcuPltAby5aPWdNRW9Rbzo/KElCcSRYSFo4YnRxSUZHcTgqIVgxQypQW2o+RFNEP11dMjJwKyVVXVA/XG5TcGVvaV1tZyZrTilaNX4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTIKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDczIDAwMDAwIG4gCjAwMDAwMDAxMTQgMDAwMDAgbiAKMDAwMDAwMDIyMSAwMDAwMCBuIAowMDAwMDAwMzMzIDAwMDAwIG4gCjAwMDAwMDA1MzIgMDAwMDAgbiAKMDAwMDAwMDcxNSAwMDAwMCBuIAowMDAwMDAwOTA3IDAwMDAwIG4gCjAwMDAwMDExMzIgMDAwMDAgbiAKMDAwMDAwMTIwMSAwMDAwMCBuIAowMDAwMDAxNTM2IDAwMDAwIG4gCjAwMDAwMDE1OTYgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YzAxNDIxMmEwOGViZDBjOGM4YjNmMzZiMWYyNzg5YTE+PGMwMTQyMTJhMDhlYmQwYzhjOGIzZjM2YjFmMjc4OWExPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKGh0dHA6Ly93d3cucmVwb3J0bGFiLmNvbSkKCi9JbmZvIDkgMCBSCi9Sb290IDggMCBSCi9TaXplIDEyCj4+CnN0YXJ0eHJlZgoyOTM5CiUlRU9GCg==" download="measured-depth-vs-true-vertical-depth.pdf" style="display:block; text-decoration:none;">
+          <div class="badge" style="margin-bottom:0.75rem;">CONCEPT BRIEF 02</div>
+          <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:0.4rem;">Measured Depth vs True Vertical Depth</h3>
+          <p class="text-muted" style="font-size:0.85rem; margin:0;">Two depth measurements that describe different things along the same well.</p>
+        </a>
+        <a class="card-panel" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9nbG9zc2FyeS5zbGIuY29tL3Rlcm1zL3Mvc3Vic2VhX3dlbGwpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMjggMTE4IDM4OSAxMzAgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2xvc3Nhcnkuc2xiLmNvbS90ZXJtcy93L3dlbGxoZWFkKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDI4IDEwNCAzODkgMTE2IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL3d3dy5zbGIuY29tL3Jlc291cmNlLWxpYnJhcnkvb2lsZmllbGQtcmV2aWV3L2RlZmluaW5nLXNlcmllcy9kZWZpbmluZy1zdWJzZWEtaW5mcmFzdHJ1Y3R1cmUpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMjggOTAgMzg5IDEwMiBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNyAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgNSAwIFIgNiAwIFIgXSAvQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA0MjAgNzIwIF0gL1BhcmVudCAxMCAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKOCAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDEwIDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKOSAwIG9iago8PAovQXV0aG9yIChPaWxGaWVsZCBVbml2ZXJzaXR5KSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjEzMTQ0MDU1KzAwJzAwJykgL0NyZWF0b3IgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIHd3dy5yZXBvcnRsYWIuY29tKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjEyMTMxNDQwNTUrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIHd3dy5yZXBvcnRsYWIuY29tKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQpIC9UaXRsZSAoU3Vic2VhIHZzIHN1cmZhY2Ugd2VsbGhlYWRzKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNyAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDEzOTIKPj4Kc3RyZWFtCkdhdG07Z01ZYiomOk86U2JpPFM8WVRjTyRuc0hkWitNX1krTmsxLE1IJylaIWVqOXVZT2NKJUNeSSpuTEFgOzhcPCUxX20kdG5fbGJmbkolNkBmKjdxbkhxSW1XODBvNV8xXTM9JFNlKU9PJT0nOklsQk0mVzs0OSNuSkpvY1wtdVJdJTlPPk4mXzdnYG5zUC5sSTFDaFlycj5GPjpZOU46cD8vcGEoK2FMJUFNVXQqP1lQQ0UuRj0ySz1mVlhCKmdzdCUhX3JpNF86c1RDY19GdDVKQ2NbOj9UcityWSsydF5waVliYk85JHNiTzRQO286TmNiclxybzFncE5OYkhmMCVgMFA4MCtBaGIrbyxdTiYuInNnYCEzRCpRO1k+PSZqOkIvRG9JXCc3VSs6KGIxIkk+dHQjU2ZsUjRyS0NgT2UuNDNoOyxzM0VlS09iI2dfN1pRM0ZwOGQrYEc8UF1GREosNC4lZ1BCRlIpYERWMjkrPXJmKTBkT2glY0QqUV5xLShZQGRcXmJQO2xMTl4lRDAkZG9HZF9HJi9mUyQxY1ojO0xdR2hiJ1dWN3VPJlshTC5JNS5fU2IiUFQ5NiYvZCsiQFRDZDVWMmozMSh1WmJPclVTYSRSST9mK3BSPDNKMlExI2ktIiZfJCFQYjciKzFCKyIlYkc4IjBdNjo6bU1SY1dBazA2NV1ySyMpdXQ5LGJ0XjA7U05jVjg/JFJTRV5EMyQwJC51bTg1QlpMI0BZcmdQczlJTFRQPGoiVEBWP0hoSlRzQEs3VidBOjBfR2cuXXJHLDFDYXQsakskbl9sbGpiaGBJITwuMFZIM01OODFwQydfSWJxbEc3T3BgKT5RY2piMEswJD5xcHM6Q1FScG9SZ2YzLmRZSiUlQnJtJyskbEhpXyoqODYrYUFWP2NTJ0BXIkE1Ty0mKVooV1xbYGM0P0FYM1ZNXWgzY1RfRk1KYFhWKyRMUCwyUHIhNnUzS2ZkJnM0LzBsMzAsXTdGK1FUc04wYlNoIUBmMnR0ZColdFssVTlwdUMoJHExQzNAbXRMJEJxN2JUTFxqTlR1SVdVLicnYjdCSSk1PzVSL288NkV0QlAkW0x1NjxFUClrZS9tW0VCbT5RI1BFYU1WXSNmWEY6cEkxMS5FbjQtbihgZmMpLWRyTl9XXmsqU3E/PGJaJ0ArSEUuNGhKQyInVVlSLkZKMTYmJildPzJGPUxNOHIqTFUoUm9NOG4oNDZEOmU6WDI1TF5YMz5tKz5rbSRZXDJLbV1EWXIkMHAxUkgtVk5PSDZJSC0+WzQsYC1nWjk2IyZjcGM5LU11QTssW0YvaSwvRUdWcCtockpcQzw0Rl5eJWpxb1dVOWIzXDB0SGg1aVIzSUgoT2E1U2QmPDpOWyQnZD10Nj5fPDxlPl87JTlObT1rKipjKUpNal5RLS1WaV5tREBHMXErLVs9XyJNVUlnWHJPLE4jJmhJMj9ORUY/QVRJTm1tKCNuM2BRcVJOVl0pXE08RXJcO041c0RPVWZJJ3QlZSdCI1s8Km9aXytHMlJXWVxDP25BVz1rVDtiVmFHIWw8aSwzJ28sM1wmUVNoQSRsdDspQil1dDgzMk5ncVJyKChGJDJiKCtRbzlJMnRGPC4wYz8kWGA7JUVJKCxYNEZRLVdvciV1OU8kMmBtYnRFTz1yNiE5Pzc+TzdNLF1LUDIySkQqXiU8clZbPyloITchdSQiPEAtcldiaU4lVEdBJFpvZy9WM2ZlIkpzQ104cSkmQFxdamlIblYxQnArIlxCRlo+NmdbZUw2Slk6SGFnJ2tsclszVUQ6TWFLRGJRIl1hPHA2K0syKDQmI1ZXcTBLJDt+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEyCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA3MyAwMDAwMCBuIAowMDAwMDAwMTE0IDAwMDAwIG4gCjAwMDAwMDAyMjEgMDAwMDAgbiAKMDAwMDAwMDMzMyAwMDAwMCBuIAowMDAwMDAwNTA4IDAwMDAwIG4gCjAwMDAwMDA2ODAgMDAwMDAgbiAKMDAwMDAwMDkwOSAwMDAwMCBuIAowMDAwMDAxMTM0IDAwMDAwIG4gCjAwMDAwMDEyMDMgMDAwMDAgbiAKMDAwMDAwMTUyOCAwMDAwMCBuIAowMDAwMDAxNTg4IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGE4ZWRkY2U2MjZhMjkzZTIxNGJjMWU5ZDQ1N2VjNTZhPjxhOGVkZGNlNjI2YTI5M2UyMTRiYzFlOWQ0NTdlYzU2YT5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChodHRwOi8vd3d3LnJlcG9ydGxhYi5jb20pCgovSW5mbyA5IDAgUgovUm9vdCA4IDAgUgovU2l6ZSAxMgo+PgpzdGFydHhyZWYKMzA3MgolJUVPRgo=" download="subsea-vs-surface-wellheads.pdf" style="display:block; text-decoration:none;">
+          <div class="badge" style="margin-bottom:0.75rem;">CONCEPT BRIEF 03</div>
+          <h3 style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:0.4rem;">Subsea vs Surface Wellheads</h3>
+          <p class="text-muted" style="font-size:0.85rem; margin:0;">Where the wellhead sits, and why offshore does not automatically mean subsea.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE POM RULE & ESD REQUIREMENT CALCULATOR -->
+    
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- PAGE FOOTER SECTION                        -->
+  <!-- ========================================== -->
+  <footer class="footer">
+      <div class="container">
+          <p>&copy; 2026 Well Testing Community. All rights reserved.</p>
+      </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- INTERACTIVE STUDY DECK MODAL WINDOW        -->
+  <!-- ========================================== -->
+  <div id="module-modal" class="modal-backdrop hidden">
+    <div class="modal-window">
+      <!-- Modal Header Bar -->
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:0.75rem; min-width:0;">
+          <span id="modal-module-badge" class="badge badge-amber">MODULE 01</span>
+          <h3 id="modal-module-title" style="font-size:1rem; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            Emergency Shut Down (ESD) System
+          </h3>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-shrink:0;">
+          <button onclick="toggleCurrentModalBookmark()" class="btn" style="padding:0.45rem 0.6rem;" title="Bookmark Module">
+            <svg id="modal-bookmark-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+            </svg>
+          </button>
+          <button onclick="closeModuleModal()" class="btn btn-danger-hover font-mono">CLOSE [ESC]</button>
+        </div>
+      </div>
+
+      <!-- Modal Body (Sidebar Index + Main Content Display) -->
+      <div class="modal-body">
+        <!-- Slide Navigation Sidebar -->
+        <aside id="modal-slide-sidebar" class="modal-sidebar">
+          <div style="padding:0.65rem 0.9rem; border-bottom:1px solid var(--borderline); display:flex; justify-content:space-between; align-items:center;">
+            <span id="sidebar-index-label" class="font-mono text-muted" style="font-size:0.68rem; font-weight:700;">SLIDE INDEX (16)</span>
+            <span id="sidebar-completion-count" class="font-mono text-emerald" style="font-size:0.68rem;">0/16 Done</span>
+          </div>
+          <div id="slide-index-list" class="slide-list"></div>
+        </aside>
+
+        <!-- Main Slide Presentation Area -->
+        <div class="modal-main">
+          <div id="modal-content-scroll" class="modal-scroll"></div>
+
+          <!-- Slide Navigation Footer Controls -->
+          <div id="modal-slide-footer" class="modal-footer">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <button id="prev-slide-btn" onclick="changeSlide(-1)" class="btn font-mono">&larr; Prev Slide</button>
+              <span id="slide-counter-pill" class="badge text-amber" style="padding:0.55rem 0.85rem;">Slide 01 / 16</span>
+              <button id="next-slide-btn" onclick="changeSlide(1)" class="btn font-mono">Next Slide &rarr;</button>
+            </div>
+
+            <button id="mark-slide-complete-btn" onclick="toggleCurrentSlideComplete()" class="btn btn-emerald font-mono">
+              <span id="mark-complete-icon">&#9744;</span>
+              <span id="mark-complete-label">Mark Slide Completed</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TOAST NOTIFICATION BANNER                  -->
+  <!-- ========================================== -->
+  <div id="toast-banner" class="toast hidden">
+    <span class="dot dot-amber"></span>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT DEPENDENCY SCRIPTS              -->
+  <!-- ========================================== -->
+  <!-- Load storage wrappers and offline helpers first -->
+  <script src="safe-storage.js"></script>
+  <script src="library-data.js"></script>
+  <script src="slide-deck-01.js"></script>
+  <script src="slide-deck-04.js"></script>
+  <script src="slide-deck-06.js"></script>
+  <script src="slide-deck-08.js"></script>
+  <script src="slide-deck-10.js"></script>
+  <script src="slide-deck-02.js"></script>
+  <script src="slide-deck-03.js"></script>
+  <script src="slide-deck-05.js"></script>
+  <script src="slide-deck-07.js"></script>
+  <script src="slide-deck-09.js"></script>
+  <script src="slide-deck-11.js"></script>
+  <script src="slide-deck-12.js"></script>
+  <script src="slide-deck-13.js"></script>
+  <script src="slide-deck-14.js"></script>
+  <script src="slide-deck-15.js"></script>
+  <script src="slide-deck-16.js"></script>
+  <script src="slide-deck-17.js"></script>
+  <script src="slide-deck-18.js"></script>
+  <script src="slide-deck-19.js"></script>
+  <script src="slide-deck-20.js"></script>
+  <script src="slide-deck-21.js"></script>
+  <script src="slide-deck-22.js"></script>
+  <script src="slide-deck-23.js"></script>
+  <script src="slide-deck-24.js"></script>
+  <script src="slide-deck-25.js"></script>
+  <script src="slide-deck-26.js"></script>
+  <script src="slide-deck-27.js"></script>
+  <script src="slide-deck-28.js"></script>
+  <script src="slide-deck-29.js"></script>
+  <script src="slide-deck-30.js"></script>
+  <script src="slide-deck-31.js"></script>
+  <script src="slide-deck-32.js"></script>
+  <script src="slide-deck-33.js"></script>
+  <script src="slide-deck-34.js"></script>
+  <script src="slide-deck-35.js"></script>
+  <script src="slide-deck-36.js"></script>
+  <script src="slide-deck-37.js"></script>
+  <script src="slide-deck-38.js"></script>
+  <script src="slide-deck-39.js"></script>
+  <script src="slide-deck-40.js"></script>
+  <script src="slide-deck-41.js"></script>
+  <script src="slide-deck-42.js"></script>
+
+
+  <!-- Load core application event logic last -->
+  <script src="app.js"></script>
+  <script src="library-exam.js"></script>
+
+  <script>
+    /* Custom inline script sandbox if needed */
+  </script>
+
+  
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/firestore.js"></script>
+    <script src="../../js/app.js"></script>
+
+<script>
+  firebase.auth().onAuthStateChanged((user) => {
+    const loginLink = document.getElementById("loginNavLink");
+    const logoutBtn = document.getElementById("logoutNavBtn");
+    const profileLink = document.getElementById("profileNavLink");
+
+    const answerForm = document.getElementById("answerForm");
+    const answerWarning = document.getElementById("answerAuthWarning");
+
+    if (user) {
+      // â Logged in
+      loginLink.style.display = "none";
+      logoutBtn.style.display = "inline-block";
+      profileLink.style.display = "inline-block";
+
+      answerForm.style.display = "block";
+      answerWarning.style.display = "none";
+
+      console.log("Logged in as:", user.email);
+    } else {
+      // â Not logged in
+      loginLink.style.display = "inline-block";
+      logoutBtn.style.display = "none";
+      profileLink.style.display = "none";
+
+      answerForm.style.display = "none";
+      answerWarning.style.display = "block";
+    }
+  });
+</script>
+
+    <script>
+  document.getElementById("logoutNavBtn").addEventListener("click", async () => {
+    await firebase.auth().signOut();
+    window.location.href = "../../login.html";
+  });
+
+
+
+          /*********************************
+ * TOGGLE BUTTON MOBILE MENU OVERLAY
+ *********************************/
+
+        const openBtn = document.getElementById("mobileMenuBtn");
+        const closeBtn = document.getElementById("closeMobileMenu");
+        const overlay = document.getElementById("mobileMenuOverlay");
+        openBtn.addEventListener("click", function () {
+            overlay.classList.add("active")
+        });
+        closeBtn.addEventListener("click", function () {
+            overlay.classList.remove("active")
+        });
+        
+</script>
+    
+    <script>
+      const unitMap = {
+        pressure: {
+          units: { psi: 1, kPa: 6.89476, bar: 0.0689476, MPa: 0.00689476 },
+        },
+        permeability: {
+          units: { md: 1, "mÂ²": 9.869233e-16, "Î¼mÂ²": 0.0009869233 },
+        },
+        viscosity: {
+          units: { cp: 1, "PaÂ·s": 0.001, "mPaÂ·s": 1 },
+        },
+        length: {
+          units: { ft: 1, m: 0.3048, in: 12 },
+        },
+        volume: {
+          units: { bbl: 1, "mÂ³": 0.158987, L: 158.987 },
+        },
+      };
+
+      const convTabs = document.querySelectorAll("#converter-tabs .pill");
+      const convValue = document.getElementById("conv-value");
+      const convFrom = document.getElementById("conv-from");
+      const convTo = document.getElementById("conv-to");
+      const convResult = document.getElementById("conv-result");
+      const convUnit = document.getElementById("conv-unit");
+
+      let currentType = "pressure";
+
+      function populateUnits(type) {
+        const units = Object.keys(unitMap[type].units);
+        convFrom.innerHTML = units.map((u) => `<option>${u}</option>`).join("");
+        convTo.innerHTML = units.map((u) => `<option>${u}</option>`).join("");
+        convFrom.value = units[0];
+        convTo.value = units[1] || units[0];
+        updateConversion();
+      }
+
+      function updateConversion() {
+        const value = parseFloat(convValue.value) || 0;
+        const from = convFrom.value;
+        const to = convTo.value;
+        const factorFrom = unitMap[currentType].units[from];
+        const factorTo = unitMap[currentType].units[to];
+        const base = value * factorFrom;
+        const result = base / factorTo;
+        convResult.textContent = result.toFixed(4);
+        convUnit.textContent = to;
+      }
+
+      convTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          convTabs.forEach((btn) => btn.classList.remove("active"));
+          tab.classList.add("active");
+          currentType = tab.dataset.type;
+          populateUnits(currentType);
+        });
+      });
+
+      [convValue, convFrom, convTo].forEach((el) => el.addEventListener("input", updateConversion));
+      populateUnits(currentType);
+
+      const p1hr = document.getElementById("p1hr");
+      const pwf = document.getElementById("pwf");
+      const slope = document.getElementById("slope");
+      const kterm = document.getElementById("kterm");
+      const skinResult = document.getElementById("skin-result");
+      const skinLabel = document.getElementById("skin-label");
+
+      function updateSkin() {
+        const s = (parseFloat(p1hr.value) - parseFloat(pwf.value)) / (parseFloat(slope.value) || 1) - Math.log10(parseFloat(kterm.value) || 1);
+        const sVal = isFinite(s) ? s : 0;
+        skinResult.textContent = sVal.toFixed(2);
+        if (sVal < 0) skinLabel.textContent = "Stimulated";
+        else if (sVal < 5) skinLabel.textContent = "Slight damage";
+        else skinLabel.textContent = "Severe damage";
+      }
+
+      [p1hr, pwf, slope, kterm].forEach((el) => el.addEventListener("input", updateSkin));
+      updateSkin();
+
+      const tp = document.getElementById("tp");
+      const dt = document.getElementById("dt");
+      const hornerResult = document.getElementById("horner-result");
+      const hornerLog = document.getElementById("horner-log");
+
+      function updateHorner() {
+        const tpVal = parseFloat(tp.value) || 0;
+        const dtVal = parseFloat(dt.value) || 1;
+        const ratio = (tpVal + dtVal) / dtVal;
+        hornerResult.textContent = ratio.toFixed(3);
+        hornerLog.textContent = `log10 = ${Math.log10(ratio).toFixed(4)}`;
+      }
+
+      [tp, dt].forEach((el) => el.addEventListener("input", updateHorner));
+      updateHorner();
+
+      const eqInputs = document.querySelectorAll(".eq-input");
+      function updateEquations() {
+        const radial = {
+          q: parseFloat(document.querySelector('[data-eq="radial"][data-key="q"]').value) || 0,
+          mu: parseFloat(document.querySelector('[data-eq="radial"][data-key="mu"]').value) || 0,
+          k: parseFloat(document.querySelector('[data-eq="radial"][data-key="k"]').value) || 0,
+          h: parseFloat(document.querySelector('[data-eq="radial"][data-key="h"]').value) || 1,
+        };
+        const radialResult = ((162.6 * radial.q * radial.mu) / (radial.k * radial.h || 1)).toFixed(2);
+        document.getElementById("radial-result").textContent = isFinite(radialResult) ? radialResult : "0.00";
+
+        const hornerEq = {
+          tp: parseFloat(document.querySelector('[data-eq="horner"][data-key="tp"]').value) || 0,
+          dt: parseFloat(document.querySelector('[data-eq="horner"][data-key="dt"]').value) || 1,
+        };
+        document.getElementById("horner-eq-result").textContent = ((hornerEq.tp + hornerEq.dt) / hornerEq.dt).toFixed(2);
+
+        const perm = {
+          q: parseFloat(document.querySelector('[data-eq="perm"][data-key="q"]').value) || 0,
+          mu: parseFloat(document.querySelector('[data-eq="perm"][data-key="mu"]').value) || 0,
+          m: parseFloat(document.querySelector('[data-eq="perm"][data-key="m"]').value) || 1,
+          h: parseFloat(document.querySelector('[data-eq="perm"][data-key="h"]').value) || 1,
+        };
+        const permResult = (162.6 * perm.q * perm.mu) / (perm.m * perm.h || 1);
+        document.getElementById("perm-result").textContent = permResult.toFixed(2);
+      }
+
+      eqInputs.forEach((input) => input.addEventListener("input", updateEquations));
+      updateEquations();
+
+      document.querySelectorAll(".accordion-header").forEach((header) => {
+        header.addEventListener("click", () => {
+          const acc = header.closest(".accordion");
+          acc.classList.toggle("open");
+        });
+      });
+
+      const librarySearch = document.getElementById("library-search");
+      const libraryFilters = document.querySelectorAll("#library-filters .pill");
+      const libraryCards = document.querySelectorAll(".library-card");
+      let currentFilter = "all";
+
+      function filterLibrary() {
+        const query = librarySearch.value.toLowerCase();
+        libraryCards.forEach((card) => {
+          const matchesFilter = currentFilter === "all" || card.dataset.type === currentFilter;
+          const text = `${card.dataset.title} ${card.dataset.author}`.toLowerCase();
+          const matchesSearch = text.includes(query);
+          card.style.display = matchesFilter && matchesSearch ? "grid" : "none";
+        });
+      }
+
+      libraryFilters.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          libraryFilters.forEach((btn) => btn.classList.remove("active"));
+          pill.classList.add("active");
+          currentFilter = pill.dataset.filter;
+          filterLibrary();
+        });
+      });
+
+      librarySearch.addEventListener("input", filterLibrary);
+      filterLibrary();
+    </script>
+
+
+
+
+<script>
+  (function(){
+    var sb=document.getElementById('modal-slide-sidebar');
+    if(!sb) return;
+    sb.firstElementChild.addEventListener('click',function(){ sb.classList.toggle('open'); });
+    document.getElementById('slide-index-list').addEventListener('click',function(){ setTimeout(function(){ sb.classList.remove('open'); },50); });
+  })();
+  </script>
+</body>
+</html>
+

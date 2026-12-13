@@ -32,13 +32,19 @@ document.addEventListener('DOMContentLoaded', () => {
  const pill = document.createElement('button');
  pill.type = 'button'; pill.className = 'pill'; pill.dataset.filter = 'Software'; pill.textContent = 'Software';
  filters.append(pill);
- list.insertAdjacentHTML('afterbegin', `<article id="saphir-data-preparation" class="library-card" data-type="Software" data-title="KAPPA Saphir: Prepare Buildup Data" data-author="OilField University">
- <div class="text-div"><span>Software</span><h4>KAPPA Saphir: Prepare Buildup Data</h4>
- <p>Match the time bases in synthetic pressure and rate files and identify the logged shut-in. English video, 3:03.</p>
- <p>Data preparation only. This is the reviewed cut with its original review label. It does not show the Saphir interface or demonstrate a verified import.</p>
- <div class="course-badges"><span class="cb cb-v">Video</span></div>
- <video controls playsinline preload="none" aria-label="KAPPA Saphir: Prepare Buildup Data" style="display:block;width:100%;max-width:720px;height:auto;aspect-ratio:16/9;margin-top:12px;background:#091321;border-radius:10px" width="1280" height="720"><source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-saphir-buildup-data-prep-v1/1-OFU-Saphir-Buildup-Data-Preparation.mp4" type="video/mp4"></video>
+ list.insertAdjacentHTML('afterbegin', `<article id="saphir-data-preparation" class="library-card" data-type="Software" data-title="KAPPA Saphir: Buildup Analysis" data-author="OilField University">
+ <div class="text-div"><span>Software</span><h4><a href="Courses/KAPPA_Saphir_Buildup/KAPPA_Saphir_Buildup.html">KAPPA Saphir: Buildup Analysis</a></h4>
+ <p>Prepare the pressure and rate records, then follow the simulated Saphir v5.60 workflow.</p>
+ <div class="course-badges"><span class="cb cb-v">2 English video lessons</span></div>
+ <p>Open course →</p>
  </div></article>`);
+ const card = document.getElementById('saphir-data-preparation');
+ const link = card.querySelector('a[href]');
+ card.style.cursor = 'pointer';
+ card.addEventListener('click', e => {
+  if (e.target.closest('a,button,input,select,textarea,label')) return;
+  if (e.metaKey || e.ctrlKey) window.open(link.href, '_blank', 'noopener'); else window.location.href = link.href;
+ });
  pill.addEventListener('click', () => {
   filters.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === pill));
   currentFilter = 'Software'; filterLibrary();

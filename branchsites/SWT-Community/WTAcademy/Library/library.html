@@ -644,6 +644,73 @@
     document.getElementById('slide-index-list').addEventListener('click',function(){ setTimeout(function(){ sb.classList.remove('open'); },50); });
   })();
   </script>
+<script src="pdf.min.js"></script>
+<style>
+.pdfreader-overlay{position:fixed;inset:0;background:rgba(2,8,20,.96);z-index:4000;display:none;flex-direction:column}
+.pdfreader-overlay.open{display:flex}
+.pdfreader-bar{display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;background:#0d1a2d;border-bottom:1px solid #22314d;color:#fff;font-size:.9rem}
+.pdfreader-bar .ttl{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdfreader-bar button{background:#1b2739;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:.35rem .7rem;font-size:.85rem;cursor:pointer}
+.pdfreader-bar button:active{background:#26354e}
+.pdfreader-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:block}
+.pdfreader-body canvas{background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.5);max-width:none;display:block;margin:0 auto}
+.pdfreader-fallback{color:#e2e8f0;font-size:.9rem;line-height:1.6;padding:1rem;display:none}
+.pdfreader-fallback a{color:#7dd3fc}
+</style>
+<div class="pdfreader-overlay" id="pdfReader" role="dialog" aria-label="Research note reader">
+  <div class="pdfreader-bar">
+    <span class="ttl">Shift Handover as a Data-Quality Barrier in Well Testing</span>
+    <button type="button" id="pdfZoomOut" aria-label="Zoom out">−</button>
+    <button type="button" id="pdfZoomIn" aria-label="Zoom in">+</button>
+    <button type="button" id="pdfDownload">Download</button>
+    <button type="button" id="pdfClose" aria-label="Close reader">✕</button>
+  </div>
+  <div class="pdfreader-body" id="pdfReaderBody"><canvas id="pdfCanvas"></canvas>
+    <div class="pdfreader-fallback" id="pdfFallback">This device can't show the PDF inside the page. <a href="#" id="pdfOpenTab">Open the PDF in a new tab</a> or <a href="#" id="pdfFallbackDownload">download it</a> to read.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('shift-handover-well-testing');
+  if(!card) return;
+  var overlay = document.getElementById('pdfReader'),
+      canvas = document.getElementById('pdfCanvas'),
+      fallback = document.getElementById('pdfFallback'),
+      body = document.getElementById('pdfReaderBody'),
+      zoom = 1, pdfPage = null, baseViewport = null;
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
+  function bytes(){ var b = atob(card.href.split(',')[1]); return Uint8Array.from(b, function(c){return c.charCodeAt(0);}); }
+  function render(){
+    if(!pdfPage) return;
+    var w = Math.min(body.clientWidth - 24, 900) * zoom;
+    var vp = pdfPage.getViewport({scale:1});
+    var scale = (w / vp.width) * (window.devicePixelRatio || 1);
+    var v = pdfPage.getViewport({scale: scale});
+    canvas.width = v.width; canvas.height = v.height;
+    canvas.style.width = (v.width / (window.devicePixelRatio || 1)) + 'px';
+    pdfPage.render({canvasContext: canvas.getContext('2d'), viewport: v});
+  }
+  function openReader(){
+    overlay.classList.add('open'); document.body.style.overflow = 'hidden';
+    if(pdfPage){ render(); return; }
+    try {
+      pdfjsLib.getDocument({data: bytes()}).promise.then(function(pdf){
+        return pdf.getPage(1);
+      }).then(function(page){ pdfPage = page; render(); })
+      .catch(function(){ canvas.style.display='none'; fallback.style.display='block'; });
+    } catch(e){ canvas.style.display='none'; fallback.style.display='block'; }
+  }
+  card.addEventListener('click', function(e){ e.preventDefault(); openReader(); });
+  document.getElementById('pdfClose').addEventListener('click', function(){ overlay.classList.remove('open'); document.body.style.overflow=''; });
+  document.getElementById('pdfZoomIn').addEventListener('click', function(){ zoom = Math.min(3, zoom + .5); render(); });
+  document.getElementById('pdfZoomOut').addEventListener('click', function(){ zoom = Math.max(.5, zoom - .5); render(); });
+  function download(){ var a = document.createElement('a'); a.href = card.href; a.download = 'shift-handover-in-well-testing.pdf'; document.body.appendChild(a); a.click(); a.remove(); }
+  document.getElementById('pdfDownload').addEventListener('click', download);
+  document.getElementById('pdfFallbackDownload').addEventListener('click', function(e){ e.preventDefault(); download(); });
+  document.getElementById('pdfOpenTab').addEventListener('click', function(e){ e.preventDefault(); var b = new Blob([bytes()], {type:'application/pdf'}); window.open(URL.createObjectURL(b), '_blank'); });
+})();
+</script>
+
 </body>
 </html>
 

@@ -7,6 +7,37 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../AcademyStyle.css">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <style>
+        /* Volume converter only; keep shared calculator styles unchanged. */
+        #volume-group {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px 18px;
+            margin-block-end: 18px;
+        }
+        #volume-group > .conv-field {
+            display: grid;
+            grid-template-rows: auto auto;
+            gap: 5px;
+            min-width: 0;
+        }
+        #volume-group label {
+            display: block;
+            margin: 0;
+        }
+        #volume-group input {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+        @media (max-width: 850px) {
+            #volume-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 540px) {
+            #volume-group { grid-template-columns: minmax(0, 1fr); }
+        }
+    </style>
 </head>
 <body>
 
@@ -84,13 +115,13 @@
     <section class="section">
         <h2 class="section-title"><span>🛢️</span> Volume Conversions</h2>
         <div class="converter-grid" id="volume-group">
-            <div class="conv-field"><label>Litres</label><input type="number" id="v-litres" placeholder="0"></div>
-            <div class="conv-field"><label>US Gallons</label><input type="number" id="v-gallons" placeholder="0"></div>
-            <div class="conv-field"><label>Barrels (bbl)</label><input type="number" id="v-barrels" placeholder="0"></div>
-            <div class="conv-field"><label>ins^3</label><input type="number" id="v-in3" placeholder="0"></div>
-            <div class="conv-field"><label>ft^3</label><input type="number" id="v-ft3" placeholder="0"></div>
-            <div class="conv-field"><label>cm^3</label><input type="number" id="v-cm3" placeholder="0"></div>
-            <div class="conv-field"><label>m^3</label><input type="number" id="v-m3" placeholder="0"></div>
+            <div class="conv-field"><label for="v-litres">Litres</label><input type="number" id="v-litres" placeholder="0"></div>
+            <div class="conv-field"><label for="v-gallons">US Gallons</label><input type="number" id="v-gallons" placeholder="0"></div>
+            <div class="conv-field"><label for="v-barrels">Barrels (bbl)</label><input type="number" id="v-barrels" placeholder="0"></div>
+            <div class="conv-field"><label for="v-in3">ins^3</label><input type="number" id="v-in3" placeholder="0"></div>
+            <div class="conv-field"><label for="v-ft3">ft^3</label><input type="number" id="v-ft3" placeholder="0"></div>
+            <div class="conv-field"><label for="v-cm3">cm^3</label><input type="number" id="v-cm3" placeholder="0"></div>
+            <div class="conv-field"><label for="v-m3">m^3</label><input type="number" id="v-m3" placeholder="0"></div>
         </div>
     </section>
 

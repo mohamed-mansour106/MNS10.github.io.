@@ -10,6 +10,28 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <style>
+      .ofu-shrink-main .ofu-shrink-grid,.ofu-shrink-reference .ofu-shrink-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;min-width:0}
+      .ofu-shrink-main .ofu-shrink-panel,.ofu-shrink-reference .ofu-shrink-panel{min-width:0}
+      .ofu-shrink-main .ofu-shrink-panel table{table-layout:fixed}
+      .ofu-shrink-main .ofu-shrink-panel input{box-sizing:border-box;border:2px solid #8d9eb1!important;min-width:0;font-size:1rem;border-radius:.45rem}
+      .ofu-shrink-main .ofu-shrink-panel input:focus-visible{outline:2px solid #64dbe8;outline-offset:2px}
+      .ofu-shrink-main .ofu-shrink-panel label{display:block;overflow-wrap:anywhere;line-height:1.4;color:#e4edf6;margin:0}
+      .ofu-shrink-main .ofu-shrink-result{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;margin-top:1.2rem}
+      .ofu-shrink-main .ofu-shrink-result-label{color:#f3f7fc;line-height:1.4}
+      .ofu-shrink-reference .equations-container,.ofu-shrink-reference .ofu-shrink-panel{max-width:100%;overflow-x:auto}
+      .ofu-shrink-main .tool-card{box-sizing:border-box;min-width:0;max-width:100%}
+      .ofu-shrink-main #shrinkageChart{display:block;max-width:100%;height:auto}
+      @media (max-width:600px){
+        .ofu-shrink-main,.ofu-shrink-reference{box-sizing:border-box;min-width:0;padding:clamp(.65rem,3vw,1rem)!important}
+        .ofu-shrink-main .ofu-shrink-panel,.ofu-shrink-reference .ofu-shrink-panel{padding:.8rem!important}
+        .ofu-shrink-main .ofu-shrink-fields{border-spacing:0 .7rem!important}
+        .ofu-shrink-main .ofu-shrink-fields tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:.65rem;margin-bottom:.55rem}
+        .ofu-shrink-main .ofu-shrink-fields td{width:auto!important;padding:0!important;min-width:0}
+        .ofu-shrink-main .ofu-shrink-fields label{font-size:.9rem}
+        .ofu-shrink-main .ofu-shrink-result{align-items:flex-start}
+      }
+    </style>
 </head>
 <body>
 
@@ -91,38 +113,38 @@
 
 
       <!------------Estimate of Shrinkage Factor------------------->
-            <section class="section" style="background: #101b2e; border: 1px solid #f1c40f; margin-top: 30px; border-radius: 12px; padding: 20px;">
+            <section class="section ofu-shrink-main" style="background: #101b2e; border: 1px solid #f1c40f; margin-top: 30px; border-radius: 12px; padding: 20px;">
                 <h2 class="section-title" style="color: #f1c40f; border-left: 4px solid #f1c40f; padding-left: 15px;">Estimate of Shrinkage Factor</h2>
                 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="ofu-shrink-grid">
                     
-                    <div style="background: #0d1624; padding: 20px; border-radius: 10px; border: 1px solid #1a2a44;">
-                        <table style="width: 100%; border-collapse: separate; border-spacing: 0 10px; color: #fff;">
+                    <div class="ofu-shrink-panel" style="background: #0d1624; padding: 20px; border-radius: 10px; border: 1px solid #1a2a44;">
+                        <table class="ofu-shrink-fields" style="width: 100%; border-collapse: separate; border-spacing: 0 10px; color: #fff;">
                             <tr>
                                 <td style="width: 120px;"><input type="number" id="sh-sep-p" value="620" oninput="calculateShrinkage()" style="width: 100%; background: #ffffcc; color: #000; border: 2px solid #e74c3c; padding: 8px; font-weight: bold; text-align: center;"></td>
-                                <td style="padding-left: 15px; font-size: 0.9em;">Sep. pressure (psig)</td>
+                                <td style="padding-left: 15px; font-size: 0.9em;"><label for="sh-sep-p">Separator pressure (psig)</label></td>
                             </tr>
                             <tr>
                                 <td><input type="number" id="sh-sep-t" value="95" oninput="calculateShrinkage()" style="width: 100%; background: #ffffcc; color: #000; border: 2px solid #e74c3c; padding: 8px; font-weight: bold; text-align: center;"></td>
-                                <td style="padding-left: 15px; font-size: 0.9em;">Sep. Temperature (°F)</td>
+                                <td style="padding-left: 15px; font-size: 0.9em;"><label for="sh-sep-t">Separator temperature (°F)</label></td>
                             </tr>
                             <tr>
                                 <td><input type="number" id="sh-gas-sg" value="0.762" step="0.001" oninput="calculateShrinkage()" style="width: 100%; background: #ffffcc; color: #000; border: 2px solid #e74c3c; padding: 8px; font-weight: bold; text-align: center;"></td>
-                                <td style="padding-left: 15px; font-size: 0.9em;">Observed Gas S.G</td>
+                                <td style="padding-left: 15px; font-size: 0.9em;"><label for="sh-gas-sg">Observed gas specific gravity</label></td>
                             </tr>
                             <tr>
                                 <td><input type="number" id="sh-oil-api" value="43.0" step="0.1" oninput="calculateShrinkage()" style="width: 100%; background: #ffffcc; color: #000; border: 2px solid #e74c3c; padding: 8px; font-weight: bold; text-align: center;"></td>
-                                <td style="padding-left: 15px; font-size: 0.9em;">Observed Oil API</td>
+                                <td style="padding-left: 15px; font-size: 0.9em;"><label for="sh-oil-api">Observed oil gravity (°API)</label></td>
                             </tr>
                             <tr>
                                 <td><input type="number" id="sh-obs-t" value="72.0" step="0.1" oninput="calculateShrinkage()" style="width: 100%; background: #ffffcc; color: #000; border: 2px solid #e74c3c; padding: 8px; font-weight: bold; text-align: center;"></td>
-                                <td style="padding-left: 15px; font-size: 0.9em;">Observed Temperature</td>
+                                <td style="padding-left: 15px; font-size: 0.9em;"><label for="sh-obs-t">Observed temperature (°F)</label></td>
                             </tr>
                         </table>
 
-                        <div style="margin-top: 30px; display: flex; align-items: center; gap: 15px;">
+                        <div class="ofu-shrink-result">
                             <div id="res-shrinkage" style="background: #00ffff; color: #000; padding: 12px 25px; font-weight: bold; font-size: 1.3em; border-radius: 4px; min-width: 120px; text-align: center;">0.8380</div>
-                            <span style="color: #fff; font-size: 1em;">( 1-Shr ) @ 60°F</span>
+                            <span class="ofu-shrink-result-label">Estimated shrinkage factor at 60°F</span>
                         </div>
                     </div>
 
@@ -146,13 +168,13 @@
 
             <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-            <section class="section" style="background: #101b2e; border: 1px solid #f1c40f; margin-top: 30px; border-radius: 12px; padding: 20px; font-family: sans-serif;">
+            <section class="section ofu-shrink-reference" style="background: #101b2e; border: 1px solid #f1c40f; margin-top: 30px; border-radius: 12px; padding: 20px; font-family: sans-serif;">
                 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="ofu-shrink-grid">
                     
                     
 
-                    <div style="background: #0d1624; padding: 20px; border-radius: 10px; border: 1px solid #1a2a44; color: #fff;">
+                    <div class="ofu-shrink-panel" style="background: #0d1624; padding: 20px; border-radius: 10px; border: 1px solid #1a2a44; color: #fff;">
                         <h4 style="color: #f1c40f; margin-top: 0;">Shrinkage Model ($1/B_o$)</h4>
                         <div id="shrinkage-formula" style="margin: 20px 0; min-height: 100px;">
                             $$B_o = 0.9759 + 12 \times 10^{-5} \cdot (F_{vol})^{1.2}$$

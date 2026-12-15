@@ -6,6 +6,28 @@
     <title>Profile - Well Testing Community</title>
     <link rel="stylesheet" href="css/style.css">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+#ofu-vacation[hidden],#ofu-vacation [hidden]{display:none!important}
+#ofu-vacation{box-sizing:border-box;margin:14px 0 20px;padding:16px;border:1px solid var(--border-color,#364658);border-radius:14px;color:var(--text-primary,#e6edf7);background:var(--card-bg,#1c2738);min-width:0}
+#ofu-vacation *{box-sizing:border-box}
+#ofu-vacation .vac-eyebrow{font-size:.73rem;text-transform:uppercase;color:#91c6ff;letter-spacing:.07em;font-weight:700;margin:0 0 4px}
+#ofu-vacation h2{margin:0;font-size:1.25rem;line-height:1.35}
+#ofu-vacation .vac-caption{margin:3px 0 0;color:var(--text-secondary,#b2bfd0);font-size:.9rem;line-height:1.45}
+#ofu-vacation .vac-summary{background:var(--dark-bg,#111827);border:1px solid var(--border-color,#344458);border-radius:11px;padding:12px 14px;margin:12px 0 0;line-height:1.45}
+#ofu-vacation strong{color:#91c6ff;font-size:1.6rem;display:block;line-height:1.24}
+#ofu-vacation time{display:block;margin-top:4px;font-size:.93rem}
+#ofu-vacation .vac-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#ofu-vacation button,#ofu-vacation input{font:inherit;font-size:.95rem;min-height:44px;border:1px solid var(--border-color,#435166);border-radius:8px;color:var(--text-primary,#fff);background:var(--dark-bg,#111827);padding:7px 12px}
+#ofu-vacation button{cursor:pointer;font-weight:650}
+#ofu-vacation button.vac-primary{background:#1d55a1;border-color:#3675c9;color:#fff}
+#ofu-vacation :focus-visible{outline:2px solid #9ac7ff;outline-offset:2px}
+#ofu-vacation form{margin-top:12px}
+#ofu-vacation label{display:block;font-size:.94rem;font-weight:650;margin-bottom:5px}
+#ofu-vacation input{display:block;width:100%;min-width:0;max-width:100%;color-scheme:dark;font-size:16px}
+#ofu-vacation .vac-foot{margin:10px 0 0;color:var(--text-secondary,#b2bfd0);font-size:.79rem;line-height:1.45}
+#ofu-vacation .vac-status{margin:8px 0 0;font-size:.85rem;color:#e5f1ff}
+#ofu-vacation .vac-status:empty{display:none}
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -79,6 +101,16 @@
                     <span class="profile-role" id="profileRole">User</span>
                 </div>
             </div>
+
+<section id="ofu-vacation" hidden aria-labelledby="vac-title">
+    <p class="vac-eyebrow">Personal planner</p>
+    <h2 id="vac-title">Vacation countdown</h2>
+    <div class="vac-summary" aria-live="polite"><strong id="vac-count" hidden></strong><time id="vac-start" hidden></time><p id="vac-empty" class="vac-caption">Set your next vacation start date to see how many days are left.</p></div>
+    <div id="vac-actions" class="vac-actions"><button id="vac-edit" class="vac-primary" type="button">Set date</button><button id="vac-clear" type="button" hidden>Clear date</button></div>
+    <form id="vac-form" hidden><label for="vac-date">Vacation start date</label><input id="vac-date" type="date" required><div class="vac-actions"><button class="vac-primary">Save date</button><button id="vac-cancel" type="button">Cancel</button></div></form>
+    <p id="vac-status" class="vac-status" role="status"></p>
+    <p class="vac-foot">Only shown on your profile in this browser. Not shared or synced.</p>
+</section>
 
             <!-- Profile Stats -->
             <div class="profile-stats">
@@ -314,5 +346,73 @@ try{let active=true;const r=indexedDB.open('ofu-profile-certificates-v1:'+owner,
       }
     })();
     </script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const card = $('ofu-vacation');
+  if (!card || !window.firebase?.apps?.length) return;
+  const field = $('vac-date'), form = $('vac-form');
+  const days = 86400000;
+  const dateOrdinal = iso => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const date = new Date(iso+'T00:00:00Z');
+    if (!Number.isFinite(+date) || date.toISOString().slice(0,10) !== iso) return null;
+    return +date / days;
+  };
+  const today = () => { const now = new Date(); return Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/days; };
+  const localToday = () => new Date(today()*days).toISOString().slice(0,10);
+  const displayDate = new Intl.DateTimeFormat('en', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  let owner = '', saved = '', rendered = '';
+  const key = () => 'ofu.profile.vacation.v1:'+owner;
+  const note = text => { $('vac-status').textContent = text; };
+  function openEditor(open) {
+    form.hidden = !open;
+    $('vac-actions').hidden = open;
+    if (open) { field.min = localToday(); field.value = dateOrdinal(saved) >= today() ? saved : ''; field.focus(); }
+    else field.value = '';
+  }
+  function draw() {
+    const day = today(), state = `${saved}:${day}`;
+    if (rendered === state) return;
+    rendered = state;
+    const target = dateOrdinal(saved), exists = target !== null;
+    const count = $('vac-count'), start = $('vac-start');
+    count.hidden = start.hidden = $('vac-clear').hidden = !exists;
+    $('vac-empty').hidden = exists;
+    $('vac-edit').textContent = exists ? 'Edit date' : 'Set date';
+    if (!exists) { count.textContent = start.textContent = ''; start.removeAttribute('datetime'); return; }
+    const delta = target-day;
+    count.textContent = delta < 0 ? 'Start date passed' : delta === 0 ? 'Vacation starts today' : `${delta} ${delta===1?'day':'days'} left`;
+    start.dateTime = saved;
+    start.textContent = displayDate.format(target*days);
+  }
+  $('vac-edit').onclick = () => { if (!owner) return; note(''); openEditor(true); };
+  $('vac-cancel').onclick = () => { openEditor(false); $('vac-edit').focus(); };
+  $('vac-clear').onclick = () => {
+    if (!owner) return;
+    try { localStorage.removeItem(key()); saved=''; draw(); $('vac-edit').focus(); note('Vacation date cleared.'); }
+    catch { note('This browser did not clear the date.'); }
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!owner) return;
+    const ordinal = dateOrdinal(field.value);
+    if (ordinal === null || ordinal < today()) { note('Choose today or a future date.'); return; }
+    try { localStorage.setItem(key(),field.value); saved=field.value; openEditor(false); draw(); $('vac-edit').focus(); note('Saved in this browser.'); }
+    catch { note('This browser could not save your date.'); }
+  };
+  firebase.auth().onAuthStateChanged(user => {
+    const next = user && !user.isAnonymous ? user.uid : '';
+    if (next===owner) return;
+    owner=next; saved=''; openEditor(false); note(''); card.hidden=!owner;
+    if (!owner) { draw(); return; }
+    try { saved=localStorage.getItem(key())||''; } catch { note('This browser blocked date storage.'); }
+    draw();
+  });
+  window.addEventListener('focus',draw);
+  document.addEventListener('visibilitychange',() => { if (!document.hidden) draw(); });
+  setInterval(() => { if (owner) { if (!form.hidden) field.min=localToday(); draw(); } },60000);
+})();
+</script>
 </body>
 </html>

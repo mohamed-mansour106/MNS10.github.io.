@@ -19,6 +19,7 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
 .library-card mjx-container[display="true"]:focus-visible{outline:2px solid #9bdad3;outline-offset:-2px}
 .math-swipe-note{display:block;font-size:12px;color:#c1cfe0;margin-top:3px}
 }</style>
+<style>.equation-pin-row{min-width:0;position:relative}.equation-pin-row:has(.library-card[style*="display: none"]){display:none}.equation-pin-row:has(.equation-pin-button:not([hidden])) .library-card>h4,.equation-pin-row:has(.equation-pin-button:not([hidden])) .library-card>span{padding-inline-end:46px}.equation-pin-button{position:absolute;inset-inline-end:8px;top:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:#1a2434;border:1px solid #526478;color:#e2eaf6;cursor:pointer}.equation-pin-button[hidden],.equation-pin-badge[hidden]{display:none}.equation-pin-button[aria-pressed=true]{color:#ffda73;border-color:#a78137;background:#2a251b}.equation-pin-button[aria-pressed=true] svg{fill:currentColor}.equation-pin-button:focus-visible{outline:2px solid #fff;outline-offset:2px}.equation-pin-badge{position:absolute;bottom:10px;inset-inline-end:10px;color:#ffda73;font-size:11px;pointer-events:none}.equation-pin-row.is-pinned .library-card{border-color:#a78137}.equation-pin-status{font-size:13px;color:#c0d0e6;margin:6px 0}</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -1448,5 +1449,19 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
 
 
 <script>(()=>{const annotate=()=>{if(!matchMedia('(max-width:720px)').matches)return;for(const x of document.querySelectorAll('.library-card mjx-container[display="true"]')){if(x.scrollWidth<=x.clientWidth+1||x.nextElementSibling?.classList.contains('math-swipe-note'))continue;x.tabIndex=0;x.setAttribute('role','region');x.setAttribute('aria-label','Scrollable equation');const label=document.createElement('small');label.className='math-swipe-note';label.textContent='Swipe to see the full equation';x.after(label);}};window.addEventListener('load',()=>window.MathJax?.startup?.promise?.then(annotate)); window.addEventListener('resize',annotate);})();</script>
+<script>
+(()=>{'use strict';const list=document.getElementById('library-list');if(!list||typeof auth==='undefined')return;
+const rows=[...list.querySelectorAll(':scope > a')].map(a=>({a,card:a.querySelector('.library-card')})).filter(e=>e.card);
+if(!rows.length)return;
+let uid=null,pins=[],built=false;
+const icon='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.81 5.7 6.29.91-4.55 4.43 1.07 6.26L12 17.15 6.38 20.1l1.07-6.26L2.9 9.41l6.29-.91L12 2.8Z"/></svg>';
+const note=document.createElement('p');note.className='equation-pin-status';note.setAttribute('role','status');note.hidden=true;list.before(note);
+const lookup=new Map();
+function render(){const order=pins.map(key=>lookup.get(key)).filter(Boolean);for(const x of [...order,...rows.filter(e=>!pins.includes(e.key))]){const on=pins.includes(x.key);x.button.hidden=!uid;x.badge.hidden=!on;x.wrap.classList.toggle('is-pinned',on);x.button.setAttribute('aria-label',(on?'Unpin ':'Pin ')+x.title);x.button.setAttribute('aria-pressed',String(on));list.append(x.wrap);}}
+function make(){if(built)return;built=true;for(const x of rows){x.key=new URL(x.a.getAttribute('href'),location.href).pathname;x.title=x.card.querySelector('h4,h3')?.textContent.trim()||'calculator';x.wrap=document.createElement('div');x.wrap.className='equation-pin-row';x.a.replaceWith(x.wrap); x.badge=document.createElement('small');x.badge.className='equation-pin-badge';x.badge.textContent='Pinned';x.button=document.createElement('button');x.button.type='button';x.button.className='equation-pin-button';x.button.innerHTML=icon;x.wrap.append(x.a,x.button,x.badge);lookup.set(x.key,x);
+x.button.addEventListener('click',()=>{if(!uid||auth.currentUser?.uid!==uid)return;const on=pins.includes(x.key),next=on?pins.filter(p=>p!==x.key):[x.key,...pins];try{localStorage.setItem(storageKey(),JSON.stringify(next));}catch{note.textContent='This browser could not save the pin.';return;}pins=next;render();note.textContent=on?'Calculator unpinned.':'Pinned at the top on this browser.';x.button.focus({preventScroll:true});});}}
+const storageKey=()=>`ofu.equation.pins.v1:${uid}`;
+auth.onAuthStateChanged(user=>{uid=user&&!user.isAnonymous?user.uid:null;pins=[];if(uid){make();try{const data=JSON.parse(localStorage.getItem(storageKey())||'[]');if(Array.isArray(data))pins=[...new Set(data.filter(id=>lookup.has(id)))];}catch{}note.textContent='Star a calculator to keep it at the top on this browser.';}note.hidden=!uid;if(built)render();});})();
+</script>
 </body>
 </html>

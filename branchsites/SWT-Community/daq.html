@@ -152,7 +152,7 @@ function drawCharts(){
 function drawAlarms(){
  $('alist').innerHTML=A.length?A.slice(0,30).map(function(a){return '<div class="card row" style="border-left-color:'+a.c+'"><div class="m">'+a.m+'<div class="s">'+a.t+' | <span style="color:'+a.c+'">'+a.l+'</span></div></div><div class="t" style="color:'+a.c+'">'+a.s+'</div></div>'}).join(''):'<div class="card s">No alarms yet. Press Start and wait, or lower a limit below.</div>'}
 function drawRep(){
- $('rep').innerHTML=H.slice(-20).reverse().map(function(x){return '<tr><td>'+x.t+'</td><td>'+Math.round(x.whp)+'</td><td>'+x.wht.toFixed(1)+'</td><td>'+Math.round(x.oil)+'</td><td>'+x.gas.toFixed(2)+'</td></tr>'}).join('')}
+ $('rep').innerHTML=H.slice(-20).map(function(x){return '<tr><td>'+x.t+'</td><td>'+Math.round(x.whp)+'</td><td>'+x.wht.toFixed(1)+'</td><td>'+Math.round(x.oil)+'</td><td>'+x.gas.toFixed(2)+'</td></tr>'}).join('')}
 setInterval(function(){if(run){step()}draw()},1000);
 $('bgo').onclick=function(){if(!run){run=true;addAlarm('INFO','Test started (simulation)');draw()}};
 $('bst').onclick=function(){if(run){run=false;addAlarm('INFO','Test stopped (simulation)');draw()}};

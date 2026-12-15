@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="AcademyStyle.css">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.et-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.et-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start}.et-nav button,.et-swap{box-sizing:border-box;min-height:44px;padding:8px 10px;border:1px solid #587492;border-radius:10px;background:#1b2739;color:#e7eef9;font:inherit;font-weight:600;cursor:pointer}.et-nav button[aria-pressed=true]{background:#183d64;border-color:#9bcfff;color:#c7e7ff}.et-view,.et-view-item,.et-view .tool-card,.et-view .two-col,.et-view .field{min-width:0}.et-view-item[hidden]{display:none!important}.et-view .tool-card{margin:0;scroll-margin-top:96px}.et-view .field{grid-template-columns:minmax(0,1fr)}.et-view .field select,.et-view .field input{width:100%;min-width:0;max-width:100%}.et-view .result-card{margin-top:12px}.et-swap{font-size:.86rem;width:max-content}.et-daq-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.et-daq-links>div{display:flex;flex-direction:column;align-items:start;gap:7px;min-width:0;padding:10px;border:1px solid #405c77;border-radius:10px}.et-daq-links small{font-weight:700;color:#a7d3fb}.et-daq-links a{margin-left:0!important;max-width:100%;white-space:normal;overflow-wrap:anywhere}.et-nav button:focus-visible,.et-swap:focus-visible{outline:2px solid #b7ddff;outline-offset:2px}@media(max-width:455px){.et-daq-links{grid-template-columns:minmax(0,1fr)}}@media(min-width:760px){.et-layout{grid-template-columns:minmax(150px,210px) minmax(0,1fr)}.et-nav{grid-template-columns:minmax(0,1fr)}.et-nav button{text-align:left}}
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -390,5 +393,15 @@
     </script>
 
 
+<script>
+(()=>{'use strict';const host=document.querySelector('main .section.tools');if(!host)return;const panels=[...host.querySelectorAll(':scope > .tool-card')];if(panels.length!==4)return;
+const title=['Unit Converter','Skin Factor','Horner Time','Data Acquisition'];const grid=document.createElement('div');grid.className='et-layout';const nav=document.createElement('div');nav.className='et-nav';nav.setAttribute('role','group');nav.setAttribute('aria-label','Select an engineering tool');const view=document.createElement('div');view.className='et-view';host.insertBefore(grid,panels[0]);grid.append(nav,view);
+const buttons=panels.map((p,i)=>{const wrapper=document.createElement('div');wrapper.id='et-view-'+(i+1);wrapper.className='et-view-item';view.append(wrapper);wrapper.append(p);const b=document.createElement('button');b.type='button';b.textContent=title[i];b.setAttribute('aria-controls',wrapper.id);nav.append(b);b.addEventListener('click',()=>show(i));return b;});
+function show(active){panels.forEach((p,i)=>{p.parentElement.hidden=active!==i;buttons[i].setAttribute('aria-pressed',String(active===i));});}
+const from=document.getElementById('conv-from'),to=document.getElementById('conv-to');if(from&&to){const swap=document.createElement('button');swap.type='button';swap.className='et-swap';swap.textContent='Swap units';to.parentElement.after(swap);swap.addEventListener('click',()=>{const prev=from.value;from.value=to.value;to.value=prev;to.dispatchEvent(new Event('input',{bubbles:true}));});}
+const daq=panels[3],links=[...daq.querySelectorAll(':scope > a')];if(links.length===2){const group=document.createElement('div');group.className='et-daq-links';daq.insertBefore(group,links[0]);links.forEach((a,i)=>{const tile=document.createElement('div');const kicker=document.createElement('small');kicker.textContent=i?'Simulation only':'FieldNotes Pro';tile.append(kicker,a);group.append(tile);});}
+function syncHash(){const raw=location.hash.slice(1);if(!raw)return;const ix=panels.findIndex(p=>p.id===raw||p.querySelector('[id]')&&document.getElementById(raw)?.closest('.tool-card')===p);if(ix>=0){show(ix);requestAnimationFrame(()=>panels[ix].scrollIntoView({block:'start'}));}}
+show(0);window.addEventListener('hashchange',syncHash);window.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(syncHash),{once:true});})();
+</script>
 </body>
 </html>

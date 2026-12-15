@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Preview: Choke Manifold &amp; Sand Management</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="copy.css">
+  <style>
+    .bk-brand { display:flex; align-items:center; gap:0.6rem; padding:1rem 0; }
+    .bk-brand-badge { margin-left:auto; }
+    .bk-note { font-size:0.8rem; color:var(--text-dim); margin-top:0.75rem; }
+
+    /* Reader overlay */
+    .bk-overlay { position:fixed; inset:0; z-index:2000; background:var(--abyss); display:none; flex-direction:column; padding:0.75rem; gap:0.6rem; }
+    .bk-overlay.open { display:flex; }
+    .bk-toolbar { display:flex; align-items:center; gap:0.6rem; }
+    .bk-toolbar-title { font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.04em; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .bk-stage { position:relative; flex:1; min-height:0; perspective:1600px; overflow:hidden; touch-action:pan-y; border-radius:0.85rem; }
+    .bk-page, .bk-leaf-face { position:absolute; inset:0; background:var(--panel); border:1px solid var(--borderline); border-radius:0.85rem; overflow:hidden; }
+    .bk-scroll { height:100%; overflow-y:auto; padding:1.1rem 1.4rem; -webkit-overflow-scrolling:touch; }
+    @media (max-width:480px) { .bk-scroll { padding:1rem 1.05rem; } }
+    .bk-leaf { position:absolute; inset:0; z-index:5; transform-style:preserve-3d; transform-origin:left center; transition:transform 0.58s cubic-bezier(0.35,0.1,0.25,1); }
+    .bk-leaf.dir-next { transform:rotateY(0deg); }
+    .bk-leaf.dir-next.flip { transform:rotateY(-180deg); }
+    .bk-leaf.dir-prev { transform:rotateY(-180deg); }
+    .bk-leaf.dir-prev.flip { transform:rotateY(0deg); }
+    .bk-leaf-face { backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+    .bk-leaf-back { transform:rotateY(180deg); }
+    .bk-leaf-front { box-shadow:-12px 0 24px rgba(0,0,0,0.35); }
+    .bk-tap { position:absolute; top:0; bottom:0; width:18%; z-index:8; appearance:none; background:transparent; border:0; cursor:pointer; padding:0; }
+    .bk-tap-left { left:0; }
+    .bk-tap-right { right:0; }
+    .bk-contents { position:absolute; inset:0; z-index:12; background:var(--abyss); display:none; flex-direction:column; }
+    .bk-contents.open { display:flex; }
+    .bk-contents-head { display:flex; align-items:center; justify-content:space-between; padding:0.7rem 0.9rem; border-bottom:1px solid var(--borderline); color:var(--text-main); font-weight:700; font-size:0.9rem; }
+    .bk-contents-list { overflow-y:auto; padding:0.5rem; }
+    .bk-contents-item { display:flex; gap:0.65rem; align-items:baseline; width:100%; text-align:left; appearance:none; background:transparent; border:0; border-radius:0.5rem; padding:0.65rem; color:#cbd5e1; font-size:0.82rem; cursor:pointer; min-height:44px; }
+    .bk-contents-item.is-current { background:var(--surface); color:var(--amber-light); }
+    .bk-contents-num { font-family:var(--font-mono); font-size:0.68rem; color:var(--text-dim); }
+    .bk-progress { height:4px; border-radius:999px; background:var(--borderline); overflow:hidden; }
+    .bk-progress-fill { height:100%; background:var(--amber); transition:width 0.3s ease; }
+    .bk-controls { display:flex; align-items:center; justify-content:space-between; gap:0.6rem; padding-bottom:0.25rem; }
+    .bk-btn { appearance:none; border:1px solid var(--borderline); background:var(--panel); color:var(--text-main); border-radius:0.5rem; padding:0.55rem 0.9rem; font:inherit; font-size:0.82rem; font-weight:700; cursor:pointer; min-height:44px; font-family:var(--font-mono); }
+    .bk-btn:disabled { opacity:0.4; }
+    .bk-btn-nav { min-width:88px; }
+  </style>
+</head>
+<body>
+  <main class="container" style="max-width:860px;">
+    <div class="bk-brand">
+      <div class="brand-title-row">
+        <span class="brand-title" style="font-size:1.05rem;">Well Testing Academy</span>
+        <span class="badge badge-amber hide-mobile">// TECHNICAL LIBRARY</span>
+      </div>
+      <span class="badge badge-pill bk-brand-badge">PREVIEW</span>
+    </div>
+
+    <section class="card-panel" style="padding:1.25rem;">
+      <div class="badge">MODULE 03 &middot; FLOW CONTROL</div>
+      <h2 style="font-size:1.4rem; font-weight:800; color:#fff; margin:0.5rem 0;">03 — Choke Manifold &amp; Sand Management</h2>
+      <p class="text-muted" style="font-size:0.9rem;">How the choke manifold sets the rate, fixed and adjustable chokes, critical flow, erosion, sand handling, and safe choke changes.</p>
+      <div class="specs-grid" style="margin-top:1rem;">
+        <div class="spec-box"><div class="spec-label">PAGES</div><div class="spec-val text-amber">10</div></div>
+        <div class="spec-box"><div class="spec-label">PACE</div><div class="spec-val">Self-paced</div></div>
+      </div>
+      <div style="margin-top:1.1rem;">
+        <button id="bk-open" class="btn btn-primary">Open book</button>
+      </div>
+      <p class="bk-note">Preview example: this one module reads like a book. The live Digital Library is unchanged.</p>
+    </section>
+  </main>
+
+  <div id="bk-overlay" class="bk-overlay" role="dialog" aria-label="Book reader">
+    <div class="bk-toolbar">
+      <button id="bk-close" class="bk-btn">&larr; Library</button>
+      <span class="bk-toolbar-title">MOD-03 &middot; CHOKE MANIFOLD &amp; SAND</span>
+    </div>
+    <div id="bk-stage" class="bk-stage">
+      <div class="bk-page"><div class="bk-scroll" id="bk-base"></div></div>
+      <div id="bk-leaf" class="bk-leaf" style="display:none;">
+        <div class="bk-leaf-face bk-leaf-front"><div class="bk-scroll" id="bk-leaf-front"></div></div>
+        <div class="bk-leaf-face bk-leaf-back"><div class="bk-scroll" id="bk-leaf-back"></div></div>
+      </div>
+      <button class="bk-tap bk-tap-left" id="bk-tap-prev" aria-label="Previous page"></button>
+      <button class="bk-tap bk-tap-right" id="bk-tap-next" aria-label="Next page"></button>
+      <div id="bk-contents" class="bk-contents">
+        <div class="bk-contents-head"><span>Contents</span><button class="bk-btn" id="bk-contents-close">Close</button></div>
+        <div class="bk-contents-list" id="bk-contents-list"></div>
+      </div>
+    </div>
+    <div class="bk-progress"><div class="bk-progress-fill" id="bk-progress"></div></div>
+    <div class="bk-controls">
+      <button class="bk-btn bk-btn-nav" id="bk-prev">&larr; Prev</button>
+      <button class="bk-btn" id="bk-counter">Page 1 of 10</button>
+      <button class="bk-btn bk-btn-nav" id="bk-next">Next &rarr;</button>
+    </div>
+  </div>
+
+  <script src="slide-deck-03.js"></script>
+  <script>
+  (function () {
+    var slides = (window.EXTRA_DECKS && window.EXTRA_DECKS['mod-03']) || [];
+    var total = slides.length;
+    var page = 0, flipping = false;
+    try { page = Math.min(Math.max(parseInt(localStorage.getItem('ofu-book-preview-mod03') || '0', 10) || 0, 0), total - 1); } catch (e) {}
+    var q = new URLSearchParams(location.search);
+    if (q.get('page')) page = Math.min(Math.max(parseInt(q.get('page'), 10) - 1 || 0, 0), total - 1);
+
+    var overlay = document.getElementById('bk-overlay');
+    var base = document.getElementById('bk-base');
+    var leaf = document.getElementById('bk-leaf');
+    var leafFront = document.getElementById('bk-leaf-front');
+    var leafBack = document.getElementById('bk-leaf-back');
+    var counter = document.getElementById('bk-counter');
+    var progress = document.getElementById('bk-progress');
+    var prevBtn = document.getElementById('bk-prev');
+    var nextBtn = document.getElementById('bk-next');
+    var contents = document.getElementById('bk-contents');
+    var contentsList = document.getElementById('bk-contents-list');
+
+    function renderBase(i) { base.innerHTML = slides[i].render(); }
+    function renderChrome() {
+      counter.textContent = 'Page ' + (page + 1) + ' of ' + total;
+      progress.style.width = ((page + 1) / total * 100) + '%';
+      prevBtn.disabled = page === 0 || flipping;
+      nextBtn.disabled = page === total - 1 || flipping;
+      try { localStorage.setItem('ofu-book-preview-mod03', String(page)); } catch (e) {}
+    }
+    function turn(dir) {
+      if (flipping) return;
+      var to = dir === 'next' ? page + 1 : page - 1;
+      if (to < 0 || to >= total) return;
+      flipping = true;
+      renderChrome();
+      var frontIdx = dir === 'next' ? page : to;
+      var backIdx = dir === 'next' ? to : page;
+      leafFront.innerHTML = slides[frontIdx].render();
+      leafBack.innerHTML = slides[backIdx].render();
+      base.innerHTML = slides[backIdx].render();
+      leaf.className = 'bk-leaf dir-' + dir;
+      leaf.style.display = 'block';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { leaf.classList.add('flip'); });
+      });
+      setTimeout(function () {
+        page = to;
+        renderBase(page);
+        leaf.style.display = 'none';
+        leaf.className = 'bk-leaf';
+        flipping = false;
+        renderChrome();
+      }, 620);
+    }
+
+    function openReader() {
+      renderBase(page); renderChrome(); overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (q.get('contents')) openContents();
+    }
+    document.getElementById('bk-open').addEventListener('click', openReader);
+    if (q.get('page') || q.get('contents')) openReader();
+    document.getElementById('bk-close').addEventListener('click', function () {
+      overlay.classList.remove('open'); document.body.style.overflow = '';
+    });
+    prevBtn.addEventListener('click', function () { turn('prev'); });
+    nextBtn.addEventListener('click', function () { turn('next'); });
+    document.getElementById('bk-tap-prev').addEventListener('click', function () { turn('prev'); });
+    document.getElementById('bk-tap-next').addEventListener('click', function () { turn('next'); });
+
+    function openContents() {
+      contentsList.innerHTML = slides.map(function (s, i) {
+        return '<button class="bk-contents-item' + (i === page ? ' is-current' : '') + '" data-i="' + i + '">' +
+          '<span class="bk-contents-num">' + String(s.num).padStart(2, '0') + '</span><span>' + s.title + '</span></button>';
+      }).join('');
+      contents.classList.add('open');
+    }
+    counter.addEventListener('click', openContents);
+    document.getElementById('bk-contents-close').addEventListener('click', function () { contents.classList.remove('open'); });
+    contentsList.addEventListener('click', function (e) {
+      var b = e.target.closest('.bk-contents-item');
+      if (!b) return;
+      page = parseInt(b.getAttribute('data-i'), 10);
+      renderBase(page); renderChrome();
+      contents.classList.remove('open');
+    });
+
+    var tx = 0, ty = 0;
+    var stage = document.getElementById('bk-stage');
+    stage.addEventListener('touchstart', function (e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) turn(dx < 0 ? 'next' : 'prev');
+    }, { passive: true });
+  })();
+  </script>
+</body>
+</html>

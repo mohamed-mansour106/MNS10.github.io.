@@ -63,29 +63,55 @@
         #cam-overlay { position: absolute; top: 15px; left: 15px; pointer-events: auto; }
 
         @media (max-width: 600px) {
-            #dashboard { height: 180px; grid-template-columns: 1fr 1fr; } /* للموبايل الطولي */
-            .dash-section:nth-child(3) { grid-column: span 2; flex-direction: row; justify-content: space-around; }
+            body { display: flex; flex-direction: column; touch-action: auto; }
+            canvas { order: 0; flex: none; touch-action: none; }
+            #cam-overlay { z-index: 1001; }
+            #sim-camera { min-width: 44px; min-height: 44px; touch-action: manipulation; }
+            #dashboard {
+                position: static; order: 1; flex: none;
+                box-sizing: border-box;
+                height: auto;
+                max-height: 68dvh; overflow: auto;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+                padding: 6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+            }
+            .dash-section { min-width: 0; padding: 6px; justify-content: flex-start; overflow: visible; }
+            .dash-section h4 { font-size: 13px; line-height: 18px; margin-bottom: 5px; }
+            .move-controls { direction: ltr; width: min(100%, 144px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .btn-ctrl { box-sizing: border-box; width: 100%; min-height: 44px; font-size: 27px; touch-action: none; padding: 0; }
+            #dynamic-ui { min-height: 88px; height: auto; flex: 1; font-size: 12px; }
+            #dynamic-ui button { min-height: 44px; }
+            .dash-section:nth-child(3) { grid-column: span 2; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+            .dash-section:nth-child(3) h4 { margin: 0; padding: 0; border: 0; }
+            .gauge-container { height: auto; gap: 17px; }
+            .gauge-circle { width: 34px; height: 34px; }
+            .gauge-needle { height: 16px; }
+            .gauge-label { font-size: 11px; white-space: nowrap; }
         }
+        @media (max-width: 340px) { .move-controls { gap: 2px; } }
+        #equipment-name { margin: 0 0 4px; text-align: center; color: #fff; font-size: 12px; }
     </style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
     <div id="cam-overlay">
-        <button onclick="toggleCamera()" style="background: rgba(0, 123, 255, 0.7);">المنظور (C)</button>
+        <button id="sim-camera" type="button" aria-pressed="false" style="background: rgba(0, 123, 255, 0.7);">المنظور (C)</button>
     </div>
 
     <div id="dashboard">
         <div class="dash-section">
             <h4>التحكم بالعامل</h4>
             <div class="move-controls">
-                <div></div> <div class="btn-ctrl" id="btn-f">↑</div> <div></div>
-                <div class="btn-ctrl" id="btn-l">←</div> <div class="btn-ctrl" id="btn-b">↓</div> <div class="btn-ctrl" id="btn-r">→</div>
+                <div></div> <button class="btn-ctrl" id="btn-f" type="button" aria-label="للأمام">↑</button> <div></div>
+                <button class="btn-ctrl" id="btn-l" type="button" aria-label="لف يسار">←</button> <button class="btn-ctrl" id="btn-b" type="button" aria-label="للخلف">↓</button> <button class="btn-ctrl" id="btn-r" type="button" aria-label="لف يمين">→</button>
             </div>
         </div>
 
         <div class="dash-section">
             <h4>خيارات المعدة</h4>
+            <p id="equipment-name" aria-live="polite" hidden></p>
             <div id="dynamic-ui">
                 انقر على أي معدة في الموقع لتظهر خياراتها هنا
             </div>
@@ -128,6 +154,21 @@
             renderer.setPixelRatio(window.devicePixelRatio);
             document.body.appendChild(renderer.domElement);
 
+            const dash = document.getElementById('dashboard');
+            const mobileDashboard = window.matchMedia('(max-width: 600px)');
+            const fitView = () => {
+                const w = window.innerWidth;
+                const h = Math.max(100, window.innerHeight - (mobileDashboard.matches ? dash.offsetHeight : 0));
+                if (renderer.domElement.clientWidth !== w || renderer.domElement.clientHeight !== h) {
+                    renderer.setSize(w, h);
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                }
+            };
+            new ResizeObserver(fitView).observe(dash);
+            window.addEventListener('resize', fitView);
+            fitView();
+
             controls = new THREE.OrbitControls(camera, renderer.domElement);
             // تقييد الكاميرا لعدم النزول تحت الأرض وزحام الداشبورد
             controls.maxPolarAngle = Math.PI / 2.1; 
@@ -139,10 +180,15 @@
             scene.add(new THREE.GridHelper(200, 40, 0x222222, 0x111111));
 
             loader = new THREE.GLTFLoader();
-            loader.load('worker.glb', (g) => { worker = g.scene; worker.scale.set(3,3,3); scene.add(worker); });
+            const loadAsset = (path, loaded) => loader.load(path, loaded, undefined, () => {
+                setTimeout(() => loader.load(path + '?retry=1', loaded, undefined, () => {
+                    console.warn('Simulator model could not be loaded:', path);
+                }), 750);
+            });
+            loadAsset('worker.glb', (g) => { worker = g.scene; worker.scale.set(3,3,3); scene.add(worker); });
 
             const loadM = (path, pos, scale, name, rot=0) => {
-                loader.load(path, (g) => {
+                loadAsset(path, (g) => {
                     const m = g.scene; m.position.set(pos.x, pos.y, pos.z);
                     m.scale.set(scale, scale, scale); m.name = name;
                     m.rotation.y = rot * (Math.PI/180); scene.add(m);
@@ -185,14 +231,30 @@
             const bind = (id, key) => {
                 const el = document.getElementById(id);
                 el.onmousedown = el.ontouchstart = (e) => { e.preventDefault(); moveState[key] = true; };
-                el.onmouseup = el.onmouseleave = el.ontouchend = () => moveState[key] = false;
+                el.onmouseup = el.onmouseleave = el.ontouchend = el.ontouchcancel = () => moveState[key] = false;
             };
             bind('btn-f', 'f'); bind('btn-b', 'b'); bind('btn-l', 'l'); bind('btn-r', 'r');
 
-            window.onclick = (e) => {
-                if (e.target.closest('#dashboard') || e.target.closest('#cam-overlay')) return;
+            const cameraButton = document.getElementById('sim-camera');
+            cameraButton.addEventListener('click', toggleCamera);
+            window.addEventListener('keydown', e => {
+                if (!e.repeat && e.key.toLowerCase() === 'c' && !e.target.matches('input, textarea, select, [contenteditable]')) toggleCamera();
+            });
+            window.addEventListener('blur', () => { for(const key of Object.keys(moveState)) moveState[key] = false; });
+            const surface = renderer.domElement;
+            let touchOrigin = null;
+            surface.addEventListener('pointerdown', e => { if(e.isPrimary) touchOrigin = [e.clientX,e.clientY]; });
+            surface.addEventListener('pointercancel', () => { touchOrigin = null; });
+            surface.addEventListener('pointerup', (e) => {
+                const start = touchOrigin;
+                touchOrigin = null;
+                if(!e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
-                const mouse = new THREE.Vector2((e.clientX/window.innerWidth)*2-1, -(e.clientY/window.innerHeight)*2+1);
+                const bounds = renderer.domElement.getBoundingClientRect();
+                const px = (e.clientX - bounds.left) / bounds.width;
+                const py = (e.clientY - bounds.top) / bounds.height;
+                if (px < 0 || px > 1 || py < 0 || py > 1) return;
+                const mouse = new THREE.Vector2(px * 2 - 1, 1 - py * 2);
                 ray.setFromCamera(mouse, camera);
                 const hits = ray.intersectObjects(scene.children, true);
                 if(hits.length > 0) {
@@ -200,10 +262,14 @@
                     while(obj.parent && !["Wellhead", "Separator", "ChokeManifold", "SurgeTank", "BurnerBoom"].includes(obj.name)) obj = obj.parent;
                     if(obj.name) handleSelection(obj.name);
                 }
-            };
+            });
         }
 
         function handleSelection(name) {
+            const equipment = document.getElementById('equipment-name');
+            const names = {Wellhead:'Wellhead',ChokeManifold:'Choke Manifold',Separator:'Separator',SurgeTank:'Surge Tank',BurnerBoom:'Burner Boom'};
+            equipment.textContent = names[name] || name;
+            equipment.hidden = false;
             const ui = document.getElementById('dynamic-ui');
             if (name === "ChokeManifold") {
                 ui.innerHTML = `<button class="${sim.isOpen?'active-btn':''}" onclick="sim.isOpen=!sim.isOpen; handleSelection('ChokeManifold')">${sim.isOpen?'إغلاق البئر':'فتح البئر'}</button>
@@ -215,10 +281,16 @@
                 ui.innerHTML = `<div>Separator PSI: ${Math.floor(sim.press)}</div><p>الوحدة تعمل بكفاءة</p>`;
             } else if (name === "BurnerBoom") {
                 ui.innerHTML = `<p>Burner: ${sim.isOpen && sim.choke > 0 ? 'مشتعل' : 'مطفأ'}</p>`;
-            } else { ui.innerHTML = `<h4>${name}</h4><p>جاهز</p>`; }
+            } else { ui.innerHTML = `<p>جاهز</p>`; }
         }
 
-        function toggleCamera() { isWorkerView = !isWorkerView; controls.enabled = !isWorkerView; if(!isWorkerView) camera.position.set(60,40,40); }
+        function toggleCamera() {
+            if (!controls || !worker) return;
+            isWorkerView = !isWorkerView;
+            controls.enabled = !isWorkerView;
+            document.getElementById('sim-camera').setAttribute('aria-pressed', String(isWorkerView));
+            if (!isWorkerView) camera.position.set(60,40,40);
+        }
 
         function resetFire(p) {
             p.position.set(43, 8, 0);

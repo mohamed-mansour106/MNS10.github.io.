@@ -11,6 +11,14 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>@media(max-width:720px){
+main.main-content,.library,#library-list,.library-card,.library-card>p{min-width:0;max-width:100%}
+.library{padding:clamp(10px,4vw,20px)}
+.library-card{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.library-card mjx-container[display="true"]{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:4px 3px 7px;text-align:left;white-space:nowrap}
+.library-card mjx-container[display="true"]:focus-visible{outline:2px solid #9bdad3;outline-offset:-2px}
+.math-swipe-note{display:block;font-size:12px;color:#c1cfe0;margin-top:3px}
+}</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -1465,5 +1473,6 @@
     </script>
 
 
+<script>(()=>{const annotate=()=>{if(!matchMedia('(max-width:720px)').matches)return;for(const x of document.querySelectorAll('.library-card mjx-container[display="true"]')){if(x.scrollWidth<=x.clientWidth+1||x.nextElementSibling?.classList.contains('math-swipe-note'))continue;x.tabIndex=0;x.setAttribute('role','region');x.setAttribute('aria-label','Scrollable equation');const label=document.createElement('small');label.className='math-swipe-note';label.textContent='Swipe to see the full equation';x.after(label);}};window.addEventListener('load',()=>window.MathJax?.startup?.promise?.then(annotate)); window.addEventListener('resize',annotate);})();</script>
 </body>
 </html>

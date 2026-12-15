@@ -84,7 +84,7 @@
   function build(q, opts, ans, expires, remember) {
     var css = document.createElement("style");
     css.textContent =
-      ".ofu-mcq-wrap{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;justify-content:center;padding:12px;pointer-events:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      ".ofu-mcq-wrap{position:fixed;left:0;right:0;bottom:0;z-index:1500;display:flex;justify-content:center;padding:12px;pointer-events:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
       ".ofu-mcq{pointer-events:auto;position:relative;width:100%;max-width:460px;max-height:80vh;overflow:auto;background:#fff;color:#14213d;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:18px 16px 14px;box-sizing:border-box;border-top:4px solid #e85d04}" +
       ".ofu-mcq-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;font-size:28px;line-height:1;color:#555;cursor:pointer;border-radius:50%}" +
       ".ofu-mcq-x:focus-visible,.ofu-mcq-opt:focus-visible{outline:3px solid #e85d04;outline-offset:2px}" +

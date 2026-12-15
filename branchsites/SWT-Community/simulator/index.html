@@ -330,19 +330,21 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
         }
         function focusManifold() {
             if (!manifoldMesh) return;
-            if (!chokeView) chokeView = { pos:camera.position.clone(), target:controls.target.clone(), worker:isWorkerView };
+            if (!chokeView) chokeView = { pos:camera.position.clone(), target:controls.target.clone(), worker:isWorkerView, equipment:selectedMachine };
             isWorkerView = false;
             controls.enabled = true;
             controls.enablePan = false;
             controls.minDistance = 6;
             if (selectedMachine !== 'ChokeManifold') handleSelection('ChokeManifold');
             const dashHeight = matchMedia('(max-width: 600px)').matches ? document.getElementById('dashboard').offsetHeight : 0;
-            const viewAspect = innerWidth / Math.max(100,innerHeight-dashHeight);
+            const viewHeight = Math.max(100,innerHeight-dashHeight);
+            const viewAspect = innerWidth / viewHeight;
             const box = manifoldBounds, center = box.getCenter(new THREE.Vector3());
             const size = box.getSize(new THREE.Vector3());
             const ratio = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-            const d = Math.max(Math.hypot(size.x,size.z) / (2*ratio*viewAspect), size.y / (2*ratio)) * 1.08;
+            const d = Math.max(Math.hypot(size.x,size.z) / (2*ratio*viewAspect), size.y / (2*ratio)) * (viewHeight < 320 ? 1.27 : 1.08);
             const offset = new THREE.Vector3(.29,.73,.62).normalize().multiplyScalar(d);
+            if (viewHeight < 320) center.y += d * .07;
             controls.target.copy(center);
             camera.position.copy(center).add(offset);
             controls.update();
@@ -366,6 +368,12 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             document.getElementById('choke-focus').textContent='عرض التشوك';
             document.getElementById('choke-tags').hidden=true;
             document.getElementById('choke-reset-view').hidden=true;
+            if (old.equipment) handleSelection(old.equipment);
+            else {
+                selectedMachine = null;
+                document.getElementById('equipment-name').hidden = true;
+                document.getElementById('dynamic-ui').textContent = 'انقر على أي معدة في الموقع لتظهر خياراتها هنا';
+            }
         }
         function tickManifold(now) {
             if (!manifoldMesh) return;

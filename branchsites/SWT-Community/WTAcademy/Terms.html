@@ -455,6 +455,20 @@
         </div>
     </div>
 </nav>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-header">
+            <div class="logo-icon">W</div>
+            <button class="close-btn" id="closeMobileMenu">&times;</button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="Academy.html" class="mobile-menu-item">Home</a>
+            <a href="../Learn/learn.html" class="mobile-menu-item">Learn</a>
+            <a href="Equations/Equations.html" class="mobile-menu-item">Equations</a>
+            <a href="../News/News.html" class="mobile-menu-item">Posts</a>
+        </div>
+    </div>
+
 
 <main class="dictionary">
 
@@ -9073,5 +9087,17 @@ filterTerms();
 </script>
 
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
+
+    <script>
+/* Mobile menu fix: delegated binding so the hamburger always opens/closes the overlay. */
+document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+    var overlay = document.getElementById("mobileMenuOverlay");
+    if (!overlay) return;
+    if (t.closest("#mobileMenuBtn")) overlay.classList.add("active");
+    if (t.closest("#closeMobileMenu")) overlay.classList.remove("active");
+});
+    </script>
 </body>
 </html>

@@ -155,4 +155,16 @@ section{padding:72px 0}.alt{background:rgba(255,255,255,.018);border-block:1px s
       closeBtn.addEventListener("click", () => overlay.classList.remove("active"));
     </script>
 
+
+    <script>
+/* Mobile menu fix: delegated binding so the hamburger always opens/closes the overlay. */
+document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+    var overlay = document.getElementById("mobileMenuOverlay");
+    if (!overlay) return;
+    if (t.closest("#mobileMenuBtn")) overlay.classList.add("active");
+    if (t.closest("#closeMobileMenu")) overlay.classList.remove("active");
+});
+    </script>
 </body></html>

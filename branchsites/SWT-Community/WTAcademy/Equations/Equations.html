@@ -1258,7 +1258,11 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
 
 <script>
   // Use the shared navbar listener; sign out without leaving the Hub.
-  if (typeof auth !== "undefined" && typeof logout === "function") logout = () => auth.signOut();
+  if (typeof auth !== "undefined" && typeof logout === "function") {
+    const desktopSignOut = document.getElementById("logoutNavBtn");
+    desktopSignOut?.removeEventListener("click", logout);
+    logout = () => auth.signOut();
+  }
 </script>
 
     <script>

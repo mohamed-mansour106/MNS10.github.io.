@@ -29,6 +29,12 @@
                 <div class="logo-icon">W</div>
                 <span class="logo-text">Well Testing</span>
             </a>
+                        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
             <div class="nav-links" id="navLinks">
                 <a href="../WTAcademy/Academy.html" class="nav-link">Home</a>
                 <a href="learn.html" class="nav-link">Certifications</a>
@@ -40,6 +46,23 @@
             </div>
         </div>
     </nav>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-header">
+            <div class="logo-icon">W</div>
+            <button class="close-btn" id="closeMobileMenu" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../WTAcademy/Academy.html" class="mobile-menu-item btn-primary">Home</a>
+            <a href="learn.html" class="mobile-menu-item">Certifications</a>
+            <a href="community-courses.html" class="mobile-menu-item">Structured Courses</a>
+            <a href="../ask.html" class="mobile-menu-item">Ask Question</a>
+            <a href="../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">Profile</a>
+            <a href="../login.html" class="mobile-menu-item" id="mobileLoginLink">Login</a>
+            <button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">Sign Out</button>
+        </div>
+    </div>
+
     <main class="container main-content">
       <div class="cc-wrap">
         <h1 class="page-title">Add a course</h1>
@@ -113,6 +136,36 @@
         });
       });
     })();
+    </script>
+
+    <script>
+/* Mobile menu: delegated binding so the hamburger always opens/closes the overlay, plus auth sync for the mobile items. */
+document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+    var overlay = document.getElementById("mobileMenuOverlay");
+    if (!overlay) return;
+    if (t.closest("#mobileMenuBtn")) overlay.classList.add("active");
+    if (t.closest("#closeMobileMenu")) overlay.classList.remove("active");
+    if (t.closest("#mobileLogoutBtn")) {
+        overlay.classList.remove("active");
+        if (window.firebase && firebase.auth) {
+            firebase.auth().signOut().then(function () { window.location.href = "../login.html"; });
+        }
+    }
+});
+(function () {
+    if (!(window.firebase && firebase.auth)) return;
+    firebase.auth().onAuthStateChanged(function (user) {
+        var loggedIn = !!user && !user.isAnonymous;
+        var p = document.getElementById("mobileProfileLink");
+        var l = document.getElementById("mobileLoginLink");
+        var o = document.getElementById("mobileLogoutBtn");
+        if (p) p.style.display = loggedIn ? "" : "none";
+        if (o) o.style.display = loggedIn ? "" : "none";
+        if (l) l.style.display = loggedIn ? "none" : "";
+    });
+})();
     </script>
 </body>
 </html>

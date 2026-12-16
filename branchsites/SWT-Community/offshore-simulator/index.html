@@ -249,8 +249,30 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 .ofu-well-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-well-card p{margin:3px 0 5px}.ofu-well-card h2{margin:0;font-size:16px}.ofu-well-card [role=status]:empty{display:none}.ofu-well-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-well-card [hidden],#ofu-well-result [hidden]{display:none}
 #ofu-well-grade{color:#8ae1ca;font-weight:700;font-size:24px}
 </style>
+<style>
+#ofu-choke-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-choke-result::backdrop{background:#101a20ba}#ofu-choke-result h2{margin:0 0 8px;font-size:21px}#ofu-choke-result p{margin:6px 0 11px}
+#ofu-choke-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-choke-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-choke-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-choke-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-choke-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-choke-card p{margin:3px 0 5px}.ofu-choke-card h2{margin:0;font-size:16px}.ofu-choke-card [role=status]:empty{display:none}.ofu-choke-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-choke-card [hidden],#ofu-choke-result [hidden]{display:none}
+#ofu-choke-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+</style>
 </head>
 <body>
+<dialog id="ofu-choke-result" aria-labelledby="ofu-choke-result-title">
+  <h2 id="ofu-choke-result-title">Choke Manifold debrief</h2>
+  <fieldset id="ofu-choke-question"><legend>What does the adjustable choke control?</legend>
+    <button type="button" data-choke-answer="flow">The flow rate from the well. A smaller opening gives less flow and more back pressure.</button>
+    <button type="button" data-choke-answer="tank">The oil level in the surge tank.</button>
+    <button type="button" data-choke-answer="flame">The color of the burner flame.</button>
+  </fieldset>
+  <div id="ofu-choke-summary" hidden><p id="ofu-choke-grade"></p><ul id="ofu-choke-breakdown"></ul><p id="ofu-choke-feedback"></p><button id="ofu-choke-retry" type="button">Try again</button></div>
+  <button id="ofu-choke-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-choke-card-template">
+  <section class="ofu-choke-card" aria-label="Choke Manifold scenario"><div class="ofu-tank-tray"><span id="ofu-choke-step"></span><strong id="ofu-choke-score" aria-label="Score"></strong></div><h2 id="ofu-choke-title"></h2><p id="ofu-choke-task"></p><p id="ofu-choke-progress" role="status"></p><button id="ofu-choke-reopen" type="button" hidden>Open debrief</button><button id="ofu-choke-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-well-result" aria-labelledby="ofu-well-result-title">
   <h2 id="ofu-well-result-title">Wellhead debrief</h2>
   <fieldset id="ofu-well-question"><legend>Why open the Master Valve before the Wing Valve?</legend>
@@ -270,6 +292,7 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <button id="ofu-case-separator" type="button">Test Separator · Recover from an inlet surge</button>
   <button id="ofu-case-tank" type="button">Oil Surge Tank · Lower the level and stop</button>
   <button id="ofu-case-well" type="button">Wellhead · Open the well path</button>
+  <button id="ofu-case-choke" type="button">Choke Manifold · Bring the well on</button>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -1620,6 +1643,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             updateOilTank(now);
             tickTankCase();
             tickWellCase();
+            tickChokeCase();
             tickManifold(now);
             tickPump(now);
             tickVoyage(now);
@@ -1743,7 +1767,7 @@ function drawTankCase(note){
 }
 function startTankCase(){
  if(!oilTank)return;
- if(ofu.saved)ofuExit();
+ if(ofu.saved)ofuExit();if(wellCase.saved)stopWellCase();if(chokeCase.saved)stopChokeCase();
  if(!tankCase.saved)tankCase.saved={level:sim.tankLevel,dumping:tankDumping,separator:separatorRunning};
  if(tankResult.open)tankResult.close();
  Object.assign(tankCase,{phase:0,drained:false,score:0,feedback:''});
@@ -1789,12 +1813,14 @@ function openScenarioPicker(){
  if(ofu.saved){ofuPanel.scrollIntoView({block:'nearest'});return;}
  if(tankCase.saved){id('ofu-tank-step')?.scrollIntoView({block:'nearest'});return;}
  if(wellCase.saved){id('ofu-well-step')?.scrollIntoView({block:'nearest'});return;}
+ if(chokeCase.saved){id('ofu-choke-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
 id('ofu-case-separator').onclick=()=>{casePicker.close();ofuBegin();};
 id('ofu-case-tank').onclick=()=>{casePicker.close();startTankCase();};
 id('ofu-case-well').onclick=()=>{casePicker.close();startWellCase();};
+id('ofu-case-choke').onclick=()=>{casePicker.close();startChokeCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -1822,7 +1848,7 @@ function drawWellCase(note){
  ofuWrite('ofu-well-title',title);ofuWrite('ofu-well-task',task);ofuWrite('ofu-well-score',`${wellCase.score} / 100`);ofuWrite('ofu-well-progress',note);id('ofu-well-reopen').hidden=p<2;
 }
 function startWellCase(){
- if(ofu.saved)ofuExit();if(tankCase.saved)stopTankCase();
+ if(ofu.saved)ofuExit();if(tankCase.saved)stopTankCase();if(chokeCase.saved)stopChokeCase();
  if(!wellCase.saved)wellCase.saved=wellActiveStates().slice();
  if(wellResult.open)wellResult.close();
  Object.assign(wellCase,{phase:0,score:0});
@@ -1867,6 +1893,69 @@ function gradeWellCase(ok){
 id('ofu-well-retry').onclick=startWellCase;
 id('ofu-well-close').onclick=()=>{wellResult.close();id('ofu-well-reopen')?.focus();};
 wellResult.querySelectorAll('[data-well-answer]').forEach(button=>button.onclick=()=>gradeWellCase(button.dataset.wellAnswer==='barrier'));
+
+        // Scored choke exercise. The simulator's own well/choke controls supply all state.
+const chokeCase={saved:null,phase:0,score:0};
+const chokeResult=id('ofu-choke-result');
+const CHOKE_TARGET=24;
+const chokePrompts=[
+ ['Open the well','Use the choke controls to open the well.'],
+ ['Set the adjustable choke',`Set the adjustable choke to exactly ${CHOKE_TARGET}/64 inch.`],
+ ['Explain the choke','Answer one question about what the choke controls.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+function chokeCaseHost(){
+ if(id('ofu-choke-host'))return id('ofu-choke-host');
+ const ui=id('dynamic-ui');const host=document.createElement('div');host.id='ofu-choke-host';ui.after(host);return host;
+}
+function drawChokeCase(note){
+ const host=id('ofu-choke-host');if(!host)return;
+ if(!id('ofu-choke-step')){host.replaceChildren(id('ofu-choke-card-template').content.cloneNode(true));id('ofu-choke-exit').onclick=()=>{stopChokeCase();id('ofu-start').focus();};id('ofu-choke-reopen').onclick=showChokeResult;}
+ const p=chokeCase.phase,[title,task]=chokePrompts[p];
+ ofuWrite('ofu-choke-step',p===3?'SCENARIO COMPLETE':`CHOKE MANIFOLD · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-choke-title',title);ofuWrite('ofu-choke-task',task);ofuWrite('ofu-choke-score',`${chokeCase.score} / 100`);ofuWrite('ofu-choke-progress',note);id('ofu-choke-reopen').hidden=p<2;
+}
+function startChokeCase(){
+ if(ofu.saved)ofuExit();if(tankCase.saved)stopTankCase();if(wellCase.saved)stopWellCase();
+ if(!chokeCase.saved)chokeCase.saved={choke:sim.choke,isOpen:sim.isOpen};
+ if(chokeResult.open)chokeResult.close();
+ Object.assign(chokeCase,{phase:0,score:0});
+ setChokeValue(0);sim.isOpen=false;
+ handleSelection('ChokeManifold');if(!chokeView)focusManifold();
+ chokeCaseHost();drawChokeCase('');
+}
+function stopChokeCase(){
+ if(!chokeCase.saved)return;
+ const prev=chokeCase.saved;chokeCase.saved=null;
+ setChokeValue(prev.choke);sim.isOpen=prev.isOpen;
+ if(chokeResult.open)chokeResult.close();id('ofu-choke-host')?.remove();
+ if(selectedMachine==='ChokeManifold')handleSelection('ChokeManifold');
+}
+function tickChokeCase(){
+ if(!chokeCase.saved)return;
+ if(selectedMachine!=='ChokeManifold'){stopChokeCase();return;}
+ if(chokeCase.phase===0){if(sim.isOpen){chokeCase.phase=1;chokeCase.score=25;drawChokeCase('Well open.');}return;}
+ if(chokeCase.phase!==1)return;
+ if(!sim.isOpen){drawChokeCase('Keep the well open.');return;}
+ if(sim.choke===CHOKE_TARGET){chokeCase.phase=2;chokeCase.score=75;drawChokeCase('Choke set to the target opening.');showChokeResult();return;}
+ drawChokeCase(sim.choke===0?'':`Now at ${sim.choke}/64 inch. Target is ${CHOKE_TARGET}/64 inch.`);
+}
+function showChokeResult(){
+ id('ofu-choke-question').hidden=chokeCase.phase!==2;id('ofu-choke-summary').hidden=chokeCase.phase!==3;
+ ofuWrite('ofu-choke-result-title',chokeCase.phase===3?'Choke Manifold result':'Choke Manifold debrief');
+ if(!chokeResult.open)chokeResult.showModal();
+}
+function gradeChokeCase(ok){
+ if(chokeCase.phase!==2)return;
+ chokeCase.phase=3;chokeCase.score=ok?100:75;
+ ofuWrite('ofu-choke-grade',`${chokeCase.score} / 100`);
+ const rows=id('ofu-choke-breakdown');rows.replaceChildren(...['Open the well: 25 / 25','Set the adjustable choke: 50 / 50',`Debrief: ${ok?25:0} / 25`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-choke-feedback',ok?'Correct. The choke sets the flow rate from the well; a smaller opening gives less flow and more back pressure.':'The choke sets the flow rate from the well; a smaller opening gives less flow and more back pressure.');
+ drawChokeCase('');showChokeResult();
+}
+id('ofu-choke-retry').onclick=startChokeCase;
+id('ofu-choke-close').onclick=()=>{chokeResult.close();id('ofu-choke-reopen')?.focus();};
+chokeResult.querySelectorAll('[data-choke-answer]').forEach(button=>button.onclick=()=>gradeChokeCase(button.dataset.chokeAnswer==='flow'));
 
         window.onload = init;
     </script>

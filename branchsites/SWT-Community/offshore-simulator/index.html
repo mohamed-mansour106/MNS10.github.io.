@@ -232,8 +232,37 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #compact-nav .nav-inner{grid-template-columns:repeat(4,minmax(0,1fr))}#compact-nav #ofu-start{background:#155e4e;border-color:#67dfc3}
 @media(max-width:345px){#compact-nav button{padding:4px 3px}}
 </style>
+<style>
+#ofu-case-picker,#ofu-tank-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-case-picker::backdrop,#ofu-tank-result::backdrop{background:#101a20ba}#ofu-case-picker h2,#ofu-tank-result h2{margin:0 0 8px;font-size:21px}#ofu-case-picker p,#ofu-tank-result p{margin:6px 0 11px}
+#ofu-case-picker button,#ofu-tank-result button,.ofu-tank-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-case-picker button:not([hidden]),#ofu-tank-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-tank-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-tank-result button:focus-visible,#ofu-case-picker button:focus-visible,.ofu-tank-card button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-tank-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:0 0 6px;font:12px/1.3 Arial,sans-serif}.ofu-tank-card p{margin:3px 0 5px}.ofu-tank-card h2{margin:0;font-size:16px}.ofu-tank-card b{color:#a4ebd9}.ofu-tank-card [role=status]:empty{display:none}.ofu-tank-card button{margin-right:4px}.ofu-tank-tray{display:flex;justify-content:space-between;gap:7px;margin-bottom:4px;align-items:center;font-weight:700;color:#a4ebd9}.ofu-tank-card [hidden],#ofu-tank-result [hidden]{display:none}
+.ofu-tank-active #dashboard{max-height:65dvh;overflow:auto}.ofu-tank-active #dynamic-ui{display:block;height:auto;min-height:0}
+#ofu-tank-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+</style>
 </head>
 <body>
+<dialog id="ofu-case-picker" aria-labelledby="ofu-case-picker-title">
+  <h2 id="ofu-case-picker-title">Choose a scenario</h2><p>Practice with the simulator's controls. Training values only.</p>
+  <button id="ofu-case-separator" type="button">Test Separator · Recover from an inlet surge</button>
+  <button id="ofu-case-tank" type="button">Oil Surge Tank · Lower the level and stop</button>
+  <button id="ofu-case-cancel" type="button">Back to free play</button>
+</dialog>
+<dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
+  <h2 id="ofu-tank-result-title">Oil Surge Tank debrief</h2>
+  <fieldset id="ofu-tank-question"><legend>Why did the level fall during this exercise?</legend>
+    <button type="button" data-tank-answer="outflow">Oil left the tank faster than it entered.</button>
+    <button type="button" data-tank-answer="display">The gauge scale changed.</button>
+    <button type="button" data-tank-answer="pressure">The pressure index rose.</button>
+  </fieldset>
+  <div id="ofu-tank-summary" hidden><p id="ofu-tank-grade"></p><ul id="ofu-tank-breakdown"></ul><p id="ofu-tank-feedback"></p><button id="ofu-tank-retry" type="button">Try again</button></div>
+  <button id="ofu-tank-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-tank-card-template">
+  <section class="ofu-tank-card" aria-label="Oil Surge Tank scenario"><div class="ofu-tank-tray"><span id="ofu-tank-step"></span><strong id="ofu-tank-score" aria-label="Score"></strong></div><h2 id="ofu-tank-title"></h2><p id="ofu-tank-task"></p><p id="ofu-tank-progress" role="status"></p><button id="ofu-tank-reopen" type="button" hidden>Open debrief</button><button id="ofu-tank-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-result" aria-labelledby="ofu-result-title">
  <p class="ofu-kicker">TEST SEPARATOR · SCENARIO 01</p><h2 id="ofu-result-title">Debrief</h2>
  <fieldset id="ofu-question"><legend>What did the exercise change to trigger the disturbance?</legend>
@@ -771,7 +800,7 @@ return fitSeparatorInterior;})();
         function updateOilTank(now){
             const dt=tankLastFrame?Math.min(.1,(now-tankLastFrame)/1000):0;tankLastFrame=now;
             if(latestSep&&latestSep.running&&!latestSep.limit)sim.tankLevel+=latestSep.oilOut*.32*dt;
-            if(tankDumping)sim.tankLevel=Math.max(0,sim.tankLevel-pumpRate()*dt);
+            if(tankDumping)sim.tankLevel=Math.max(0,sim.tankLevel-(tankCase.saved?9:pumpRate())*dt);
             sim.tankLevel=Math.max(0,Math.min(100,sim.tankLevel));
             if(tankDumping&&sim.tankLevel===0){tankDumping=false;const s=document.getElementById('tank-state');if(s)s.textContent='The tank is empty.';if(selectedMachine==='SurgeTank')paintOilTank();}
             paintOilTank();
@@ -784,6 +813,7 @@ return fitSeparatorInterior;})();
             if(tankDumping)status.textContent='Pumping to the oil burner…';paintOilTank();
         }
         function closeTankView(){
+            stopTankCase();
             if(!tankView)return;
             const old=tankView;tankView=null;camera.layers.mask=old.layers;showTankCutaway(false);controls.target.copy(old.target);camera.position.copy(old.pos);controls.update();
             controls.enabled=!old.worker;isWorkerView=old.worker;document.getElementById('sim-camera').setAttribute('aria-pressed',String(old.worker));
@@ -1565,6 +1595,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             document.getElementById('v-press').innerText = Math.floor(sim.press);
 
             updateOilTank(now);
+            tickTankCase();
             tickManifold(now);
             tickPump(now);
             tickVoyage(now);
@@ -1629,7 +1660,7 @@ function ofuAnswer(correct){
  ofuDebrief();
 }
 function ofuTick(m){
- id('ofu-start').disabled=!separatorInterior;
+ id('ofu-start').disabled=!separatorInterior&&!oilTank;
  if(ofu.stage<0)return;
  if(!separatorView){ofuExit();return;}
  if(ofu.stage>=3)return;
@@ -1650,7 +1681,7 @@ function ofuTick(m){
  if(ofu.stage===1){ofuAward(30);separatorSettings.feed=85;syncSeparatorControls();ofuSetStage(2);ofuRender('Watch for a reading to leave its band before adjusting.');}
  else{ofuAward(30);separatorRunning=false;paintSeparator();ofuSetStage(3);ofuDebrief();}
 }
-id('ofu-start').addEventListener('click',()=>{if(ofu.saved){ofuPanel.scrollIntoView({block:'nearest'});}else ofuBegin();});
+id('ofu-start').addEventListener('click',openScenarioPicker);
 id('ofu-exit').addEventListener('click',()=>{ofuExit();id('ofu-start').focus();});
 id('ofu-hint').addEventListener('click',()=>ofuHint(id('ofu-hint-text').hidden));
 id('ofu-debrief-open').addEventListener('click',ofuDebrief);
@@ -1662,6 +1693,86 @@ id('sep-reset').addEventListener('click',e=>{if(ofu.saved){e.stopImmediatePropag
 
 // Keep native slider keys from also panning the simulator camera.
 for(const el of [id('separator-panel'),ofuResult])el.addEventListener('keydown',e=>{if(ofu.saved && (e.key.startsWith('Arrow') || e.key.toLowerCase()==='c'))e.stopPropagation();});
+
+        // Scored tank exercise. Existing equipment controls supply all readings.
+const tankCase={saved:null,phase:0,drained:false,score:0,feedback:''};
+const tankResult=id('ofu-tank-result'), casePicker=id('ofu-case-picker');
+const tankPrompts=[
+ ['Load the starting level','Tap Fill to 60% and check the level gauge.'],
+ ['Lower the level and stop','Use the outflow control. Stop with the gauge between 35% and 45%. This exercise uses a fixed demo outflow.'],
+ ['Explain the change','Answer one question about the level falling.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+function tankCaseCard(){
+ if(!tankCase.saved||id('ofu-tank-step'))return;
+ const panel=id('tank-level')?.closest('.tank-panel');if(!panel)return;
+ panel.before(id('ofu-tank-card-template').content.cloneNode(true));
+ id('ofu-tank-exit').onclick=()=>{stopTankCase();id('ofu-start').focus();};
+ id('ofu-tank-reopen').onclick=showTankResult;
+ drawTankCase('');
+}
+function drawTankCase(note){
+ if(!id('ofu-tank-step'))return;
+ const p=tankCase.phase,[title,task]=tankPrompts[p];
+ ofuWrite('ofu-tank-step',p===3?'SCENARIO COMPLETE':`OIL SURGE TANK · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-tank-title',title);ofuWrite('ofu-tank-task',task);ofuWrite('ofu-tank-score',`${tankCase.score} / 100`);ofuWrite('ofu-tank-progress',note);id('ofu-tank-reopen').hidden=p<2;
+}
+function startTankCase(){
+ if(!oilTank)return;
+ if(ofu.saved)ofuExit();
+ if(!tankCase.saved)tankCase.saved={level:sim.tankLevel,dumping:tankDumping,separator:separatorRunning};
+ if(tankResult.open)tankResult.close();
+ Object.assign(tankCase,{phase:0,drained:false,score:0,feedback:''});
+ sim.tankLevel=0;tankDumping=false;separatorRunning=false;separatorAccumulator=0;
+ if(!tankView)focusTank();else handleSelection('SurgeTank');
+ document.body.classList.add('ofu-tank-active');id('ofu-start').setAttribute('aria-pressed','true');
+ tankCaseCard();paintOilTank();
+}
+function stopTankCase(){
+ if(!tankCase.saved)return;
+ const prev=tankCase.saved;tankCase.saved=null;
+ sim.tankLevel=prev.level;tankDumping=prev.dumping;separatorRunning=prev.separator;separatorAccumulator=0;
+ document.body.classList.remove('ofu-tank-active');id('ofu-start').setAttribute('aria-pressed','false');
+ if(tankResult.open)tankResult.close();id('ofu-tank-step')?.closest('.ofu-tank-card').remove();
+ paintOilTank();
+}
+function tickTankCase(){
+ if(!tankCase.saved)return;
+ if(!tankView||selectedMachine!=='SurgeTank'){stopTankCase();return;}
+ tankCaseCard();
+ if(tankCase.phase===0 && sim.tankLevel===60 && !tankDumping){tankCase.phase=1;tankCase.score=25;drawTankCase('Starting level confirmed.');return;}
+ if(tankCase.phase!==1)return;
+ if(tankDumping){tankCase.drained=true;const level=Number(sim.tankLevel.toFixed(1));drawTankCase(level>45?'Level is falling. Watch for the target band.':level>=35?'In band. Stop the outflow now.':'Below the band. Fill to 60% and try again.');return;}
+ if(!tankCase.drained)return;
+ const level=Number(sim.tankLevel.toFixed(1));
+ if(level<35||level>45){drawTankCase(level<35?'Below the band. Fill to 60% and try again.':'Above the band. Resume outflow.');return;}
+ tankCase.phase=2;tankCase.score=75;drawTankCase('Target reached with the outflow stopped.');showTankResult();
+}
+function showTankResult(){
+ id('ofu-tank-question').hidden=tankCase.phase!==2;id('ofu-tank-summary').hidden=tankCase.phase!==3;
+ ofuWrite('ofu-tank-result-title',tankCase.phase===3?'Oil Surge Tank result':'Oil Surge Tank debrief');
+ if(!tankResult.open)tankResult.showModal();
+}
+function gradeTankCase(ok){
+ if(tankCase.phase!==2)return;
+ tankCase.phase=3;tankCase.score=ok?100:75;
+ ofuWrite('ofu-tank-grade',`${tankCase.score} / 100`);
+ const rows=id('ofu-tank-breakdown');rows.replaceChildren(...['Load the starting level: 25 / 25','Lower the level and stop: 50 / 50',`Debrief: ${ok?25:0} / 25`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-tank-feedback',ok?'Correct. Outflow exceeded inflow, so the tank level fell.':'Compare the flows. Oil left the tank while no oil entered, so its level fell.');
+ drawTankCase('');showTankResult();
+}
+function openScenarioPicker(){
+ if(ofu.saved){ofuPanel.scrollIntoView({block:'nearest'});return;}
+ if(tankCase.saved){id('ofu-tank-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
+ if(!casePicker.open)casePicker.showModal();
+}
+id('ofu-case-separator').onclick=()=>{casePicker.close();ofuBegin();};
+id('ofu-case-tank').onclick=()=>{casePicker.close();startTankCase();};
+id('ofu-case-cancel').onclick=()=>casePicker.close();
+id('ofu-tank-retry').onclick=startTankCase;
+id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
+tankResult.querySelectorAll('[data-tank-answer]').forEach(button=>button.onclick=()=>gradeTankCase(button.dataset.tankAnswer==='outflow'));
 
         window.onload = init;
     </script>

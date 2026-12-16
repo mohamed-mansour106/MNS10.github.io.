@@ -15850,6 +15850,7 @@ function renderQuestion() {
     questionText.parentNode.insertBefore(catTag, questionText);
   }
   catTag.textContent = q.category || "";
+  if (typeof window.ofuRenderMixedCase === "function") window.ofuRenderMixedCase(q);
 
   optionsList.innerHTML = "";
   q.options.forEach((opt, index) => {
@@ -15985,12 +15986,38 @@ function ofuDrawMixedExam(bank) {
     if (!practiceByTopic.has(question.category)) practiceByTopic.set(question.category, []);
     practiceByTopic.get(question.category).push(question);
   }
-  if (practiceByTopic.size < 7 || exam.length < 13) {
+  const fieldCases = typeof window.ofuMixedCaseRecords === "function" ? window.ofuMixedCaseRecords() : [];
+  if (practiceByTopic.size < 7 || exam.length < 13 || fieldCases.length !== 4) {
     throw new Error("Not enough questions to build the requested Exam mix.");
   }
-  const practice = shuffleArray([...practiceByTopic.values()]).slice(0, 7)
-    .map(topic => topic[Math.floor(Math.random() * topic.length)]);
-  return shuffleArray([...practice, ...shuffleArray(exam).slice(0, 13)]);
+  const caseCount = 1 + Number(Math.random() < .5);
+  // Field-case questions count toward the existing seven applied questions. Distinct
+  // cases prevent one prompt from revealing the answer to another in the same attempt.
+  const selectedCases = shuffleArray(fieldCases).slice(0, caseCount)
+    .map(pair => pair[Math.floor(Math.random() * pair.length)]);
+  // Existing records sometimes use the same wording with different choices. Keep
+  // every record eligible, while avoiding repeat prompts within one attempt.
+  const stem = q => q.question.trim().toLowerCase().replace(/\s+/g, " ");
+  const used = new Set(selectedCases.map(stem));
+  const practice = [];
+  for (const topic of shuffleArray([...practiceByTopic.values()])) {
+    const eligible = topic.filter(q => !used.has(stem(q)));
+    if (!eligible.length) continue;
+    const pick = eligible[Math.floor(Math.random() * eligible.length)];
+    practice.push(pick); used.add(stem(pick));
+    if (practice.length === 7 - caseCount) break;
+  }
+  const theory = [];
+  for (const q of shuffleArray(exam)) {
+    const id = stem(q);
+    if (used.has(id)) continue;
+    theory.push(q); used.add(id);
+    if (theory.length === 13) break;
+  }
+  if (practice.length + theory.length + selectedCases.length !== 20) {
+    throw new Error("Not enough distinct questions to build the requested Exam mix.");
+  }
+  return shuffleArray([...selectedCases, ...practice, ...theory]);
 }
 function initQuiz(savedState = null) {
   isQuizFinished = false;

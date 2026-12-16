@@ -422,6 +422,53 @@
     if (moveFocus && !caseChecked) focus(caseStage===1?heading:question);
   }
 
+  // Standalone chart questions from the four published Field Cases. Only the evidence
+  // stems are reworded, so each makes sense without seeing the first question.
+  const evidencePrompts = {
+    buildup: 'A producing well is shut in at 0 min. Which observation best supports the interpretation of this pressure trend?',
+    drawdown: 'A producing well is opened at 0 min after shut-in. Which observation best supports the interpretation of this pressure trend?',
+    gauges: 'Which statement describes the largest pressure gap shown between Gauge A and Gauge B?',
+    flow: 'Which pair of readings supports identifying the first zero-rate sample?'
+  };
+  window.ofuMixedCaseRecords = () => cases.map(cfg => [
+    { category:'Field Case', question:cfg.question, options:cfg.options, correctIndex:cfg.correct,
+      explanation:cfg.why, ofuCase:{key:cfg.key,step:'answer'} },
+    { category:'Field Case', question:evidencePrompts[cfg.key], options:cfg.proofs, correctIndex:cfg.evidence,
+      explanation:cfg.why, ofuCase:{key:cfg.key,step:'evidence'} }
+  ]);
+  const caseMount = $('#ofu-exam-case');
+  const examPrompt = $('.ofu-exam-prompt');
+  const examCopy = $('.ofu-exam-prompt .ofu-instructor-copy');
+  let currentExamQuestion = null;
+  let examAudioControls = null;
+  function clearMixedCase() {
+    if (!caseMount) return;
+    if (examAudioControls) { stopListening(); examAudioControls.remove(); examAudioControls=null; }
+    audioButton=null; audioNote=null; photoPanel=null;
+    if (examPrompt) delete examPrompt.dataset.speaking;
+    caseMount.replaceChildren(); caseMount.hidden=true; currentExamQuestion=null;
+  }
+  window.ofuRenderMixedCase = (question) => {
+    if (!caseMount || question===currentExamQuestion) return;
+    clearMixedCase();
+    const cfg=cases.find(item=>item.key===question?.ofuCase?.key);
+    if (!cfg) return;
+    currentExamQuestion=question;
+    caseMount.append(...plot(cfg)); caseMount.hidden=false;
+    if (question.ofuCase.step==='answer' && cfg.narration && examCopy && examPrompt) {
+      audioPlayed=false; narrator.setAttribute('src',cfg.narration);
+      photoPanel=examPrompt; photoPanel.dataset.speaking='false';
+      audioButton=button('','ofu-listen',listen);
+      audioNote=make('p','ofu-p-note'); audioNote.setAttribute('role','status'); audioNote.hidden=true;
+      examAudioControls=make('div','ofu-exam-case-audio'); examAudioControls.append(audioButton,audioNote);
+      examCopy.append(examAudioControls); syncListen();
+    }
+  };
+  const examQuiz = $('#quizSection');
+  if (examQuiz) new MutationObserver(() => {
+    if (examQuiz.classList.contains('hidden')) clearMixedCase();
+  }).observe(examQuiz,{attributes:true,attributeFilter:['class']});
+
   window.ofuBankPractice = (records) => {
     const student = typeof signedInUser === 'object' ? signedInUser : null;
     reviewKey = `ofuBankPracticeMissedV1:${student?.uid || 'local'}`;

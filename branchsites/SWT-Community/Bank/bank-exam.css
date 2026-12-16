@@ -347,3 +347,16 @@
   #ofu-exam .ofu-mixed-legend span:last-child strong { color: #a9c3ef; }
   #ofu-exam .ofu-mixed-meter { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #85c7b5 0 35%, transparent 35% 36%, #8da9d9 36% 100%); }
 }
+
+@media screen {
+  #ofu-exam-case[hidden], #ofu-exam .ofu-exam-case-audio p[hidden] { display:none; }
+  #ofu-exam-case:not([hidden]) { display:grid; min-width:0; gap:4px; margin-bottom:7px; }
+  #ofu-exam-case .ofu-chart svg { max-height:210px; }
+  #ofu-exam .ofu-exam-case-audio { margin-top:8px; }
+  #ofu-exam .ofu-exam-case-audio .ofu-listen { color:var(--exam-ink); border-color:var(--exam-line); }
+  #ofu-exam .ofu-exam-case-audio .ofu-p-note { margin-top:4px;color:var(--exam-soft); }
+  #ofu-exam .ofu-exam-prompt[data-speaking="true"]::before { animation:ofu-instructor-motion 3.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    #ofu-exam .ofu-exam-prompt[data-speaking="true"]::before { animation:none; }
+  }
+}

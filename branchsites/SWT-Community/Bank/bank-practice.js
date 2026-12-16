@@ -180,22 +180,89 @@
     practiceRoot.append(top);
     return heading;
   }
+  function makeTopicPicker(entries) {
+    let selected = entries[0];
+    const picker = make('div', 'ofu-topic-picker');
+    const pick = button('', 'ofu-topic-trigger', () => setOpen(panel.hidden));
+    pick.setAttribute('aria-controls', 'ofu-topic-panel');
+    pick.setAttribute('id', 'ofu-study-topic');
+    pick.setAttribute('aria-labelledby', 'ofu-study-topic-label ofu-topic-current');
+    const icon = make('span', 'ofu-topic-icon'); icon.setAttribute('aria-hidden', 'true');
+    const summary = make('span', 'ofu-topic-summary');
+    const current = make('span', 'ofu-topic-name'); current.id = 'ofu-topic-current';
+    const total = make('span', 'ofu-topic-count');
+    const chevron = make('span', 'ofu-topic-chevron'); chevron.setAttribute('aria-hidden', 'true');
+    summary.append(current, total); pick.append(icon, summary, chevron);
+    const panel = make('div', 'ofu-topic-panel'); panel.id = 'ofu-topic-panel';
+    const searchWrap = make('div', 'ofu-topic-search');
+    const search = make('input'); search.type = 'search'; search.placeholder = 'Search topics';
+    search.setAttribute('aria-label', 'Search topics'); search.autocomplete = 'off';
+    const searchIcon = make('span','ofu-topic-glass'); searchIcon.setAttribute('aria-hidden', 'true');
+    searchWrap.append(searchIcon, search);
+    const status = make('p', 'ofu-topic-status'); status.setAttribute('role', 'status');
+    const list = make('ul', 'ofu-topic-list'); list.setAttribute('aria-label', 'Available topics');
+    const rows = entries.map(entry => {
+      const li = make('li');
+      const choose = button('', 'ofu-topic-option', () => {
+        selected = entry;
+        updateSelection();
+        setOpen(false, true);
+      });
+      const count = make('span', 'ofu-topic-badge', number(entry.count));
+      count.setAttribute('aria-hidden', 'true');
+      choose.setAttribute('aria-label', `${entry.name}, ${number(entry.count)} ${entry.count === 1 ? 'question' : 'questions'}`);
+      const tick = make('span', 'ofu-topic-tick'); tick.setAttribute('aria-hidden', 'true');
+      choose.append(tick, make('span', 'ofu-topic-option-name', entry.name), count);
+      li.append(choose); list.append(li);
+      return {entry, li, choose};
+    });
+    function updateSelection() {
+      current.textContent = selected.name;
+      total.textContent = `${number(selected.count)} ${selected.count === 1 ? 'question' : 'questions'}`;
+      rows.forEach(({entry, choose}) => choose.setAttribute('aria-pressed', String(entry === selected)));
+    }
+    function filter() {
+      const words = search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      rows.forEach(({entry, li}) => {
+        li.hidden = !words.every(word => entry.name.toLocaleLowerCase().includes(word));
+        if (!li.hidden) shown++;
+      });
+      list.scrollTop = 0;
+      status.textContent = words.length
+        ? (shown ? `${shown} ${shown === 1 ? 'match' : 'matches'}` : 'No matching topics. Try another search.')
+        : `${number(entries.length - 1)} topics · Scroll to browse`;
+    }
+    function setOpen(open, restoreFocus = false) {
+      panel.hidden = !open;
+      pick.setAttribute('aria-expanded', String(open));
+      if (open) { search.value = ''; filter(); }
+      else if (restoreFocus) pick.focus({preventScroll: true});
+    }
+    search.addEventListener('input', filter);
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden && !event.isComposing) {
+        event.preventDefault(); setOpen(false, true);
+      }
+    });
+    panel.append(searchWrap, status, list); picker.append(pick, panel);
+    updateSelection(); setOpen(false);
+    return {element: picker, get value() { return selected.value; }};
+  }
   function renderStart(moveFocus = false) {
     stopListening(); currentCase = null; session = null;
     const heading = renderShell('Questions Bank Practice', 'No timer. No exam grade, certificate or XP.');
     const pack = make('section', 'ofu-p-card');
     pack.append(make('h2', '', 'Practice by topic'), make('p', 'ofu-p-note', `Study from the existing bank of ${number(bank.length)} questions.`));
-    const label = make('label', 'ofu-p-label', 'Topic'); label.htmlFor = 'ofu-study-topic';
-    const select = make('select', 'ofu-p-select'); select.id = label.htmlFor;
-    select.append(make('option', '', 'All topics')); select.firstElementChild.value = '';
-    [...topics.entries()].sort(([a],[b]) => a.localeCompare(b)).forEach(([topic, items]) => {
-      const n = make('option', '', `${topic} (${number(items.length)})`); n.value = topic; select.append(n);
-    });
+    const label = make('span', 'ofu-p-label', 'Topic'); label.id = 'ofu-study-topic-label';
+    const entries = [{name: 'All topics', value: '', count: bank.length},
+      ...[...topics.entries()].sort(([a],[b]) => a.localeCompare(b)).map(([topic, items]) => ({name: topic, value: topic, count: items.length}))];
+    const picker = makeTopicPicker(entries);
     const start = button('Start practice', 'ofu-p-primary', () => {
-      const pool = select.value ? topics.get(select.value) : bank;
-      startSession(shuffleArray(pool).slice(0,5), select.value || 'Mixed topics');
+      const pool = picker.value ? topics.get(picker.value) : bank;
+      startSession(shuffleArray(pool).slice(0,5), picker.value || 'Mixed topics');
     });
-    pack.append(label,select,start);
+    pack.append(label,picker.element,start);
     const owed = Object.keys(mistakes).filter(id => byID.has(id));
     const review = make('div', 'ofu-p-review');
     const reviewButton = button(`Review missed (${owed.length})`, 'ofu-p-secondary', () => {

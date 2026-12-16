@@ -54,3 +54,32 @@ html[data-ofu-bank-mode="practice"] #ofu-exam,html[data-ofu-bank-mode="practice"
 .ofu-practice :focus-visible,.ofu-choice:has(input:focus-visible){outline:2px solid #ffd883;outline-offset:2px}.ofu-mode-link:focus-visible,.ofu-exam-button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 @media(max-width:390px){.ofu-practice{padding:9px}.ofu-p-card{padding:8px}.ofu-table-wrap table{font-size:10.5px}.ofu-exam-count{margin-inline-start:0}.ofu-instructor-copy{padding:9px}.ofu-instructor-copy .ofu-p-question{max-width:88%}.ofu-exam-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.ofu-exam-grid .ofu-exam-button{padding:3px}}
 @media(prefers-reduced-motion:reduce){.ofu-instructor-backdrop img,.ofu-instructor-panel[data-speaking="true"] .ofu-instructor-backdrop img{animation:none;transform:none}}
+/* Practice topic picker. All rules stay inside the Practice view. */
+.ofu-practice .ofu-topic-picker{display:grid;gap:6px;min-width:0}
+.ofu-practice .ofu-topic-trigger{width:100%;min-height:57px;display:grid;grid-template-columns:32px minmax(0,1fr) 12px;align-items:center;gap:10px;text-align:start;padding:8px 12px;border:1px solid var(--ofu-border);border-radius:9px;background:var(--ofu-panel);color:var(--ofu-text);font:inherit;cursor:pointer}
+.ofu-practice .ofu-topic-trigger[aria-expanded="true"]{border-color:#7dbfae;background:#1b3348}
+.ofu-practice .ofu-topic-icon{width:32px;height:32px;border-radius:7px;background:#234447;display:grid;place-items:center}
+.ofu-practice .ofu-topic-icon::before{content:"";width:11px;height:8px;border-block:2px solid var(--ofu-accent);border-radius:1px;background:linear-gradient(var(--ofu-accent),var(--ofu-accent)) center / 100% 2px no-repeat}
+.ofu-practice .ofu-topic-summary{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.ofu-practice .ofu-topic-name{font-size:14px;line-height:1.3;font-weight:600}
+.ofu-practice .ofu-topic-count{font-size:11px;line-height:1.3;color:var(--ofu-muted);font-variant-numeric:tabular-nums}
+.ofu-practice .ofu-topic-chevron{width:8px;height:8px;justify-self:center;transform:translateY(-2px) rotate(45deg);border-inline-end:2px solid var(--ofu-accent);border-bottom:2px solid var(--ofu-accent)}
+.ofu-practice .ofu-topic-trigger[aria-expanded="true"] .ofu-topic-chevron{transform:translateY(2px) rotate(225deg)}
+.ofu-practice .ofu-topic-panel{display:grid;gap:7px;padding:8px;background:#0f2034;border:1px solid var(--ofu-border);border-radius:9px}
+.ofu-practice .ofu-topic-panel[hidden],.ofu-practice .ofu-topic-list li[hidden]{display:none!important}
+.ofu-practice .ofu-topic-search{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;padding-inline:10px 3px;background:var(--ofu-panel);border:1px solid var(--ofu-border);border-radius:7px;color:var(--ofu-muted)}
+.ofu-practice .ofu-topic-glass{position:relative;width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor}
+.ofu-practice .ofu-topic-glass::after{content:"";position:absolute;width:5px;height:1.5px;inset:8px auto auto 7px;background:currentColor;transform:rotate(45deg)}
+.ofu-practice .ofu-topic-search input{font:inherit;font-size:16px;color:var(--ofu-text);border:0;background:transparent;min-height:44px;min-width:0;padding:4px 6px;border-radius:6px;color-scheme:dark}
+.ofu-practice .ofu-topic-search input::placeholder{color:var(--ofu-muted);opacity:1}
+.ofu-practice .ofu-topic-status{padding-inline:2px;color:var(--ofu-muted);font-size:11px!important;line-height:1.4!important}
+.ofu-practice .ofu-topic-list{list-style:none;margin:0;padding:3px 4px 3px 3px;display:grid;gap:4px;max-height:min(236px,42dvh);overflow:auto;scrollbar-color:#607b94 #13263d;scrollbar-width:thin}
+.ofu-practice .ofu-topic-option{width:100%;min-height:44px;display:grid;grid-template-columns:15px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:start;padding:6px 8px;font:inherit;font-size:13px;line-height:1.25;border:1px solid var(--ofu-border);border-radius:7px;background:var(--ofu-panel);color:var(--ofu-text);cursor:pointer}
+.ofu-practice .ofu-topic-option-name{min-width:0;overflow-wrap:anywhere}
+.ofu-practice .ofu-topic-option[aria-pressed="true"]{background:#20423d;border-color:#82c4b3;color:var(--ofu-accent);font-weight:600}
+.ofu-practice .ofu-topic-tick{width:13px;height:13px;display:grid;place-items:center;border:1px solid #7690a9;border-radius:50%}
+.ofu-practice .ofu-topic-option[aria-pressed="true"] .ofu-topic-tick{background:var(--ofu-accent);border-color:var(--ofu-accent)}
+.ofu-practice .ofu-topic-option[aria-pressed="true"] .ofu-topic-tick::after{content:"";width:5px;height:3px;margin-top:-1px;border-left:1.5px solid #102137;border-bottom:1.5px solid #102137;transform:rotate(-45deg)}
+.ofu-practice .ofu-topic-badge{padding:2px 5px;border-radius:5px;color:var(--ofu-muted);background:#0f2034;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ofu-practice .ofu-topic-option[aria-pressed="true"] .ofu-topic-badge{color:var(--ofu-accent);background:#183631}
+@media(hover:hover){.ofu-practice .ofu-topic-option:hover,.ofu-practice .ofu-topic-trigger:hover{border-color:#8cafca}}

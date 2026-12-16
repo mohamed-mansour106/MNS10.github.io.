@@ -778,6 +778,34 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         const boomTips={gas:new THREE.Vector3(-14,9.1,9.5),oil:new THREE.Vector3(-14,9.1,-9.5)};
         let gasIntensity=0, oilIntensity=0;
 
+        // Replace only the two equipment placeholders after each new GLB loads.
+        const deckModels={SandFilter:{url:'offshore-sand-filter.glb',p:[10.5,6.06,4.2],old:/^sandf_/},HeatExchanger:{url:'offshore-heat-exchanger.glb',p:[16.5,6.06,-4.2],old:/^hex_/}};
+        const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+        function removeNames(root,test){const out=[];root.traverse(o=>{if(o!==root&&test(o.name))out.push(o);});for(const o of out)o.removeFromParent?o.removeFromParent():o.parent?.remove(o);}
+        function scenePipe(parent,name,points,r,mat){
+            const group=new THREE.Group();group.name=name;parent.add(group);
+            points.forEach((coords,i)=>{const p=V(...coords);if(i>0){const a=V(...points[i-1]), d=p.clone().sub(a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),12),mat);m.name=name+'_seg'+i;m.position.copy(a.addScaledVector(d,.5));m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());group.add(m);}
+            if(i>0&&i<points.length-1){const m=new THREE.Mesh(new THREE.SphereGeometry(r*1.02,12,8),mat);m.name=name+'_j'+i;m.position.copy(p);group.add(m);}});
+            return group;
+        }
+        function insertDeckModel(key,gltf){
+            const d=deckModels[key],m=gltf.scene;m.name=key;m.position.set(...d.p);
+            removeNames(vessel,n=>d.old.test(n)||n===(key==='SandFilter'?'lbl_sandf_plate':'lbl_hex_plate'));
+            vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
+            const oldPipe=vessel.getObjectByName(key==='SandFilter'?'fl_2_seg2':'fl_4_seg2');if(!oldPipe)return;
+            const std=streams.fl?.mat||oldPipe.material,steam=streams.steam?.mat||oldPipe.material;
+            const install=(name,pts,r,mat)=>{const meshGroup=scenePipe(vessel,name,pts,r,mat);meshGroup.traverse(o=>o.layers.enable(2));};
+            if(key==='SandFilter'){
+                removeNames(vessel,n=>/^(fl_2_(seg[23]|j[34])|fl_3_(seg0|j0))$/.test(n));
+                install('fl_2_new_sand_in',[[5,8.05,4.2],[9.28,8.05,4.2]],.17,std);
+                install('fl_3_new_sand_out',[[10.5,7.05,3.31],[10.5,7.05,2.0]],.17,std);
+            }else{
+                removeNames(vessel,n=>/^(fl_4_(seg[23]|j[34])|fl_5_(seg0|j0)|steam_1_(seg[23]|j[34]))$/.test(n));
+                install('fl_4_new_exchanger_in',[[16.5,6.95,-2.4],[16.5,6.95,-3.24]],.17,std);
+                install('fl_5_new_exchanger_out',[[12,7.25,-4.2],[13.05,7.28,-4.2],[13.99,7.28,-4.2]],.13,std);
+                install('steam_new_exchanger_in',[[34,6.75,-4.2],[19.02,6.75,-4.2]],.07,steam);
+            }
+        }
         function stripSimplified(root){
             const drop=/^(fh_|flowhead_|choke_|sep_|surge_|pump_|boom_)/;
             const kill=[];
@@ -1102,6 +1130,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 stripSimplified(vessel);
                 setupStreams(vessel);
                 rig.add(vessel);
+                for(const [key,asset] of Object.entries(deckModels))loadAsset(asset.url,gltf=>insertDeckModel(key,gltf));
                 vessel.traverse(o=>{if(o.isMesh)o.layers.enable(0);});
             });
             loadAsset('../simulator/worker.glb', (g) => {

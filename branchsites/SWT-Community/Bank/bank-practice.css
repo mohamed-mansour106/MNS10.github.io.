@@ -1,0 +1,56 @@
+.ofu-bank-nav[hidden],.ofu-practice[hidden],.ofu-navigation[hidden],.ofu-question-map[hidden],.ofu-resume-practice[hidden],.ofu-question-map button[hidden],.ofu-instructor-copy p[hidden]{display:none!important}
+html[data-ofu-bank-mode="practice"] #ofu-exam,html[data-ofu-bank-mode="practice"] .app>.topbar>.controls{display:none}
+.ofu-bank-nav{display:flex;gap:8px;margin:0 0 14px}
+.ofu-mode-link{display:grid;place-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-weight:600;font-size:13px;text-decoration:none}
+.ofu-mode-link[aria-current]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.ofu-navigation{margin:0 0 14px;padding:10px 0;border-block:1px solid var(--border)}
+.ofu-exam-tools,.ofu-confirm-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ofu-exam-button{min-height:44px;padding:5px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:600 12px inherit;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.ofu-exam-button[aria-current],.ofu-exam-button[aria-pressed="true"]{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.ofu-exam-count,.ofu-map-legend{font-size:12px;color:var(--muted)}
+.ofu-exam-count{margin-inline-start:auto}
+.ofu-question-map{padding-top:8px}
+.ofu-exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:5px}
+.ofu-map-legend{margin-top:5px}
+.ofu-exam-confirm{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 24px));padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);margin:0;box-shadow:0 12px 32px #0003}
+.ofu-exam-confirm::backdrop{background:#0f172a99}
+.ofu-exam-confirm h2{font-size:19px;margin-bottom:5px}.ofu-exam-confirm p{font-size:14px;margin-bottom:10px}.ofu-confirm-actions .btn{min-height:44px}
+.ofu-practice{--ofu-page:#102137;--ofu-panel:#182b43;--ofu-border:#3b5573;--ofu-text:#eff5ff;--ofu-muted:#b9cade;--ofu-accent:#a6ead6;max-width:700px;margin-inline:auto;background:var(--ofu-page);color:var(--ofu-text);border:1px solid #314762;border-radius:16px;padding:clamp(10px,3vw,20px);box-shadow:0 15px 35px var(--shadow)}
+.ofu-p-top{padding:3px 2px 11px}
+.ofu-p-label{display:block;font-size:11px;font-weight:600;line-height:16px;letter-spacing:.065em;color:var(--ofu-accent)}
+.ofu-p-title{font-size:clamp(21px,4.6vw,31px);line-height:1.22;font-weight:700;margin:3px 0 5px}
+.ofu-p-note{font-size:12px;line-height:1.45;color:var(--ofu-muted)}
+.ofu-p-card{display:grid;gap:8px;align-content:start;padding:12px;background:#13263d;border:1px solid #2d4561;border-radius:10px;margin-bottom:9px;min-width:0}
+.ofu-p-card:last-child{margin-bottom:0}.ofu-p-card h2{font-size:18px;line-height:1.28}.ofu-p-card p:not([class]){font-size:13px;line-height:1.55}
+.ofu-p-card .ofu-p-question{font-size:clamp(16px,4vw,20px);font-weight:600;line-height:1.25}
+.ofu-p-select,.ofu-p-primary,.ofu-p-secondary,.ofu-listen,.ofu-case-link{font-family:inherit;font-size:13px;font-weight:600;line-height:1.25;min-height:44px;border-radius:8px;padding:7px 10px;cursor:pointer}
+.ofu-p-select{width:100%;min-width:0;background:var(--ofu-panel);color:var(--ofu-text);border:1px solid var(--ofu-border)}
+.ofu-p-primary{width:100%;background:var(--ofu-accent);border:1px solid var(--ofu-accent);color:#0d2132}
+.ofu-p-secondary,.ofu-listen{background:var(--ofu-panel);color:var(--ofu-text);border:1px solid var(--ofu-border)}
+.ofu-p-primary:disabled,.ofu-p-secondary:disabled{background:#243b56;border-color:#3b5573;color:#bfd0e3;cursor:default}
+.ofu-p-review{display:grid;gap:6px;border-top:1px solid #334b67;padding-top:9px}
+.ofu-case-menu,.ofu-p-options{display:grid;gap:6px;min-width:0}.ofu-p-options{border:0}
+.ofu-case-link,.ofu-choice{display:flex;align-items:center;text-align:start;gap:8px;background:var(--ofu-panel);color:var(--ofu-text);border:1px solid #3b5573}
+.ofu-case-index{color:var(--ofu-accent);font-size:11px;font-variant-numeric:tabular-nums}
+.ofu-case-arrow{margin-inline-start:auto;font-size:18px;line-height:1;color:var(--ofu-accent)}
+.ofu-choice{position:relative;min-height:44px;border-radius:7px;padding:5px 8px;font-size:13px;line-height:1.35;cursor:pointer}
+.ofu-choice input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:inherit}
+.ofu-p-options:disabled .ofu-choice{cursor:default}
+.ofu-letter{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid #597795;color:#d7e5f6;font-weight:600;font-size:10px}
+.ofu-choice:has(input:checked),.ofu-choice.ofu-correct{border-color:var(--ofu-accent);background:#20423d}
+.ofu-choice:has(input:checked) .ofu-letter,.ofu-choice.ofu-correct .ofu-letter{background:var(--ofu-accent);border-color:var(--ofu-accent);color:#102137}
+.ofu-choice.ofu-wrong{background:#3b2d34;border-color:#bc8893}.ofu-choice.ofu-wrong .ofu-letter{background:#efd1d7;border-color:#efd1d7}
+.ofu-choice-label{margin-inline-start:auto;font-size:10px;text-align:end;color:#e1ecf8}
+.ofu-feedback{background:#1c3834;border:1px solid #73b6a5;color:var(--ofu-text);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45}.ofu-feedback strong{display:block;margin-bottom:3px;color:#bdecdf}
+.ofu-case-panel{padding:10px}.ofu-case-actions{display:flex;gap:6px}.ofu-case-actions .ofu-p-secondary{min-width:max-content}.ofu-case-pick{font-size:12px;color:var(--ofu-muted);line-height:1.38}.ofu-case-pick strong{color:var(--ofu-text)}
+.ofu-chart{background:#182b43;border:1px solid #314762;border-radius:7px;overflow:hidden}.ofu-chart svg{display:block;width:100%;max-height:230px}.ofu-chart text{fill:#d0deef;font:11px sans-serif}.ofu-chart-legend{font-size:11px;color:#d0deef;text-align:center;padding:0 4px 5px}
+.ofu-readings summary{min-height:44px;padding:9px 2px;line-height:26px;color:#bfe8df;font-size:12px;font-weight:600;cursor:pointer}.ofu-table-wrap{border:1px solid #3b5573;border-radius:6px;padding:5px;background:#182b43}.ofu-table-wrap table{width:100%;border-collapse:collapse;text-align:end;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.65}.ofu-table-wrap th{text-align:start;white-space:nowrap}.ofu-table-wrap td{padding-inline:1px}
+.ofu-instructor-panel{position:relative;isolation:isolate;overflow:hidden;min-height:168px;border-radius:8px;border:1px solid #3b5573;background:#142943}
+.ofu-instructor-backdrop{position:absolute;z-index:-2;inset:0;pointer-events:none;overflow:hidden}.ofu-instructor-backdrop img{width:100%;height:100%;object-fit:cover;object-position:74% 34%;filter:saturate(.65) brightness(.91);opacity:.85;animation:ofu-settle 3.6s ease-out 1 both;transform-origin:77% 45%}
+.ofu-instructor-panel::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#0d1c31 0%,#0d1c31f5 34%,#0d1c31e6 55%,#0e1e329c 77%,#0e1e3252 100%)}
+.ofu-instructor-copy{padding:11px 12px}.ofu-instructor-copy .ofu-p-question{max-width:min(330px,83%);margin:6px 0 9px;text-shadow:0 1px 3px #0d1c31}.ofu-listen{min-width:82px;background:#10213a}.ofu-instructor-copy .ofu-p-note{margin-top:7px}
+.ofu-instructor-panel[data-speaking="true"] .ofu-instructor-backdrop img{opacity:.92;animation:ofu-instructor-motion 3.8s ease-in-out infinite}
+@keyframes ofu-settle{from{transform:scale(1.045)}to{transform:scale(1)}}@keyframes ofu-instructor-motion{0%,100%{transform:translate3d(0,0,0) scale(1.02)}50%{transform:translate3d(-2px,-1px,0) scale(1.072)}}
+.ofu-practice :focus-visible,.ofu-choice:has(input:focus-visible){outline:2px solid #ffd883;outline-offset:2px}.ofu-mode-link:focus-visible,.ofu-exam-button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media(max-width:390px){.ofu-practice{padding:9px}.ofu-p-card{padding:8px}.ofu-table-wrap table{font-size:10.5px}.ofu-exam-count{margin-inline-start:0}.ofu-instructor-copy{padding:9px}.ofu-instructor-copy .ofu-p-question{max-width:88%}.ofu-exam-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.ofu-exam-grid .ofu-exam-button{padding:3px}}
+@media(prefers-reduced-motion:reduce){.ofu-instructor-backdrop img,.ofu-instructor-panel[data-speaking="true"] .ofu-instructor-backdrop img{animation:none;transform:none}}

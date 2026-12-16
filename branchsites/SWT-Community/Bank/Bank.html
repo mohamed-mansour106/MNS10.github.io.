@@ -13,6 +13,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="bank-practice.css" />
     <title>Questions' Bank</title>
   <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -33,7 +34,13 @@
         </div>
       </header>
 
-      <main class="card">
+      <nav class="ofu-bank-nav" aria-label="Questions Bank modes" hidden>
+        <a href="Bank.html" id="ofu-exam-link" class="ofu-mode-link">Exam</a>
+        <a href="?mode=practice" id="ofu-practice-link" class="ofu-mode-link">Practice</a>
+      </nav>
+      <main id="ofu-practice" class="ofu-practice" hidden></main>
+
+      <main class="card" id="ofu-exam">
         <section class="meta">
           <div class="meta-left">
             <div class="progress-wrap">
@@ -148,6 +155,7 @@
         <div class="modal-actions">
           <button id="continueBtn" class="btn primary">Continue</button>
           <button id="startOverBtn" class="btn ghost">Start Over</button>
+          <a href="?mode=practice" class="btn ghost ofu-resume-practice" hidden>Practice instead</a>
         </div>
       </div>
     </div>
@@ -177,6 +185,7 @@
 
 <!-- Exam JavaScript -->
 <script src="script.js"></script>
+<script src="bank-practice.js"></script>
 </body>
 </html>
 

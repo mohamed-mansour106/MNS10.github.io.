@@ -16050,6 +16050,11 @@ async function startAfterAuth() {
     certNameInput.value = signedInUserName;
   }
 
+  if (typeof window.ofuBankPractice === "function" && new URLSearchParams(location.search).get("mode") === "practice") {
+    window.ofuBankPractice(questions);
+    return;
+  }
+
   const saved = loadProgress();
 
   if (saved) {

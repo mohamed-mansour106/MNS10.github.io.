@@ -186,8 +186,31 @@ body.sep-inspecting #dashboard{display:none}
 .ofu-choke-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-choke-card p{margin:3px 0 5px}.ofu-choke-card h2{margin:0;font-size:16px}.ofu-choke-card [role=status]:empty{display:none}.ofu-choke-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-choke-card [hidden],#ofu-choke-result [hidden]{display:none}
 #ofu-choke-grade{color:#8ae1ca;font-weight:700;font-size:24px}
 </style>
+<style>
+#ofu-boom-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-boom-result::backdrop{background:#101a20ba}#ofu-boom-result h2{margin:0 0 8px;font-size:21px}#ofu-boom-result p{margin:6px 0 11px}
+#ofu-boom-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-boom-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-boom-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-boom-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-boom-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-boom-card p{margin:3px 0 5px}.ofu-boom-card h2{margin:0;font-size:16px}.ofu-boom-card [role=status]:empty{display:none}.ofu-boom-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-boom-card [hidden],#ofu-boom-result [hidden]{display:none}
+#ofu-boom-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-boom-host.ofu-floating{position:fixed;top:52px;left:8px;right:8px;z-index:1200;max-width:440px;margin:0 auto}
+</style>
 </head>
 <body>
+<dialog id="ofu-boom-result" aria-labelledby="ofu-boom-result-title">
+  <h2 id="ofu-boom-result-title">Burner Boom debrief</h2>
+  <fieldset id="ofu-boom-question"><legend id="ofu-boom-legend"></legend>
+    <button type="button" data-boom-answer="correct"></button>
+    <button type="button" data-boom-answer="wrong1"></button>
+    <button type="button" data-boom-answer="wrong2"></button>
+  </fieldset>
+  <div id="ofu-boom-summary" hidden><p id="ofu-boom-grade"></p><ul id="ofu-boom-breakdown"></ul><p id="ofu-boom-feedback"></p><button id="ofu-boom-retry" type="button">Try again</button></div>
+  <button id="ofu-boom-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-boom-card-template">
+  <section class="ofu-boom-card" aria-label="Burner Boom scenario"><div class="ofu-tank-tray"><span id="ofu-boom-step"></span><strong id="ofu-boom-score" aria-label="Score"></strong></div><h2 id="ofu-boom-title"></h2><p id="ofu-boom-task"></p><p id="ofu-boom-progress" role="status"></p><button id="ofu-boom-reopen" type="button" hidden>Open debrief</button><button id="ofu-boom-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-choke-result" aria-labelledby="ofu-choke-result-title">
   <h2 id="ofu-choke-result-title">Choke Manifold debrief</h2>
   <fieldset id="ofu-choke-question"><legend>What does the adjustable choke control?</legend>
@@ -222,6 +245,7 @@ body.sep-inspecting #dashboard{display:none}
   <button id="ofu-case-tank" type="button">Oil Surge Tank · Lower the level and stop</button>
   <button id="ofu-case-well" type="button">Wellhead · Open the well path</button>
   <button id="ofu-case-choke" type="button">Choke Manifold · Bring the well on</button>
+  <button id="ofu-case-boom" type="button">Burner Boom · Trace and light the burner</button>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -1241,6 +1265,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickTankCase();
             tickWellCase();
             tickChokeCase();
+            tickBoomCase();
             tickManifold(now);
             tickPump(now);
             updateSeparator(now);
@@ -1410,6 +1435,7 @@ function openScenarioPicker(){
  if(tankCase.saved){id('ofu-tank-step')?.scrollIntoView({block:'nearest'});return;}
  if(wellCase.saved){id('ofu-well-step')?.scrollIntoView({block:'nearest'});return;}
  if(chokeCase.saved){id('ofu-choke-step')?.scrollIntoView({block:'nearest'});return;}
+ if(boomCase.saved){id('ofu-boom-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -1417,6 +1443,7 @@ id('ofu-case-separator').onclick=()=>{casePicker.close();ofuBegin();};
 id('ofu-case-tank').onclick=()=>{casePicker.close();startTankCase();};
 id('ofu-case-well').onclick=()=>{casePicker.close();startWellCase();};
 id('ofu-case-choke').onclick=()=>{casePicker.close();startChokeCase();};
+id('ofu-case-boom').onclick=()=>{casePicker.close();startBoomCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -1552,6 +1579,92 @@ function gradeChokeCase(ok){
 id('ofu-choke-retry').onclick=startChokeCase;
 id('ofu-choke-close').onclick=()=>{chokeResult.close();id('ofu-choke-reopen')?.focus();};
 chokeResult.querySelectorAll('[data-choke-answer]').forEach(button=>button.onclick=()=>gradeChokeCase(button.dataset.chokeAnswer==='flow'));
+
+        // Scored burner exercise. It reads real burner state; lighting uses the real upstream controls.
+const boomCase={saved:null,phase:0,score:0};
+const boomResult=id('ofu-boom-result');
+const BOOM_OFFSHORE=typeof voyage!=='undefined';
+const boomLit=()=>BOOM_OFFSHORE?gasIntensity>0.02:(sim.isOpen&&sim.choke>0);
+const boomPrompts=BOOM_OFFSHORE?[
+ ['Read the gas burner','Select the Gas Burner Boom (port) and read its status.'],
+ ['Light the gas burner','Run the separator with gas flowing, then check the port boom again.'],
+ ['Explain the flame','Answer one question about what feeds the flame.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+]:[
+ ['Read the burner','Select the Burner Boom and read its status.'],
+ ['Light the burner','Open the well and open the adjustable choke, then check the boom again.'],
+ ['Explain the flame','Answer one question about what feeds the flame.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+const boomQuiz=BOOM_OFFSHORE?
+ ['What feeds the port burner flame?',['Gas from the separator, through the gas manifold.','Oil pumped from the surge tank.','Steam from the boiler.'],
+  'Correct. The separator gas outlet feeds the port boom through the gas manifold.','The separator gas outlet feeds the port boom through the gas manifold.']
+:['What makes the burner light?',['An open well with the adjustable choke open, so gas flows to the boom.','The surge tank pump.','The reinjection pump.'],
+  'Correct. The burner lights when the well is open and the choke lets gas flow.','The burner lights when the well is open and the choke lets gas flow.'];
+const BOOM_HOME=BOOM_OFFSHORE?'BurnerBoomGas':'BurnerBoom';
+function boomCaseHost(){
+ if(id('ofu-boom-host'))return id('ofu-boom-host');
+ const host=document.createElement('div');host.id='ofu-boom-host';
+ if(BOOM_OFFSHORE){host.className='ofu-floating';document.body.append(host);}
+ else id('dynamic-ui').after(host);
+ return host;
+}
+function drawBoomCase(note){
+ const host=id('ofu-boom-host');if(!host)return;
+ if(!id('ofu-boom-step')){host.replaceChildren(id('ofu-boom-card-template').content.cloneNode(true));id('ofu-boom-exit').onclick=()=>{stopBoomCase();id('ofu-start').focus();};id('ofu-boom-reopen').onclick=showBoomResult;}
+ const p=boomCase.phase,[title,task]=boomPrompts[p];
+ ofuWrite('ofu-boom-step',p===3?'SCENARIO COMPLETE':`BURNER BOOM · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-boom-title',title);ofuWrite('ofu-boom-task',task);ofuWrite('ofu-boom-score',`${boomCase.score} / 100`);ofuWrite('ofu-boom-progress',note);id('ofu-boom-reopen').hidden=p<2;
+}
+function startBoomCase(){
+ if(ofu.saved)ofuExit();if(tankCase.saved)stopTankCase();if(wellCase.saved)stopWellCase();if(chokeCase.saved)stopChokeCase();
+ if(!boomCase.saved)boomCase.saved={choke:sim.choke,isOpen:sim.isOpen,separator:separatorRunning};
+ if(boomResult.open)boomResult.close();
+ Object.assign(boomCase,{phase:0,score:0});
+ setChokeValue(0);sim.isOpen=false;separatorRunning=false;
+ handleSelection(BOOM_OFFSHORE?'Separator':'ChokeManifold');
+ boomCaseHost();drawBoomCase('');
+}
+function stopBoomCase(){
+ if(!boomCase.saved)return;
+ const prev=boomCase.saved;boomCase.saved=null;
+ setChokeValue(prev.choke);sim.isOpen=prev.isOpen;separatorRunning=prev.separator;
+ if(boomResult.open)boomResult.close();id('ofu-boom-host')?.remove();
+ if(selectedMachine===BOOM_HOME)handleSelection(BOOM_HOME);
+}
+function tickBoomCase(){
+ if(!boomCase.saved)return;
+ const atHome=selectedMachine===BOOM_HOME||selectedMachine==='ChokeManifold'||selectedMachine==='Separator';
+ if(!atHome){stopBoomCase();return;}
+ if(boomCase.phase===0){
+  if(selectedMachine===BOOM_HOME){boomCase.phase=1;boomCase.score=25;drawBoomCase(boomLit()?'Status read. The burner is already lit.':'Status read. Now light the burner.');}
+  return;
+ }
+ if(boomCase.phase!==1)return;
+ if(boomLit()&&selectedMachine===BOOM_HOME){boomCase.phase=2;boomCase.score=75;drawBoomCase('The boom reads burning.');showBoomResult();return;}
+ drawBoomCase(boomLit()?'Burning. Select the Burner Boom to confirm.':'');
+}
+function showBoomResult(){
+ id('ofu-boom-question').hidden=boomCase.phase!==2;id('ofu-boom-summary').hidden=boomCase.phase!==3;
+ const [legend,correct,wrong1,wrong2]=[boomQuiz[0],boomQuiz[1][0],boomQuiz[1][1],boomQuiz[1][2]];
+ ofuWrite('ofu-boom-legend',legend);
+ boomResult.querySelector('[data-boom-answer="correct"]').textContent=correct;
+ boomResult.querySelector('[data-boom-answer="wrong1"]').textContent=wrong1;
+ boomResult.querySelector('[data-boom-answer="wrong2"]').textContent=wrong2;
+ ofuWrite('ofu-boom-result-title',boomCase.phase===3?'Burner Boom result':'Burner Boom debrief');
+ if(!boomResult.open)boomResult.showModal();
+}
+function gradeBoomCase(ok){
+ if(boomCase.phase!==2)return;
+ boomCase.phase=3;boomCase.score=ok?100:75;
+ ofuWrite('ofu-boom-grade',`${boomCase.score} / 100`);
+ const rows=id('ofu-boom-breakdown');rows.replaceChildren(...['Read the burner status: 25 / 25','Light the burner: 50 / 50',`Debrief: ${ok?25:0} / 25`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-boom-feedback',ok?boomQuiz[2]:boomQuiz[3]);
+ drawBoomCase('');showBoomResult();
+}
+id('ofu-boom-retry').onclick=startBoomCase;
+id('ofu-boom-close').onclick=()=>{boomResult.close();id('ofu-boom-reopen')?.focus();};
+boomResult.querySelectorAll('[data-boom-answer]').forEach(button=>button.onclick=()=>gradeBoomCase(button.dataset.boomAnswer==='correct'));
 
         window.onload = init;
     </script>

@@ -164,9 +164,57 @@ body.sep-inspecting #dashboard{display:none}
         .ctx-info b { color: #fff; }
         @media (max-width: 600px) { #voyage-bar { top: 64px; } }
     </style>
+<style>
+:root{--new-bg:#0a1e2d;--new-line:#375064;--new-text:#eaf6ff}
+body{background:#9cc4e0;touch-action:auto;display:block}
+canvas{position:absolute;inset:0;touch-action:none}
+[hidden],#cam-overlay [hidden],#voyage-bar[hidden]{display:none!important}
+#mini-header{position:absolute;top:0;inset-inline:0;z-index:1002;padding:max(10px,env(safe-area-inset-top)) 12px 6px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none;color:var(--new-text);font:13px/1.2 system-ui}
+#mini-id,#mini-status{background:#0a1e2ded;padding:8px 10px;border:1px solid #466174;border-radius:10px;box-shadow:0 2px 10px #17304436}
+#mini-header strong,#mini-header small{display:block}#mini-header strong{font-size:12px;letter-spacing:.025em}#mini-header small{margin-top:3px;color:#b1d2dc;font-size:10px}#mini-status{text-align:right;min-width:84px}#mini-status strong{color:#c6fff0}
+#compact-nav{position:fixed;z-index:1010;bottom:max(8px,env(safe-area-inset-bottom));inset-inline:10px;display:flex;justify-content:center;pointer-events:none}
+#compact-nav .nav-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#0a1e2df2;border:1px solid #49697f;border-radius:13px;padding:4px;pointer-events:auto;width:min(100%,416px);box-shadow:0 3px 16px #07172566;box-sizing:border-box}
+#compact-nav button,.mini-sheet button,.panel-close{min-height:44px;background:#152f42;border:1px solid #3f5f73;border-radius:8px;padding:4px 7px;color:#ecfaff;font:700 12px/1.22 system-ui;touch-action:manipulation}
+#compact-nav button[aria-expanded=true]{background:#176153;border-color:#67dbbd}
+#mini-sheet{position:fixed;z-index:1500;inset-inline:10px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 59px);color:var(--new-text);display:none}
+#menu-sheet{position:fixed;z-index:1500;left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),416px);box-sizing:border-box;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 59px);border:1px solid #4f6f83;border-radius:13px;padding:10px;color:var(--new-text);background:var(--new-bg);box-shadow:0 4px 24px #07172588;max-height:60dvh;overflow:auto}
+.mini-sheet header,.section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.mini-sheet header strong,.section-head h4{font:700 14px/1.25 system-ui;margin:0;padding:0;border:0}
+#menu-close,.panel-close{min-width:64px}
+#menu-quick{display:grid;gap:6px}
+#cam-overlay{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#cam-overlay button{font-size:12px}
+#voyage-bar{position:static;transform:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;padding:0;border:0;gap:6px;background:none}
+#voyage-bar button{font-size:12px;min-height:44px}
+#voyage-go{grid-column:span 3;background:#176153!important;border-color:#67c2ab!important}
+#voyage-status,#rigup-state{grid-column:span 3;color:#c8e5ef;font:12px/1.35 system-ui;text-align:left;padding:2px 0;margin:0;min-width:0}
+#voyage-bar .voyage-title{grid-column:span 3;display:none}
+#dashboard{position:fixed;left:auto;right:10px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 62px);z-index:1004;width:min(calc(100% - 20px),440px);max-height:46dvh;height:auto;overflow:auto;overscroll-behavior:contain;display:none;box-sizing:border-box;border:1px solid #4f6f83;border-radius:12px;padding:10px;background:var(--new-bg);box-shadow:0 4px 18px #07172577;color:var(--new-text)}
+#dashboard.equipment-open,#dashboard.operator-open,#dashboard.gauges-open{display:block}
+#dashboard .dash-section{border:none;display:none;overflow:visible;padding:0;color:var(--new-text);font:13px/1.32 system-ui}
+#dashboard.equipment-open .equipment-tray,#dashboard.operator-open .operator-tray,#dashboard.gauges-open .gauges-tray{display:block}
+#dashboard .dash-section h4{text-align:left}#equipment-name{font:700 14px/1.2 system-ui;text-align:left;color:#c7fff0;margin:0 0 4px}
+#dynamic-ui{min-height:0;display:block;height:auto;line-height:1.35;text-align:left}#dynamic-ui .ctx-info{font-size:13px;color:#d1e8f2}
+.gauge-container{padding:6px 16px;justify-content:center;gap:40px}.move-controls{margin:0 auto}.btn-ctrl{min-width:44px;min-height:44px}
+#separator-panel{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 58px);left:10px;right:10px;border:1px solid #589382;border-radius:12px;max-height:43dvh}#separator-panel .section-head{margin:0 auto 5px;max-width:980px}
+#separator-hud{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 66px)}
+#rigup-legend{position:fixed;z-index:1003;left:10px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 65px);width:min(calc(100% - 20px),410px);padding:8px;box-sizing:border-box;background:#0a1e2ded;border:1px solid #466174;border-radius:11px;color:#f1fbff;box-shadow:0 2px 10px #17304466;font:12px/1.2 system-ui}
+#rigup-legend strong{display:block;margin:1px 2px 6px}#rigup-legend div{display:grid;gap:4px}#rigup-legend button{display:flex;align-items:center;gap:8px;min-height:44px;text-align:left;font:600 12px/1.2 system-ui;border-radius:7px;background:#152f42}
+#rigup-legend button::before{content:'';display:inline-block;width:11px;height:11px;flex:none;border-radius:50%;background:#ff873a}#rigup-legend button+button::before{background:#42c7ef}
+#dashboard.equipment-open ~ #rigup-legend{display:none}
+#lineup-close{min-height:44px}.lineup-unit:focus-visible rect{stroke:#c1ffee;stroke-width:2}
+button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disabled{opacity:.58}
+@media (min-width:760px){#mini-header{padding:14px 18px}#compact-nav .nav-inner{width:416px}#separator-panel{left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 24px),980px)}}
+
+</style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+    <header id="mini-header"><div id="mini-id"><strong>OFFSHORE WELL TESTING</strong><small>Training simulation only</small></div><div id="mini-status"><strong id="mini-location" role="status">Well A</strong><small id="mini-docking">Stern berthed</small></div></header>
+    <nav id="compact-nav" aria-label="Simulator views"><div class="nav-inner"><button id="nav-overview" type="button">Vessel view</button><button id="nav-voyage" type="button" aria-expanded="false">Voyage</button><button id="nav-controls" type="button" aria-expanded="false">Controls</button></div></nav>
+    <section id="menu-sheet" class="mini-sheet" aria-label="View controls" hidden>
+       <header><strong>Simulator controls</strong><button id="menu-close" type="button">Close</button></header>
+       <div id="menu-quick" hidden>
 
     <div id="cam-overlay">
         <button id="sim-camera" type="button" aria-pressed="false" style="background: rgba(0, 123, 255, 0.7);">Camera (C)</button>
@@ -174,38 +222,45 @@ body.sep-inspecting #dashboard{display:none}
         <button id="tank-focus" type="button" hidden>Oil Tank</button>
         <button id="separator-focus" type="button" disabled>Separator</button>
         <button id="lineup-open" type="button" style="background: rgba(23, 57, 82, 0.85);">Flow lineup</button>
-        <button id="choke-reset-view" type="button" hidden>Reset Choke View</button>
+        <button id="choke-reset-view" type="button" hidden>Reset choke view</button>
+        <button id="stern-view" type="button">Stern connections</button>
+        <button id="bow-view" type="button">Bow burners</button>
+        <button id="menu-gauges" type="button">Scene gauges</button>
+        <button id="menu-operator" type="button">Walk on deck</button>
     </div>
 
-    <div id="voyage-bar" role="group" aria-label="Voyage controls">
+    
+       </div>
+    <div id="voyage-bar" role="group" aria-label="Voyage controls" hidden>
         <span class="voyage-title">Voyage</span>
         <button type="button" class="voyage-well" data-well="A" aria-pressed="true">Well A</button>
         <button type="button" class="voyage-well" data-well="B" aria-pressed="false">Well B</button>
         <button type="button" class="voyage-well" data-well="C" aria-pressed="false">Well C</button>
         <button type="button" id="voyage-go">Sail</button>
-        <span id="voyage-status" role="status">At Well A.</span>
+        <span id="voyage-status" role="status">Well A</span><p id="rigup-state">Both hoses lead to Well A only.</p>
     </div>
+    </section>
 
     <div id="choke-tags" aria-hidden="true" hidden></div>
     <div id="dashboard">
-        <div class="dash-section">
-            <h4>Operator controls</h4>
+        <div class="dash-section operator-tray">
+            <div class="section-head"><h4>Operator controls</h4><button class="panel-close" type="button" id="close-operator">Close</button></div>
             <div class="move-controls">
                 <div></div> <button class="btn-ctrl" id="btn-f" type="button" aria-label="Move forward">↑</button> <div></div>
                 <button class="btn-ctrl" id="btn-l" type="button" aria-label="Turn left">←</button> <button class="btn-ctrl" id="btn-b" type="button" aria-label="Move backward">↓</button> <button class="btn-ctrl" id="btn-r" type="button" aria-label="Turn right">→</button>
             </div>
         </div>
 
-        <div class="dash-section">
-            <h4>Equipment controls</h4>
+        <div class="dash-section equipment-tray">
+            <div class="section-head"><h4>Equipment controls</h4><button class="panel-close" type="button" id="close-equipment">Close</button></div>
             <p id="equipment-name" aria-live="polite" hidden></p>
             <div id="dynamic-ui">
                 Select equipment in the scene to see its controls.
             </div>
         </div>
 
-        <div class="dash-section">
-            <h4>Scene gauges</h4>
+        <div class="dash-section gauges-tray">
+            <div class="section-head"><h4>Scene gauges</h4><button class="panel-close" type="button" id="close-gauges">Close</button></div>
             <div class="gauge-container">
                 <div>
                     <div class="gauge-circle"><div id="n-oil" class="gauge-needle"></div></div>
@@ -219,10 +274,12 @@ body.sep-inspecting #dashboard{display:none}
         </div>
     </div>
 
+    <aside id="rigup-legend" hidden aria-label="Same-well hose connections"><strong>Stern hookup · same Christmas Tree</strong><div><button id="inspect-wing" type="button">Wing Valve → Choke Manifold inlet</button><button id="inspect-production" type="button">Reinjection Pump → Production Valve</button></div></aside>
     <div id="separator-hud" hidden aria-label="Live Separator readings">
         <span>Pressure index <strong id="sep-hud-p">58.1</strong></span><span class="sep-oil">Oil <strong id="sep-hud-o">23.0%</strong></span><span class="sep-water">Water <strong id="sep-hud-w">15.0%</strong></span>
     </div>
     <section id="separator-panel" hidden aria-labelledby="separator-title">
+        <div class="section-head"><strong>Separator inspection</strong><button type="button" id="sep-close" class="panel-close">Close</button></div>
         <div class="sep-panel-inner">
             <div class="sep-panel-col">
                 <h2 id="separator-title">Separator controls</h2>
@@ -242,7 +299,7 @@ body.sep-inspecting #dashboard{display:none}
     <div id="lineup-overlay" hidden role="dialog" aria-label="Flow lineup diagram">
         <div class="lineup-card">
             <h2>Offshore well testing flow lineup</h2>
-            <p>Original training diagram. Unit order follows the surface well testing layout and the deck arrangement of this simulator. Tap a unit to inspect it on the vessel. High-pressure line in red, gas in cyan, oil in amber, water in blue, steam in gray, chemical in green. Simulation only, not engineering guidance.</p>
+            <p>Original surface-test equipment lineup. The direct stern hose rig-up for Wells A and B is shown separately in the vessel view and does not change the simulated process. Tap a unit to inspect it on the vessel. High-pressure line in red, gas in cyan, oil in amber, water in blue, steam in gray, chemical in green. Simulation only, not engineering guidance.</p>
             <div class="lineup-scroll" id="lineup-diagram"></div>
             <button id="lineup-close" type="button">Back to the vessel</button>
         </div>
@@ -401,9 +458,7 @@ return fitSeparatorInterior;})();
             const cw=renderer.domElement.clientWidth||1, ch=renderer.domElement.clientHeight||1;
             camera.aspect=cw/ch;camera.updateProjectionMatrix();
             const bounds=new THREE.Box3().setFromObject(separatorMesh), center=bounds.getCenter(new THREE.Vector3());
-            const size=bounds.getSize(new THREE.Vector3()), ratio=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-            const distance=Math.max(size.length()/(2*ratio*Math.min(1,camera.aspect)),5)*0.72;
-            controls.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(.98,.14,.20).normalize().multiplyScalar(distance));controls.update();
+            fitDeckInspection(center,[2.9,1.48,1.15],V(.40,.57,1),.16);
         }
         // ---- Choke manifold (interactive OFU Blender model) ----
         let manifoldMesh = null, manifoldBounds = null, manifoldLoad = 'loading', chokeWheels = [], manifoldParts = [], chokeView = null;
@@ -475,7 +530,7 @@ return fitSeparatorInterior;})();
                 latestChokeHint = `Gate Valve ${id}: ${w.open ? 'Open' : 'Closed'}`;
             }
             if (selectedMachine !== 'ChokeManifold') handleSelection('ChokeManifold');
-            else refreshChokePanel();
+            else {showEquipment('ChokeManifold');refreshChokePanel();}
         }
         function showManifoldPart(part) {
             latestChokeHint = CHOKE_TITLES[part];
@@ -524,15 +579,15 @@ return fitSeparatorInterior;})();
             controls.enabled = true;
             controls.enablePan = false;
             controls.minDistance = 2;
-            if (selectedMachine !== 'ChokeManifold') handleSelection('ChokeManifold');
+            handleSelection('ChokeManifold');
             const dashHeight = matchMedia('(max-width: 600px)').matches ? document.getElementById('dashboard').offsetHeight : 0;
             const viewHeight = Math.max(100,innerHeight-dashHeight);
             const viewAspect = innerWidth / viewHeight;
-            const box = manifoldBounds, center = box.getCenter(new THREE.Vector3());
+            const box = new THREE.Box3().setFromObject(manifoldMesh), center = box.getCenter(new THREE.Vector3());
             const size = box.getSize(new THREE.Vector3());
             const ratio = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
             const d = Math.max(Math.hypot(size.x,size.z) / (2*ratio*viewAspect), size.y / (2*ratio)) * (viewHeight < 320 ? 1.27 : 1.08);
-            const offset = new THREE.Vector3(.29,.73,.62).normalize().multiplyScalar(d);
+            const offset = new THREE.Vector3(.29,.73,.62).normalize().multiplyScalar(d).applyQuaternion(qYaw(rig.rotation.y));
             if (viewHeight < 320) center.y += d * .07;
             controls.target.copy(center);
             camera.position.copy(center).add(offset);
@@ -682,9 +737,9 @@ return fitSeparatorInterior;})();
         }
 
         // ---- Wellhead / flowhead (six visible controls, same design as the land simulator) ----
-        const wellNames=["Swap Valve", "Wing Valve", "Production Valve", "Master Valve", "Annulus Valve (left)", "Annulus Valve (right)"];const wellStates=wellNames.map(()=>false);let wellWheels=[];
-        function mountWellhead(){
-            const T=THREE,g=new T.Group(),wheels=wellWheels,states=wellStates;g.name='Wellhead';
+        let onDeckHead=null; const wellNames=["Swap Valve", "Wing Valve", "Production Valve", "Master Valve", "Annulus Valve (left)", "Annulus Valve (right)"];const wellStates=wellNames.map(()=>false);let wellWheels=[];
+        function mountWellhead(parent=rig,at=[3.0,DECK,-3.5],scale=.6,yaw=0,states=wellStates,name='Wellhead'){
+            const T=THREE,g=new T.Group(),wheels=[];g.name=name;
             const mat=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness});
 const blue=mat(0xc0281f,.30,.38),deep=mat(0x8f1c17,.35,.40),cap=mat(0xd2433a,.30,.36),metal=mat(0xb9b7b2,.55,.38),red=mat(0x3a4048,.30,.45),green=mat(0x1b806b,.35,.34),dial=mat(0xd4e5ee,.1,.47),dark=mat(0x202a38,.1,.47);
 function mesh(geo,m,p,parent=g){const o=new T.Mesh(geo,m);if(p)o.position.set(...p);parent.add(o);return o;}
@@ -709,17 +764,18 @@ run([0,2.4,0],[0,6.2,0],.32);
 for(const y of [2.55,3.30,3.75,5.28,5.95])flange([0,y,0],Y,.42,8);
 body([0,2.95,0],.75,.60,.70);hand(3,[0,2.95,.28],Z,.43);
 body([0,4.55,0],.85,.62,.70);run([-2.05,4.55,0],[2.05,4.55,0],.29);
-body([-1.25,4.55,0],.60,.58,.68);flange([-.88,4.55,0],X,.35);flange([-1.62,4.55,0],X,.35);head([-2.05,4.55,0],[-1,0,0],.23);hand(2,[-1.25,4.55,.26],Z,.38);
-body([1.30,4.55,0],.66,.62,.70);flange([.92,4.55,0],X,.35);flange([1.72,4.55,0],X,.35);head([2.05,4.55,0],X,.23);hand(1,[1.30,4.55,.26],Z,.38);
+body([-1.25,4.55,0],.60,.58,.68);flange([-.88,4.55,0],X,.35);flange([-1.62,4.55,0],X,.35);head([-2.05,4.55,0],[-1,0,0],.23);const productionPort=new T.Object3D();productionPort.name='ProductionValvePort';productionPort.position.set(-2.24,4.55,0);g.add(productionPort);hand(2,[-1.25,4.55,.26],Z,.38);
+body([1.30,4.55,0],.66,.62,.70);flange([.92,4.55,0],X,.35);flange([1.72,4.55,0],X,.35);head([2.05,4.55,0],X,.23);const wingPort=new T.Object3D();wingPort.name='WingValvePort';wingPort.position.set(2.24,4.55,0);g.add(wingPort);hand(1,[1.30,4.55,.26],Z,.38);
 body([0,5.62,0],.70,.58,.66);hand(0,[0,5.62,.26],Z,.38);rod([0,5.95,0],[0,6.25,0],.30,blue);flange([0,6.22,0],Y,.38);
 run([-.42,1.15,0],[-1.45,1.15,0],.21);body([-1.10,1.15,0],.48,.43,.51);flange([-.76,1.15,0],X,.28,6);head([-1.45,1.15,0],[-1,0,0],.20);hand(4,[-1.10,1.15,.20],Z,.34);
 run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,1.15,0],X,.28,6);head([1.45,1.15,0],[1,0,0],.20);hand(5,[1.10,1.15,.20],Z,.34);
 
-            g.scale.setScalar(0.6);g.position.set(3.0,DECK,-3.5);rig.add(g);
+            g.scale.setScalar(scale);g.position.set(...at);g.rotation.y=yaw;parent.add(g);
             const greenM=green,redM=red;
             (function spin(){requestAnimationFrame(spin);wheels.forEach((w,i)=>{if(!w)return;w.rotor.rotation.z+=(Number(states[i])*1.65-w.rotor.rotation.z)*.15;w.pieces.forEach(x=>{x.material=states[i]?greenM:redM;});});})();
+        return g;
         }
-        function toggleWell(i){wellStates[i]=!wellStates[i];}
+        function toggleWell(i){const a=treeValveStates[voyage.at]||wellStates;a[i]=!a[i];}
 
         // ---- Transfer pump (surge tank to oil burner) ----
         const pumpState={gear:1,rpm:100,ang:0};let pumpParts=null;
@@ -769,43 +825,15 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             rpm.oninput=()=>{pumpState.rpm=Number(rpm.value);ui.querySelector('#pump-rpm-out').textContent=rpm.value+' RPM';};
         }
         function buildWellPanel(ui){
-            ui.innerHTML='<div class="well-panel">'+wellNames.map((n,i)=>'<button type="button" data-well="'+i+'" aria-pressed="'+wellStates[i]+'"><b dir="ltr">'+n+'</b><span dir="ltr">'+(wellStates[i]?'Open':'Closed')+'</span></button>').join('')+'<p>Visual controls only. Open the well from the choke panel.</p></div>';
+            ui.innerHTML='<div class="well-panel">'+wellNames.map((n,i)=>'<button type="button" data-well="'+i+'" aria-pressed="'+treeValveStates[voyage.at][i]+'"><b dir="ltr">'+n+'</b><span dir="ltr">'+(treeValveStates[voyage.at][i]?'Open':'Closed')+'</span></button>').join('')+'<p>Visual controls only. Open the well from the choke panel.</p></div>';
             ui.querySelectorAll('[data-well]').forEach(btn=>{btn.onclick=()=>{toggleWell(Number(btn.dataset.well));buildWellPanel(ui);};});
         }
         // ---- Vessel, voyage, lineup, and scene assembly ----
         let vessel=null;
         const streams={}; // name -> {mat, meshes[], color, isActive()}
-        const boomTips={gas:new THREE.Vector3(-14,9.1,9.5),oil:new THREE.Vector3(-14,9.1,-9.5)};
+        const boomTips={gas:new THREE.Vector3(65.8,9.25,-9.5),oil:new THREE.Vector3(65.8,9.25,9.5)};
         let gasIntensity=0, oilIntensity=0;
 
-        // Replace only the two equipment placeholders after each new GLB loads.
-        const deckModels={SandFilter:{url:'offshore-sand-filter.glb',p:[10.5,6.06,4.2],old:/^sandf_/},HeatExchanger:{url:'offshore-heat-exchanger.glb',p:[16.5,6.06,-4.2],old:/^hex_/}};
-        const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-        function removeNames(root,test){const out=[];root.traverse(o=>{if(o!==root&&test(o.name))out.push(o);});for(const o of out)o.removeFromParent?o.removeFromParent():o.parent?.remove(o);}
-        function scenePipe(parent,name,points,r,mat){
-            const group=new THREE.Group();group.name=name;parent.add(group);
-            points.forEach((coords,i)=>{const p=V(...coords);if(i>0){const a=V(...points[i-1]), d=p.clone().sub(a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),12),mat);m.name=name+'_seg'+i;m.position.copy(a.addScaledVector(d,.5));m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());group.add(m);}
-            if(i>0&&i<points.length-1){const m=new THREE.Mesh(new THREE.SphereGeometry(r*1.02,12,8),mat);m.name=name+'_j'+i;m.position.copy(p);group.add(m);}});
-            return group;
-        }
-        function insertDeckModel(key,gltf){
-            const d=deckModels[key],m=gltf.scene;m.name=key;m.position.set(...d.p);
-            removeNames(vessel,n=>d.old.test(n)||n===(key==='SandFilter'?'lbl_sandf_plate':'lbl_hex_plate'));
-            vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
-            const oldPipe=vessel.getObjectByName(key==='SandFilter'?'fl_2_seg2':'fl_4_seg2');if(!oldPipe)return;
-            const std=streams.fl?.mat||oldPipe.material,steam=streams.steam?.mat||oldPipe.material;
-            const install=(name,pts,r,mat)=>{const meshGroup=scenePipe(vessel,name,pts,r,mat);meshGroup.traverse(o=>o.layers.enable(2));};
-            if(key==='SandFilter'){
-                removeNames(vessel,n=>/^(fl_2_(seg[23]|j[34])|fl_3_(seg0|j0))$/.test(n));
-                install('fl_2_new_sand_in',[[5,8.05,4.2],[9.28,8.05,4.2]],.17,std);
-                install('fl_3_new_sand_out',[[10.5,7.05,3.31],[10.5,7.05,2.0]],.17,std);
-            }else{
-                removeNames(vessel,n=>/^(fl_4_(seg[23]|j[34])|fl_5_(seg0|j0)|steam_1_(seg[23]|j[34]))$/.test(n));
-                install('fl_4_new_exchanger_in',[[16.5,6.95,-2.4],[16.5,6.95,-3.24]],.17,std);
-                install('fl_5_new_exchanger_out',[[12,7.25,-4.2],[13.05,7.28,-4.2],[13.99,7.28,-4.2]],.13,std);
-                install('steam_new_exchanger_in',[[34,6.75,-4.2],[19.02,6.75,-4.2]],.07,steam);
-            }
-        }
         function stripSimplified(root){
             const drop=/^(fh_|flowhead_|choke_|sep_|surge_|pump_|boom_)/;
             const kill=[];
@@ -852,7 +880,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             // center the model on its base point
             const c=box.getCenter(new THREE.Vector3()).multiplyScalar(scale);
             const minY=box.min.y*scale;
-            m.position.set(-c.x,-minY,-c.z);
+            m.position.set(-c.x,-minY,-box.min.z*scale);
             group.add(m);
             group.position.copy(base);
             // local +z should point from base to tip
@@ -876,7 +904,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             p.material.opacity=0.9;
             p.material.color.setHex(Math.random()>.4?0xff4400:0xffcc00);
             const speed=(2.2+6*intensity);
-            p.userData.v=new THREE.Vector3(-speed*(0.8+Math.random()*.35),speed*(.42+Math.random()*.5),(Math.random()-.5)*speed*.22);
+            p.userData.v=new THREE.Vector3(speed*(0.8+Math.random()*.35),speed*(.42+Math.random()*.5),(Math.random()-.5)*speed*.22);
             p.userData.life=.55+Math.random()*.3;
             p.userData.age=0;
         }
@@ -896,9 +924,171 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             flameLast=now;
         }
 
-        // ---- Voyage between three fictional wells ----
-        const wellTargets={A:new THREE.Vector3(0,0,0),B:new THREE.Vector3(-420,0,-300),C:new THREE.Vector3(300,0,-560)};
-        let voyage={at:'A',sailing:null};
+        const deckModels={SandFilter:{url:'offshore-sand-filter.glb',p:[10.5,6.06,4.2],old:/^sandf_/},HeatExchanger:{url:'offshore-heat-exchanger.glb',p:[16.5,6.06,-4.2],old:/^hex_/}};
+        const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+        function removeNames(root,test){const out=[];root.traverse(o=>{if(o!==root&&test(o.name))out.push(o);});for(const o of out)o.removeFromParent?o.removeFromParent():o.parent?.remove(o);}
+        function scenePipe(parent,name,points,r,mat){
+            const group=new THREE.Group();group.name=name;parent.add(group);
+            points.forEach((coords,i)=>{const p=V(...coords);if(i>0){const a=V(...points[i-1]), d=p.clone().sub(a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),12),mat);m.name=name+'_seg'+i;m.position.copy(a.addScaledVector(d,.5));m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());group.add(m);}
+            if(i>0&&i<points.length-1){const m=new THREE.Mesh(new THREE.SphereGeometry(r*1.02,12,8),mat);m.name=name+'_j'+i;m.position.copy(p);group.add(m);}});
+            return group;
+        }
+        function insertDeckModel(key,gltf){
+            const d=deckModels[key],m=gltf.scene;m.name=key;m.position.set(...d.p);vessel.add(m);removeNames(vessel,n=>d.old.test(n)&&!m.getObjectByName(n));
+            const oldPipe=vessel.getObjectByName(key==='SandFilter'?'fl_2_seg2':'fl_4_seg2');if(!oldPipe)return;
+            const std=streams.fl?.mat||oldPipe.material,steam=streams.steam?.mat||oldPipe.material;
+            const install=(name,pts,r,mat)=>{const meshGroup=scenePipe(vessel,name,pts,r,mat);meshGroup.traverse(o=>o.layers.enable(2));};
+            if(key==='SandFilter'){
+                removeNames(vessel,n=>/^(fl_2_(seg[23]|j[34])|fl_3_(seg0|j0))$/.test(n));
+                install('fl_2_new_sand_in',[[5,8.05,4.2],[9.28,8.05,4.2]],.17,std);
+                install('fl_3_new_sand_out',[[10.5,7.05,3.31],[10.5,7.05,2.0]],.17,std);
+            }else{
+                removeNames(vessel,n=>/^(fl_4_(seg[23]|j[34])|fl_5_(seg0|j0)|steam_1_(seg[23]|j[34]))$/.test(n));
+                install('fl_4_new_exchanger_in',[[16.5,6.95,-2.4],[16.5,6.95,-3.24]],.17,std);
+                install('fl_5_new_exchanger_out',[[12,7.25,-4.2],[13.05,7.28,-4.2],[13.99,7.28,-4.2]],.13,std);
+                install('steam_new_exchanger_in',[[34,6.75,-4.2],[19.02,6.75,-4.2]],.07,steam);
+            }
+        }
+        function fitForedeckLines(){
+            const gas=vessel.getObjectByName('gas_2_seg0').material,oil=vessel.getObjectByName('oil_4_seg0').material;
+            removeNames(vessel,n=>/^gas_2_|^oil_4_/.test(n));
+            // Deck-edge runs and final boom feeds, no aft lines to the old tips.
+            scenePipe(vessel,'gas_bow',[[22.3,6.85,-4.2],[22.3,6.81,-6.2],[35.5,6.7,-6.2],[37.9,6.7,-6.6],[47.4,7.02,-6.18],[50.3,7.66,-5.5],[65.8,9.25,-9.5]],.13,gas);
+            scenePipe(vessel,'oil_bow',[[30.5,6.80,4.2],[30.5,6.80,6.03],[37.9,6.73,6.64],[47.4,7.02,6.18],[50.3,7.66,5.5],[65.8,9.25,9.5]],.13,oil);
+        }
+        const BOOM_FEET={gas:V(50.3,7.66,-5.5),oil:V(50.3,7.66,5.5)};
+        const BERTH={A:{x:0,z:0,yaw:0},B:{x:-185,z:-270,yaw:-Math.PI*.38},C:{x:220,z:-400,yaw:Math.PI*.2}};
+        const voyage={at:'A',sailing:null};
+        const treeGroups={},treeWheels={},treeValveStates={A:wellNames.map(()=>false),B:wellNames.map(()=>false),C:wellStates};
+        let hoseGroups=[],hoseSet=null,overviewMode='ship';
+        const qYaw=y=>new THREE.Quaternion().setFromAxisAngle(V(0,1,0),y);
+        const berthPoint=(berth,v)=>v.clone().applyQuaternion(qYaw(berth.yaw)).add(V(berth.x,0,berth.z));
+        function basicBox(w,h,d,m,x,y,z){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z);return mesh;}
+        function makeStation(key){
+            const berth=BERTH[key], group=new THREE.Group();group.name='Station_'+key;
+            group.position.set(berth.x,0,berth.z);group.rotation.y=berth.yaw;scene.add(group);
+            const yellow=new THREE.MeshStandardMaterial({color:0xd8a440,roughness:.57}),dark=new THREE.MeshStandardMaterial({color:0x253741,roughness:.62}),plate=new THREE.MeshStandardMaterial({color:0x6b7b87,roughness:.56});
+            for(const x of [-19.8,-12])for(const z of [-4.6,4.6]){const pile=new THREE.Mesh(new THREE.CylinderGeometry(.51,.65,6,12),yellow);pile.position.set(x,1,z);group.add(pile);}
+            group.add(basicBox(10.2,.46,10.2,plate,-15.9,3.75,0));group.add(basicBox(10.25,.13,.18,yellow,-15.9,3.99,5.04));group.add(basicBox(10.25,.13,.18,yellow,-15.9,3.99,-5.04));
+            for(const z of [-4.5,4.5])for(const x of [-19.8,-17.2,-14.6,-12])group.add(basicBox(.12,1.10,.13,yellow,x,4.47,z));
+            for(const z of [-4.5,4.5])for(const h of [4.42,4.94])group.add(basicBox(8,.105,.11,yellow,-15.9,h,z));
+            for(const z of [-4.3,4.3])group.add(basicBox(.28,.85,.63,dark,-10.72,3.76,z));
+            const entry=mountWellhead(group,[-13.5,4,0],.84,Math.PI/2,treeValveStates[key],'Well'+key+'Tree');
+            treeGroups[key]=entry;
+            treeWheels[key]=treeValveStates[key];
+            const c=document.createElement('canvas');c.width=512;c.height=112;const ctx=c.getContext('2d');ctx.fillStyle='#132a39';ctx.fillRect(0,0,512,112);ctx.strokeStyle='#51d1c1';ctx.lineWidth=6;ctx.strokeRect(3,3,506,106);ctx.fillStyle='#edfbff';ctx.textAlign='center';ctx.font='bold 51px Arial';ctx.fillText('WELL '+key,256,78);
+            const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));sign.position.set(-14.4,10.22,0);sign.scale.set(5.8,1.28,1);group.add(sign);
+        }
+        function configureHoses(gltf){
+            hoseSet=gltf.scene;const p=hoseSet.getObjectByName('ReinjectionPump');
+            if(p){p.parent.remove(p);rig.add(p);p.traverse(o=>o.userData.inspect='ReinjectionPump');}
+            hoseSet.name='Coflexip_RigUp';hoseSet.traverse(o=>{if(/wing_to_choke/.test(o.name))o.userData.inspect='WingHose';if(/reinjection_to_production/.test(o.name))o.userData.inspect='ReinjectionHose';});
+            for(const [key,c] of Object.entries(BERTH)){if(key==='C')continue;const g=hoseSet.clone(true);g.name='Coflexip_'+key;g.position.set(c.x,0,c.z);g.rotation.y=c.yaw;scene.add(g);hoseGroups.push([key,g]);}
+            syncBerth();
+        }
+        function syncBerth(){
+            const connected=!voyage.sailing&&voyage.at!=='C';
+            for(const [key,g] of hoseGroups)g.visible=connected&&voyage.at===key;
+            if(onDeckHead)onDeckHead.visible=!connected;
+            id('stern-view').disabled=!connected;
+            id('mini-docking').textContent=voyage.sailing?'Under way':connected?'Stern berthed':'Training waypoint';
+            id('rigup-state').textContent=connected?'Both hoses lead to Well '+voyage.at+' only.':'Hoses disconnected.';
+            if(!connected)id('rigup-legend').hidden=true;
+        }
+        function setVoyageStatus(t){id('voyage-status').textContent=t;id('mini-location').textContent=t;}
+        function sailTo(name){
+            if(voyage.sailing||name===voyage.at)return;
+            if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();if(isWorkerView)toggleCamera();
+            const a=BERTH[voyage.at],b=BERTH[name];
+            const from=V(a.x,0,a.z),to=V(b.x,0,b.z);
+            const out=berthPoint(a,V(32,0,0)),approach=berthPoint(b,V(34,0,0));
+            const delta=approach.clone().sub(out),heading=Math.atan2(-delta.z,delta.x);
+            voyage.sailing={name,from,to,out,approach,a,b,t0:performance.now(),dur:6300,heading};
+            overviewMode='ship'; id('menu-sheet').hidden=true; closeEquipment(); id('rigup-legend').hidden=true;setVoyageStatus('Sailing to Well '+name);id('voyage-go').disabled=true;syncBerth();
+        }
+        const smooth=(x)=>x*x*(3-2*x),mixAngle=(a,b,x)=>a+(((b-a+Math.PI*3)%(Math.PI*2))-Math.PI)*x;
+        function tickVoyage(now){
+            const s=voyage.sailing;
+            if(!s){const w=voyage.at==='C';rig.position.y=w?Math.sin(now*.0008)*.16:0;rig.rotation.z=w?Math.sin(now*.0005)*.007:0;rig.rotation.x=w?Math.sin(now*.00062+1)*.006:0;return;}
+            const k=Math.min(1,(now-s.t0)/s.dur);
+            if(k<.15){const i=smooth(k/.15);rig.position.lerpVectors(s.from,s.out,i);rig.rotation.y=s.a.yaw;}
+            else if(k<.70){const i=smooth((k-.15)/.55);rig.position.lerpVectors(s.out,s.approach,i);rig.rotation.y=mixAngle(s.a.yaw,s.heading,Math.min(1,i*4));}
+            else if(k<.79){rig.position.copy(s.approach);rig.rotation.y=mixAngle(s.heading,s.b.yaw,smooth((k-.70)/.09));}
+            else{rig.position.lerpVectors(s.approach,s.to,smooth((k-.79)/.21));rig.rotation.y=s.b.yaw;setVoyageStatus(s.name==='C'?'Approaching Well C':'Backing into Well '+s.name);}
+            rig.position.y=Math.sin(now*.0008)*.16*Math.sin(Math.PI*k);rig.rotation.x=0;rig.rotation.z=0;rig.updateMatrixWorld(true);
+            frameOverview(false);
+            if(k>=1){voyage.at=s.name;voyage.sailing=null;rig.position.copy(s.to);rig.rotation.set(0,s.b.yaw,0);rig.updateMatrixWorld(true);id('voyage-go').disabled=false;
+                setVoyageStatus('Well '+s.name);syncBerth();frameOverview();}
+        }
+        function overviewPose(stern,isPortrait){
+            // View from aft quarters so the long vessel remains visible on a phone.
+            if(stern)return {center:V(-3.2,6,.4),dir:isPortrait?V(-.33,.94,.70):V(-.40,.91,.85),sx:16,sz:7.6};
+            if(overviewMode==='bow')return {center:V(55.5,8,0),dir:isPortrait?V(.60,.74,.26):V(.71,.62,.52),sx:10.5,sz:10.3};
+            return {center:V(voyage.at==='C'?27:20,6,0),dir:isPortrait?V(-.80,.66,.34):V(-.50,.89,.79),sx:voyage.at==='C'?34:43,sz:8.2};
+        }
+        function frameOverview(paint=true){
+            const stern=overviewMode==='stern',narrow=camera.aspect<.95, p=overviewPose(stern,narrow), q=qYaw(rig.rotation.y);
+            const center=rig.localToWorld(p.center),forward=p.dir.clone().normalize();
+            const right=V(0,1,0).cross(forward).normalize(),up=forward.clone().cross(right).normalize();
+            let dist=0;const tan=Math.tan(camera.fov*Math.PI/360),ax=Math.min(1.6,camera.aspect);
+            for(const x of [-p.sx,p.sx])for(const y of [-4,5])for(const z of [-p.sz,p.sz]){const v=V(x,y,z);dist=Math.max(dist,v.dot(forward)+Math.max(Math.abs(v.dot(right))/(tan*ax*.92),Math.abs(v.dot(up))/(tan*.88)));}
+            const offset=forward.multiplyScalar(dist).applyQuaternion(q);
+            camera.position.copy(center).add(offset);controls.target.copy(center);controls.update();
+            if(paint)id('rigup-legend').hidden=!stern||!!voyage.sailing||voyage.at==='C';
+        }
+        function fitDeckInspection(center,dims,dir,bias=.12){
+            dir.normalize();const q=qYaw(rig.rotation.y),right=V(0,1,0).cross(dir).normalize(),up=dir.clone().cross(right).normalize();
+            const tan=Math.tan(camera.fov*Math.PI/360);let distance=0;
+            for(const x of [-dims[0],dims[0]])for(const y of [-dims[1],dims[1]])for(const z of [-dims[2],dims[2]]){
+                const p=V(x,y,z);distance=Math.max(distance,p.dot(dir)+Math.max(Math.abs(p.dot(right))/(tan*camera.aspect*.88),Math.abs(p.dot(up))/(tan*.60)));
+            }
+            const focus=center.clone().add(up.applyQuaternion(q).multiplyScalar(-distance*tan*bias));
+            controls.target.copy(focus);camera.position.copy(focus).add(dir.applyQuaternion(q).multiplyScalar(distance));controls.update();
+        }
+        function frameDeckSkid(key,center){
+            const sand=key==='SandFilter',dir=(sand?V(-.52,.78,1):V(-.38,.88,-1)).normalize(),q=qYaw(rig.rotation.y),right=V(0,1,0).cross(dir).normalize(),up=dir.clone().cross(right).normalize();
+            const dims=sand?[1.30,1.62,1.16]:[2.64,1.33,1.18],tan=Math.tan(camera.fov*Math.PI/360);let distance=0;
+            for(const x of [-dims[0],dims[0]])for(const y of [-dims[1],dims[1]])for(const z of [-dims[2],dims[2]]){const p=V(x,y,z);distance=Math.max(distance,p.dot(dir)+Math.max(Math.abs(p.dot(right))/(tan*camera.aspect*.87),Math.abs(p.dot(up))/(tan*.53)));}
+            const focus=center.clone().add(up.applyQuaternion(q).multiplyScalar(-distance*tan*.20));
+            controls.target.copy(focus);camera.position.copy(focus).add(dir.applyQuaternion(q).multiplyScalar(distance));controls.update();
+        }
+        function showOverview(kind='ship'){
+            if(voyage.sailing&&kind==='stern')return;
+            if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();if(isWorkerView)toggleCamera();
+            closeEquipment();displaySheet('');overviewMode=kind;frameOverview();
+        }
+        function setupVoyage(){
+            makeStation('A');makeStation('B');makeWellMarker('C',V(BERTH.C.x,0,BERTH.C.z));
+            document.querySelectorAll('.voyage-well').forEach(b=>b.addEventListener('click',()=>{if(voyage.sailing)return;document.querySelectorAll('.voyage-well').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+            id('voyage-go').addEventListener('click',()=>{const sel=document.querySelector('.voyage-well[aria-pressed="true"]');if(sel&&sel.dataset.well!==voyage.at)sailTo(sel.dataset.well);else setVoyageStatus('Well '+voyage.at);});
+            syncBerth();frameOverview();
+        }
+        function displaySheet(section){
+            const sheet=id('menu-sheet');sheet.hidden=!section;id('menu-quick').hidden=section!=='controls';id('voyage-bar').hidden=section!=='voyage';
+            for(const [id0,key] of [['nav-controls','controls'],['nav-voyage','voyage']])id(id0).setAttribute('aria-expanded',String(section===key));
+        }
+        function showEquipment(key){
+            if(key==='Separator'){closeEquipment();return;}
+            displaySheet('');id('dashboard').classList.add('equipment-open');id('dashboard').classList.remove('operator-open','gauges-open');
+            if(key==='SandFilter'||key==='HeatExchanger'||key==='ReinjectionPump'||key==='WingHose'||key==='ReinjectionHose')id('rigup-legend').hidden=true;
+        }
+        function closeEquipment(){ id('dashboard').classList.remove('equipment-open','operator-open','gauges-open'); }
+        function setupCompactUI(){
+            id('nav-voyage').onclick=()=>displaySheet(id('voyage-bar').hidden?'voyage':'');
+            id('nav-controls').onclick=()=>displaySheet(id('menu-quick').hidden?'controls':'');
+            id('nav-overview').onclick=()=>showOverview();
+            id('menu-close').onclick=()=>displaySheet('');
+            id('stern-view').onclick=()=>showOverview('stern');
+            id('bow-view').onclick=()=>showOverview('bow');
+            id('close-equipment').onclick=()=>{if(chokeView)restoreManifoldView();if(tankView)closeTankView();closeEquipment();};
+            id('menu-gauges').onclick=()=>{displaySheet('');id('dashboard').classList.remove('equipment-open','operator-open');id('dashboard').classList.toggle('gauges-open');};
+            id('close-gauges').onclick=()=>id('dashboard').classList.remove('gauges-open');
+            id('menu-operator').onclick=()=>{displaySheet('');if(!isWorkerView)toggleCamera();id('dashboard').classList.remove('equipment-open');id('dashboard').classList.toggle('operator-open',isWorkerView);};
+            id('close-operator').onclick=()=>showOverview();
+            id('sep-close').onclick=()=>restoreSeparatorView();
+            for(const q of ['choke-focus','tank-focus','separator-focus','lineup-open','sim-camera'])id(q).addEventListener('click',()=>displaySheet(''));
+            for(const [id0,key] of [['inspect-wing','WingHose'],['inspect-production','ReinjectionHose']])id(id0).onclick=()=>handleSelection(key);
+        }
         function makeWellMarker(name,pos){
             const g=new THREE.Group();
             pos=pos.clone().add(new THREE.Vector3(-34,0,40)); // standoff: marker floats off the port bow, not under the vessel
@@ -915,56 +1105,11 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             g.userData.well=name;
             scene.add(g);
         }
-        function setVoyageStatus(t){id('voyage-status').textContent=t;}
-        function sailTo(name){
-            if(voyage.sailing||name===voyage.at)return;
-            const from=rig.position.clone(),to=wellTargets[name].clone();
-            const d=from.distanceTo(to);
-            const heading=Math.atan2(to.z-from.z,-(to.x-from.x));
-            voyage.sailing={name,from,to,t0:performance.now(),dur:Math.min(9000,Math.max(4000,d*18)),heading};
-            setVoyageStatus('Sailing to Well '+name+'…');
-            id('voyage-go').disabled=true;
-        }
-        function tickVoyage(now){
-            const s=voyage.sailing;
-            // gentle sea motion
-            rig.position.y=Math.sin(now*.0008)*.22;
-            rig.rotation.z=Math.sin(now*.0005)*.012;
-            rig.rotation.x=Math.sin(now*.00062+1)*.009;
-            if(!s)return;
-            const k=Math.min(1,(now-s.t0)/s.dur);
-            const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-            rig.position.lerpVectors(s.from,s.to,e);
-            rig.position.y+=Math.sin(now*.0008)*.22;
-            let cur=rig.rotation.y,delta=((s.heading-cur+Math.PI*3)%(Math.PI*2))-Math.PI;
-            rig.rotation.y=cur+delta*Math.min(1,k*1.6);
-            if(k>=1){
-                voyage.at=s.name;voyage.sailing=null;
-                setVoyageStatus('At Well '+s.name+'.');
-                id('voyage-go').disabled=false;
-                document.querySelectorAll('.voyage-well').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.well===s.name)));
-                if(!separatorView&&!chokeView&&!tankView&&!isWorkerView){
-                    const c=rig.localToWorld(new THREE.Vector3(22,7.5,0));
-                    const yaw=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rig.rotation.y);
-                    camera.position.copy(c).add(new THREE.Vector3(-30,26,50).applyQuaternion(yaw));
-                    controls.target.copy(c);controls.update();
-                }
-            }
-        }
-        function setupVoyage(){
-            for(const n of Object.keys(wellTargets))makeWellMarker(n,wellTargets[n]);
-            document.querySelectorAll('.voyage-well').forEach(b=>b.addEventListener('click',()=>{
-                if(voyage.sailing)return;
-                document.querySelectorAll('.voyage-well').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-            }));
-            id('voyage-go').addEventListener('click',()=>{
-                const sel=document.querySelector('.voyage-well[aria-pressed="true"]');
-                if(sel&&sel.dataset.well!==voyage.at)sailTo(sel.dataset.well);
-                else setVoyageStatus('Already at Well '+voyage.at+'. Pick another well.');
-            });
-        }
         // ---- Context units (from the Blender vessel build, following the reference layouts) ----
         const CONTEXT_UNITS={
+            ReinjectionPump:{name:'Reinjection Pump',desc:'Separate stern-deck pump. The cyan-coded Coflexip hose ends at the selected Christmas Tree’s Production Valve. The existing oil-burner Transfer Pump is separate.'},
+            WingHose:{name:'Coflexip 01 · Wing to Choke',desc:'Well Wing Valve to Choke Manifold inlet. Orange fittings identify this hose. It is disconnected during the voyage.'},
+            ReinjectionHose:{name:'Coflexip 02 · Reinjection to Production',desc:'Reinjection Pump outlet to the Production Valve on the same Christmas Tree. Cyan fittings identify this hose. It is disconnected during the voyage.'},
             SSV:{pos:[4.1,7.6,0],name:'Surface Safety Valve',desc:'Fail-safe valve that shuts the well in an emergency. The ESD panel next to it trips it.'},
             SandFilter:{pos:[10.5,7.6,4.2],name:'Sand Filter',desc:'Removes sand and solids from the well stream before the choke.'},
             HeatExchanger:{pos:[16.5,7.5,-4.2],name:'Heat Exchanger',desc:'Steam from the boiler warms the well stream to prevent hydrates and wax.'},
@@ -973,18 +1118,22 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             OilManifold:{pos:[27.5,7.3,-4.2],name:'Oil Manifold',desc:'Routes separator oil to the surge tank.'},
             ChemTank:{pos:[14.9,6.9,1.0],name:'Chemical Injection',desc:'Pumps chemicals (demulsifier, corrosion inhibitor) into the flowline at the choke.'},
             Boiler:{pos:[36.3,7.6,-4.0],name:'Steam Boiler',desc:'Supplies steam to the heat exchanger.'},
-            AirCompressors:{pos:[36.3,7.2,4.2],name:'Air Compressors',desc:'Supply instrument air for valves and controls.'},
+            AirCompressors:{pos:[36.3,7.2,4.2],name:'Air Compressor',desc:'Skid-mounted compressor package with a lifting frame, acoustic enclosure, cooling louvers and a service control panel. Instrument air is shown for context only.'},
             DataCabin:{pos:[36.5,7.5,1.0],name:'Data Acquisition Cabin',desc:'The lab cabin where test data is recorded and monitored.'}
         };
         function buildContextPanel(ui,key){
             const u=CONTEXT_UNITS[key];
+            if(key==='AirCompressors'){ui.textContent='Lifting frame, acoustic enclosure, cooling louvers and service controls. Visual only.';return;}
+            if(['SandFilter','HeatExchanger','ReinjectionPump','WingHose','ReinjectionHose'].includes(key)){ui.innerHTML=`<div class="ctx-info">${u.desc}<br><br>Visual training rig-up only. No change to flow calculations.</div>`;return;}
             ui.innerHTML=`<div class="ctx-info"><b>${u.name}</b><br>${u.desc}<br><br>Context unit from the reference layout — visual only in this simulator.</div>`;
         }
         const EQUIP_NAMES={Wellhead:'Wellhead / Flowhead',ChokeManifold:'Choke Manifold',Separator:'Separator',SurgeTank:'Oil Surge Tank',BurnerBoomGas:'Gas Burner Boom (port)',BurnerBoomOil:'Oil Burner Boom (starboard)',Pump:'Transfer Pump'};
         function handleSelection(name) {
             selectedMachine = name;
+            showEquipment(name);
             const equipment = document.getElementById('equipment-name');
             equipment.textContent = EQUIP_NAMES[name] || (CONTEXT_UNITS[name]&&CONTEXT_UNITS[name].name) || name;
+            if(name==='Wellhead'&&voyage.at!=='C')equipment.textContent='Well '+voyage.at+' · Christmas Tree';
             equipment.hidden = false;
             const ui = document.getElementById('dynamic-ui');
             if (name === "ChokeManifold") buildChokePanel(ui);
@@ -1005,7 +1154,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             ['Separator','Test Separator',136,356,'hp'],
             ['GasManifold','Gas Manifold',20,412,'gas'],['BurnerBoomGas','Gas Burner · port bow',20,468,'gas'],
             ['OilManifold','Oil Manifold',252,412,'oil'],['SurgeTank','Surge Tank',252,468,'oil'],['Pump','Transfer Pump',252,524,'oil'],['BurnerBoomOil','Oil Burner · stbd bow',252,580,'oil'],
-            ['ChemTank','Chemical Pump',272,188,'chem'],['Boiler','Steam Boiler',272,244,'steam'],['DataCabin','Data Cabin',272,356,'aux']
+            ['ChemTank','Chemical Pump',272,188,'chem'],['Boiler','Steam Boiler',272,244,'steam'],['AirCompressors','Air Compressor',272,300,'aux'],['DataCabin','Data Cabin',272,356,'aux']
         ];
         const STREAM_COLORS={hp:'#e2543a',gas:'#36c5f0',oil:'#e8a13a',chem:'#4dd07a',steam:'#bfcbd4',water:'#3f9fe0',aux:'#6b8291'};
         function buildLineup(){
@@ -1047,6 +1196,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             });
         }
         function focusLineupUnit(key){
+            if(key==='Wellhead'&&voyage.at!=='C'){showOverview('stern');handleSelection('Wellhead');return;}
             if(key==='Separator'){handleSelection('Separator');return;}
             if(key==='ChokeManifold'){focusManifold();return;}
             if(key==='SurgeTank'){focusTank();return;}
@@ -1054,14 +1204,16 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const local=LINEUP_FOCUS[key];
             if(!local)return;
             const world=rig.localToWorld(new THREE.Vector3(...local));
+            if(key==='SandFilter'||key==='HeatExchanger'){frameDeckSkid(key,world);return;}
+            if(key==='AirCompressors'){fitDeckInspection(world,[1.86,1.12,1.07],V(.42,.63,1),.22);return;}
             controls.target.copy(world);
-            camera.position.copy(world).add(new THREE.Vector3(6,4.5,9));
+            camera.position.copy(world).add(V(6,4.5,9).applyQuaternion(qYaw(rig.rotation.y))); 
             controls.update();
         }
         const LINEUP_FOCUS={
             Wellhead:[3.0,8,-3.5],SSV:[4.1,7.4,0],SandFilter:[10.5,7.5,4.2],HeatExchanger:[16.5,7.4,-4.2],MPFM:[17.5,7.5,4.2],
-            GasManifold:[23.5,7.2,-4.2],OilManifold:[27.5,7.2,-4.2],ChemTank:[14.9,6.9,1.0],Boiler:[36.3,7.5,-4.0],DataCabin:[36.5,7.4,1.0],
-            Pump:[31,6.9,4.2],BurnerBoomGas:[-8,8.6,8.6],BurnerBoomOil:[-8,8.6,-8.6]
+            AirCompressors:[36.3,7.19,4.2],GasManifold:[23.5,7.2,-4.2],OilManifold:[27.5,7.2,-4.2],ChemTank:[14.9,6.9,1.0],Boiler:[36.3,7.5,-4.0],DataCabin:[36.5,7.4,1.0],
+            Pump:[31,6.9,4.2],BurnerBoomGas:[59.5,8.6,-7.8],BurnerBoomOil:[59.5,8.6,7.8]
         };
         // ---- Scene setup, picking, main loop ----
         function init() {
@@ -1081,7 +1233,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const mobileDashboard = window.matchMedia('(max-width: 600px)');
             const fitView = () => {
                 const w = window.innerWidth;
-                const reserved=separatorView?sepPanel.offsetHeight:(mobileDashboard.matches?dash.offsetHeight:0);
+                const reserved=separatorView?sepPanel.offsetHeight+58:0;
                 const h=Math.max(100,window.innerHeight-reserved);
                 if(separatorView)sepHud.style.bottom=(reserved+8)+'px';
                 if (renderer.domElement.clientWidth !== w || renderer.domElement.clientHeight !== h) {
@@ -1089,10 +1241,11 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     camera.aspect = w / h;
                     camera.updateProjectionMatrix();
                     if(separatorView)frameSeparator();
+                    id('separator-hud').style.bottom=(reserved+11)+'px';
                 }
             };
             const layoutObserver=new ResizeObserver(fitView);layoutObserver.observe(dash);layoutObserver.observe(sepPanel);
-            window.addEventListener('resize', fitView);
+            window.addEventListener('resize',()=>{fitView();if(rig&&!separatorView&&!chokeView&&!tankView&&!isWorkerView&&!id('dashboard').classList.contains('equipment-open'))frameOverview();});
             fitView();
 
             controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -1128,11 +1281,18 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             loadAsset('well_testing_vessel.glb', (g) => {
                 vessel = g.scene;
                 stripSimplified(vessel);
+                removeNames(vessel,n=>/^lbl_/.test(n));
                 setupStreams(vessel);
+                fitForedeckLines();
                 rig.add(vessel);
-                for(const [key,asset] of Object.entries(deckModels))loadAsset(asset.url,gltf=>insertDeckModel(key,gltf));
+                for(const [key,m] of Object.entries(deckModels))loadAsset(m.url,gltf=>insertDeckModel(key,gltf));
+                loadAsset('offshore-air-compressor.glb',gltf=>{
+                    const pack=gltf.scene;pack.name='AirCompressors';pack.position.set(36.3,DECK,4.2);
+                    removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
+                });
                 vessel.traverse(o=>{if(o.isMesh)o.layers.enable(0);});
             });
+            loadAsset('offshore-coflexip-rigup.glb',configureHoses);
             loadAsset('../simulator/worker.glb', (g) => {
                 worker = g.scene;
                 const b = new THREE.Box3().setFromObject(worker), h = Math.max(.001, b.max.y-b.min.y);
@@ -1146,8 +1306,10 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             });
             loadAsset('../simulator/separator.glb', (g) => {
                 const m = g.scene;
-                m.scale.setScalar(0.9);
-                m.position.set(24.26, DECK + 0.85, 0.13);
+                // Match a compact offshore separator skid, scaling the working interior and shell together.
+                const separatorScale=2.85, bareBounds=new THREE.Box3().setFromObject(m);
+                m.scale.setScalar(separatorScale);
+                m.position.set(24.26, DECK-bareBounds.min.y*separatorScale, 0.13);
                 m.name = 'Separator';
                 rig.add(m);
                 separatorMesh=m;separatorInterior=fitSeparatorInterior(m);
@@ -1159,11 +1321,11 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 }else{sepText('separator-focus','Separator unavailable');}
             });
             loadAsset('../simulator/burnerboom.glb', (g) => {
-                mountBoom(g,'BurnerBoomGas',new THREE.Vector3(0.8,7.05,8.1),new THREE.Vector3(-13.6,9.0,9.4));
-                mountBoom(g,'BurnerBoomOil',new THREE.Vector3(0.8,7.05,-8.1),new THREE.Vector3(-13.6,9.0,-9.4));
+                mountBoom(g,'BurnerBoomGas',BOOM_FEET.gas,boomTips.gas);
+                mountBoom(g,'BurnerBoomOil',BOOM_FEET.oil,boomTips.oil);
             });
 
-            mountWellhead();
+            onDeckHead=mountWellhead();
             mountOilTank();
             mountPumpUnit();
             makeFlame(fireParticlesGas);
@@ -1171,6 +1333,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             setupVoyage();
             buildLineup();
             setupControls();
+            setupCompactUI();
             setupSeparatorControls();
             id('lineup-open').addEventListener('click',()=>{id('lineup-overlay').hidden=false;});
             id('lineup-close').addEventListener('click',()=>{id('lineup-overlay').hidden=true;});
@@ -1212,10 +1375,21 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 const mouse = new THREE.Vector2(px * 2 - 1, 1 - py * 2);
                 ray.layers.mask=camera.layers.mask;
                 ray.setFromCamera(mouse, camera);
-                const hits = ray.intersectObjects(scene.children, true);
+                const hits = ray.intersectObjects(scene.children, true).filter(hit=>{let o=hit.object;while(o){if(!o.visible)return false;o=o.parent;}return true;});
                 if(hits.length > 0) {
                     const hitMesh = hits[0].object;
                     if(hitMesh.name==='Sea')return;
+                    let a=hitMesh;
+                    while(a&&a!==scene){
+                        if(!a.visible)return;
+                        if(a.userData.inspect){handleSelection(a.userData.inspect);return;}
+                        if(/^Well[AB]Tree$/.test(a.name)){
+                            const k=a.name[4]; if(k!==voyage.at||voyage.sailing)return;
+                            if(Number.isInteger(hitMesh.userData.valve))toggleWell(hitMesh.userData.valve);
+                            handleSelection('Wellhead');return;
+                        }
+                        a=a.parent;
+                    }
                     let obj = hitMesh;
                     const ROOTS=["Wellhead", "Separator", "ChokeManifold", "SurgeTank", "BurnerBoomGas", "BurnerBoomOil", "Pump"];
                     while(obj.parent && obj.parent!==scene && !ROOTS.includes(obj.name)) obj = obj.parent;
@@ -1246,7 +1420,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             isWorkerView = !isWorkerView;
             controls.enabled = !isWorkerView;
             document.getElementById('sim-camera').setAttribute('aria-pressed', String(isWorkerView));
-            if (!isWorkerView) { camera.position.set(-30,26,50); controls.target.set(22,7.5,0); }
+            if (!isWorkerView) { frameOverview(); }
         }
 
         function animate() {
@@ -1261,8 +1435,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 worker.position.z=Math.min(7.1,Math.max(-7.1,worker.position.z));
                 if (isWorkerView) {
                     const offset = new THREE.Vector3(0, 2.6, -5).applyQuaternion(worker.quaternion);
-                    camera.position.copy(worker.position).add(offset);
-                    camera.lookAt(worker.position.clone().add(new THREE.Vector3(0, 1.9, 4).applyQuaternion(worker.quaternion)));
+                    camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));
+                    camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0, 1.9, 4).applyQuaternion(worker.quaternion))));
                 }
             }
 

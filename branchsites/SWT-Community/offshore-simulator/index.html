@@ -241,12 +241,35 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 .ofu-tank-active #dashboard{max-height:65dvh;overflow:auto}.ofu-tank-active #dynamic-ui{display:block;height:auto;min-height:0}
 #ofu-tank-grade{color:#8ae1ca;font-weight:700;font-size:24px}
 </style>
+<style>
+#ofu-well-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-well-result::backdrop{background:#101a20ba}#ofu-well-result h2{margin:0 0 8px;font-size:21px}#ofu-well-result p{margin:6px 0 11px}
+#ofu-well-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-well-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-well-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-well-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-well-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-well-card p{margin:3px 0 5px}.ofu-well-card h2{margin:0;font-size:16px}.ofu-well-card [role=status]:empty{display:none}.ofu-well-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-well-card [hidden],#ofu-well-result [hidden]{display:none}
+#ofu-well-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+</style>
 </head>
 <body>
+<dialog id="ofu-well-result" aria-labelledby="ofu-well-result-title">
+  <h2 id="ofu-well-result-title">Wellhead debrief</h2>
+  <fieldset id="ofu-well-question"><legend>Why open the Master Valve before the Wing Valve?</legend>
+    <button type="button" data-well-answer="barrier">The master valve is opened first; the wing valve is the final barrier before flow leaves the tree.</button>
+    <button type="button" data-well-answer="pressure">The wing valve lowers the wellhead pressure.</button>
+    <button type="button" data-well-answer="gauge">The master valve resets the level gauge.</button>
+  </fieldset>
+  <div id="ofu-well-summary" hidden><p id="ofu-well-grade"></p><ul id="ofu-well-breakdown"></ul><p id="ofu-well-feedback"></p><button id="ofu-well-retry" type="button">Try again</button></div>
+  <button id="ofu-well-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-well-card-template">
+  <section class="ofu-well-card" aria-label="Wellhead scenario"><div class="ofu-tank-tray"><span id="ofu-well-step"></span><strong id="ofu-well-score" aria-label="Score"></strong></div><h2 id="ofu-well-title"></h2><p id="ofu-well-task"></p><p id="ofu-well-progress" role="status"></p><button id="ofu-well-reopen" type="button" hidden>Open debrief</button><button id="ofu-well-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-case-picker" aria-labelledby="ofu-case-picker-title">
   <h2 id="ofu-case-picker-title">Choose a scenario</h2><p>Practice with the simulator's controls. Training values only.</p>
   <button id="ofu-case-separator" type="button">Test Separator · Recover from an inlet surge</button>
   <button id="ofu-case-tank" type="button">Oil Surge Tank · Lower the level and stop</button>
+  <button id="ofu-case-well" type="button">Wellhead · Open the well path</button>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -1596,6 +1619,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
 
             updateOilTank(now);
             tickTankCase();
+            tickWellCase();
             tickManifold(now);
             tickPump(now);
             tickVoyage(now);
@@ -1764,15 +1788,85 @@ function gradeTankCase(ok){
 function openScenarioPicker(){
  if(ofu.saved){ofuPanel.scrollIntoView({block:'nearest'});return;}
  if(tankCase.saved){id('ofu-tank-step')?.scrollIntoView({block:'nearest'});return;}
+ if(wellCase.saved){id('ofu-well-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
 id('ofu-case-separator').onclick=()=>{casePicker.close();ofuBegin();};
 id('ofu-case-tank').onclick=()=>{casePicker.close();startTankCase();};
+id('ofu-case-well').onclick=()=>{casePicker.close();startWellCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
 tankResult.querySelectorAll('[data-tank-answer]').forEach(button=>button.onclick=()=>gradeTankCase(button.dataset.tankAnswer==='outflow'));
+
+        // Scored wellhead exercise. The simulator's own valve toggles supply all state.
+const wellCase={saved:null,phase:0,score:0};
+const wellResult=id('ofu-well-result');
+const wellPrompts=[
+ ['Open the Master Valve','Use the well controls to open the Master Valve. Keep every other valve closed.'],
+ ['Open the Wing Valve','Now open the Wing Valve. Keep the Swab Valve and both Annulus Valves closed.'],
+ ['Explain the order','Answer one question about the opening order.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+function wellActiveStates(){return (typeof treeValveStates!=='undefined'&&treeValveStates[voyage.at])||wellStates;}
+function wellCaseHost(){
+ if(id('ofu-well-host'))return id('ofu-well-host');
+ const ui=id('dynamic-ui');const host=document.createElement('div');host.id='ofu-well-host';ui.after(host);return host;
+}
+function drawWellCase(note){
+ const host=id('ofu-well-host');if(!host)return;
+ if(!id('ofu-well-step')){host.replaceChildren(id('ofu-well-card-template').content.cloneNode(true));id('ofu-well-exit').onclick=()=>{stopWellCase();id('ofu-start').focus();};id('ofu-well-reopen').onclick=showWellResult;}
+ const p=wellCase.phase,[title,task]=wellPrompts[p];
+ ofuWrite('ofu-well-step',p===3?'SCENARIO COMPLETE':`WELLHEAD · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-well-title',title);ofuWrite('ofu-well-task',task);ofuWrite('ofu-well-score',`${wellCase.score} / 100`);ofuWrite('ofu-well-progress',note);id('ofu-well-reopen').hidden=p<2;
+}
+function startWellCase(){
+ if(ofu.saved)ofuExit();if(tankCase.saved)stopTankCase();
+ if(!wellCase.saved)wellCase.saved=wellActiveStates().slice();
+ if(wellResult.open)wellResult.close();
+ Object.assign(wellCase,{phase:0,score:0});
+ wellActiveStates().fill(false);
+ handleSelection('Wellhead');
+ wellCaseHost();drawWellCase('');
+}
+function stopWellCase(){
+ if(!wellCase.saved)return;
+ const prev=wellCase.saved;wellCase.saved=null;
+ const st=wellActiveStates();for(let i=0;i<st.length;i++)st[i]=prev[i];
+ if(wellResult.open)wellResult.close();id('ofu-well-host')?.remove();
+ if(selectedMachine==='Wellhead')handleSelection('Wellhead');
+}
+function tickWellCase(){
+ if(!wellCase.saved)return;
+ if(!id('ofu-well-host')&&selectedMachine!=='Wellhead'){stopWellCase();return;}
+ const st=wellActiveStates(),master=st[3],wing=st[1],guardsClosed=!st[0]&&!st[4]&&!st[5];
+ if(wellCase.phase===0){
+  if(!guardsClosed){drawWellCase('Keep the Swab and Annulus valves closed.');return;}
+  if(master){wellCase.phase=1;wellCase.score=25;drawWellCase('Master Valve open.');return;}
+  return;
+ }
+ if(wellCase.phase!==1)return;
+ if(!master){drawWellCase('The Master Valve must stay open.');return;}
+ if(!guardsClosed){drawWellCase('Keep the Swab and Annulus valves closed.');return;}
+ if(wing){wellCase.phase=2;wellCase.score=75;drawWellCase('Well path open with guards closed.');showWellResult();}
+}
+function showWellResult(){
+ id('ofu-well-question').hidden=wellCase.phase!==2;id('ofu-well-summary').hidden=wellCase.phase!==3;
+ ofuWrite('ofu-well-result-title',wellCase.phase===3?'Wellhead result':'Wellhead debrief');
+ if(!wellResult.open)wellResult.showModal();
+}
+function gradeWellCase(ok){
+ if(wellCase.phase!==2)return;
+ wellCase.phase=3;wellCase.score=ok?100:75;
+ ofuWrite('ofu-well-grade',`${wellCase.score} / 100`);
+ const rows=id('ofu-well-breakdown');rows.replaceChildren(...['Open the Master Valve: 25 / 25','Open the Wing Valve with guards closed: 50 / 50',`Debrief: ${ok?25:0} / 25`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-well-feedback',ok?'Correct. The master valve opens first and the wing valve is the final barrier before flow leaves the tree.':'The master valve opens first; the wing valve is the final barrier before flow leaves the tree.');
+ drawWellCase('');showWellResult();
+}
+id('ofu-well-retry').onclick=startWellCase;
+id('ofu-well-close').onclick=()=>{wellResult.close();id('ofu-well-reopen')?.focus();};
+wellResult.querySelectorAll('[data-well-answer]').forEach(button=>button.onclick=()=>gradeWellCase(button.dataset.wellAnswer==='barrier'));
 
         window.onload = init;
     </script>

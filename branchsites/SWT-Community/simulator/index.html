@@ -616,6 +616,14 @@ return fitSeparatorInterior;})();
         // Training preview only: illustrative liquid volume, not operating guidance.
         let oilTank, oilVolume, oilSurface, tankView=null, tankDumping=false, tankLastFrame=0;
         const oilBase=1.22, oilTravel=12.1, oilDemo=60;
+        let tankModelParts=null;
+        function showTankCutaway(open){
+            if(!tankModelParts)return;
+            tankModelParts.covers.forEach(o=>o.visible=!open);
+            tankModelParts.section.forEach(o=>o.visible=open);
+            tankModelParts.labels.forEach(o=>o.visible=open);
+            paintOilTank();
+        }
         function mountOilTank(){
             const root=new THREE.Group();root.name='SurgeTank';root.position.set(11.9,.012,17.85);
             const steel=new THREE.MeshStandardMaterial({color:0x839bad,metalness:.55,roughness:.34});
@@ -645,12 +653,25 @@ return fitSeparatorInterior;})();
                 const c=document.createElement('canvas');c.width=192;c.height=72;const ctx=c.getContext('2d');ctx.fillStyle='#101922';ctx.fillRect(0,0,192,72);ctx.font='bold 51px Arial';ctx.fillStyle='#f5f8fb';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(v)+'%',96,38);
                 const tex=new THREE.CanvasTexture(c),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));sp.scale.set(1.52,.57,1);sp.position.set(sx+.83,y,sz+.16);sp.renderOrder=4;root.add(sp);
             }
+            const legacyShell=root.children.filter(o=>o!==oilVolume&&o!==oilSurface&&!o.isSprite);
+            loader.load('../simulator/oil-surge-tank.glb',gltf=>{
+                const model=gltf.scene;model.name='BlenderOilSurgeTank';root.add(model);
+                const covers=[], section=[];
+                model.traverse(o=>{
+                    if(o.name.startsWith('COVER_'))covers.push(o);
+                    if(o.name.startsWith('CUT_EDGE_'))section.push(o);
+                });
+                if(!covers.length||!section.length){root.remove(model);return;}
+                legacyShell.forEach(o=>{root.remove(o);o.geometry.dispose();});
+                tankModelParts={covers,section,labels:root.children.filter(o=>o.isSprite)};
+                showTankCutaway(Boolean(tankView));
+            },undefined,()=>{console.warn('Using built-in Oil Surge Tank fallback');});
             oilTank=root;scene.add(root);document.getElementById('tank-focus').hidden=false;paintOilTank();
         }
         function paintOilTank(){
             if(!oilVolume) return;
             const h=oilTravel*sim.tankLevel/100;
-            oilVolume.visible=oilSurface.visible=h>.001;
+            oilVolume.visible=oilSurface.visible=h>.001&&(!tankModelParts||Boolean(tankView));
             oilVolume.scale.y=Math.max(.001,h);oilVolume.position.y=oilBase+h*.5;oilSurface.position.y=oilBase+h;
             const output=document.getElementById('tank-level');
             if(output){const v=sim.tankLevel.toFixed(1)+'%';if(output.textContent!==v)output.textContent=v;
@@ -674,7 +695,7 @@ return fitSeparatorInterior;})();
         }
         function closeTankView(){
             if(!tankView)return;
-            const old=tankView;tankView=null;controls.target.copy(old.target);camera.position.copy(old.pos);controls.update();
+            const old=tankView;tankView=null;showTankCutaway(false);controls.target.copy(old.target);camera.position.copy(old.pos);controls.update();
             controls.enabled=!old.worker;isWorkerView=old.worker;document.getElementById('sim-camera').setAttribute('aria-pressed',String(old.worker));
             document.getElementById('tank-focus').textContent='Oil Tank';
             if(old.equipment)handleSelection(old.equipment);
@@ -686,6 +707,7 @@ return fitSeparatorInterior;})();
             if(chokeView)restoreManifoldView();
             if(tankView){closeTankView();return;}
             tankView={target:controls.target.clone(),pos:camera.position.clone(),equipment:selectedMachine,worker:isWorkerView};
+            showTankCutaway(true);
             isWorkerView=false;controls.enabled=true;document.getElementById('sim-camera').setAttribute('aria-pressed','false');handleSelection('SurgeTank');
             const c=oilTank.position.clone().add(new THREE.Vector3(.25,7.14,0));
             controls.target.copy(c);camera.position.copy(c).add(new THREE.Vector3(.40,.15,1).normalize().multiplyScalar(30));controls.update();

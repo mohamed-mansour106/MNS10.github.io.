@@ -766,7 +766,40 @@ return fitSeparatorInterior;})();
         }
 
         // ---- Wellhead / flowhead (six visible controls, same design as the land simulator) ----
-        let onDeckHead=null; const wellNames=["Swap Valve", "Wing Valve", "Production Valve", "Master Valve", "Annulus Valve (left)", "Annulus Valve (right)"];const wellStates=wellNames.map(()=>false);let wellWheels=[];
+        let onDeckHead=null; const wellNames=["Swab Valve", "Wing Valve", "Production Valve", "Master Valve", "Annulus Valve (left)", "Annulus Valve (right)"];const wellStates=wellNames.map(()=>false);let wellWheels=[];
+        let blenderWellheadSource;
+        function installBlenderWellhead(loader, root, wheels, activeMaterial, inactiveMaterial){
+            if(!blenderWellheadSource){
+                blenderWellheadSource=new Promise(resolve=>loader.load('../simulator/ofu-wellhead.glb',asset=>resolve(asset.scene),undefined,()=>resolve(null)));
+            }
+            blenderWellheadSource.then(source=>{
+                if(!source)return;
+                const detailed=source.clone(true);detailed.name='BlenderWellhead';
+                const rotors=Array.from({length:6},(_,i)=>detailed.getObjectByName('Rotor_'+i));
+                if(rotors.some(o=>!o))return;
+                const replacements=rotors.map((rotor,i)=>{
+                    const old=wheels[i];const pieces=[];
+                    rotor.traverse(o=>{
+                        if(o.isMesh){o.userData.valve=i;if(o.name.startsWith('WheelPaint_'))pieces.push(o);}
+                    });
+                    if(!pieces.length)return null;
+                    const radius=[.38,.38,.38,.43,.34,.34][i];
+                    const hit=new THREE.Mesh(new THREE.CircleGeometry(radius,24),new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide}));
+                    hit.userData.valve=i;rotor.add(hit);
+                    const wasOpen=old.pieces[0].material===activeMaterial;
+                    pieces.forEach(o=>o.material=wasOpen?activeMaterial:inactiveMaterial);
+                    rotor.rotation.z=old.rotor.rotation.z;
+                    return {rotor,pieces};
+                });
+                if(replacements.some(o=>!o))return;
+                for(const child of [...root.children]){
+                    if(/^ProductionValvePort$|^WingValvePort$/.test(child.name))continue;
+                    root.remove(child);
+                }
+                root.add(detailed);
+                for(let i=0;i<6;i++)wheels[i]=replacements[i];
+            });
+        }
         function mountWellhead(parent=rig,at=[3.0,DECK,-3.5],scale=.6,yaw=0,states=wellStates,name='Wellhead'){
             const T=THREE,g=new T.Group(),wheels=[];g.name=name;
             const mat=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness});
@@ -801,6 +834,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
 
             g.scale.setScalar(scale);g.position.set(...at);g.rotation.y=yaw;parent.add(g);
             const greenM=green,redM=red;
+            installBlenderWellhead(loader,g,wheels,greenM,redM);
             (function spin(){requestAnimationFrame(spin);wheels.forEach((w,i)=>{if(!w)return;w.rotor.rotation.z+=(Number(states[i])*1.65-w.rotor.rotation.z)*.15;w.pieces.forEach(x=>{x.material=states[i]?greenM:redM;});});})();
         return g;
         }

@@ -1001,6 +1001,19 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             for(const x of [-3.9,3.9])for(const z of [-1.5,1.5])add(box(.14,.7,.14),dark,[x,.55,z]);
             g.scale.setScalar(1.4);g.position.set(26,0,10);g.rotation.y=-.5;scene.add(g);
             pumpParts={plungers,fly,lamps,lever,knob,R,lampOn,lampOff};
+            const fallback=g.children.slice();
+            loader.load('land-reinjection-pump.glb', ({scene:model})=>{
+                const get=n=>model.getObjectByName(n);
+                const newFly=get('Flywheel'), newLever=get('Lever'), newKnob=get('Knob');
+                const newLamps=lamps.map((_,i)=>get('Lamp_'+i));
+                const newPlungers=plungers.map(({ph},i)=>({p:get('Plunger_'+i),cx:get('Crosshead_'+i),ph}));
+                if(!newFly||!newLever||!newKnob||newLamps.some(l=>!l?.isMesh)||newPlungers.some(({p,cx})=>!p||!cx))return;
+                model.name='BlenderReinjectionPump';
+                g.add(model);
+                fallback.forEach(o=>g.remove(o));
+                pumpParts={plungers:newPlungers,fly:newFly,lamps:newLamps,lever:newLever,knob:newKnob,R,lampOn,lampOff};
+                newLamps.forEach((l,i)=>{l.material=i+1===pumpState.gear?lampOn:lampOff;});
+            },undefined,()=>{});
         }
         function tickPump(now){
             if(!pumpParts)return;

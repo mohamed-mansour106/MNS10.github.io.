@@ -561,6 +561,26 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             placePipe({x: 11, y: 1.5, z: 7}, {r: 0.3, h: 18}, {x: 90, y: 0, z: 0});  
             placePipe({x: 22, y: 1.5, z: -2}, {r: 0.3, h: 25}, {x: 0, y: 0, z: 90}); 
 
+            // خطوط الطلمبة الجديدة (بطلب محمد): سحب من التانك وطرد لصمام الإنتاج في البير
+            const pumpLine = 0x547585;
+            // سحب: من فوهة التانك إلى مجمع السحب في الطلمبة
+            placePipeBetween({x: 11.9, y: 1.32, z: 14.95}, {x: 28.16, y: 1.32, z: 14.95}, .22, pumpLine);
+            placePipeBetween({x: 28.16, y: 1.32, z: 14.95}, {x: 28.16, y: 1.32, z: 13.49}, .22, pumpLine);
+            placePipeBetween({x: 28.16, y: 1.32, z: 13.49}, {x: 28.16, y: 0.53, z: 13.49}, .22, pumpLine);
+            placeElbow({x: 11.9, y: 1.32, z: 14.95}, .35, pumpLine);
+            placeElbow({x: 28.16, y: 1.32, z: 14.95}, .3, pumpLine);
+            placeElbow({x: 28.16, y: 1.32, z: 13.49}, .3, pumpLine);
+            // طرد: من أعلى مخرج الطلمبة إلى صمام الإنتاج (Production Valve) في البير
+            placePipeBetween({x: 28.16, y: 3.78, z: 13.49}, {x: 28.16, y: 1.5, z: 13.49}, .22, pumpLine);
+            placePipeBetween({x: 28.16, y: 1.5, z: 13.49}, {x: 28.16, y: 1.5, z: 0.5}, .22, pumpLine);
+            placePipeBetween({x: 28.16, y: 1.5, z: 0.5}, {x: -29.5, y: 1.5, z: 0.5}, .22, pumpLine);
+            placePipeBetween({x: -29.5, y: 1.5, z: 0.5}, {x: -29.5, y: 9.33, z: 0.5}, .22, pumpLine);
+            placePipeBetween({x: -29.5, y: 9.33, z: 0.5}, {x: -28.8, y: 9.33, z: 0.5}, .22, pumpLine);
+            placeElbow({x: 28.16, y: 1.5, z: 13.49}, .3, pumpLine);
+            placeElbow({x: 28.16, y: 1.5, z: 0.5}, .3, pumpLine);
+            placeElbow({x: -29.5, y: 1.5, z: 0.5}, .3, pumpLine);
+            placeElbow({x: -29.5, y: 9.33, z: 0.5}, .3, pumpLine);
+
             // نظام الشعلة
             const fireGeo = new THREE.SphereGeometry(0.5);
             for(let i=0; i<35; i++) {
@@ -572,6 +592,20 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
 
             setupControls();
             animate();
+        }
+
+        function placePipeBetween(a, b, r, color) {
+            const A = new THREE.Vector3(a.x, a.y, a.z), B = new THREE.Vector3(b.x, b.y, b.z);
+            const d = B.clone().sub(A);
+            const pipe = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 16), new THREE.MeshStandardMaterial({ color: color, metalness: 0.7, roughness: 0.35 }));
+            pipe.position.copy(A).addScaledVector(d, 0.5);
+            pipe.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+            scene.add(pipe);
+        }
+        function placeElbow(p, r, color) {
+            const elbow = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshStandardMaterial({ color: color, metalness: 0.7, roughness: 0.35 }));
+            elbow.position.set(p.x, p.y, p.z);
+            scene.add(elbow);
         }
 
         function placePipe(pos, size, rot) {

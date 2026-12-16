@@ -283,7 +283,7 @@ function fitSeparatorInterior(model){
  const vessel=model.getObjectByName('Separator vessel') || model.getObjectByName('Separator_vessel');
  if(!vessel?.parent) return null;
  const rig=vessel.parent;
- const shellMaterial=new THREE.MeshPhysicalMaterial({color:0xbce4eb,metalness:.05,roughness:.14,transparent:true,opacity:.19,depthWrite:false,side:THREE.FrontSide});
+ const shellMaterial=new THREE.MeshPhysicalMaterial({color:0xbce4eb,metalness:.05,roughness:.14,transparent:true,opacity:.34,depthWrite:false,side:THREE.FrontSide});
  rig.traverse(o=>{
   const n=o.name.replace(/_/g,' ');
   if(o.isMesh && (o===vessel || /^Dished head(?:[. ]?0*1)?$/i.test(n))){o.material=shellMaterial; o.renderOrder=12;}

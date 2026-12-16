@@ -6,11 +6,9 @@
   const practiceRoot = $('#ofu-practice');
   const examRoot = $('#ofu-exam');
   if (!nav || !practiceRoot || !examRoot) return;
-  const mode = new URLSearchParams(location.search).get('mode') === 'practice' ? 'practice' : 'exam';
+  // The previous Practice address is kept as an alias of the same timed Mixed Exam.
+  const mode = 'exam';
   document.documentElement.dataset.ofuBankMode = mode;
-  nav.hidden = false;
-  $(`#ofu-${mode}-link`).setAttribute('aria-current', 'page');
-  $('.ofu-resume-practice').hidden = false;
   const make = (tag, klass = '', text = '') => {
     const n = document.createElement(tag);
     if (klass) n.className = klass;

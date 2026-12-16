@@ -15964,23 +15964,50 @@ function applySound() {
 }
 
 /* ===== Initialization ===== */
+// The 35% Practice share is drawn from existing applied topic sets, not from duplicated data
+// or the four separate two-step Field Cases. The remaining bank supplies the Exam share.
+const ofuAppliedTopics = new Set([
+  "New Courses: Pressure Derivative and Diagnostic Plots",
+  "New Courses: Separator Troubleshooting Basics",
+  "New Courses: Well Test Equipment Selection Basics",
+  "New Material: Pressure, Flow and Safety Devices",
+  "New Material: Safe Jobs, Measurement and Choke Scenarios",
+  "New Material: Near Miss, Bean Rule, Safety Devices and Conversions",
+  "New Material: Tanks, Heads, Ratios, Foam and Hazardous Areas",
+  "New Material: SSV, H2S Wind, Level Control, Fittings and Test Types",
+  "New Material: Choke Staging and Manifold Passing"
+]);
+function ofuDrawMixedExam(bank) {
+  const practiceByTopic = new Map();
+  const exam = [];
+  for (const question of bank) {
+    if (!ofuAppliedTopics.has(question.category)) { exam.push(question); continue; }
+    if (!practiceByTopic.has(question.category)) practiceByTopic.set(question.category, []);
+    practiceByTopic.get(question.category).push(question);
+  }
+  if (practiceByTopic.size < 7 || exam.length < 13) {
+    throw new Error("Not enough questions to build the requested Exam mix.");
+  }
+  const practice = shuffleArray([...practiceByTopic.values()]).slice(0, 7)
+    .map(topic => topic[Math.floor(Math.random() * topic.length)]);
+  return shuffleArray([...practice, ...shuffleArray(exam).slice(0, 13)]);
+}
 function initQuiz(savedState = null) {
   isQuizFinished = false;
 
   if (savedState) {
     state = savedState;
   } else {
-    // 1. شقلب كل الأسئلة الـ 200
-    const allShuffled = shuffleArray(questions); 
-    
-    // 2. خد أول 10 أسئلة فقط للمحاولة دي
-    const selectedTen = allShuffled.slice(0, 10);
-
-    state.currentIndex = 0;
-    state.answers = Array(selectedTen.length).fill(null);
-    state.shuffled = selectedTen; // هنا خزننا الـ 10 بس في الـ state
-    state.timeLeft = 600; // ممكن تقلل الوقت لـ 10 دقائق مثلاً (600 ثانية)
+    const mixed = ofuDrawMixedExam(questions);
+    state = {
+      currentIndex: 0,
+      answers: Array(mixed.length).fill(null),
+      shuffled: mixed,
+      timeLeft: 1200,
+      ofuMixVersion: 1
+    };
   }
+  document.getElementById("ofu-mixed-heading").hidden = state.ofuMixVersion !== 1;
 
   quizSection.classList.remove("hidden");
   resultSection.classList.add("hidden");
@@ -16048,11 +16075,6 @@ async function startAfterAuth() {
   // No manual name entry required
   if (certNameInput) {
     certNameInput.value = signedInUserName;
-  }
-
-  if (typeof window.ofuBankPractice === "function" && new URLSearchParams(location.search).get("mode") === "practice") {
-    window.ofuBankPractice(questions);
-    return;
   }
 
   const saved = loadProgress();

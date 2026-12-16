@@ -1,0 +1,349 @@
+/* Questions Bank shared screen shell and exam presentation. Printed certificates keep their styles. */
+@media screen {
+  html[data-ofu-bank-mode="exam"] {
+    --exam-surface: #102137;
+    --exam-raised: #182b43;
+    --exam-inset: #13263d;
+    --exam-line: #3b5573;
+    --exam-ink: #eff5ff;
+    --exam-soft: #b9cade;
+    --exam-mint: #a6ead6;
+    --exam-focus: #ffd883;
+  }
+  html[data-ofu-bank-mode="exam"] body.dark {
+    background: radial-gradient(ellipse at top right, #162c46, transparent 56%), #0d192a;
+  }
+  html[data-ofu-bank-mode="exam"] .app > .topbar,
+  html[data-ofu-bank-mode="exam"] .ofu-bank-nav {
+    max-width: 700px;
+    margin-inline: auto;
+  }
+  html[data-ofu-bank-mode="exam"] .ofu-mode-link[aria-current] {
+    background: var(--exam-surface);
+    border-color: var(--exam-surface);
+    color: var(--exam-mint);
+  }
+  html[data-ofu-bank-mode="exam"] body.dark .ofu-mode-link[aria-current] { border-color: #73b6a5; }
+  html[data-ofu-bank-mode="exam"] .topbar .btn { min-height: 44px; font-family: inherit; }
+
+  html[data-ofu-bank-mode="exam"] #ofu-exam:not(:has(#certificateSection:not(.hidden))) {
+    max-width: 700px;
+    margin-inline: auto;
+    background: var(--exam-surface);
+    color: var(--exam-ink);
+    border: 1px solid #314762;
+    border-radius: 16px;
+    padding: clamp(10px, 2.9vw, 20px);
+  }
+  #ofu-exam .meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 9px 10px;
+    margin: 0 0 9px;
+    border: 1px solid var(--exam-line);
+    border-radius: 10px;
+    background: var(--exam-inset);
+  }
+  #ofu-exam .progress-wrap { gap: 7px; }
+  #ofu-exam .progress-bar { width: auto; flex: 1 1 auto; min-width: 28px; height: 6px; }
+  #ofu-exam .progress-bar, #ofu-exam .progress-circle .bg { background: #314862; stroke: #314862; }
+  #ofu-exam .progress-fill { background: var(--exam-mint); }
+  #ofu-exam .progress-text, #ofu-exam .timer-label { color: var(--exam-soft); }
+  #ofu-exam .progress-text { font-size: 12px; font-variant-numeric: tabular-nums; }
+  #ofu-exam .meta-right { display: flex; align-items: center; gap: 8px; }
+  #ofu-exam .timer { text-align: end; }
+  #ofu-exam .timer-label { font-size: 10px; line-height: 1.15; }
+  #ofu-exam .timer-value { font-size: 17px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  #ofu-exam .circle-wrap { width: 40px; height: 40px; }
+  #ofu-exam .circle-text { font-size: 10px; }
+  #ofu-exam .progress-circle .fg, #ofu-exam .score-ring .fg { stroke: var(--exam-mint); }
+  #ofu-exam .score-ring .bg { stroke: var(--exam-line); }
+  #ofu-exam:has(#certificateSection:not(.hidden)) .meta { color: var(--exam-ink); }
+
+  #ofu-exam .ofu-navigation { margin: 0 0 9px; padding: 0; border: 0; }
+  #ofu-exam .ofu-exam-tools { gap: 5px; }
+  #ofu-exam .ofu-question-map {
+    margin-top: 6px;
+    padding: 7px;
+    border: 1px solid var(--exam-line);
+    border-radius: 8px;
+    background: var(--exam-inset);
+  }
+  #ofu-exam .ofu-exam-count, #ofu-exam .ofu-map-legend { color: var(--exam-soft); font-size: 11px; }
+  #ofu-exam .ofu-exam-count { margin-inline-start: auto; padding-inline: 2px; }
+  #ofu-exam .ofu-map-legend { margin-top: 7px; }
+
+  #ofu-exam .question-box { margin: 0; }
+  #ofu-exam .ofu-exam-prompt {
+    display: flex;
+    align-items: center;
+    margin-bottom: 9px;
+    min-height: 162px;
+    padding: clamp(12px, 2.8vw, 18px);
+  }
+  #ofu-exam .ofu-exam-prompt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: url("instructor.webp") right 26% / auto max(100%, 235px) no-repeat;
+    opacity: .79;
+    filter: saturate(.65) brightness(.90);
+    mask-image: linear-gradient(90deg, transparent 5%, #000 55%);
+    transform-origin: 77% 40%;
+    animation: ofu-exam-instructor 3.6s ease-out 1 both;
+  }
+  #ofu-exam .ofu-exam-prompt::after {
+    background: linear-gradient(90deg, #0d1c31 0%, #0d1c31f5 37%, #0d1c31c9 59%, #0d1c3180 81%, #0d1c3152 100%);
+  }
+  #ofu-exam .ofu-exam-prompt .ofu-instructor-copy { padding: 0; width: 100%; }
+  #ofu-exam .ofu-exam-prompt .ofu-p-label { color: var(--exam-mint); margin-bottom: 7px; }
+  #ofu-exam #categoryTag {
+    color: var(--exam-soft);
+    opacity: 1 !important;
+    font-size: 11px !important;
+    font-weight: 600;
+    max-width: min(390px, 84%);
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+  #ofu-exam #categoryTag:empty { display: none; }
+  #ofu-exam .question-text {
+    color: var(--exam-ink);
+    max-width: min(430px, 83%);
+    margin: 0;
+    font-size: clamp(16px, 4.3vw, 22px);
+    line-height: 1.32;
+    text-shadow: 0 1px 4px #0a1728;
+    overflow-wrap: anywhere;
+  }
+  @keyframes ofu-exam-instructor { from { transform: scale(1.065); } to { transform: scale(1); } }
+
+  #ofu-exam .options { gap: 6px; }
+  html[data-ofu-bank-mode="exam"] #ofu-exam .option {
+    min-height: 48px;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 1px solid var(--exam-line);
+    border-radius: 8px;
+    background: var(--exam-raised);
+    color: var(--exam-ink);
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    transform: none;
+  }
+  #ofu-exam .options { counter-reset: answer; }
+  #ofu-exam .option { counter-increment: answer; }
+  #ofu-exam .option::before {
+    content: counter(answer, upper-alpha) / "";
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #597795;
+    color: var(--exam-soft);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  html[data-ofu-bank-mode="exam"] #ofu-exam .option.selected {
+    background: #20423d;
+    border-color: var(--exam-mint);
+  }
+  #ofu-exam .option.selected::before { background: var(--exam-mint); border-color: var(--exam-mint); color: var(--exam-surface); }
+  #ofu-exam .nav { display: grid; grid-template-columns: 1fr 1.55fr; gap: 8px; margin-top: 11px; }
+
+  #ofu-exam .btn, html[data-ofu-bank-mode="exam"] .ofu-exam-confirm .btn {
+    min-height: 44px;
+    border-radius: 8px;
+    font-family: inherit;
+  }
+  #ofu-exam .ofu-exam-button { -webkit-tap-highlight-color: transparent; }
+  #ofu-exam .btn.ghost, #ofu-exam .ofu-exam-button, html[data-ofu-bank-mode="exam"] .ofu-exam-confirm .ofu-exam-button {
+    background: var(--exam-raised);
+    border-color: var(--exam-line);
+    color: var(--exam-ink);
+  }
+  #ofu-exam .ofu-exam-button[aria-current], #ofu-exam .ofu-exam-button[aria-pressed="true"],
+  #ofu-exam .ofu-exam-button[aria-expanded="true"] {
+    background: #20423d;
+    color: var(--exam-mint);
+    border-color: #82c4b3;
+  }
+  #ofu-exam .btn.primary, html[data-ofu-bank-mode="exam"] .ofu-exam-confirm .btn.primary {
+    background: var(--exam-mint);
+    color: #0d2132;
+  }
+  #ofu-exam .btn:disabled { background: #172a42; border-color: #364f6d; color: #98adc5; cursor: default; }
+  #ofu-exam :focus-visible, html[data-ofu-bank-mode="exam"] .ofu-exam-confirm :focus-visible {
+    outline: 2px solid var(--exam-focus);
+    outline-offset: 2px;
+  }
+  #ofu-exam .score-desc, #ofu-exam .result .field { color: var(--exam-soft); }
+  #ofu-exam .analysis-item { background: var(--exam-inset); border-color: var(--exam-line); }
+  #ofu-exam .analysis-item .correct { color: var(--exam-mint); }
+  #ofu-exam .analysis-item .wrong { color: #ffb9c3; }
+  html[data-ofu-bank-mode="exam"] .ofu-exam-confirm { background: var(--exam-surface); color: var(--exam-ink); border-color: var(--exam-line); }
+  html[data-ofu-bank-mode="exam"] .ofu-exam-confirm p { color: var(--exam-soft); }
+  @media (hover: hover) {
+    html[data-ofu-bank-mode="exam"] #ofu-exam .option:hover, #ofu-exam .ofu-exam-button:hover, #ofu-exam .btn.ghost:hover:not(:disabled) { border-color: #8cafca; }
+    #ofu-exam .btn.primary:hover, html[data-ofu-bank-mode="exam"] .ofu-exam-confirm .btn.primary:hover { background: #c6f3e6; }
+  }
+  @media (max-width: 390px) {
+    html[data-ofu-bank-mode="exam"] .app:not(:has(#certificateSection:not(.hidden))) { padding-inline: 12px; padding-top: 18px; }
+    #ofu-exam .ofu-exam-button { padding-inline: 6px; }
+    #ofu-exam .ofu-question-map .ofu-exam-button { padding-inline: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ofu-exam .ofu-exam-prompt::before { animation: none; }
+    #ofu-exam .progress-fill, #ofu-exam .progress-circle .fg { transition: none; }
+  }
+}
+
+/* Both modes are views inside the same Questions Bank shell. */
+@media screen {
+  html[data-ofu-bank-mode] {
+    background: #0d192a;
+    --bank-shell: #0d192a;
+    --bank-ink: #eff5ff;
+    --bank-muted: #b9cade;
+    --bank-line: #3b5573;
+    --bank-mint: #a6ead6;
+    --bank-tab: #182b43;
+  }
+  html[data-ofu-bank-mode] body {
+    min-height: 100%;
+    height: auto;
+    background: radial-gradient(ellipse 90% 34rem at 85% 0, #193550, transparent), var(--bank-shell);
+    color: var(--bank-ink);
+  }
+  html[data-ofu-bank-mode] body.dark {
+    --bank-shell: #08111d;
+    --bank-tab: #13243a;
+    background: radial-gradient(ellipse 85% 28rem at 85% 0, #12243b, transparent), var(--bank-shell);
+  }
+  html[data-ofu-bank-mode] .app > .topbar,
+  html[data-ofu-bank-mode] .ofu-bank-nav { max-width: 700px; margin-inline: auto; }
+  html[data-ofu-bank-mode] .app > .topbar { padding-block: 2px 13px; margin-bottom: 8px; border-bottom: 1px solid #27405c; }
+  html[data-ofu-bank-mode] .app > .topbar .logo {
+    width: 41px;
+    height: 41px;
+    background: #234447;
+    border: 1px solid #487673;
+    color: var(--bank-mint);
+    box-shadow: none;
+  }
+  html[data-ofu-bank-mode] .app > .topbar .title { color: var(--bank-ink); }
+  html[data-ofu-bank-mode] .app > .topbar .subtitle { color: var(--bank-muted); }
+  html[data-ofu-bank-mode] .ofu-bank-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin-bottom: 9px; }
+  html[data-ofu-bank-mode] .ofu-mode-link {
+    display: grid;
+    place-items: start;
+    align-content: center;
+    gap: 2px;
+    min-height: 57px;
+    padding: 6px 10px;
+    background: var(--bank-tab);
+    color: var(--bank-ink);
+    border: 1px solid var(--bank-line);
+    border-radius: 8px;
+  }
+  html[data-ofu-bank-mode] .ofu-mode-link strong { font-size: 14px; line-height: 1.2; }
+  html[data-ofu-bank-mode] .ofu-mode-link span { color: var(--bank-muted); font-size: 10px; font-weight: 400; line-height: 1.3; }
+  html[data-ofu-bank-mode] .ofu-mode-link[aria-current] { background: #20423d; border-color: #82c4b3; color: var(--bank-mint); }
+  html[data-ofu-bank-mode] .ofu-mode-link[aria-current] span { color: #d0e7e2; }
+  html[data-ofu-bank-mode] .app > .topbar .btn {
+    min-height: 44px;
+    padding-inline: 10px;
+    color: var(--bank-ink);
+    border-color: var(--bank-line);
+    border-radius: 8px;
+    background: var(--bank-tab);
+  }
+  html[data-ofu-bank-mode] .app > .topbar .btn:hover, html[data-ofu-bank-mode] .ofu-mode-link:hover { border-color: #8cafca; }
+  html[data-ofu-bank-mode] .app > .topbar .btn:focus-visible, html[data-ofu-bank-mode] .ofu-mode-link:focus-visible { outline: 2px solid #ffd883; outline-offset: 2px; }
+  html[data-ofu-bank-mode] #toggleMode { font-size: 0; }
+  html[data-ofu-bank-mode] #toggleMode::after { content: "Page theme" / ""; font-size: 13px; }
+  html[data-ofu-bank-mode] body.dark #toggleMode { background: #20423d; color: var(--bank-mint); border-color: #82c4b3; }
+  html[data-ofu-bank-mode] .modal-content { background: var(--bank-tab); color: var(--bank-ink); border: 1px solid var(--bank-line); }
+  html[data-ofu-bank-mode] .modal-actions .btn.ghost { color: var(--bank-ink); border-color: var(--bank-line); }
+  html[data-ofu-bank-mode] .modal-actions .btn.primary { background: var(--bank-mint); color: #0d2132; }
+  html[data-ofu-bank-mode="exam"] #ofu-exam:has(#certificateSection:not(.hidden)) { color: var(--bank-ink); background: #102137; }
+
+  /* The normal Practice question uses the same backdrop as Exam; Field Cases keep their existing Listen panel. */
+  #ofu-practice .ofu-p-card > .ofu-p-question:has(+ .ofu-p-options) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(12px, 2.8vw, 18px) 17% clamp(12px, 2.8vw, 18px) clamp(12px, 2.8vw, 18px);
+    min-height: 162px;
+    border: 1px solid #3b5573;
+    border-radius: 8px;
+    background: #142943;
+    color: #eff5ff;
+    font-size: clamp(16px, 4.3vw, 22px);
+    line-height: 1.32;
+    text-shadow: 0 1px 4px #0a1728;
+    overflow-wrap: anywhere;
+  }
+  #ofu-practice .ofu-p-card > .ofu-p-question:has(+ .ofu-p-options)::before {
+    content: "OFU INSTRUCTOR" / "";
+    display: block;
+    margin-bottom: 7px;
+    color: #a6ead6;
+    letter-spacing: .065em;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+  }
+  #ofu-practice .ofu-p-card > .ofu-p-question:has(+ .ofu-p-options)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #0d1c31 0%, #0d1c31f5 37%, #0d1c31c9 59%, #0d1c3180 81%, #0d1c3152 100%), url("instructor.webp") right 26% / auto max(100%, 235px) no-repeat;
+    transform-origin: 77% 40%;
+    animation: ofu-exam-instructor 3.6s ease-out 1 both;
+  }
+  #ofu-practice .ofu-p-card:has(> .ofu-p-question + .ofu-p-options) .ofu-choice {
+    min-height: 48px;
+    gap: 9px;
+    padding: 8px 10px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #ofu-practice .ofu-p-card:has(> .ofu-p-question + .ofu-p-options) .ofu-letter { width: 24px; height: 24px; font-size: 11px; }
+  @media (max-width: 560px) {
+    html[data-ofu-bank-mode] .app > .topbar { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  }
+  @media (max-width: 390px) {
+    html[data-ofu-bank-mode] .app:not(:has(#certificateSection:not(.hidden))) { padding-inline: 12px; padding-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ofu-practice .ofu-p-card > .ofu-p-question:has(+ .ofu-p-options)::after { animation: none; }
+  }
+}
+
+/* Review concept: one graded attempt for the two question sources. */
+@media screen {
+  html[data-ofu-bank-mode="exam"] .ofu-bank-nav { display: none; }
+  #ofu-exam:has(#quizSection.hidden) .ofu-mixed-heading, #ofu-exam .ofu-mixed-heading[hidden] { display: none; }
+  #ofu-exam .ofu-mixed-heading { padding: 2px 3px 11px; }
+  #ofu-exam .ofu-mixed-title { display: flex; gap: 8px 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  #ofu-exam .ofu-mixed-title h1 { font-size: clamp(19px, 5vw, 27px); line-height: 1.18; }
+  #ofu-exam .ofu-mixed-title span { font-size: 10px; color: var(--exam-mint); font-weight: 600; border-radius: 5px; padding: 3px 6px; background: #21413f; }
+  #ofu-exam .ofu-mixed-legend { display: flex; gap: 10px; justify-content: space-between; color: var(--exam-soft); font-size: 11px; margin: 7px 0 4px; }
+  #ofu-exam .ofu-mixed-legend span:first-child strong { color: var(--exam-mint); }
+  #ofu-exam .ofu-mixed-legend span:last-child strong { color: #a9c3ef; }
+  #ofu-exam .ofu-mixed-meter { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #85c7b5 0 35%, transparent 35% 36%, #8da9d9 36% 100%); }
+}

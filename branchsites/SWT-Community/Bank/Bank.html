@@ -14,6 +14,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="bank-practice.css" />
+    <link rel="stylesheet" href="bank-exam.css" />
     <title>Questions' Bank</title>
   <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -29,18 +30,23 @@
         </div>
 
         <div class="controls">
-          <button id="toggleMode" class="btn ghost">Dark Mode</button>
+          <button id="toggleMode" class="btn ghost" aria-label="Page theme" title="Switch page contrast">Dark Mode</button>
           <button id="toggleSound" class="btn ghost">Sound: On</button>
         </div>
       </header>
 
       <nav class="ofu-bank-nav" aria-label="Questions Bank modes" hidden>
-        <a href="Bank.html" id="ofu-exam-link" class="ofu-mode-link">Exam</a>
-        <a href="?mode=practice" id="ofu-practice-link" class="ofu-mode-link">Practice</a>
+        <a href="Bank.html" id="ofu-exam-link" class="ofu-mode-link"><strong>Exam</strong><span>Timed assessment</span></a>
+        <a href="?mode=practice" id="ofu-practice-link" class="ofu-mode-link"><strong>Practice</strong><span>Study at your pace</span></a>
       </nav>
       <main id="ofu-practice" class="ofu-practice" hidden></main>
 
       <main class="card" id="ofu-exam">
+        <div class="ofu-mixed-heading" id="ofu-mixed-heading" hidden>
+          <div class="ofu-mixed-title"><h1>Mixed Exam</h1><span>Timed &amp; graded</span></div>
+          <div class="ofu-mixed-legend"><span><strong>35%</strong> Practice</span><span><strong>65%</strong> Exam</span></div>
+          <div class="ofu-mixed-meter" aria-hidden="true"></div>
+        </div>
         <section class="meta">
           <div class="meta-left">
             <div class="progress-wrap">
@@ -70,7 +76,12 @@
 
         <section id="quizSection" class="quiz">
           <div class="question-box">
-            <div id="questionText" class="question-text">Question text appears here...</div>
+            <div class="ofu-instructor-panel ofu-exam-prompt">
+              <div class="ofu-instructor-copy">
+                <span class="ofu-p-label">OFU INSTRUCTOR</span>
+                <div id="questionText" class="question-text">Question text appears here...</div>
+              </div>
+            </div>
             <div id="optionsList" class="options"></div>
           </div>
 
@@ -155,8 +166,7 @@
         <div class="modal-actions">
           <button id="continueBtn" class="btn primary">Continue</button>
           <button id="startOverBtn" class="btn ghost">Start Over</button>
-          <a href="?mode=practice" class="btn ghost ofu-resume-practice" hidden>Practice instead</a>
-        </div>
+          </div>
       </div>
     </div>
 
@@ -184,8 +194,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
 <!-- Exam JavaScript -->
-<script src="script.js"></script>
-<script src="bank-practice.js"></script>
+<script src="script.js?v=mixed-exam-1"></script>
+<script src="bank-practice.js?v=mixed-exam-1"></script>
 </body>
 </html>
 

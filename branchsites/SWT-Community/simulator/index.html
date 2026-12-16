@@ -898,7 +898,40 @@ return fitSeparatorInterior;})();
         }
 
 
-        const wellNames=["Swap Valve", "Wing Valve", "Production Valve", "Master Valve", "Annulus Valve (left)", "Annulus Valve (right)"];const wellStates=wellNames.map(()=>false);let wellWheels=[];
+        const wellNames=["Swab Valve", "Wing Valve", "Production Valve", "Master Valve", "Annulus Valve (left)", "Annulus Valve (right)"];const wellStates=wellNames.map(()=>false);let wellWheels=[];
+        let blenderWellheadSource;
+        function installBlenderWellhead(loader, root, wheels, activeMaterial, inactiveMaterial){
+            if(!blenderWellheadSource){
+                blenderWellheadSource=new Promise(resolve=>loader.load('../simulator/ofu-wellhead.glb',asset=>resolve(asset.scene),undefined,()=>resolve(null)));
+            }
+            blenderWellheadSource.then(source=>{
+                if(!source)return;
+                const detailed=source.clone(true);detailed.name='BlenderWellhead';
+                const rotors=Array.from({length:6},(_,i)=>detailed.getObjectByName('Rotor_'+i));
+                if(rotors.some(o=>!o))return;
+                const replacements=rotors.map((rotor,i)=>{
+                    const old=wheels[i];const pieces=[];
+                    rotor.traverse(o=>{
+                        if(o.isMesh){o.userData.valve=i;if(o.name.startsWith('WheelPaint_'))pieces.push(o);}
+                    });
+                    if(!pieces.length)return null;
+                    const radius=[.38,.38,.38,.43,.34,.34][i];
+                    const hit=new THREE.Mesh(new THREE.CircleGeometry(radius,24),new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide}));
+                    hit.userData.valve=i;rotor.add(hit);
+                    const wasOpen=old.pieces[0].material===activeMaterial;
+                    pieces.forEach(o=>o.material=wasOpen?activeMaterial:inactiveMaterial);
+                    rotor.rotation.z=old.rotor.rotation.z;
+                    return {rotor,pieces};
+                });
+                if(replacements.some(o=>!o))return;
+                for(const child of [...root.children]){
+                    if(/^ProductionValvePort$|^WingValvePort$/.test(child.name))continue;
+                    root.remove(child);
+                }
+                root.add(detailed);
+                for(let i=0;i<6;i++)wheels[i]=replacements[i];
+            });
+        }
         function mountWellhead(){
             const T=THREE,g=new T.Group(),wheels=wellWheels,states=wellStates;g.name='Wellhead';
             const mat=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness});
@@ -930,7 +963,7 @@ body([0,2.95,0],.75,.60,.70);hand(3,[0,2.95,.28],Z,.43);
 body([0,4.55,0],.85,.62,.70);run([-2.05,4.55,0],[2.05,4.55,0],.29);
 body([-1.25,4.55,0],.60,.58,.68);flange([-.88,4.55,0],X,.35);flange([-1.62,4.55,0],X,.35);head([-2.05,4.55,0],[-1,0,0],.23);hand(2,[-1.25,4.55,.26],Z,.38);
 body([1.30,4.55,0],.66,.62,.70);flange([.92,4.55,0],X,.35);flange([1.72,4.55,0],X,.35);head([2.05,4.55,0],X,.23);hand(1,[1.30,4.55,.26],Z,.38);
-// Swap valve at the top.
+// Swab valve at the top.
 body([0,5.62,0],.70,.58,.66);hand(0,[0,5.62,.26],Z,.38);rod([0,5.95,0],[0,6.25,0],.30,blue);flange([0,6.22,0],Y,.38);
 // Two annulus valves on the lower body.
 run([-.42,1.15,0],[-1.45,1.15,0],.21);body([-1.10,1.15,0],.48,.43,.51);flange([-.76,1.15,0],X,.28,6);head([-1.45,1.15,0],[-1,0,0],.20);hand(4,[-1.10,1.15,.20],Z,.34);
@@ -938,6 +971,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
 
             g.scale.setScalar(2.05);g.position.set(-24.2,0,.5);scene.add(g);
             const greenM=green,redM=red;
+            installBlenderWellhead(loader,g,wheels,greenM,redM);
             (function spin(){requestAnimationFrame(spin);wheels.forEach((w,i)=>{if(!w)return;w.rotor.rotation.z+=(Number(states[i])*1.65-w.rotor.rotation.z)*.15;w.pieces.forEach(x=>{x.material=states[i]?greenM:redM;});});})();
         }
         function toggleWell(i){wellStates[i]=!wellStates[i];}

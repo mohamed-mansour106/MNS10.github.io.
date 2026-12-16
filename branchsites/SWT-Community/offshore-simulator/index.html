@@ -208,10 +208,42 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 
 </style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+#ofu-start{background:#155e4e;border-color:#67dfc3;color:#fff;font-weight:700}
+#ofu-start[aria-pressed="true"]{background:#193f38}
+#ofu-mission{box-sizing:border-box;padding:9px 11px;border:1px solid #3c766e;border-radius:8px;background:#142c32;color:#e7f9f4;min-width:0}
+#ofu-mission[hidden],#ofu-targets[hidden],#ofu-hint-text[hidden],.ofu-scenario-active #sep-reset[hidden]{display:none}
+.ofu-mission-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.13em;font-weight:700;color:#8ae1ca}
+#ofu-score{background:#1e4b43;color:#b6f9e7;border-radius:5px;padding:4px 7px;font-size:12px;letter-spacing:0;white-space:nowrap}
+.ofu-progress{display:flex;gap:4px;margin:5px 0 8px}.ofu-progress i{background:#314950;height:2px;flex:1}.ofu-progress i.active{background:#e5c57c}.ofu-progress i.done{background:#79e4c5}
+#separator-panel #ofu-task-desc,#separator-panel #ofu-task-status,#separator-panel #ofu-hint-text{font-size:12px;line-height:1.35;margin:3px 0;color:#def2ef}
+#separator-panel #ofu-task-status{color:#a4ebd9;font-weight:700}#ofu-task-status:empty{display:none}
+#ofu-targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}
+#ofu-targets div{display:grid;border:1px solid #34595d;border-radius:4px;padding:3px 5px;min-width:0;font-size:10px;overflow-wrap:anywhere;color:#bfdad9}#ofu-targets b{font-size:12px;color:#fff}
+.ofu-mission-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.ofu-mission-actions button,#ofu-result button{font:inherit;font-size:12px;min-height:44px;border:1px solid #4f7a79;border-radius:6px;background:#25454a;color:#fff;padding:5px 10px}
+.ofu-mission-actions button[hidden],#ofu-result button[hidden],#ofu-result p[hidden],#ofu-result fieldset[hidden]{display:none}
+.ofu-scenario-active #separator-panel{max-height:68dvh;overflow-y:auto;overscroll-behavior:contain}
+#ofu-result{max-width:min(480px,calc(100vw - 32px));box-sizing:border-box;color:#e7f9f4;background:#142c32;border:1px solid #4f7a79;border-radius:12px;padding:18px;font:14px/1.4 Arial,sans-serif}
+#ofu-result::backdrop{background:#101a20ba}#ofu-result h2{margin:3px 0 8px;font-size:22px}#ofu-result p{margin:3px 0 12px}#ofu-result fieldset{margin:0;padding:0;border:0}#ofu-result legend{margin-bottom:8px}#ofu-result fieldset button{display:block;text-align:left;width:100%;margin:5px 0}#ofu-result .ofu-kicker{font-size:10px;letter-spacing:.14em;color:#8ae1ca;font-weight:700}#ofu-result .ofu-total{font-size:24px;color:#8ae1ca;font-weight:700;line-height:1}#ofu-result ul{padding-left:18px;margin:6px 0 14px}
+@media(min-width:760px){#ofu-mission{grid-column:1/-1;grid-row:1}.ofu-scenario-active #separator-panel{max-height:60dvh}}
+#ofu-start:focus-visible,#ofu-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+
+#compact-nav .nav-inner{grid-template-columns:repeat(4,minmax(0,1fr))}#compact-nav #ofu-start{background:#155e4e;border-color:#67dfc3}
+@media(max-width:345px){#compact-nav button{padding:4px 3px}}
+</style>
 </head>
 <body>
+<dialog id="ofu-result" aria-labelledby="ofu-result-title">
+ <p class="ofu-kicker">TEST SEPARATOR · SCENARIO 01</p><h2 id="ofu-result-title">Debrief</h2>
+ <fieldset id="ofu-question"><legend>What did the exercise change to trigger the disturbance?</legend>
+ <button type="button" data-ofu-answer="pcv">Gas outlet (PCV) setting</button><button type="button" data-ofu-answer="inlet">Practice inlet flow</button><button type="button" data-ofu-answer="water">Water cut</button></fieldset>
+ <div id="ofu-summary" hidden><p class="ofu-total" id="ofu-final-score"></p><ul id="ofu-result-rows"></ul><p id="ofu-feedback"></p><button type="button" id="ofu-retry">Try again</button></div>
+ <button type="button" id="ofu-result-close">Back to simulator</button>
+</dialog>
+
     <header id="mini-header"><div id="mini-id"><strong>OFFSHORE WELL TESTING</strong><small>Training simulation only</small></div><div id="mini-status"><strong id="mini-location" role="status">Well A</strong><small id="mini-docking">Stern berthed</small></div></header>
-    <nav id="compact-nav" aria-label="Simulator views"><div class="nav-inner"><button id="nav-overview" type="button">Vessel view</button><button id="nav-voyage" type="button" aria-expanded="false">Voyage</button><button id="nav-controls" type="button" aria-expanded="false">Controls</button></div></nav>
+    <nav id="compact-nav" aria-label="Simulator views"><div class="nav-inner"><button id="nav-overview" type="button">Vessel view</button><button id="nav-voyage" type="button" aria-expanded="false">Voyage</button><button id="nav-controls" type="button" aria-expanded="false">Controls</button><button id="ofu-start" type="button" disabled aria-pressed="false">Scenario</button></div></nav>
     <section id="menu-sheet" class="mini-sheet" aria-label="View controls" hidden>
        <header><strong>Simulator controls</strong><button id="menu-close" type="button">Close</button></header>
        <div id="menu-quick" hidden>
@@ -281,6 +313,16 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
     <section id="separator-panel" hidden aria-labelledby="separator-title">
         <div class="section-head"><strong>Separator inspection</strong><button type="button" id="sep-close" class="panel-close">Close</button></div>
         <div class="sep-panel-inner">
+<section id="ofu-mission" hidden aria-label="Scenario mode">
+ <div class="ofu-mission-top"><span id="ofu-task-label">SCENARIO 01</span><strong id="ofu-score" aria-label="Scenario score">0 / 100</strong></div>
+ <div class="ofu-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <h2 id="ofu-task-title"></h2><p id="ofu-task-desc"></p>
+ <div id="ofu-targets" hidden aria-label="Demo target bands"><div><span>Pressure index</span><b>54–64</b></div><div><span>Oil level</span><b>20–27%</b></div><div><span>Water level</span><b>12–19%</b></div></div>
+ <p id="ofu-task-status" role="status"></p>
+ <div class="ofu-mission-actions"><button id="ofu-hint" type="button" aria-expanded="false">Hint</button><button id="ofu-debrief-open" type="button" hidden>Open debrief</button><button id="ofu-exit" type="button">Exit scenario</button></div>
+ <p id="ofu-hint-text" hidden></p>
+</section>
+
             <div class="sep-panel-col">
                 <h2 id="separator-title">Separator controls</h2>
                 <div class="sep-inline" role="group" aria-label="Inlet source"><button id="sep-choke-mode" type="button" aria-pressed="true">3D choke</button><button id="sep-practice-mode" type="button" aria-pressed="false">Practice inlet</button></div>
@@ -409,10 +451,11 @@ return fitSeparatorInterior;})();
                 m=separatorValues();
             }
             if(m.limit)separatorRunning=false;
-            latestSep={...m,running:separatorRunning};
+            latestSep=ofu.saved?null:{...m,running:separatorRunning}; // Keep exercise outputs off the free-play lineup.
             separatorInterior?.update({...inventory,pressure:m.pressure});
             separatorInterior?.animate(now);
             if(separatorView)paintSeparator(m);
+            ofuTick(m);
         }
         function sepText(name,text){const el=id(name);if(el.textContent!==text)el.textContent=text;}
         function paintSeparator(m=separatorValues()){
@@ -1527,6 +1570,99 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickVoyage(now);
             renderer.render(scene, camera);
         }
+        // Scenario mode. Uses the native separator model; no persistence or network.
+const ofuStages=[
+ {title:'Start the practice run',desc:'Select Practice inlet, then tap Run. The demo uses simulated readings, not field setpoints.',hint:'The source and Run controls are under this task card.',points:20},
+ {title:'Hold steady',desc:'Keep all three readings in the demo bands for 4 simulated seconds.',hint:'Watch Pressure index, Oil and Water above the task card. The hold restarts if any reading leaves its band.',points:30},
+ {title:'Recover after the inlet surge',desc:'The exercise raised the practice inlet. Bring all three readings back into band and hold for 5 simulated seconds.',hint:'Try returning Practice inlet flow to its starting value of 50%, then watch the readings. The higher feed was an exercise input only.',points:30},
+ {title:'Debrief',desc:'Explain what broke the hold.',hint:'',points:20}
+];
+const ofu={stage:-1,score:0,holdStart:null,seenSurge:false,scoreLog:[],saved:null};
+const ofuPanel=id('ofu-mission'),ofuResult=id('ofu-result');
+function ofuWrite(key, text){const el=id(key);if(el.textContent!==text)el.textContent=text;}
+function ofuHint(open){id('ofu-hint').setAttribute('aria-expanded',String(open));id('ofu-hint-text').hidden=!open;if(open)ofuWrite('ofu-hint-text',ofuStages[ofu.stage]?.hint||'');}
+function ofuSetStage(n){
+ ofu.stage=n;ofu.holdStart=null;ofuHint(false);ofuLock(n===2);ofuRender('');
+}
+function ofuRender(status){
+ const stage=Math.min(ofu.stage,3), info=ofuStages[stage];if(!info)return;
+ ofuWrite('ofu-task-label',ofu.stage===4?'SCENARIO COMPLETE':`SCENARIO 01 · TASK ${stage+1} OF 4`);
+ ofuWrite('ofu-score',`${ofu.score} / 100`);ofuWrite('ofu-task-title',ofu.stage===4?'Run complete':info.title);
+ ofuWrite('ofu-task-desc',ofu.stage===4?'Your score and feedback are shown in the debrief.':info.desc);
+ ofuWrite('ofu-task-status',status);id('ofu-targets').hidden=stage!==1&&stage!==2;
+ id('ofu-hint').hidden=!info.hint;id('ofu-debrief-open').hidden=ofu.stage<3;
+ ofuPanel.querySelectorAll('.ofu-progress i').forEach((x,i)=>{x.classList.toggle('done',i<ofu.stage);x.classList.toggle('active',i===ofu.stage);});
+}
+function ofuLock(on){for(const [key] of sepFields){const el=id("sep-input-"+key);if(el)el.disabled=on;}}
+function ofuAward(points){ofu.scoreLog[ofu.stage]=points;ofu.score+=points;}
+function ofuSnapshot(){return {inventory:{...inventory},settings:{...separatorSettings},mode:separatorMode,running:separatorRunning};}
+function ofuBegin(retry=false){
+ if(!separatorInterior)return;
+ if(!ofu.saved)ofu.saved=ofuSnapshot();
+ separatorMode='choke';inventory={...initialInventory};separatorSettings={...initialSeparatorSettings,feed:50,pcv:46,oilValve:58,waterValve:33};separatorRunning=false;separatorAccumulator=0;
+ ofu.score=0;ofu.scoreLog=[];ofu.seenSurge=false;
+ if(ofuResult.open)ofuResult.close();
+ displaySheet('');
+ if(!separatorView)openSeparator();
+ ofuPanel.hidden=false;document.body.classList.add('ofu-scenario-active');id('ofu-start').setAttribute('aria-pressed','true');id('sep-reset').textContent='Restart scenario';
+ ofuSetStage(0);syncSeparatorControls();
+ if(retry)id('sep-practice-mode').focus();
+}
+function ofuExit(){
+ if(!ofu.saved)return;ofuLock(false);
+ const orig=ofu.saved;ofu.saved=null;ofu.stage=-1;
+ inventory=orig.inventory;separatorSettings=orig.settings;separatorMode=orig.mode;separatorRunning=orig.running;separatorAccumulator=0;
+ if(ofuResult.open)ofuResult.close();ofuPanel.hidden=true;document.body.classList.remove('ofu-scenario-active');id('ofu-start').setAttribute('aria-pressed','false');id('sep-reset').textContent='Reset';
+ syncSeparatorControls();
+}
+function ofuDebrief(){
+ id('ofu-question').hidden=ofu.stage!==3;id('ofu-summary').hidden=ofu.stage!==4;
+ ofuWrite('ofu-result-title',ofu.stage===4?'Scenario result':'Debrief');
+ if(!ofuResult.open)ofuResult.showModal();
+}
+function ofuAnswer(correct){
+ if(ofu.stage!==3)return;
+ ofuAward(correct?20:0);ofuSetStage(4);
+ ofuWrite('ofu-final-score',`${ofu.score} / 100`);
+ ofuWrite('ofu-feedback',correct?'Correct. The simulated inlet increase drove the readings away from the target bands.':'The exercise raised the simulated inlet flow, not the PCV setting or water cut. Compare the inlet and readings on your next run.');
+ const rows=id('ofu-result-rows');rows.replaceChildren(...ofuStages.map((step,i)=>{const li=document.createElement('li');li.textContent=`${step.title}: ${ofu.scoreLog[i]} / ${step.points}`;return li;}));
+ ofuDebrief();
+}
+function ofuTick(m){
+ id('ofu-start').disabled=!separatorInterior;
+ if(ofu.stage<0)return;
+ if(!separatorView){ofuExit();return;}
+ if(ofu.stage>=3)return;
+ if(m.limit){ofu.holdStart=null;ofuRender('Demo limit reached. Restart the scenario to try again.');return;}
+ if(separatorMode!=='practice'||!separatorRunning||m.feed===0){ofu.holdStart=null;ofuRender(ofu.stage===0?'':'Hold reset. Select Practice inlet and run with flow.');return;}
+ if(ofu.stage===0){ofuAward(20);ofuSetStage(1);}
+ const pressure=Number(formatSep(m.pressure)),oil=Number(formatSep(inventory.oil)),water=Number(formatSep(inventory.water));
+ const within=pressure>=54&&pressure<=64&&oil>=20&&oil<=27&&water>=12&&water<=19;
+ if(ofu.stage===2&&!ofu.seenSurge){
+   // Recovery can't be earned before the interruption has appeared in the actual readings.
+   if(within){ofuRender('Watch for a reading to leave its band before adjusting.');return;}
+   ofu.seenSurge=true;ofuLock(false);
+ }
+ if(!within){ofu.holdStart=null;ofuRender('Outside target band. The hold is not counting.');return;}
+ if(ofu.holdStart===null)ofu.holdStart=inventory.time;
+ const elapsed=inventory.time-ofu.holdStart, dwell=ofu.stage===1?4:5;
+ if(elapsed+1e-6<dwell){ofuRender(`In band · ${Math.floor(elapsed+1e-6)} / ${dwell} s hold`);return;}
+ if(ofu.stage===1){ofuAward(30);separatorSettings.feed=85;syncSeparatorControls();ofuSetStage(2);ofuRender('Watch for a reading to leave its band before adjusting.');}
+ else{ofuAward(30);separatorRunning=false;paintSeparator();ofuSetStage(3);ofuDebrief();}
+}
+id('ofu-start').addEventListener('click',()=>{if(ofu.saved){ofuPanel.scrollIntoView({block:'nearest'});}else ofuBegin();});
+id('ofu-exit').addEventListener('click',()=>{ofuExit();id('ofu-start').focus();});
+id('ofu-hint').addEventListener('click',()=>ofuHint(id('ofu-hint-text').hidden));
+id('ofu-debrief-open').addEventListener('click',ofuDebrief);
+id('ofu-retry').addEventListener('click',()=>ofuBegin(true));
+id('ofu-result-close').addEventListener('click',()=>{ofuResult.close();id('ofu-debrief-open').focus();});
+ofuResult.addEventListener('cancel',()=>id('ofu-debrief-open').focus());
+ofuResult.querySelectorAll('[data-ofu-answer]').forEach(b=>b.addEventListener('click',()=>ofuAnswer(b.dataset.ofuAnswer==='inlet')));
+id('sep-reset').addEventListener('click',e=>{if(ofu.saved){e.stopImmediatePropagation();ofuBegin(true);}},true);
+
+// Keep native slider keys from also panning the simulator camera.
+for(const el of [id('separator-panel'),ofuResult])el.addEventListener('keydown',e=>{if(ofu.saved && (e.key.startsWith('Arrow') || e.key.toLowerCase()==='c'))e.stopPropagation();});
+
         window.onload = init;
     </script>
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>

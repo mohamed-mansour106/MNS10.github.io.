@@ -113,6 +113,10 @@
 @media (max-width:600px){.choke-panel button{min-height:34px!important}.choke-panel button.well-control,.choke-step button{min-height:44px!important}.dash-section:has(.choke-panel){overflow:visible}.choke-step{gap:3px}}
 
 #choke-reset-view{min-height:44px;touch-action:manipulation}
+.well-panel{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:100%}.well-panel button{min-height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#173951;color:#fff;border:1px solid #3f6a85;border-radius:6px;font-size:10px;touch-action:manipulation}.well-panel button[aria-pressed=true]{background:#17634f;border-color:#52b59a}.well-panel b{font-weight:700}.well-panel p{grid-column:1/-1;margin:2px 0 0;font-size:10px;color:#9fb6c4;text-align:center}
+#tank-focus{min-height:44px;background:#173951;touch-action:manipulation}#tank-focus[hidden]{display:none}
+.pump-panel{display:grid;gap:6px;width:100%}.pump-panel label{display:grid;gap:2px;background:#173951;border:1px solid #3f6a85;border-radius:6px;padding:5px 7px;color:#fff;font-size:10px;text-align:left}.pump-panel input{width:100%;accent-color:#e1a74d;touch-action:pan-y;min-height:28px}.pump-panel span{color:#ffd184;font-weight:800}.pump-panel p{grid-column:1/-1;margin:2px 0 0;font-size:10px;color:#9fb6c4;text-align:center}
+.tank-panel{display:grid;gap:5px;width:100%}.tank-panel output{color:#ffd184;font-weight:800}.tank-level-row{display:flex;justify-content:space-between;align-items:center;gap:6px}.tank-panel progress{width:100%;height:7px;accent-color:#e1a74d}.tank-panel button{min-height:33px;width:100%;box-sizing:border-box}.tank-panel button:disabled{opacity:.55}.tank-panel #tank-dump:not(:disabled){background:#633b15;color:#fff6df}.tank-panel p{margin:0;color:#c6d8e8;font-size:10px}.dash-section:has(.tank-panel){justify-content:flex-start}
     </style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -121,6 +125,7 @@
     <div id="cam-overlay">
         <button id="sim-camera" type="button" aria-pressed="false" style="background: rgba(0, 123, 255, 0.7);">المنظور (C)</button>
         <button id="choke-focus" type="button" hidden>عرض التشوك</button>
+        <button id="tank-focus" type="button" hidden>عرض تانك الزيت</button>
         <button id="choke-reset-view" type="button" hidden>ضبط عرض التشوك</button>
     </div>
 
@@ -329,6 +334,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             refreshChokePanel();
         }
         function focusManifold() {
+            if(tankView)closeTankView();
             if (!manifoldMesh) return;
             if (!chokeView) chokeView = { pos:camera.position.clone(), target:controls.target.clone(), worker:isWorkerView, equipment:selectedMachine };
             isWorkerView = false;
@@ -412,6 +418,84 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             return null;
         }
 
+        // Training preview only: illustrative liquid volume, not operating guidance.
+        let oilTank, oilVolume, oilSurface, tankView=null, tankDumping=false, tankLastFrame=0;
+        const oilBase=1.22, oilTravel=12.1, oilDemo=60;
+        function mountOilTank(){
+            const root=new THREE.Group();root.name='SurgeTank';root.position.set(11.9,.012,17.85);
+            const steel=new THREE.MeshStandardMaterial({color:0x839bad,metalness:.55,roughness:.34});
+            const trim=new THREE.MeshStandardMaterial({color:0x273849,metalness:.5,roughness:.38});
+            const gold=new THREE.MeshStandardMaterial({color:0xb06d25,roughness:.42,emissive:0x2c1304});
+            const sheen=new THREE.MeshStandardMaterial({color:0xe9a94e,roughness:.22,emissive:0x3c1e06});
+            const glass=new THREE.MeshBasicMaterial({color:0x74c2ee,transparent:true,opacity:.15,side:THREE.DoubleSide,depthWrite:false});
+            const pipe=new THREE.MeshStandardMaterial({color:0x547585,roughness:.4});
+            const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);root.add(o);return o;};
+            const cyl=(r,h,m,y)=>add(new THREE.CylinderGeometry(r,r,h,48),m,0,y,0);
+            for(const z of [-1.56,1.56])add(new THREE.BoxGeometry(5.5,.48,.52),trim,0,.24,z);
+            cyl(2.51,.42,steel,.93);cyl(2.46,.26,trim,1.15);
+            const shell=add(new THREE.CylinderGeometry(2.44,2.44,12.25,64,1,true),glass,0,7.31,0);shell.renderOrder=3;
+            for(const y of [1.26,7.28,13.4]){const ring=add(new THREE.TorusGeometry(2.45,.085,10,64),steel,0,y,0);ring.rotation.x=Math.PI/2;}
+            for(const a of [Math.PI*.2,Math.PI*.8,Math.PI*1.35,Math.PI*1.85]){
+                add(new THREE.CylinderGeometry(.068,.068,12.4,10),steel,Math.cos(a)*2.43,7.32,Math.sin(a)*2.43);
+            }
+            const lid=add(new THREE.CylinderGeometry(1.9,2.47,.42,48),steel,0,13.61,0);
+            cyl(.54,.18,trim,13.89);cyl(.26,.40,pipe,14.16);
+            const nozzle=add(new THREE.CylinderGeometry(.38,.38,.65,24),pipe,0,1.32,-2.59);nozzle.rotation.x=Math.PI/2;
+            oilVolume=cyl(2.38,1,gold,oilBase);oilSurface=cyl(2.38,.045,sheen,oilBase);
+            const sx=2.26,sz=.96;
+            add(new THREE.BoxGeometry(.095,12.1,.105),trim,sx,oilBase+oilTravel*.5,sz);
+            for(const v of [0,25,50,75,100]){
+                const y=oilBase+oilTravel*v/100;
+                add(new THREE.BoxGeometry(.40,.047,.08),steel,sx+.14,y,sz+.03);
+                const c=document.createElement('canvas');c.width=192;c.height=72;const ctx=c.getContext('2d');ctx.fillStyle='#101922';ctx.fillRect(0,0,192,72);ctx.font='bold 51px Arial';ctx.fillStyle='#f5f8fb';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(v)+'%',96,38);
+                const tex=new THREE.CanvasTexture(c),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));sp.scale.set(1.52,.57,1);sp.position.set(sx+.83,y,sz+.16);sp.renderOrder=4;root.add(sp);
+            }
+            oilTank=root;scene.add(root);document.getElementById('tank-focus').hidden=false;paintOilTank();
+        }
+        function paintOilTank(){
+            if(!oilVolume) return;
+            const h=oilTravel*sim.tankLevel/100;
+            oilVolume.visible=oilSurface.visible=h>.001;
+            oilVolume.scale.y=Math.max(.001,h);oilVolume.position.y=oilBase+h*.5;oilSurface.position.y=oilBase+h;
+            const output=document.getElementById('tank-level');
+            if(output){const v=sim.tankLevel.toFixed(1)+'%';if(output.textContent!==v)output.textContent=v;
+                const bar=document.getElementById('tank-meter');bar.value=sim.tankLevel;
+                const btn=document.getElementById('tank-dump');btn.textContent=tankDumping?'إيقاف التفريغ':'تفريغ (Dump)';btn.disabled=!tankDumping&&sim.tankLevel<=0;
+            }
+        }
+        function updateOilTank(now){
+            const dt=tankLastFrame?Math.min(.1,(now-tankLastFrame)/1000):0;tankLastFrame=now;
+            if(tankDumping)sim.tankLevel=Math.max(0,sim.tankLevel-22*dt);
+            sim.tankLevel=Math.max(0,Math.min(100,sim.tankLevel));
+            if(tankDumping&&sim.tankLevel===0){tankDumping=false;const s=document.getElementById('tank-state');if(s)s.textContent='وصل المستوى إلى صفر';}
+            paintOilTank();
+        }
+        function buildTankPanel(ui){
+            ui.innerHTML=`<div class="tank-panel"><div class="tank-level-row"><span>مستوى الزيت</span><output id="tank-level" dir="ltr"></output></div><progress id="tank-meter" max="100" aria-label="مستوى الزيت"></progress><button id="tank-sample" type="button">حمّل عينة 60%</button><button id="tank-dump" type="button">تفريغ (Dump)</button><p id="tank-state" role="status">محاكاة تعليمية فقط</p></div>`;
+            const status=ui.querySelector('#tank-state');
+            ui.querySelector('#tank-sample').onclick=()=>{tankDumping=false;sim.tankLevel=oilDemo;status.textContent='مستوى تجريبي';paintOilTank();};
+            ui.querySelector('#tank-dump').onclick=()=>{if(sim.tankLevel===0)return;tankDumping=!tankDumping;status.textContent=tankDumping?'المستوى بينزل':'التفريغ متوقف';paintOilTank();};
+            if(tankDumping)status.textContent='المستوى بينزل';paintOilTank();
+        }
+        function closeTankView(){
+            if(!tankView)return;
+            const old=tankView;tankView=null;controls.target.copy(old.target);camera.position.copy(old.pos);controls.update();
+            controls.enabled=!old.worker;isWorkerView=old.worker;document.getElementById('sim-camera').setAttribute('aria-pressed',String(old.worker));
+            document.getElementById('tank-focus').textContent='عرض تانك الزيت';
+            if(old.equipment)handleSelection(old.equipment);
+            else{selectedMachine=null;document.getElementById('equipment-name').hidden=true;document.getElementById('dynamic-ui').textContent='انقر على أي معدة في الموقع لتظهر خياراتها هنا';}
+        }
+        function focusTank(){
+            if(!oilTank)return;
+            if(chokeView)restoreManifoldView();
+            if(tankView){closeTankView();return;}
+            tankView={target:controls.target.clone(),pos:camera.position.clone(),equipment:selectedMachine,worker:isWorkerView};
+            isWorkerView=false;controls.enabled=true;document.getElementById('sim-camera').setAttribute('aria-pressed','false');handleSelection('SurgeTank');
+            const c=oilTank.position.clone().add(new THREE.Vector3(.25,7.14,0));
+            controls.target.copy(c);camera.position.copy(c).add(new THREE.Vector3(.40,.15,1).normalize().multiplyScalar(30));controls.update();
+            document.getElementById('tank-focus').textContent='رجوع للموقع';
+        }
+
         function init() {
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x050505);
@@ -464,10 +548,11 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
                 });
             };
 
-            loadM('wellhead.glb', {x: -25, y: 6.5, z: 0.5}, 7, "Wellhead");
+            mountWellhead();
             installManifold(loadM);
             loadM('separator.glb', {x: 10, y: 4, z: -5}, 8, "Separator", 270);
-            loadM('SurgeTank.glb', {x: 12, y: 8, z: 18}, 8, "SurgeTank");
+            mountOilTank();
+            mountPumpUnit();
             loadM('burnerboom.glb', {x: 35, y: 5, z: 0}, 10, "BurnerBoom", 270);
 
             // الأنابيب
@@ -506,6 +591,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
 
             const cameraButton = document.getElementById('sim-camera');
             cameraButton.addEventListener('click', toggleCamera);
+            document.getElementById('tank-focus').addEventListener('click',focusTank);
             document.getElementById('choke-focus').addEventListener('click',() => chokeView ? restoreManifoldView() : focusManifold());
             document.getElementById('choke-reset-view').addEventListener('click',focusManifold);
             window.addEventListener('keydown', e => {
@@ -532,30 +618,134 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
                 if(hits.length > 0) {
                     const hitMesh = hits[0].object;
                     let obj = hitMesh;
-                    while(obj.parent && !["Wellhead", "Separator", "ChokeManifold", "SurgeTank", "BurnerBoom"].includes(obj.name)) obj = obj.parent;
+                    while(obj.parent && !["Wellhead", "Separator", "ChokeManifold", "SurgeTank", "BurnerBoom", "Pump"].includes(obj.name)) obj = obj.parent;
                     if (obj === manifoldMesh) {
                         const part = pickManifoldPart(hitMesh);
                         if (typeof part === 'number') { activateGateOrChoke(part); return; }
                         if (part) { showManifoldPart(part); return; }
+                    }
+                    if (obj.name === 'Wellhead') {
+                        let o = hitMesh; while (o && o !== obj && !Number.isInteger(o.userData.valve)) o = o.parent;
+                        if (o && Number.isInteger(o.userData.valve)) toggleWell(o.userData.valve);
                     }
                     if(obj.name) handleSelection(obj.name);
                 }
             });
         }
 
+
+        const wellNames=["Swap Valve", "Wing Valve", "Production Valve", "Master Valve", "Annulus Valve (left)", "Annulus Valve (right)"];const wellStates=wellNames.map(()=>false);let wellWheels=[];
+        function mountWellhead(){
+            const T=THREE,g=new T.Group(),wheels=wellWheels,states=wellStates;g.name='Wellhead';
+            const mat=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness});
+const blue=mat(0xc0281f,.30,.38),deep=mat(0x8f1c17,.35,.40),cap=mat(0xd2433a,.30,.36),metal=mat(0xb9b7b2,.55,.38),red=mat(0x3a4048,.30,.45),green=mat(0x1b806b,.35,.34),dial=mat(0xd4e5ee,.1,.47),dark=mat(0x202a38,.1,.47);
+function mesh(geo,m,p,parent=g){const o=new T.Mesh(geo,m);if(p)o.position.set(...p);parent.add(o);return o;}
+function rod(a,b,r,m,seg=24,parent=g){a=new T.Vector3(...a);b=new T.Vector3(...b);const d=b.clone().sub(a),o=mesh(new T.CylinderGeometry(r,r,d.length(),seg),m,null,parent);o.position.copy(a.addScaledVector(d,.5));o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o;}
+const v=a=>new T.Vector3(...a);const plus=(p,a,k)=>v(p).addScaledVector(v(a),k).toArray();const Y=[0,1,0],X=[1,0,0],Z=[0,0,1];
+function flange(p,a,r=.49,n=8){rod(plus(p,a,-.079),plus(p,a,.085),r,deep);rod(plus(p,a,.059),plus(p,a,.105),r*.92,cap);const dv=v(a);const u=new T.Vector3().crossVectors(dv,Math.abs(dv.y)>.9?new T.Vector3(1,0,0):new T.Vector3(0,1,0)).normalize();const w=new T.Vector3().crossVectors(dv,u).normalize();for(let j=0;j<n;j++){const t=j*2*Math.PI/n,q=v(p).addScaledVector(u,Math.cos(t)*r*.77).addScaledVector(w,Math.sin(t)*r*.77).toArray();rod(plus(q,a,.081),plus(q,a,.145),.04,metal,6);}}
+function body(p,w,h,d){return mesh(new T.BoxGeometry(w,h,d),blue,p);}
+function run(a,b,r=.29){return rod(a,b,r,blue);}
+function head(p,a,r=.22){flange(p,a,r*1.3,6);rod(plus(p,a,.10),plus(p,a,.19),r,deep);}
+function hand(i,p,a,r=.43){
+  const center=plus(p,a,1.02);rod(p,plus(p,a,.19),.31,deep);flange(plus(p,a,.18),a,.38);rod(plus(p,a,.21),plus(p,a,.56),.27,blue);rod(plus(p,a,.54),plus(p,a,.68),.29,cap);rod(plus(p,a,.64),center,.07,metal);
+  const group=new T.Group();group.position.set(...center);group.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),v(a));g.add(group);const rotor=new T.Group();group.add(rotor);
+  const rim=mesh(new T.TorusGeometry(r,.042,11,42),red,null,rotor);rim.userData.valve=i;
+  for(const t of [0,2.0944,4.1888]){const spoke=rod([0,0,0],[r*Math.cos(t),r*Math.sin(t),0],.026,red,10,rotor);spoke.userData.valve=i;}
+  const hub=rod([0,0,-.052],[0,0,.064],.11,metal,20,rotor);hub.userData.valve=i;
+  const hit=mesh(new T.CircleGeometry(r,24),new T.MeshBasicMaterial({visible:false,side:T.DoubleSide}),null,rotor);hit.userData.valve=i;
+  wheels[i]={group,rotor,rim,pieces:rotor.children.filter(x=>x.material===red)};
+}
+function gauge(x,y,z){run([x,y,z],[x,y+.29,z],.046);rod([x,y+.34,z-.035],[x,y+.34,z+.06],.15,deep);rod([x,y+.34,z+.059],[x,y+.34,z+.063],.128,dial,28);rod([x,y+.34,z+.073],[x+.056,y+.40,z+.073],.008,dark,8);}
+// Six visible controls, placed after the red reference tree photo.
+rod([0,.05,0],[0,2.05,0],.62,deep);flange([0,.2,0],Y,.74,12);flange([0,1.98,0],Y,.70,12);rod([0,2.0,0],[0,2.5,0],.42,blue);
+run([0,2.4,0],[0,6.2,0],.32);
+for(const y of [2.55,3.30,3.75,5.28,5.95])flange([0,y,0],Y,.42,8);
+// Master valve, center.
+body([0,2.95,0],.75,.60,.70);hand(3,[0,2.95,.28],Z,.43);
+// Cross with production (image-left) and wing (image-right) branches.
+body([0,4.55,0],.85,.62,.70);run([-2.05,4.55,0],[2.05,4.55,0],.29);
+body([-1.25,4.55,0],.60,.58,.68);flange([-.88,4.55,0],X,.35);flange([-1.62,4.55,0],X,.35);head([-2.05,4.55,0],[-1,0,0],.23);hand(2,[-1.25,4.55,.26],Z,.38);
+body([1.30,4.55,0],.66,.62,.70);flange([.92,4.55,0],X,.35);flange([1.72,4.55,0],X,.35);head([2.05,4.55,0],X,.23);hand(1,[1.30,4.55,.26],Z,.38);
+// Swap valve at the top.
+body([0,5.62,0],.70,.58,.66);hand(0,[0,5.62,.26],Z,.38);rod([0,5.95,0],[0,6.25,0],.30,blue);flange([0,6.22,0],Y,.38);
+// Two annulus valves on the lower body.
+run([-.42,1.15,0],[-1.45,1.15,0],.21);body([-1.10,1.15,0],.48,.43,.51);flange([-.76,1.15,0],X,.28,6);head([-1.45,1.15,0],[-1,0,0],.20);hand(4,[-1.10,1.15,.20],Z,.34);
+run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,1.15,0],X,.28,6);head([1.45,1.15,0],X,.20);hand(5,[1.10,1.15,.20],Z,.34);
+
+            g.scale.setScalar(2.05);g.position.set(-24.2,0,.5);scene.add(g);
+            const greenM=green,redM=red;
+            (function spin(){requestAnimationFrame(spin);wheels.forEach((w,i)=>{if(!w)return;w.rotor.rotation.z+=(Number(states[i])*1.65-w.rotor.rotation.z)*.15;w.pieces.forEach(x=>{x.material=states[i]?greenM:redM;});});})();
+        }
+        function toggleWell(i){wellStates[i]=!wellStates[i];}
+
+        const pumpState={gear:1,rpm:100,ang:0};let pumpParts=null;
+        function mountPumpUnit(){
+            const T=THREE,g=new T.Group();g.name='Pump';
+            const mat=(c,m=.3,r=.45)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+            const steel=mat(0xb8c2cb,.7,.3),blue=mat(0x2b5b8c),dark=mat(0x2a3441,.4,.5),orange=mat(0xd9702a),skid=mat(0x4c5a68,.3,.6),brass=mat(0xc79a4a,.6,.3),lampOff=mat(0x39424d),lampOn=new T.MeshStandardMaterial({color:0x2fd08a,emissive:0x1fa56b,emissiveIntensity:.9});
+            const add=(geo,m,p,rot,parent=g)=>{const o=new T.Mesh(geo,m);if(p)o.position.set(...p);if(rot)o.rotation.set(...rot);parent.add(o);return o;};
+            const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(r,l,s=32)=>new T.CylinderGeometry(r,r,l,s);
+            const X=[0,0,Math.PI/2];
+            add(box(8.2,.22,3.4),skid,[0,.11,0]);
+            for(const z of [-1.5,1.5])add(box(8.2,.16,.22),dark,[0,.01,z]);
+            add(cyl(.72,2.0),blue,[-3.55,.98,0],X);add(cyl(.5,.5),dark,[-4.75,.98,0],X);
+            add(box(1.5,1.55,1.5),orange,[-1.95,1.0,0]);
+            add(cyl(.22,.6),steel,[-2.85,.98,0],X);
+            add(box(2.2,1.6,2.2),blue,[-.15,1.02,0]);add(box(2.3,.16,2.3),dark,[-.15,1.88,0]);
+            add(box(1.1,1.4,2.7),steel,[2.55,.98,0]);
+            add(cyl(.2,2.9),brass,[2.55,1.9,0],[Math.PI/2,0,0]);add(cyl(.2,2.9),brass,[2.55,.38,0],[Math.PI/2,0,0]);
+            add(cyl(.16,.8),brass,[2.55,2.3,1.45]);
+            const R=.5,zs=[-.8,0,.8],plungers=[];
+            zs.forEach((z,i)=>{const p=add(cyl(.36,1.5),steel,[1.3,1.0,z],X);const cx=add(box(.38,.34,.34),orange,[0,1.0,z]);plungers.push({p,cx,ph:i*2*Math.PI/3});});
+            const fly=new T.Group();fly.position.set(-.15,1.02,1.42);g.add(fly);add(cyl(.82,.16,48),dark,[0,0,0],[Math.PI/2,0,0],fly);add(cyl(.12,.2),steel,[0,0,.12],[Math.PI/2,0,0],fly);add(box(.2,.2,.1),orange,[.55,0,.1],null,fly);
+            const lamps=[1,2,3,4,5].map((n,i)=>add(new T.SphereGeometry(.09,16,12),lampOff,[-2.55+i*.24,1.5,.77]));
+            const lever=add(box(.1,.5,.1),steel,[-1.95,1.95,0]);const knob=add(new T.SphereGeometry(.14,16,12),orange,[-1.95,2.25,0]);
+            for(const x of [-3.9,3.9])for(const z of [-1.5,1.5])add(box(.14,.7,.14),dark,[x,.55,z]);
+            g.scale.setScalar(1.4);g.position.set(26,0,10);g.rotation.y=-.5;scene.add(g);
+            pumpParts={plungers,fly,lamps,lever,knob,R,lampOn,lampOff};
+        }
+        function tickPump(now){
+            if(!pumpParts)return;
+            if(tickPump.last===undefined)tickPump.last=now;
+            const dt=Math.min(.25,(now-tickPump.last)/1000);tickPump.last=now;
+            pumpState.ang+=dt*(pumpState.rpm/60)*2*Math.PI*.02;
+            const P=pumpParts;
+            P.plungers.forEach(o=>{const s=P.R*Math.cos(pumpState.ang+o.ph);o.p.position.x=1.3+s;o.cx.position.x=.30+s;});
+            P.fly.rotation.z=-pumpState.ang;
+            P.lamps.forEach((l,i)=>{l.material=(i+1===pumpState.gear)?P.lampOn:P.lampOff;});
+            P.knob.position.x=-1.95+(pumpState.gear-3)*.2;P.lever.position.x=P.knob.position.x;
+        }
+        function buildPumpPanel(ui){
+            ui.innerHTML='<div class="pump-panel">'
+              +'<label><b dir="ltr">Gear lever (1-5)</b><input dir="ltr" type="range" id="pump-gear" min="1" max="5" step="1" value="'+pumpState.gear+'"><span dir="ltr" id="pump-gear-out">Gear '+pumpState.gear+'</span></label>'
+              +'<label><b dir="ltr">RPM lever (100-3000)</b><input dir="ltr" type="range" id="pump-rpm" min="100" max="3000" step="50" value="'+pumpState.rpm+'"><span dir="ltr" id="pump-rpm-out">'+pumpState.rpm+' RPM</span></label>'
+              +'<p>عرض بصري فقط، بدون ضغط أو تدفق</p></div>';
+            const gear=ui.querySelector('#pump-gear'),rpm=ui.querySelector('#pump-rpm');
+            gear.oninput=()=>{pumpState.gear=Number(gear.value);ui.querySelector('#pump-gear-out').textContent='Gear '+gear.value;};
+            rpm.oninput=()=>{pumpState.rpm=Number(rpm.value);ui.querySelector('#pump-rpm-out').textContent=rpm.value+' RPM';};
+        }
+        function buildWellPanel(ui){
+            ui.innerHTML='<div class="well-panel">'+wellNames.map((n,i)=>'<button type="button" data-well="'+i+'" aria-pressed="'+wellStates[i]+'"><b dir="ltr">'+n+'</b><span dir="ltr">'+(wellStates[i]?'Open':'Closed')+'</span></button>').join('')+'<p>عرض بصري فقط، بدون ضغط أو تدفق</p></div>';
+            ui.querySelectorAll('[data-well]').forEach(btn=>{btn.onclick=()=>{toggleWell(Number(btn.dataset.well));buildWellPanel(ui);};});
+        }
+
         function handleSelection(name) {
             selectedMachine = name;
             const equipment = document.getElementById('equipment-name');
-            const names = {Wellhead:'Wellhead',ChokeManifold:'Choke Manifold',Separator:'Separator',SurgeTank:'Surge Tank',BurnerBoom:'Burner Boom'};
+            const names = {Wellhead:'Wellhead',ChokeManifold:'Choke Manifold',Separator:'Separator',SurgeTank:'Oil Surge Tank',BurnerBoom:'Burner Boom',Pump:'Reinjection Pump'};
             equipment.textContent = names[name] || name;
             equipment.hidden = false;
             const ui = document.getElementById('dynamic-ui');
             if (name === "ChokeManifold") {
                 buildChokePanel(ui);
             } else if (name === "SurgeTank") {
-                ui.innerHTML = `<div>Tank: ${sim.tankLevel.toFixed(1)}%</div><button onclick="sim.tankLevel=0; handleSelection('SurgeTank')">تفريغ الخزان</button>`;
+                buildTankPanel(ui);
             } else if (name === "Separator") {
                 ui.innerHTML = `<div>Separator PSI: ${Math.floor(sim.press)}</div><p>الوحدة تعمل بكفاءة</p>`;
+            } else if (name === "Wellhead") {
+                buildWellPanel(ui);
+            } else if (name === "Pump") {
+                buildPumpPanel(ui);
             } else if (name === "BurnerBoom") {
                 ui.innerHTML = `<p>Burner: ${sim.isOpen && sim.choke > 0 ? 'مشتعل' : 'مطفأ'}</p>`;
             } else { ui.innerHTML = `<p>جاهز</p>`; }
@@ -564,6 +754,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
         function toggleCamera() {
             if (!controls || !worker) return;
             if (chokeView) restoreManifoldView();
+            if (tankView) closeTankView();
             isWorkerView = !isWorkerView;
             controls.enabled = !isWorkerView;
             document.getElementById('sim-camera').setAttribute('aria-pressed', String(isWorkerView));
@@ -614,7 +805,10 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             document.getElementById('n-press').style.transform = `rotate(${(sim.press/1000)*180-90}deg)`;
             document.getElementById('v-press').innerText = Math.floor(sim.press);
 
-            tickManifold(performance.now());
+            const now=performance.now();
+            updateOilTank(now);
+            tickManifold(now);
+            tickPump(now);
             renderer.render(scene, camera);
         }
         window.onload = init;

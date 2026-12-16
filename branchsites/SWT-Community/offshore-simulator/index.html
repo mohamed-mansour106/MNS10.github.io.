@@ -1,1 +1,1268 @@
-Offshore Well Testing Simulator - placeholder, replaced by the full simulator page.
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Offshore Well Testing Simulator</title>
+    <style>
+        :root { --accent: #00ffcc; --bg: rgba(10, 10, 10, 0.98); --panel-border: #333; }
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', sans-serif; background: #000; touch-action: none; }
+        
+        
+        canvas { display: block; }
+
+        
+        #dashboard {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: var(--bg);
+            border-top: 2px solid var(--accent);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; 
+            height: 200px;
+            z-index: 1000;
+            pointer-events: auto;
+            padding: 5px;
+            gap: 10px;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.9);
+        }
+
+        .dash-section {
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            padding: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h4 { margin: 0 0 5px 0; color: #fff; font-size: 12px; text-align: center; border-bottom: 1px solid #444; padding-bottom: 3px; }
+
+        
+        .move-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 140px; margin: 0 auto; }
+        .btn-ctrl { 
+            background: #222; color: #fff; border: 1px solid #444; 
+            height: 40px; display: flex; align-items: center; justify-content: center;
+            border-radius: 6px; cursor: pointer; user-select: none; font-size: 35px; 
+        }
+        .btn-ctrl:active { background: var(--accent); color: #000; }
+
+        
+        .gauge-container { display: flex; justify-content: space-around; align-items: center; height: 100%; }
+        .gauge-circle { width: 45px; height: 45px; border: 2px solid #444; border-radius: 50%; position: relative; background: #050505; }
+        .gauge-needle { width: 2px; height: 22px; background: #ff3300; position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; transition: transform 0.4s; }
+        .gauge-label { font-size: 10px; color: var(--accent); text-align: center; margin-top: 2px; }
+
+        
+        #dynamic-ui { color: #fff; font-size: 11px; text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+        button { padding: 8px; cursor: pointer; background: #333; color: white; border: 1px solid #555; border-radius: 4px; font-weight: bold; font-size: 11px; }
+        .active-btn { background: #c00; border-color: #f00; }
+
+        
+        #cam-overlay { position: absolute; top: 15px; left: 15px; pointer-events: auto; }
+
+        @media (max-width: 600px) {
+            body { display: flex; flex-direction: column; touch-action: auto; }
+            canvas { order: 0; flex: none; touch-action: none; }
+            #cam-overlay { z-index: 1001; }
+            #sim-camera { min-width: 44px; min-height: 44px; touch-action: manipulation; }
+            #dashboard {
+                position: static; order: 1; flex: none;
+                box-sizing: border-box;
+                height: auto;
+                max-height: 68dvh; overflow: auto;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+                padding: 6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+            }
+            .dash-section { min-width: 0; padding: 6px; justify-content: flex-start; overflow: visible; }
+            .dash-section h4 { font-size: 13px; line-height: 18px; margin-bottom: 5px; }
+            .move-controls { direction: ltr; width: min(100%, 144px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .btn-ctrl { box-sizing: border-box; width: 100%; min-height: 44px; font-size: 27px; touch-action: none; padding: 0; }
+            #dynamic-ui { min-height: 88px; height: auto; flex: 1; font-size: 12px; }
+            #dynamic-ui button { min-height: 44px; }
+            .dash-section:nth-child(3) { grid-column: span 2; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+            .dash-section:nth-child(3) h4 { margin: 0; padding: 0; border: 0; }
+            .gauge-container { height: auto; gap: 17px; }
+            .gauge-circle { width: 34px; height: 34px; }
+            .gauge-needle { height: 16px; }
+            .gauge-label { font-size: 11px; white-space: nowrap; }
+        }
+        @media (max-width: 340px) { .move-controls { gap: 2px; } }
+        #equipment-name { margin: 0 0 4px; text-align: center; color: #fff; font-size: 12px; }
+#cam-overlay{display:flex;gap:4px;direction:ltr}
+#choke-focus{min-height:44px;touch-action:manipulation;background:#173951}
+#choke-focus[hidden],#choke-tags[hidden]{display:none}
+#choke-tags{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden;direction:ltr}
+#choke-tags span{position:absolute;transform:translate(-50%,-100%);padding:2px 5px;color:#e8f5ff;background:#132438;border:1px solid #537897;border-radius:6px;font-size:11px;font-weight:bold;white-space:nowrap;line-height:1.2}
+#choke-tags span[data-part="5"]{color:#ffe365;border-color:#a78b26}
+#choke-tags span.on{background:#184328;border-color:#78bb89}
+.choke-panel{display:grid;gap:5px;width:100%;direction:ltr;box-sizing:border-box}
+.choke-panel button,.choke-panel input{min-width:0;box-sizing:border-box}
+.choke-panel button{padding:3px 4px;font-size:11px;touch-action:manipulation}
+.choke-panel button[disabled]{opacity:.5;cursor:default}
+.choke-gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.choke-gates button[aria-pressed="true"]{background:#184328;border-color:#78bb89}
+.choke-step{display:grid;grid-template-columns:minmax(32px,1fr) auto minmax(32px,1fr);gap:4px;align-items:center;white-space:nowrap}
+.choke-panel output{font-weight:bold;color:#ffe365}
+.choke-panel input[type=range]{width:100%;margin:0}
+.choke-hint{color:#b7c4d0;font-size:10px;margin:0;text-align:center;direction:ltr}
+#choke-part-status{color:#deebf5;font-size:11px;min-height:2.4em;line-height:1.2}
+.dash-section:has(.choke-panel){justify-content:flex-start;overflow:auto}
+@media (max-width:600px){.choke-panel button{min-height:34px!important}.choke-panel button.well-control,.choke-step button{min-height:44px!important}.dash-section:has(.choke-panel){overflow:visible}.choke-step{gap:3px}}
+
+#choke-reset-view{min-height:44px;touch-action:manipulation}
+.well-panel{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:100%}.well-panel button{min-height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#173951;color:#fff;border:1px solid #3f6a85;border-radius:6px;font-size:10px;touch-action:manipulation}.well-panel button[aria-pressed=true]{background:#17634f;border-color:#52b59a}.well-panel b{font-weight:700}.well-panel p{grid-column:1/-1;margin:2px 0 0;font-size:10px;color:#9fb6c4;text-align:center}
+#tank-focus{min-height:44px;background:#173951;touch-action:manipulation}#tank-focus[hidden]{display:none}
+.pump-panel{display:grid;gap:6px;width:100%}.pump-panel label{display:grid;gap:2px;background:#173951;border:1px solid #3f6a85;border-radius:6px;padding:5px 7px;color:#fff;font-size:10px;text-align:left}.pump-panel input{width:100%;accent-color:#e1a74d;touch-action:pan-y;min-height:28px}.pump-panel span{color:#ffd184;font-weight:800}.pump-panel p{grid-column:1/-1;margin:2px 0 0;font-size:10px;color:#9fb6c4;text-align:center}
+.tank-panel{display:grid;gap:5px;width:100%}.tank-panel output{color:#ffd184;font-weight:800}.tank-level-row{display:flex;justify-content:space-between;align-items:center;gap:6px}.tank-panel progress{width:100%;height:7px;accent-color:#e1a74d}.tank-panel button{min-height:33px;width:100%;box-sizing:border-box}.tank-panel button:disabled{opacity:.55}.tank-panel #tank-dump:not(:disabled){background:#633b15;color:#fff6df}.tank-panel p{margin:0;color:#c6d8e8;font-size:10px}.dash-section:has(.tank-panel){justify-content:flex-start}
+#cam-overlay{z-index:1002;right:8px;flex-wrap:wrap}
+#cam-overlay button{min-height:44px;padding:6px 8px;touch-action:manipulation}
+#separator-focus{background:#175c4e;color:#e6fff8;border-color:#46aa95}#separator-focus:disabled{opacity:.55}
+#separator-panel[hidden],#separator-hud[hidden]{display:none!important}
+body.sep-inspecting #dashboard{display:none}
+        body.sep-inspecting #voyage-bar{display:none}
+#separator-panel{position:absolute;z-index:1001;bottom:0;left:0;right:0;box-sizing:border-box;max-height:48dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:10px 12px 14px;background:#111a21;color:#f5faff;border-top:2px solid #5ae3bf;box-shadow:0 -6px 24px #0009;font:13px/1.4 'Segoe UI',sans-serif}
+.sep-panel-inner{display:grid;gap:8px;max-width:980px;margin:0 auto}
+.sep-inline,.sep-controls,.sep-values{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sep-values{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sep-values div,.sep-slider{border:1px solid #355365;background:#162630;border-radius:6px;padding:5px 7px;min-width:0}
+.sep-values div{color:#b7d9e7;font-size:11px}.sep-values output,.sep-slider output{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}.sep-values output{display:block;font-size:16px}
+.sep-slider label{display:flex;justify-content:space-between;align-items:center;gap:4px;color:#d7edf5;font-weight:600;font-size:11px}.sep-slider input{display:block;width:100%;margin:0;min-height:37px;accent-color:#65dbc1;touch-action:pan-y}
+.sep-slider[hidden]{display:none}
+.sep-inline button{font-size:12px;min-height:44px;touch-action:manipulation}.sep-inline button[aria-pressed=true],#sep-run:not(:disabled){background:#155e4e;border-color:#4dcbae}.sep-inline button:disabled{opacity:.65}
+#separator-panel h2,#separator-panel p{margin:0}#separator-panel h2{font-size:16px}#sep-source,#sep-status,#sep-caveat{color:#c3dde5;font-size:11px}#sep-status[data-limit=true]{color:#ffd399}
+#separator-hud{position:absolute;z-index:20;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-around;gap:4px;pointer-events:none;box-sizing:border-box;background:#0d1b24;border:1px solid #50727e;border-radius:7px;color:#aee9dc;padding:5px;font-size:12px;font-variant-numeric:tabular-nums}
+#separator-hud .sep-oil{color:#ffcf6b}#separator-hud .sep-water{color:#78d9ff}#separator-hud strong{color:#f1f7fb}
+#separator-panel button:focus-visible,#separator-panel input:focus-visible,#separator-focus:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+@media(min-width:760px){.sep-panel-inner{grid-template-columns:1fr 1fr}.sep-panel-col{display:grid;align-content:start;gap:8px}}
+@media(max-width:759px){.sep-panel-col{display:grid;gap:8px}}
+    </style>
+    <style>
+        #voyage-bar { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1002; background: var(--bg); border: 1px solid var(--panel-border); border-radius: 8px; padding: 5px 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 96vw; box-sizing: border-box; direction: ltr; }
+        #voyage-bar .voyage-title { color: #fff; font-size: 12px; font-weight: 700; }
+        #voyage-bar button { min-height: 36px; padding: 4px 9px; font-size: 12px; touch-action: manipulation; }
+        #voyage-bar button[aria-pressed="true"] { background: #184328; border-color: #78bb89; }
+        #voyage-bar button:disabled { opacity: .5; }
+        #voyage-status { color: #9fd3c5; font-size: 11px; min-width: 120px; text-align: center; }
+        #lineup-overlay { position: absolute; inset: 0; z-index: 1600; background: rgba(4, 9, 13, 0.97); overflow: auto; padding: 12px; box-sizing: border-box; }
+        #lineup-overlay[hidden] { display: none; }
+        .lineup-card { max-width: 920px; margin: 0 auto; background: #0e1a22; border: 1px solid #2d4a5a; border-radius: 10px; padding: 12px; }
+        .lineup-card h2 { color: #fff; font-size: 16px; margin: 0 0 4px; }
+        .lineup-card p { color: #b9cfdb; font-size: 11px; margin: 0 0 8px; }
+        .lineup-scroll { overflow-x: auto; }
+        .lineup-card svg { display: block; width: 100%; height: auto; }
+        .lineup-card svg text { font-family: 'Segoe UI', sans-serif; }
+        .lineup-unit { cursor: pointer; }
+        .lineup-unit rect { fill: #173952; stroke: #3f6a85; }
+        .lineup-unit:hover rect, .lineup-unit:focus rect { fill: #1d4d70; }
+        .lineup-unit text { fill: #eaf6ff; font-size: 11px; text-anchor: middle; font-weight: 600; pointer-events: none; }
+        .lineup-unit .sub { fill: #9fc3d8; font-size: 9px; font-weight: 400; }
+        #lineup-close { min-height: 40px; margin-top: 8px; touch-action: manipulation; }
+        .ctx-info { color: #d7edf5; font-size: 11px; line-height: 1.45; }
+        .ctx-info b { color: #fff; }
+        @media (max-width: 600px) { #voyage-bar { top: 64px; } }
+    </style>
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+    <div id="cam-overlay">
+        <button id="sim-camera" type="button" aria-pressed="false" style="background: rgba(0, 123, 255, 0.7);">Camera (C)</button>
+        <button id="choke-focus" type="button" hidden>Choke</button>
+        <button id="tank-focus" type="button" hidden>Oil Tank</button>
+        <button id="separator-focus" type="button" disabled>Separator</button>
+        <button id="lineup-open" type="button" style="background: rgba(23, 57, 82, 0.85);">Flow lineup</button>
+        <button id="choke-reset-view" type="button" hidden>Reset Choke View</button>
+    </div>
+
+    <div id="voyage-bar" role="group" aria-label="Voyage controls">
+        <span class="voyage-title">Voyage</span>
+        <button type="button" class="voyage-well" data-well="A" aria-pressed="true">Well A</button>
+        <button type="button" class="voyage-well" data-well="B" aria-pressed="false">Well B</button>
+        <button type="button" class="voyage-well" data-well="C" aria-pressed="false">Well C</button>
+        <button type="button" id="voyage-go">Sail</button>
+        <span id="voyage-status" role="status">At Well A.</span>
+    </div>
+
+    <div id="choke-tags" aria-hidden="true" hidden></div>
+    <div id="dashboard">
+        <div class="dash-section">
+            <h4>Operator controls</h4>
+            <div class="move-controls">
+                <div></div> <button class="btn-ctrl" id="btn-f" type="button" aria-label="Move forward">↑</button> <div></div>
+                <button class="btn-ctrl" id="btn-l" type="button" aria-label="Turn left">←</button> <button class="btn-ctrl" id="btn-b" type="button" aria-label="Move backward">↓</button> <button class="btn-ctrl" id="btn-r" type="button" aria-label="Turn right">→</button>
+            </div>
+        </div>
+
+        <div class="dash-section">
+            <h4>Equipment controls</h4>
+            <p id="equipment-name" aria-live="polite" hidden></p>
+            <div id="dynamic-ui">
+                Select equipment in the scene to see its controls.
+            </div>
+        </div>
+
+        <div class="dash-section">
+            <h4>Scene gauges</h4>
+            <div class="gauge-container">
+                <div>
+                    <div class="gauge-circle"><div id="n-oil" class="gauge-needle"></div></div>
+                    <div class="gauge-label"><span id="v-oil">0</span> BPD</div>
+                </div>
+                <div>
+                    <div class="gauge-circle"><div id="n-press" class="gauge-needle"></div></div>
+                    <div class="gauge-label"><span id="v-press">120</span> PSI</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="separator-hud" hidden aria-label="Live Separator readings">
+        <span>Pressure index <strong id="sep-hud-p">58.1</strong></span><span class="sep-oil">Oil <strong id="sep-hud-o">23.0%</strong></span><span class="sep-water">Water <strong id="sep-hud-w">15.0%</strong></span>
+    </div>
+    <section id="separator-panel" hidden aria-labelledby="separator-title">
+        <div class="sep-panel-inner">
+            <div class="sep-panel-col">
+                <h2 id="separator-title">Separator controls</h2>
+                <div class="sep-inline" role="group" aria-label="Inlet source"><button id="sep-choke-mode" type="button" aria-pressed="true">3D choke</button><button id="sep-practice-mode" type="button" aria-pressed="false">Practice inlet</button></div>
+                <p id="sep-source"></p>
+                <div class="sep-inline"><button id="sep-run" type="button">Run</button><button id="sep-reset" type="button">Reset</button></div>
+                <div class="sep-values" aria-label="Simulated outlet rates"><div>Gas outlet<output id="sep-gas-rate" aria-label="Gas outlet rate"></output></div><div>Oil outlet<output id="sep-oil-rate" aria-label="Oil outlet rate"></output></div><div>Water outlet<output id="sep-water-rate" aria-label="Water outlet rate"></output></div></div>
+                <p id="sep-status" role="status"></p>
+            </div>
+            <div class="sep-panel-col">
+                <div class="sep-controls" id="sep-sliders"></div>
+                <p id="sep-caveat">Training values only. Rates use demo units/sec, pressure is not PSI. Gas feeds the port burner boom, oil feeds the surge tank. The water outlet is handled separately.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="lineup-overlay" hidden role="dialog" aria-label="Flow lineup diagram">
+        <div class="lineup-card">
+            <h2>Offshore well testing flow lineup</h2>
+            <p>Original training diagram. Unit order follows the surface well testing layout and the deck arrangement of this simulator. Tap a unit to inspect it on the vessel. High-pressure line in red, gas in cyan, oil in amber, water in blue, steam in gray, chemical in green. Simulation only, not engineering guidance.</p>
+            <div class="lineup-scroll" id="lineup-diagram"></div>
+            <button id="lineup-close" type="button">Back to the vessel</button>
+        </div>
+    </div>
+
+    <script src="../simulator/three.min.js"></script>
+    <script src="../simulator/GLTFLoader.js"></script>
+    <script src="../simulator/OrbitControls.js"></script>
+
+    <script>
+        // Offshore Well Testing Simulator - training simulation only.
+        const DECK = 6.06;
+        let scene, camera, renderer, controls, loader, worker, rig;
+        let isWorkerView = false;
+        const sim = { choke: 0, press: 120, isOpen: false, tankLevel: 0 };
+        const moveState = { f: false, b: false, l: false, r: false };
+        let fireParticlesGas = [], fireParticlesOil = [];
+        const id = name => document.getElementById(name);
+
+        // ---- Separator 3-phase interior (same physics as the land simulator) ----
+        const fitSeparatorInterior=(()=>{
+const CY=1.65, R=.727, HALF=1.93, DOME=.395;
+const palette={water:0x159bd1,oil:0xf2ae24,gas:0x68eed4};
+const basinY=f=>{
+ f=Math.min(1,Math.max(0,f)); let a=-1,b=1;
+ for(let i=0;i<17;i++) {const y=(a+b)/2;const area=.5+(Math.asin(y)+y*Math.sqrt(1-y*y))/Math.PI;if(area<f)a=y;else b=y;}
+ return b;};
+function crossSection(y0,y1,rad){
+ const clamp=y=>Math.max(-rad,Math.min(rad,y-CY));
+ const low=clamp(y0),high=clamp(y1), width=y=>Math.sqrt(Math.max(0,rad*rad-y*y));
+ const rim=[];
+ for(let i=0;i<=12;i++){const y=low+(high-low)*i/12;rim.push([CY+y,width(y)]);}
+ for(let i=12;i>=0;i--){const y=low+(high-low)*i/12;rim.push([CY+y,-width(y)]);}
+ return rim;}
+function segmentGeometry(y0,y1){
+ const xs=[-HALF-DOME*.995,-HALF-DOME*.88,-HALF-DOME*.65,-HALF-DOME*.35,-HALF,HALF,HALF+DOME*.35,HALF+DOME*.65,HALF+DOME*.88,HALF+DOME*.995];
+ const points=[], indices=[];
+ for(const x of xs){const k=Math.max(0,(Math.abs(x)-HALF)/DOME),rad=R*Math.sqrt(Math.max(.001,1-k*k));
+  for(const [y,z] of crossSection(y0,y1,rad)) points.push(x,y,z);}
+ const sides=26;
+ for(let k=0;k<xs.length-1;k++) for(let j=0;j<sides;j++) {const a=k*sides+j,b=k*sides+(j+1)%sides;indices.push(a,b,a+sides,b,b+sides,a+sides);}
+ for(let j=1;j<sides-1;j++){indices.push(0,j+1,j);const a=(xs.length-1)*sides;indices.push(a,a+j,a+j+1);}
+ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(points,3));g.setIndex(indices);g.computeVertexNormals();return g;}
+function fitSeparatorInterior(model){
+ const vessel=model.getObjectByName('Separator vessel') || model.getObjectByName('Separator_vessel');
+ if(!vessel) return null;
+ const rig=vessel.parent;
+ const shellMaterial=new THREE.MeshPhysicalMaterial({color:0xbce4eb,metalness:.05,roughness:.14,transparent:true,opacity:.19,depthWrite:false,side:THREE.FrontSide});
+ rig.traverse(o=>{
+  const n=o.name.replace(/_/g,' ');
+  if(/dish|head|cap/i.test(n)) o.visible=false;
+  else if(o.isMesh && o!==vessel) o.material=o.material.clone();
+ });
+ vessel.material=shellMaterial; vessel.renderOrder=4;
+ const contents=new THREE.Group();contents.name='Separator contents';rig.add(contents);
+ const create=(color,gas)=>{
+  const material=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:gas?.15:.24,roughness:gas?.6:.28,metalness:.0,side:THREE.DoubleSide,transparent:gas,opacity:gas?.10:1,depthWrite:!gas});
+  const mesh=new THREE.Mesh(new THREE.BufferGeometry(),material);mesh.renderOrder=gas?5:3;contents.add(mesh);return mesh;};
+ const water=create(palette.water,false),oil=create(palette.oil,false),gas=create(palette.gas,true);
+ const dotGeometry=new THREE.SphereGeometry(.023,7,5),dotMaterial=new THREE.MeshBasicMaterial({color:palette.gas});
+ const dots=Array.from({length:18},(_,i)=>{const m=new THREE.Mesh(dotGeometry,dotMaterial);m.renderOrder=7;contents.add(m);return {m,p:(i*.381966)%1,alt:(i*.618034)%1,side:(i*.43845)%1};});
+ let waterY=CY,oilY=CY,lastWater=-1,lastOil=-1,pressure=0;
+ function update(state){
+   waterY=CY-R+2*R*basinY(state.water/100);oilY=waterY+ (CY+R-waterY)*basinY(state.oil/Math.max(.001,100-state.water));pressure=state.pressure;
+   if(Math.abs(waterY-lastWater)<.001&&Math.abs(oilY-lastOil)<.001)return;
+   lastWater=waterY;lastOil=oilY;
+   for(const [mesh,min,max] of [[water,CY-R,waterY],[oil,waterY,oilY],[gas,oilY,CY+R]]){
+     mesh.geometry.dispose();mesh.geometry=segmentGeometry(min,Math.max(min+.004,max));
+   }}
+ function animate(now){
+  const time=now*.00011;
+  for(const d of dots){if(!d.m.visible)continue;
+   const u=(d.p+time*(.36+pressure*.007))%1;
+   const y=oilY+.035+(CY+R-oilY-.05)*(.2+.6*d.alt);
+   const radius=Math.sqrt(Math.max(.001,R*R-(y-CY)**2));
+   d.m.position.set(-HALF+2*HALF*u,y,(d.side*2-1)*radius*.82);}
+  gas.visible=oilY<CY+R-.01;
+  const count=Math.round(Math.min(18,Math.max(0,pressure/7)));
+  dots.forEach((d,i)=>{d.m.visible=i<count;});}
+ return {update,animate};}
+return fitSeparatorInterior;})();
+
+        const initialInventory={gas:36,oil:23,water:15,time:0};
+        const initialSeparatorSettings={feed:55,waterCut:35,pcv:50,oilValve:55,waterValve:38};
+        let inventory={...initialInventory}, separatorSettings={...initialSeparatorSettings};
+        let separatorMode='choke', separatorRunning=false, separatorView=null, separatorMesh=null, separatorInterior=null, separatorAccumulator=0, separatorPrevious=0;
+        const separatorStep=.15;
+        const sepFields=[['feed','Practice inlet flow'],['waterCut','Water cut'],['pcv','Gas outlet (PCV)'],['oilValve','Oil outlet (LCV)'],['waterValve','Water outlet (Interface LCV)']];
+        const formatSep=v=>v.toFixed(1);
+        function separatorValues(){
+            const {gas,oil,water}=inventory, c=separatorSettings;
+            const feed=separatorMode==='choke'?(sim.isOpen?Math.round(sim.choke/64*100):0):c.feed;
+            const total=oil+water, pressure=100*gas/Math.max(10,100-total);
+            return {feed,total,pressure,gasIn:feed*.058,oilIn:feed*.044*(1-c.waterCut/100),waterIn:feed*.044*c.waterCut/100,
+             gasOut:Math.min(gas/separatorStep,.83*c.pcv/100*Math.sqrt(pressure)),oilOut:Math.min(oil/separatorStep,.52*c.oilValve/100*Math.sqrt(oil)),waterOut:Math.min(water/separatorStep,.60*c.waterValve/100*Math.sqrt(water)),limit:total>=90||pressure>=160};
+        }
+        let latestSep = null; // latest computed separator state, shared with the lineup systems
+        function updateSeparator(now){
+            let m=separatorValues();
+            if(separatorPrevious)separatorAccumulator+=Math.min(.30,Math.max(0,(now-separatorPrevious)/1000));
+            separatorPrevious=now;
+            if(!separatorRunning||m.limit)separatorAccumulator=0;
+            if(separatorAccumulator>=separatorStep){
+                separatorAccumulator-=separatorStep;
+                inventory={gas:Math.max(0,inventory.gas+separatorStep*(m.gasIn-m.gasOut)),oil:Math.max(0,inventory.oil+separatorStep*(m.oilIn-m.oilOut)),water:Math.max(0,inventory.water+separatorStep*(m.waterIn-m.waterOut)),time:inventory.time+separatorStep};
+                m=separatorValues();
+            }
+            if(m.limit)separatorRunning=false;
+            latestSep={...m,running:separatorRunning};
+            separatorInterior?.update({...inventory,pressure:m.pressure});
+            separatorInterior?.animate(now);
+            if(separatorView)paintSeparator(m);
+        }
+        function sepText(name,text){const el=id(name);if(el.textContent!==text)el.textContent=text;}
+        function paintSeparator(m=separatorValues()){
+            sepText('sep-hud-p',formatSep(m.pressure));sepText('sep-hud-o',formatSep(inventory.oil)+'%');sepText('sep-hud-w',formatSep(inventory.water)+'%');
+            sepText('sep-gas-rate',formatSep(m.gasOut));sepText('sep-oil-rate',formatSep(m.oilOut));sepText('sep-water-rate',formatSep(m.waterOut));
+            sepText('sep-source',`Mixed inlet: ${m.feed}% · ${separatorMode==='choke'?'Set by the well and choke.':'Set with the practice slider.'}`);
+            id('sep-status').dataset.limit=String(m.limit);
+            sepText('sep-status',m.limit?'Demo limit reached. Reset to run again.':separatorRunning?(m.feed?'Running · Mixed inlet on':'Running · No inlet flow'):inventory.time?'Paused':'Ready to run');
+            sepText('sep-run',m.limit?'Limit reached':separatorRunning?'Pause':'Run');id('sep-run').disabled=m.limit;
+        }
+        function syncSeparatorControls(){
+            id('sep-choke-mode').setAttribute('aria-pressed',String(separatorMode==='choke'));
+            id('sep-practice-mode').setAttribute('aria-pressed',String(separatorMode==='practice'));
+            id('sep-row-feed').hidden=separatorMode!=='practice';
+            for(const [key] of sepFields){id('sep-input-'+key).value=separatorSettings[key];sepText('sep-value-'+key,separatorSettings[key]+'%');}
+            paintSeparator();
+        }
+        function setupSeparatorControls(){
+            id('sep-sliders').innerHTML=sepFields.map(([key,label])=>`<div class="sep-slider" id="sep-row-${key}"><label for="sep-input-${key}">${label}<output id="sep-value-${key}" aria-hidden="true"></output></label><input id="sep-input-${key}" type="range" min="0" max="100"></div>`).join('');
+            for(const [key] of sepFields)id('sep-input-'+key).addEventListener('input',()=>{separatorSettings[key]=Number(id('sep-input-'+key).value);sepText('sep-value-'+key,separatorSettings[key]+'%');paintSeparator();});
+            id('sep-choke-mode').onclick=()=>{separatorMode='choke';syncSeparatorControls();};
+            id('sep-practice-mode').onclick=()=>{separatorMode='practice';syncSeparatorControls();};
+            id('sep-run').onclick=()=>{if(!separatorValues().limit){separatorRunning=!separatorRunning;paintSeparator();}};
+            id('sep-reset').onclick=()=>{inventory={...initialInventory};separatorSettings={...initialSeparatorSettings};separatorRunning=false;separatorAccumulator=0;syncSeparatorControls();};
+            syncSeparatorControls();
+        }
+        function restoreSeparatorView(){
+            if(!separatorView)return;
+            const saved=separatorView;separatorView=null;camera.layers.set(0);camera.position.copy(saved.pos);controls.target.copy(saved.target);controls.update();
+            document.body.classList.remove('sep-inspecting');id('separator-panel').hidden=true;id('separator-hud').hidden=true;sepText('separator-focus','Separator');
+        }
+        function openSeparator(){
+            if(!separatorInterior||separatorView)return;
+            if(chokeView)restoreManifoldView();if(tankView)closeTankView();
+            separatorView={pos:camera.position.clone(),target:controls.target.clone()};
+            isWorkerView=false;controls.enabled=true;id('sim-camera').setAttribute('aria-pressed','false');
+            if(vessel)vessel.traverse(o=>o.layers.enable(2));
+            camera.layers.set(2);document.body.classList.add('sep-inspecting');id('separator-panel').hidden=false;id('separator-hud').hidden=false;sepText('separator-focus','Back to scene');
+            paintSeparator();
+            requestAnimationFrame(()=>{if(separatorView)frameSeparator();});
+        }
+        function frameSeparator(){
+            if(!separatorView||!separatorMesh)return;
+            const cw=renderer.domElement.clientWidth||1, ch=renderer.domElement.clientHeight||1;
+            camera.aspect=cw/ch;camera.updateProjectionMatrix();
+            const bounds=new THREE.Box3().setFromObject(separatorMesh), center=bounds.getCenter(new THREE.Vector3());
+            const size=bounds.getSize(new THREE.Vector3()), ratio=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+            const distance=Math.max(size.length()/(2*ratio*Math.min(1,camera.aspect)),5)*0.72;
+            controls.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(.98,.14,.20).normalize().multiplyScalar(distance));controls.update();
+        }
+        // ---- Choke manifold (interactive OFU Blender model) ----
+        let manifoldMesh = null, manifoldBounds = null, manifoldLoad = 'loading', chokeWheels = [], manifoldParts = [], chokeView = null;
+        let selectedMachine = null, latestChokeHint = '', previousWheelFrame = 0;
+        const wheelAxis = new THREE.Vector3(0, 1, 0), wheelTurn = new THREE.Quaternion();
+        const reduceWheelMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const CHOKE_TITLES = { FC:'Fixed Choke (3–4)', IN:'Inlet Thread (1–3)', OUT:'Outlet Wing (2–4)' };
+
+        function mountManifold(gltf) {
+            const root = gltf.scene;
+            const box = new THREE.Box3().setFromObject(root), center = box.getCenter(new THREE.Vector3());
+            root.position.set(-center.x, -box.min.y, -center.z);
+            const m = new THREE.Group();
+            m.name = 'ChokeManifold';
+            m.position.set(12.5, DECK, -0.5);
+            m.scale.setScalar(0.72);
+            m.add(root);
+            const markers = document.getElementById('choke-tags');
+            const makePart = (obj, key) => {
+                const tag = document.createElement('span');
+                tag.dataset.part = key;
+                tag.textContent = key === '5' ? 'AC' : key;
+                markers.append(tag);
+                return { obj, tag };
+            };
+            chokeWheels = [1,2,3,4,5].map(id => {
+                const obj = root.getObjectByName(id === 5 ? 'Adjustable_Wheel' : `Valve_${id}_Wheel`);
+                if (!obj) throw Error('Missing manifold wheel');
+                return { ...makePart(obj, String(id)), id, base:obj.quaternion.clone(), height:obj.position.y, angle:0, goal:0, lift:0, wanted:0, open:false };
+            });
+            manifoldParts = Object.entries({FC:'Fixed_hex_cap',IN:'Inlet_recess',OUT:'Outlet_recess'}).map(([key, name]) => {
+                const obj = root.getObjectByName(name);
+                if (!obj) throw Error('Missing manifold connection');
+                return makePart(obj, key);
+            });
+            manifoldMesh = m;
+            rig.add(m);
+            manifoldBounds = new THREE.Box3().setFromObject(m);
+            manifoldLoad = 'ready';
+            document.getElementById('choke-focus').hidden = false;
+            syncChokeWheel();
+            if (selectedMachine === 'ChokeManifold') handleSelection('ChokeManifold');
+        }
+        function syncChokeWheel() {
+            const wheel = chokeWheels[4];
+            if (!wheel) return;
+            wheel.goal = sim.choke * .6;
+            wheel.wanted = .072 * (1-Math.exp(-sim.choke/16));
+            wheel.tag.classList.toggle('on',sim.choke>0);
+        }
+        function setChokeValue(value) {
+            const next = Math.min(64, Math.max(0, Math.trunc(value)));
+            if (!Number.isFinite(next)) return;
+            sim.choke = next;
+            syncChokeWheel();
+            refreshChokePanel();
+        }
+        function activateGateOrChoke(id) {
+            if (!manifoldMesh) return;
+            if (id === 5) {
+                setChokeValue(sim.choke + 2);
+                latestChokeHint = `Adjustable Choke: ${sim.choke}/64″`;
+            } else {
+                const w = chokeWheels[id - 1];
+                w.open = !w.open;
+                w.goal = w.open ? 1.65 : 0;
+                w.wanted = w.open ? .068 : 0;
+                w.tag.classList.toggle('on',w.open);
+                latestChokeHint = `Gate Valve ${id}: ${w.open ? 'Open' : 'Closed'}`;
+            }
+            if (selectedMachine !== 'ChokeManifold') handleSelection('ChokeManifold');
+            else refreshChokePanel();
+        }
+        function showManifoldPart(part) {
+            latestChokeHint = CHOKE_TITLES[part];
+            if (selectedMachine !== 'ChokeManifold') handleSelection('ChokeManifold');
+            else refreshChokePanel();
+        }
+        function refreshChokePanel() {
+            const panel = document.querySelector('.choke-panel');
+            if (!panel) return;
+            const well = panel.querySelector('.well-control');
+            well.classList.toggle('active-btn',sim.isOpen);
+            well.textContent = sim.isOpen ? 'Close well' : 'Open well';
+            panel.querySelector('input').value = String(sim.choke);
+            panel.querySelector('output').value = `${sim.choke}/64″`;
+            const minus = panel.querySelector('#choke-minus'), plus = panel.querySelector('#choke-plus');
+            if (minus) minus.disabled = sim.choke === 0;
+            if (plus) plus.disabled = sim.choke === 64;
+            for(const b of panel.querySelectorAll('[data-gate]')) {
+                const id = Number(b.dataset.gate), open = chokeWheels[id - 1].open;
+                b.setAttribute('aria-pressed', String(open));
+                b.textContent = `${id} · ${open ? 'Open' : 'Closed'}`;
+                b.setAttribute('aria-label',`Gate Valve ${id}: ${open ? 'Open' : 'Closed'}`);
+            }
+            const note = panel.querySelector('#choke-part-status');
+            if (note) note.textContent = latestChokeHint;
+        }
+        function buildChokePanel(ui) {
+            const detailed = manifoldLoad === 'ready';
+            ui.innerHTML = `<div class="choke-panel"><button type="button" class="well-control"></button>
+                ${detailed ? `<div class="choke-gates">${[1,2,3,4].map(id=>`<button type="button" data-gate="${id}"></button>`).join('')}</div><div class="choke-step"><button type="button" id="choke-minus" aria-label="Close adjustable choke by 2/64 inch">−2</button><output aria-label="Adjustable choke opening"></output><button type="button" id="choke-plus" aria-label="Open adjustable choke by 2/64 inch">+2</button></div>` : `<output aria-label="Choke opening"></output>`}
+                <input type="range" min="0" max="64" step="${detailed ? 2 : 1}" aria-label="Simulated choke opening">
+                ${detailed ? '<p class="choke-hint">Gate valves are visual only. The gauges and the separator feed follow the well state and choke opening.</p><div id="choke-part-status" role="status"></div>' : '<p class="choke-hint">The interactive choke model could not load.</p>'}</div>`;
+            ui.querySelector('.well-control').addEventListener('click',()=>{sim.isOpen=!sim.isOpen;refreshChokePanel();});
+            ui.querySelector('input').addEventListener('input',e=>setChokeValue(Number(e.target.value)));
+            for (const b of ui.querySelectorAll('[data-gate]')) b.addEventListener('click', () => activateGateOrChoke(Number(b.dataset.gate)));
+            ui.querySelector('#choke-minus')?.addEventListener('click',()=>{latestChokeHint='';setChokeValue(sim.choke-2);});
+            ui.querySelector('#choke-plus')?.addEventListener('click',()=>activateGateOrChoke(5));
+            refreshChokePanel();
+        }
+        function focusManifold() {
+            if(separatorView)restoreSeparatorView();
+            if(tankView)closeTankView();
+            if (!manifoldMesh) return;
+            if (!chokeView) chokeView = { pos:camera.position.clone(), target:controls.target.clone(), worker:isWorkerView, equipment:selectedMachine };
+            isWorkerView = false;
+            controls.enabled = true;
+            controls.enablePan = false;
+            controls.minDistance = 2;
+            if (selectedMachine !== 'ChokeManifold') handleSelection('ChokeManifold');
+            const dashHeight = matchMedia('(max-width: 600px)').matches ? document.getElementById('dashboard').offsetHeight : 0;
+            const viewHeight = Math.max(100,innerHeight-dashHeight);
+            const viewAspect = innerWidth / viewHeight;
+            const box = manifoldBounds, center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
+            const ratio = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+            const d = Math.max(Math.hypot(size.x,size.z) / (2*ratio*viewAspect), size.y / (2*ratio)) * (viewHeight < 320 ? 1.27 : 1.08);
+            const offset = new THREE.Vector3(.29,.73,.62).normalize().multiplyScalar(d);
+            if (viewHeight < 320) center.y += d * .07;
+            controls.target.copy(center);
+            camera.position.copy(center).add(offset);
+            controls.update();
+            document.getElementById('sim-camera').setAttribute('aria-pressed','false');
+            document.getElementById('choke-focus').textContent='Back to scene';
+            document.getElementById('choke-tags').hidden=false;
+            document.getElementById('choke-reset-view').hidden=false;
+        }
+        function restoreManifoldView() {
+            if (!chokeView) return;
+            const old = chokeView;
+            chokeView = null;
+            controls.enablePan = true;
+            controls.minDistance = 0;
+            isWorkerView = old.worker;
+            controls.enabled = !isWorkerView;
+            controls.target.copy(old.target);
+            camera.position.copy(old.pos);
+            controls.update();
+            document.getElementById('sim-camera').setAttribute('aria-pressed',String(isWorkerView));
+            document.getElementById('choke-focus').textContent='Choke';
+            document.getElementById('choke-tags').hidden=true;
+            document.getElementById('choke-reset-view').hidden=true;
+            if (old.equipment) handleSelection(old.equipment);
+            else {
+                selectedMachine = null;
+                document.getElementById('equipment-name').hidden = true;
+                document.getElementById('dynamic-ui').textContent = 'Select equipment in the scene to see its controls.';
+            }
+        }
+        function tickManifold(now) {
+            if (!manifoldMesh) return;
+            const elapsed = previousWheelFrame ? Math.min(.12, Math.max(0,(now-previousWheelFrame)/1000)) : .016;
+            previousWheelFrame = now;
+            const blend = reduceWheelMotion ? 1 : 1-Math.exp(-elapsed*10);
+            for (const w of chokeWheels) {
+                w.angle+=(w.goal-w.angle)*blend;
+                w.lift+=(w.wanted-w.lift)*blend;
+                w.obj.quaternion.copy(w.base).premultiply(wheelTurn.setFromAxisAngle(wheelAxis,w.angle));
+                w.obj.position.y=w.height+w.lift;
+            }
+            if (chokeView) {
+                const bounds=renderer.domElement.getBoundingClientRect();
+                const v=new THREE.Vector3();
+                camera.updateMatrixWorld();
+                for (const p of [...chokeWheels,...manifoldParts]) {
+                    p.obj.getWorldPosition(v).project(camera);
+                    const x=(v.x+1)*bounds.width/2 + (p.tag.dataset.part === 'IN' ? -28 : 0);
+                    const y=(1-v.y)*bounds.height/2 + (p.tag.dataset.part === 'IN' ? 10 : 0);
+                    p.tag.hidden=x<8 || x>bounds.width-8 || y<14 || y>bounds.height || v.z>1;
+                    p.tag.style.left=`${bounds.left+x}px`;
+                    p.tag.style.top=`${bounds.top+y-9}px`;
+                }
+            }
+        }
+        function pickManifoldPart(mesh) {
+            for (let n = mesh; n && n !== manifoldMesh; n = n.parent) {
+                const match = /^Valve_([1-4])(?:_|$)/.exec(n.name);
+                if(match) return Number(match[1]);
+                if(/^Adjustable_/.test(n.name)) return 5;
+                if(/^Fixed_/.test(n.name)) return 'FC';
+                if(/^Inlet_/.test(n.name)) return 'IN';
+                if(/^Outlet_/.test(n.name)) return 'OUT';
+            }
+            return null;
+        }
+        // ---- Oil surge tank (fed by the separator oil outlet in the lineup) ----
+        let oilTank, oilVolume, oilSurface, tankView=null, tankDumping=false, tankLastFrame=0;
+        const oilBase=1.22, oilTravel=12.1, oilDemo=60;
+        function mountOilTank(){
+            const root=new THREE.Group();root.name='SurgeTank';root.position.set(32.5,DECK,-4.0);root.scale.setScalar(0.35);
+            const steel=new THREE.MeshStandardMaterial({color:0x839bad,metalness:.55,roughness:.34});
+            const trim=new THREE.MeshStandardMaterial({color:0x273849,metalness:.5,roughness:.38});
+            const gold=new THREE.MeshStandardMaterial({color:0xb06d25,roughness:.42,emissive:0x2c1304});
+            const sheen=new THREE.MeshStandardMaterial({color:0xe9a94e,roughness:.22,emissive:0x3c1e06});
+            const glass=new THREE.MeshBasicMaterial({color:0x74c2ee,transparent:true,opacity:.15,side:THREE.DoubleSide,depthWrite:false});
+            const pipe=new THREE.MeshStandardMaterial({color:0x547585,roughness:.4});
+            const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);root.add(o);return o;};
+            const cyl=(r,h,m,y)=>add(new THREE.CylinderGeometry(r,r,h,48),m,0,y,0);
+            for(const z of [-1.56,1.56])add(new THREE.BoxGeometry(5.5,.48,.52),trim,0,.24,z);
+            cyl(2.51,.42,steel,.93);cyl(2.46,.26,trim,1.15);
+            const shell=add(new THREE.CylinderGeometry(2.44,2.44,12.25,64,1,true),glass,0,7.31,0);shell.renderOrder=3;
+            for(const y of [1.26,7.28,13.4]){const ring=add(new THREE.TorusGeometry(2.45,.085,10,64),steel,0,y,0);ring.rotation.x=Math.PI/2;}
+            for(const a of [Math.PI*.2,Math.PI*.8,Math.PI*1.35,Math.PI*1.85]){
+                add(new THREE.CylinderGeometry(.068,.068,12.4,10),steel,Math.cos(a)*2.43,7.32,Math.sin(a)*2.43);
+            }
+            const lid=add(new THREE.CylinderGeometry(1.9,2.47,.42,48),steel,0,13.61,0);
+            cyl(.54,.18,trim,13.89);cyl(.26,.40,pipe,14.16);
+            const nozzle=add(new THREE.CylinderGeometry(.38,.38,.65,24),pipe,0,1.32,-2.59);nozzle.rotation.x=Math.PI/2;
+            oilVolume=cyl(2.38,1,gold,oilBase);oilSurface=cyl(2.38,.045,sheen,oilBase);
+            const sx=2.26,sz=.96;
+            add(new THREE.BoxGeometry(.095,12.1,.105),trim,sx,oilBase+oilTravel*.5,sz);
+            for(const v of [0,25,50,75,100]){
+                const y=oilBase+oilTravel*v/100;
+                add(new THREE.BoxGeometry(.40,.047,.08),steel,sx+.14,y,sz+.03);
+                const c=document.createElement('canvas');c.width=192;c.height=72;const ctx=c.getContext('2d');ctx.fillStyle='#101922';ctx.fillRect(0,0,192,72);ctx.font='bold 51px Arial';ctx.fillStyle='#f5f8fb';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(v)+'%',96,38);
+                const tex=new THREE.CanvasTexture(c),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));sp.scale.set(1.52,.57,1);sp.position.set(sx+.83,y,sz+.16);sp.renderOrder=4;root.add(sp);
+            }
+            oilTank=root;rig.add(root);document.getElementById('tank-focus').hidden=false;paintOilTank();
+        }
+        function paintOilTank(){
+            if(!oilVolume) return;
+            const h=oilTravel*sim.tankLevel/100;
+            oilVolume.visible=oilSurface.visible=h>.001;
+            oilVolume.scale.y=Math.max(.001,h);oilVolume.position.y=oilBase+h*.5;oilSurface.position.y=oilBase+h;
+            const output=document.getElementById('tank-level');
+            if(output){const v=sim.tankLevel.toFixed(1)+'%';if(output.textContent!==v)output.textContent=v;
+                const bar=document.getElementById('tank-meter');bar.value=sim.tankLevel;
+                const btn=document.getElementById('tank-dump');btn.textContent=tankDumping?'Stop pump':'Pump to oil burner';btn.disabled=!tankDumping&&sim.tankLevel<=0;
+            }
+        }
+        function pumpRate(){return 22*(pumpState.rpm/3000)*(.4+.6*pumpState.gear/5);}
+        function updateOilTank(now){
+            const dt=tankLastFrame?Math.min(.1,(now-tankLastFrame)/1000):0;tankLastFrame=now;
+            if(latestSep&&latestSep.running&&!latestSep.limit)sim.tankLevel+=latestSep.oilOut*.32*dt;
+            if(tankDumping)sim.tankLevel=Math.max(0,sim.tankLevel-pumpRate()*dt);
+            sim.tankLevel=Math.max(0,Math.min(100,sim.tankLevel));
+            if(tankDumping&&sim.tankLevel===0){tankDumping=false;const s=document.getElementById('tank-state');if(s)s.textContent='The tank is empty.';if(selectedMachine==='SurgeTank')paintOilTank();}
+            paintOilTank();
+        }
+        function buildTankPanel(ui){
+            ui.innerHTML=`<div class="tank-panel"><div class="tank-level-row"><span>Oil level</span><output id="tank-level" dir="ltr"></output></div><progress id="tank-meter" max="100" aria-label="Oil level"></progress><button id="tank-sample" type="button">Fill to 60%</button><button id="tank-dump" type="button">Pump to oil burner</button><p id="tank-state" role="status">The separator oil outlet fills this tank. The pump sends oil to the starboard burner boom. Training simulation only.</p></div>`;
+            const status=ui.querySelector('#tank-state');
+            ui.querySelector('#tank-sample').onclick=()=>{tankDumping=false;sim.tankLevel=oilDemo;status.textContent='Practice level loaded.';paintOilTank();};
+            ui.querySelector('#tank-dump').onclick=()=>{if(sim.tankLevel===0)return;tankDumping=!tankDumping;status.textContent=tankDumping?'Pumping to the oil burner…':'Pump stopped.';paintOilTank();};
+            if(tankDumping)status.textContent='Pumping to the oil burner…';paintOilTank();
+        }
+        function closeTankView(){
+            if(!tankView)return;
+            const old=tankView;tankView=null;controls.target.copy(old.target);camera.position.copy(old.pos);controls.update();
+            controls.enabled=!old.worker;isWorkerView=old.worker;document.getElementById('sim-camera').setAttribute('aria-pressed',String(old.worker));
+            document.getElementById('tank-focus').textContent='Oil Tank';
+            if(old.equipment)handleSelection(old.equipment);
+            else{selectedMachine=null;document.getElementById('equipment-name').hidden=true;document.getElementById('dynamic-ui').textContent='Select equipment in the scene to see its controls.';}
+        }
+        function focusTank(){
+            if(separatorView)restoreSeparatorView();
+            if(!oilTank)return;
+            if(chokeView)restoreManifoldView();
+            if(tankView){closeTankView();return;}
+            tankView={target:controls.target.clone(),pos:camera.position.clone(),equipment:selectedMachine,worker:isWorkerView};
+            isWorkerView=false;controls.enabled=true;document.getElementById('sim-camera').setAttribute('aria-pressed','false');handleSelection('SurgeTank');
+            const c=rig.localToWorld(oilTank.position.clone().add(new THREE.Vector3(.1,2.5,0)));
+            controls.target.copy(c);camera.position.copy(c).add(new THREE.Vector3(.40,.15,1).normalize().multiplyScalar(11));controls.update();
+            document.getElementById('tank-focus').textContent='Back to scene';
+        }
+
+        // ---- Wellhead / flowhead (six visible controls, same design as the land simulator) ----
+        const wellNames=["Swap Valve", "Wing Valve", "Production Valve", "Master Valve", "Annulus Valve (left)", "Annulus Valve (right)"];const wellStates=wellNames.map(()=>false);let wellWheels=[];
+        function mountWellhead(){
+            const T=THREE,g=new T.Group(),wheels=wellWheels,states=wellStates;g.name='Wellhead';
+            const mat=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness});
+const blue=mat(0xc0281f,.30,.38),deep=mat(0x8f1c17,.35,.40),cap=mat(0xd2433a,.30,.36),metal=mat(0xb9b7b2,.55,.38),red=mat(0x3a4048,.30,.45),green=mat(0x1b806b,.35,.34),dial=mat(0xd4e5ee,.1,.47),dark=mat(0x202a38,.1,.47);
+function mesh(geo,m,p,parent=g){const o=new T.Mesh(geo,m);if(p)o.position.set(...p);parent.add(o);return o;}
+function rod(a,b,r,m,seg=24,parent=g){a=new T.Vector3(...a);b=new T.Vector3(...b);const d=b.clone().sub(a),o=mesh(new T.CylinderGeometry(r,r,d.length(),seg),m,null,parent);o.position.copy(a.addScaledVector(d,.5));o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o;}
+const v=a=>new T.Vector3(...a);const plus=(p,a,k)=>v(p).addScaledVector(v(a),k).toArray();const Y=[0,1,0],X=[1,0,0],Z=[0,0,1];
+function flange(p,a,r=.49,n=8){rod(plus(p,a,-.079),plus(p,a,.085),r,deep);rod(plus(p,a,.059),plus(p,a,.105),r*.92,cap);const dv=v(a);const u=new T.Vector3().crossVectors(dv,Math.abs(dv.y)>.9?new T.Vector3(1,0,0):new T.Vector3(0,1,0)).normalize();const w=new T.Vector3().crossVectors(dv,u).normalize();for(let j=0;j<n;j++){const t=j*2*Math.PI/n,q=v(p).addScaledVector(u,Math.cos(t)*r*.77).addScaledVector(w,Math.sin(t)*r*.77).toArray();rod(plus(q,a,.081),plus(q,a,.145),.04,metal,6);}}
+function body(p,w,h,d){return mesh(new T.BoxGeometry(w,h,d),blue,p);}
+function run(a,b,r=.29){return rod(a,b,r,blue);}
+function head(p,a,r=.22){flange(p,a,r*1.3,6);rod(plus(p,a,.10),plus(p,a,.19),r,deep);}
+function hand(i,p,a,r=.43){
+  const center=plus(p,a,1.02);rod(p,plus(p,a,.19),.31,deep);flange(plus(p,a,.18),a,.38);rod(plus(p,a,.21),plus(p,a,.56),.27,blue);rod(plus(p,a,.54),plus(p,a,.68),.29,cap);rod(plus(p,a,.64),center,.07,metal);
+  const group=new T.Group();group.position.set(...center);group.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),v(a));g.add(group);const rotor=new T.Group();group.add(rotor);
+  const rim=mesh(new T.TorusGeometry(r,.042,11,42),red,null,rotor);rim.userData.valve=i;
+  for(const t of [0,2.0944,4.1888]){const spoke=rod([0,0,0],[r*Math.cos(t),r*Math.sin(t),0],.026,red,10,rotor);spoke.userData.valve=i;}
+  const hub=rod([0,0,-.052],[0,0,.064],.11,metal,20,rotor);hub.userData.valve=i;
+  const hit=mesh(new T.CircleGeometry(r,24),new T.MeshBasicMaterial({visible:false,side:T.DoubleSide}),null,rotor);hit.userData.valve=i;
+  wheels[i]={group,rotor,rim,pieces:rotor.children.filter(x=>x.material===red)};
+}
+function gauge(x,y,z){run([x,y,z],[x,y+.29,z],.046);rod([x,y+.34,z-.035],[x,y+.34,z+.06],.15,deep);rod([x,y+.34,z+.059],[x,y+.34,z+.063],.128,dial,28);rod([x,y+.34,z+.073],[x+.056,y+.40,z+.073],.008,dark,8);}
+rod([0,.05,0],[0,2.05,0],.62,deep);flange([0,.2,0],Y,.74,12);flange([0,1.98,0],Y,.70,12);rod([0,2.0,0],[0,2.5,0],.42,blue);
+run([0,2.4,0],[0,6.2,0],.32);
+for(const y of [2.55,3.30,3.75,5.28,5.95])flange([0,y,0],Y,.42,8);
+body([0,2.95,0],.75,.60,.70);hand(3,[0,2.95,.28],Z,.43);
+body([0,4.55,0],.85,.62,.70);run([-2.05,4.55,0],[2.05,4.55,0],.29);
+body([-1.25,4.55,0],.60,.58,.68);flange([-.88,4.55,0],X,.35);flange([-1.62,4.55,0],X,.35);head([-2.05,4.55,0],[-1,0,0],.23);hand(2,[-1.25,4.55,.26],Z,.38);
+body([1.30,4.55,0],.66,.62,.70);flange([.92,4.55,0],X,.35);flange([1.72,4.55,0],X,.35);head([2.05,4.55,0],X,.23);hand(1,[1.30,4.55,.26],Z,.38);
+body([0,5.62,0],.70,.58,.66);hand(0,[0,5.62,.26],Z,.38);rod([0,5.95,0],[0,6.25,0],.30,blue);flange([0,6.22,0],Y,.38);
+run([-.42,1.15,0],[-1.45,1.15,0],.21);body([-1.10,1.15,0],.48,.43,.51);flange([-.76,1.15,0],X,.28,6);head([-1.45,1.15,0],[-1,0,0],.20);hand(4,[-1.10,1.15,.20],Z,.34);
+run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,1.15,0],X,.28,6);head([1.45,1.15,0],[1,0,0],.20);hand(5,[1.10,1.15,.20],Z,.34);
+
+            g.scale.setScalar(0.6);g.position.set(3.0,DECK,-3.5);rig.add(g);
+            const greenM=green,redM=red;
+            (function spin(){requestAnimationFrame(spin);wheels.forEach((w,i)=>{if(!w)return;w.rotor.rotation.z+=(Number(states[i])*1.65-w.rotor.rotation.z)*.15;w.pieces.forEach(x=>{x.material=states[i]?greenM:redM;});});})();
+        }
+        function toggleWell(i){wellStates[i]=!wellStates[i];}
+
+        // ---- Transfer pump (surge tank to oil burner) ----
+        const pumpState={gear:1,rpm:100,ang:0};let pumpParts=null;
+        function mountPumpUnit(){
+            const T=THREE,g=new T.Group();g.name='Pump';
+            const mat=(c,m=.3,r=.45)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+            const steel=mat(0xb8c2cb,.7,.3),blue=mat(0x2b5b8c),dark=mat(0x2a3441,.4,.5),orange=mat(0xd9702a),skid=mat(0x4c5a68,.3,.6),brass=mat(0xc79a4a,.6,.3),lampOff=mat(0x39424d),lampOn=new T.MeshStandardMaterial({color:0x2fd08a,emissive:0x1fa56b,emissiveIntensity:.9});
+            const add=(geo,m,p,rot,parent=g)=>{const o=new T.Mesh(geo,m);if(p)o.position.set(...p);if(rot)o.rotation.set(...rot);parent.add(o);return o;};
+            const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(r,l,s=32)=>new T.CylinderGeometry(r,r,l,s);
+            const X=[0,0,Math.PI/2];
+            add(box(8.2,.22,3.4),skid,[0,.11,0]);
+            for(const z of [-1.5,1.5])add(box(8.2,.16,.22),dark,[0,.01,z]);
+            add(cyl(.72,2.0),blue,[-3.55,.98,0],X);add(cyl(.5,.5),dark,[-4.75,.98,0],X);
+            add(box(1.5,1.55,1.5),orange,[-1.95,1.0,0]);
+            add(cyl(.22,.6),steel,[-2.85,.98,0],X);
+            add(box(2.2,1.6,2.2),blue,[-.15,1.02,0]);add(box(2.3,.16,2.3),dark,[-.15,1.88,0]);
+            add(box(1.1,1.4,2.7),steel,[2.55,.98,0]);
+            add(cyl(.2,2.9),brass,[2.55,1.9,0],[Math.PI/2,0,0]);add(cyl(.2,2.9),brass,[2.55,.38,0],[Math.PI/2,0,0]);
+            add(cyl(.16,.8),brass,[2.55,2.3,1.45]);
+            const R=.5,zs=[-.8,0,.8],plungers=[];
+            zs.forEach((z,i)=>{const p=add(cyl(.36,1.5),steel,[1.3,1.0,z],X);const cx=add(box(.38,.34,.34),orange,[0,1.0,z]);plungers.push({p,cx,ph:i*2*Math.PI/3});});
+            const fly=new T.Group();fly.position.set(-.15,1.02,1.42);g.add(fly);add(cyl(.82,.16,48),dark,[0,0,0],[Math.PI/2,0,0],fly);add(cyl(.12,.2),steel,[0,0,.12],[Math.PI/2,0,0],fly);add(box(.2,.2,.1),orange,[.55,0,.1],null,fly);
+            const lamps=[1,2,3,4,5].map((n,i)=>add(new T.SphereGeometry(.09,16,12),lampOff,[-2.55+i*.24,1.5,.77]));
+            const lever=add(box(.1,.5,.1),steel,[-1.95,1.95,0]);const knob=add(new T.SphereGeometry(.14,16,12),orange,[-1.95,2.25,0]);
+            for(const x of [-3.9,3.9])for(const z of [-1.5,1.5])add(box(.14,.7,.14),dark,[x,.55,z]);
+            g.scale.setScalar(0.35);g.position.set(31,DECK,4.2);rig.add(g);
+            pumpParts={plungers,fly,lamps,lever,knob,R,lampOn,lampOff};
+        }
+        function tickPump(now){
+            if(!pumpParts)return;
+            if(tickPump.last===undefined)tickPump.last=now;
+            const dt=Math.min(.25,(now-tickPump.last)/1000);tickPump.last=now;
+            if(tankDumping)pumpState.ang+=dt*(pumpState.rpm/60)*2*Math.PI*.02;
+            const P=pumpParts;
+            P.plungers.forEach(o=>{const s=P.R*Math.cos(pumpState.ang+o.ph);o.p.position.x=1.3+s;o.cx.position.x=.30+s;});
+            P.fly.rotation.z=-pumpState.ang;
+            P.lamps.forEach((l,i)=>{l.material=(i+1===pumpState.gear)?P.lampOn:P.lampOff;});
+            P.knob.position.x=-1.95+(pumpState.gear-3)*.2;P.lever.position.x=P.knob.position.x;
+        }
+        function buildPumpPanel(ui){
+            ui.innerHTML='<div class="pump-panel">'
+              +'<label><b dir="ltr">Gear lever (1-5)</b><input dir="ltr" type="range" id="pump-gear" min="1" max="5" step="1" value="'+pumpState.gear+'"><span dir="ltr" id="pump-gear-out">Gear '+pumpState.gear+'</span></label>'
+              +'<label><b dir="ltr">RPM lever (100-3000)</b><input dir="ltr" type="range" id="pump-rpm" min="100" max="3000" step="50" value="'+pumpState.rpm+'"><span dir="ltr" id="pump-rpm-out">'+pumpState.rpm+' RPM</span></label>'
+              +'<p>Gear and RPM set how fast the pump drains the surge tank to the oil burner. Training simulation only.</p></div>';
+            const gear=ui.querySelector('#pump-gear'),rpm=ui.querySelector('#pump-rpm');
+            gear.oninput=()=>{pumpState.gear=Number(gear.value);ui.querySelector('#pump-gear-out').textContent='Gear '+gear.value;};
+            rpm.oninput=()=>{pumpState.rpm=Number(rpm.value);ui.querySelector('#pump-rpm-out').textContent=rpm.value+' RPM';};
+        }
+        function buildWellPanel(ui){
+            ui.innerHTML='<div class="well-panel">'+wellNames.map((n,i)=>'<button type="button" data-well="'+i+'" aria-pressed="'+wellStates[i]+'"><b dir="ltr">'+n+'</b><span dir="ltr">'+(wellStates[i]?'Open':'Closed')+'</span></button>').join('')+'<p>Visual controls only. Open the well from the choke panel.</p></div>';
+            ui.querySelectorAll('[data-well]').forEach(btn=>{btn.onclick=()=>{toggleWell(Number(btn.dataset.well));buildWellPanel(ui);};});
+        }
+        // ---- Vessel, voyage, lineup, and scene assembly ----
+        let vessel=null;
+        const streams={}; // name -> {mat, meshes[], color, isActive()}
+        const boomTips={gas:new THREE.Vector3(-14,9.1,9.5),oil:new THREE.Vector3(-14,9.1,-9.5)};
+        let gasIntensity=0, oilIntensity=0;
+
+        function stripSimplified(root){
+            const drop=/^(fh_|flowhead_|choke_|sep_|surge_|pump_|boom_)/;
+            const kill=[];
+            root.traverse(o=>{if(o!==root&&drop.test(o.name))kill.push(o);});
+            for(const o of kill)o.parent.remove(o);
+        }
+        function setupStreams(root){
+            const defs=[['fl',0xff5a2a,n=>/^fl_/.test(n)],['gas',0x36c5f0,n=>/^gas_/.test(n)],['oil',0xe8a13a,n=>/^oil_[123]_/.test(n)],['oilPump',0xe8a13a,n=>/^oil_4_/.test(n)],['chem',0x4dd07a,n=>/^chem_1_/.test(n)],['steam',0xbfcbd4,n=>/^steam_/.test(n)]];
+            for(const [key,color,test] of defs){
+                const meshes=[];
+                root.traverse(o=>{if(o.isMesh&&test(o.name))meshes.push(o);});
+                if(!meshes.length)continue;
+                const mat=meshes[0].material.clone();
+                mat.emissive=new THREE.Color(color);
+                mat.emissiveIntensity=0;
+                for(const m of meshes)m.material=mat;
+                streams[key]={mat,meshes,color};
+            }
+        }
+        function updateStreams(t){
+            const on={
+                fl:sim.isOpen&&sim.choke>0,
+                gas:!!(latestSep&&latestSep.running&&latestSep.gasOut>0.05),
+                oil:!!(latestSep&&latestSep.running&&latestSep.oilOut>0.05),
+                oilPump:tankDumping&&sim.tankLevel>0,
+                chem:sim.isOpen,
+                steam:false
+            };
+            for(const key of Object.keys(streams)){
+                const s=streams[key];
+                s.mat.emissiveIntensity=on[key]?(.45+.2*Math.sin(t*.004)):0;
+            }
+        }
+        function mountBoom(gltf,name,base,tip){
+            const m=gltf.scene.clone(true);
+            const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3());
+            const longAxis=size.z>=size.x?'z':'x';
+            const group=new THREE.Group();
+            group.name=name;
+            const dir=tip.clone().sub(base);
+            const len=dir.length();
+            const scale=len/Math.max(size.x,size.z);
+            m.scale.setScalar(scale);
+            // center the model on its base point
+            const c=box.getCenter(new THREE.Vector3()).multiplyScalar(scale);
+            const minY=box.min.y*scale;
+            m.position.set(-c.x,-minY,-c.z);
+            group.add(m);
+            group.position.copy(base);
+            // local +z should point from base to tip
+            const localForward=new THREE.Vector3(0,0,1);
+            group.quaternion.setFromUnitVectors(localForward,dir.clone().normalize());
+            rig.add(group);
+            return group;
+        }
+        function makeFlame(list){
+            const geo=new THREE.SphereGeometry(0.5);
+            for(let i=0;i<30;i++){
+                const p=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({transparent:true,opacity:0.8}));
+                p.visible=false;
+                rig.add(p);
+                list.push(p);
+            }
+        }
+        function resetFire(p,tip,intensity){
+            p.position.set(tip.x+(Math.random()-.5)*.5,tip.y+(Math.random()-.5)*.25,tip.z+(Math.random()-.5)*.5);
+            p.scale.setScalar(.28+intensity*.42);
+            p.material.opacity=0.9;
+            p.material.color.setHex(Math.random()>.4?0xff4400:0xffcc00);
+            const speed=(2.2+6*intensity);
+            p.userData.v=new THREE.Vector3(-speed*(0.8+Math.random()*.35),speed*(.42+Math.random()*.5),(Math.random()-.5)*speed*.22);
+            p.userData.life=.55+Math.random()*.3;
+            p.userData.age=0;
+        }
+        let flameLast=0;
+        function tickFlames(now,list,tip,intensity){
+            const dt=flameLast?Math.min(.1,(now-flameLast)/1000):.016;
+            for(const p of list){
+                if(intensity<=0.02){p.visible=false;p.userData.v=null;continue;}
+                p.visible=true;
+                if(!p.userData.v)resetFire(p,tip,intensity);
+                p.userData.age+=dt;
+                if(p.userData.age>=p.userData.life){resetFire(p,tip,intensity);continue;}
+                p.position.addScaledVector(p.userData.v,dt);
+                p.material.opacity=0.9*(1-p.userData.age/p.userData.life);
+                p.scale.multiplyScalar(1-.6*dt);
+            }
+            flameLast=now;
+        }
+
+        // ---- Voyage between three fictional wells ----
+        const wellTargets={A:new THREE.Vector3(0,0,0),B:new THREE.Vector3(-420,0,-300),C:new THREE.Vector3(300,0,-560)};
+        let voyage={at:'A',sailing:null};
+        function makeWellMarker(name,pos){
+            const g=new THREE.Group();
+            pos=pos.clone().add(new THREE.Vector3(-34,0,40)); // standoff: marker floats off the port bow, not under the vessel
+            const buoy=new THREE.Mesh(new THREE.CylinderGeometry(6,7,4,24),new THREE.MeshStandardMaterial({color:0xe8b73a,roughness:.6}));
+            buoy.position.y=3;g.add(buoy);
+            const mast=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,10,10),new THREE.MeshStandardMaterial({color:0x39424d}));
+            mast.position.y=9;g.add(mast);
+            const lamp=new THREE.Mesh(new THREE.SphereGeometry(1.1,14,10),new THREE.MeshStandardMaterial({color:0xff5533,emissive:0xcc2200,emissiveIntensity:.8}));
+            lamp.position.y=14.5;g.add(lamp);
+            const c=document.createElement('canvas');c.width=256;c.height=80;const ctx=c.getContext('2d');
+            ctx.fillStyle='#0b1c26';ctx.fillRect(0,0,256,80);ctx.font='bold 44px Arial';ctx.fillStyle='#ffe9a8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Well '+name,128,42);
+            const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(13,4.1,1);sp.position.y=22;g.add(sp);
+            g.position.copy(pos);
+            g.userData.well=name;
+            scene.add(g);
+        }
+        function setVoyageStatus(t){id('voyage-status').textContent=t;}
+        function sailTo(name){
+            if(voyage.sailing||name===voyage.at)return;
+            const from=rig.position.clone(),to=wellTargets[name].clone();
+            const d=from.distanceTo(to);
+            const heading=Math.atan2(to.z-from.z,-(to.x-from.x));
+            voyage.sailing={name,from,to,t0:performance.now(),dur:Math.min(9000,Math.max(4000,d*18)),heading};
+            setVoyageStatus('Sailing to Well '+name+'…');
+            id('voyage-go').disabled=true;
+        }
+        function tickVoyage(now){
+            const s=voyage.sailing;
+            // gentle sea motion
+            rig.position.y=Math.sin(now*.0008)*.22;
+            rig.rotation.z=Math.sin(now*.0005)*.012;
+            rig.rotation.x=Math.sin(now*.00062+1)*.009;
+            if(!s)return;
+            const k=Math.min(1,(now-s.t0)/s.dur);
+            const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+            rig.position.lerpVectors(s.from,s.to,e);
+            rig.position.y+=Math.sin(now*.0008)*.22;
+            let cur=rig.rotation.y,delta=((s.heading-cur+Math.PI*3)%(Math.PI*2))-Math.PI;
+            rig.rotation.y=cur+delta*Math.min(1,k*1.6);
+            if(k>=1){
+                voyage.at=s.name;voyage.sailing=null;
+                setVoyageStatus('At Well '+s.name+'.');
+                id('voyage-go').disabled=false;
+                document.querySelectorAll('.voyage-well').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.well===s.name)));
+                if(!separatorView&&!chokeView&&!tankView&&!isWorkerView){
+                    const c=rig.localToWorld(new THREE.Vector3(22,7.5,0));
+                    const yaw=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rig.rotation.y);
+                    camera.position.copy(c).add(new THREE.Vector3(-30,26,50).applyQuaternion(yaw));
+                    controls.target.copy(c);controls.update();
+                }
+            }
+        }
+        function setupVoyage(){
+            for(const n of Object.keys(wellTargets))makeWellMarker(n,wellTargets[n]);
+            document.querySelectorAll('.voyage-well').forEach(b=>b.addEventListener('click',()=>{
+                if(voyage.sailing)return;
+                document.querySelectorAll('.voyage-well').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+            }));
+            id('voyage-go').addEventListener('click',()=>{
+                const sel=document.querySelector('.voyage-well[aria-pressed="true"]');
+                if(sel&&sel.dataset.well!==voyage.at)sailTo(sel.dataset.well);
+                else setVoyageStatus('Already at Well '+voyage.at+'. Pick another well.');
+            });
+        }
+        // ---- Context units (from the Blender vessel build, following the reference layouts) ----
+        const CONTEXT_UNITS={
+            SSV:{pos:[4.1,7.6,0],name:'Surface Safety Valve',desc:'Fail-safe valve that shuts the well in an emergency. The ESD panel next to it trips it.'},
+            SandFilter:{pos:[10.5,7.6,4.2],name:'Sand Filter',desc:'Removes sand and solids from the well stream before the choke.'},
+            HeatExchanger:{pos:[16.5,7.5,-4.2],name:'Heat Exchanger',desc:'Steam from the boiler warms the well stream to prevent hydrates and wax.'},
+            MPFM:{pos:[17.5,7.6,4.2],name:'Multi-Phase Flow Meter',desc:'Measures gas, oil and water rates without separating them.'},
+            GasManifold:{pos:[23.5,7.3,-4.2],name:'Gas Manifold',desc:'Routes separator gas to the port burner boom.'},
+            OilManifold:{pos:[27.5,7.3,-4.2],name:'Oil Manifold',desc:'Routes separator oil to the surge tank.'},
+            ChemTank:{pos:[14.9,6.9,1.0],name:'Chemical Injection',desc:'Pumps chemicals (demulsifier, corrosion inhibitor) into the flowline at the choke.'},
+            Boiler:{pos:[36.3,7.6,-4.0],name:'Steam Boiler',desc:'Supplies steam to the heat exchanger.'},
+            AirCompressors:{pos:[36.3,7.2,4.2],name:'Air Compressors',desc:'Supply instrument air for valves and controls.'},
+            DataCabin:{pos:[36.5,7.5,1.0],name:'Data Acquisition Cabin',desc:'The lab cabin where test data is recorded and monitored.'}
+        };
+        function buildContextPanel(ui,key){
+            const u=CONTEXT_UNITS[key];
+            ui.innerHTML=`<div class="ctx-info"><b>${u.name}</b><br>${u.desc}<br><br>Context unit from the reference layout — visual only in this simulator.</div>`;
+        }
+        const EQUIP_NAMES={Wellhead:'Wellhead / Flowhead',ChokeManifold:'Choke Manifold',Separator:'Separator',SurgeTank:'Oil Surge Tank',BurnerBoomGas:'Gas Burner Boom (port)',BurnerBoomOil:'Oil Burner Boom (starboard)',Pump:'Transfer Pump'};
+        function handleSelection(name) {
+            selectedMachine = name;
+            const equipment = document.getElementById('equipment-name');
+            equipment.textContent = EQUIP_NAMES[name] || (CONTEXT_UNITS[name]&&CONTEXT_UNITS[name].name) || name;
+            equipment.hidden = false;
+            const ui = document.getElementById('dynamic-ui');
+            if (name === "ChokeManifold") buildChokePanel(ui);
+            else if (name === "SurgeTank") buildTankPanel(ui);
+            else if (name === "Separator") { ui.textContent = "Interactive Separator controls"; openSeparator(); }
+            else if (name === "Wellhead") buildWellPanel(ui);
+            else if (name === "Pump") buildPumpPanel(ui);
+            else if (name === "BurnerBoomGas") ui.innerHTML = `<div class="ctx-info"><b>Gas burner (port boom)</b><br>${gasIntensity>0.02?'Burning. The flame follows the separator gas outlet rate.':'Off. Run the separator with gas flowing to light it.'}</div>`;
+            else if (name === "BurnerBoomOil") ui.innerHTML = `<div class="ctx-info"><b>Oil burner (starboard boom)</b><br>${oilIntensity>0.02?'Burning. The pump is sending surge tank oil to the burner.':'Off. Pump oil from the surge tank to light it.'}</div>`;
+            else if (CONTEXT_UNITS[name]) buildContextPanel(ui,name);
+            else ui.innerHTML = `<p>Ready</p>`;
+        }
+
+        // ---- Flow lineup diagram (original training depiction of the reference layouts) ----
+        const LINEUP=[
+            ['Wellhead','Wellhead / Flowhead',136,20,'hp'],['SSV','Surface Safety Valve',136,76,'hp'],['SandFilter','Sand Filter',136,132,'hp'],
+            ['ChokeManifold','Choke Manifold',136,188,'hp'],['HeatExchanger','Heat Exchanger',136,244,'hp'],['MPFM','Multi-Phase Meter',136,300,'hp'],
+            ['Separator','Test Separator',136,356,'hp'],
+            ['GasManifold','Gas Manifold',20,412,'gas'],['BurnerBoomGas','Gas Burner · port bow',20,468,'gas'],
+            ['OilManifold','Oil Manifold',252,412,'oil'],['SurgeTank','Surge Tank',252,468,'oil'],['Pump','Transfer Pump',252,524,'oil'],['BurnerBoomOil','Oil Burner · stbd bow',252,580,'oil'],
+            ['ChemTank','Chemical Pump',272,188,'chem'],['Boiler','Steam Boiler',272,244,'steam'],['DataCabin','Data Cabin',272,356,'aux']
+        ];
+        const STREAM_COLORS={hp:'#e2543a',gas:'#36c5f0',oil:'#e8a13a',chem:'#4dd07a',steam:'#bfcbd4',water:'#3f9fe0',aux:'#6b8291'};
+        function buildLineup(){
+            const W=400,H=640,BW=120,BH=34;
+            const byId=Object.fromEntries(LINEUP.map(u=>[u[0],u]));
+            const center=u=>[u[2]+BW/2,u[3]];
+            let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow lineup diagram">`;
+            s+='<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9fc3d8"/></marker></defs>';
+            const line=(x1,y1,x2,y2,c,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.4" ${dash?'stroke-dasharray="5 4"':''} marker-end="url(#arr)"/>`;
+            // main HP chain
+            const chain=['Wellhead','SSV','SandFilter','ChokeManifold','HeatExchanger','MPFM','Separator'];
+            for(let i=0;i<chain.length-1;i++){
+                const a=byId[chain[i]],b=byId[chain[i+1]];
+                s+=line(a[2]+BW/2,a[3]+BH,b[2]+BW/2,b[3],STREAM_COLORS.hp);
+            }
+            // branches from separator
+            s+=line(136+BW/2-26,356+BH,20+BW/2,412,STREAM_COLORS.gas);      // sep -> gas manifold
+            s+=line(136+BW/2+26,356+BH,252+BW/2,412,STREAM_COLORS.oil);     // sep -> oil manifold
+            s+=line(20+BW/2,412+BH,20+BW/2,468,STREAM_COLORS.gas);          // gas manifold -> gas burner
+            s+=line(252+BW/2,412+BH,252+BW/2,468,STREAM_COLORS.oil);        // oil manifold -> surge
+            s+=line(252+BW/2,468+BH,252+BW/2,524,STREAM_COLORS.oil);        // surge -> pump
+            s+=line(252+BW/2,524+BH,252+BW/2,580,STREAM_COLORS.oil);        // pump -> oil burner
+            // aux feeds
+            s+=line(272,188+BH/2,256,188+BH/2,STREAM_COLORS.chem,true);     // chem -> choke
+            s+=line(272,244+BH/2,256,244+BH/2,STREAM_COLORS.steam,true);    // boiler -> hex
+            // water overboard note
+            s+=`<text x="196" y="406" fill="${STREAM_COLORS.water}" font-size="10" text-anchor="middle">Water outlet (separate handling)</text>`;
+            s+=`<text x="200" y="630" fill="#7c95a5" font-size="10" text-anchor="middle">Fictional training layout. Not engineering guidance.</text>`;
+            for(const [key,label,x,y,kind] of LINEUP){
+                const dash=(kind==='aux')?' stroke-dasharray="4 3"':'';
+                s+=`<g class="lineup-unit" data-unit="${key}" tabindex="0" role="button" aria-label="Inspect ${label}"><rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="7"${dash}/><text x="${x+BW/2}" y="${y+BH/2+4}">${label}</text></g>`;
+            }
+            s+='</svg>';
+            id('lineup-diagram').innerHTML=s;
+            id('lineup-diagram').querySelectorAll('.lineup-unit').forEach(g=>{
+                const open=()=>{id('lineup-overlay').hidden=true;focusLineupUnit(g.dataset.unit);};
+                g.addEventListener('click',open);
+                g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+            });
+        }
+        function focusLineupUnit(key){
+            if(key==='Separator'){handleSelection('Separator');return;}
+            if(key==='ChokeManifold'){focusManifold();return;}
+            if(key==='SurgeTank'){focusTank();return;}
+            handleSelection(key);
+            const local=LINEUP_FOCUS[key];
+            if(!local)return;
+            const world=rig.localToWorld(new THREE.Vector3(...local));
+            controls.target.copy(world);
+            camera.position.copy(world).add(new THREE.Vector3(6,4.5,9));
+            controls.update();
+        }
+        const LINEUP_FOCUS={
+            Wellhead:[3.0,8,-3.5],SSV:[4.1,7.4,0],SandFilter:[10.5,7.5,4.2],HeatExchanger:[16.5,7.4,-4.2],MPFM:[17.5,7.5,4.2],
+            GasManifold:[23.5,7.2,-4.2],OilManifold:[27.5,7.2,-4.2],ChemTank:[14.9,6.9,1.0],Boiler:[36.3,7.5,-4.0],DataCabin:[36.5,7.4,1.0],
+            Pump:[31,6.9,4.2],BurnerBoomGas:[-8,8.6,8.6],BurnerBoomOil:[-8,8.6,-8.6]
+        };
+        // ---- Scene setup, picking, main loop ----
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x9cc4e0);
+            scene.fog = new THREE.Fog(0x9cc4e0, 260, 1400);
+            camera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 1, 4000);
+            camera.position.set(-30, 26, 50);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            document.body.appendChild(renderer.domElement);
+
+            const dash = document.getElementById('dashboard');
+            const sepPanel=id('separator-panel'),sepHud=id('separator-hud');
+            const mobileDashboard = window.matchMedia('(max-width: 600px)');
+            const fitView = () => {
+                const w = window.innerWidth;
+                const reserved=separatorView?sepPanel.offsetHeight:(mobileDashboard.matches?dash.offsetHeight:0);
+                const h=Math.max(100,window.innerHeight-reserved);
+                if(separatorView)sepHud.style.bottom=(reserved+8)+'px';
+                if (renderer.domElement.clientWidth !== w || renderer.domElement.clientHeight !== h) {
+                    renderer.setSize(w, h);
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    if(separatorView)frameSeparator();
+                }
+            };
+            const layoutObserver=new ResizeObserver(fitView);layoutObserver.observe(dash);layoutObserver.observe(sepPanel);
+            window.addEventListener('resize', fitView);
+            fitView();
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.target.set(22, 7.5, 0);
+            controls.maxPolarAngle = Math.PI / 2.02;
+            controls.maxDistance = 900;
+
+            scene.add(new THREE.HemisphereLight(0xffffff, 0x2a4a5a, 1.25));
+            const sun = new THREE.DirectionalLight(0xfff3e0, 1.6);
+            sun.position.set(80, 140, 60);
+            scene.add(sun);
+
+            rig = new THREE.Group();
+            rig.name = 'Rig';
+            scene.add(rig);
+
+            // Sea
+            const sea = new THREE.Mesh(new THREE.CircleGeometry(1800, 48), new THREE.MeshStandardMaterial({ color: 0x12506f, roughness: .82, metalness: .12 }));
+            sea.rotation.x = -Math.PI/2;
+            sea.position.y = 1.8;
+            sea.name = 'Sea';
+            scene.add(sea);
+
+            loader = new THREE.GLTFLoader();
+            const loadAsset = (path, loaded) => loader.load(path, loaded, undefined, () => {
+                setTimeout(() => loader.load(path + '?retry=1', loaded, undefined, () => {
+                    console.warn('Simulator model could not be loaded:', path);
+                }), 750);
+            });
+
+            // The Blender vessel, with the simplified placeholder units removed so the
+            // working OFU models take their slots.
+            loadAsset('well_testing_vessel.glb', (g) => {
+                vessel = g.scene;
+                stripSimplified(vessel);
+                setupStreams(vessel);
+                rig.add(vessel);
+                vessel.traverse(o=>{if(o.isMesh)o.layers.enable(0);});
+            });
+            loadAsset('../simulator/worker.glb', (g) => {
+                worker = g.scene;
+                const b = new THREE.Box3().setFromObject(worker), h = Math.max(.001, b.max.y-b.min.y);
+                const s = 1.78/h;
+                worker.scale.set(s,s,s);
+                worker.position.set(20, DECK, 5);
+                rig.add(worker);
+            });
+            loadAsset('choke_manifold_interactive.glb', (gltf) => {
+                try { mountManifold(gltf); } catch (e) { manifoldLoad = 'fallback'; console.warn('Choke model issue', e); }
+            });
+            loadAsset('../simulator/separator.glb', (g) => {
+                const m = g.scene;
+                m.scale.setScalar(0.9);
+                m.position.set(24.26, DECK + 0.85, 0.13);
+                m.name = 'Separator';
+                rig.add(m);
+                separatorMesh=m;separatorInterior=fitSeparatorInterior(m);
+                if(separatorInterior){
+                    m.traverse(o=>o.layers.enable(2));
+                    vessel&&vessel.traverse(o=>o.layers.enable(2));
+                    scene.children.filter(o=>o.isLight).forEach(o=>o.layers.enable(2));
+                    id('separator-focus').disabled=false;
+                }else{sepText('separator-focus','Separator unavailable');}
+            });
+            loadAsset('../simulator/burnerboom.glb', (g) => {
+                mountBoom(g,'BurnerBoomGas',new THREE.Vector3(0.8,7.05,8.1),new THREE.Vector3(-13.6,9.0,9.4));
+                mountBoom(g,'BurnerBoomOil',new THREE.Vector3(0.8,7.05,-8.1),new THREE.Vector3(-13.6,9.0,-9.4));
+            });
+
+            mountWellhead();
+            mountOilTank();
+            mountPumpUnit();
+            makeFlame(fireParticlesGas);
+            makeFlame(fireParticlesOil);
+            setupVoyage();
+            buildLineup();
+            setupControls();
+            setupSeparatorControls();
+            id('lineup-open').addEventListener('click',()=>{id('lineup-overlay').hidden=false;});
+            id('lineup-close').addEventListener('click',()=>{id('lineup-overlay').hidden=true;});
+            animate();
+        }
+
+        function setupControls() {
+            const bind = (id, key) => {
+                const el = document.getElementById(id);
+                el.onmousedown = el.ontouchstart = (e) => { e.preventDefault(); moveState[key] = true; };
+                el.onmouseup = el.onmouseleave = el.ontouchend = el.ontouchcancel = () => moveState[key] = false;
+            };
+            bind('btn-f', 'f'); bind('btn-b', 'b'); bind('btn-l', 'l'); bind('btn-r', 'r');
+
+            const cameraButton = document.getElementById('sim-camera');
+            id('separator-focus').addEventListener('click',()=>separatorView?restoreSeparatorView():openSeparator());
+            cameraButton.addEventListener('click', toggleCamera);
+            document.getElementById('tank-focus').addEventListener('click',focusTank);
+            document.getElementById('choke-focus').addEventListener('click',() => chokeView ? restoreManifoldView() : focusManifold());
+            document.getElementById('choke-reset-view').addEventListener('click',focusManifold);
+            window.addEventListener('keydown', e => {
+                if (!e.repeat && e.key.toLowerCase() === 'c' && !e.target.matches('input, textarea, select, [contenteditable]')) toggleCamera();
+            });
+            window.addEventListener('blur', () => { for(const key of Object.keys(moveState)) moveState[key] = false; });
+            const surface = renderer.domElement;
+            let touchOrigin = null;
+            surface.addEventListener('pointerdown', e => { touchOrigin = e.isPrimary ? [e.clientX,e.clientY] : null; });
+            surface.addEventListener('pointermove', e => { if(touchOrigin && Math.hypot(e.clientX-touchOrigin[0],e.clientY-touchOrigin[1]) > 7) touchOrigin=null; });
+            surface.addEventListener('pointercancel', () => { touchOrigin = null; });
+            surface.addEventListener('pointerup', (e) => {
+                const start = touchOrigin;
+                touchOrigin = null;
+                if(!e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
+                const ray = new THREE.Raycaster();
+                const bounds = renderer.domElement.getBoundingClientRect();
+                const px = (e.clientX - bounds.left) / bounds.width;
+                const py = (e.clientY - bounds.top) / bounds.height;
+                if (px < 0 || px > 1 || py < 0 || py > 1) return;
+                const mouse = new THREE.Vector2(px * 2 - 1, 1 - py * 2);
+                ray.layers.mask=camera.layers.mask;
+                ray.setFromCamera(mouse, camera);
+                const hits = ray.intersectObjects(scene.children, true);
+                if(hits.length > 0) {
+                    const hitMesh = hits[0].object;
+                    if(hitMesh.name==='Sea')return;
+                    let obj = hitMesh;
+                    const ROOTS=["Wellhead", "Separator", "ChokeManifold", "SurgeTank", "BurnerBoomGas", "BurnerBoomOil", "Pump"];
+                    while(obj.parent && obj.parent!==scene && !ROOTS.includes(obj.name)) obj = obj.parent;
+                    if (obj === manifoldMesh) {
+                        const part = pickManifoldPart(hitMesh);
+                        if (typeof part === 'number') { activateGateOrChoke(part); return; }
+                        if (part) { showManifoldPart(part); return; }
+                    }
+                    if (obj.name === 'Wellhead') {
+                        let o = hitMesh; while (o && o !== obj && !Number.isInteger(o.userData.valve)) o = o.parent;
+                        if (o && Number.isInteger(o.userData.valve)) toggleWell(o.userData.valve);
+                        handleSelection('Wellhead'); return;
+                    }
+                    if (ROOTS.includes(obj.name)) { handleSelection(obj.name); return; }
+                    // vessel context units: flat nodes named by prefix
+                    const n=hitMesh.name||'';
+                    const ctx=[['ssv_','SSV'],['esd_','SSV'],['sandf_','SandFilter'],['hex_','HeatExchanger'],['mpfm_','MPFM'],['gman_','GasManifold'],['oman_','OilManifold'],['chem_','ChemTank'],['boiler_','Boiler'],['airc_','AirCompressors'],['cabin_','DataCabin']].find(([p])=>n.startsWith(p));
+                    if(ctx){handleSelection(ctx[1]);return;}
+                }
+            });
+        }
+
+        function toggleCamera() {
+            if (!controls || !worker) return;
+            if(separatorView)restoreSeparatorView();
+            if (chokeView) restoreManifoldView();
+            if (tankView) closeTankView();
+            isWorkerView = !isWorkerView;
+            controls.enabled = !isWorkerView;
+            document.getElementById('sim-camera').setAttribute('aria-pressed', String(isWorkerView));
+            if (!isWorkerView) { camera.position.set(-30,26,50); controls.target.set(22,7.5,0); }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const now=performance.now();
+            if(controls && !isWorkerView) controls.update();
+
+            if (worker) {
+                if (moveState.f) worker.translateZ(0.12); if (moveState.b) worker.translateZ(-0.12);
+                if (moveState.l) worker.rotation.y += 0.05; if (moveState.r) worker.rotation.y -= 0.05;
+                worker.position.x=Math.min(58.5,Math.max(1.2,worker.position.x));
+                worker.position.z=Math.min(7.1,Math.max(-7.1,worker.position.z));
+                if (isWorkerView) {
+                    const offset = new THREE.Vector3(0, 2.6, -5).applyQuaternion(worker.quaternion);
+                    camera.position.copy(worker.position).add(offset);
+                    camera.lookAt(worker.position.clone().add(new THREE.Vector3(0, 1.9, 4).applyQuaternion(worker.quaternion)));
+                }
+            }
+
+            // well pressure follows the choke (training index, not PSI)
+            if (sim.isOpen && sim.choke > 0) {
+                if (sim.press < 800) sim.press += 0.1;
+            } else if (sim.press > 120) sim.press -= 0.05;
+
+            updateSeparator(now);
+            gasIntensity = (latestSep && latestSep.running && !latestSep.limit) ? Math.min(1, latestSep.gasOut/0.6) : 0;
+            oilIntensity = (tankDumping && sim.tankLevel>0) ? Math.min(1, pumpRate()/22) : 0;
+            tickFlames(now,fireParticlesGas, boomTips.gas, gasIntensity);
+            tickFlames(now,fireParticlesOil, boomTips.oil, oilIntensity);
+            updateStreams(now);
+
+            let oil = sim.isOpen ? sim.choke * 15.5 : 0;
+            document.getElementById('n-oil').style.transform = `rotate(${(oil/1000)*180-90}deg)`;
+            document.getElementById('v-oil').innerText = Math.floor(oil);
+            document.getElementById('n-press').style.transform = `rotate(${(sim.press/1000)*180-90}deg)`;
+            document.getElementById('v-press').innerText = Math.floor(sim.press);
+
+            updateOilTank(now);
+            tickManifold(now);
+            tickPump(now);
+            tickVoyage(now);
+            renderer.render(scene, camera);
+        }
+        window.onload = init;
+    </script>
+<script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
+</body>
+</html>

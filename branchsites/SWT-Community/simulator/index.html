@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -8,17 +8,17 @@
         :root { --accent: #00ffcc; --bg: rgba(10, 10, 10, 0.98); --panel-border: #333; }
         body { margin: 0; overflow: hidden; font-family: 'Segoe UI', sans-serif; background: #000; touch-action: none; }
         
-        /* شاشة العرض الرئيسية */
+        
         canvas { display: block; }
 
-        /* حاوية التحكم السفلية */
+        
         #dashboard {
             position: absolute;
             bottom: 0; left: 0; right: 0;
             background: var(--bg);
             border-top: 2px solid var(--accent);
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr; /* ثلاث مناطق: حركة | خيارات | عدادات */
+            grid-template-columns: 1fr 1fr 1fr; 
             height: 200px;
             z-index: 1000;
             pointer-events: auto;
@@ -39,7 +39,7 @@
 
         h4 { margin: 0 0 5px 0; color: #fff; font-size: 12px; text-align: center; border-bottom: 1px solid #444; padding-bottom: 3px; }
 
-        /* 1. أزرار الحركة */
+        
         .move-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 140px; margin: 0 auto; }
         .btn-ctrl { 
             background: #222; color: #fff; border: 1px solid #444; 
@@ -48,18 +48,18 @@
         }
         .btn-ctrl:active { background: var(--accent); color: #000; }
 
-        /* 2. العدادات */
+        
         .gauge-container { display: flex; justify-content: space-around; align-items: center; height: 100%; }
         .gauge-circle { width: 45px; height: 45px; border: 2px solid #444; border-radius: 50%; position: relative; background: #050505; }
         .gauge-needle { width: 2px; height: 22px; background: #ff3300; position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; transition: transform 0.4s; }
         .gauge-label { font-size: 10px; color: var(--accent); text-align: center; margin-top: 2px; }
 
-        /* 3. خيارات المعدات والكاميرا */
+        
         #dynamic-ui { color: #fff; font-size: 11px; text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; }
         button { padding: 8px; cursor: pointer; background: #333; color: white; border: 1px solid #555; border-radius: 4px; font-weight: bold; font-size: 11px; }
         .active-btn { background: #c00; border-color: #f00; }
 
-        /* زر الكاميرا المنفصل */
+        
         #cam-overlay { position: absolute; top: 15px; left: 15px; pointer-events: auto; }
 
         @media (max-width: 600px) {
@@ -107,7 +107,7 @@
 .choke-step{display:grid;grid-template-columns:minmax(32px,1fr) auto minmax(32px,1fr);gap:4px;align-items:center;white-space:nowrap}
 .choke-panel output{font-weight:bold;color:#ffe365}
 .choke-panel input[type=range]{width:100%;margin:0}
-.choke-hint{color:#b7c4d0;font-size:10px;margin:0;text-align:center;direction:rtl}
+.choke-hint{color:#b7c4d0;font-size:10px;margin:0;text-align:center;direction:ltr}
 #choke-part-status{color:#deebf5;font-size:11px;min-height:2.4em;line-height:1.2}
 .dash-section:has(.choke-panel){justify-content:flex-start;overflow:auto}
 @media (max-width:600px){.choke-panel button{min-height:34px!important}.choke-panel button.well-control,.choke-step button{min-height:44px!important}.dash-section:has(.choke-panel){overflow:visible}.choke-step{gap:3px}}
@@ -117,38 +117,59 @@
 #tank-focus{min-height:44px;background:#173951;touch-action:manipulation}#tank-focus[hidden]{display:none}
 .pump-panel{display:grid;gap:6px;width:100%}.pump-panel label{display:grid;gap:2px;background:#173951;border:1px solid #3f6a85;border-radius:6px;padding:5px 7px;color:#fff;font-size:10px;text-align:left}.pump-panel input{width:100%;accent-color:#e1a74d;touch-action:pan-y;min-height:28px}.pump-panel span{color:#ffd184;font-weight:800}.pump-panel p{grid-column:1/-1;margin:2px 0 0;font-size:10px;color:#9fb6c4;text-align:center}
 .tank-panel{display:grid;gap:5px;width:100%}.tank-panel output{color:#ffd184;font-weight:800}.tank-level-row{display:flex;justify-content:space-between;align-items:center;gap:6px}.tank-panel progress{width:100%;height:7px;accent-color:#e1a74d}.tank-panel button{min-height:33px;width:100%;box-sizing:border-box}.tank-panel button:disabled{opacity:.55}.tank-panel #tank-dump:not(:disabled){background:#633b15;color:#fff6df}.tank-panel p{margin:0;color:#c6d8e8;font-size:10px}.dash-section:has(.tank-panel){justify-content:flex-start}
+#cam-overlay{z-index:1002;right:8px;flex-wrap:wrap}
+#cam-overlay button{min-height:44px;padding:6px 8px;touch-action:manipulation}
+#separator-focus{background:#175c4e;color:#e6fff8;border-color:#46aa95}#separator-focus:disabled{opacity:.55}
+#separator-panel[hidden],#separator-hud[hidden]{display:none!important}
+body.sep-inspecting #dashboard{display:none}
+#separator-panel{position:absolute;z-index:1001;bottom:0;left:0;right:0;box-sizing:border-box;max-height:48dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:10px 12px 14px;background:#111a21;color:#f5faff;border-top:2px solid #5ae3bf;box-shadow:0 -6px 24px #0009;font:13px/1.4 'Segoe UI',sans-serif}
+.sep-panel-inner{display:grid;gap:8px;max-width:980px;margin:0 auto}
+.sep-inline,.sep-controls,.sep-values{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sep-values{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sep-values div,.sep-slider{border:1px solid #355365;background:#162630;border-radius:6px;padding:5px 7px;min-width:0}
+.sep-values div{color:#b7d9e7;font-size:11px}.sep-values output,.sep-slider output{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}.sep-values output{display:block;font-size:16px}
+.sep-slider label{display:flex;justify-content:space-between;align-items:center;gap:4px;color:#d7edf5;font-weight:600;font-size:11px}.sep-slider input{display:block;width:100%;margin:0;min-height:37px;accent-color:#65dbc1;touch-action:pan-y}
+.sep-slider[hidden]{display:none}
+.sep-inline button{font-size:12px;min-height:44px;touch-action:manipulation}.sep-inline button[aria-pressed=true],#sep-run:not(:disabled){background:#155e4e;border-color:#4dcbae}.sep-inline button:disabled{opacity:.65}
+#separator-panel h2,#separator-panel p{margin:0}#separator-panel h2{font-size:16px}#sep-source,#sep-status,#sep-caveat{color:#c3dde5;font-size:11px}#sep-status[data-limit=true]{color:#ffd399}
+#separator-hud{position:absolute;z-index:20;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-around;gap:4px;pointer-events:none;box-sizing:border-box;background:#0d1b24;border:1px solid #50727e;border-radius:7px;color:#aee9dc;padding:5px;font-size:12px;font-variant-numeric:tabular-nums}
+#separator-hud .sep-oil{color:#ffcf6b}#separator-hud .sep-water{color:#78d9ff}#separator-hud strong{color:#f1f7fb}
+#separator-panel button:focus-visible,#separator-panel input:focus-visible,#separator-focus:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+@media(min-width:760px){.sep-panel-inner{grid-template-columns:1fr 1fr}.sep-panel-col{display:grid;align-content:start;gap:8px}}
+@media(max-width:759px){.sep-panel-col{display:grid;gap:8px}}
     </style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
     <div id="cam-overlay">
-        <button id="sim-camera" type="button" aria-pressed="false" style="background: rgba(0, 123, 255, 0.7);">المنظور (C)</button>
-        <button id="choke-focus" type="button" hidden>عرض التشوك</button>
-        <button id="tank-focus" type="button" hidden>عرض تانك الزيت</button>
-        <button id="choke-reset-view" type="button" hidden>ضبط عرض التشوك</button>
+        <button id="sim-camera" type="button" aria-pressed="false" style="background: rgba(0, 123, 255, 0.7);">Camera (C)</button>
+        <button id="choke-focus" type="button" hidden>Choke</button>
+        <button id="tank-focus" type="button" hidden>Oil Tank</button>
+        <button id="separator-focus" type="button" disabled>Separator</button>
+        <button id="choke-reset-view" type="button" hidden>Reset Choke View</button>
     </div>
 
     <div id="choke-tags" aria-hidden="true" hidden></div>
     <div id="dashboard">
         <div class="dash-section">
-            <h4>التحكم بالعامل</h4>
+            <h4>Operator controls</h4>
             <div class="move-controls">
-                <div></div> <button class="btn-ctrl" id="btn-f" type="button" aria-label="للأمام">↑</button> <div></div>
-                <button class="btn-ctrl" id="btn-l" type="button" aria-label="لف يسار">←</button> <button class="btn-ctrl" id="btn-b" type="button" aria-label="للخلف">↓</button> <button class="btn-ctrl" id="btn-r" type="button" aria-label="لف يمين">→</button>
+                <div></div> <button class="btn-ctrl" id="btn-f" type="button" aria-label="Move forward">↑</button> <div></div>
+                <button class="btn-ctrl" id="btn-l" type="button" aria-label="Turn left">←</button> <button class="btn-ctrl" id="btn-b" type="button" aria-label="Move backward">↓</button> <button class="btn-ctrl" id="btn-r" type="button" aria-label="Turn right">→</button>
             </div>
         </div>
 
         <div class="dash-section">
-            <h4>خيارات المعدة</h4>
+            <h4>Equipment controls</h4>
             <p id="equipment-name" aria-live="polite" hidden></p>
             <div id="dynamic-ui">
-                انقر على أي معدة في الموقع لتظهر خياراتها هنا
+                Select equipment in the scene to see its controls.
             </div>
         </div>
 
         <div class="dash-section">
-            <h4>لوحة القياسات</h4>
+            <h4>Scene gauges</h4>
             <div class="gauge-container">
                 <div>
                     <div class="gauge-circle"><div id="n-oil" class="gauge-needle"></div></div>
@@ -161,6 +182,26 @@
             </div>
         </div>
     </div>
+
+    <div id="separator-hud" hidden aria-label="Live Separator readings">
+        <span>Pressure index <strong id="sep-hud-p">58.1</strong></span><span class="sep-oil">Oil <strong id="sep-hud-o">23.0%</strong></span><span class="sep-water">Water <strong id="sep-hud-w">15.0%</strong></span>
+    </div>
+    <section id="separator-panel" hidden aria-labelledby="separator-title">
+        <div class="sep-panel-inner">
+            <div class="sep-panel-col">
+                <h2 id="separator-title">Separator controls</h2>
+                <div class="sep-inline" role="group" aria-label="Inlet source"><button id="sep-choke-mode" type="button" aria-pressed="true">3D choke</button><button id="sep-practice-mode" type="button" aria-pressed="false">Practice inlet</button></div>
+                <p id="sep-source"></p>
+                <div class="sep-inline"><button id="sep-run" type="button">Run</button><button id="sep-reset" type="button">Reset</button></div>
+                <div class="sep-values" aria-label="Simulated outlet rates"><div>Gas outlet<output id="sep-gas-rate" aria-label="Gas outlet rate"></output></div><div>Oil outlet<output id="sep-oil-rate" aria-label="Oil outlet rate"></output></div><div>Water outlet<output id="sep-water-rate" aria-label="Water outlet rate"></output></div></div>
+                <p id="sep-status" role="status"></p>
+            </div>
+            <div class="sep-panel-col">
+                <div class="sep-controls" id="sep-sliders"></div>
+                <p id="sep-caveat">Training values only. Rates use demo units/sec, pressure is not PSI, and outlets do not feed the other equipment.</p>
+            </div>
+        </div>
+    </section>
 
     <script src="three.min.js"></script>
     <script src="GLTFLoader.js"></script>
@@ -209,6 +250,159 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
         const sim = { choke: 0, press: 120, isOpen: false, tankLevel: 0 };
         const moveState = { f: false, b: false, l: false, r: false };
         let fireParticles = [];
+        const fitSeparatorInterior=(()=>{
+
+// Internal cross-section of the existing fitted vessel model, in its own mesh coordinates.
+const CY=1.65, R=.727, HALF=1.93, DOME=.395;
+const palette={water:0x159bd1,oil:0xf2ae24,gas:0x68eed4};
+const basinY=f=>{
+ f=Math.min(1,Math.max(0,f)); let a=-1,b=1;
+ for(let i=0;i<17;i++) {const y=(a+b)/2;const area=.5+(Math.asin(y)+y*Math.sqrt(1-y*y))/Math.PI;if(area<f)a=y;else b=y;}
+ return CY+R*(a+b)/2;
+};
+function crossSection(y0,y1,rad){
+ const clamp=y=>Math.max(-rad,Math.min(rad,y-CY));
+ const low=clamp(y0),high=clamp(y1), width=y=>Math.sqrt(Math.max(0,rad*rad-y*y));
+ const rim=[];
+ for(let i=0;i<=12;i++){const y=low+(high-low)*i/12;rim.push([CY+y,width(y)]);}
+ for(let i=12;i>=0;i--){const y=low+(high-low)*i/12;rim.push([CY+y,-width(y)]);}
+ return rim;
+}
+function segmentGeometry(y0,y1){
+ const xs=[-HALF-DOME*.995,-HALF-DOME*.88,-HALF-DOME*.65,-HALF-DOME*.35,-HALF,HALF,HALF+DOME*.35,HALF+DOME*.65,HALF+DOME*.88,HALF+DOME*.995];
+ const points=[], indices=[];
+ for(const x of xs){const k=Math.max(0,(Math.abs(x)-HALF)/DOME),rad=R*Math.sqrt(Math.max(.001,1-k*k));
+  for(const [y,z] of crossSection(y0,y1,rad)) points.push(x,y,z);
+ }
+ const sides=26;
+ for(let k=0;k<xs.length-1;k++) for(let j=0;j<sides;j++) {const a=k*sides+j,b=k*sides+(j+1)%sides;indices.push(a,b,a+sides,b,b+sides,a+sides);}
+ for(let j=1;j<sides-1;j++){indices.push(0,j+1,j);const a=(xs.length-1)*sides;indices.push(a,a+j,a+j+1);}
+ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(points,3));g.setIndex(indices);g.computeVertexNormals();return g;
+}
+function fitSeparatorInterior(model){
+ const vessel=model.getObjectByName('Separator vessel') || model.getObjectByName('Separator_vessel');
+ if(!vessel?.parent) return null;
+ const rig=vessel.parent;
+ const shellMaterial=new THREE.MeshPhysicalMaterial({color:0xbce4eb,metalness:.05,roughness:.14,transparent:true,opacity:.19,depthWrite:false,side:THREE.FrontSide});
+ rig.traverse(o=>{
+  const n=o.name.replace(/_/g,' ');
+  if(o.isMesh && (o===vessel || /^Dished head(?:[. ]?0*1)?$/i.test(n))){o.material=shellMaterial; o.renderOrder=12;}
+ });
+ // Preserve the vessel, heads, seams, gauges, fittings, pipes and skid. Add only contents.
+ const contents=new THREE.Group();contents.name='Separator contents';rig.add(contents);
+ const create=(color,gas)=>{
+  const material=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:gas?.15:.24,roughness:gas?.6:.28,metalness:.0,side:THREE.DoubleSide,transparent:gas,opacity:gas?.10:1,depthWrite:!gas});
+  const mesh=new THREE.Mesh(new THREE.BufferGeometry(),material);mesh.renderOrder=gas?5:3;contents.add(mesh);return mesh;
+ };
+ const water=create(palette.water,false),oil=create(palette.oil,false),gas=create(palette.gas,true);
+ const dotGeometry=new THREE.SphereGeometry(.023,7,5),dotMaterial=new THREE.MeshBasicMaterial({color:palette.gas});
+ const dots=Array.from({length:18},(_,i)=>{const m=new THREE.Mesh(dotGeometry,dotMaterial);m.renderOrder=7;contents.add(m);return {m,p:(i*.381966)%1,alt:(i*.618034)%1,side:(i*.43845)%1};});
+ let waterY=CY,oilY=CY,lastWater=-1,lastOil=-1,pressure=0;
+ function update(state){
+  pressure=state.pressure;
+  if(Math.abs(lastWater-state.water)>.075||Math.abs(lastOil-state.oil)>.075){
+    lastWater=state.water;lastOil=state.oil;
+    waterY=basinY(state.water/100);oilY=basinY((state.water+state.oil)/100);
+    for(const [mesh,min,max] of [[water,CY-R,waterY],[oil,waterY,oilY],[gas,oilY,CY+R]]){
+     mesh.visible=max-min>.005;
+     if(mesh.visible){mesh.geometry.dispose();mesh.geometry=segmentGeometry(min,max);}
+    }
+  }
+  gas.material.opacity=.04+Math.min(1,pressure/160)*.26;
+  dotMaterial.color.setHex(pressure>120?0xffab83:palette.gas);
+  const count=Math.round(Math.min(18,Math.max(0,pressure/7)));
+  dots.forEach((dot,i)=>dot.m.visible=i<count&&oilY<CY+R-.04);
+ }
+ function animate(now){
+  const time=now*.00011;
+  for(const d of dots){if(!d.m.visible)continue;
+   const u=(d.p+time*(.36+pressure*.007))%1;
+   const y=oilY+.035+(CY+R-oilY-.05)*(.2+.6*d.alt);
+   const radius=Math.sqrt(Math.max(.001,R*R-(y-CY)**2));
+   d.m.position.set(-1.77+3.54*u,y, (d.side-.5)*1.55*radius);
+  }
+ }
+ return {update,animate};
+}
+
+return fitSeparatorInterior;})();
+        const initialInventory={gas:36,oil:23,water:15,time:0};
+        const initialSeparatorSettings={feed:55,waterCut:35,pcv:50,oilValve:55,waterValve:38};
+        let inventory={...initialInventory}, separatorSettings={...initialSeparatorSettings};
+        let separatorMode='choke', separatorRunning=false, separatorView=null, separatorMesh=null, separatorInterior=null, separatorAccumulator=0, separatorPrevious=0;
+        const separatorStep=.15;
+        const id=name=>document.getElementById(name);
+        const sepFields=[['feed','Practice inlet flow'],['waterCut','Water cut'],['pcv','Gas outlet (PCV)'],['oilValve','Oil outlet (LCV)'],['waterValve','Water outlet (Interface LCV)']];
+        const formatSep=v=>v.toFixed(1);
+        function separatorValues(){
+            const {gas,oil,water}=inventory, c=separatorSettings;
+            const feed=separatorMode==='choke'?(sim.isOpen?Math.round(sim.choke/64*100):0):c.feed;
+            const total=oil+water, pressure=100*gas/Math.max(10,100-total);
+            return {feed,total,pressure,gasIn:feed*.058,oilIn:feed*.044*(1-c.waterCut/100),waterIn:feed*.044*c.waterCut/100,
+             gasOut:Math.min(gas/separatorStep,.83*c.pcv/100*Math.sqrt(pressure)),oilOut:Math.min(oil/separatorStep,.52*c.oilValve/100*Math.sqrt(oil)),waterOut:Math.min(water/separatorStep,.60*c.waterValve/100*Math.sqrt(water)),limit:total>=90||pressure>=160};
+        }
+        function updateSeparator(now){
+            let m=separatorValues();
+            if(separatorPrevious)separatorAccumulator+=Math.min(.30,Math.max(0,(now-separatorPrevious)/1000));
+            separatorPrevious=now;
+            if(!separatorRunning||m.limit)separatorAccumulator=0;
+            if(separatorAccumulator>=separatorStep){
+                separatorAccumulator-=separatorStep;
+                inventory={gas:Math.max(0,inventory.gas+separatorStep*(m.gasIn-m.gasOut)),oil:Math.max(0,inventory.oil+separatorStep*(m.oilIn-m.oilOut)),water:Math.max(0,inventory.water+separatorStep*(m.waterIn-m.waterOut)),time:inventory.time+separatorStep};
+                m=separatorValues();
+            }
+            if(m.limit)separatorRunning=false;
+            separatorInterior?.update({...inventory,pressure:m.pressure});
+            separatorInterior?.animate(now);
+            if(separatorView)paintSeparator(m);
+        }
+        function sepText(name,text){const el=id(name);if(el.textContent!==text)el.textContent=text;}
+        function paintSeparator(m=separatorValues()){
+            sepText('sep-hud-p',formatSep(m.pressure));sepText('sep-hud-o',formatSep(inventory.oil)+'%');sepText('sep-hud-w',formatSep(inventory.water)+'%');
+            sepText('sep-gas-rate',formatSep(m.gasOut));sepText('sep-oil-rate',formatSep(m.oilOut));sepText('sep-water-rate',formatSep(m.waterOut));
+            sepText('sep-source',`Mixed inlet: ${m.feed}% · ${separatorMode==='choke'?'Set by the well and choke.':'Set with the practice slider.'}`);
+            id('sep-status').dataset.limit=String(m.limit);
+            sepText('sep-status',m.limit?'Demo limit reached. Reset to run again.':separatorRunning?(m.feed?'Running · Mixed inlet on':'Running · No inlet flow'):inventory.time?'Paused':'Ready to run');
+            sepText('sep-run',m.limit?'Limit reached':separatorRunning?'Pause':'Run');id('sep-run').disabled=m.limit;
+        }
+        function syncSeparatorControls(){
+            id('sep-choke-mode').setAttribute('aria-pressed',String(separatorMode==='choke'));
+            id('sep-practice-mode').setAttribute('aria-pressed',String(separatorMode==='practice'));
+            id('sep-row-feed').hidden=separatorMode!=='practice';
+            for(const [key] of sepFields){id('sep-input-'+key).value=separatorSettings[key];sepText('sep-value-'+key,separatorSettings[key]+'%');}
+            paintSeparator();
+        }
+        function setupSeparatorControls(){
+            id('sep-sliders').innerHTML=sepFields.map(([key,label])=>`<div class="sep-slider" id="sep-row-${key}"><label for="sep-input-${key}">${label}<output id="sep-value-${key}" aria-hidden="true"></output></label><input id="sep-input-${key}" type="range" min="0" max="100"></div>`).join('');
+            for(const [key] of sepFields)id('sep-input-'+key).addEventListener('input',()=>{separatorSettings[key]=Number(id('sep-input-'+key).value);sepText('sep-value-'+key,separatorSettings[key]+'%');paintSeparator();});
+            id('sep-choke-mode').onclick=()=>{separatorMode='choke';syncSeparatorControls();};
+            id('sep-practice-mode').onclick=()=>{separatorMode='practice';syncSeparatorControls();};
+            id('sep-run').onclick=()=>{if(!separatorValues().limit){separatorRunning=!separatorRunning;paintSeparator();}};
+            id('sep-reset').onclick=()=>{inventory={...initialInventory};separatorSettings={...initialSeparatorSettings};separatorRunning=false;separatorAccumulator=0;syncSeparatorControls();};
+            syncSeparatorControls();
+        }
+        function restoreSeparatorView(){
+            if(!separatorView)return;
+            const saved=separatorView;separatorView=null;camera.layers.set(0);camera.position.copy(saved.pos);controls.target.copy(saved.target);controls.update();
+            document.body.classList.remove('sep-inspecting');id('separator-panel').hidden=true;id('separator-hud').hidden=true;sepText('separator-focus','Separator');
+        }
+        function openSeparator(){
+            if(!separatorInterior||separatorView)return;
+            if(chokeView)restoreManifoldView();if(tankView)closeTankView();
+            separatorView={pos:camera.position.clone(),target:controls.target.clone()};
+            isWorkerView=false;controls.enabled=true;id('sim-camera').setAttribute('aria-pressed','false');
+            camera.layers.set(2);document.body.classList.add('sep-inspecting');id('separator-panel').hidden=false;id('separator-hud').hidden=false;sepText('separator-focus','Back to scene');
+            paintSeparator();
+            requestAnimationFrame(()=>{if(separatorView)frameSeparator();});
+        }
+        function frameSeparator(){
+            if(!separatorView||!separatorMesh)return;
+            const bounds=new THREE.Box3().setFromObject(separatorMesh), center=bounds.getCenter(new THREE.Vector3());
+            const size=bounds.getSize(new THREE.Vector3()), ratio=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+            const distance=Math.max(size.length()/(2*ratio*Math.min(1,camera.aspect)),13)*.97;
+            controls.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(.98,.14,.20).normalize().multiplyScalar(distance));controls.update();
+        }
+
 
         let manifoldMesh = null, manifoldBounds = null, manifoldLoad = 'loading', chokeWheels = [], manifoldParts = [], chokeView = null;
         let selectedMachine = null, latestChokeHint = '', previousWheelFrame = 0;
@@ -305,7 +499,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             if (!panel) return;
             const well = panel.querySelector('.well-control');
             well.classList.toggle('active-btn',sim.isOpen);
-            well.textContent = sim.isOpen ? 'إغلاق البئر' : 'فتح البئر';
+            well.textContent = sim.isOpen ? 'Close well' : 'Open well';
             panel.querySelector('input').value = String(sim.choke);
             panel.querySelector('output').value = `${sim.choke}/64″`;
             const minus = panel.querySelector('#choke-minus'), plus = panel.querySelector('#choke-plus');
@@ -325,7 +519,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             ui.innerHTML = `<div class="choke-panel"><button type="button" class="well-control"></button>
                 ${detailed ? `<div class="choke-gates">${[1,2,3,4].map(id=>`<button type="button" data-gate="${id}"></button>`).join('')}</div><div class="choke-step"><button type="button" id="choke-minus" aria-label="Close adjustable choke by 2/64 inch">−2</button><output aria-label="Adjustable choke opening"></output><button type="button" id="choke-plus" aria-label="Open adjustable choke by 2/64 inch">+2</button></div>` : `<output aria-label="Choke opening"></output>`}
                 <input type="range" min="0" max="64" step="${detailed ? 2 : 1}" aria-label="Simulated choke opening">
-                ${detailed ? '<p class="choke-hint">الـGate Valves للعرض فقط؛ العدادات حسب فتحة التشوك وحالة البئر.</p><div id="choke-part-status" role="status"></div>' : '<p class="choke-hint">الموديل التفاعلي غير متاح في العرض الحالي.</p>'}</div>`;
+                ${detailed ? '<p class="choke-hint">Gate valves are visual only. The gauges follow the well state and choke opening.</p><div id="choke-part-status" role="status"></div>' : '<p class="choke-hint">The interactive choke model could not load.</p>'}</div>`;
             ui.querySelector('.well-control').addEventListener('click',()=>{sim.isOpen=!sim.isOpen;refreshChokePanel();});
             ui.querySelector('input').addEventListener('input',e=>setChokeValue(Number(e.target.value)));
             for (const b of ui.querySelectorAll('[data-gate]')) b.addEventListener('click', () => activateGateOrChoke(Number(b.dataset.gate)));
@@ -334,6 +528,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             refreshChokePanel();
         }
         function focusManifold() {
+            if(separatorView)restoreSeparatorView();
             if(tankView)closeTankView();
             if (!manifoldMesh) return;
             if (!chokeView) chokeView = { pos:camera.position.clone(), target:controls.target.clone(), worker:isWorkerView, equipment:selectedMachine };
@@ -355,7 +550,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             camera.position.copy(center).add(offset);
             controls.update();
             document.getElementById('sim-camera').setAttribute('aria-pressed','false');
-            document.getElementById('choke-focus').textContent='رجوع للموقع';
+            document.getElementById('choke-focus').textContent='Back to scene';
             document.getElementById('choke-tags').hidden=false;
             document.getElementById('choke-reset-view').hidden=false;
         }
@@ -371,14 +566,14 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             camera.position.copy(old.pos);
             controls.update();
             document.getElementById('sim-camera').setAttribute('aria-pressed',String(isWorkerView));
-            document.getElementById('choke-focus').textContent='عرض التشوك';
+            document.getElementById('choke-focus').textContent='Choke';
             document.getElementById('choke-tags').hidden=true;
             document.getElementById('choke-reset-view').hidden=true;
             if (old.equipment) handleSelection(old.equipment);
             else {
                 selectedMachine = null;
                 document.getElementById('equipment-name').hidden = true;
-                document.getElementById('dynamic-ui').textContent = 'انقر على أي معدة في الموقع لتظهر خياراتها هنا';
+                document.getElementById('dynamic-ui').textContent = 'Select equipment in the scene to see its controls.';
             }
         }
         function tickManifold(now) {
@@ -460,32 +655,33 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             const output=document.getElementById('tank-level');
             if(output){const v=sim.tankLevel.toFixed(1)+'%';if(output.textContent!==v)output.textContent=v;
                 const bar=document.getElementById('tank-meter');bar.value=sim.tankLevel;
-                const btn=document.getElementById('tank-dump');btn.textContent=tankDumping?'إيقاف التفريغ':'تفريغ (Dump)';btn.disabled=!tankDumping&&sim.tankLevel<=0;
+                const btn=document.getElementById('tank-dump');btn.textContent=tankDumping?'Stop draining':'Drain tank';btn.disabled=!tankDumping&&sim.tankLevel<=0;
             }
         }
         function updateOilTank(now){
             const dt=tankLastFrame?Math.min(.1,(now-tankLastFrame)/1000):0;tankLastFrame=now;
             if(tankDumping)sim.tankLevel=Math.max(0,sim.tankLevel-22*dt);
             sim.tankLevel=Math.max(0,Math.min(100,sim.tankLevel));
-            if(tankDumping&&sim.tankLevel===0){tankDumping=false;const s=document.getElementById('tank-state');if(s)s.textContent='وصل المستوى إلى صفر';}
+            if(tankDumping&&sim.tankLevel===0){tankDumping=false;const s=document.getElementById('tank-state');if(s)s.textContent='The tank is empty.';}
             paintOilTank();
         }
         function buildTankPanel(ui){
-            ui.innerHTML=`<div class="tank-panel"><div class="tank-level-row"><span>مستوى الزيت</span><output id="tank-level" dir="ltr"></output></div><progress id="tank-meter" max="100" aria-label="مستوى الزيت"></progress><button id="tank-sample" type="button">حمّل عينة 60%</button><button id="tank-dump" type="button">تفريغ (Dump)</button><p id="tank-state" role="status">محاكاة تعليمية فقط</p></div>`;
+            ui.innerHTML=`<div class="tank-panel"><div class="tank-level-row"><span>Oil level</span><output id="tank-level" dir="ltr"></output></div><progress id="tank-meter" max="100" aria-label="Oil level"></progress><button id="tank-sample" type="button">Fill to 60%</button><button id="tank-dump" type="button">Drain tank</button><p id="tank-state" role="status">Training simulation only.</p></div>`;
             const status=ui.querySelector('#tank-state');
-            ui.querySelector('#tank-sample').onclick=()=>{tankDumping=false;sim.tankLevel=oilDemo;status.textContent='مستوى تجريبي';paintOilTank();};
-            ui.querySelector('#tank-dump').onclick=()=>{if(sim.tankLevel===0)return;tankDumping=!tankDumping;status.textContent=tankDumping?'المستوى بينزل':'التفريغ متوقف';paintOilTank();};
-            if(tankDumping)status.textContent='المستوى بينزل';paintOilTank();
+            ui.querySelector('#tank-sample').onclick=()=>{tankDumping=false;sim.tankLevel=oilDemo;status.textContent='Practice level loaded.';paintOilTank();};
+            ui.querySelector('#tank-dump').onclick=()=>{if(sim.tankLevel===0)return;tankDumping=!tankDumping;status.textContent=tankDumping?'Draining…':'Drain paused.';paintOilTank();};
+            if(tankDumping)status.textContent='Draining…';paintOilTank();
         }
         function closeTankView(){
             if(!tankView)return;
             const old=tankView;tankView=null;controls.target.copy(old.target);camera.position.copy(old.pos);controls.update();
             controls.enabled=!old.worker;isWorkerView=old.worker;document.getElementById('sim-camera').setAttribute('aria-pressed',String(old.worker));
-            document.getElementById('tank-focus').textContent='عرض تانك الزيت';
+            document.getElementById('tank-focus').textContent='Oil Tank';
             if(old.equipment)handleSelection(old.equipment);
-            else{selectedMachine=null;document.getElementById('equipment-name').hidden=true;document.getElementById('dynamic-ui').textContent='انقر على أي معدة في الموقع لتظهر خياراتها هنا';}
+            else{selectedMachine=null;document.getElementById('equipment-name').hidden=true;document.getElementById('dynamic-ui').textContent='Select equipment in the scene to see its controls.';}
         }
         function focusTank(){
+            if(separatorView)restoreSeparatorView();
             if(!oilTank)return;
             if(chokeView)restoreManifoldView();
             if(tankView){closeTankView();return;}
@@ -493,7 +689,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             isWorkerView=false;controls.enabled=true;document.getElementById('sim-camera').setAttribute('aria-pressed','false');handleSelection('SurgeTank');
             const c=oilTank.position.clone().add(new THREE.Vector3(.25,7.14,0));
             controls.target.copy(c);camera.position.copy(c).add(new THREE.Vector3(.40,.15,1).normalize().multiplyScalar(30));controls.update();
-            document.getElementById('tank-focus').textContent='رجوع للموقع';
+            document.getElementById('tank-focus').textContent='Back to scene';
         }
 
         function init() {
@@ -508,22 +704,26 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             document.body.appendChild(renderer.domElement);
 
             const dash = document.getElementById('dashboard');
+            const sepPanel=id('separator-panel'),sepHud=id('separator-hud');
             const mobileDashboard = window.matchMedia('(max-width: 600px)');
             const fitView = () => {
                 const w = window.innerWidth;
-                const h = Math.max(100, window.innerHeight - (mobileDashboard.matches ? dash.offsetHeight : 0));
+                const reserved=separatorView?sepPanel.offsetHeight:(mobileDashboard.matches?dash.offsetHeight:0);
+                const h=Math.max(100,window.innerHeight-reserved);
+                if(separatorView)sepHud.style.bottom=(reserved+8)+'px';
                 if (renderer.domElement.clientWidth !== w || renderer.domElement.clientHeight !== h) {
                     renderer.setSize(w, h);
                     camera.aspect = w / h;
                     camera.updateProjectionMatrix();
+                    if(separatorView)frameSeparator();
                 }
             };
-            new ResizeObserver(fitView).observe(dash);
+            const layoutObserver=new ResizeObserver(fitView);layoutObserver.observe(dash);layoutObserver.observe(sepPanel);
             window.addEventListener('resize', fitView);
             fitView();
 
             controls = new THREE.OrbitControls(camera, renderer.domElement);
-            // تقييد الكاميرا لعدم النزول تحت الأرض وزحام الداشبورد
+
             controls.maxPolarAngle = Math.PI / 2.1; 
 
             scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2));
@@ -545,6 +745,14 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
                     const m = g.scene; m.position.set(pos.x, pos.y, pos.z);
                     m.scale.set(scale, scale, scale); m.name = name;
                     m.rotation.y = rot * (Math.PI/180); scene.add(m);
+                    if(name==='Separator'){
+                        separatorMesh=m;separatorInterior=fitSeparatorInterior(m);
+                        if(separatorInterior){
+                            m.traverse(o=>o.layers.enable(2));
+                            scene.children.filter(o=>o.isLight||o.type==='GridHelper').forEach(o=>o.layers.enable(2));
+                            id('separator-focus').disabled=false;
+                        }else{sepText('separator-focus','Separator unavailable');}
+                    }
                 });
             };
 
@@ -555,22 +763,20 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             mountPumpUnit();
             loadM('burnerboom.glb', {x: 35, y: 5, z: 0}, 10, "BurnerBoom", 270);
 
-            // الأنابيب
             placePipe({x: -18, y: 1.5, z: 0}, {r: 0.3, h: 14}, {x: 0, y: 0, z: 90}); 
             placePipe({x: 0, y: 1.5, z: 0}, {r: 0.3, h: 20}, {x: 0, y: 0, z: 90});  
             placePipe({x: 11, y: 1.5, z: 7}, {r: 0.3, h: 18}, {x: 90, y: 0, z: 0});  
             placePipe({x: 22, y: 1.5, z: -2}, {r: 0.3, h: 25}, {x: 0, y: 0, z: 90}); 
 
-            // خطوط الطلمبة الجديدة (بطلب محمد): سحب من التانك وطرد لصمام الإنتاج في البير
             const pumpLine = 0x547585;
-            // سحب: من فوهة التانك إلى مجمع السحب في الطلمبة
+
             placePipeBetween({x: 11.9, y: 1.32, z: 14.95}, {x: 28.16, y: 1.32, z: 14.95}, .22, pumpLine);
             placePipeBetween({x: 28.16, y: 1.32, z: 14.95}, {x: 28.16, y: 1.32, z: 13.49}, .22, pumpLine);
             placePipeBetween({x: 28.16, y: 1.32, z: 13.49}, {x: 28.16, y: 0.53, z: 13.49}, .22, pumpLine);
             placeElbow({x: 11.9, y: 1.32, z: 14.95}, .35, pumpLine);
             placeElbow({x: 28.16, y: 1.32, z: 14.95}, .3, pumpLine);
             placeElbow({x: 28.16, y: 1.32, z: 13.49}, .3, pumpLine);
-            // طرد: من أعلى مخرج الطلمبة إلى صمام الإنتاج (Production Valve) في البير
+
             placePipeBetween({x: 28.16, y: 3.78, z: 13.49}, {x: 28.16, y: 1.5, z: 13.49}, .22, pumpLine);
             placePipeBetween({x: 28.16, y: 1.5, z: 13.49}, {x: 28.16, y: 1.5, z: 0.5}, .22, pumpLine);
             placePipeBetween({x: 28.16, y: 1.5, z: 0.5}, {x: -29.5, y: 1.5, z: 0.5}, .22, pumpLine);
@@ -581,7 +787,6 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             placeElbow({x: -29.5, y: 1.5, z: 0.5}, .3, pumpLine);
             placeElbow({x: -29.5, y: 9.33, z: 0.5}, .3, pumpLine);
 
-            // نظام الشعلة
             const fireGeo = new THREE.SphereGeometry(0.5);
             for(let i=0; i<35; i++) {
                 const p = new THREE.Mesh(fireGeo, new THREE.MeshBasicMaterial({transparent: true, opacity: 0.8}));
@@ -591,6 +796,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             }
 
             setupControls();
+            setupSeparatorControls();
             animate();
         }
 
@@ -624,6 +830,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
             bind('btn-f', 'f'); bind('btn-b', 'b'); bind('btn-l', 'l'); bind('btn-r', 'r');
 
             const cameraButton = document.getElementById('sim-camera');
+            id('separator-focus').addEventListener('click',()=>separatorView?restoreSeparatorView():openSeparator());
             cameraButton.addEventListener('click', toggleCamera);
             document.getElementById('tank-focus').addEventListener('click',focusTank);
             document.getElementById('choke-focus').addEventListener('click',() => chokeView ? restoreManifoldView() : focusManifold());
@@ -647,6 +854,7 @@ kWwbH8N4eRvbxitn3Nw1hW3jXoyvL7E9zMe4K3lOE1EazhtRXsaMCFPYfF7YfF7YfJew+S5h5yW8sPku
                 const py = (e.clientY - bounds.top) / bounds.height;
                 if (px < 0 || px > 1 || py < 0 || py > 1) return;
                 const mouse = new THREE.Vector2(px * 2 - 1, 1 - py * 2);
+                ray.layers.mask=camera.layers.mask;
                 ray.setFromCamera(mouse, camera);
                 const hits = ray.intersectObjects(scene.children, true);
                 if(hits.length > 0) {
@@ -753,13 +961,13 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             ui.innerHTML='<div class="pump-panel">'
               +'<label><b dir="ltr">Gear lever (1-5)</b><input dir="ltr" type="range" id="pump-gear" min="1" max="5" step="1" value="'+pumpState.gear+'"><span dir="ltr" id="pump-gear-out">Gear '+pumpState.gear+'</span></label>'
               +'<label><b dir="ltr">RPM lever (100-3000)</b><input dir="ltr" type="range" id="pump-rpm" min="100" max="3000" step="50" value="'+pumpState.rpm+'"><span dir="ltr" id="pump-rpm-out">'+pumpState.rpm+' RPM</span></label>'
-              +'<p>عرض بصري فقط، بدون ضغط أو تدفق</p></div>';
+              +'<p>Visual controls only. No simulated pressure or flow.</p></div>';
             const gear=ui.querySelector('#pump-gear'),rpm=ui.querySelector('#pump-rpm');
             gear.oninput=()=>{pumpState.gear=Number(gear.value);ui.querySelector('#pump-gear-out').textContent='Gear '+gear.value;};
             rpm.oninput=()=>{pumpState.rpm=Number(rpm.value);ui.querySelector('#pump-rpm-out').textContent=rpm.value+' RPM';};
         }
         function buildWellPanel(ui){
-            ui.innerHTML='<div class="well-panel">'+wellNames.map((n,i)=>'<button type="button" data-well="'+i+'" aria-pressed="'+wellStates[i]+'"><b dir="ltr">'+n+'</b><span dir="ltr">'+(wellStates[i]?'Open':'Closed')+'</span></button>').join('')+'<p>عرض بصري فقط، بدون ضغط أو تدفق</p></div>';
+            ui.innerHTML='<div class="well-panel">'+wellNames.map((n,i)=>'<button type="button" data-well="'+i+'" aria-pressed="'+wellStates[i]+'"><b dir="ltr">'+n+'</b><span dir="ltr">'+(wellStates[i]?'Open':'Closed')+'</span></button>').join('')+'<p>Visual controls only. No simulated pressure or flow.</p></div>';
             ui.querySelectorAll('[data-well]').forEach(btn=>{btn.onclick=()=>{toggleWell(Number(btn.dataset.well));buildWellPanel(ui);};});
         }
 
@@ -775,18 +983,20 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             } else if (name === "SurgeTank") {
                 buildTankPanel(ui);
             } else if (name === "Separator") {
-                ui.innerHTML = `<div>Separator PSI: ${Math.floor(sim.press)}</div><p>الوحدة تعمل بكفاءة</p>`;
+                ui.textContent = "Interactive Separator controls";
+                openSeparator();
             } else if (name === "Wellhead") {
                 buildWellPanel(ui);
             } else if (name === "Pump") {
                 buildPumpPanel(ui);
             } else if (name === "BurnerBoom") {
-                ui.innerHTML = `<p>Burner: ${sim.isOpen && sim.choke > 0 ? 'مشتعل' : 'مطفأ'}</p>`;
-            } else { ui.innerHTML = `<p>جاهز</p>`; }
+                ui.innerHTML = `<p>Burner: ${sim.isOpen && sim.choke > 0 ? 'Lit' : 'Off'}</p>`;
+            } else { ui.innerHTML = `<p>Ready</p>`; }
         }
 
         function toggleCamera() {
             if (!controls || !worker) return;
+            if(separatorView)restoreSeparatorView();
             if (chokeView) restoreManifoldView();
             if (tankView) closeTankView();
             isWorkerView = !isWorkerView;
@@ -843,6 +1053,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             updateOilTank(now);
             tickManifold(now);
             tickPump(now);
+            updateSeparator(now);
             renderer.render(scene, camera);
         }
         window.onload = init;

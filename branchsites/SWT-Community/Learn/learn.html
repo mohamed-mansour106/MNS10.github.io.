@@ -22,6 +22,84 @@
           .library-card .course-badges .cb-d{background:rgba(192,132,252,.15);color:#d8b4fe;border-color:rgba(192,132,252,.4)}
 </style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="wt-catalog-art-v1.css">
+<style>
+.wt-preview {color:#eef4ff;background:#0d1929;padding:clamp(11px,3vw,24px);border-radius:15px;line-height:1.4;}
+.wt-preview * {box-sizing:border-box;}
+.wt-hero {display:flex;position:relative;isolation:isolate;align-items:center;margin:12px 0;padding:14px 11px;border:1px solid #294b75;border-radius:12px;background:linear-gradient(120deg,#18395f,#122947);overflow:hidden;}
+.wt-hero header {position:relative;z-index:1;display:block;margin:0;padding:0;}
+.wt-hero h1 {margin:0;color:#fff;font-size:clamp(21px,4.4vw,37px);line-height:1.14;}
+.wt-hero p {margin:5px 0 0;color:#d8e7fd;font-size:12px;line-height:1.35;}
+.wt-illustration {position:absolute;inset:0 0 0 auto;height:100%;width:48%;background-position:center;background-size:cover;opacity:.24;mask-image:linear-gradient(90deg,transparent,#000 40%);pointer-events:none;}
+.wt-search {position:relative;display:flex;gap:8px;align-items:center;border:1px solid #3d587b;border-radius:10px;background:#0a1422;color:#9db9df;padding:0 10px;min-height:44px;}
+.wt-search > svg {flex:none;}
+.wt-search input {width:100%;min-width:0;min-height:44px;margin:0;border:0;background:transparent;color:white;font:inherit;font-size:16px;outline:none;}
+.wt-search input::placeholder {color:#abc1de;font-size:13px;}
+.wt-search input::-webkit-search-cancel-button {display:none;}
+.wt-search:focus-within,.wt-preview :is(button,a):focus-visible {outline:2px solid #a9d0ff;outline-offset:2px;}
+.wt-preview button {font:inherit;cursor:pointer;}
+.wt-clear {background:none;border:0;color:#d8e7fd;min-width:44px;height:44px;font-size:22px!important;}
+.wt-topics {margin-top:15px;}
+.wt-preview h2 {color:#f2f6ff;margin:0;font-size:16px;line-height:1.25;font-weight:600;}
+.wt-topic-grid {margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+.wt-topic {display:flex;gap:6px;align-items:center;text-align:left;color:#edf4ff;min-width:0;min-height:47px;padding:6px;background:#162b45;border:1px solid #2d4868;border-radius:9px;}
+.wt-topic:hover,.wt-back:hover,.wt-more:hover {background:#25456b;}
+.wt-topic strong {display:block;font-size:12px;line-height:1.22;overflow-wrap:anywhere;}
+.wt-topic small {display:block;color:#b4c9e7;font-size:10px;line-height:1.25;margin-top:2px;}
+.wt-icon {display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:7px;color:#9ac6ff;background:#1b3657;}
+.wt-icon svg {width:15px;height:15px;}
+.wt-results {margin-top:15px;}
+.wt-results-head {display:flex;justify-content:space-between;align-items:baseline;gap:7px;margin-bottom:6px;}
+.wt-results-head > span {color:#b4c9e7;font-size:11px;text-align:right;}
+.wt-pin-status {margin:0 0 8px;font-size:12px;color:#c0d0e6;}
+.wt-back,.wt-more {display:inline-flex;align-items:center;gap:5px;min-height:44px;border:1px solid #315077;border-radius:9px;background:#172e49;color:#dceaff;padding:6px 11px;}
+.wt-back {margin-bottom:10px;font-size:13px!important;}
+.wt-course-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
+.wt-course {position:relative;display:flex;flex-direction:column;align-items:flex-start;border:1px solid #2b4669;border-radius:11px;background:#142740;padding:11px;overflow:hidden;overflow-wrap:anywhere;}
+.wt-course-bg {position:absolute;inset:0;width:100%;height:100%;background-position:center;background-size:cover;opacity:.4;pointer-events:none;}
+.wt-course > *:not(.wt-course-bg):not(.wt-pin):not(.wt-pin-badge) {position:relative;z-index:2;}
+.wt-course::after {content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,25,41,.28),rgba(13,25,41,.58));pointer-events:none;}
+.wt-course.wt-pinned {border-color:#a78137;}
+.wt-eyebrow {text-transform:uppercase;font-size:9px;font-weight:600;letter-spacing:.09em;color:#9dcaff;padding-right:52px;}
+.wt-course h3 {margin:3px 0 0;color:#f3f7ff;font-size:16px;line-height:1.24;padding-right:52px;}
+.wt-author,.wt-description {margin:3px 0 0;font-size:12px;color:#d3e2f7;}
+.wt-description {margin-top:5px;}
+.wt-badges {display:flex;flex-wrap:wrap;list-style:none;gap:4px;padding:0;margin:7px 0 0;}
+.wt-badges li {font-size:10px;border:1px solid #3a5478;border-radius:20px;padding:2px 7px;color:#e0ebfc;background:rgba(26,52,85,.85);}
+.wt-open {display:inline-flex;align-items:center;gap:7px;min-height:44px;color:#b7d8ff;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-top:auto;}
+/* Star button, same look as the Equation Hub pin button */
+.wt-pin {position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:rgba(26,36,52,.88);border:1px solid #526478;color:#e2eaf6;}
+.wt-pin[aria-pressed="true"] {color:#ffda73;border-color:#a78137;background:rgba(42,37,27,.9);}
+.wt-pin[aria-pressed="true"] svg {fill:currentColor;}
+.wt-pin:disabled {opacity:.55;cursor:default;}
+.wt-pin-badge {position:absolute;bottom:10px;right:10px;color:#ffda73;font-size:11px;pointer-events:none;}
+.wt-more {margin-top:10px;font-size:13px!important;}
+.wt-more small {color:#b4c9e7;}
+.wt-empty {padding:13px;border:1px solid #2d4868;border-radius:9px;color:#c6d9f4;background:#142740;font-size:13px;margin:0;}
+.wt-resources {display:flex;flex-wrap:wrap;gap:0 14px;margin-top:14px;border-top:1px solid #304967;}
+.wt-resources a {display:inline-flex;align-items:center;min-height:44px;color:#b7d8ff;font-size:12px;font-weight:600;}
+@media(min-width:650px){.wt-hero{padding:22px;}.wt-topic-grid{grid-template-columns:repeat(4,minmax(0,1fr));}.wt-topic{min-height:54px;padding:9px;}.wt-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.wt-course{padding:15px;}}
+
+#wt-catalog[hidden], #wt-catalog [hidden], #wt-legacy-catalog[hidden] {display:none!important;}
+.wt-preview {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.wt-preview .wt-hero {margin-top:0;}
+.wt-course {cursor:pointer;}
+.wt-course .wt-pin {z-index:3;scroll-margin-top:90px;}
+.wt-course .wt-open {scroll-margin-top:90px;}
+.wt-course .wt-author,.wt-course .wt-description {line-height:1.4;}
+.wt-course .wt-author {min-height:1.4em;padding-right:48px;}
+.wt-course-actions {width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;margin-top:auto;padding-right:40px;}
+.wt-course .wt-open {margin-top:0;}
+.wt-course .ofu-share-btn {margin:0;align-self:center;}
+.wt-course .wt-pin-badge {z-index:2;}
+.wt-art-note {color:#b4c9e7;font-size:11px;margin:0;}
+#wt-results-heading {scroll-margin-top:100px;}
+#mobileMenuOverlay .mobile-menu-item[aria-current="page"] {color:#b9d7ff;background:#233957;}
+main.container:has(.wt-catalog-enhanced) {padding-inline:0;}
+.section.library.wt-catalog-enhanced {padding:0;margin-top:12px;background:transparent;border:0;box-shadow:none;}
+.wt-topic strong {overflow-wrap:normal;}
+
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -32,7 +110,7 @@
                 <span class="logo-text">Well Testing</span>
             </a>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-controls="mobileMenuOverlay" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -41,7 +119,7 @@
             <div class="nav-links" id="navLinks">
                 <a href="../WTAcademy/Academy.html" class="nav-link">Home</a>
                 <a href="../ask.html" class="nav-link" id="askNavLink">Ask Question</a>
-                <a href="../Learn/learn.html" class="nav-link" >Learn</a>
+                <a href="../Learn/learn.html" class="nav-link active" aria-current="page">Learn</a>
                 <a href="../News/News.html" class="nav-link" >Posts</a>
                 <a href="../profile.html" class="nav-link" id="profileNavLink" style="display: none;">Profile</a>
                 <a href="../login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
@@ -54,7 +132,7 @@
     <div class="mobile-menu-overlay" id="mobileMenuOverlay">
         <div class="mobile-menu-header">
             <div class="logo-icon">W</div>
-            <button class="close-btn" id="closeMobileMenu">×</button>
+            <button class="close-btn" id="closeMobileMenu" type="button" aria-label="Close menu">×</button>
         </div>
 
         
@@ -64,8 +142,10 @@
                 Home
             </a>
             <a href="../ask.html" class="mobile-menu-item" >
-                Ask
+                Ask Question
             </a>
+            <a href="../Learn/learn.html" class="mobile-menu-item" aria-current="page">Learn</a>
+            <a href="../News/News.html" class="mobile-menu-item">Posts</a>
             
             <a href="../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">
                 Profile
@@ -85,6 +165,40 @@
       
       
       <section class="section library">
+        <div class="wt-preview" id="wt-catalog" hidden>
+          <div class="wt-hero">
+            <header><h1>Well Testing Courses</h1><p>Pick a section or search by title or author.</p></header>
+            <div class="wt-illustration" aria-hidden="true"></div>
+          </div>
+          <div class="wt-search" role="search" aria-label="Well Testing Courses">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16l5 5M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg>
+            <input type="search" id="wt-title-search" aria-label="Search by title or author" placeholder="Search by title or author…">
+            <button type="button" id="wt-clear" class="wt-clear" aria-label="Clear search" hidden>×</button>
+          </div>
+          <section class="wt-topics" id="wt-topics" aria-labelledby="wt-topic-heading">
+            <h2 id="wt-topic-heading">Browse by section</h2>
+            <div class="wt-topic-grid">
+              <button type="button" class="wt-topic" data-wt-section="Equipment"><span class="wt-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-3 0v10m-8-3v10l16-10v10L4 10z"/></svg></span><span><strong>Equipment</strong><small></small></span></button>
+<button type="button" class="wt-topic" data-wt-section="DAQ"><span class="wt-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h4l3-10 4 13 3-8h4"/></svg></span><span><strong>DAQ</strong><small></small></span></button>
+<button type="button" class="wt-topic" data-wt-section="Fundamental"><span class="wt-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></span><span><strong>Fundamental</strong><small></small></span></button>
+<button type="button" class="wt-topic" data-wt-section="Equations"><span class="wt-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg></span><span><strong>Equations</strong><small></small></span></button>
+<button type="button" class="wt-topic" data-wt-section="Safety"><span class="wt-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-4 8-8 10-4-2-8-5-8-10V7l8-4zm-4 9 3 3 5-6"/></svg></span><span><strong>Safety</strong><small></small></span></button>
+<button type="button" class="wt-topic" data-wt-section="Skills"><span class="wt-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l7-7m3-2a5 5 0 0 0 6-6l-3 3-3-3 3-3a5 5 0 0 0-6 6L4 15a3 3 0 0 0 4 4l6-6"/></svg></span><span><strong>Skills</strong><small></small></span></button>
+<button type="button" class="wt-topic" data-wt-section="Software"><span class="wt-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8m-4-4v4"/></svg></span><span><strong>Software</strong><small></small></span></button>
+            </div>
+          </section>
+          <section class="wt-results" aria-labelledby="wt-results-heading">
+            <button type="button" class="wt-back" id="wt-back" hidden><span aria-hidden="true">←</span> All Courses</button>
+            <div class="wt-results-head"><h2 id="wt-results-heading" tabindex="-1">All Courses</h2><span id="wt-count" role="status" aria-live="polite"></span></div>
+            <p class="wt-pin-status" id="wt-pin-status" role="status">Star a course to keep it at the top on this device.</p>
+            <p class="wt-empty" id="wt-empty" hidden></p>
+            <div class="wt-course-grid" id="wt-course-grid"></div>
+            <button type="button" class="wt-more" id="wt-more" hidden>Show more courses <small></small></button>
+          </section>
+          <aside class="wt-resources" aria-label="Other Academy resources"><a href="../WTAcademy/Library/library.html">Digital Library</a><a href="community-courses.html">Community Courses</a></aside>
+          <p class="wt-art-note">Card artwork is illustrative.</p>
+        </div>
+        <div id="wt-legacy-catalog">
         <h2 class="section-title">Certifications</h2>
         <p class="section-subtitle">Curated collection of well testing engineering Courses.</p>
         <p style="margin:10px 0 16px;"><a href="community-courses.html" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#3b82f6;color:#fff;text-decoration:none;">Structured Courses: browse or add a course &rarr;</a></p>
@@ -2819,6 +2933,8 @@
                 </a>
             </div>
           </div>
+        </div>
+        </div>
       </section>
 
 
@@ -3037,8 +3153,8 @@
       logoutBtn.style.display = "inline-block";
       profileLink.style.display = "inline-block";
 
-      answerForm.style.display = "block";
-      answerWarning.style.display = "none";
+      if (answerForm) answerForm.style.display = "block";
+      if (answerWarning) answerWarning.style.display = "none";
 
       console.log("Logged in as:", user.email);
     } else {
@@ -3047,8 +3163,8 @@
       logoutBtn.style.display = "none";
       profileLink.style.display = "none";
 
-      answerForm.style.display = "none";
-      answerWarning.style.display = "block";
+      if (answerForm) answerForm.style.display = "none";
+      if (answerWarning) answerWarning.style.display = "block";
     }
   });
 </script>
@@ -3068,11 +3184,19 @@
         const openBtn = document.getElementById("mobileMenuBtn");
         const closeBtn = document.getElementById("closeMobileMenu");
         const overlay = document.getElementById("mobileMenuOverlay");
+        function closeCatalogMenu() {
+            overlay.classList.remove("active");
+            openBtn.setAttribute("aria-expanded", "false");
+            openBtn.focus();
+        }
         openBtn.addEventListener("click", function () {
-            overlay.classList.add("active")
+            overlay.classList.add("active");
+            openBtn.setAttribute("aria-expanded", "true");
+            closeBtn.focus();
         });
-        closeBtn.addEventListener("click", function () {
-            overlay.classList.remove("active")
+        closeBtn.addEventListener("click", closeCatalogMenu);
+        overlay.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeCatalogMenu();
         });
         
 </script>
@@ -3241,6 +3365,186 @@
 
     <script>/* ofu-card-click: whole course card opens the course */
 document.querySelectorAll(".library-card").forEach(function(c){var a=c.querySelector("a[href]");if(!a)return;c.style.cursor="pointer";c.addEventListener("click",function(e){if(e.target.closest("a,button,input,select,textarea,label"))return;if(e.metaKey||e.ctrlKey){window.open(a.href,"_blank");}else{window.location.href=a.href;}});});
+</script>
+<script>
+(() => {
+  'use strict';
+  const ready = () => setTimeout(init, 0); // Let existing DAQ/Software insertion and sharing finish first.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });
+  else ready();
+
+  function init() {
+    const area = document.getElementById('wt-catalog');
+    const source = document.getElementById('library-list');
+    const picker = document.getElementById('wt-topics');
+    const search = document.getElementById('wt-title-search');
+    const heading = document.getElementById('wt-results-heading');
+    const grid = document.getElementById('wt-course-grid');
+    const count = document.getElementById('wt-count');
+    const note = document.getElementById('wt-pin-status');
+    const clear = document.getElementById('wt-clear');
+    const back = document.getElementById('wt-back');
+    const more = document.getElementById('wt-more');
+    const empty = document.getElementById('wt-empty');
+    const sections = [...picker.querySelectorAll('[data-wt-section]')];
+    const sizes = new Map(sections.map(b => [b.dataset.wtSection, 0]));
+    const key = 'ofu-course-pins.v1';
+    const star = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.81 5.7 6.29.91-4.55 4.43 1.07 6.26L12 17.15 6.38 20.1l1.07-6.26L2.9 9.41l6.29-.91L12 2.8Z"/></svg>';
+    const instruction = 'Star a course to keep it at the top on this device.';
+    const courseCount = n => `${n} ${n === 1 ? 'course' : 'courses'}`;
+    const size = 12;
+    let section = '', limit = size, pins = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(saved)) pins = [...new Set(saved.filter(value => typeof value === 'string'))];
+    } catch { note.textContent = `${instruction} This browser may not save stars.`; }
+
+    const create = (tag, className, text) => {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text) element.textContent = text;
+      return element;
+    };
+    const rows = [...source.querySelectorAll('.library-card')].map(card => {
+      const details = card.querySelector('.text-div') || card;
+      const anchor = card.querySelector('a[href]');
+      const title = details.querySelector('h4,h3')?.textContent.trim() || card.dataset.title || '';
+      const author = card.dataset.author || '';
+      const kind = card.dataset.type || '';
+      const description = [...details.querySelectorAll(':scope > p')].map(p => p.textContent.trim())
+        .filter(text => text && text !== author && !/^open course\s*→?$/i.test(text)).join(' ');
+      return { card, title, author, kind, description, id:card.id, mount:null, anchor,
+        search: `${card.dataset.title || title} ${author}`.toLowerCase(),
+        displayedSearch: `${title} ${author}`.toLowerCase(),
+        share: details.querySelector('.ofu-share-btn') };
+    }).filter(row => row.anchor && row.title);
+    if (!rows.length) return; // Leave the existing catalog visible if it cannot be enhanced.
+    for (const row of rows) {
+      if (sizes.has(row.kind)) sizes.set(row.kind, sizes.get(row.kind) + 1);
+    }
+    for (const button of sections) {
+      button.querySelector('small').textContent = courseCount(sizes.get(button.dataset.wtSection));
+      button.addEventListener('click', () => choose(button.dataset.wtSection));
+    }
+
+    function cardView(row) {
+      if (row.mount) return row.mount;
+      const card = create('article', 'wt-course');
+      card.dataset.kind = row.kind;
+      if (row.id) { row.card.removeAttribute('id'); card.id = row.id; }
+      const image = create('div', 'wt-course-bg');
+      image.setAttribute('aria-hidden', 'true');
+      const pin = create('button', 'wt-pin');
+      pin.type = 'button';
+      pin.innerHTML = star;
+      const badge = create('small', 'wt-pin-badge', 'Pinned');
+      badge.setAttribute('aria-hidden', 'true');
+      const open = create('a', 'wt-open', 'Open course ');
+      open.setAttribute('href', row.anchor.getAttribute('href'));
+      if (row.anchor.target) open.target = row.anchor.target;
+      if (row.anchor.rel) open.rel = row.anchor.rel;
+      open.setAttribute('aria-label', `Open course: ${row.title}`);
+      const arrow = create('span', '', '↗');
+      arrow.setAttribute('aria-hidden', 'true');
+      open.append(arrow);
+      card.append(image, pin, create('div', 'wt-eyebrow', row.kind), create('h3', '', row.title), create('p', 'wt-author', row.author));
+      if (row.description) card.append(create('p', 'wt-description', row.description));
+      const materials = [...row.card.querySelectorAll('.course-badges .cb')].map(e => e.textContent.trim());
+      if (materials.length) {
+        const list = create('ul', 'wt-badges');
+        list.setAttribute('aria-label', 'Course materials');
+        list.append(...materials.map(material => create('li', '', material)));
+        card.append(list);
+      }
+      const actions = create('div', 'wt-course-actions');
+      actions.append(open);
+      if (row.share) actions.append(row.share); // Keep the existing native-share/clipboard handler.
+      card.append(actions, badge);
+      card.addEventListener('click', event => {
+        if (event.target.closest('a,button,input,select,textarea,label') || window.getSelection()?.toString()) return;
+        if (event.metaKey || event.ctrlKey) window.open(open.href, '_blank', 'noopener');
+        else open.click();
+      });
+      pin.addEventListener('click', () => {
+        const on = pins.includes(open.href);
+        pins = on ? pins.filter(url => url !== open.href) : [open.href, ...pins];
+        let saved = true;
+        try { localStorage.setItem(key, JSON.stringify(pins)); } catch { saved = false; }
+        render();
+        note.textContent = `${instruction} ${saved ? (on ? 'Course unpinned.' : 'Pinned at the top on this browser.') : 'Changes only last while this page is open.'}`;
+        if (pin.isConnected) pin.focus({ preventScroll:true });
+        else heading.focus({ preventScroll:true });
+      });
+      return row.mount = {card, pin, badge};
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const matches = rows.filter(r => (!section || r.kind === section) && (r.search.includes(query) || r.displayedSearch.includes(query)));
+      const rank = new Map(pins.map((href, index) => [href, index]));
+      matches.sort((a, b) => (rank.get(a.anchor.href) ?? Infinity) - (rank.get(b.anchor.href) ?? Infinity));
+      picker.hidden = Boolean(section || query);
+      clear.hidden = !search.value;
+      back.hidden = !section;
+      heading.textContent = section || (query ? 'Search results' : 'All Courses');
+      count.textContent = courseCount(matches.length) + (section && query ? ' found' : '');
+      empty.hidden = Boolean(matches.length);
+      if (!empty.hidden) empty.textContent = `No courses match this search${section ? ` in ${section}` : ''}. Try a different title or author.`;
+      const visible = matches.slice(0, limit).map(row => {
+        const {card, pin, badge} = cardView(row);
+        const on = rank.has(row.anchor.href);
+        pin.setAttribute('aria-pressed', String(on));
+        pin.setAttribute('aria-label', `${on ? 'Unstar' : 'Star'} ${row.title}`);
+        badge.hidden = !on;
+        card.classList.toggle('wt-pinned', on);
+        return card;
+      });
+      grid.replaceChildren(...visible);
+      more.hidden = matches.length <= limit;
+      more.querySelector('small').textContent = `(${Math.min(limit, matches.length)} of ${matches.length})`;
+    }
+
+    function choose(name) {
+      section = name;
+      limit = size;
+      render();
+      (name || picker.hidden ? heading : picker.querySelector(`[data-wt-section="${previousSection}"]`) || heading).focus();
+      previousSection = name;
+    }
+    let previousSection = '';
+    back.addEventListener('click', () => choose(''));
+    search.addEventListener('input', () => { limit = size; render(); });
+    clear.addEventListener('click', () => { search.value = ''; limit = size; render(); search.focus(); });
+    more.addEventListener('click', () => {
+      const firstNew = limit;
+      limit += size;
+      render();
+      grid.children[firstNew]?.querySelector('.wt-open')?.focus();
+    });
+    const deepLink = () => {
+      const target = rows.find(row => row.id && location.hash.slice(1) === row.id);
+      if (!target) return;
+      section = target.kind; previousSection = section; limit = Math.max(size, sizes.get(section) || size); search.value = '';
+      render();
+      target.mount?.card.scrollIntoView({block:'center'});
+    };
+    function syncPins(event) {
+      if (event.key !== key && event.key !== null) return;
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || '[]');
+        pins = Array.isArray(saved) ? saved.filter(value => typeof value === 'string') : [];
+        render();
+      } catch { /* Keep this tab usable if storage is unavailable. */ }
+    }
+    render();
+    area.closest('.section.library').classList.add('wt-catalog-enhanced');
+    area.hidden = false;
+    document.getElementById('wt-legacy-catalog').hidden = true;
+    window.addEventListener('hashchange', deepLink);
+    window.addEventListener('storage', syncPins);
+    if (location.hash) requestAnimationFrame(deepLink);
+  }
+})();
 </script>
 </body>
             </html>

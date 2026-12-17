@@ -899,7 +899,7 @@ return fitSeparatorInterior;})();
                 legacyShell.forEach(o=>{root.remove(o);o.geometry.dispose();});
                 model.traverse(o=>o.layers.enable(3));
                 tankModelParts={covers,section,labels:root.children.filter(o=>o.isSprite)};
-                showTankCutaway(Boolean(tankView));
+                showTankCutaway(Boolean(tankView));fitDeckBases();
             },undefined,()=>{console.warn('Using built-in Oil Surge Tank fallback');});
             root.traverse(o=>o.layers.enable(3));
             oilTank=root;rig.add(root);document.getElementById('tank-focus').hidden=false;paintOilTank();
@@ -1068,7 +1068,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 g.add(model);
                 fallback.forEach(o=>g.remove(o));
                 pumpParts={plungers:[],fly:newFly,lamps:newLamps,lever:newLever,knob:newKnob,R,lampOn,lampOff};
-                newLamps.forEach((l,i)=>{l.material=i+1===pumpState.gear?lampOn:lampOff;});
+                newLamps.forEach((l,i)=>{l.material=i+1===pumpState.gear?lampOn:lampOff;});fitDeckBases();
             },undefined,()=>{});
         }
         function tickPump(now){
@@ -1199,6 +1199,86 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             points.forEach((coords,i)=>{const p=V(...coords);if(i>0){const a=V(...points[i-1]), d=p.clone().sub(a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),12),mat);m.name=name+'_seg'+i;m.position.copy(a.addScaledVector(d,.5));m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());group.add(m);}
             if(i>0&&i<points.length-1){const m=new THREE.Mesh(new THREE.SphereGeometry(r*1.02,12,8),mat);m.name=name+'_j'+i;m.position.copy(p);group.add(m);}});
             return group;
+        }
+        // Render the existing skids against the vessel's sloped deck, in rig-local space.
+        // This never moves a working separator, oil manifold, or steam connection.
+        const fittedDeckParts=new WeakSet();
+        function fitDeckBases(){
+            const deck=vessel?.getObjectByName('Deck');if(!deck)return;
+            rig.updateWorldMatrix(true,true);
+            const rigInv=rig.matrixWorld.clone().invert(),ray=new THREE.Raycaster();
+            const down=V(0,-1,0).transformDirection(rig.matrixWorld);
+            const heights=new Map();
+            function height(x,z){
+                const k=x.toFixed(5)+','+z.toFixed(5);
+                if(!heights.has(k)){
+                    ray.set(V(x,22,z).applyMatrix4(rig.matrixWorld),down);
+                    const top=ray.intersectObject(deck,true)[0];
+                    heights.set(k,top?top.point.applyMatrix4(rigInv).y:DECK);
+                }
+                return heights.get(k);
+            }
+            const specs=[
+                [vessel,/^oman_(?:foot\d*|base|rail[xy]00[23]|post\d*)$/,6.04,6.78],
+                [vessel,/^gman_(?:foot\d*|base|rail[xy]00[23]|post\d*)$/,6.04,6.62],
+                [vessel,/^boiler_(?:foot\d*|base|rail[xy]00[23]|post\d*)$/,6.04,6.95],
+                [vessel,/^boiler_v(?:_cap[LR])?$/,6.40,7.30],
+                [vessel,/^mpfm_(?:foot\d*|base|rail[xy]00[23]|post\d*)$/,6.04,6.50],
+                [vessel,/^chem_(?:foot\d*|base|rail[xy]00[23]|post\d*)$/,6.04,6.69],
+                [separatorMesh,/^(?:Skid_crossmember|Lower_longitudinal_rail|Corner_upright|Saddle_foot|Saddle|Instrument_support(?:_foot)?)\d*$/,6.065,6.43]
+            ];
+            for(const [root,pattern,bottom,hinge] of specs){
+                if(!root)continue;
+                root.traverse(o=>{
+                    if(!o.isMesh||!pattern.test(o.name)||fittedDeckParts.has(o))return;
+                    const pos=o.geometry.attributes.position;if(!pos)return;
+                    const toRig=new THREE.Matrix4().multiplyMatrices(rigInv,o.matrixWorld),toObject=toRig.clone().invert();
+                    const geometry=o.geometry.clone(),dst=geometry.attributes.position,v=V(0,0,0);
+                    for(let i=0;i<dst.count;i++){
+                        v.fromBufferAttribute(pos,i).applyMatrix4(toRig);
+                        if(v.y<hinge){
+                            const base=height(v.x,v.z)-.007;
+                            v.y=base+(Math.max(0,v.y-bottom)/(hinge-bottom))*(hinge-base);
+                        }
+                        v.applyMatrix4(toObject);dst.setXYZ(i,v.x,v.y,v.z);
+                    }
+                    dst.needsUpdate=true;geometry.computeVertexNormals();geometry.computeBoundingBox();geometry.computeBoundingSphere();
+                    o.geometry=geometry;fittedDeckParts.add(o);
+                });
+            }
+            function mountLevel(base,parts,x1,x2,z1,z2,y,newName){
+                if(!base||fittedDeckParts.has(base))return;
+                const corners=[[x1,z1],[x2,z1],[x2,z2],[x1,z2]],top=Math.max(...corners.map(([x,z])=>height(x,z)))+.015;
+                parts.filter(Boolean).forEach(o=>{o.position.y+=top-y;});
+                const lower=corners.flatMap(([x,z])=>[x,height(x,z)-.01,z]),upper=corners.flatMap(([x,z])=>[x,top,z]);
+                const foundation=new THREE.BufferGeometry();foundation.setAttribute('position',new THREE.Float32BufferAttribute([...lower,...upper],3));
+                foundation.setIndex([0,5,1,0,4,5,1,6,2,1,5,6,2,7,3,2,6,7,3,4,0,3,7,4,4,7,6,4,6,5]);foundation.computeVertexNormals();
+                const pad=new THREE.Mesh(foundation,new THREE.MeshStandardMaterial({color:0x4f626b,roughness:.64,metalness:.4}));pad.name=newName;pad.layers.enable(2);vessel.add(pad);
+                fittedDeckParts.add(base);
+            }
+            const compressor=vessel.getObjectByName('AirCompressors'),cabin=vessel.getObjectByName('cabin');
+            mountLevel(compressor,[compressor],34.46,38.14,3.15,5.25,6.06,'AirCompressorFoundation');
+            const door=vessel.getObjectByName('cabin_door');
+            if(door&&cabin&&!fittedDeckParts.has(cabin))door.position.x-=.203;
+            mountLevel(cabin,[cabin,vessel.getObjectByName('cabin_win'),door],34,39,-.2,2.2,6.05,'DataCabinFoundation');
+            // Use level beds for the rotating pump and upright cutaway tank. Only their local
+            // jumper runs follow them up; the oil manifold outlet and the deck-edge burner line stay fixed.
+            const tank=oilTank?.getObjectByName('BlenderOilSurgeTank'),pump=rig.getObjectByName('BlenderTransferPump');
+            rig.updateWorldMatrix(true,true);
+            if(!tank||!pump||fittedDeckParts.has(tank)||!streams.oil?.mat||!streams.oilPump?.mat)return;
+            const inTank=tank.getObjectByName('Separator_liquid_inlet_flange'),outTank=tank.getObjectByName('Oil_outlet_flange');
+            const inPump=pump.getObjectByName('Suction_spool_flange'),outPump=pump.getObjectByName('Discharge_outlet_flange');
+            if(!inTank||!outTank||!inPump||!outPump)return;
+            mountLevel(tank,[oilTank],31.31,33.67,-5.02,-2.96,6.06,'SurgeTankFoundation');
+            mountLevel(pump,[pump.parent],29.49,32.51,3.59,4.81,6.055,'TransferPumpFoundation');
+            rig.updateWorldMatrix(true,true);
+            const anchor=o=>o.getWorldPosition(V(0,0,0)).applyMatrix4(rigInv).toArray();
+            const a=anchor(inTank),b=anchor(outTank),c=anchor(inPump),d=anchor(outPump);
+            const replace=(name,points,r,mat)=>{const part=scenePipe(vessel,name,points,r,mat);part.traverse(o=>o.layers.enable(2));};
+            removeNames(vessel,n=>/^oil_2_(?:seg[12]|j[123])$|^oil_3_|^oil_bow_seg1$/.test(n));
+            replace('oil_tank_in',[[31,6.85,-4.2],[31,6.85,-5.44],[31,a[1],-5.44],[a[0],a[1],-5.44],a],.081,streams.oil.mat);
+            replace('oil_transfer_suction',[b,[b[0],b[1],-5.36],[33.87,b[1],-5.36],[33.87,Math.max(6.88,c[1]),-5.36],[33.87,Math.max(6.88,c[1]),c[2]],[33.12,Math.max(6.88,c[1]),c[2]],[33.12,c[1],c[2]],c],.085,streams.oil.mat);
+            replace('oil_transfer_discharge',[d,[29.89,d[1],d[2]],[29.89,d[1],6.03],[30.50,6.80,6.03]],.070,streams.oilPump.mat);
         }
         function insertDeckModel(key,gltf){
             const d=deckModels[key],m=gltf.scene;m.name=key;m.position.set(...d.p);vessel.add(m);removeNames(vessel,n=>d.old.test(n)&&!m.getObjectByName(n));
@@ -1473,7 +1553,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const world=rig.localToWorld(new THREE.Vector3(...local));
             if(key==='SandFilter'||key==='HeatExchanger'){frameDeckSkid(key,world);return;}
             if(key==='SSV'&&vessel?.getObjectByName('BlenderSSVESD')){fitDeckInspection(rig.localToWorld(V(5,7.60,-.42)),[.88,1.63,1.74],V(.94,.52,-.39),.18);return;}
-            if(key==='DataCabin'){fitDeckInspection(world,[2.75,1.55,1.20],V(-.30,.98,-1),.20);return;}
+            if(key==='DataCabin'){fitDeckInspection(world,[2.75,1.55,1.20],V(-1,.68,-.54),.20);return;}
             if(key==='Pump'){fitDeckInspection(world,[1.75,.83,.79],V(.3,.96,-1),.16);return;}
             if(key==='AirCompressors'){fitDeckInspection(world,[1.86,1.12,1.07],V(.42,.63,1),.22);return;}
             controls.target.copy(world);
@@ -1482,8 +1562,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         }
         const LINEUP_FOCUS={
             Wellhead:[3.0,8,-3.5],SSV:[4.1,7.4,0],SandFilter:[10.5,7.5,4.2],HeatExchanger:[16.5,7.4,-4.2],MPFM:[17.5,7.5,4.2],
-            AirCompressors:[36.3,7.19,4.2],GasManifold:[23.5,7.2,-4.2],OilManifold:[27.5,7.2,-4.2],ChemTank:[14.9,6.9,1.0],Boiler:[36.3,7.5,-4.0],DataCabin:[36.5,7.4,1.0],
-            Pump:[31,6.9,4.2],BurnerBoomGas:[59.5,8.6,-7.8],BurnerBoomOil:[59.5,8.6,7.8]
+            AirCompressors:[36.3,7.48,4.2],GasManifold:[23.5,7.2,-4.2],OilManifold:[27.5,7.2,-4.2],ChemTank:[14.9,6.9,1.0],Boiler:[36.3,7.5,-4.0],DataCabin:[36.5,7.9,1.0],
+            Pump:[31,7.18,4.2],BurnerBoomGas:[59.5,8.6,-7.8],BurnerBoomOil:[59.5,8.6,7.8]
         };
         // ---- Scene setup, picking, main loop ----
         function init() {
@@ -1556,6 +1636,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 fitForedeckLines();
                 rig.add(vessel);
                 groundOffshoreOperator();
+                fitDeckBases();
                 for(const [key,m] of Object.entries(deckModels))loadAsset(m.url,gltf=>insertDeckModel(key,gltf));
                 loadAsset('offshore-ssv-esd.glb',gltf=>{
                     const pack=gltf.scene;
@@ -1566,7 +1647,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 });
                 loadAsset('offshore-air-compressor.glb',gltf=>{
                     const pack=gltf.scene;pack.name='AirCompressors';pack.position.set(36.3,DECK,4.2);
-                    removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
+                    removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});fitDeckBases();
                 });
                 vessel.traverse(o=>{if(o.isMesh)o.layers.enable(0);});
             });
@@ -1589,7 +1670,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 m.position.set(24.26, DECK-bareBounds.min.y*separatorScale, 0.13);
                 m.name = 'Separator';
                 rig.add(m);
-                separatorMesh=m;separatorInterior=fitSeparatorInterior(m);
+                separatorMesh=m;separatorInterior=fitSeparatorInterior(m);fitDeckBases();
                 if(separatorInterior){
                     m.traverse(o=>o.layers.enable(2));
                     vessel&&vessel.traverse(o=>o.layers.enable(2));

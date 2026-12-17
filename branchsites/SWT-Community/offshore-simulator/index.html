@@ -1472,6 +1472,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(!local)return;
             const world=rig.localToWorld(new THREE.Vector3(...local));
             if(key==='SandFilter'||key==='HeatExchanger'){frameDeckSkid(key,world);return;}
+            if(key==='SSV'&&vessel?.getObjectByName('BlenderSSVESD')){fitDeckInspection(rig.localToWorld(V(5,7.60,-.42)),[.88,1.63,1.74],V(.94,.52,-.39),.18);return;}
             if(key==='AirCompressors'){fitDeckInspection(world,[1.86,1.12,1.07],V(.42,.63,1),.22);return;}
             controls.target.copy(world);
             camera.position.copy(world).add(V(6,4.5,9).applyQuaternion(qYaw(rig.rotation.y))); 
@@ -1553,6 +1554,13 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 fitForedeckLines();
                 rig.add(vessel);
                 for(const [key,m] of Object.entries(deckModels))loadAsset(m.url,gltf=>insertDeckModel(key,gltf));
+                loadAsset('offshore-ssv-esd.glb',gltf=>{
+                    const pack=gltf.scene;
+                    if(!pack.getObjectByName('Cast_gate_body')||!pack.getObjectByName('Emergency_stop_mushroom'))return;
+                    pack.name='BlenderSSVESD';pack.position.set(5,DECK,0);pack.userData.inspect='SSV';
+                    vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
+                    removeNames(vessel,n=>/^(ssv_(?:post|foot|railx|raily|base|v1_)|esd_panel$)/.test(n));
+                });
                 loadAsset('offshore-air-compressor.glb',gltf=>{
                     const pack=gltf.scene;pack.name='AirCompressors';pack.position.set(36.3,DECK,4.2);
                     removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});

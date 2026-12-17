@@ -927,7 +927,12 @@ return fitSeparatorInterior;})();
                     console.warn('Simulator model could not be loaded:', path);
                 }), 750);
             });
-            loadAsset('worker.glb', (g) => { worker = g.scene; worker.scale.set(3,3,3); scene.add(worker); });
+            loadAsset('worker.glb', ({scene:model}) => {
+                model.scale.setScalar(3);
+                const feet=new THREE.Box3().setFromObject(model).min.y;
+                model.position.y-=feet;
+                worker=new THREE.Group();worker.name='Operator';worker.position.set(0,0,5);worker.add(model);scene.add(worker);
+            });
 
             const loadM = (path, pos, scale, name, rot=0) => {
                 loadAsset(path, (g) => {

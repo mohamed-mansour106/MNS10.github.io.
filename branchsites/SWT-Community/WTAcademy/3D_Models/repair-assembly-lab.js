@@ -95,7 +95,8 @@ $('tool-search').addEventListener('input',()=>{
   const q=$('tool-search').value.trim().toLowerCase().split(/\s+/);
   const visible=q.every(t=>'14-inch 14 in straight pipe wrench ridgid 31020 heavy-duty hand tool repair assembly disassembly'.includes(t));
   const bender=q.every(t=>'1/2-inch hand tube tubing bender swagelok ms-htb-8 hand tool repair assembly disassembly'.includes(t));
-  $('tool-choice').hidden=!visible; $('bender-choice').hidden=!bender; $('no-tools').hidden=visible||bender;
+  const cutter=q.every(t=>$('cutter-choice').dataset.keywords.includes(t));
+  $('tool-choice').hidden=!visible; $('bender-choice').hidden=!bender; $('cutter-choice').hidden=!cutter; $('no-tools').hidden=visible||bender||cutter;
 });
 for (const b of document.querySelectorAll('[data-doc]')) {
   const dialog=$(b.dataset.doc);

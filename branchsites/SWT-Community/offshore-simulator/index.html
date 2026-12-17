@@ -275,8 +275,31 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #ofu-transfer-grade{color:#8ae1ca;font-weight:700;font-size:24px}
 #ofu-transfer-host{position:fixed;top:52px;left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
 </style>
+<style>
+#ofu-reinj-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-reinj-result::backdrop{background:#101a20ba}#ofu-reinj-result h2{margin:0 0 8px;font-size:21px}#ofu-reinj-result p{margin:6px 0 11px}
+#ofu-reinj-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-reinj-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-reinj-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-reinj-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-reinj-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-reinj-card p{margin:3px 0 5px}.ofu-reinj-card h2{margin:0;font-size:16px}.ofu-reinj-card [role=status]:empty{display:none}.ofu-reinj-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-reinj-card [hidden],#ofu-reinj-result [hidden]{display:none}
+#ofu-reinj-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-reinj-host{position:fixed;top:52px;left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
+</style>
 </head>
 <body>
+<dialog id="ofu-reinj-result" aria-labelledby="ofu-reinj-result-title">
+  <h2 id="ofu-reinj-result-title">Reinjection Pump debrief</h2>
+  <fieldset id="ofu-reinj-question"><legend id="ofu-reinj-legend"></legend>
+    <button type="button" data-reinj-answer="one"></button>
+    <button type="button" data-reinj-answer="two"></button>
+    <button type="button" data-reinj-answer="three"></button>
+  </fieldset>
+  <div id="ofu-reinj-summary" hidden><p id="ofu-reinj-grade"></p><ul id="ofu-reinj-breakdown"></ul><p id="ofu-reinj-feedback"></p><button id="ofu-reinj-retry" type="button">Try again</button></div>
+  <button id="ofu-reinj-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-reinj-card-template">
+  <section class="ofu-reinj-card" aria-label="Reinjection Pump scenario"><div class="ofu-tank-tray"><span id="ofu-reinj-step"></span><strong id="ofu-reinj-score" aria-label="Score"></strong></div><h2 id="ofu-reinj-title"></h2><p id="ofu-reinj-task"></p><p id="ofu-reinj-progress" role="status"></p><button id="ofu-reinj-pump" type="button" hidden>Inspect Reinjection Pump</button><button id="ofu-reinj-hose" type="button" hidden>Inspect cyan Coflexip hose</button><button id="ofu-reinj-reopen" type="button" hidden>Open debrief</button><button id="ofu-reinj-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-transfer-result" aria-labelledby="ofu-transfer-result-title">
   <h2 id="ofu-transfer-result-title">Transfer Pump debrief</h2>
   <fieldset id="ofu-transfer-question"><legend>Where does this pump send oil from the surge tank?</legend>
@@ -341,6 +364,8 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <button id="ofu-case-choke" type="button">Choke Manifold · Bring the well on</button>
   <button id="ofu-case-boom" type="button">Burner Boom · Trace and light the burner</button>
   <button id="ofu-case-transfer" type="button">Transfer Pump · Send oil to the starboard burner</button>
+  <button id="ofu-case-reinj" type="button">Reinjection Pump · Trace the stern connection</button>
+  <p id="ofu-reinj-availability" hidden>Berth at Well A or B to inspect the connected stern hose.</p>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -1693,6 +1718,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickWellCase();
             tickChokeCase();
             tickBoomCase();
+            tickReinjCase();
             tickTransferCase();
             tickManifold(now);
             tickPump(now);
@@ -1867,6 +1893,9 @@ function openScenarioPicker(){
  if(boomCase.saved){id('ofu-boom-step')?.scrollIntoView({block:'nearest'});return;}
  if(transferCase.saved){id('ofu-transfer-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-transfer').disabled=!oilTank||!pumpParts||!!voyage.sailing;
+ if(reinjCase.saved){id('ofu-reinj-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-reinj').disabled=!reinjReady();
+ id('ofu-reinj-availability').hidden=!REINJ_OFFSHORE||(voyage.at!=='C'&&!voyage.sailing);
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -1876,6 +1905,7 @@ id('ofu-case-well').onclick=()=>{casePicker.close();startWellCase();};
 id('ofu-case-choke').onclick=()=>{casePicker.close();startChokeCase();};
 id('ofu-case-boom').onclick=()=>{casePicker.close();startBoomCase();};
 id('ofu-case-transfer').onclick=()=>{casePicker.close();startTransferCase();};
+id('ofu-case-reinj').onclick=()=>{casePicker.close();startReinjCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -2170,6 +2200,93 @@ function gradeTransferCase(ok){
 id('ofu-transfer-retry').onclick=startTransferCase;
 id('ofu-transfer-close').onclick=()=>{transferResult.close();id('ofu-transfer-reopen')?.focus();};
 transferResult.querySelectorAll('[data-transfer-answer]').forEach(b=>b.onclick=()=>gradeTransferCase(b.dataset.transferAnswer==='correct'));
+
+        // Land animates visual controls. Offshore traces a modeled connection without changing flow.
+const reinjCase={saved:null,phase:0,score:0};
+const reinjResult=id('ofu-reinj-result'),REINJ_OFFSHORE=typeof voyage!=='undefined';
+const reinjPrompts=REINJ_OFFSHORE?[
+ ['Find the stern Reinjection Pump','Inspect the stern pump, separate from the Transfer Pump near the oil burner.'],
+ ['Trace its discharge hose','Inspect the cyan Coflexip hose from the pump outlet to the connected Christmas Tree. This is a visual rig-up only.'],
+ ['Identify the endpoint','Answer one question about the hose connection.'],
+ ['Run complete','Your result is in the debrief.']
+]:[
+ ['Set the visual gear lever','On the Reinjection Pump, set Gear 4. Watch the indicator. These are visual controls only.'],
+ ['Change the animation speed','Set 1,200 RPM and keep Gear 4 selected. The model changes speed; no pressure or flow is simulated.'],
+ ['Explain what changed','Answer one question about what these levers control.'],
+ ['Run complete','Your result is in the debrief.']
+];
+const reinjQuiz=REINJ_OFFSHORE?
+ ['Where does the cyan hose connect?', ['The Choke Manifold inlet.','The Production Valve on the connected Christmas Tree.','The starboard oil burner.'],'two', 'The cyan hose runs from the stern Reinjection Pump to the Production Valve on the same Christmas Tree. The orange hose is the Wing Valve to the Choke Manifold.']:
+ ['What changed in this land exercise?', ['The pump animation and gear indicator only.','The wellhead pressure and reinjection flow.','The rate to the oil burner.'],'one', 'The levers change the pump animation and gear indicator. This model does not calculate reinjection flow or pressure.'];
+function reinjReady(){return REINJ_OFFSHORE?(!voyage.sailing&&voyage.at!=='C'&&!!rig?.getObjectByName('ReinjectionPump')&&hoseGroups.some(([key,g])=>key===voyage.at&&g.visible)):!!pumpParts;}
+function inspectReinj(which){
+ if(!reinjReady())return;
+ if(REINJ_OFFSHORE){
+  showOverview('stern');
+  if(which==='hose'){id('inspect-production').click();return;}
+  handleSelection('ReinjectionPump');
+  const unit=rig.getObjectByName('ReinjectionPump'),box=new THREE.Box3().setFromObject(unit),target=box.getCenter(V(0,0,0));
+  fitDeckInspection(target,[1.8,1.0,1.3],V(.45,.65,1),.18);
+ }else{
+  handleSelection('Pump');const model=scene.getObjectByName('Pump');
+  if(model&&!isWorkerView){const b=new THREE.Box3().setFromObject(model),center=b.getCenter(new THREE.Vector3());controls.target.copy(center);camera.position.copy(center).add(new THREE.Vector3(9,8,22));controls.update();}
+ }
+}
+function drawReinjCase(note=''){
+ const c=reinjCase,p=c.phase;if(!c.saved)return;
+ if(!id('ofu-reinj-host')){
+  const host=document.createElement('div');host.id='ofu-reinj-host';host.append(id('ofu-reinj-card-template').content.cloneNode(true));document.body.append(host);
+  id('ofu-reinj-exit').onclick=()=>{stopReinjCase();id('ofu-start').focus();};
+  id('ofu-reinj-reopen').onclick=showReinjResult;
+  id('ofu-reinj-pump').onclick=()=>inspectReinj('pump');id('ofu-reinj-hose').onclick=()=>inspectReinj('hose');
+ }
+ ofuWrite('ofu-reinj-step',p===3?'SCENARIO COMPLETE':`REINJECTION PUMP · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-reinj-title',reinjPrompts[p][0]);ofuWrite('ofu-reinj-task',reinjPrompts[p][1]);ofuWrite('ofu-reinj-score',`${c.score} / 100`);ofuWrite('ofu-reinj-progress',note);
+ id('ofu-reinj-pump').hidden=p>=2||(REINJ_OFFSHORE&&p===1);
+ id('ofu-reinj-hose').hidden=!REINJ_OFFSHORE||p!==1;id('ofu-reinj-reopen').hidden=p<2;
+}
+function startReinjCase(){
+ if(!reinjReady())return;
+ if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();
+ if(!reinjCase.saved)reinjCase.saved=REINJ_OFFSHORE?{berth:voyage.at}:{gear:pumpState.gear,rpm:pumpState.rpm,ang:pumpState.ang};
+ if(reinjResult.open)reinjResult.close();Object.assign(reinjCase,{phase:0,score:0});
+ if(REINJ_OFFSHORE){selectedMachine=null;showOverview('stern');}
+ else{pumpState.gear=1;pumpState.rpm=100;inspectReinj('pump');}
+ drawReinjCase();
+}
+function stopReinjCase(){
+ const prev=reinjCase.saved;if(!prev)return;reinjCase.saved=null;
+ if(!REINJ_OFFSHORE){Object.assign(pumpState,prev);if(selectedMachine==='Pump')buildPumpPanel(id('dynamic-ui'));}
+ if(reinjResult.open)reinjResult.close();id('ofu-reinj-host')?.remove();
+}
+function tickReinjCase(){
+ const c=reinjCase;if(!c.saved)return;
+ if(REINJ_OFFSHORE&&(!reinjReady()||voyage.at!==c.saved.berth)){stopReinjCase();return;}
+ if(!REINJ_OFFSHORE&&selectedMachine!=='Pump'){stopReinjCase();return;}
+ if(c.phase===0){
+  if(REINJ_OFFSHORE?selectedMachine==='ReinjectionPump':pumpState.gear===4){c.phase=1;c.score=25;drawReinjCase(REINJ_OFFSHORE?'Stern pump identified.':'Gear 4 confirmed.');}
+  return;
+ }
+ if(c.phase!==1)return;
+ if(!REINJ_OFFSHORE&&pumpState.gear!==4){c.phase=0;c.score=0;drawReinjCase('Return to Gear 4.');return;}
+ if(REINJ_OFFSHORE?selectedMachine==='ReinjectionHose':pumpState.rpm===1200){c.phase=2;c.score=75;drawReinjCase(REINJ_OFFSHORE?`Cyan hose traced at Well ${voyage.at}.`:'Visual settings confirmed.');if(!REINJ_OFFSHORE)showReinjResult();}
+}
+function showReinjResult(){
+ id('ofu-reinj-question').hidden=reinjCase.phase!==2;id('ofu-reinj-summary').hidden=reinjCase.phase!==3;
+ ofuWrite('ofu-reinj-result-title',reinjCase.phase===3?'Reinjection Pump result':'Reinjection Pump debrief');
+ if(!reinjResult.open)reinjResult.showModal();
+}
+function gradeReinjCase(ok){
+ if(reinjCase.phase!==2)return;reinjCase.phase=3;reinjCase.score=ok?100:75;
+ ofuWrite('ofu-reinj-grade',`${reinjCase.score} / 100`);
+ const labels=REINJ_OFFSHORE?['Identify the stern pump: 25 / 25','Trace the cyan hose: 50 / 50']:['Set the gear lever: 25 / 25','Set the animation speed: 50 / 50'];
+ id('ofu-reinj-breakdown').replaceChildren(...[...labels,`Debrief: ${ok?25:0} / 25`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-reinj-feedback',(ok?'Correct. ':'')+reinjQuiz[3]);drawReinjCase();showReinjResult();
+}
+ofuWrite('ofu-reinj-legend',reinjQuiz[0]);
+reinjResult.querySelectorAll('[data-reinj-answer]').forEach((b,i)=>{b.textContent=reinjQuiz[1][i];b.onclick=()=>gradeReinjCase(b.dataset.reinjAnswer===reinjQuiz[2]);});
+id('ofu-reinj-retry').onclick=startReinjCase;
+id('ofu-reinj-close').onclick=()=>{reinjResult.close();id('ofu-reinj-reopen')?.focus();};
 
         window.onload = init;
     </script>

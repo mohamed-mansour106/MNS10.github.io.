@@ -266,8 +266,31 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #ofu-boom-grade{color:#8ae1ca;font-weight:700;font-size:24px}
 #ofu-boom-host.ofu-floating{position:fixed;top:52px;left:8px;right:8px;z-index:1200;max-width:440px;margin:0 auto}
 </style>
+<style>
+#ofu-transfer-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-transfer-result::backdrop{background:#101a20ba}#ofu-transfer-result h2{margin:0 0 8px;font-size:21px}#ofu-transfer-result p{margin:6px 0 11px}
+#ofu-transfer-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-transfer-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-transfer-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-transfer-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-transfer-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-transfer-card p{margin:3px 0 5px}.ofu-transfer-card h2{margin:0;font-size:16px}.ofu-transfer-card [role=status]:empty{display:none}.ofu-transfer-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-transfer-card [hidden],#ofu-transfer-result [hidden]{display:none}
+#ofu-transfer-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-transfer-host{position:fixed;top:52px;left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
+</style>
 </head>
 <body>
+<dialog id="ofu-transfer-result" aria-labelledby="ofu-transfer-result-title">
+  <h2 id="ofu-transfer-result-title">Transfer Pump debrief</h2>
+  <fieldset id="ofu-transfer-question"><legend>Where does this pump send oil from the surge tank?</legend>
+    <button type="button" data-transfer-answer="correct">To the starboard oil burner.</button>
+    <button type="button" data-transfer-answer="wrong1">To the Christmas Tree’s Production Valve.</button>
+    <button type="button" data-transfer-answer="wrong2">To the port gas burner.</button>
+  </fieldset>
+  <div id="ofu-transfer-summary" hidden><p id="ofu-transfer-grade"></p><ul id="ofu-transfer-breakdown"></ul><p id="ofu-transfer-feedback"></p><button id="ofu-transfer-retry" type="button">Try again</button></div>
+  <button id="ofu-transfer-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-transfer-card-template">
+  <section class="ofu-transfer-card" aria-label="Transfer Pump scenario"><div class="ofu-tank-tray"><span id="ofu-transfer-step"></span><strong id="ofu-transfer-score" aria-label="Score"></strong></div><h2 id="ofu-transfer-title"></h2><p id="ofu-transfer-task"></p><p id="ofu-transfer-progress" role="status"></p><button id="ofu-transfer-pump" type="button" hidden>Inspect Transfer Pump</button><button id="ofu-transfer-tank" type="button" hidden>Inspect Oil Surge Tank</button><button id="ofu-transfer-reopen" type="button" hidden>Open debrief</button><button id="ofu-transfer-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-boom-result" aria-labelledby="ofu-boom-result-title">
   <h2 id="ofu-boom-result-title">Burner Boom debrief</h2>
   <fieldset id="ofu-boom-question"><legend id="ofu-boom-legend"></legend>
@@ -317,6 +340,7 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <button id="ofu-case-well" type="button">Wellhead · Open the well path</button>
   <button id="ofu-case-choke" type="button">Choke Manifold · Bring the well on</button>
   <button id="ofu-case-boom" type="button">Burner Boom · Trace and light the burner</button>
+  <button id="ofu-case-transfer" type="button">Transfer Pump · Send oil to the starboard burner</button>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -869,7 +893,7 @@ return fitSeparatorInterior;})();
         function pumpRate(){return 22*(pumpState.rpm/3000)*(.4+.6*pumpState.gear/5);}
         function updateOilTank(now){
             const dt=tankLastFrame?Math.min(.1,(now-tankLastFrame)/1000):0;tankLastFrame=now;
-            if(latestSep&&latestSep.running&&!latestSep.limit)sim.tankLevel+=latestSep.oilOut*.32*dt;
+            if(!transferCase.saved&&latestSep&&latestSep.running&&!latestSep.limit)sim.tankLevel+=latestSep.oilOut*.32*dt;
             if(tankDumping)sim.tankLevel=Math.max(0,sim.tankLevel-(tankCase.saved?9:pumpRate())*dt);
             sim.tankLevel=Math.max(0,Math.min(100,sim.tankLevel));
             if(tankDumping&&sim.tankLevel===0){tankDumping=false;const s=document.getElementById('tank-state');if(s)s.textContent='The tank is empty.';if(selectedMachine==='SurgeTank')paintOilTank();}
@@ -1669,6 +1693,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickWellCase();
             tickChokeCase();
             tickBoomCase();
+            tickTransferCase();
             tickManifold(now);
             tickPump(now);
             tickVoyage(now);
@@ -1840,6 +1865,8 @@ function openScenarioPicker(){
  if(wellCase.saved){id('ofu-well-step')?.scrollIntoView({block:'nearest'});return;}
  if(chokeCase.saved){id('ofu-choke-step')?.scrollIntoView({block:'nearest'});return;}
  if(boomCase.saved){id('ofu-boom-step')?.scrollIntoView({block:'nearest'});return;}
+ if(transferCase.saved){id('ofu-transfer-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-transfer').disabled=!oilTank||!pumpParts||!!voyage.sailing;
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -1848,6 +1875,7 @@ id('ofu-case-tank').onclick=()=>{casePicker.close();startTankCase();};
 id('ofu-case-well').onclick=()=>{casePicker.close();startWellCase();};
 id('ofu-case-choke').onclick=()=>{casePicker.close();startChokeCase();};
 id('ofu-case-boom').onclick=()=>{casePicker.close();startBoomCase();};
+id('ofu-case-transfer').onclick=()=>{casePicker.close();startTransferCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -2069,6 +2097,79 @@ function gradeBoomCase(ok){
 id('ofu-boom-retry').onclick=startBoomCase;
 id('ofu-boom-close').onclick=()=>{boomResult.close();id('ofu-boom-reopen')?.focus();};
 boomResult.querySelectorAll('[data-boom-answer]').forEach(button=>button.onclick=()=>gradeBoomCase(button.dataset.boomAnswer==='correct'));
+
+        // Offshore equipment only. Grade native controls and the resulting movement of oil.
+const transferCase={saved:null,phase:0,score:0,started:false};
+const transferResult=id('ofu-transfer-result');
+const transferPrompts=[
+ ['Set the pump controls','Set Gear 3 and 1,500 RPM. These are simulator exercise targets, not operating setpoints.'],
+ ['Transfer from the surge tank','Fill to 60%, run “Pump to oil burner,” then stop in the 44–50% band.'],
+ ['Trace the outlet','Answer one question about the transfer route.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+function drawTransferCase(note=''){
+ const c=transferCase,p=c.phase;if(!c.saved)return;
+ if(!id('ofu-transfer-host')){
+  const host=document.createElement('div');host.id='ofu-transfer-host';host.append(id('ofu-transfer-card-template').content.cloneNode(true));document.body.append(host);
+  id('ofu-transfer-exit').onclick=()=>{stopTransferCase();id('ofu-start').focus();};
+  id('ofu-transfer-reopen').onclick=showTransferResult;
+  id('ofu-transfer-tank').onclick=()=>{if(!tankView)focusTank();else handleSelection('SurgeTank');};
+  id('ofu-transfer-pump').onclick=()=>{if(tankView)closeTankView();focusLineupUnit('Pump');};
+ }
+ ofuWrite('ofu-transfer-step',p===3?'SCENARIO COMPLETE':`TRANSFER PUMP · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-transfer-title',transferPrompts[p][0]);ofuWrite('ofu-transfer-task',transferPrompts[p][1]);ofuWrite('ofu-transfer-score',`${c.score} / 100`);ofuWrite('ofu-transfer-progress',note);
+ id('ofu-transfer-tank').hidden=p!==1;
+ id('ofu-transfer-pump').hidden=p!==0;
+ id('ofu-transfer-reopen').hidden=p<2;
+}
+function startTransferCase(){
+ if(!oilTank||!pumpParts||voyage.sailing)return;
+ if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();
+ if(!transferCase.saved)transferCase.saved={gear:pumpState.gear,rpm:pumpState.rpm,ang:pumpState.ang,level:sim.tankLevel,dumping:tankDumping,berth:voyage.at};
+ if(transferResult.open)transferResult.close();
+ Object.assign(transferCase,{phase:0,score:0,started:false});
+ pumpState.gear=1;pumpState.rpm=100;sim.tankLevel=0;tankDumping=false;
+ focusLineupUnit('Pump');drawTransferCase();
+}
+function stopTransferCase(){
+ const prev=transferCase.saved;if(!prev)return;transferCase.saved=null;
+ if(tankView)closeTankView();
+ Object.assign(pumpState,{gear:prev.gear,rpm:prev.rpm,ang:prev.ang});sim.tankLevel=prev.level;tankDumping=prev.dumping;
+ if(transferResult.open)transferResult.close();id('ofu-transfer-host')?.remove();
+ if(selectedMachine==='Pump')buildPumpPanel(id('dynamic-ui'));paintOilTank();
+}
+function tickTransferCase(){
+ const c=transferCase;if(!c.saved)return;
+ if(voyage.sailing||voyage.at!==c.saved.berth||!['Pump','SurgeTank'].includes(selectedMachine)){stopTransferCase();return;}
+ if(c.phase===0){
+  if(pumpState.gear===3&&pumpState.rpm===1500){c.phase=1;c.score=25;drawTransferCase('Gear and RPM confirmed.');}
+  else drawTransferCase();
+  return;
+ }
+ if(c.phase!==1)return;
+ if(pumpState.gear!==3||pumpState.rpm!==1500){c.phase=0;c.score=0;c.started=false;drawTransferCase('Return to the Gear 3 and 1,500 RPM targets.');return;}
+ if(selectedMachine!=='SurgeTank'){drawTransferCase('Open the surge tank controls.');return;}
+ if(sim.tankLevel===60&&!tankDumping)c.started=false;
+ if(tankDumping){c.started=true;drawTransferCase(sim.tankLevel<44?'Below the band. Stop and refill to retry.':sim.tankLevel<=50?'In the band. Stop the pump now.':'Pumping. Watch the oil level.');return;}
+ if(c.started&&sim.tankLevel>=44&&sim.tankLevel<=50){c.phase=2;c.score=75;drawTransferCase('Transfer stopped in the target band.');showTransferResult();return;}
+ drawTransferCase(c.started?'Outside the band. Refill to 60% and try again.':'The separator does not refill the tank during this exercise.');
+}
+function showTransferResult(){
+ id('ofu-transfer-question').hidden=transferCase.phase!==2;id('ofu-transfer-summary').hidden=transferCase.phase!==3;
+ ofuWrite('ofu-transfer-result-title',transferCase.phase===3?'Transfer Pump result':'Transfer Pump debrief');
+ if(!transferResult.open)transferResult.showModal();
+}
+function gradeTransferCase(ok){
+ if(transferCase.phase!==2)return;
+ transferCase.phase=3;transferCase.score=ok?100:75;
+ ofuWrite('ofu-transfer-grade',`${transferCase.score} / 100`);
+ id('ofu-transfer-breakdown').replaceChildren(...['Set gear and RPM: 25 / 25','Stop the transfer in band: 50 / 50',`Debrief: ${ok?25:0} / 25`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-transfer-feedback',(ok?'Correct. ':'')+'This pump transfers oil from the surge tank to the starboard oil burner. It is separate from the stern reinjection pump.');
+ drawTransferCase();showTransferResult();
+}
+id('ofu-transfer-retry').onclick=startTransferCase;
+id('ofu-transfer-close').onclick=()=>{transferResult.close();id('ofu-transfer-reopen')?.focus();};
+transferResult.querySelectorAll('[data-transfer-answer]').forEach(b=>b.onclick=()=>gradeTransferCase(b.dataset.transferAnswer==='correct'));
 
         window.onload = init;
     </script>

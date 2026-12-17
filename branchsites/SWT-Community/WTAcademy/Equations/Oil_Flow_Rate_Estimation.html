@@ -10,6 +10,14 @@
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style id="ofu-eq-howto-style">
+.ofu-eq-howto{background:#142b42;border:1px solid #305471;border-radius:12px;color:#edf7ff;margin:12px 0 20px;padding:14px 16px;box-sizing:border-box}
+.ofu-eq-howto summary{box-sizing:border-box;cursor:pointer;line-height:1.4;padding:9px 10px;border:1px solid #42b6c7;border-radius:8px;background:#183e50;color:#e8fcff;font-weight:700;width:fit-content;max-width:100%}
+.ofu-eq-howto summary:focus-visible{outline:2px solid #76f0df;outline-offset:3px}
+.ofu-eq-howto .ofu-eq-label{display:block;color:#83eee1;font-size:.72rem;font-weight:700;letter-spacing:.10em;margin-bottom:8px}
+.ofu-eq-howto .ofu-eq-time{font-size:.8rem;font-weight:400;color:#c0d6e8;white-space:nowrap;margin-left:.5rem}
+.ofu-eq-howto video{display:block;width:100%;max-width:430px;height:auto;aspect-ratio:4/5;border-radius:8px;background:#0d2034;margin:12px auto 0}
+</style>
 </head>
 <body>
 
@@ -99,7 +107,11 @@
                     <h2 class="section-title" style="color: #3498db;">Oil Flow Rate Estimation (Fixed Choke)</h2>
                     <p style="color: var(--muted); margin-bottom: 20px;">Estimation using Gilbert and Ros multi-phase flow equations.</p>
 
-                    <div class="converter-grid" style="margin-bottom: 20px;">
+                    <details class="ofu-eq-howto">
+  <summary><span class="ofu-eq-action">How to use this calculator</span><span class="ofu-eq-time">0:27</span></summary>
+  <video controls playsinline preload="none" data-src="ofu-how-to-oil-flow-rate-estimation.mp4" aria-label="Oil Flow Rate Estimation video walkthrough"></video>
+</details>
+<div class="converter-grid" style="margin-bottom: 20px;">
                         <div class="conv-field"><label>Upstream Pressure (Psig)</label><input type="number" id="o-press" placeholder="2500"></div>
                         <div class="conv-field"><label>Choke Size (64ths)</label><input type="number" id="o-choke" placeholder="48"></div>
                         <div class="conv-field"><label>GOR (scf/bbl)</label><input type="number" id="o-gor" placeholder="21054"></div>
@@ -274,5 +286,18 @@ function calculateOilFlow() {
     </script>
 
 
+<script id="ofu-eq-howto-player">
+(()=>{
+ const card=document.querySelector('details.ofu-eq-howto');
+ const video=card.querySelector('video');
+ card.addEventListener('toggle',()=>{
+  const label=card.querySelector('.ofu-eq-action');
+  label.textContent=card.open?'Hide video':'How to use this calculator';
+  if(!card.open){video.pause();return;}
+  if(!video.hasAttribute('src'))video.src=video.dataset.src;
+  video.play().catch(()=>{});
+ });
+})();
+</script>
 </body>
 </html>

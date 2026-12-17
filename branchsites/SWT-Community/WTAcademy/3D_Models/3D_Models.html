@@ -12,6 +12,12 @@
               grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
               gap: 15px;
             }
+            .workshop-entry {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem 1rem; padding:15px; margin:15px 0 20px; border:1px solid #73a5d9; border-radius:14px; background:#132941; color:#ebf5ff;}
+            .workshop-entry strong {display:block; font-size:1.08rem;}
+            .workshop-entry p {margin:3px 0 0; color:#c1d8ec; font-size:.9rem;}
+            .workshop-entry a,.workshop-result a {color:#1d1306; background:#ffc366; display:inline-flex; align-items:center; min-height:44px; border-radius:9px; padding:8px 12px; font-weight:700; text-decoration:none;}
+            .workshop-entry a:focus-visible,.workshop-result a:focus-visible {outline:3px solid white; outline-offset:3px;}
+            .workshop-result a {justify-self:start; margin-top:.65rem;}
           </style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -79,6 +85,10 @@
       <section class="section library">
         <h2 class="section-title">Digital 3D Models</h2>
         <p class="section-subtitle">Well Testing 3D Engineering Models .</p>
+        <div class="workshop-entry" aria-label="Repair and Assembly Lab">
+          <div><strong>Repair &amp; Assembly Lab</strong><p>Take tools apart in 3D and rebuild them piece by piece.</p></div>
+          <a href="Repair_Assembly_Lab.html">Open lab →</a>
+        </div>
         <div class="search">
           🔍
           <input id="library-search" placeholder="Search by title or author..." />
@@ -87,6 +97,7 @@
           <button class="pill active" data-filter="all">All</button>
           <button class="pill" data-filter="Equipment">Equipment</button>
           <button class="pill" data-filter="Panel">Panel</button>
+          <button class="pill" data-filter="Workshop">Assembly Lab</button>
           
           
         </div>
@@ -138,10 +149,11 @@
                 </a>
             </div>
           </div>
-          
-          
-
-
+          <div class="library-card workshop-result" data-type="Workshop" data-title="RIDGID heavy-duty straight pipe wrench 31020 repair disassembly assembly lab hand tool" data-author="RIDGID">
+            <div class="text-div"><span>Assembly Lab</span><h4>14-inch straight pipe wrench</h4><p>RIDGID · 31020 · 7 playable pieces</p></div>
+            <a href="Repair_Assembly_Lab.html">Start wrench challenge →</a>
+          </div>
+        </div>
       </section>
 
 

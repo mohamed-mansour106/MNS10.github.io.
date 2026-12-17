@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101824">
+  <title>Repair &amp; Assembly Lab | OilField University</title>
+  <link rel="stylesheet" href="repair-assembly-lab.css">
+  <script type="module" src="repair-assembly-lab.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="3D_Models.html" class="home"><span class="logo" aria-hidden="true">W</span><span>Well Testing</span></a><a class="back" href="3D_Models.html">← Digital 3D Models</a></div></header>
+<main>
+<section class="intro" aria-labelledby="title">
+  <span class="eyebrow">OILFIELD UNIVERSITY / DIGITAL 3D MODELS</span>
+  <h1 id="title">Repair &amp;<br class="mobile-break"> Assembly Lab</h1>
+  <p>Take tools apart in 3D. Figure out where each piece fits and rebuild it yourself.</p>
+</section>
+<section class="layout" aria-label="3D lab">
+  <aside class="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Tool library</h2>
+    <label class="sr" for="tool-search">Search tools</label>
+    <input id="tool-search" type="search" placeholder="Search tools or model no.">
+    <button type="button" class="tool-choice" id="tool-choice" aria-pressed="true"><span class="tag">HAND TOOL · MODEL 01</span><strong>14-inch straight pipe wrench</strong><small>RIDGID · 31020</small></button>
+    <p id="no-tools" role="status" hidden>No tools match this search. Try “wrench” or “31020”.</p>
+  </aside>
+  <section class="bench" aria-labelledby="tool-title">
+    <div class="bench-head"><div><div class="eyebrow">MODEL 01 / HAND TOOLS</div><h2 id="tool-title">14-inch straight pipe wrench</h2><p>RIDGID Heavy-Duty · Cat. 31020</p></div><div class="docs"><button type="button" data-doc="manual">Manual</button><button type="button" data-doc="sop">SOP</button></div></div>
+    <div id="viewport" class="viewport" role="region" aria-label="Interactive model">
+      <div class="view-top"><span id="mode" class="mode">ASSEMBLED</span><span class="axes" aria-hidden="true">XYZ / 3D</span></div>
+      <div id="renderer" class="renderer" aria-hidden="true"></div>
+      <div id="fallback" class="fallback" hidden>Interactive 3D isn’t available on this device. You can still try the assembly puzzle below and open the official parts diagram under Manual.</div>
+      <div id="pins" class="pins"></div>
+      <div class="view-bottom"><span id="orbit-help">Drag to rotate</span><div class="orbit"><button type="button" id="rotate-left" aria-label="Rotate left">↶</button><button type="button" id="rotate-right" aria-label="Rotate right">↷</button><button type="button" id="reset-view" aria-label="Reset view">⌂</button></div></div>
+    </div>
+    <div class="controls"><button type="button" id="disassemble" class="primary">Disassemble</button><button type="button" id="restart" hidden>Restart puzzle</button><button type="button" id="hint" hidden>Hint</button><button type="button" id="deselect-part" hidden>Cancel selection</button></div>
+    <div class="task"><div class="task-head"><h3 id="task-title">Your challenge</h3><span id="progress-count">0 / 7 placed</span></div><progress id="progress" max="7" value="0" aria-label="Parts placed"></progress><p id="status" role="status" aria-live="polite">Disassemble the wrench, then work out where the seven pieces go.</p></div>
+    <div id="game" hidden>
+      <p class="lab-alt">Either order works. In the 3D view, tap a loose part first to reveal the destinations. You can also use the original position-first controls below.</p>
+      <section class="slots" aria-labelledby="slot-title"><h3 id="slot-title">1. Choose the position</h3><div class="slot-list" id="slot-list"></div></section>
+      <section class="parts" aria-labelledby="part-title"><h3 id="part-title">2. Choose the matching piece</h3><div class="part-list" id="part-list"></div></section>
+    </div>
+    <details class="model-note"><summary>Model scope and sources</summary><p>Seven playable pieces based on six callouts in the RIDGID parts diagram. The coil and flat spring share the spring assembly callout. Shapes are simplified and not to scale. Puzzle positions are a teaching aid, not a repair sequence.</p><p>Use this lab for virtual practice only. Never treat the model as service instructions or as a release-to-service check.</p></details>
+  </section>
+</section>
+</main>
+<dialog id="manual" aria-labelledby="manual-title"><div class="dialog-inner"><form method="dialog"><button class="close-doc" aria-label="Close manual" autofocus>×</button></form><span class="eyebrow">MANUFACTURER DOCUMENTATION</span><h2 id="manual-title">Pipe wrench manual</h2><p>RIDGID Heavy-Duty Straight Pipe Wrench · 14-inch · 31020</p><ul class="doc-links"><li><a target="_blank" rel="noopener noreferrer" href="https://cdn2.ridgid.com/resources/media?key=10c0ed16-7c00-4788-acea-0ec5a96c975a&amp;languageCode=en&amp;type=document">Pipe Wrench Use Guide ↗</a><small>Official warnings, inspection, maintenance and use.</small></li><li><a target="_blank" rel="noopener noreferrer" href="https://cdn2.ridgid.com/resources/media?key=3d515d58-b8a8-4eab-859d-c346c7d4e0b3&amp;languageCode=en&amp;type=document">Exploded diagram and parts list ↗</a><small>See “Straight Pipe Wrench” and the 14-inch row.</small></li><li><a target="_blank" rel="noopener noreferrer" href="https://store.ridgid.com/us/en/parts/31020">Model 31020 parts page ↗</a><small>Model-specific service information from RIDGID.</small></li></ul><p class="note">The parts diagram identifies components. It does not give a field repair procedure.</p></div></dialog>
+<dialog id="sop" aria-labelledby="sop-title"><div class="dialog-inner"><form method="dialog"><button class="close-doc" aria-label="Close SOP" autofocus>×</button></form><span class="eyebrow">TRAINING SOP / SIMULATOR ONLY</span><h2 id="sop-title">Virtual disassembly &amp; rebuild</h2><p class="note">OFU exercise only. This is not an approved shop or site repair SOP. Use the manufacturer’s instructions and your company’s approved procedure for actual work.</p><ol><li>Open the Manual and compare the assembled model with the straight-wrench diagram.</li><li>Select <strong>Disassemble</strong> and rotate the exploded model to inspect the pieces.</li><li>Choose a numbered position. The marker shows that position on the model. Match a piece by its shape and function. A wrong match keeps the piece in the tray. Or tap a loose piece in 3D first, then tap its numbered destination in the 3D view.</li><li>Place all seven pieces. The green status confirms the virtual puzzle only. Restart to try without hints.</li></ol></div></dialog>
+</body>
+</html>

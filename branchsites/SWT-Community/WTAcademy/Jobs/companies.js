@@ -4,7 +4,10 @@
   const tabs = ['jobs-tab', 'companies-tab'].map(byId);
   const panels = ['jobs-panel', 'companies-panel'].map(byId);
   const typeNames = { provider: 'Well testing companies', agency: 'Recruitment agencies' };
-  const query = byId('dir-query'), type = byId('dir-type'), country = byId('dir-country');
+  const query = byId('dir-query'), types = byId('dir-types'), country = byId('dir-country');
+  const countryQuery = byId('dir-country-query'), countryOptions = byId('dir-country-options');
+  const countryCurrent = byId('dir-country-current'), countryEmpty = byId('dir-country-empty');
+  let selectedType = '', selectedCountry = '', countries = [];
   const summary = byId('dir-summary'), list = byId('dir-list');
   let phase = 'idle', companies = [], checked = '';
   const el = (tag, text, className) => {
@@ -96,7 +99,7 @@
   function render() {
     if (phase !== 'done') return;
     const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const found = companies.filter(c => (!type.value || c.type === type.value) && (!country.value || c.countries.includes(country.value)) && terms.every(term => [c.name, c.specialty, c.description, ...(c.aliases || []), ...c.countries].join(' ').toLowerCase().includes(term)));
+    const found = companies.filter(c => (!selectedType || c.type === selectedType) && (!selectedCountry || c.countries.includes(selectedCountry)) && terms.every(term => [c.name, c.specialty, c.description, ...(c.aliases || []), ...c.countries].join(' ').toLowerCase().includes(term)));
     summary.textContent = `${found.length} ${found.length === 1 ? 'company' : 'companies'}`;
     list.replaceChildren();
     if (!found.length) { list.append(el('p', 'No companies match these filters.', 'empty')); return; }
@@ -116,15 +119,56 @@
       if (!Array.isArray(data.companies)) throw new Error('Missing directory');
       checked = data.checked;
       companies = data.companies.filter(c => c && typeof c.name === 'string' && Object.hasOwn(typeNames, c.type) && Array.isArray(c.countries)).sort((a, b) => a.name.localeCompare(b.name));
-      const countries = [...new Set(companies.flatMap(c => c.countries))].sort((a, b) => a.localeCompare(b));
-      countries.forEach(name => { const option = el('option', name); option.value = name; country.append(option); });
+      countries = [...new Set(companies.flatMap(c => c.countries))].sort((a, b) => a.localeCompare(b));
+      countryPicker();
       phase = 'done'; render();
     } catch {
       phase = 'failed'; summary.textContent = 'The directory could not be loaded.';
       const retry = el('button', 'Try again', 'btn'); retry.type = 'button'; retry.addEventListener('click', load); list.append(retry);
     }
   }
-  [query, type, country].forEach(n => n.addEventListener('input', render));
+  function countryPicker() {
+    const q = countryQuery.value.trim().toLowerCase();
+    const filtered = countries.filter(name => name.toLowerCase().includes(q));
+    countryOptions.replaceChildren();
+    countryEmpty.hidden = !q || filtered.length > 0;
+    const names = q ? filtered : ['', ...filtered];
+    if (!q && selectedCountry) {
+      const selectedIndex = names.indexOf(selectedCountry);
+      if (selectedIndex > 0) names.splice(1, 0, names.splice(selectedIndex, 1)[0]);
+    }
+    names.forEach(name => {
+      const btn = el('button', name || 'All countries');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', String(selectedCountry === name));
+      btn.addEventListener('click', () => {
+        selectedCountry = name;
+        countryCurrent.textContent = name || 'All countries';
+        country.open = false;
+        countryQuery.value = '';
+        countryPicker();
+        render();
+        country.querySelector('summary').focus({ preventScroll: true });
+      });
+      countryOptions.append(btn);
+    });
+  }
+  types.addEventListener('click', event => {
+    const btn = event.target.closest('button[data-type]');
+    if (!btn || !types.contains(btn)) return;
+    selectedType = btn.dataset.type;
+    for (const choice of types.querySelectorAll('button')) choice.setAttribute('aria-pressed', String(choice === btn));
+    render();
+  });
+  country.addEventListener('keydown', event => {
+    if (country.open && event.key === 'Escape') {
+      event.preventDefault();
+      country.open = false;
+      country.querySelector('summary').focus();
+    }
+  });
+  query.addEventListener('input', render);
+  countryQuery.addEventListener('input', countryPicker);
   window.addEventListener('hashchange', () => { if (location.hash === '#companies') choose(1); });
   if (location.hash === '#companies') choose(1);
 })();

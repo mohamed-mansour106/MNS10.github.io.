@@ -44,8 +44,19 @@ input,select{width:100%;background:#111b30;border:1px solid #26385c;color:#e2e8f
 <div class="dir-intro"><h2>Company directory</h2><p>Find well testing employers and third-party recruiters. Open a card for official contact and hiring links, countries, employee ratings and posted pay where available.</p></div>
 <div class="dir-filters">
 <label>Search<input id="dir-query" type="search" placeholder="Company, service or country"></label>
-<label>Company type<select id="dir-type"><option value="">All companies</option><option value="provider">Well testing companies</option><option value="agency">Recruitment agencies</option></select></label>
-<label>Country<select id="dir-country"><option value="">All countries</option></select></label>
+<fieldset class="dir-type-group"><legend>Company type</legend>
+<div class="dir-type-options" id="dir-types">
+<button type="button" aria-pressed="true" data-type="">All</button>
+<button type="button" aria-pressed="false" data-type="provider">Well testing</button>
+<button type="button" aria-pressed="false" data-type="agency">Recruiters</button>
+</div></fieldset>
+<div class="dir-country-group"><p class="dir-filter-label" id="dir-country-label">Country</p>
+<details class="dir-country" id="dir-country"><summary aria-labelledby="dir-country-label dir-country-current"><span id="dir-country-current">All countries</span><span aria-hidden="true" class="dir-country-chevron">⌄</span></summary>
+<div class="dir-country-panel">
+<label class="dir-country-search">Find a country<input type="search" id="dir-country-query" placeholder="Type a country name" autocomplete="off"></label>
+<div class="dir-country-options" id="dir-country-options" role="group" aria-label="Countries"></div>
+<p class="dir-country-empty" id="dir-country-empty" role="status" hidden>No matching countries.</p>
+</div></details></div>
 </div>
 <p id="dir-summary" class="dir-summary" aria-live="polite"></p>
 <div id="dir-list" class="dir-list"></div>

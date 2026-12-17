@@ -1,0 +1,12 @@
+/* The instructions occupy the full row; the two puzzle lists start together. */
+#game{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#game .lab-alt{grid-column:1/-1;margin:.05rem 0 .2rem;padding:.6rem .72rem;border-left:2px solid #7a98ba;color:#c5d6e7;background:#152334;font-size:.83rem;line-height:1.42}
+#game .slots,#game .parts{min-width:0}
+@media(max-width:480px){
+  #game{gap:.45rem}
+  #game .slots,#game .parts{padding:.45rem}
+  #game .slots h3,#game .parts h3{font-size:.87rem;line-height:1.25;min-height:2.5em}
+  #game .slot-list,#game .part-list{grid-template-columns:minmax(0,1fr)}
+  #game .slot-list button,#game .part-list button{min-width:0;min-height:44px;padding:.4rem .5rem;overflow-wrap:anywhere}
+}
+@media(max-width:345px){#game .slots h3,#game .parts h3{min-height:3.75em}}

@@ -1553,6 +1553,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 setupStreams(vessel);
                 fitForedeckLines();
                 rig.add(vessel);
+                groundOffshoreOperator();
                 for(const [key,m] of Object.entries(deckModels))loadAsset(m.url,gltf=>insertDeckModel(key,gltf));
                 loadAsset('offshore-ssv-esd.glb',gltf=>{
                     const pack=gltf.scene;
@@ -1569,12 +1570,11 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             });
             loadAsset('offshore-coflexip-rigup.glb',configureHoses);
             loadAsset('../simulator/worker.glb', (g) => {
-                worker = g.scene;
-                const b = new THREE.Box3().setFromObject(worker), h = Math.max(.001, b.max.y-b.min.y);
-                const s = 1.78/h;
-                worker.scale.set(s,s,s);
-                worker.position.set(20, DECK, 5);
-                rig.add(worker);
+                const model=g.scene, b=new THREE.Box3().setFromObject(model);
+                const scale=1.78/Math.max(.001,b.max.y-b.min.y);
+                model.scale.setScalar(scale);model.position.y-=b.min.y*scale;
+                worker=new THREE.Group();worker.name='Operator';worker.position.set(20,DECK,5);worker.add(model);rig.add(worker);
+                groundOffshoreOperator();
             });
             loadAsset('choke_manifold_interactive.glb', (gltf) => {
                 try { mountManifold(gltf); } catch (e) { manifoldLoad = 'fallback'; console.warn('Choke model issue', e); }
@@ -1698,6 +1698,15 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if (!isWorkerView) { frameOverview(); }
         }
 
+        const operatorRay=new THREE.Raycaster();
+        function groundOffshoreOperator(){
+            const deck=vessel?.getObjectByName('Deck');if(!worker||!deck)return;
+            rig.updateWorldMatrix(true,true);
+            const {x,z}=worker.position,from=rig.localToWorld(V(x,25,z)),direction=rig.localToWorld(V(x,0,z)).sub(from).normalize();
+            operatorRay.set(from,direction);
+            const top=operatorRay.intersectObject(deck,true)[0];
+            if(top)worker.position.y=rig.worldToLocal(top.point).y+.008;
+        }
         function animate() {
             requestAnimationFrame(animate);
             const now=performance.now();
@@ -1708,6 +1717,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 if (moveState.l) worker.rotation.y += 0.05; if (moveState.r) worker.rotation.y -= 0.05;
                 worker.position.x=Math.min(58.5,Math.max(1.2,worker.position.x));
                 worker.position.z=Math.min(7.1,Math.max(-7.1,worker.position.z));
+                if(moveState.f||moveState.b)groundOffshoreOperator();
                 if (isWorkerView) {
                     const offset = new THREE.Vector3(0, 2.6, -5).applyQuaternion(worker.quaternion);
                     camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));

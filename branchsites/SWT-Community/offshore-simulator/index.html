@@ -336,8 +336,32 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #ofu-hex-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
 @media(max-width:340px){#ofu-hex-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
 </style>
+<style>
+#ofu-meter-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-meter-result::backdrop{background:#101a20ba}#ofu-meter-result h2{margin:0 0 8px;font-size:21px}#ofu-meter-result p{margin:6px 0 11px}
+#ofu-meter-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-meter-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-meter-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-meter-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-meter-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-meter-card p{margin:3px 0 5px}.ofu-meter-card h2{margin:0;font-size:16px}.ofu-meter-card [role=status]:empty{display:none}.ofu-meter-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-meter-card [hidden],#ofu-meter-result [hidden]{display:none}
+#ofu-meter-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-meter-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
+@media(max-width:340px){#ofu-meter-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
+</style>
 </head>
 <body>
+<dialog id="ofu-meter-result" aria-labelledby="ofu-meter-result-title">
+  <h2 id="ofu-meter-result-title">MPFM debrief</h2>
+  <fieldset id="ofu-meter-question"><legend>What do the O, W and G lines on the MPFM display represent?</legend>
+    <button type="button" data-meter-answer="pressure">Pressure, temperature and choke position.</button>
+    <button type="button" data-meter-answer="totals">Three accumulated totals.</button>
+    <button type="button" data-meter-answer="rates">Oil, water and gas rates.</button>
+  </fieldset>
+  <div id="ofu-meter-summary" hidden><p id="ofu-meter-grade"></p><ul id="ofu-meter-breakdown"></ul><p id="ofu-meter-feedback"></p><button id="ofu-meter-retry" type="button">Try again</button></div>
+  <button id="ofu-meter-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-meter-template">
+  <section class="ofu-meter-card" aria-label="MPFM visual identification"><div class="ofu-tank-tray"><span id="ofu-meter-step"></span><strong id="ofu-meter-score" aria-label="Score"></strong></div><h2 id="ofu-meter-title"></h2><p id="ofu-meter-task"></p><p id="ofu-meter-progress" role="status"></p><button id="ofu-meter-skid" type="button" hidden>Show MPFM skid</button><button id="ofu-meter-spool" type="button" hidden>View measuring spool</button><button id="ofu-meter-display" type="button" hidden>View transmitter display</button><button id="ofu-meter-reopen" type="button" hidden>Open debrief</button><button id="ofu-meter-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-hex-result" aria-labelledby="ofu-hex-result-title">
   <h2 id="ofu-hex-result-title">Heat Exchanger debrief</h2>
   <fieldset id="ofu-hex-question"><legend>Which pair of connections belongs to the steam side of this model?</legend>
@@ -497,6 +521,8 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <p id="ofu-sand-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-hex" type="button" aria-describedby="ofu-hex-availability">Heat Exchanger · Compare process and steam connections</button>
   <p id="ofu-hex-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
+  <button id="ofu-case-meter" type="button" aria-describedby="ofu-meter-availability">MPFM · Identify the meter and its readings</button>
+  <p id="ofu-meter-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -2061,6 +2087,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickSsvCase();
             tickSandCase();
             tickHexCase();
+            tickMeterCase();
             tickReinjCase();
             tickTransferCase();
             tickManifold(now);
@@ -2254,6 +2281,9 @@ function openScenarioPicker(){
  if(hexCase.berth){id('ofu-hex-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-hex').disabled=!hexParts();
  id('ofu-hex-availability').hidden=!id('ofu-case-hex').disabled;
+ if(meterCase.berth){id('ofu-meter-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-meter').disabled=!meterParts();
+ id('ofu-meter-availability').hidden=!id('ofu-case-meter').disabled;
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -2269,6 +2299,7 @@ id('ofu-case-wing').onclick=()=>{casePicker.close();startWingCase();};
 id('ofu-case-ssv').onclick=()=>{casePicker.close();startSsvCase();};
 id('ofu-case-sand').onclick=()=>{casePicker.close();startSandCase();};
 id('ofu-case-hex').onclick=()=>{casePicker.close();startHexCase();};
+id('ofu-case-meter').onclick=()=>{casePicker.close();startMeterCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -3042,6 +3073,80 @@ function gradeHexCase(ok){
 id('ofu-hex-retry').onclick=startHexCase;
 id('ofu-hex-close').onclick=()=>{hexResult.close();id('ofu-hex-reopen')?.focus();};
 hexResult.querySelectorAll('[data-hex-answer]').forEach(b=>b.onclick=()=>gradeHexCase(b.dataset.hexAnswer==='steam'));
+
+        // Read-only inspection of the existing MPFM model.
+const meterCase={berth:null,phase:0,score:0,spool:false,display:false};
+const meterResult=id('ofu-meter-result');
+const meterStages=[
+ ['Find the multiphase flow meter','Find the MPFM skid on deck. This drill does not operate the meter or change flow.'],
+ ['Compare the spool and display','Inspect the inline measuring spool and the separate transmitter display. These buttons move the camera only.'],
+ ['Read the display labels','Open the debrief to identify what the O, W and G lines represent.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+function meterParts(){
+ const pack=vessel?.getObjectByName('BlenderMPFM');
+ const spool=pack?.getObjectByName('Measurement_spool'),display=pack?.getObjectByName('MPFM transmitter readings');
+ return spool&&display&&!voyage.sailing?{spool,display}:null;
+}
+function drawMeterCase(note=''){
+ const c=meterCase,p=c.phase;
+ if(!id('ofu-meter-host')){
+  const host=document.createElement('div');host.id='ofu-meter-host';host.append(id('ofu-meter-template').content.cloneNode(true));document.body.append(host);
+  id('ofu-meter-skid').onclick=showMeterSkid;
+  id('ofu-meter-spool').onclick=()=>inspectMeterPart('spool');id('ofu-meter-display').onclick=()=>inspectMeterPart('display');
+  id('ofu-meter-reopen').onclick=showMeterResult;id('ofu-meter-exit').onclick=()=>{stopMeterCase();id('ofu-start').focus();};
+ }
+ ofuWrite('ofu-meter-step',p===3?'SCENARIO COMPLETE':`MPFM · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-meter-title',meterStages[p][0]);ofuWrite('ofu-meter-task',meterStages[p][1]);ofuWrite('ofu-meter-score',`${c.score} / 100`);
+ ofuWrite('ofu-meter-progress',note);id('ofu-meter-skid').hidden=p!==0;id('ofu-meter-spool').hidden=p!==1;id('ofu-meter-display').hidden=p!==1;id('ofu-meter-reopen').hidden=p<2;
+ id('ofu-meter-spool').setAttribute('aria-pressed',String(c.spool));id('ofu-meter-display').setAttribute('aria-pressed',String(c.display));
+}
+function showMeterSkid(){
+ const p=meterParts();if(!p)return;
+ showOverview();selectedMachine='MPFM';
+ const center=p.spool.getWorldPosition(V(0,0,0)).lerp(p.display.getWorldPosition(V(0,0,0)),.45);
+ fitDeckInspection(center,[1.13,1.12,.95],V(.88,.34,.62),.02);
+}
+function startMeterCase(){
+ if(!meterParts())return;
+ if(meterResult.open)meterResult.close();
+ Object.assign(meterCase,{berth:voyage.at,phase:0,score:0,spool:false,display:false});
+ showOverview();selectedMachine=null;drawMeterCase();id('ofu-meter-skid').focus({preventScroll:true});
+}
+function stopMeterCase(){
+ if(!meterCase.berth)return;meterCase.berth=null;
+ if(meterResult.open)meterResult.close();id('ofu-meter-host')?.remove();
+}
+function inspectMeterPart(which){
+ const c=meterCase,parts=meterParts();if(!parts||c.phase!==1||c.berth!==voyage.at)return;
+ showOverview();selectedMachine='MPFM';
+ const spool=which==='spool',point=parts[which].getWorldPosition(V(0,0,0));
+ fitDeckInspection(point,spool?[.36,.59,.39]:[.16,.20,.20],spool?V(.64,.46,-.78):V(.95,.14,.40),.01);
+ c[which]=true;
+ const caption=spool?'The measuring spool is in the mixed process line. It measures without separating the stream.':'O, W and G label the oil, water and gas rates. The view leaves live, held or off readings as they were.';
+ if(c.spool&&c.display){c.phase=2;c.score=75;drawMeterCase(caption);id('ofu-meter-reopen').focus({preventScroll:true});}else drawMeterCase(caption);
+}
+function tickMeterCase(){
+ const c=meterCase;if(!c.berth)return;
+ if(c.berth!==voyage.at||voyage.sailing){stopMeterCase();return;}
+ if(c.phase===0&&selectedMachine==='MPFM'){c.phase=1;c.score=25;drawMeterCase('Skid found.');id('ofu-meter-spool').focus({preventScroll:true});}
+}
+function showMeterResult(){
+ id('ofu-meter-question').hidden=meterCase.phase!==2;id('ofu-meter-summary').hidden=meterCase.phase!==3;
+ ofuWrite('ofu-meter-result-title',meterCase.phase===3?'MPFM result':'MPFM debrief');
+ if(!meterResult.open)meterResult.showModal();
+}
+function gradeMeterCase(ok){
+ if(meterCase.phase!==2)return;
+ Object.assign(meterCase,{phase:3,score:ok?100:75});
+ ofuWrite('ofu-meter-grade',`${meterCase.score} / 100`);
+ id('ofu-meter-breakdown').replaceChildren(...['Locate the meter: 25 / 25','Inspect both parts: 50 / 50',`Debrief: ${ok?25:0} / 25`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-meter-feedback',(ok?'Correct. ':'')+'O, W and G are oil, water and gas rates, not accumulated totals. The MPFM measures the mixed stream; it does not separate it.');
+ drawMeterCase();showMeterResult();
+}
+id('ofu-meter-retry').onclick=startMeterCase;
+id('ofu-meter-close').onclick=()=>{meterResult.close();id('ofu-meter-reopen')?.focus();};
+meterResult.querySelectorAll('[data-meter-answer]').forEach(b=>b.onclick=()=>gradeMeterCase(b.dataset.meterAnswer==='rates'));
 
         window.onload = init;
     </script>

@@ -97,8 +97,10 @@ $('tool-search').addEventListener('input',()=>{
   const bender=q.every(t=>'1/2-inch hand tube tubing bender swagelok ms-htb-8 hand tool repair assembly disassembly'.includes(t));
   const cutter=q.every(t=>$('cutter-choice').dataset.keywords.includes(t));
   const vise=q.every(t=>$('vise-choice').dataset.keywords.includes(t));
+  const reamer=q.every(t=>$('reamer-choice').dataset.keywords.includes(t));
+  $('reamer-choice').hidden=!reamer;
   $('vise-choice').hidden=!vise;
-  $('tool-choice').hidden=!visible; $('bender-choice').hidden=!bender; $('cutter-choice').hidden=!cutter; $('no-tools').hidden=visible||bender||cutter||vise;
+  $('tool-choice').hidden=!visible; $('bender-choice').hidden=!bender; $('cutter-choice').hidden=!cutter; $('no-tools').hidden=visible||bender||cutter||vise||reamer;
 });
 for (const b of document.querySelectorAll('[data-doc]')) {
   const dialog=$(b.dataset.doc);

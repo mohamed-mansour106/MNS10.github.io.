@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101824">
+  <title>Swagelok Tube Bender | Repair &amp; Assembly Lab</title>
+  <link rel="stylesheet" href="repair-assembly-lab.css">
+  <script type="module" src="repair-assembly-bender.js"></script>
+  <link rel="stylesheet" href="repair-assembly-bender.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="3D_Models.html" class="home"><span class="logo" aria-hidden="true">W</span><span>Well Testing</span></a><a class="back" href="Repair_Assembly_Lab.html">← Repair &amp; Assembly Lab</a></div></header>
+<main>
+<section class="intro" aria-labelledby="title">
+  <span class="eyebrow">OILFIELD UNIVERSITY / DIGITAL 3D MODELS</span>
+  <h1 id="title">Repair &amp;<br class="mobile-break"> Assembly Lab</h1>
+  <p>Take tools apart in 3D. Figure out where each piece fits and rebuild it yourself.</p>
+</section>
+<section class="layout" aria-label="3D lab">
+  <aside class="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Tool library</h2>
+    <label class="sr" for="tool-search">Search tools</label>
+    <input id="tool-search" type="search" placeholder="Search tools or model no.">
+    <a class="tool-choice related-tool" data-keywords="ridgid 31020 14-inch straight pipe wrench hand tool" href="Repair_Assembly_Lab.html"><span class="tag">HAND TOOL · MODEL 01</span><strong>14-inch straight pipe wrench</strong><small>RIDGID · 31020</small></a>
+    <button type="button" class="tool-choice" id="tool-choice" data-keywords="swagelok ms-htb-8 1/2-inch hand tube tubing bender hand tool" aria-pressed="true"><span class="tag">HAND TOOL · MODEL 02</span><strong>1/2-inch hand tube bender</strong><small>Swagelok · MS-HTB-8</small></button>
+    <p id="no-tools" role="status" hidden>No tools match this search. Try “bender” or “31020”.</p>
+  </aside>
+  <section class="bench" aria-labelledby="tool-title">
+    <div class="bench-head"><div><div class="eyebrow">MODEL 02 / HAND TOOLS</div><h2 id="tool-title">1/2-inch hand tube bender</h2><p>Swagelok · MS-HTB-8</p></div><div class="docs"><button type="button" data-doc="manual">Manual</button><button type="button" data-doc="sop">SOP</button></div></div>
+    <p class="module-lead">Explore 21 pieces across three stations. Each station shows the rest of the tool as context.</p>
+    <nav id="stations" class="station-list" aria-label="Choose a puzzle station"></nav>
+    <div id="viewport" class="viewport" role="region" aria-label="Interactive model">
+      <div class="view-top"><span id="mode" class="mode">ASSEMBLED</span><span class="axes" aria-hidden="true">XYZ / 3D</span></div>
+      <div id="renderer" class="renderer" aria-hidden="true"></div>
+      <div id="fallback" class="fallback" hidden>Interactive 3D isn’t available on this device. You can still try the assembly puzzle below and open the official parts diagram under Manual.</div>
+      <div id="pins" class="pins"></div>
+      <div class="view-bottom"><span id="orbit-help">Drag to rotate</span><div class="orbit"><button type="button" id="rotate-left" aria-label="Rotate left">↶</button><button type="button" id="rotate-right" aria-label="Rotate right">↷</button><button type="button" id="reset-view" aria-label="Reset view">⌂</button></div></div>
+    </div>
+    <div class="controls"><button type="button" id="disassemble" class="primary">Disassemble</button><button type="button" id="restart" hidden>Restart puzzle</button><button type="button" id="hint" hidden>Hint</button><button type="button" id="deselect-part" hidden>Cancel selection</button></div>
+    <div class="task"><div class="task-head"><h3 id="task-title">Your challenge</h3><span id="progress-count">0 / 6 placed</span></div><progress id="progress" max="7" value="0" aria-label="Parts placed"></progress><p id="status" role="status" aria-live="polite">Disassemble the frame and handles, then work out where the pieces go.</p></div>
+    <div id="game" hidden>
+      <p class="lab-alt">Either order works. In the 3D view, tap a loose part first to reveal the destinations. You can also use the original position-first controls below.</p>
+      <section class="slots" aria-labelledby="slot-title"><h3 id="slot-title">1. Choose the position</h3><div class="slot-list" id="slot-list"></div></section>
+      <section class="parts" aria-labelledby="part-title"><h3 id="part-title">2. Choose the matching piece</h3><div class="part-list" id="part-list"></div></section>
+    </div>
+    <details class="model-note"><summary>Model scope and sources</summary><p>Based on the Swagelok MS-HTB-8 parts diagram, with 21 playable pieces at the manufacturer’s documented level. The two handle subassemblies stay intact. The lead roll die is not used on this model. Shapes, spacing and duplicate parts are simplified. The stations are puzzle groups, not the order for taking apart or repairing the real tool.</p><p>Use this lab for virtual practice only. Never treat the model as service instructions or as a release-to-service check.</p></details>
+  </section>
+</section>
+</main>
+<dialog id="manual" aria-labelledby="manual-title"><div class="dialog-inner"><form method="dialog"><button class="close-doc" aria-label="Close manual" autofocus>×</button></form><span class="eyebrow">MANUFACTURER DOCUMENTATION</span><h2 id="manual-title">Tube bender manual</h2><p>Swagelok 1/2-inch Hand Tube Bender · MS-HTB-8</p><ul class="doc-links"><li><a target="_blank" rel="noopener noreferrer" href="https://www.swagelok.com/downloads/WebCatalogs/en/MS-13-43.PDF">Hand Tube Bender Manual ↗</a><small>Replacement parts and service kits: printed pages 26–31.</small></li><li><a target="_blank" rel="noopener noreferrer" href="https://products.swagelok.com/en/c/hand-tube-bender/p/MS-HTB-8">MS-HTB-8 product page ↗</a><small>Official specifications for this model.</small></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.swagelok.com/downloads/webcatalogs/en/ms-crd-bndrpr.pdf">Swagelok repair kit instructions ↗</a><small>Separate manufacturer instructions for the link repair kit. These do not cover a full teardown.</small></li></ul><p class="note">The exploded drawing identifies parts. It does not give a complete field repair procedure.</p></div></dialog>
+<dialog id="sop" aria-labelledby="sop-title"><div class="dialog-inner"><form method="dialog"><button class="close-doc" aria-label="Close SOP" autofocus>×</button></form><span class="eyebrow">TRAINING SOP / SIMULATOR ONLY</span><h2 id="sop-title">Virtual disassembly &amp; rebuild</h2><p class="note">OFU exercise only. This is not an approved shop or site repair SOP. Use the manufacturer’s instructions and your company’s approved procedure for actual work.</p><ol><li>Open the Manual and compare the model with the parts diagram.</li><li>Choose a station and select <strong>Disassemble</strong>. Rotate the view to examine the loose pieces.</li><li>Tap a loose 3D piece and then a numbered destination, or choose a position first and then its matching piece. A wrong match does not move the piece. Use Hint if you get stuck.</li><li>Finish each station to place all 21 pieces. The result confirms the virtual puzzle only.</li></ol></div></dialog>
+</body>
+</html>

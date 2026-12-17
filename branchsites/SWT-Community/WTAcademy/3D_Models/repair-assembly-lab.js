@@ -94,7 +94,8 @@ $('tool-choice').addEventListener('click',()=>{$('tool-title').setAttribute('tab
 $('tool-search').addEventListener('input',()=>{
   const q=$('tool-search').value.trim().toLowerCase().split(/\s+/);
   const visible=q.every(t=>'14-inch 14 in straight pipe wrench ridgid 31020 heavy-duty hand tool repair assembly disassembly'.includes(t));
-  $('tool-choice').hidden=!visible; $('no-tools').hidden=visible;
+  const bender=q.every(t=>'1/2-inch hand tube tubing bender swagelok ms-htb-8 hand tool repair assembly disassembly'.includes(t));
+  $('tool-choice').hidden=!visible; $('bender-choice').hidden=!bender; $('no-tools').hidden=visible||bender;
 });
 for (const b of document.querySelectorAll('[data-doc]')) {
   const dialog=$(b.dataset.doc);

@@ -1,0 +1,37 @@
+{
+  "slug": "swagelok-ms-htb-8",
+  "name": "1/2-inch Hand Tube Bender",
+  "manufacturer": "Swagelok",
+  "model": "MS-HTB-8",
+  "source": "https://products.swagelok.com/en/c/hand-tube-bender/p/MS-HTB-8",
+  "manual": "https://www.swagelok.com/downloads/WebCatalogs/en/MS-13-43.PDF",
+  "manualPages": [26, 27, 28, 29, 30, 31],
+  "manufacturerLinkRepair": "https://www.swagelok.com/downloads/webcatalogs/en/ms-crd-bndrpr.pdf",
+  "kit": "MS-HTBR-8L",
+  "scope": "Simplified, virtual training only. Manufacturer assemblies are retained where no smaller item is shown. The parts diagram is not an assembly sequence. Some models differ in link, shoulder-screw profile and lead roll die.",
+  "modules": [
+    {"id":"frame", "name":"Frame and handles", "components":[
+      {"oemRef":"1", "id":"die", "name":"Bender die", "quantity":1, "target":"Main body and bend cradle"},
+      {"oemRef":"8", "id":"short-handle", "name":"Short handle subassembly", "quantity":1, "target":"Roller-side lever"},
+      {"oemRef":"9", "id":"long-handle", "name":"Long handle subassembly", "quantity":1, "target":"Die-side lever"},
+      {"oemRef":"10", "id":"grip", "name":"Handle grip", "quantity":2, "interchangeable":true, "target":"Handle ends"},
+      {"oemRef":"11", "id":"nameplate", "name":"Name plate", "quantity":1, "target":"Bend reference face"}
+    ]},
+    {"id":"link-latch", "name":"Link and tube latch", "components":[
+      {"oemRef":"3", "id":"link", "name":"Link", "quantity":1, "target":"Hinge bridge"},
+      {"oemRef":"5", "id":"latch", "name":"Latch", "quantity":1, "target":"Tube keeper"},
+      {"oemRef":"6", "id":"latch-screw", "name":"Latch screw", "quantity":1, "target":"Latch stop"},
+      {"oemRef":"14", "id":"link-spring-washer", "name":"Link spring washer", "quantity":2, "interchangeable":true, "target":"Link pivot seats"},
+      {"oemRef":"15", "id":"latch-spring-washer", "name":"Latch spring washer", "quantity":1, "target":"Tube keeper hinge"},
+      {"oemRef":"16", "id":"shoulder-screw", "name":"Shoulder screw", "quantity":2, "interchangeable":true, "target":"Die and roll-support pivots"}
+    ]},
+    {"id":"roller", "oemParentRef":"100", "name":"Roller subassembly", "components":[
+      {"oemRef":"2", "id":"roll-support", "name":"Roll support", "quantity":1, "target":"Roller body"},
+      {"oemRef":"4", "id":"clevis", "name":"Clevis", "quantity":1, "target":"Short-handle connection"},
+      {"oemRef":"7", "id":"roll-die", "name":"Roll die", "quantity":2, "interchangeable":true, "target":"Roll dies"},
+      {"oemRef":"12", "id":"lock-dowel", "name":"Lock dowel", "quantity":2, "interchangeable":true, "target":"Roller locating holes"},
+      {"oemRef":"13", "id":"clevis-pin", "name":"Clevis pin", "quantity":1, "target":"Clevis hinge axis"}
+    ]}
+  ],
+  "excluded": ["7L lead roll die (MS-HTB-4 and MS-HTB-4T only)", "100 as a separate part (already represented by the Roller subassembly group)"]
+}

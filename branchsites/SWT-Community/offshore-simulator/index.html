@@ -356,8 +356,32 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #ofu-gas-view-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
 @media(max-width:340px){#ofu-gas-view-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
 </style>
+<style>
+#ofu-oil-view-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-oil-view-result::backdrop{background:#101a20ba}#ofu-oil-view-result h2{margin:0 0 8px;font-size:21px}#ofu-oil-view-result p{margin:6px 0 11px}
+#ofu-oil-view-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-oil-view-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-oil-view-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-oil-view-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-oil-view-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-oil-view-card p{margin:3px 0 5px}.ofu-oil-view-card h2{margin:0;font-size:16px}.ofu-oil-view-card [role=status]:empty{display:none}.ofu-oil-view-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-oil-view-card [hidden],#ofu-oil-view-result [hidden]{display:none}
+#ofu-oil-view-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-oil-view-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
+@media(max-width:340px){#ofu-oil-view-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
+</style>
 </head>
 <body>
+<dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">
+  <h2 id="ofu-oil-view-result-title">Oil Manifold debrief</h2>
+  <fieldset id="ofu-oil-view-question"><legend>Where does the Oil Manifold send separator oil in this simulator?</legend>
+    <button type="button" data-oil-view-answer="separator">Back to the separator.</button>
+    <button type="button" data-oil-view-answer="burner">Straight to the port gas burner.</button>
+    <button type="button" data-oil-view-answer="tank">To the oil surge tank.</button>
+  </fieldset>
+  <div id="ofu-oil-view-summary" hidden><p id="ofu-oil-view-grade"></p><ul id="ofu-oil-view-breakdown"></ul><p id="ofu-oil-view-feedback"></p><button id="ofu-oil-view-retry" type="button">Try again</button></div>
+  <button id="ofu-oil-view-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-oil-view-template">
+ <section class="ofu-oil-view-card" aria-label="Oil Manifold visual identification"><div class="ofu-tank-tray"><span id="ofu-oil-view-step"></span><strong id="ofu-oil-view-score" aria-label="Score"></strong></div><h2 id="ofu-oil-view-title"></h2><p id="ofu-oil-view-task"></p><p id="ofu-oil-view-progress" role="status"></p><button id="ofu-oil-view-skid" type="button" hidden>Show manifold skid</button><button id="ofu-oil-view-inlet" type="button" hidden>View inlet leg</button><button id="ofu-oil-view-wheels" type="button" hidden>View header and wheels</button><button id="ofu-oil-view-outlet" type="button" hidden>View outlet leg</button><button id="ofu-oil-view-reopen" type="button" hidden>Open debrief</button><button id="ofu-oil-view-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-gas-view-result" aria-labelledby="ofu-gas-view-result-title">
   <h2 id="ofu-gas-view-result-title">Gas Manifold debrief</h2>
   <fieldset id="ofu-gas-view-question"><legend>Which connection on this skid is closed by a blind flange?</legend>
@@ -549,6 +573,8 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <p id="ofu-meter-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-gas-view" type="button" aria-describedby="ofu-gas-view-availability">Gas Manifold · Identify three connections</button>
   <p id="ofu-gas-view-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
+  <button id="ofu-case-oil-view" type="button" aria-describedby="ofu-oil-view-availability">Oil Manifold · Identify the oil route</button>
+  <p id="ofu-oil-view-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -2115,6 +2141,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickHexCase();
             tickMeterCase();
             tickGasViewCase();
+            tickOilViewCase();
             tickReinjCase();
             tickTransferCase();
             tickManifold(now);
@@ -2314,6 +2341,9 @@ function openScenarioPicker(){
  if(gasViewCase.berth){id('ofu-gas-view-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-gas-view').disabled=!getGasViewParts();
  id('ofu-gas-view-availability').hidden=!id('ofu-case-gas-view').disabled;
+ if(oilViewCase.berth){id('ofu-oil-view-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-oil-view').disabled=!getOilViewParts();
+ id('ofu-oil-view-availability').hidden=!id('ofu-case-oil-view').disabled;
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -2331,6 +2361,7 @@ id('ofu-case-sand').onclick=()=>{casePicker.close();startSandCase();};
 id('ofu-case-hex').onclick=()=>{casePicker.close();startHexCase();};
 id('ofu-case-meter').onclick=()=>{casePicker.close();startMeterCase();};
 id('ofu-case-gas-view').onclick=()=>{casePicker.close();startGasViewCase();};
+id('ofu-case-oil-view').onclick=()=>{casePicker.close();startOilViewCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -3257,6 +3288,86 @@ function gradeGasViewCase(ok){
 id('ofu-gas-view-retry').onclick=startGasViewCase;
 id('ofu-gas-view-close').onclick=()=>{gasViewResult.close();id('ofu-gas-view-reopen')?.focus();};
 gasViewResult.querySelectorAll('[data-gas-view-answer]').forEach(b=>b.onclick=()=>gradeGasViewCase(b.dataset.gasViewAnswer==='spare'));
+
+        // Visual drill on the existing offshore oil manifold; never operates its controls.
+const oilViewCase={berth:null,phase:0,score:0,seen:new Set()};
+const oilViewResult=id('ofu-oil-view-result');
+const oilViewParts={
+ inlet:['oil_1_j2',[.49,.42,.38],[-.59,.40,.76],'Separator-side inlet','This line descends on the separator side. The simplified model does not show every joint.'],
+ wheels:['oman_v1_wheel',[.87,.36,.39],[.34,1.24,.44],'Header and handwheels','The wheels are visual details in the model. This drill moves the camera only.'],
+ outlet:['oil_2_j0',[.55,.37,.38],[.76,.53,.60],'Surge-tank outlet','This line leads from the manifold toward the oil surge tank in the simulator.']
+};
+const oilViewPrompts=[
+ ['Find the oil manifold','Locate the skid between the separator and the oil surge tank. This drill does not change flow.'],
+ ['Identify the oil route','Inspect the separator-side inlet, the header and handwheels, and the surge-tank outlet.'],
+ ['Identify the destination','Open the debrief to check where oil goes after this manifold.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+function getOilViewParts(){
+ if(!vessel||voyage.sailing)return null;
+ const parts=Object.fromEntries(Object.entries(oilViewParts).map(([key,[name]])=>[key,vessel.getObjectByName(name)]));
+ return Object.values(parts).every(Boolean)?parts:null;
+}
+function oilViewPoint(part){return new THREE.Box3().setFromObject(part).getCenter(V(0,0,0));}
+function drawOilViewCase(note=''){
+ const c=oilViewCase,p=c.phase;
+ if(!id('ofu-oil-view-host')){
+  const host=document.createElement('div');host.id='ofu-oil-view-host';host.append(id('ofu-oil-view-template').content.cloneNode(true));document.body.append(host);
+  id('ofu-oil-view-skid').onclick=showOilViewSkid;
+  Object.keys(oilViewParts).forEach(k=>id('ofu-oil-view-'+k).onclick=()=>inspectOilViewPart(k));
+  id('ofu-oil-view-reopen').onclick=showOilViewResult;id('ofu-oil-view-exit').onclick=()=>{stopOilViewCase();id('ofu-start').focus();};
+ }
+ ofuWrite('ofu-oil-view-step',p===3?'SCENARIO COMPLETE':`OIL MANIFOLD · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-oil-view-title',oilViewPrompts[p][0]);ofuWrite('ofu-oil-view-task',oilViewPrompts[p][1]);ofuWrite('ofu-oil-view-score',`${c.score} / 100`);ofuWrite('ofu-oil-view-progress',note);
+ id('ofu-oil-view-skid').hidden=p!==0;id('ofu-oil-view-reopen').hidden=p<2;
+ Object.keys(oilViewParts).forEach(k=>{const b=id('ofu-oil-view-'+k);b.hidden=p!==1;b.setAttribute('aria-pressed',String(c.seen.has(k)));});
+}
+function showOilViewSkid(){
+ const parts=getOilViewParts();if(!parts)return;
+ showOverview();selectedMachine='OilManifold';
+ const center=oilViewPoint(parts.inlet).lerp(oilViewPoint(parts.outlet),.52);
+ fitDeckInspection(center,[1.48,.92,.66],V(-.23,.72,.95),.03);
+}
+function startOilViewCase(){
+ if(!getOilViewParts())return;
+ if(oilViewResult.open)oilViewResult.close();
+ Object.assign(oilViewCase,{berth:voyage.at,phase:0,score:0,seen:new Set()});
+ showOverview();selectedMachine=null;drawOilViewCase();id('ofu-oil-view-skid').focus({preventScroll:true});
+}
+function stopOilViewCase(){
+ if(!oilViewCase.berth)return;oilViewCase.berth=null;
+ if(oilViewResult.open)oilViewResult.close();id('ofu-oil-view-host')?.remove();
+}
+function inspectOilViewPart(k){
+ const c=oilViewCase,part=getOilViewParts()?.[k];if(!part||c.phase!==1||c.berth!==voyage.at)return;
+ showOverview();selectedMachine='OilManifold';
+ const [,dims,dir,label,note]=oilViewParts[k];
+ const point=oilViewPoint(part);fitDeckInspection(point,dims,V(...dir),.08);
+ c.seen.add(k);c.score=20+20*c.seen.size;
+ if(c.seen.size===3){c.phase=2;drawOilViewCase(`${label}: ${note}`);id('ofu-oil-view-reopen').focus({preventScroll:true});}
+ else drawOilViewCase(`${label}: ${note}`);
+}
+function tickOilViewCase(){
+ const c=oilViewCase;if(!c.berth)return;
+ if(c.berth!==voyage.at||voyage.sailing){stopOilViewCase();return;}
+ if(c.phase===0&&selectedMachine==='OilManifold'){c.phase=1;c.score=20;drawOilViewCase('Skid found.');id('ofu-oil-view-inlet').focus({preventScroll:true});}
+}
+function showOilViewResult(){
+ id('ofu-oil-view-question').hidden=oilViewCase.phase!==2;id('ofu-oil-view-summary').hidden=oilViewCase.phase!==3;
+ ofuWrite('ofu-oil-view-result-title',oilViewCase.phase===3?'Oil Manifold result':'Oil Manifold debrief');
+ if(!oilViewResult.open)oilViewResult.showModal();
+}
+function gradeOilViewCase(ok){
+ if(oilViewCase.phase!==2)return;
+ Object.assign(oilViewCase,{phase:3,score:ok?100:80});
+ ofuWrite('ofu-oil-view-grade',`${oilViewCase.score} / 100`);
+ id('ofu-oil-view-breakdown').replaceChildren(...['Locate the manifold: 20 / 20','Inspect the three views: 60 / 60',`Debrief: ${ok?20:0} / 20`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-oil-view-feedback',(ok?'Correct. ':'')+'The Oil Manifold routes separator oil to the oil surge tank in this simulator. The pump and starboard oil burner are farther downstream.');
+ drawOilViewCase();showOilViewResult();
+}
+id('ofu-oil-view-retry').onclick=startOilViewCase;
+id('ofu-oil-view-close').onclick=()=>{oilViewResult.close();id('ofu-oil-view-reopen')?.focus();};
+oilViewResult.querySelectorAll('[data-oil-view-answer]').forEach(b=>b.onclick=()=>gradeOilViewCase(b.dataset.oilViewAnswer==='tank'));
 
         window.onload = init;
     </script>

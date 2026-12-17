@@ -1220,10 +1220,10 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const gas=vessel.getObjectByName('gas_2_seg0').material,oil=vessel.getObjectByName('oil_4_seg0').material;
             removeNames(vessel,n=>/^gas_2_|^oil_4_/.test(n));
             // Deck-edge runs and final boom feeds, no aft lines to the old tips.
-            scenePipe(vessel,'gas_bow',[[22.3,6.85,-4.2],[22.3,6.81,-6.2],[35.5,6.7,-6.2],[37.9,6.7,-6.6],[47.4,7.02,-6.18],[50.3,7.66,-5.5],[65.8,9.25,-9.5]],.13,gas);
-            scenePipe(vessel,'oil_bow',[[30.5,6.80,4.2],[30.5,6.80,6.03],[37.9,6.73,6.64],[47.4,7.02,6.18],[50.3,7.66,5.5],[65.8,9.25,9.5]],.13,oil);
+            scenePipe(vessel,'gas_bow',[[22.3,6.85,-4.2],[22.3,6.81,-6.2],[35.5,6.7,-6.2],[37.9,6.7,-6.6],[47.4,7.02,-6.18],BOOM_FEET.gas.toArray(),boomTips.gas.toArray()],.13,gas);
+            scenePipe(vessel,'oil_bow',[[30.5,6.80,4.2],[30.5,6.80,6.03],[37.9,6.73,6.64],[47.4,7.02,6.18],BOOM_FEET.oil.toArray(),boomTips.oil.toArray()],.13,oil);
         }
-        const BOOM_FEET={gas:V(50.3,7.66,-5.5),oil:V(50.3,7.66,5.5)};
+        const BOOM_FEET={gas:V(52.95,7.12,-3.20),oil:V(52.95,7.23,3.20)};
         const BERTH={A:{x:0,z:0,yaw:0},B:{x:-185,z:-270,yaw:-Math.PI*.38},C:{x:220,z:-400,yaw:Math.PI*.2}};
         const voyage={at:'A',sailing:null};
         const treeGroups={},treeWheels={},treeValveStates={A:wellNames.map(()=>false),B:wellNames.map(()=>false),C:wellStates};
@@ -1473,6 +1473,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const world=rig.localToWorld(new THREE.Vector3(...local));
             if(key==='SandFilter'||key==='HeatExchanger'){frameDeckSkid(key,world);return;}
             if(key==='SSV'&&vessel?.getObjectByName('BlenderSSVESD')){fitDeckInspection(rig.localToWorld(V(5,7.60,-.42)),[.88,1.63,1.74],V(.94,.52,-.39),.18);return;}
+            if(key==='DataCabin'){fitDeckInspection(world,[2.75,1.55,1.20],V(-.30,.98,-1),.20);return;}
+            if(key==='Pump'){fitDeckInspection(world,[1.75,.83,.79],V(.3,.96,-1),.16);return;}
             if(key==='AirCompressors'){fitDeckInspection(world,[1.86,1.12,1.07],V(.42,.63,1),.22);return;}
             controls.target.copy(world);
             camera.position.copy(world).add(V(6,4.5,9).applyQuaternion(qYaw(rig.rotation.y))); 

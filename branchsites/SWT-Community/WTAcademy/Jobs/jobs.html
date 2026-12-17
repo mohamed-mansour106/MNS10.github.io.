@@ -23,16 +23,34 @@ input,select{width:100%;background:#111b30;border:1px solid #26385c;color:#e2e8f
 .btn{margin-top:4px;display:block;text-align:center;background:#fbbf24;color:#0b1220;font-weight:700;text-decoration:none;padding:10px;border-radius:10px;font-size:.92rem}
 .note{color:#64748b;font-size:12px;margin-top:20px;text-align:center;padding-bottom:20px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.hero h1{font-size:1.35rem}}
-.empty{background:#111b30;border:1px dashed #26385c;border-radius:14px;padding:24px;text-align:center;color:#94a3b8}</style></head><body>
+.empty{background:#111b30;border:1px dashed #26385c;border-radius:14px;padding:24px;text-align:center;color:#94a3b8}</style><link rel="stylesheet" href="companies.css">
+</head><body>
 <div class="wrap">
 <nav><span class="logo">OFU</span><a class="back" href="../../../College/OFU.html">&larr; Back to OFU</a></nav>
 <div class="hero"><h1>Well Testing Jobs</h1><p>Well testing and related oilfield jobs. Older openings stay listed when recently verified. Each card links to the original ad.</p><span class="upd" id="upd">Updated daily &middot; older listings are rechecked</span></div>
+<div class="career-tabs" role="tablist" aria-label="Jobs and companies">
+<button type="button" id="jobs-tab" role="tab" aria-selected="true" aria-controls="jobs-panel">Open jobs</button>
+<button type="button" id="companies-tab" role="tab" aria-selected="false" aria-controls="companies-panel" tabindex="-1">Companies</button>
+</div>
+<section id="jobs-panel" role="tabpanel" aria-labelledby="jobs-tab">
 <div class="warn"><b>Stay safe.</b> Real employers never ask you to pay for a job, a visa, training or an interview. Check the company before you apply and never send ID or bank details by chat.</div>
 <div style="background:#111b30;border:1px solid #22314f;border-radius:14px;padding:14px 16px;margin-bottom:16px"><b style="color:#fff">Get job-ready</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn" style="margin:0;padding:8px 14px" href="../Career/cv-builder.html">CV Builder</a><a class="btn" style="margin:0;padding:8px 14px" href="../Career/cv-check.html">CV Check</a><a class="btn" style="margin:0;padding:8px 14px" href="../Career/job-ready.html">Cover letter &amp; interview questions</a></div><div style="color:#94a3b8;font-size:12px;margin-top:8px">Free tools. They run in your browser and store nothing.</div></div>
 <div class="filters"><input id="q" placeholder="Search job title or company"><select id="fc"><option value="">All countries</option></select><select id="ft"><option value="">All job types</option></select></div>
 <div class="count" id="count"></div>
 <div class="grid" id="grid"></div>
 <p class="note">OFU only lists the job title, company, country and date, and links to the original ad. We do not own these ads.</p>
+</section>
+<section id="companies-panel" role="tabpanel" aria-labelledby="companies-tab" hidden>
+<div class="dir-intro"><h2>Company directory</h2><p>Find well testing employers and third-party recruiters. Open a card for official contact and hiring links, countries, employee ratings and posted pay where available.</p></div>
+<div class="dir-filters">
+<label>Search<input id="dir-query" type="search" placeholder="Company, service or country"></label>
+<label>Company type<select id="dir-type"><option value="">All companies</option><option value="provider">Well testing companies</option><option value="agency">Recruitment agencies</option></select></label>
+<label>Country<select id="dir-country"><option value="">All countries</option></select></label>
+</div>
+<p id="dir-summary" class="dir-summary" aria-live="polite"></p>
+<div id="dir-list" class="dir-list"></div>
+<p class="dir-foot">This is a growing directory. Countries reflect the linked sources, not a complete coverage list. Use official hiring channels and never pay to apply.</p>
+</section>
 </div>
 <script>
 (function(){
@@ -65,5 +83,6 @@ fetch("jobs.json?v="+Date.now()).then(function(r){return r.json()}).then(functio
 }).catch(function(){$("count").textContent="";$("grid").className="";$("grid").appendChild(el("div","empty","Jobs could not be loaded. Please try again later."))});
 })();
 </script>
+<script src="companies.js" defer></script>
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
 </body></html>

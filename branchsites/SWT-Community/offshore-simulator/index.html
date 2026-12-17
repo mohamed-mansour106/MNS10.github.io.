@@ -346,8 +346,32 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #ofu-meter-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
 @media(max-width:340px){#ofu-meter-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
 </style>
+<style>
+#ofu-gas-view-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-gas-view-result::backdrop{background:#101a20ba}#ofu-gas-view-result h2{margin:0 0 8px;font-size:21px}#ofu-gas-view-result p{margin:6px 0 11px}
+#ofu-gas-view-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-gas-view-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-gas-view-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-gas-view-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-gas-view-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-gas-view-card p{margin:3px 0 5px}.ofu-gas-view-card h2{margin:0;font-size:16px}.ofu-gas-view-card [role=status]:empty{display:none}.ofu-gas-view-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-gas-view-card [hidden],#ofu-gas-view-result [hidden]{display:none}
+#ofu-gas-view-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-gas-view-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
+@media(max-width:340px){#ofu-gas-view-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
+</style>
 </head>
 <body>
+<dialog id="ofu-gas-view-result" aria-labelledby="ofu-gas-view-result-title">
+  <h2 id="ofu-gas-view-result-title">Gas Manifold debrief</h2>
+  <fieldset id="ofu-gas-view-question"><legend>Which connection on this skid is closed by a blind flange?</legend>
+    <button type="button" data-gas-view-answer="inlet">The gas inlet from the separator.</button>
+    <button type="button" data-gas-view-answer="port">The outlet to the port burner.</button>
+    <button type="button" data-gas-view-answer="spare">The unused spare branch.</button>
+  </fieldset>
+  <div id="ofu-gas-view-summary" hidden><p id="ofu-gas-view-grade"></p><ul id="ofu-gas-view-breakdown"></ul><p id="ofu-gas-view-feedback"></p><button id="ofu-gas-view-retry" type="button">Try again</button></div>
+  <button id="ofu-gas-view-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-gas-view-template">
+ <section class="ofu-gas-view-card" aria-label="Gas Manifold visual identification"><div class="ofu-tank-tray"><span id="ofu-gas-view-step"></span><strong id="ofu-gas-view-score" aria-label="Score"></strong></div><h2 id="ofu-gas-view-title"></h2><p id="ofu-gas-view-task"></p><p id="ofu-gas-view-progress" role="status"></p><button id="ofu-gas-view-skid" type="button" hidden>Show manifold skid</button><button id="ofu-gas-view-inlet" type="button" hidden>View gas inlet</button><button id="ofu-gas-view-port" type="button" hidden>View port outlet</button><button id="ofu-gas-view-spare" type="button" hidden>View capped spare</button><button id="ofu-gas-view-reopen" type="button" hidden>Open debrief</button><button id="ofu-gas-view-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-meter-result" aria-labelledby="ofu-meter-result-title">
   <h2 id="ofu-meter-result-title">MPFM debrief</h2>
   <fieldset id="ofu-meter-question"><legend>What do the O, W and G lines on the MPFM display represent?</legend>
@@ -523,6 +547,8 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <p id="ofu-hex-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-meter" type="button" aria-describedby="ofu-meter-availability">MPFM · Identify the meter and its readings</button>
   <p id="ofu-meter-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
+  <button id="ofu-case-gas-view" type="button" aria-describedby="ofu-gas-view-availability">Gas Manifold · Identify three connections</button>
+  <p id="ofu-gas-view-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -2088,6 +2114,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickSandCase();
             tickHexCase();
             tickMeterCase();
+            tickGasViewCase();
             tickReinjCase();
             tickTransferCase();
             tickManifold(now);
@@ -2284,6 +2311,9 @@ function openScenarioPicker(){
  if(meterCase.berth){id('ofu-meter-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-meter').disabled=!meterParts();
  id('ofu-meter-availability').hidden=!id('ofu-case-meter').disabled;
+ if(gasViewCase.berth){id('ofu-gas-view-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-gas-view').disabled=!getGasViewParts();
+ id('ofu-gas-view-availability').hidden=!id('ofu-case-gas-view').disabled;
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -2300,6 +2330,7 @@ id('ofu-case-ssv').onclick=()=>{casePicker.close();startSsvCase();};
 id('ofu-case-sand').onclick=()=>{casePicker.close();startSandCase();};
 id('ofu-case-hex').onclick=()=>{casePicker.close();startHexCase();};
 id('ofu-case-meter').onclick=()=>{casePicker.close();startMeterCase();};
+id('ofu-case-gas-view').onclick=()=>{casePicker.close();startGasViewCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -3147,6 +3178,85 @@ function gradeMeterCase(ok){
 id('ofu-meter-retry').onclick=startMeterCase;
 id('ofu-meter-close').onclick=()=>{meterResult.close();id('ofu-meter-reopen')?.focus();};
 meterResult.querySelectorAll('[data-meter-answer]').forEach(b=>b.onclick=()=>gradeMeterCase(b.dataset.meterAnswer==='rates'));
+
+        // Visual drill on the existing offshore gas manifold; never operates its controls.
+const gasViewCase={berth:null,phase:0,score:0,seen:new Set()};
+const gasViewResult=id('ofu-gas-view-result');
+const gasViewParts={
+ inlet:['Separator_inlet_connection',[.30,.22,.29],[-.37,.87,-.42],'Separator gas inlet','This connection receives gas from the separator in the simulator.'],
+ port:['Port_burner_connection',[.28,.23,.25],[-.82,.74,.64],'Port burner outlet','This outlet leads to the port gas burner in the simulator.'],
+ spare:['Blind_flange_plate',[.29,.22,.26],[1,.95,.21],'Capped spare','The blind flange closes this spare branch. It is not connected to a burner.']
+};
+const gasViewPrompts=[
+ ['Find the gas manifold','Locate the gas manifold skid. This drill does not operate valves or change flow.'],
+ ['Compare three connections','Use the camera to inspect the separator inlet, port burner outlet, and capped spare.'],
+ ['Identify the capped branch','Open the debrief to check what the blind flange marks.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+function getGasViewParts(){
+ const m=gasManifold.model;if(!m||voyage.sailing)return null;
+ const parts=Object.fromEntries(Object.entries(gasViewParts).map(([key,[name]])=>[key,m.getObjectByName(name)]));
+ return Object.values(parts).every(Boolean)?parts:null;
+}
+function drawGasViewCase(note=''){
+ const c=gasViewCase,p=c.phase;
+ if(!id('ofu-gas-view-host')){
+  const host=document.createElement('div');host.id='ofu-gas-view-host';host.append(id('ofu-gas-view-template').content.cloneNode(true));document.body.append(host);
+  id('ofu-gas-view-skid').onclick=showGasViewSkid;
+  Object.keys(gasViewParts).forEach(k=>id('ofu-gas-view-'+k).onclick=()=>inspectGasViewPart(k));
+  id('ofu-gas-view-reopen').onclick=showGasViewResult;id('ofu-gas-view-exit').onclick=()=>{stopGasViewCase();id('ofu-start').focus();};
+ }
+ ofuWrite('ofu-gas-view-step',p===3?'SCENARIO COMPLETE':`GAS MANIFOLD · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-gas-view-title',gasViewPrompts[p][0]);ofuWrite('ofu-gas-view-task',gasViewPrompts[p][1]);ofuWrite('ofu-gas-view-score',`${c.score} / 100`);ofuWrite('ofu-gas-view-progress',note);
+ id('ofu-gas-view-skid').hidden=p!==0;id('ofu-gas-view-reopen').hidden=p<2;
+ Object.keys(gasViewParts).forEach(k=>{const b=id('ofu-gas-view-'+k);b.hidden=p!==1;b.setAttribute('aria-pressed',String(c.seen.has(k)));});
+}
+function showGasViewSkid(){
+ const parts=getGasViewParts();if(!parts)return;
+ showOverview();selectedMachine='GasManifold';
+ const center=parts.port.getWorldPosition(V(0,0,0)).lerp(parts.spare.getWorldPosition(V(0,0,0)),.5);
+ fitDeckInspection(center,[1.31,.70,.76],V(-.23,.73,-1),.10);
+}
+function startGasViewCase(){
+ if(!getGasViewParts())return;
+ if(gasViewResult.open)gasViewResult.close();
+ Object.assign(gasViewCase,{berth:voyage.at,phase:0,score:0,seen:new Set()});
+ showOverview();selectedMachine=null;drawGasViewCase();id('ofu-gas-view-skid').focus({preventScroll:true});
+}
+function stopGasViewCase(){
+ if(!gasViewCase.berth)return;gasViewCase.berth=null;
+ if(gasViewResult.open)gasViewResult.close();id('ofu-gas-view-host')?.remove();
+}
+function inspectGasViewPart(k){
+ const c=gasViewCase,part=getGasViewParts()?.[k];if(!part||c.phase!==1||c.berth!==voyage.at)return;
+ showOverview();selectedMachine='GasManifold';
+ const [,dims,dir,label,note]=gasViewParts[k];
+ const point=part.getWorldPosition(V(0,0,0));fitDeckInspection(point,dims,V(...dir),.08);
+ c.seen.add(k);c.score=20+20*c.seen.size;
+ if(c.seen.size===3){c.phase=2;drawGasViewCase(`${label}: ${note}`);id('ofu-gas-view-reopen').focus({preventScroll:true});}
+ else drawGasViewCase(`${label}: ${note}`);
+}
+function tickGasViewCase(){
+ const c=gasViewCase;if(!c.berth)return;
+ if(c.berth!==voyage.at||voyage.sailing){stopGasViewCase();return;}
+ if(c.phase===0&&selectedMachine==='GasManifold'){c.phase=1;c.score=20;drawGasViewCase('Skid found.');id('ofu-gas-view-inlet').focus({preventScroll:true});}
+}
+function showGasViewResult(){
+ id('ofu-gas-view-question').hidden=gasViewCase.phase!==2;id('ofu-gas-view-summary').hidden=gasViewCase.phase!==3;
+ ofuWrite('ofu-gas-view-result-title',gasViewCase.phase===3?'Gas Manifold result':'Gas Manifold debrief');
+ if(!gasViewResult.open)gasViewResult.showModal();
+}
+function gradeGasViewCase(ok){
+ if(gasViewCase.phase!==2)return;
+ Object.assign(gasViewCase,{phase:3,score:ok?100:80});
+ ofuWrite('ofu-gas-view-grade',`${gasViewCase.score} / 100`);
+ id('ofu-gas-view-breakdown').replaceChildren(...['Locate the manifold: 20 / 20','Inspect the three connections: 60 / 60',`Debrief: ${ok?20:0} / 20`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-gas-view-feedback',(ok?'Correct. ':'')+'The blind flange marks the capped spare branch. The separator inlet and port burner outlet are separate connections in this simulator.');
+ drawGasViewCase();showGasViewResult();
+}
+id('ofu-gas-view-retry').onclick=startGasViewCase;
+id('ofu-gas-view-close').onclick=()=>{gasViewResult.close();id('ofu-gas-view-reopen')?.focus();};
+gasViewResult.querySelectorAll('[data-gas-view-answer]').forEach(b=>b.onclick=()=>gradeGasViewCase(b.dataset.gasViewAnswer==='spare'));
 
         window.onload = init;
     </script>

@@ -306,8 +306,32 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 @media(max-width:340px){#ofu-wing-host,#ofu-oil-boom-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
 @media(min-width:341px){#ofu-oil-boom-host{top:max(62px,calc(env(safe-area-inset-top) + 52px))}}
 </style>
+<style>
+#ofu-ssv-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-ssv-result::backdrop{background:#101a20ba}#ofu-ssv-result h2{margin:0 0 8px;font-size:21px}#ofu-ssv-result p{margin:6px 0 11px}
+#ofu-ssv-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-ssv-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-ssv-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-ssv-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-ssv-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-ssv-card p{margin:3px 0 5px}.ofu-ssv-card h2{margin:0;font-size:16px}.ofu-ssv-card [role=status]:empty{display:none}.ofu-ssv-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-ssv-card [hidden],#ofu-ssv-result [hidden]{display:none}
+#ofu-ssv-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-ssv-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
+@media(max-width:340px){#ofu-ssv-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
+</style>
 </head>
 <body>
+<dialog id="ofu-ssv-result" aria-labelledby="ofu-ssv-result-title">
+  <h2 id="ofu-ssv-result-title">SSV / ESD debrief</h2>
+  <fieldset id="ofu-ssv-question"><legend>Which part of this model is the ESD cabinet?</legend>
+    <button type="button" data-ssv-answer="valve">The valve body installed in the line.</button>
+    <button type="button" data-ssv-answer="actuator">The actuator mounted above the valve body.</button>
+    <button type="button" data-ssv-answer="cabinet">The separate enclosure with the red mushroom button.</button>
+  </fieldset>
+  <div id="ofu-ssv-summary" hidden><p id="ofu-ssv-grade"></p><ul id="ofu-ssv-breakdown"></ul><p id="ofu-ssv-feedback"></p><button id="ofu-ssv-retry" type="button">Try again</button></div>
+  <button id="ofu-ssv-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-ssv-template">
+  <section class="ofu-ssv-card" aria-label="SSV and ESD visual identification"><div class="ofu-tank-tray"><span id="ofu-ssv-step"></span><strong id="ofu-ssv-score" aria-label="Score"></strong></div><h2 id="ofu-ssv-title"></h2><p id="ofu-ssv-task"></p><p id="ofu-ssv-progress" role="status"></p><button id="ofu-ssv-skid" type="button" hidden>Show SSV / ESD skid</button><button id="ofu-ssv-valve" type="button" hidden>View valve and actuator</button><button id="ofu-ssv-cabinet" type="button" hidden>View ESD cabinet</button><button id="ofu-ssv-reopen" type="button" hidden>Open debrief</button><button id="ofu-ssv-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-wing-result" aria-labelledby="ofu-wing-result-title">
   <h2 id="ofu-wing-result-title">Coflexip route debrief</h2>
   <fieldset id="ofu-wing-question"><legend>Which two points does the orange hose connect?</legend>
@@ -419,6 +443,8 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <p id="ofu-reinj-availability" hidden>Berth at Well A or B to inspect the connected stern hose.</p>
   <button id="ofu-case-wing" type="button" aria-describedby="ofu-wing-availability">Coflexip · Trace the orange Wing-to-Choke hose</button>
   <p id="ofu-wing-availability" hidden>Available when berthed at Well A or Well B with the hose modeled and connected.</p>
+  <button id="ofu-case-ssv" type="button" aria-describedby="ofu-ssv-availability">SSV / ESD · Identify the valve and cabinet</button>
+  <p id="ofu-ssv-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -1552,6 +1578,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         };
         function buildContextPanel(ui,key){
             const u=CONTEXT_UNITS[key];
+            if(key==='SSV'&&ssvCase.berth){ui.innerHTML='<div class="ctx-info"><b>Surface Safety Valve and ESD cabinet</b><br>The skid shows the valve body, actuator and separate cabinet. This model has no active trip input or flow interlock.</div>';return;}
             if(key==='AirCompressors'){ui.textContent='Lifting frame, acoustic enclosure, cooling louvers and service controls. Visual only.';return;}
             if(['SandFilter','HeatExchanger','ReinjectionPump','WingHose','ReinjectionHose'].includes(key)){ui.innerHTML=`<div class="ctx-info">${u.desc}<br><br>Visual training rig-up only. No change to flow calculations.</div>`;return;}
             ui.innerHTML=`<div class="ctx-info"><b>${u.name}</b><br>${u.desc}<br><br>Context unit from the reference layout — visual only in this simulator.</div>`;
@@ -1979,6 +2006,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickBoomCase();
             tickOilBoomCase();
             tickWingCase();
+            tickSsvCase();
             tickReinjCase();
             tickTransferCase();
             tickManifold(now);
@@ -2163,6 +2191,9 @@ function openScenarioPicker(){
  if(wingCase.berth){id('ofu-wing-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-wing').disabled=!wingEndpoints();
  id('ofu-wing-availability').hidden=!id('ofu-case-wing').disabled;
+ if(ssvCase.berth){id('ofu-ssv-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-ssv').disabled=!ssvParts();
+ id('ofu-ssv-availability').hidden=!id('ofu-case-ssv').disabled;
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -2175,6 +2206,7 @@ id('ofu-case-oil-boom').onclick=()=>{casePicker.close();startOilBoomCase();};
 id('ofu-case-transfer').onclick=()=>{casePicker.close();startTransferCase();};
 id('ofu-case-reinj').onclick=()=>{casePicker.close();startReinjCase();};
 id('ofu-case-wing').onclick=()=>{casePicker.close();startWingCase();};
+id('ofu-case-ssv').onclick=()=>{casePicker.close();startSsvCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -2726,6 +2758,85 @@ function gradeWingCase(ok){
 id('ofu-wing-retry').onclick=startWingCase;
 id('ofu-wing-close').onclick=()=>{wingResult.close();id('ofu-wing-reopen')?.focus();};
 wingResult.querySelectorAll('[data-wing-answer]').forEach(b=>b.onclick=()=>gradeWingCase(b.dataset.wingAnswer==='orange'));
+
+        // Visual identification of an as-modeled skid. No ESD action or simulated trip is provided.
+const ssvCase={berth:null,phase:0,score:0,valve:false,cabinet:false};
+const ssvResult=id('ofu-ssv-result');
+const ssvStages=[
+ ['Find the SSV / ESD skid','Show the modeled skid in the vessel view. This is visual identification only; no shutdown control is active.'],
+ ['Compare the valve and the cabinet','View the inline valve and its actuator, then the separate ESD cabinet. These buttons move the camera only.'],
+ ['Identify the cabinet','Open the debrief to answer one question about the parts you saw.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+function ssvParts(){
+ const pack=vessel?.getObjectByName('BlenderSSVESD');
+ const valve=pack?.getObjectByName('Cast_gate_body'),mushroom=pack?.getObjectByName('Emergency_stop_mushroom');
+ return valve&&mushroom&&!voyage.sailing?{valve,mushroom}:null;
+}
+function drawSsvCase(note=''){
+ const c=ssvCase,p=c.phase;
+ if(!id('ofu-ssv-host')){
+  const host=document.createElement('div');host.id='ofu-ssv-host';host.append(id('ofu-ssv-template').content.cloneNode(true));document.body.append(host);
+  id('ofu-ssv-skid').onclick=showSsvSkid;
+  id('ofu-ssv-valve').onclick=()=>inspectSsvPart('valve');id('ofu-ssv-cabinet').onclick=()=>inspectSsvPart('cabinet');
+  id('ofu-ssv-reopen').onclick=showSsvResult;id('ofu-ssv-exit').onclick=()=>{stopSsvCase();id('ofu-start').focus();};
+ }
+ ofuWrite('ofu-ssv-step',p===3?'SCENARIO COMPLETE':`SSV / ESD · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-ssv-title',ssvStages[p][0]);ofuWrite('ofu-ssv-task',ssvStages[p][1]);ofuWrite('ofu-ssv-score',`${c.score} / 100`);
+ ofuWrite('ofu-ssv-progress',note);id('ofu-ssv-skid').hidden=p!==0;id('ofu-ssv-valve').hidden=p!==1;id('ofu-ssv-cabinet').hidden=p!==1;id('ofu-ssv-reopen').hidden=p<2;
+ id('ofu-ssv-valve').setAttribute('aria-pressed',String(c.valve));id('ofu-ssv-cabinet').setAttribute('aria-pressed',String(c.cabinet));
+}
+function showSsvSkid(){
+ const p=ssvParts();if(!p)return;
+ showOverview();focusLineupUnit('SSV');
+ const midpoint=p.valve.getWorldPosition(V(0,0,0)).lerp(p.mushroom.getWorldPosition(V(0,0,0)),.45);
+ fitDeckInspection(midpoint,[1.05,1.55,1.8],V(1,.43,-.2),0);
+}
+function startSsvCase(){
+ if(!ssvParts())return;
+ if(ssvResult.open)ssvResult.close();
+ Object.assign(ssvCase,{berth:voyage.at,phase:0,score:0,valve:false,cabinet:false});
+ showOverview();selectedMachine=null;drawSsvCase();id('ofu-ssv-skid').focus({preventScroll:true});
+}
+function stopSsvCase(){
+ if(!ssvCase.berth)return;ssvCase.berth=null;
+ if(ssvResult.open)ssvResult.close();id('ofu-ssv-host')?.remove();
+ if(!voyage.sailing&&selectedMachine==='SSV')handleSelection('SSV');
+}
+function inspectSsvPart(which){
+ const c=ssvCase,parts=ssvParts();if(!parts||c.phase!==1||c.berth!==voyage.at)return;
+ if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();if(isWorkerView)toggleCamera();
+ handleSelection('SSV');
+ const valve=which==='valve';
+ const point=(valve?parts.valve:parts.mushroom).getWorldPosition(V(0,0,0));
+ if(valve)point.add(V(0,.38,0));
+ else point.add(V(0,.08,0));
+ fitDeckInspection(point,valve?[.76,1.12,.85]:[.34,.57,.66],valve?V(-.95,.32,.81):V(1,.30,.10),0);
+ c[which]=true;
+ const caption=valve?'Inline valve body with actuator above it.':'ESD cabinet with the red mushroom button. The button is part of the model only.';
+ if(c.valve&&c.cabinet){c.phase=2;c.score=75;drawSsvCase(caption);id('ofu-ssv-reopen').focus({preventScroll:true});}else drawSsvCase(caption);
+}
+function tickSsvCase(){
+ const c=ssvCase;if(!c.berth)return;
+ if(c.berth!==voyage.at||voyage.sailing){stopSsvCase();return;}
+ if(c.phase===0&&selectedMachine==='SSV'){c.phase=1;c.score=25;drawSsvCase('Skid found.');id('ofu-ssv-valve').focus({preventScroll:true});}
+}
+function showSsvResult(){
+ id('ofu-ssv-question').hidden=ssvCase.phase!==2;id('ofu-ssv-summary').hidden=ssvCase.phase!==3;
+ ofuWrite('ofu-ssv-result-title',ssvCase.phase===3?'SSV / ESD result':'SSV / ESD debrief');
+ if(!ssvResult.open)ssvResult.showModal();
+}
+function gradeSsvCase(ok){
+ if(ssvCase.phase!==2)return;
+ Object.assign(ssvCase,{phase:3,score:ok?100:75});
+ ofuWrite('ofu-ssv-grade',`${ssvCase.score} / 100`);
+ id('ofu-ssv-breakdown').replaceChildren(...['Locate the skid: 25 / 25','Inspect both parts: 50 / 50',`Debrief: ${ok?25:0} / 25`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-ssv-feedback',(ok?'Correct. ':'')+'The ESD cabinet is the separate enclosure with the red mushroom button. The valve body and its actuator are separate parts. No shutdown or flow change is simulated by this model.');
+ drawSsvCase();showSsvResult();
+}
+id('ofu-ssv-retry').onclick=startSsvCase;
+id('ofu-ssv-close').onclick=()=>{ssvResult.close();id('ofu-ssv-reopen')?.focus();};
+ssvResult.querySelectorAll('[data-ssv-answer]').forEach(b=>b.onclick=()=>gradeSsvCase(b.dataset.ssvAnswer==='cabinet'));
 
         window.onload = init;
     </script>

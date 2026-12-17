@@ -316,8 +316,32 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #ofu-ssv-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
 @media(max-width:340px){#ofu-ssv-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
 </style>
+<style>
+#ofu-sand-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-sand-result::backdrop{background:#101a20ba}#ofu-sand-result h2{margin:0 0 8px;font-size:21px}#ofu-sand-result p{margin:6px 0 11px}
+#ofu-sand-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-sand-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-sand-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-sand-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-sand-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-sand-card p{margin:3px 0 5px}.ofu-sand-card h2{margin:0;font-size:16px}.ofu-sand-card [role=status]:empty{display:none}.ofu-sand-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-sand-card [hidden],#ofu-sand-result [hidden]{display:none}
+#ofu-sand-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-sand-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
+@media(max-width:340px){#ofu-sand-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
+</style>
 </head>
 <body>
+<dialog id="ofu-sand-result" aria-labelledby="ofu-sand-result-title">
+  <h2 id="ofu-sand-result-title">Sand Filter debrief</h2>
+  <fieldset id="ofu-sand-question"><legend>In this training layout, where does the Sand Filter sit in the main process line?</legend>
+    <button type="button" data-sand-answer="after">Between the Choke Manifold and the Heat Exchanger.</button>
+    <button type="button" data-sand-answer="before">Between the Surface Safety Valve and the Choke Manifold.</button>
+    <button type="button" data-sand-answer="gas">Between the Gas Manifold and the port burner.</button>
+  </fieldset>
+  <div id="ofu-sand-summary" hidden><p id="ofu-sand-grade"></p><ul id="ofu-sand-breakdown"></ul><p id="ofu-sand-feedback"></p><button id="ofu-sand-retry" type="button">Try again</button></div>
+  <button id="ofu-sand-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-sand-template">
+  <section class="ofu-sand-card" aria-label="Sand Filter visual tracing"><div class="ofu-tank-tray"><span id="ofu-sand-step"></span><strong id="ofu-sand-score" aria-label="Score"></strong></div><h2 id="ofu-sand-title"></h2><p id="ofu-sand-task"></p><p id="ofu-sand-progress" role="status"></p><button id="ofu-sand-skid" type="button" hidden>Show Sand Filter</button><button id="ofu-sand-inlet" type="button" hidden>View inlet</button><button id="ofu-sand-outlet" type="button" hidden>View outlet</button><button id="ofu-sand-drain" type="button" hidden>View solids drain</button><button id="ofu-sand-reopen" type="button" hidden>Open debrief</button><button id="ofu-sand-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-ssv-result" aria-labelledby="ofu-ssv-result-title">
   <h2 id="ofu-ssv-result-title">SSV / ESD debrief</h2>
   <fieldset id="ofu-ssv-question"><legend>Which part of this model is the ESD cabinet?</legend>
@@ -445,6 +469,8 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <p id="ofu-wing-availability" hidden>Available when berthed at Well A or Well B with the hose modeled and connected.</p>
   <button id="ofu-case-ssv" type="button" aria-describedby="ofu-ssv-availability">SSV / ESD · Identify the valve and cabinet</button>
   <p id="ofu-ssv-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
+  <button id="ofu-case-sand" type="button" aria-describedby="ofu-sand-availability">Sand Filter · Trace the flow connections</button>
+  <p id="ofu-sand-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -2007,6 +2033,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickOilBoomCase();
             tickWingCase();
             tickSsvCase();
+            tickSandCase();
             tickReinjCase();
             tickTransferCase();
             tickManifold(now);
@@ -2194,6 +2221,9 @@ function openScenarioPicker(){
  if(ssvCase.berth){id('ofu-ssv-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-ssv').disabled=!ssvParts();
  id('ofu-ssv-availability').hidden=!id('ofu-case-ssv').disabled;
+ if(sandCase.berth){id('ofu-sand-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-sand').disabled=!sandParts();
+ id('ofu-sand-availability').hidden=!id('ofu-case-sand').disabled;
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -2207,6 +2237,7 @@ id('ofu-case-transfer').onclick=()=>{casePicker.close();startTransferCase();};
 id('ofu-case-reinj').onclick=()=>{casePicker.close();startReinjCase();};
 id('ofu-case-wing').onclick=()=>{casePicker.close();startWingCase();};
 id('ofu-case-ssv').onclick=()=>{casePicker.close();startSsvCase();};
+id('ofu-case-sand').onclick=()=>{casePicker.close();startSandCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -2837,6 +2868,77 @@ function gradeSsvCase(ok){
 id('ofu-ssv-retry').onclick=startSsvCase;
 id('ofu-ssv-close').onclick=()=>{ssvResult.close();id('ofu-ssv-reopen')?.focus();};
 ssvResult.querySelectorAll('[data-ssv-answer]').forEach(b=>b.onclick=()=>gradeSsvCase(b.dataset.ssvAnswer==='cabinet'));
+
+        // Trace the ports on the existing visual model, without operating the filter.
+const sandCase={berth:null,phase:0,score:0,seen:new Set()};
+const sandResult=id('ofu-sand-result');
+const sandStages=[
+ ['Find the Sand Filter','Find the skid on deck. This model is for visual training only.'],
+ ['Trace the three connections','View the process inlet, process outlet and separate solids drain. These buttons only move the camera.'],
+ ['Place the filter in the lineup','Use what you saw to answer one question about this simulator’s layout.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+const sandViews={
+ inlet:['sandf_process_in_ring',[.55,.53,.46],[-.75,.51,.84],'The upper process inlet receives the process line from the SSV side.'],
+ outlet:['sandf_process_out_ring',[.47,.52,.58],[.62,.50,-1],'The lower process outlet sends the process line toward the Choke Manifold.'],
+ drain:['sandf_sand_drain_wheel_rim',[.58,.38,.53],[.73,.53,1],'The separate low solids drain does not feed the Choke Manifold. Its wheel is visual only.']
+};
+function sandParts(){
+ const pack=vessel?.getObjectByName('SandFilter');if(!pack||voyage.sailing)return null;
+ const parts=Object.fromEntries(Object.entries(sandViews).map(([k,v])=>[k,pack.getObjectByName(v[0])]));
+ return Object.values(parts).every(Boolean)?parts:null;
+}
+function drawSandCase(note=''){
+ const c=sandCase,p=c.phase;
+ if(!id('ofu-sand-host')){
+  const host=document.createElement('div');host.id='ofu-sand-host';host.append(id('ofu-sand-template').content.cloneNode(true));document.body.append(host);
+  id('ofu-sand-skid').onclick=()=>{if(sandParts()){showOverview();focusLineupUnit('SandFilter');}};
+  for(const k of Object.keys(sandViews))id('ofu-sand-'+k).onclick=()=>inspectSandPort(k);
+  id('ofu-sand-reopen').onclick=showSandResult;id('ofu-sand-exit').onclick=()=>{stopSandCase();id('ofu-start').focus();};
+ }
+ ofuWrite('ofu-sand-step',p===3?'SCENARIO COMPLETE':`SAND FILTER · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-sand-title',sandStages[p][0]);ofuWrite('ofu-sand-task',sandStages[p][1]);ofuWrite('ofu-sand-score',`${c.score} / 100`);
+ ofuWrite('ofu-sand-progress',note);id('ofu-sand-skid').hidden=p!==0;id('ofu-sand-reopen').hidden=p<2;
+ for(const k of Object.keys(sandViews)){const b=id('ofu-sand-'+k);b.hidden=p!==1;b.setAttribute('aria-pressed',String(c.seen.has(k)));}
+}
+function startSandCase(){
+ if(!sandParts())return;
+ if(sandResult.open)sandResult.close();
+ Object.assign(sandCase,{berth:voyage.at,phase:0,score:0});sandCase.seen.clear();
+ showOverview();selectedMachine=null;drawSandCase();id('ofu-sand-skid').focus({preventScroll:true});
+}
+function stopSandCase(){
+ if(!sandCase.berth)return;sandCase.berth=null;
+ if(sandResult.open)sandResult.close();id('ofu-sand-host')?.remove();
+}
+function inspectSandPort(k){
+ const c=sandCase,parts=sandParts();if(!parts||c.phase!==1||c.berth!==voyage.at)return;
+ showOverview();handleSelection('SandFilter');
+ const [,dims,dir,note]=sandViews[k];fitDeckInspection(parts[k].getWorldPosition(V(0,0,0)),dims,V(...dir),.04);
+ c.seen.add(k);c.score=25+c.seen.size*15;
+ if(c.seen.size===3){c.phase=2;drawSandCase(note);id('ofu-sand-reopen').focus({preventScroll:true});}else drawSandCase(note);
+}
+function tickSandCase(){
+ const c=sandCase;if(!c.berth)return;
+ if(c.berth!==voyage.at||voyage.sailing){stopSandCase();return;}
+ if(c.phase===0&&selectedMachine==='SandFilter'){c.phase=1;c.score=25;drawSandCase('Skid found.');id('ofu-sand-inlet').focus({preventScroll:true});}
+}
+function showSandResult(){
+ id('ofu-sand-question').hidden=sandCase.phase!==2;id('ofu-sand-summary').hidden=sandCase.phase!==3;
+ ofuWrite('ofu-sand-result-title',sandCase.phase===3?'Sand Filter result':'Sand Filter debrief');
+ if(!sandResult.open)sandResult.showModal();
+}
+function gradeSandCase(ok){
+ if(sandCase.phase!==2)return;
+ Object.assign(sandCase,{phase:3,score:ok?100:70});
+ ofuWrite('ofu-sand-grade',`${sandCase.score} / 100`);
+ id('ofu-sand-breakdown').replaceChildren(...['Locate the skid: 25 / 25','Inspect three connections: 45 / 45',`Debrief: ${ok?30:0} / 30`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-sand-feedback',(ok?'Correct. ':'')+'In this simulator, the Sand Filter is between the Surface Safety Valve and the Choke Manifold. The process outlet and the separate solids drain serve different purposes. This is a visual model; the drill does not change flow.');
+ drawSandCase();showSandResult();
+}
+id('ofu-sand-retry').onclick=startSandCase;
+id('ofu-sand-close').onclick=()=>{sandResult.close();id('ofu-sand-reopen')?.focus();};
+sandResult.querySelectorAll('[data-sand-answer]').forEach(b=>b.onclick=()=>gradeSandCase(b.dataset.sandAnswer==='before'));
 
         window.onload = init;
     </script>

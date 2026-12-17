@@ -15987,7 +15987,7 @@ function ofuDrawMixedExam(bank) {
     practiceByTopic.get(question.category).push(question);
   }
   const fieldCases = typeof window.ofuMixedCaseRecords === "function" ? window.ofuMixedCaseRecords() : [];
-  if (practiceByTopic.size < 7 || exam.length < 13 || fieldCases.length !== 4) {
+  if (practiceByTopic.size < 7 || exam.length < 13 || fieldCases.length < 4) {
     throw new Error("Not enough questions to build the requested Exam mix.");
   }
   const caseCount = 1 + Number(Math.random() < .5);

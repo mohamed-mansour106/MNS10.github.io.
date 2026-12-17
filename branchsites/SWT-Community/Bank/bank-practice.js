@@ -132,6 +132,168 @@
       why: 'At 5 min the recorded rate is 40 m³/h; the first zero is recorded at 10 min, and 20 min is also zero. These samples do not show the exact moment flow stopped.',
       axis: 'Flow rate (m³/h)', xLabel: 'Time (min)', min: 0, max: 60, ticks: [0,20,40,60], series: [{name: 'Flow rate', data: [60,40,0,0]}] }
   ];
+  cases.push(...[
+  {
+    "key": "separator-carryover",
+    "name": "Liquid in the gas outlet",
+    "brief": "The downstream gas-line scrubber in a simulated separator run starts collecting liquid. The separator's indicated liquid level rises from 48% to 73%, while inlet rate is unchanged.",
+    "question": "What would you check first?",
+    "options": [
+      "Check the outlet gas meter's reporting units.",
+      "Review the liquid-level trend and look for an upset in the liquid-level control loop.",
+      "Use the inlet-rate trend alone to rule out a separator upset.",
+      "Treat it as gas carryunder and focus on gas in the liquid outlet."
+    ],
+    "correct": 1,
+    "proofs": [
+      "The inlet rate stayed unchanged.",
+      "The indicated level rose as liquid appeared on the gas side.",
+      "The accumulating liquid was reported downstream of the separator."
+    ],
+    "evidence": 1,
+    "why": "Liquid on the gas side is consistent with carryover. The rising indicated level makes the level loop a useful first check, but does not prove a valve failure."
+  },
+  {
+    "key": "poor-oil-water-split",
+    "name": "Oil and water stop separating cleanly",
+    "brief": "In a separator training run, the oil-water interface becomes cloudy and the oil sample's water content rises from 1% to 6%. The trend shows no comparable change in vessel pressure.",
+    "question": "How would you investigate the poor separation?",
+    "options": [
+      "Review gas-meter calibration as the first explanation.",
+      "Classify the case as gas carryunder based on product quality alone.",
+      "Check the oil sample and review recent throughput and residence time before concluding what caused the upset.",
+      "Rule out a separation issue because vessel pressure held steady."
+    ],
+    "correct": 2,
+    "proofs": [
+      "A cloudy interface appeared as the oil sample's water content increased.",
+      "Vessel pressure was steady throughout the observed window.",
+      "The first sample had a lower water content than the second."
+    ],
+    "evidence": 0,
+    "why": "A cloudy interface together with wetter oil is consistent with an emulsion or poor settling. Check sample quality and residence time before attributing the issue to a single cause."
+  },
+  {
+    "key": "separator-level-drift",
+    "name": "Separator level drifts while pressure holds",
+    "brief": "During a simulated check, the indicated liquid level rises from 45% to 64%. The approved local level indication also rises. Vessel pressure stays near its target.",
+    "question": "Which control loop would you investigate first?",
+    "options": [
+      "The pressure-control loop, since any separator change is first a pressure issue.",
+      "The level-control loop, starting with its trend and valve-status displays.",
+      "Neither loop, because steady pressure means the separator is steady.",
+      "The level display alone, assuming the vessel level has not changed."
+    ],
+    "correct": 1,
+    "proofs": [
+      "Vessel pressure was measured at the same time.",
+      "The controller was displaying a percentage rather than a volume.",
+      "Both level indications rose while vessel pressure stayed near target."
+    ],
+    "evidence": 2,
+    "why": "Two agreeing level indications make a display-only error less likely. Stable pressure points toward checking the level loop first, without assuming a particular component has failed."
+  },
+  {
+    "key": "pressure-conflict",
+    "name": "Pressure trend and local gauge disagree",
+    "brief": "At an equivalent, confirmed measurement point, a digital trend shows 420 psig and a local gauge shows 460 psig. Both readings were taken at the same time. The next report requires one validated value.",
+    "question": "What would you record for the report until the discrepancy is resolved?",
+    "options": [
+      "Record the discrepancy, flag both values as unverified, and ask for an approved reference check.",
+      "Record 440 psig as the mean of the two readings.",
+      "Record 460 psig because the local gauge is closer to the operator.",
+      "Record 420 psig because digital systems automatically correct drift."
+    ],
+    "correct": 0,
+    "proofs": [
+      "Both gauges report to the same unit.",
+      "The gauges differ by 40 psig even after point and time were matched.",
+      "One reading came from the digital trend."
+    ],
+    "evidence": 1,
+    "why": "A same-point, same-time disagreement calls for verification against a trusted reference. Taking a mean does not resolve the measurement problem."
+  },
+  {
+    "key": "pressure-datum-mismatch",
+    "name": "A pressure report mixes two reference points",
+    "brief": "A training report lists 114.7 psia. The field log lists 100 psig at the same point and time. Use 14.7 psi as the simulated atmospheric reference.",
+    "question": "What would you do before flagging an instrument mismatch?",
+    "options": [
+      "Compare the two numbers directly because both are in psi.",
+      "Compare them only after both are expressed on the same gauge or absolute basis.",
+      "Convert both to kPa without checking the reference basis.",
+      "Average them and label the result as gauge pressure."
+    ],
+    "correct": 1,
+    "proofs": [
+      "The report and log refer to the same time.",
+      "The word 'pressure' appears in both records.",
+      "The 14.7 psi difference equals the stated offset between gauge and absolute pressure."
+    ],
+    "evidence": 2,
+    "why": "With the stated reference, 114.7 psia equals 100 psig. Changing the engineering unit alone does not fix a gauge-versus-absolute mismatch."
+  },
+  {
+    "key": "liquid-meter-overrange",
+    "name": "Liquid meter reads above its documented range",
+    "brief": "After a flow change, a liquid meter reports 135 bbl/h. The meter's documented range for this simulation is 25 to 100 bbl/h. The calibration record is current.",
+    "question": "How would you handle the reported rate?",
+    "options": [
+      "Accept it because the meter has a current calibration.",
+      "Replace it with 100 bbl/h, the highest rate on the data sheet.",
+      "Flag it as out of range and seek an authorized measurement within its validated range.",
+      "Apply the normal meter factor and report it without qualification."
+    ],
+    "correct": 2,
+    "proofs": [
+      "The indicated 135 bbl/h is above the documented 100 bbl/h upper limit.",
+      "The meter's calibration record is current.",
+      "The flow changed before the unusual reading appeared."
+    ],
+    "evidence": 0,
+    "why": "A current calibration does not validate readings outside the documented range. The reading needs verification before use in a report."
+  },
+  {
+    "key": "choke-change-rate",
+    "name": "Gas rate falls after a larger choke is logged",
+    "brief": "A simulated log records a choke change from 24/64 in to 28/64 in. The reported gas rate falls, and upstream and downstream pressures both change during the same interval.",
+    "question": "What would you do before attributing the rate change to the choke?",
+    "options": [
+      "Treat the drop as proof that the larger choke lowered the rate.",
+      "Confirm that the two choke sizes are expressed on the same scale. If so, attribute the drop to choke size alone.",
+      "Treat both rate samples as directly comparable because they came from the same meter.",
+      "Match the timestamps and compare pressures and validated rates at comparable conditions before assigning a cause."
+    ],
+    "correct": 3,
+    "proofs": [
+      "The choke entry increased by 4/64 in.",
+      "Pressure conditions changed at the same time as the indicated rate.",
+      "Both rates were written in the same unit."
+    ],
+    "evidence": 1,
+    "why": "The comparison changes more than one variable. Aligned rate and pressure records under comparable conditions are needed before assigning the drop to choke size."
+  },
+  {
+    "key": "steady-too-early",
+    "name": "A well's rate looks flat while pressure still drifts",
+    "brief": "A simulated well's recorded rate stays near 800 bbl/d for 20 minutes. Over that same window the bottomhole pressure keeps falling, from 2,350 to 2,270 psi, with no clear plateau.",
+    "question": "What would you write in the test notes?",
+    "options": [
+      "Note that the rate was nearly flat, but the pressure has not stabilized in this window. Review a longer trend before assigning a regime.",
+      "Mark the test as steady state because the rate was nearly flat.",
+      "Label it transient solely because the observation window was 20 minutes long.",
+      "Mark it pseudo-steady state because any pressure decline proves a closed boundary."
+    ],
+    "correct": 0,
+    "proofs": [
+      "There are 20 minutes of recorded data.",
+      "The pressure and rate were both recorded.",
+      "Bottomhole pressure continued to fall while the rate was nearly flat."
+    ],
+    "evidence": 2,
+    "why": "A near-constant rate does not establish steady state when pressure is still changing. This short record also does not establish a particular reservoir boundary or flow regime."
+  }
+]);
   const minutes = [0, 5, 10, 20];
   const narrator = make('audio'); narrator.preload = 'none';
   const number = (value) => value.toLocaleString('en-US');
@@ -394,7 +556,8 @@
     } else {
       question = make('h2','ofu-p-question','What evidence supports your answer?'); pack.append(question);
     }
-    pack.append(...plot(cfg));
+    if (cfg.brief) pack.append(make('p','ofu-p-note',cfg.brief));
+    else pack.append(...plot(cfg));
     let next;
     if (caseStage === 1) {
       next=button('Choose evidence','ofu-p-primary',()=>{
@@ -422,8 +585,7 @@
     if (moveFocus && !caseChecked) focus(caseStage===1?heading:question);
   }
 
-  // Standalone chart questions from the four published Field Cases. Only the evidence
-  // stems are reworded, so each makes sense without seeing the first question.
+  // Each pair contains independently answerable prompts from the same case.
   const evidencePrompts = {
     buildup: 'A producing well is shut in at 0 min. Which observation best supports the interpretation of this pressure trend?',
     drawdown: 'A producing well is opened at 0 min after shut-in. Which observation best supports the interpretation of this pressure trend?',
@@ -431,9 +593,9 @@
     flow: 'Which pair of readings supports identifying the first zero-rate sample?'
   };
   window.ofuMixedCaseRecords = () => cases.map(cfg => [
-    { category:'Field Case', question:cfg.question, options:cfg.options, correctIndex:cfg.correct,
+    { category:'Field Case', question:cfg.brief ? `${cfg.brief} ${cfg.question}` : cfg.question, options:cfg.options, correctIndex:cfg.correct,
       explanation:cfg.why, ofuCase:{key:cfg.key,step:'answer'} },
-    { category:'Field Case', question:evidencePrompts[cfg.key], options:cfg.proofs, correctIndex:cfg.evidence,
+    { category:'Field Case', question:cfg.brief ? `${cfg.brief} ${cfg.question} Which evidence best supports your answer?` : evidencePrompts[cfg.key], options:cfg.proofs, correctIndex:cfg.evidence,
       explanation:cfg.why, ofuCase:{key:cfg.key,step:'evidence'} }
   ]);
   const caseMount = $('#ofu-exam-case');
@@ -454,7 +616,7 @@
     const cfg=cases.find(item=>item.key===question?.ofuCase?.key);
     if (!cfg) return;
     currentExamQuestion=question;
-    caseMount.append(...plot(cfg)); caseMount.hidden=false;
+    if (!cfg.brief) { caseMount.append(...plot(cfg)); caseMount.hidden=false; }
     if (question.ofuCase.step==='answer' && cfg.narration && examCopy && examPrompt) {
       audioPlayed=false; narrator.setAttribute('src',cfg.narration);
       photoPanel=examPrompt; photoPanel.dataset.speaking='false';

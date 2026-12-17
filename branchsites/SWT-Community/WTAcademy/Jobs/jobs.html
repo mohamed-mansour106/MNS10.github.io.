@@ -54,11 +54,11 @@ function render(){
   var card=el("div","card"),top=el("div","top");top.appendChild(el("h3",null,j.title));
   if(days(j.postedDate)<=2)top.appendChild(el("span","new","NEW"));
   card.appendChild(top);card.appendChild(el("div","co",j.company));
-  var m=el("div","meta");[j.country,j.type,"Posted "+fmt(j.postedDate),recentlyVerified(j)?"Application checked "+fmt(j.verifiedOpenOn):null].forEach(function(x){if(x)m.appendChild(el("span",null,x))});card.appendChild(m);
+  var m=el("div","meta");[j.country,j.type,"Posted "+fmt(j.postedDate),j.closingDate?"Closes "+fmt(j.closingDate):null,recentlyVerified(j)?"Application checked "+fmt(j.verifiedOpenOn):null].forEach(function(x){if(x)m.appendChild(el("span",null,x))});card.appendChild(m);
   var a=el("a","btn","View original ad \u2192");a.href=j.url;a.target="_blank";a.rel="noopener noreferrer nofollow";card.appendChild(a);g.appendChild(card)});
 }
 fetch("jobs.json?v="+Date.now()).then(function(r){return r.json()}).then(function(d){
- all=(d.jobs||[]).filter(function(j){return j&&j.title&&j.company&&j.postedDate&&ok(j.url)&&days(j.postedDate)>=-1&&(days(j.postedDate)<=MAX_DAYS||recentlyVerified(j))});
+ all=(d.jobs||[]).filter(function(j){return j&&j.title&&j.company&&j.postedDate&&ok(j.url)&&(!j.closingDate||days(j.closingDate)<=0)&&days(j.postedDate)>=-1&&(days(j.postedDate)<=MAX_DAYS||recentlyVerified(j))});
  all.sort(function(a,b){return a.postedDate<b.postedDate?1:-1});
  fill($("fc"),"country");fill($("ft"),"type");
  ["q","fc","ft"].forEach(function(i){$(i).addEventListener("input",render)});render();

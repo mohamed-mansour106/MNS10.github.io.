@@ -295,8 +295,33 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #ofu-oil-boom-grade{color:#8ae1ca;font-weight:700;font-size:24px}
 #ofu-oil-boom-host{position:fixed;top:52px;left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
 </style>
+<style>
+#ofu-wing-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-wing-result::backdrop{background:#101a20ba}#ofu-wing-result h2{margin:0 0 8px;font-size:21px}#ofu-wing-result p{margin:6px 0 11px}
+#ofu-wing-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-wing-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-wing-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-wing-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-wing-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-wing-card p{margin:3px 0 5px}.ofu-wing-card h2{margin:0;font-size:16px}.ofu-wing-card [role=status]:empty{display:none}.ofu-wing-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-wing-card [hidden],#ofu-wing-result [hidden]{display:none}
+#ofu-wing-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-wing-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
+@media(max-width:340px){#ofu-wing-host,#ofu-oil-boom-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
+@media(min-width:341px){#ofu-oil-boom-host{top:max(62px,calc(env(safe-area-inset-top) + 52px))}}
+</style>
 </head>
 <body>
+<dialog id="ofu-wing-result" aria-labelledby="ofu-wing-result-title">
+  <h2 id="ofu-wing-result-title">Coflexip route debrief</h2>
+  <fieldset id="ofu-wing-question"><legend>Which two points does the orange hose connect?</legend>
+    <button type="button" data-wing-answer="cyan">Reinjection Pump outlet and the tree’s Production Valve.</button>
+    <button type="button" data-wing-answer="orange">The tree’s Wing Valve and the Choke Manifold inlet.</button>
+    <button type="button" data-wing-answer="wrong">Separator gas outlet and the port Burner Boom.</button>
+  </fieldset>
+  <div id="ofu-wing-summary" hidden><p id="ofu-wing-grade"></p><ul id="ofu-wing-breakdown"></ul><p id="ofu-wing-feedback"></p><button id="ofu-wing-retry" type="button">Try again</button></div>
+  <button id="ofu-wing-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-wing-template">
+  <section class="ofu-wing-card" aria-label="Coflexip route scenario"><div class="ofu-tank-tray"><span id="ofu-wing-step"></span><strong id="ofu-wing-score" aria-label="Score"></strong></div><h2 id="ofu-wing-title"></h2><p id="ofu-wing-task"></p><p id="ofu-wing-progress" role="status"></p><button id="ofu-wing-tree" type="button" hidden>Inspect tree end</button><button id="ofu-wing-deck" type="button" hidden>Inspect deck end</button><button id="ofu-wing-reopen" type="button" hidden>Open debrief</button><button id="ofu-wing-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-oil-boom-result" aria-labelledby="ofu-oil-boom-result-title">
   <h2 id="ofu-oil-boom-result-title">Oil Burner Boom debrief</h2>
   <fieldset id="ofu-oil-boom-question"><legend>What feeds the starboard flame in this simulator?</legend>
@@ -392,6 +417,8 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <button id="ofu-case-transfer" type="button">Transfer Pump · Send oil to the starboard burner</button>
   <button id="ofu-case-reinj" type="button">Reinjection Pump · Trace the stern connection</button>
   <p id="ofu-reinj-availability" hidden>Berth at Well A or B to inspect the connected stern hose.</p>
+  <button id="ofu-case-wing" type="button" aria-describedby="ofu-wing-availability">Coflexip · Trace the orange Wing-to-Choke hose</button>
+  <p id="ofu-wing-availability" hidden>Available when berthed at Well A or Well B with the hose modeled and connected.</p>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -1951,6 +1978,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickChokeCase();
             tickBoomCase();
             tickOilBoomCase();
+            tickWingCase();
             tickReinjCase();
             tickTransferCase();
             tickManifold(now);
@@ -2132,6 +2160,9 @@ function openScenarioPicker(){
  if(reinjCase.saved){id('ofu-reinj-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-reinj').disabled=!reinjReady();
  id('ofu-reinj-availability').hidden=!REINJ_OFFSHORE||(voyage.at!=='C'&&!voyage.sailing);
+ if(wingCase.berth){id('ofu-wing-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-wing').disabled=!wingEndpoints();
+ id('ofu-wing-availability').hidden=!id('ofu-case-wing').disabled;
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -2143,6 +2174,7 @@ id('ofu-case-boom').onclick=()=>{casePicker.close();startBoomCase();};
 id('ofu-case-oil-boom').onclick=()=>{casePicker.close();startOilBoomCase();};
 id('ofu-case-transfer').onclick=()=>{casePicker.close();startTransferCase();};
 id('ofu-case-reinj').onclick=()=>{casePicker.close();startReinjCase();};
+id('ofu-case-wing').onclick=()=>{casePicker.close();startWingCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -2615,6 +2647,85 @@ function gradeOilBoomCase(ok){
 id('ofu-oil-boom-retry').onclick=startOilBoomCase;
 id('ofu-oil-boom-close').onclick=()=>{oilBoomResult.close();id('ofu-oil-boom-reopen')?.focus();};
 oilBoomResult.querySelectorAll('[data-oil-boom-answer]').forEach(b=>b.onclick=()=>gradeOilBoomCase(b.dataset.oilBoomAnswer==='tank'));
+
+        // Visual exercise: uses the two existing GLB endpoint nodes on the current connected berth.
+const wingCase={berth:null,phase:0,score:0,tree:false,deck:false};
+const wingResult=id('ofu-wing-result');
+const wingPrompts=[
+ ['Find the orange Coflexip','Select Wing Valve → Choke Manifold inlet, or tap the hose with orange fittings in the 3D view.'],
+ ['Trace both ends of the orange hose','Inspect the tree end and the deck end. This visual rig-up does not simulate a change in flow.'],
+ ['Identify the route','Open the debrief when you are ready to match the endpoints.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+function wingEndpoints(){
+ if(voyage.sailing||!['A','B'].includes(voyage.at))return null;
+ const group=hoseGroups.find(([key,g])=>key===voyage.at&&g.visible)?.[1];
+ const tree=group?.getObjectByName('rigup_PORT_wing_to_choke_TREE');
+ const deck=group?.getObjectByName('rigup_PORT_wing_to_choke_DECK');
+ return tree&&deck?{tree,deck}:null;
+}
+function drawWingCase(note=''){
+ const c=wingCase,p=c.phase;
+ if(!id('ofu-wing-host')){
+  const host=document.createElement('div');host.id='ofu-wing-host';host.append(id('ofu-wing-template').content.cloneNode(true));document.body.append(host);
+  id('ofu-wing-tree').onclick=()=>inspectWingEnd('tree');id('ofu-wing-deck').onclick=()=>inspectWingEnd('deck');
+  id('ofu-wing-exit').onclick=()=>{stopWingCase();id('ofu-start').focus();};id('ofu-wing-reopen').onclick=showWingResult;
+ }
+ ofuWrite('ofu-wing-step',p===3?'SCENARIO COMPLETE':`COFLEXIP ROUTE · TASK ${Math.min(p+1,3)} OF 3`);
+ ofuWrite('ofu-wing-title',wingPrompts[p][0]);ofuWrite('ofu-wing-task',wingPrompts[p][1]);ofuWrite('ofu-wing-score',`${c.score} / 100`);
+ ofuWrite('ofu-wing-progress',note);
+ id('ofu-wing-tree').hidden=p!==1;id('ofu-wing-deck').hidden=p!==1;id('ofu-wing-reopen').hidden=p<2;
+ id('ofu-wing-tree').setAttribute('aria-pressed',String(c.tree));id('ofu-wing-deck').setAttribute('aria-pressed',String(c.deck));
+}
+function startWingCase(){
+ if(!wingEndpoints())return;
+ if(wingResult.open)wingResult.close();
+ Object.assign(wingCase,{berth:voyage.at,phase:0,score:0,tree:false,deck:false});
+ showOverview('stern');selectedMachine=null;drawWingCase(`Connected to Well ${voyage.at}.`);
+ id('inspect-wing').focus({preventScroll:true});
+}
+function stopWingCase(){
+ if(!wingCase.berth)return;wingCase.berth=null;
+ if(wingResult.open)wingResult.close();id('ofu-wing-host')?.remove();
+}
+function inspectWingEnd(which){
+ const e=wingEndpoints()?.[which],c=wingCase;if(!e||c.phase!==1||c.berth!==voyage.at)return;
+ if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();if(isWorkerView)toggleCamera();
+ handleSelection('WingHose');
+ const point=e.getWorldPosition(V(0,0,0));
+ fitDeckInspection(point,which==='tree'?[1.8,1.38,2.25]:[2.15,1.35,2.15],which==='tree'?V(.53,.67,-1):V(-.42,.86,-1),0);
+ c[which]=true;
+ const caption=which==='tree'?`Well ${c.berth}: Wing Valve connection.`:'Vessel: Choke Manifold inlet connection.';
+ if(c.tree&&c.deck){c.phase=2;c.score=75;drawWingCase(caption+' Both ends checked.');id('ofu-wing-reopen').focus({preventScroll:true});}
+ else drawWingCase(caption);
+}
+function tickWingCase(){
+ const c=wingCase;if(!c.berth)return;
+ if(c.berth!==voyage.at||voyage.sailing){stopWingCase();return;}
+ if(c.phase!==0)return;
+ if(selectedMachine==='WingHose'){c.phase=1;c.score=25;drawWingCase(`Orange hose confirmed at Well ${c.berth}.`);id('ofu-wing-tree').focus({preventScroll:true});}
+ else if(selectedMachine==='ReinjectionHose'){
+  // Back out to the same berth so both native route choices are available again.
+  showOverview('stern');selectedMachine=null;drawWingCase('That is the cyan reinjection hose. Select the orange route.');
+  id('inspect-wing').focus({preventScroll:true});
+ }
+}
+function showWingResult(){
+ id('ofu-wing-question').hidden=wingCase.phase!==2;id('ofu-wing-summary').hidden=wingCase.phase!==3;
+ ofuWrite('ofu-wing-result-title',wingCase.phase===3?'Coflexip route result':'Coflexip route debrief');
+ if(!wingResult.open)wingResult.showModal();
+}
+function gradeWingCase(ok){
+ if(wingCase.phase!==2)return;
+ Object.assign(wingCase,{phase:3,score:ok?100:75});
+ ofuWrite('ofu-wing-grade',`${wingCase.score} / 100`);
+ id('ofu-wing-breakdown').replaceChildren(...['Identify the orange hose: 25 / 25','Inspect both connected ends: 50 / 50',`Debrief: ${ok?25:0} / 25`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-wing-feedback',(ok?'Correct. ':'')+`The orange hose links the Wing Valve at Well ${wingCase.berth} to the Choke Manifold inlet. The cyan hose is a separate reinjection connection.`);
+ drawWingCase();showWingResult();
+}
+id('ofu-wing-retry').onclick=startWingCase;
+id('ofu-wing-close').onclick=()=>{wingResult.close();id('ofu-wing-reopen')?.focus();};
+wingResult.querySelectorAll('[data-wing-answer]').forEach(b=>b.onclick=()=>gradeWingCase(b.dataset.wingAnswer==='orange'));
 
         window.onload = init;
     </script>

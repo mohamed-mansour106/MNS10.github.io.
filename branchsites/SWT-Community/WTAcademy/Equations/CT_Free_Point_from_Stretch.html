@@ -7,6 +7,14 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../AcademyStyle.css">
     <style>.conv-field label{display:block;margin-bottom:4px}.conv-field input{max-width:100%;box-sizing:border-box}</style>
+<style id="ofu-eq-howto-style">
+.ofu-eq-howto{background:#142b42;border:1px solid #305471;border-radius:12px;color:#edf7ff;margin:12px 0 20px;padding:14px 16px;box-sizing:border-box}
+.ofu-eq-howto summary{box-sizing:border-box;cursor:pointer;line-height:1.4;padding:9px 10px;border:1px solid #42b6c7;border-radius:8px;background:#183e50;color:#e8fcff;font-weight:700;width:fit-content;max-width:100%}
+.ofu-eq-howto summary:focus-visible{outline:2px solid #76f0df;outline-offset:3px}
+.ofu-eq-howto .ofu-eq-label{display:block;color:#83eee1;font-size:.72rem;font-weight:700;letter-spacing:.10em;margin-bottom:8px}
+.ofu-eq-howto .ofu-eq-time{font-size:.8rem;font-weight:400;color:#c0d6e8;white-space:nowrap;margin-left:.5rem}
+.ofu-eq-howto video{display:block;width:100%;max-width:430px;height:auto;aspect-ratio:4/5;border-radius:8px;background:#0d2034;margin:12px auto 0}
+</style>
 </head>
 <body>
 
@@ -72,6 +80,10 @@
 <header class="hero1-card"><div class="badge">Field Calculator</div><h1>Coiled Tubing Free Point from Stretch Calculator</h1></header>
 <section class="section" style="background:#152238;border:1px solid #3498db;margin-top:20px;border-radius:12px;padding:16px;">
 <p style="color:var(--muted);margin-bottom:16px;">Estimated free length of stuck coil from the measured stretch for a given pull difference.</p>
+<details class="ofu-eq-howto">
+  <summary><span class="ofu-eq-action">How to use this calculator</span><span class="ofu-eq-time">0:31</span></summary>
+  <video controls playsinline preload="none" data-src="ofu-how-to-ct-free-point-from-stretch.mp4" aria-label="Coiled Tubing Free Point from Stretch video walkthrough"></video>
+</details>
 <div class="converter-grid"><div class="conv-field"><label>Tube outside diameter, OD (in)</label><input type="number" id="i-od" value="1.75" step="0.001" inputmode="decimal"></div><div class="conv-field"><label>Wall thickness (in)</label><input type="number" id="i-t" value="0.134" step="0.001" inputmode="decimal"></div><div class="conv-field"><label>Measured stretch (in)</label><input type="number" id="i-dl" value="12" step="0.1" inputmode="decimal"></div><div class="conv-field"><label>Pull difference (lbf)</label><input type="number" id="i-df" value="3000" step="10" inputmode="decimal"></div><div class="conv-field"><label>Young's modulus, E (psi)</label><input type="number" id="i-e" value="30000000" step="100000" inputmode="decimal"></div></div>
 <h3 style="color:#3498db;margin:20px 0 10px;">Results</h3>
 <div class="converter-grid"><div class="conv-field"><label>Steel area (in2)</label><input type="text" id="o-a" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Free length (ft)</label><input type="text" id="o-free" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div><div class="conv-field"><label>Stretch constant (in per 1000 lbf per 1000 ft)</label><input type="text" id="o-k" readonly style="background:#0d1624;color:#2ecc71;font-weight:bold;"></div></div>
@@ -103,4 +115,17 @@ const lo=document.getElementById('logoutNavBtn');if(lo)lo.addEventListener('clic
 run();
 </script>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="ofu-eq-howto-player">
+(()=>{
+ const card=document.querySelector('details.ofu-eq-howto');
+ const video=card.querySelector('video');
+ card.addEventListener('toggle',()=>{
+  const label=card.querySelector('.ofu-eq-action');
+  label.textContent=card.open?'Hide video':'How to use this calculator';
+  if(!card.open){video.pause();return;}
+  if(!video.hasAttribute('src'))video.src=video.dataset.src;
+  video.play().catch(()=>{});
+ });
+})();
+</script>
 </body></html>

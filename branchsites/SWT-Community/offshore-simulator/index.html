@@ -326,8 +326,32 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #ofu-sand-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
 @media(max-width:340px){#ofu-sand-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
 </style>
+<style>
+#ofu-hex-result{width:min(440px,calc(100vw - 28px));box-sizing:border-box;background:#142c32;color:#f3fcfa;border:1px solid #4f7a79;border-radius:12px;padding:17px;font:14px/1.4 Arial,sans-serif}
+#ofu-hex-result::backdrop{background:#101a20ba}#ofu-hex-result h2{margin:0 0 8px;font-size:21px}#ofu-hex-result p{margin:6px 0 11px}
+#ofu-hex-result button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;touch-action:manipulation}
+#ofu-hex-result fieldset{border:0;margin:0 0 8px;padding:0}#ofu-hex-result fieldset button:not([hidden]){display:block;width:100%;text-align:left;margin:6px 0}#ofu-hex-result button:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
+.ofu-hex-card{border:1px solid #4f7a79;border-radius:8px;background:#142c32;color:#e7f9f4;text-align:left;padding:8px 9px;margin:6px 0;font:12px/1.3 Arial,sans-serif}.ofu-hex-card p{margin:3px 0 5px}.ofu-hex-card h2{margin:0;font-size:16px}.ofu-hex-card [role=status]:empty{display:none}.ofu-hex-card button{background:#25454a;color:#fff;border:1px solid #4f7a79;border-radius:6px;min-height:44px;font:700 12px/1.2 Arial,sans-serif;padding:8px 10px;margin-right:4px}.ofu-hex-card [hidden],#ofu-hex-result [hidden]{display:none}
+#ofu-hex-grade{color:#8ae1ca;font-weight:700;font-size:24px}
+#ofu-hex-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
+@media(max-width:340px){#ofu-hex-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
+</style>
 </head>
 <body>
+<dialog id="ofu-hex-result" aria-labelledby="ofu-hex-result-title">
+  <h2 id="ofu-hex-result-title">Heat Exchanger debrief</h2>
+  <fieldset id="ofu-hex-question"><legend>Which pair of connections belongs to the steam side of this model?</legend>
+    <button type="button" data-hex-answer="process">Process inlet and process outlet.</button>
+    <button type="button" data-hex-answer="steam">Steam inlet and condensate outlet.</button>
+    <button type="button" data-hex-answer="mixed">Process inlet and condensate outlet.</button>
+  </fieldset>
+  <div id="ofu-hex-summary" hidden><p id="ofu-hex-grade"></p><ul id="ofu-hex-breakdown"></ul><p id="ofu-hex-feedback"></p><button id="ofu-hex-retry" type="button">Try again</button></div>
+  <button id="ofu-hex-close" type="button">Back to simulator</button>
+</dialog>
+<template id="ofu-hex-template">
+  <section class="ofu-hex-card" aria-label="Heat Exchanger visual tracing"><div class="ofu-tank-tray"><span id="ofu-hex-step"></span><strong id="ofu-hex-score" aria-label="Score"></strong></div><h2 id="ofu-hex-title"></h2><p id="ofu-hex-task"></p><p id="ofu-hex-progress" role="status"></p><button id="ofu-hex-skid" type="button" hidden>Show Heat Exchanger</button><button id="ofu-hex-inlet" type="button" hidden>Process in</button><button id="ofu-hex-outlet" type="button" hidden>Process out</button><button id="ofu-hex-steam" type="button" hidden>Steam in</button><button id="ofu-hex-condensate" type="button" hidden>Condensate out</button><button id="ofu-hex-reopen" type="button" hidden>Open debrief</button><button id="ofu-hex-exit" type="button">Exit scenario</button></section>
+</template>
+
 <dialog id="ofu-sand-result" aria-labelledby="ofu-sand-result-title">
   <h2 id="ofu-sand-result-title">Sand Filter debrief</h2>
   <fieldset id="ofu-sand-question"><legend>In this training layout, where does the Sand Filter sit in the main process line?</legend>
@@ -471,6 +495,8 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
   <p id="ofu-ssv-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-sand" type="button" aria-describedby="ofu-sand-availability">Sand Filter · Trace the flow connections</button>
   <p id="ofu-sand-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
+  <button id="ofu-case-hex" type="button" aria-describedby="ofu-hex-availability">Heat Exchanger · Compare process and steam connections</button>
+  <p id="ofu-hex-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
@@ -2034,6 +2060,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickWingCase();
             tickSsvCase();
             tickSandCase();
+            tickHexCase();
             tickReinjCase();
             tickTransferCase();
             tickManifold(now);
@@ -2224,6 +2251,9 @@ function openScenarioPicker(){
  if(sandCase.berth){id('ofu-sand-step')?.scrollIntoView({block:'nearest'});return;}
  id('ofu-case-sand').disabled=!sandParts();
  id('ofu-sand-availability').hidden=!id('ofu-case-sand').disabled;
+ if(hexCase.berth){id('ofu-hex-step')?.scrollIntoView({block:'nearest'});return;}
+ id('ofu-case-hex').disabled=!hexParts();
+ id('ofu-hex-availability').hidden=!id('ofu-case-hex').disabled;
  id('ofu-case-separator').disabled=!separatorInterior;id('ofu-case-tank').disabled=!oilTank;
  if(!casePicker.open)casePicker.showModal();
 }
@@ -2238,6 +2268,7 @@ id('ofu-case-reinj').onclick=()=>{casePicker.close();startReinjCase();};
 id('ofu-case-wing').onclick=()=>{casePicker.close();startWingCase();};
 id('ofu-case-ssv').onclick=()=>{casePicker.close();startSsvCase();};
 id('ofu-case-sand').onclick=()=>{casePicker.close();startSandCase();};
+id('ofu-case-hex').onclick=()=>{casePicker.close();startHexCase();};
 id('ofu-case-cancel').onclick=()=>casePicker.close();
 id('ofu-tank-retry').onclick=startTankCase;
 id('ofu-tank-close').onclick=()=>{tankResult.close();id('ofu-tank-reopen')?.focus();};
@@ -2939,6 +2970,78 @@ function gradeSandCase(ok){
 id('ofu-sand-retry').onclick=startSandCase;
 id('ofu-sand-close').onclick=()=>{sandResult.close();id('ofu-sand-reopen')?.focus();};
 sandResult.querySelectorAll('[data-sand-answer]').forEach(b=>b.onclick=()=>gradeSandCase(b.dataset.sandAnswer==='before'));
+
+        // Trace the ports on the existing visual model, without operating the exchanger.
+const hexCase={berth:null,phase:0,score:0,seen:new Set()};
+const hexResult=id('ofu-hex-result');
+const hexStages=[
+ ['Find the Heat Exchanger','Find the skid on deck. This drill is visual only.'],
+ ['Compare both sides','View two process connections and two steam-side connections. The buttons move the camera only.'],
+ ['Identify the steam side','Open the debrief and identify the steam-side connections.'],
+ ['Run complete','Your score and feedback are in the debrief.']
+];
+const hexViews={
+ inlet:['hex_process_in_ring',[.52,.52,.50],[.57,.58,1],'Process inlet: the process line from the Choke Manifold meets the skid here.'],
+ outlet:['hex_process_out_ring',[.56,.53,.48],[-.92,.57,.48],'Process outlet: the line leaves this end of the shell and continues toward the meter.'],
+ steam:['hex_steam_in_ring',[.57,.53,.46],[.99,.51,.46],'Steam inlet: the small supply line from the boiler enters at this end.'],
+ condensate:['hex_condensate_out_ring',[.56,.38,.52],[.56,.49,-1],'Condensate outlet: a separate low connection on the steam side. Its wheel is visual only.']
+};
+function hexParts(){
+ const pack=vessel?.getObjectByName('HeatExchanger');if(!pack||voyage.sailing)return null;
+ const parts=Object.fromEntries(Object.entries(hexViews).map(([k,v])=>[k,pack.getObjectByName(v[0])]));
+ return Object.values(parts).every(Boolean)?parts:null;
+}
+function drawHexCase(note=''){
+ const c=hexCase,p=c.phase;
+ if(!id('ofu-hex-host')){
+  const host=document.createElement('div');host.id='ofu-hex-host';host.append(id('ofu-hex-template').content.cloneNode(true));document.body.append(host);
+  id('ofu-hex-skid').onclick=()=>{if(hexParts()){showOverview();focusLineupUnit('HeatExchanger');}};
+  for(const k of Object.keys(hexViews))id('ofu-hex-'+k).onclick=()=>inspectHexPort(k);
+  id('ofu-hex-reopen').onclick=showHexResult;id('ofu-hex-exit').onclick=()=>{stopHexCase();id('ofu-start').focus();};
+ }
+ ofuWrite('ofu-hex-step',p===3?'SCENARIO COMPLETE':`HEAT EXCHANGER · TASK ${p+1} OF 3`);
+ ofuWrite('ofu-hex-title',hexStages[p][0]);ofuWrite('ofu-hex-task',hexStages[p][1]);ofuWrite('ofu-hex-score',`${c.score} / 100`);
+ ofuWrite('ofu-hex-progress',note);id('ofu-hex-skid').hidden=p!==0;id('ofu-hex-reopen').hidden=p<2;
+ for(const k of Object.keys(hexViews)){const b=id('ofu-hex-'+k);b.hidden=p!==1;b.setAttribute('aria-pressed',String(c.seen.has(k)));}
+}
+function startHexCase(){
+ if(!hexParts())return;
+ if(hexResult.open)hexResult.close();
+ Object.assign(hexCase,{berth:voyage.at,phase:0,score:0});hexCase.seen.clear();
+ showOverview();selectedMachine=null;drawHexCase();id('ofu-hex-skid').focus({preventScroll:true});
+}
+function stopHexCase(){
+ if(!hexCase.berth)return;hexCase.berth=null;
+ if(hexResult.open)hexResult.close();id('ofu-hex-host')?.remove();
+}
+function inspectHexPort(k){
+ const c=hexCase,parts=hexParts();if(!parts||c.phase!==1||c.berth!==voyage.at)return;
+ showOverview();handleSelection('HeatExchanger');
+ const [,dims,dir,note]=hexViews[k];fitDeckInspection(parts[k].getWorldPosition(V(0,0,0)),dims,V(...dir),.04);
+ c.seen.add(k);c.score=20+c.seen.size*15;
+ if(c.seen.size===4){c.phase=2;drawHexCase(note);id('ofu-hex-reopen').focus({preventScroll:true});}else drawHexCase(note);
+}
+function tickHexCase(){
+ const c=hexCase;if(!c.berth)return;
+ if(c.berth!==voyage.at||voyage.sailing){stopHexCase();return;}
+ if(c.phase===0&&selectedMachine==='HeatExchanger'){c.phase=1;c.score=20;drawHexCase('Skid found.');id('ofu-hex-inlet').focus({preventScroll:true});}
+}
+function showHexResult(){
+ id('ofu-hex-question').hidden=hexCase.phase!==2;id('ofu-hex-summary').hidden=hexCase.phase!==3;
+ ofuWrite('ofu-hex-result-title',hexCase.phase===3?'Heat Exchanger result':'Heat Exchanger debrief');
+ if(!hexResult.open)hexResult.showModal();
+}
+function gradeHexCase(ok){
+ if(hexCase.phase!==2)return;
+ Object.assign(hexCase,{phase:3,score:ok?100:80});
+ ofuWrite('ofu-hex-grade',`${hexCase.score} / 100`);
+ id('ofu-hex-breakdown').replaceChildren(...['Locate the skid: 20 / 20','Inspect four connections: 60 / 60',`Debrief: ${ok?20:0} / 20`].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+ ofuWrite('ofu-hex-feedback',(ok?'Correct. ':'')+'The steam inlet and condensate outlet belong to the steam side. The process inlet and outlet are a separate path in the model. The drill does not change flow or temperature.');
+ drawHexCase();showHexResult();
+}
+id('ofu-hex-retry').onclick=startHexCase;
+id('ofu-hex-close').onclick=()=>{hexResult.close();id('ofu-hex-reopen')?.focus();};
+hexResult.querySelectorAll('[data-hex-answer]').forEach(b=>b.onclick=()=>gradeHexCase(b.dataset.hexAnswer==='steam'));
 
         window.onload = init;
     </script>

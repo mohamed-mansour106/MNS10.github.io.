@@ -131,7 +131,9 @@ body.sep-inspecting #dashboard{display:none}
 .sep-values div{color:#b7d9e7;font-size:11px}.sep-values output,.sep-slider output{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}.sep-values output{display:block;font-size:16px}
 .sep-slider label{display:flex;justify-content:space-between;align-items:center;gap:4px;color:#d7edf5;font-weight:600;font-size:11px}.sep-slider input{display:block;width:100%;margin:0;min-height:37px;accent-color:#65dbc1;touch-action:pan-y}
 .sep-slider[hidden]{display:none}
-.sep-inline button{font-size:12px;min-height:44px;touch-action:manipulation}.sep-inline button[aria-pressed=true],#sep-run:not(:disabled){background:#155e4e;border-color:#4dcbae}.sep-inline button:disabled{opacity:.65}
+        .mpfm-readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.mpfm-cell{padding:6px;background:#12283a;border:1px solid #2a4d67;border-radius:7px;text-align:center}.mpfm-cell span,.mpfm-cell output{display:block}.mpfm-cell output{font-size:1.07rem;font-weight:700;color:#79e6cf;font-variant-numeric:tabular-nums}.mpfm-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}.mpfm-actions button{min-height:44px;padding:4px 3px;background:#153851;border:1px solid #38678b;color:#f1fcff;border-radius:6px}.mpfm-actions button[aria-pressed=true]{background:#155e4e}.mpfm-small{margin:4px 0;color:#c2d5e2;font-size:.8rem}.mpfm-note{margin:5px 0;font-size:.83rem}.mpfm-cell span{font-size:.77rem}
+                .gman-info output{font-weight:700;color:#86e9d6;font-variant-numeric:tabular-nums}.gman-rates{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.gman-rates div{background:#123147;border:1px solid #30536c;border-radius:7px;padding:7px;text-align:center}.gman-rates output{display:block;font-size:1.1rem}.gman-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}.gman-controls button{min-height:44px;padding:5px;color:#f0f7fb;background:#18364c;border:1px solid #557187;border-radius:6px}.gman-controls button[aria-pressed=true]{background:#14574e;border-color:#3c9788}.gman-info p{margin:4px 0}.gman-info small{color:#c0d3dc}
+        .sep-inline button{font-size:12px;min-height:44px;touch-action:manipulation}.sep-inline button[aria-pressed=true],#sep-run:not(:disabled){background:#155e4e;border-color:#4dcbae}.sep-inline button:disabled{opacity:.65}
 #separator-panel h2,#separator-panel p{margin:0}#separator-panel h2{font-size:16px}#sep-source,#sep-status,#sep-caveat{color:#c3dde5;font-size:11px}#sep-status[data-limit=true]{color:#ffd399}
 #separator-hud{position:absolute;z-index:20;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-around;gap:4px;pointer-events:none;box-sizing:border-box;background:#0d1b24;border:1px solid #50727e;border-radius:7px;color:#aee9dc;padding:5px;font-size:12px;font-variant-numeric:tabular-nums}
 #separator-hud .sep-oil{color:#ffcf6b}#separator-hud .sep-water{color:#78d9ff}#separator-hud strong{color:#f1f7fb}
@@ -1100,6 +1102,25 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         const streams={}; // name -> {mat, meshes[], color, isActive()}
         const boomTips={gas:new THREE.Vector3(65.8,9.25,-9.5),oil:new THREE.Vector3(65.8,9.25,9.5)};
         let gasIntensity=0, oilIntensity=0;
+        const gasManifold={inlet:true,port:true,model:null};
+        function gasAvailable(){return latestSep?.running&&!latestSep.limit?Math.max(0,latestSep.gasOut):0;}
+        function gasDelivered(){return gasManifold.inlet&&gasManifold.port?gasAvailable():0;}
+        function syncGasManifold(){
+            const m=gasManifold.model;
+            if(m){m.getObjectByName('Port_lever_pivot').rotation.y=gasManifold.port?0:Math.PI/2;m.getObjectByName('Inlet_lever_pivot').rotation.z=gasManifold.inlet?0:-Math.PI/2;}
+            for(const key of ['inlet','port']){const b=id('gman-'+key);if(b){b.setAttribute('aria-pressed',String(gasManifold[key]));b.textContent=(key==='inlet'?'Gas inlet':'Port outlet')+': '+(gasManifold[key]?'Open':'Closed');}}
+            paintGasManifold();
+        }
+        function paintGasManifold(){
+            if(!id('gman-state'))return;
+            const a=gasAvailable(),d=gasDelivered();
+            sepText('gman-available',a.toFixed(2));sepText('gman-delivered',d.toFixed(2));
+            sepText('gman-state',!gasManifold.inlet?'Inlet isolated':!gasManifold.port?'Port outlet closed':a>.001?'Routing to port gas burner':'No gas from separator');
+        }
+        function buildGasManifoldPanel(ui){
+            ui.innerHTML=`<div class="ctx-info gman-info"><p id="gman-state"></p><p>Gas rates (sim units/s)</p><div class="gman-rates"><div>Separator outlet<output id="gman-available"></output></div><div>To port burner<output id="gman-delivered"></output></div></div><div class="gman-controls"><button type="button" id="gman-inlet"></button><button type="button" id="gman-port"></button></div><p>Spare outlet: capped, not connected.</p><p><small>Training routing only. No pressure or venting model.</small></p></div>`;
+            for(const key of ['inlet','port'])id('gman-'+key).onclick=()=>{gasManifold[key]=!gasManifold[key];syncGasManifold();};syncGasManifold();
+        }
 
         function stripSimplified(root){
             const drop=/^(fh_|flowhead_|choke_|sep_|surge_|pump_|boom_)/;
@@ -1123,7 +1144,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function updateStreams(t){
             const on={
                 fl:sim.isOpen&&sim.choke>0,
-                gas:!!(latestSep&&latestSep.running&&latestSep.gasOut>0.05),
+                gas:gasAvailable()>0.05,
+                gasPort:gasDelivered()>0.05,
                 oil:!!(latestSep&&latestSep.running&&latestSep.oilOut>0.05),
                 oilPump:tankDumping&&sim.tankLevel>0,
                 chem:sim.isOpen,
@@ -1293,14 +1315,23 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 removeNames(vessel,n=>/^(fl_4_(seg[23]|j[34])|fl_5_(seg0|j0)|steam_1_(seg[23]|j[34]))$/.test(n));
                 install('fl_4_new_exchanger_in',[[16.5,6.95,-2.4],[16.5,6.95,-3.24]],.17,std);
                 install('fl_5_new_exchanger_out',[[12,7.25,-4.2],[13.05,7.28,-4.2],[13.99,7.28,-4.2]],.13,std);
-                install('steam_new_exchanger_in',[[34,6.75,-4.2],[19.02,6.75,-4.2]],.07,steam);
+                install('steam_new_exchanger_in',[[34,6.75,-4.2],[19.02,6.75,-4.2]],.07,steam);clearSteamAtGasSkid();
             }
+        }
+        function clearSteamAtGasSkid(){
+            if(!gasManifold.model)return;
+            const old=vessel.getObjectByName('steam_new_exchanger_in');if(!old)return;
+            const mat=old.children.find(o=>o.isMesh)?.material;if(!mat)return;
+            old.parent.remove(old);
+            const clear=scenePipe(vessel,'steam_gas_skid_clearance',[[34,6.75,-4.2],[25.3,6.75,-4.2],[25.3,6.75,-2.97],[21.72,6.75,-2.97],[21.72,6.75,-4.2],[19.02,6.75,-4.2]],.07,mat);
+            clear.traverse(o=>o.layers.enable(2));
         }
         function fitForedeckLines(){
             const gas=vessel.getObjectByName('gas_2_seg0').material,oil=vessel.getObjectByName('oil_4_seg0').material;
             removeNames(vessel,n=>/^gas_2_|^oil_4_/.test(n));
             // Deck-edge runs and final boom feeds, no aft lines to the old tips.
-            scenePipe(vessel,'gas_bow',[[22.3,6.85,-4.2],[22.3,6.81,-6.2],[35.5,6.7,-6.2],[37.9,6.7,-6.6],[47.4,7.02,-6.18],BOOM_FEET.gas.toArray(),boomTips.gas.toArray()],.13,gas);
+            const portGas=gas.clone();streams.gasPort={mat:portGas};
+            scenePipe(vessel,'gas_bow',[[22.3,6.85,-4.2],[22.3,6.81,-6.2],[35.5,6.7,-6.2],[37.9,6.7,-6.6],[47.4,7.02,-6.18],BOOM_FEET.gas.toArray(),boomTips.gas.toArray()],.13,portGas);
             scenePipe(vessel,'oil_bow',[[30.5,6.80,4.2],[30.5,6.80,6.03],[37.9,6.73,6.64],[47.4,7.02,6.18],BOOM_FEET.oil.toArray(),boomTips.oil.toArray()],.13,oil);
         }
         const BOOM_FEET={gas:V(52.95,7.12,-3.20),oil:V(52.95,7.23,3.20)};
@@ -1475,6 +1506,45 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             ui.innerHTML=`<div class="ctx-info"><b>${u.name}</b><br>${u.desc}<br><br>Context unit from the reference layout — visual only in this simulator.</div>`;
         }
         const EQUIP_NAMES={Wellhead:'Wellhead / Flowhead',ChokeManifold:'Choke Manifold',Separator:'Separator',SurgeTank:'Oil Surge Tank',BurnerBoomGas:'Gas Burner Boom (port)',BurnerBoomOil:'Oil Burner Boom (starboard)',Pump:'Transfer Pump'};
+        const mpfm={on:true,held:null,total:[0,0,0],last:0,nextPaint:0,screen:null,tex:null,screenKey:''};
+        function mpfmSample(){
+            const feed=sim.isOpen&&!voyage.sailing&&voyage.at!=='C'?Math.round(sim.choke/64*100):0,wc=separatorSettings.waterCut/100;
+            return {feed,wc,rates:[feed*.044*(1-wc),feed*.044*wc,feed*.058]};
+        }
+        function mountMPFMDisplay(pack){
+            pack.traverse(o=>{if(o.name.startsWith('Display_segment'))o.visible=false;});
+            const canvas=document.createElement('canvas');canvas.width=128;canvas.height=81;mpfm.screen=canvas.getContext('2d');
+            const tex=new THREE.CanvasTexture(canvas);mpfm.tex=tex;mpfm.screenKey='';
+            const mesh=new THREE.Mesh(new THREE.PlaneGeometry(.132,.083),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
+            mesh.position.set(.891,1.234,.225);mesh.rotation.y=Math.PI/2;mesh.name='MPFM transmitter readings';mesh.layers.enable(2);pack.add(mesh);
+        }
+        function drawMPFM(m=mpfmSample()){
+            const shown=mpfm.held||m,labels=['OIL','WATER','GAS'],values=shown.rates.map(x=>mpfm.on?x.toFixed(2):'--');
+            const state=!mpfm.on?'Measurement off':mpfm.held?'Reading held':m.feed?'Measuring mixed inlet':voyage.sailing?'Under way · no inlet flow':voyage.at==='C'?'No well connected':'No inlet flow';
+            const status=id('mpfm-state');if(status){
+                sepText('mpfm-state',state);
+                values.forEach((v,i)=>sepText('mpfm-rate-'+i,v));mpfm.total.forEach((v,i)=>sepText('mpfm-total-'+i,v.toFixed(1)));
+                sepText('mpfm-watercut',mpfm.on&&shown.feed?(shown.wc*100).toFixed(0)+'%':'--');
+            }
+            const text=mpfm.on?values.join('|')+(mpfm.held?'|H':''):'OFF';
+            if(!mpfm.screen||text===mpfm.screenKey)return;mpfm.screenKey=text;
+            const ctx=mpfm.screen;ctx.fillStyle='#06191f';ctx.fillRect(0,0,128,81);ctx.fillStyle='#98f4cb';ctx.font='bold 19px monospace';
+            if(!mpfm.on)ctx.fillText('METER OFF',10,47);
+            else{values.forEach((v,i)=>ctx.fillText(labels[i][0]+' '+v,8,21+i*24));if(mpfm.held)ctx.fillText('H',110,21);}
+            mpfm.tex.needsUpdate=true;
+        }
+        function tickMPFM(now){
+            const m=mpfmSample(),dt=mpfm.last?Math.min(.20,Math.max(0,(now-mpfm.last)/1000)):0;mpfm.last=now;
+            if(mpfm.on&&!voyage.sailing)mpfm.total.forEach((_,i)=>{mpfm.total[i]+=m.rates[i]*dt;});
+            if(now<mpfm.nextPaint)return;mpfm.nextPaint=now+170;drawMPFM(m);
+        }
+        function buildMPFMPanel(ui){
+            const cells=(key)=>['Oil','Water','Gas'].map((n,i)=>`<div class="mpfm-cell"><span>${n}</span><output id="mpfm-${key}-${i}" aria-label="${n} ${key==='rate'?'rate':'total'}"></output></div>`).join('');
+            ui.innerHTML=`<div class="ctx-info"><p class="mpfm-note" id="mpfm-state"></p><b>Inlet rates (sim units/s)</b><div class="mpfm-readings">${cells('rate')}</div><p class="mpfm-note">Water cut <output id="mpfm-watercut"></output></p><b>Meter totals (sim units)</b><div class="mpfm-readings">${cells('total')}</div><div class="mpfm-actions"><button type="button" id="mpfm-power"></button><button type="button" id="mpfm-hold"></button><button type="button" id="mpfm-reset">Reset totals</button></div><p class="mpfm-small">Hold freezes rates. Stop pauses the meter, not flow.</p></div>`;
+            const power=id('mpfm-power'),hold=id('mpfm-hold'),reset=id('mpfm-reset');
+            const sync=()=>{power.textContent=mpfm.on?'Stop measuring':'Start measuring';hold.textContent=mpfm.held?'Resume live':'Hold rates';hold.setAttribute('aria-pressed',String(!!mpfm.held));hold.disabled=!mpfm.on;drawMPFM();};
+            power.onclick=()=>{mpfm.on=!mpfm.on;mpfm.held=null;sync();};hold.onclick=()=>{mpfm.held=mpfm.held?null:mpfmSample();sync();};reset.onclick=()=>{mpfm.total.fill(0);sync();};sync();
+        }
         function handleSelection(name) {
             selectedMachine = name;
             showEquipment(name);
@@ -1488,7 +1558,9 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             else if (name === "Separator") { ui.textContent = "Interactive Separator controls"; openSeparator(); }
             else if (name === "Wellhead") buildWellPanel(ui);
             else if (name === "Pump") buildPumpPanel(ui);
-            else if (name === "BurnerBoomGas") ui.innerHTML = `<div class="ctx-info"><b>Gas burner (port boom)</b><br>${gasIntensity>0.02?'Burning. The flame follows the separator gas outlet rate.':'Off. Run the separator with gas flowing to light it.'}</div>`;
+            else if (name === "GasManifold") buildGasManifoldPanel(ui);
+            else if (name === "MPFM") buildMPFMPanel(ui);
+            else if (name === "BurnerBoomGas") ui.innerHTML = `<div class="ctx-info"><b>Gas burner (port boom)</b><br>${gasIntensity>0.02?'Burning. The flame follows gas delivered through the port manifold outlet.':'Off. Run the separator with the gas inlet and port outlet open.'}</div>`;
             else if (name === "BurnerBoomOil") ui.innerHTML = `<div class="ctx-info"><b>Oil burner (starboard boom)</b><br>${oilIntensity>0.02?'Burning. The pump is sending surge tank oil to the burner.':'Off. Pump oil from the surge tank to light it.'}</div>`;
             else if (CONTEXT_UNITS[name]) buildContextPanel(ui,name);
             else ui.innerHTML = `<p>Ready</p>`;
@@ -1555,6 +1627,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(key==='SSV'&&vessel?.getObjectByName('BlenderSSVESD')){fitDeckInspection(rig.localToWorld(V(5,7.60,-.42)),[.88,1.63,1.74],V(.94,.52,-.39),.18);return;}
             if(key==='DataCabin'){fitDeckInspection(world,[2.75,1.55,1.20],V(-1,.68,-.54),.20);return;}
             if(key==='Pump'){fitDeckInspection(world,[1.75,.83,.79],V(.3,.96,-1),.16);return;}
+            if(key==='MPFM'&&vessel?.getObjectByName('BlenderMPFM')){fitDeckInspection(rig.localToWorld(V(17.5,7.28,4.2)),[1.20,1.55,1.20],V(.98,.76,-.44),.41);return;}
+            if(key==='GasManifold'&&gasManifold.model){fitDeckInspection(rig.localToWorld(V(23.5,6.72,-4.2)),[1.57,.73,.84],V(.39,.95,-1),.29);return;}
             if(key==='AirCompressors'){fitDeckInspection(world,[1.86,1.12,1.07],V(.42,.63,1),.22);return;}
             controls.target.copy(world);
             camera.position.copy(world).add(V(6,4.5,9).applyQuaternion(qYaw(rig.rotation.y))); 
@@ -1644,6 +1718,20 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     pack.name='BlenderSSVESD';pack.position.set(5,DECK,0);pack.userData.inspect='SSV';
                     vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
                     removeNames(vessel,n=>/^(ssv_(?:post|foot|railx|raily|base|v1_)|esd_panel$)/.test(n));
+                });
+                loadAsset('offshore-mpfm.glb',gltf=>{
+                    const pack=gltf.scene;
+                    if(!pack.getObjectByName('Measurement_spool')||!pack.getObjectByName('Transmitter_display'))return;
+                    pack.name='BlenderMPFM';pack.position.set(17.5,DECK,4.2);pack.userData.inspect='MPFM';mountMPFMDisplay(pack);
+                    vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
+                    removeNames(vessel,n=>/^mpfm_|^fl_5_(?:seg3|j4)$/.test(n));
+                });
+                loadAsset('offshore-gas-manifold.glb',gltf=>{
+                    const m=gltf.scene;
+                    if(!m.getObjectByName('Port_lever_pivot')||!m.getObjectByName('Inlet_lever_pivot')||!m.getObjectByName('Separator_inlet_connection'))return;
+                    m.name='BlenderGasManifold';m.position.set(23.5,DECK,-4.2);m.userData.inspect='GasManifold';
+                    vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});removeNames(vessel,n=>/^gman_/.test(n));gasManifold.model=m;syncGasManifold();
+                    clearSteamAtGasSkid();
                 });
                 loadAsset('offshore-air-compressor.glb',gltf=>{
                     const pack=gltf.scene;pack.name='AirCompressors';pack.position.set(36.3,DECK,4.2);
@@ -1814,7 +1902,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             } else if (sim.press > 120) sim.press -= 0.05;
 
             updateSeparator(now);
-            gasIntensity = (latestSep && latestSep.running && !latestSep.limit) ? Math.min(1, latestSep.gasOut/0.6) : 0;
+            gasIntensity = Math.min(1,gasDelivered()/0.6);
+            paintGasManifold();
             oilIntensity = (tankDumping && sim.tankLevel>0) ? Math.min(1, pumpRate()/22) : 0;
             tickFlames(now,fireParticlesGas, boomTips.gas, gasIntensity);
             tickFlames(now,fireParticlesOil, boomTips.oil, oilIntensity);
@@ -1835,6 +1924,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickTransferCase();
             tickManifold(now);
             tickPump(now);
+            tickMPFM(now);
             tickVoyage(now);
             renderer.render(scene, camera);
         }
@@ -2193,7 +2283,8 @@ function drawBoomCase(note){
 }
 function startBoomCase(){
  if(ofu.saved)ofuExit();if(tankCase.saved)stopTankCase();if(wellCase.saved)stopWellCase();if(chokeCase.saved)stopChokeCase();
- if(!boomCase.saved)boomCase.saved={choke:sim.choke,isOpen:sim.isOpen,separator:separatorRunning};
+ if(!boomCase.saved)boomCase.saved={choke:sim.choke,isOpen:sim.isOpen,separator:separatorRunning,gasInlet:gasManifold.inlet,gasPort:gasManifold.port};
+ gasManifold.inlet=true;gasManifold.port=true;syncGasManifold();
  if(boomResult.open)boomResult.close();
  Object.assign(boomCase,{phase:0,score:0});
  setChokeValue(0);sim.isOpen=false;separatorRunning=false;
@@ -2204,6 +2295,7 @@ function stopBoomCase(){
  if(!boomCase.saved)return;
  const prev=boomCase.saved;boomCase.saved=null;
  setChokeValue(prev.choke);sim.isOpen=prev.isOpen;separatorRunning=prev.separator;
+ gasManifold.inlet=prev.gasInlet;gasManifold.port=prev.gasPort;syncGasManifold();
  if(boomResult.open)boomResult.close();id('ofu-boom-host')?.remove();
  if(selectedMachine===BOOM_HOME)handleSelection(BOOM_HOME);
 }

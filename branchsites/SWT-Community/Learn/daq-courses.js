@@ -39,6 +39,18 @@ document.addEventListener('DOMContentLoaded', () => {
  <p>Open course →</p>
  </div></article>`);
  const card = document.getElementById('saphir-data-preparation');
+ card.insertAdjacentHTML('afterend', `<article id="fekete-fieldnotes" class="library-card" data-type="Software" data-title="Fekete F.A.S.T. FieldNotes" data-author="Mohamed Mansour">
+ <div class="text-div"><span>Software</span><h4><a href="Courses/Fekete_FAST_FieldNotes/Fekete_FAST_FieldNotes.html">Fekete F.A.S.T. FieldNotes</a></h4>
+ <p>Learn how FieldNotes collects readings, how to read a report, and how the archived IHS WellTest FLD handoff was documented. Fictional examples only.</p>
+ <div class="course-badges"><span class="cb cb-v">3 English video lessons</span></div>
+ <p>Open course →</p></div></article>`);
+ const fekete = document.getElementById('fekete-fieldnotes');
+ const feketeLink = fekete.querySelector('a[href]');
+ fekete.style.cursor = 'pointer';
+ fekete.addEventListener('click', e => {
+  if (e.target.closest('a,button,input,select,textarea,label')) return;
+  if (e.metaKey || e.ctrlKey) window.open(feketeLink.href, '_blank', 'noopener'); else window.location.href = feketeLink.href;
+ });
  const link = card.querySelector('a[href]');
  card.style.cursor = 'pointer';
  card.addEventListener('click', e => {
@@ -50,8 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
   currentFilter = 'Software'; filterLibrary();
  });
  filters.querySelectorAll('.pill:not([data-filter="Software"])').forEach(p => p.addEventListener('click', () => pill.classList.remove('active')));
- if (location.hash === '#saphir-data-preparation') {
+ if (['#saphir-data-preparation', '#fekete-fieldnotes'].includes(location.hash)) {
   pill.click();
-  document.getElementById('saphir-data-preparation').scrollIntoView({block:'center'});
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
  } else filterLibrary();
 });

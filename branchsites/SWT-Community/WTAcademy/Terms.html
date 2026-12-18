@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Well Testing Engineering Dictionary</title>
+<title>Well Testing Terms &amp; Abbreviations</title>
     <meta name="description" content="Oilfield abbreviations, technical definitions, Arabic meanings and practical field applications for well testing engineers.">
 
 <link rel="stylesheet" href="../css/style.css">
@@ -429,6 +429,33 @@
     border-radius:10px;
 }
 
+
+/* Keep the search and results close together on narrow screens. */
+.term-filters {margin-top:12px;}
+.term-filters summary {cursor:pointer;min-height:44px;padding:10px 0;font-weight:700;}
+.term-filters summary span {margin-inline-start:.5rem;font-weight:400;color:#e2eaf4;}
+.term-filters .categories {max-height:195px;overflow:auto;padding:4px;}
+.term-item {width:100%;display:block;text-align:left;color:inherit;font:inherit;overflow-wrap:anywhere;}
+.term-item :is(strong,.term-line,.term-category) {display:block;}
+.term-item .term-line {margin:5px 0;font-size:13px;color:var(--dict-muted);}
+.term-item:focus-visible,.term-filters summary:focus-visible,.category-btn:focus-visible {outline:3px solid #92d6ff;outline-offset:2px;}
+.details-panel,.results-panel {scroll-margin-top:92px;}
+.details-panel {overflow-wrap:anywhere;}
+#moreTerms {margin-top:6px;min-height:44px;}
+#moreTerms[hidden] {display:none;}
+.term-back {display:none;}
+.search-box input {min-width:0;}
+@media(max-width:800px){
+  .dict-hero {padding:18px 16px;}
+  .dict-hero .dict-stats {margin-top:10px;}
+  .dict-hero .stat-box {min-width:0;padding:8px;}
+  .dict-hero .stat-box:last-child {display:none;}
+  .search-panel {padding:14px;}
+  .results-panel {max-height:none;overflow:visible;padding:14px;}
+  #resultsList {max-height:390px;overflow:auto;padding:4px;}
+  .term-back {display:inline-flex;min-height:44px;align-items:center;margin-bottom:8px;}
+}
+
 </style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -476,12 +503,10 @@
     <section class="dict-hero">
         <span class="dict-badge">ENGINEERING KNOWLEDGE BASE</span>
 
-        <h1>Well Testing Dictionary</h1>
+        <h1>Well Testing Terms &amp; Abbreviations</h1>
 
         <p>
-            Explore oilfield terminology, technical abbrs,
-            equipment definitions and practical field applications.
-            Your engineering reference guide.
+            Look up oilfield terms and abbreviations with definitions, Arabic meanings, and field examples.
         </p>
 
         <div class="dict-stats">
@@ -512,14 +537,15 @@
             <input
                 type="search"
                 id="termSearch"
-                placeholder="Search abbr, full name, meaning... e.g. WHP"
+                aria-label="Search terms and abbreviations"
+                placeholder="Search e.g. WHP or wellhead"
                 autocomplete="off"
             >
 
-            <button id="clearSearch" title="Clear Search">×</button>
+            <button id="clearSearch" type="button" aria-label="Clear search" title="Clear search">×</button>
         </div>
 
-        <div class="categories" id="categories"></div>
+        <details class="term-filters"><summary>Filters <span id="categoryChoice">All categories</span></summary><div class="categories" id="categories" aria-label="Categories"></div></details>
     </section>
 
     <!-- Dictionary -->
@@ -530,19 +556,20 @@
 
             <div class="results-header">
                 <h3>Search Results</h3>
-                <span class="result-count" id="resultCount">0 terms</span>
+                <span class="result-count" id="resultCount" role="status">0 terms</span>
             </div>
 
             <div id="resultsList"></div>
+            <button class="category-btn" id="moreTerms" type="button" hidden>Show more terms</button>
 
         </aside>
 
         <!-- Term Details -->
-        <section class="details-panel" id="termDetails">
+        <section class="details-panel" id="termDetails" tabindex="-1" aria-label="Selected term details">
 
             <div class="no-results">
                 <div>📖</div>
-                <h2>Welcome to the Dictionary</h2>
+                <h2>Choose a term</h2>
                 <p>
                     Search for any abbr or engineering
                     term to discover its complete explanation.
@@ -8655,7 +8682,11 @@ related:["PT","WHP","ORIFICE"]
         related: ["Hydrostatic Test", "TP", "Exclusion Zone"],
         equipment: [],
         equations: []
-    }
+    },
+    {"abbr": "SITP", "full": "Shut-in tubing pressure", "arabic": "ضغط أنبوب الإنتاج بعد إغلاق البئر", "category": "Pressure", "definition": "Pressure measured at the surface on the tubing side while the well is shut in.", "working": "A surface gauge or transmitter reads tubing pressure while production is stopped. The reading can change with time after shut-in.", "uses": "Recording and comparing shut-in well conditions. Distinguish the tubing reading from the annulus reading.", "example": "A test record lists SITP alongside the shut-in time so the next reader can interpret the pressure history.", "related": ["THP", "WHP", "CHP"], "equipment": [], "equations": []},
+    {"abbr": "HORNER", "full": "Horner plot (pressure buildup)", "arabic": "مخطط هورنر لتحليل بناء الضغط", "category": "Well Testing", "definition": "A semilog plot of shut-in pressure against the Horner time ratio, used in pressure buildup analysis.", "working": "The time ratio accounts for the producing period before shut-in and elapsed shut-in time. Where the assumptions hold, an analyst interprets the straight-line portion of the plot.", "uses": "Interpreting pressure buildup data and estimating reservoir properties when the test and model assumptions support it.", "example": "An analyst compares the buildup trend with the expected straight-line behavior before interpreting a test.", "related": ["PBU", "PDT", "BHP"], "equipment": [], "equations": []},
+    {"abbr": "PSHH", "full": "High-high pressure switch", "arabic": "مفتاح ضغط عند الحد العالي جدًا", "category": "Instrumentation", "definition": "An instrument tag for a pressure switch assigned to a high-high pressure condition.", "working": "The switch changes state at its configured setpoint. Its effect on equipment is set by the approved cause-and-effect design, not by the tag alone.", "uses": "Identifying high-high pressure inputs in drawings, alarm lists and protective systems.", "example": "A cause-and-effect chart identifies which protective response is associated with a particular PSHH tag.", "related": ["ESD", "PLC"], "equipment": [], "equations": []},
+    {"abbr": "PLC", "full": "Programmable logic controller", "arabic": "متحكم منطقي قابل للبرمجة", "category": "Instrumentation", "definition": "A programmable industrial controller that reads inputs, runs control logic and updates outputs.", "working": "The controller reads instruments or switches and applies its configured logic. Outputs can signal other systems or control equipment according to the design.", "uses": "Industrial monitoring, sequencing and process control. A standard PLC is not automatically a safety-rated controller.", "example": "A PLC can pass an instrument status to a SCADA screen for the operator to view.", "related": ["SCADA", "DAQ", "PSHH"], "equipment": [], "equations": []}
 ];
 
 
@@ -8671,6 +8702,29 @@ const categoriesBox = document.getElementById("categories");
 
 let selectedCategory = "All";
 let selectedTerm = null;
+let currentResults = [];
+let renderedCount = 0;
+const termsPageSize = 18;
+const termIds = new Map(terms.map((term,i)=>[term,`term-${i+1}`]));
+const checkedEquipmentImages=new Set([]);
+const moreTerms=document.getElementById("moreTerms");
+const categoryChoice=document.getElementById("categoryChoice");
+const termFilters=document.querySelector(".term-filters");
+function setCategory(category){
+    selectedCategory=category;
+    categoryChoice.textContent=category==="All"?"All categories":category;
+    for(const b of categoriesBox.querySelectorAll(".category-btn")){
+        const active=b.textContent===category;
+        b.classList.toggle("active",active);
+        b.setAttribute("aria-pressed",String(active));
+    }
+}
+function goToDetails(){
+    if(matchMedia("(max-width:800px)").matches){
+        details.focus({preventScroll:true});
+        details.scrollIntoView({block:"start"});
+    }
+}
 
 
 /* ==================================
@@ -8686,22 +8740,13 @@ categories.forEach(category => {
 
     const btn = document.createElement("button");
 
-    btn.className = "category-btn";
-    btn.textContent = category;
-
-    if(category === "All") btn.classList.add("active");
-
-    btn.addEventListener("click", () => {
-
-        selectedCategory = category;
-
-        document.querySelectorAll(".category-btn")
-            .forEach(b => b.classList.remove("active"));
-
-        btn.classList.add("active");
-
+    btn.className="category-btn";
+    btn.type="button";
+    btn.textContent=category;
+    btn.addEventListener("click",()=>{
+        setCategory(category);
+        if(matchMedia("(max-width:800px)").matches){termFilters.open=false;termFilters.querySelector("summary").focus();}
         filterTerms();
-
     });
 
     categoriesBox.appendChild(btn);
@@ -8714,120 +8759,72 @@ categories.forEach(category => {
 ================================== */
 
 function filterTerms() {
-
     const query = searchInput.value.trim().toLowerCase();
-
-    const filtered = terms.filter(term => {
-
-        const matchesCategory =
-            selectedCategory === "All" ||
-            term.category === selectedCategory;
-
-        const searchableText = [
-            term.abbr,
-            term.full,
-            term.arabic,
-            term.definition,
-            term.category,
-            term.uses,
-            term.example
-        ].join(" ").toLowerCase();
-
-        return matchesCategory &&
-               searchableText.includes(query);
-
+    const filtered=terms.filter(term=>{
+        const categoryMatches=selectedCategory==="All"||term.category===selectedCategory;
+        const common=[term.abbr,term.full,term.arabic,term.definition,term.category,term.uses,term.example].join(" ").toLowerCase();
+        return categoryMatches&&common.includes(query);
     });
-
+    if(query){
+        const rank=term=>term.abbr.toLowerCase()===query?0:term.full.toLowerCase()===query?1:term.abbr.toLowerCase().startsWith(query)?2:3;
+        filtered.sort((a,b)=>rank(a)-rank(b));
+    }
     renderResults(filtered);
-
 }
 
-
-function renderResults(filtered) {
-
-    resultsList.innerHTML = "";
-
-    resultCount.textContent = filtered.length + " terms";
-
-    if(filtered.length === 0) {
-
-        resultsList.innerHTML = `
-            <div class="no-results">
-                <div>🔍</div>
-                <p>No matching terms found.</p>
-                <small>Try another abbr or keyword.</small>
-            </div>
-        `;
-
-        details.innerHTML = `
-            <div class="no-results">
-                <div>📖</div>
-                <h2>Term Not Found</h2>
-                <p>Try searching using another keyword.</p>
-            </div>
-        `;
-
-        selectedTerm = null;
-        return;
+function appendResultPage(){
+    const next=currentResults.slice(renderedCount,renderedCount+termsPageSize);
+    for(const term of next){
+        const item=document.createElement("button");
+        item.type="button";
+        item.className="term-item";
+        item.dataset.termId=termIds.get(term);
+        const title=document.createElement("strong");title.textContent=term.abbr;
+        const subtitle=document.createElement("span");subtitle.className="term-line";subtitle.textContent=term.full;
+        const label=document.createElement("span");label.className="term-category";label.textContent=term.category;
+        item.append(title,subtitle,label);
+        const active=selectedTerm===item.dataset.termId;
+        item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));
+        item.addEventListener("click",()=>{showDetails(term);goToDetails();});
+        resultsList.append(item);
     }
+    renderedCount+=next.length;
+    moreTerms.hidden=renderedCount>=currentResults.length;
+}
+moreTerms.addEventListener("click",()=>{
+    const index=renderedCount;
+    appendResultPage();resultsList.children[index]?.focus();
+});
 
-    filtered.forEach(term => {
-
-        const item = document.createElement("div");
-
-        item.className = "term-item";
-
-        if(selectedTerm === term.abbr) {
-            item.classList.add("active");
-        }
-
-        item.innerHTML = `
-            <strong>${term.abbr}</strong>
-            <p>${term.full}</p>
-            <span class="term-category">${term.category}</span>
-        `;
-
-        item.addEventListener("click", () => {
-            showDetails(term);
-        });
-
-        resultsList.appendChild(item);
-
-    });
-
-    if(!filtered.some(t => t.abbr === selectedTerm)) {
-        showDetails(filtered[0]);
-    } else {
-        showDetails(terms.find(t => t.abbr === selectedTerm));
+function renderResults(filtered){
+    currentResults=filtered;
+    renderedCount=0;
+    resultsList.replaceChildren();
+    resultsList.scrollTop=0;
+    resultCount.textContent=filtered.length+(filtered.length===1?" term":" terms");
+    if(!filtered.length){
+        resultsList.innerHTML='<div class="no-results"><p>No matching terms found.</p><small>Try another abbreviation or keyword.</small></div>';
+        details.innerHTML='<div class="no-results"><h2>Term not found</h2><p>Try another keyword or clear the category filter.</p></div>';
+        selectedTerm=null;moreTerms.hidden=true;return;
     }
-
+    const next=filtered.find(t=>termIds.get(t)===selectedTerm)||filtered[0];
+    selectedTerm=termIds.get(next);
+    appendResultPage();
+    showDetails(next);
 }
 
+function showDetails(term){
+    if(!term)return;
+    selectedTerm=termIds.get(term);
+    for(const item of resultsList.querySelectorAll(".term-item")){
+        const active=item.dataset.termId===selectedTerm;
+        item.classList.toggle("active",active);
+        item.setAttribute("aria-pressed",String(active));
+    }
 
-/* ==================================
-   SHOW TERM DETAILS
-================================== */
-
-function showDetails(term) {
-
-    if(!term) return;
-
-    selectedTerm = term.abbr;
-
-    document.querySelectorAll(".term-item")
-        .forEach(item => {
-
-            item.classList.remove("active");
-
-            if(item.querySelector("strong")?.textContent === term.abbr) {
-                item.classList.add("active");
-            }
-
-        });
-
-        
     details.innerHTML = `
 
+    <button class="term-back category-btn" type="button" id="backToTermResults">Back to results</button>
     <div class="details-top">
         <span class="dict-badge">${term.category}</span>
         <span style="color:#9aa9bf;font-size:12px">
@@ -8861,47 +8858,15 @@ function showDetails(term) {
         <p class="example-box">${term.example}</p>
     </div>
 
-    <!-- EQUIPMENT IMAGES -->
-
-    <div class="detail-section">
-        <h4>🖼️ Related Equipment & Instruments</h4>
-
-        ${
-            term.equipment && term.equipment.length
-            ?
-            term.equipment.map(eq => `
-                <div class="equipment-image-card">
-
-                    <img
-                        src="${eq.image}"
-                        alt="${eq.name}"
-                        loading="lazy"
-                        onerror="this.style.display='none';
-                        this.nextElementSibling.querySelector('.image-error').style.display='block';"
-                    >
-
-                    <div class="equipment-image-info">
-
-                        <h4>${eq.name}</h4>
-
-                        <p>${eq.description}</p>
-
-                        <p class="image-error"
-                        style="display:none;color:#f5a000;margin-top:8px">
-                        Image not available. Add the equipment image to the images folder.
-                        </p>
-
-                    </div>
-                </div>
-            `).join("")
-            :
-            `<div class="equation-empty">
-                No equipment images have been added for this term yet.
-            </div>`
-        }
-
-    </div>
-
+    ${term.equipment?.length ? `
+      <div class="detail-section">
+        <h4>Related Equipment &amp; Instruments</h4>
+        ${term.equipment.map(eq=>`
+          <div class="equipment-image-card">
+            ${checkedEquipmentImages.has(eq.image)?`<img src="${eq.image}" alt="" loading="lazy">`:''}
+            <div class="equipment-image-info"><h4>${eq.name}</h4><p>${eq.description}</p></div>
+          </div>`).join('')}
+      </div>`:''}
 
     <!-- ENGINEERING EQUATIONS -->
 
@@ -8962,90 +8927,36 @@ function showDetails(term) {
 
         <div class="related-terms">
 
-            ${term.related.map(r => `
-                <button class="related-term"
-                    onclick="searchRelated('${r}')">
-                    ${r}
-                </button>
-            `).join("")}
+            ${term.related.map(()=>'<button class="related-term" type="button"></button>').join("")}
 
         </div>
     </div>
 
     `;
-
-
-}
-
-
-/* ==================================
-   RELATED TERMS SEARCH
-================================== */
-
-function searchRelated(abbr) {
-
-    const term = terms.find(t => t.abbr === abbr);
-
-    if(term) {
-
-        searchInput.value = abbr;
-
-        selectedCategory = "All";
-
-        document.querySelectorAll(".category-btn")
-            .forEach(btn => {
-                btn.classList.toggle(
-                    "active",
-                    btn.textContent === "All"
-                );
-            });
-
-        filterTerms();
-
-        showDetails(term);
-
-    } else {
-
-        searchInput.value = abbr;
-        selectedCategory = "All";
-
-        document.querySelectorAll(".category-btn")
-            .forEach(btn => {
-                btn.classList.toggle(
-                    "active",
-                    btn.textContent === "All"
-                );
-            });
-
-        filterTerms();
-
-    }
-
-}
-
-
-/* ==================================
-   EVENT LISTENERS
-================================== */
-
-searchInput.addEventListener("input", filterTerms);
-
-document.getElementById("clearSearch")
-    .addEventListener("click", () => {
-
-        searchInput.value = "";
-        selectedCategory = "All";
-
-        document.querySelectorAll(".category-btn")
-            .forEach(btn => {
-                btn.classList.toggle(
-                    "active",
-                    btn.textContent === "All"
-                );
-            });
-
-        filterTerms();
+    details.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>img.remove(),{once:true}));
+    details.querySelector("#backToTermResults")?.addEventListener("click",()=>{
+        const active=resultsList.querySelector('.term-item[aria-pressed="true"]')||resultsList.querySelector(".term-item")||searchInput;
+        active.focus({preventScroll:true});
+        resultsList.closest(".results-panel").scrollIntoView({block:"start"});
     });
+    details.querySelectorAll(".related-term").forEach((button,index)=>{
+        const rel=term.related[index];button.textContent=rel;
+        button.addEventListener("click",()=>searchRelated(rel));
+    });
+}
+
+function searchRelated(abbr){
+    searchInput.value=abbr;
+    setCategory("All");
+    const matches=terms.filter(t=>t.abbr.trim().toLowerCase()===abbr.trim().toLowerCase());
+    if(matches.length===1)selectedTerm=termIds.get(matches[0]);
+    filterTerms();
+    goToDetails();
+}
+searchInput.addEventListener("input",filterTerms);
+document.getElementById("clearSearch").addEventListener("click",()=>{
+    searchInput.value="";setCategory("All");selectedTerm=null;filterTerms();searchInput.focus();
+});
 
 
 /* ==================================
@@ -9082,6 +8993,7 @@ if(closeBtn && overlay) {
 
 /* INITIAL LOAD */
 
+setCategory("All");
 filterTerms();
 
 </script>

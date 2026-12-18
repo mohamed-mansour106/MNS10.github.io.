@@ -414,6 +414,20 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 .ofu-equip-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 8px}.ofu-equip-lesson button{font:700 12px/1.24 system-ui;min-height:44px;border:1px solid #517389;border-radius:7px;background:#193847;color:#eef9fd;padding:6px;touch-action:manipulation}.ofu-equip-lesson button[aria-pressed=true]{background:#176052;border-color:#67cdb5}.ofu-equip-lesson button:focus-visible{outline:2px solid #9cf3e6;outline-offset:1px}
 .ofu-equip-reading{display:flex;justify-content:space-between;gap:5px}.ofu-equip-reading output{color:#93ead5;font-weight:800}.ofu-equip-lesson progress{width:100%;accent-color:#58cbb7;height:10px}.ofu-equip-lesson summary{cursor:pointer;padding:11px 0;font-weight:700}.ofu-equip-lesson details a{color:#95dcff}.ofu-equip-lesson ul{margin:0 0 7px;padding-left:19px}.ofu-equip-start{width:100%;margin-top:1px}
 </style>
+<style> .boiler-panel {padding:8px 9px!important;font-size:12px}
+ .boiler-panel p {margin:2px 0 6px}
+ #boiler-status {font-weight:750;color:#d9effc}
+ .boiler-readings,.boiler-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .boiler-readings {margin-bottom:6px}
+ .boiler-readings>div {background:#081b29;padding:5px 8px;border:1px solid #385772;border-radius:7px;line-height:1.16}
+ .boiler-readings span,.boiler-readings output {display:block}
+ .boiler-readings span {color:#a8c3d5;font-size:11px}
+ .boiler-readings output {color:#eef9ff;font-size:16px;font-weight:700;padding-top:3px}
+ .boiler-actions button {border:1px solid #547693;background:#172e43;color:#eff9ff;min-height:39px;padding:3px 4px;border-radius:7px;font-size:12px;line-height:1.12}
+ .boiler-actions button[aria-pressed=true] {border-color:#6be3ed;background:#154956}
+ .boiler-actions button:disabled {opacity:.46}
+ .boiler-note {color:#afc7d6;margin:6px 0 0!important;line-height:1.22}
+</style>
 </head>
 <body>
 <dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">
@@ -1430,7 +1444,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 oil:!!(latestSep&&latestSep.running&&latestSep.oilOut>0.05),
                 oilPump:tankDumping&&sim.tankLevel>0,
                 chem:sim.isOpen,
-                steam:false
+                steam:boiler.steam>4 && !!boilerTarget()
             };
             for(const key of Object.keys(streams)){
                 const s=streams[key];
@@ -1848,6 +1862,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 }});return;
             }
             if(key==='SSV'&&ssvCase.berth){ui.innerHTML='<div class="ctx-info"><b>Surface Safety Valve and ESD cabinet</b><br>The skid shows the valve body, actuator and separate cabinet. This model has no active trip input or flow interlock.</div>';return;}
+            if(key==='Boiler'){buildBoilerPanel(ui);return;}
             if(key==='AirCompressors'){ui.textContent='Lifting frame, acoustic enclosure, cooling louvers and service controls. Visual only.';return;}
             if(['SandFilter','HeatExchanger','ReinjectionPump','WingHose','ReinjectionHose'].includes(key)){ui.innerHTML=`<div class="ctx-info">${u.desc}<br><br>Visual training rig-up only. No change to flow calculations.</div>`;return;}
             ui.innerHTML=`<div class="ctx-info"><b>${u.name}</b><br>${u.desc}<br><br>Context unit from the reference layout — visual only in this simulator.</div>`;
@@ -1891,6 +1906,70 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const power=id('mpfm-power'),hold=id('mpfm-hold'),reset=id('mpfm-reset');
             const sync=()=>{power.textContent=mpfm.on?'Stop measuring':'Start measuring';hold.textContent=mpfm.held?'Resume live':'Hold rates';hold.setAttribute('aria-pressed',String(!!mpfm.held));hold.disabled=!mpfm.on;drawMPFM();};
             power.onclick=()=>{mpfm.on=!mpfm.on;mpfm.held=null;sync();};hold.onclick=()=>{mpfm.held=mpfm.held?null:mpfmSample();sync();};reset.onclick=()=>{mpfm.total.fill(0);sync();};sync();
+        }
+        // Isolated training state. Indices are not pressures, temperatures or operating limits.
+        const boiler={model:null,enabled:false,request:false,feed:true,tripped:false,steam:0,last:0,nextPaint:0,lamps:[]};
+        function boilerTarget(){return boiler.enabled&&boiler.request&&boiler.feed&&!boiler.tripped&&!voyage.sailing?100:0;}
+        function mountSteamBoiler(gltf){
+            const m=gltf.scene, outlet=m.getObjectByName('Steam_outlet_connection');
+            const old=vessel.getObjectByName('steam_1_seg0');
+            const pivot=m.getObjectByName('Steam_valve_pivot');
+            const lamps=['Burner_lamp','Steam_lamp','Trip_lamp'].map(n=>m.getObjectByName(n));
+            if(!outlet||!old?.geometry?.attributes.position||!pivot||lamps.some(l=>!l?.material?.clone)||!m.getObjectByName('Coil_generator_housing'))return;
+            m.name='BlenderSteamBoiler';m.position.set(36.3,6.70,-4);m.userData.inspect='Boiler';
+            vessel.updateWorldMatrix(true,true);m.updateMatrixWorld(true);
+            const end=outlet.getWorldPosition(V(0,0,0));
+            if(end.distanceTo(V(34.55,7.55,-4))>.015)return;
+            const g=old.geometry.clone(),p=g.attributes.position;
+            g.computeBoundingBox();const bounds=g.boundingBox;
+            if(Math.abs(bounds.min.x-34)>.02||Math.abs(bounds.max.x-36.3)>.02){g.dispose();return;}
+            // Shorten only the hidden overlap inside the skid; the downstream route is unchanged.
+            for(let i=0;i<p.count;i++)p.setX(i,34+(p.getX(i)-34)*(.55/2.3));
+            p.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();
+            vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
+            old.geometry=g;removeNames(vessel,n=>/^boiler_|^steam_1_j0$/.test(n));
+            boiler.model=m;boiler.pivot=pivot;boiler.lamps=lamps.map(l=>{l.material=l.material.clone();return l.material;});
+            paintBoiler();
+        }
+        function boilerStatus(){
+            if(voyage.sailing)return 'Unavailable while the vessel moves';
+            if(boiler.tripped)return 'Low feedwater trip · burner locked out';
+            if(!boiler.feed)return 'Feedwater unavailable';
+            if(!boiler.enabled)return 'Standby';
+            if(!boiler.request)return 'Ready · no exchanger demand';
+            return boiler.steam>=95?'Steam reaching the exchanger':'Building simulated steam delivery';
+        }
+        function paintBoiler(){
+            const set=(key,value)=>{const o=id('boiler-'+key);if(o&&o.textContent!==value)o.textContent=value;};
+            set('status',boilerStatus());set('steam',String(Math.round(boiler.steam)));set('feed-state',boiler.feed?'Available':'Low');
+            const canDeliver=!!boilerTarget();
+            if(boiler.pivot)boiler.pivot.rotation.y=canDeliver?0:Math.PI/2;
+            for(const [i,l] of boiler.lamps.entries()){
+                const active=[canDeliver,boiler.steam>6,boiler.tripped][i];l.emissive.setHex([0xffa534,0x34d8f0,0xff412e][i]);l.emissiveIntensity=active?1.3:0.04;
+            }
+            for(const [key,on,label,off,disabled] of [
+                ['burner',boiler.enabled,'Disable burner','Enable burner',boiler.tripped||!boiler.feed||!!voyage.sailing],
+                ['request',boiler.request,'Stop heat demand','Request heat',boiler.tripped||!!voyage.sailing],
+                ['feed',!boiler.feed,'Restore feedwater','Simulate low feedwater',!!voyage.sailing],
+                ['reset',false,'Reset trip','Reset trip',!boiler.tripped||!boiler.feed||!!voyage.sailing]]){
+                const el=id('boiler-'+key);if(!el)continue;const title=on?label:off;
+                if(el.textContent!==title)el.textContent=title;if(key!=='reset')el.setAttribute('aria-pressed',String(on));el.disabled=disabled;
+            }
+        }
+        function tickBoiler(now){
+            const dt=boiler.last?Math.min(.12,Math.max(0,(now-boiler.last)/1000)):0;boiler.last=now;
+            if(voyage.sailing)boiler.enabled=boiler.request=false;
+            const t=boilerTarget();
+            if(!t)boiler.steam=0;else boiler.steam=Math.min(t,boiler.steam+dt*39);
+            if(now<boiler.nextPaint)return;boiler.nextPaint=now+110;paintBoiler();
+        }
+        function buildBoilerPanel(ui){
+            ui.innerHTML=`<div class="ctx-info boiler-panel"><p id="boiler-status" role="status"></p><div class="boiler-readings"><div><span>Feedwater</span><output id="boiler-feed-state"></output></div><div><span>Steam delivery / 100</span><output id="boiler-steam"></output></div></div><div class="boiler-actions"><button type="button" id="boiler-burner"></button><button type="button" id="boiler-request"></button><button type="button" id="boiler-feed"></button><button type="button" id="boiler-reset"></button></div><p class="boiler-note">Follow the lit steam line to the exchanger. Steam never mixes with the well stream. Simulated values only.</p></div>`;
+            id('boiler-burner').onclick=()=>{boiler.enabled=!boiler.enabled;if(!boilerTarget())boiler.steam=0;paintBoiler();};
+            id('boiler-request').onclick=()=>{boiler.request=!boiler.request;if(!boilerTarget())boiler.steam=0;paintBoiler();};
+            id('boiler-feed').onclick=()=>{boiler.feed=!boiler.feed;if(!boiler.feed){boiler.tripped=true;boiler.enabled=boiler.request=false;boiler.steam=0;}paintBoiler();};
+            id('boiler-reset').onclick=()=>{if(boiler.feed&&boiler.tripped){boiler.tripped=false;boiler.enabled=boiler.request=false;boiler.steam=0;}paintBoiler();};
+            paintBoiler();
         }
         function paintOilBoomStatus(){
             const status=id('oil-boom-status');if(!status)return;
@@ -1979,6 +2058,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const world=rig.localToWorld(new THREE.Vector3(...local));
             if(key==='SandFilter'||key==='HeatExchanger'){frameDeckSkid(key,world);return;}
             if(key==='SSV'&&vessel?.getObjectByName('BlenderSSVESD')){fitDeckInspection(rig.localToWorld(V(5,7.60,-.42)),[.88,1.63,1.74],V(.94,.52,-.39),.18);return;}
+            if(key==='Boiler'&&boiler.model){fitDeckInspection(rig.localToWorld(V(36.3,8.15,-4)),[1.83,1.36,1.14],V(.15,1.70,.70),.45);return;}
             if(key==='DataCabin'){fitDeckInspection(world,[2.75,1.55,1.20],V(-1,.68,-.54),.20);return;}
             if(key==='Pump'){fitDeckInspection(world,[1.75,.83,.79],V(.3,.96,-1),.16);return;}
             if(key==='MPFM'&&vessel?.getObjectByName('BlenderMPFM')){fitDeckInspection(rig.localToWorld(V(17.5,7.28,4.2)),[1.20,1.55,1.20],V(.98,.76,-.44),.41);return;}
@@ -2092,6 +2172,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});removeNames(vessel,n=>/^gman_/.test(n));gasManifold.model=m;syncGasManifold();
                     clearSteamAtGasSkid();
                 });
+                loadAsset('offshore-steam-boiler.glb',mountSteamBoiler);
                 loadAsset('offshore-air-compressor.glb',gltf=>{
                     const pack=gltf.scene;pack.name='AirCompressors';pack.position.set(36.3,DECK,4.2);
                     removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});fitDeckBases();
@@ -2332,6 +2413,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickManifold(now);
             tickPump(now);
             tickMPFM(now);
+            tickBoiler(now);
             tickVoyage(now);
             craneJobPanel?.tick(now);craneControls?.tick(now);deckCrane?.tick?.(now);
             renderer.render(scene, camera);

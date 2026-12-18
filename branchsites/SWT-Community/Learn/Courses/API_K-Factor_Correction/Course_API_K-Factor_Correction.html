@@ -23,7 +23,19 @@ main{width:100%;min-width:0;max-width:100%}
 .lesson-card mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .lesson-card img,.lesson-card svg,.lesson-card video{max-width:100%;height:auto}
 </style>
-</head>
+<style>.ofu-first-index[hidden],.ofu-original-course-hidden{display:none!important}
+.ofu-first-index{background:#101827;color:#f5f7ff;box-sizing:border-box;max-width:1000px;margin:25px auto;padding:clamp(18px,4vw,30px);border-radius:18px;border:1px solid #263449;scroll-margin-top:20px}
+.ofu-first-index>.ofu-first-title{border-left:5px solid #ffcc00;padding-left:14px;color:#ffcc00;font:700 clamp(1.3rem,4vw,1.75rem)/1.5 system-ui,sans-serif;margin:0 0 26px;text-align:left;overflow-wrap:anywhere}
+.ofu-first-index>.ofu-first-modules{color:#38bdf8;font:700 1.08rem/1.4 system-ui,sans-serif;margin:0 0 16px;text-align:left}
+.ofu-first-index .ofu-first-card{display:grid;grid-template-columns:46px minmax(0,1fr) 22px;align-items:center;box-sizing:border-box;width:100%;gap:12px;text-align:left;text-decoration:none;color:#f5f7ff;background:#192131;border:1px solid #303c4f;border-radius:14px;padding:14px;margin:0 0 12px;font:700 1rem/1.45 system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.ofu-first-index .ofu-first-card:hover,.ofu-first-index .ofu-first-card:focus-visible{border-color:#38bdf8;background:#203346}
+.ofu-first-index .ofu-first-card:disabled{opacity:.55;cursor:default}
+.ofu-first-number{display:grid;place-items:center;color:#00e6f6;background:#113458;min-height:44px;border-radius:11px;font-weight:700}
+.ofu-first-arrow{color:#00e6f6;text-align:right}
+.ofu-first-back{display:inline-block;background:#102b40;color:#7dd3fc!important;padding:10px 14px;border:1px solid #326182;border-radius:8px;margin:12px 0 16px;font:700 .9rem/1.4 system-ui,sans-serif;cursor:pointer;text-decoration:none!important}
+.ofu-first-index .ofu-first-hint{color:#b7c7da;line-height:1.45}
+@media(max-width:420px){.ofu-first-index .ofu-first-card{grid-template-columns:40px minmax(0,1fr) 16px;gap:10px;padding:12px}.ofu-first-number{min-height:40px}}
+body.ofu-original-course-first .hero{display:none!important}.ofu-first-index.ofu-sequential-index{width:calc(100% - 32px)}</style></head>
 <body>
     <canvas id="bg"></canvas>
     <nav class="navbar">
@@ -1247,5 +1259,80 @@ main{width:100%;min-width:0;max-width:100%}
     </script>
 
     
-</body>
+<script>
+(() => {
+  const main = document.getElementById('course');
+  const heroTitle = document.querySelector('.hero h1');
+  if (!main || !heroTitle || document.getElementById('course-index')) return;
+  const chapters = [...main.querySelectorAll(':scope > section[id^="lesson"]')];
+  const exam = main.querySelector(':scope > #assessment');
+  const media = [...main.children].find(e=>e.querySelector('video') && !e.matches('section'));
+  if (chapters.length !== 6 || !media || !exam || typeof window.scrollToAssessment !== 'function') return;
+  function add(tag, cl, label) {
+    const e = document.createElement(tag); e.className = cl;
+    if (label) e.textContent = label;
+    return e;
+  }
+  const index = add('section','ofu-first-index ofu-sequential-index');
+  index.id='course-index'; index.setAttribute('aria-labelledby','ofu-first-title');
+  const title = add('h2','ofu-first-title',heroTitle.textContent.trim()+' \u2013 Course Index');
+  title.id='ofu-first-title'; title.tabIndex=-1;
+  const subtitle=add('h3','ofu-first-modules','Course Modules');
+  index.append(title,subtitle,add('p','ofu-first-hint','Complete each lesson to unlock the next. Your existing course progress still applies.'));
+  heroTitle.closest('.hero').after(index);
+  const entries=[];
+  const showContent = target => {
+    document.body.classList.remove('ofu-original-course-first');
+    main.classList.remove('ofu-original-course-hidden');
+    index.hidden=true;
+    if (target) requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  };
+  const showIndex = focus => {
+    main.querySelectorAll('video').forEach(v=>{if(!v.paused)v.pause()});
+    document.body.classList.add('ofu-original-course-first');
+    main.classList.add('ofu-original-course-hidden');
+    index.hidden=false;
+    for (const [card,chapter] of entries) {
+      card.disabled = chapter.classList.contains('hidden');
+      if (card.disabled) card.title='Complete the current lesson to unlock this module'; else card.removeAttribute('title');
+    }
+    if(focus){ title.focus({preventScroll:true}); window.scrollTo(0,0); }
+  };
+  function card(label,num,fn) {
+    const btn=add('button','ofu-first-card'); btn.type='button';
+    const n=add('span','ofu-first-number',String(num).padStart(2,'0'));
+    const arrow=add('span','ofu-first-arrow','\u2192');
+    n.setAttribute('aria-hidden','true');arrow.setAttribute('aria-hidden','true');
+    btn.append(n,add('span','',label),arrow);
+    btn.addEventListener('click',fn);
+    index.append(btn);
+    return btn;
+  }
+  card('Video lesson',1,()=>showContent(media));
+  chapters.forEach((chapter,i)=>{
+    const heading=chapter.querySelector('h2');
+    const name=heading?heading.textContent.trim():`Lesson ${i+1}`;
+    const btn=card(name,i+2,()=>{if(!chapter.classList.contains('hidden'))showContent(chapter)});
+    entries.push([btn,chapter]);
+  });
+  card(exam.querySelector('h2')?.textContent.trim()||'Final Assessment',chapters.length+2,()=>{showContent();window.scrollToAssessment()});
+  for (const pane of [media,...chapters,exam]) {
+    const back=add('button','ofu-first-back','Back to Course Index');back.type='button';
+    back.addEventListener('click',()=>showIndex(true));pane.prepend(back);
+  }
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('button[onclick]');
+    const action=button&&button.getAttribute('onclick');
+    if(action==='scrollToAssessment()')showContent();
+    if(action==='scrollToCourse()'&&!index.hidden){e.preventDefault();e.stopImmediatePropagation();index.scrollIntoView({block:'start'});}
+  },true);
+  const route=()=>{
+    const id=location.hash.slice(1);
+    if(!id||id===index.id){showIndex(false);return}
+    const target=document.getElementById(id);
+    showContent(target&&main.contains(target)?target:null);
+  };
+  route();window.addEventListener('hashchange',route);
+})();
+</script></body>
 </html>

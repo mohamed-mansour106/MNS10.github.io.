@@ -44,6 +44,17 @@ document.addEventListener('DOMContentLoaded', () => {
  <p>Learn how FieldNotes collects readings, how to read a report, and how the archived IHS WellTest FLD handoff was documented. Fictional examples only.</p>
  <div class="course-badges"><span class="cb cb-v">3 English video lessons</span></div>
  <p>Open course →</p></div></article>`);
+ const scadaAfter = document.getElementById('fekete-fieldnotes');
+ scadaAfter.insertAdjacentHTML('afterend', `<article id="scada-ofu-simulator" class="library-card" data-type="Software" data-title="SCADA: OFU Simulator Basics" data-author="Mohamed Mansour">
+ <div class="text-div"><span>Software</span><h4><a href="Courses/SCADA_OFU_Simulator/SCADA_OFU_Simulator.html">SCADA: OFU Simulator Basics</a></h4><p>Read the simulated process display and distinguish active, acknowledged and cleared alarms.</p>
+ <div class="course-badges"><span class="cb cb-v">2 English video lessons</span></div><p>Open course →</p></div></article>`);
+ const scadaCard = document.getElementById('scada-ofu-simulator');
+ const scadaLink = scadaCard.querySelector('a[href]');
+ scadaCard.style.cursor = 'pointer';
+ scadaCard.addEventListener('click', e => {
+  if (e.target.closest('a,button,input,select,textarea,label')) return;
+  if (e.metaKey || e.ctrlKey) window.open(scadaLink.href, '_blank', 'noopener'); else window.location.href = scadaLink.href;
+ });
  const fekete = document.getElementById('fekete-fieldnotes');
  const feketeLink = fekete.querySelector('a[href]');
  fekete.style.cursor = 'pointer';
@@ -62,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
   currentFilter = 'Software'; filterLibrary();
  });
  filters.querySelectorAll('.pill:not([data-filter="Software"])').forEach(p => p.addEventListener('click', () => pill.classList.remove('active')));
- if (['#saphir-data-preparation', '#fekete-fieldnotes'].includes(location.hash)) {
+ if (['#saphir-data-preparation', '#fekete-fieldnotes', '#scada-ofu-simulator'].includes(location.hash)) {
   pill.click();
   document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
  } else filterLibrary();

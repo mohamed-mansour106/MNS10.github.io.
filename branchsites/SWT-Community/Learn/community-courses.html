@@ -72,7 +72,7 @@
         <div class="cc-top">
           <div>
             <h1 class="page-title">Structured Courses</h1>
-            <p class="page-subtitle">Courses and learning resources shared by community members. Every course is reviewed before it appears here.</p>
+            <p class="page-subtitle">Reviewed community courses and external learning resources.</p>
           </div>
           <a class="cc-btn" href="add-course.html">+ Add a course</a>
         </div>
@@ -96,10 +96,12 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/courses-common.js"></script>
+    <script src="curated-courses-v1.js"></script>
     <script>
     (function(){
       var CATS=["Well Testing","Drilling","Production","Reservoir","HSE / Safety","Software & Tools","English & Soft Skills","Other"];
-      var all=[];
+      var curated=window.StructuredCourseResources||[];
+      var all=curated.slice(),communityUnavailable=false;
       var grid=document.getElementById('grid'),state=document.getElementById('state');
       var qEl=document.getElementById('q'),cEl=document.getElementById('cat'),lEl=document.getElementById('lvl');
       CATS.forEach(function(c){var o=document.createElement('option');o.textContent=c;cEl.appendChild(o);});
@@ -107,11 +109,12 @@
       function render(){
         var q=qEl.value.trim().toLowerCase(),c=cEl.value,l=lEl.value;
         var list=all.filter(function(d){
-          return (!c||d.category===c)&&(!l||d.level===l)&&(!q||((d.title||'')+' '+(d.description||'')).toLowerCase().indexOf(q)>-1);
+          return (!c||d.category===c)&&(!l||d.level===l)&&(!q||((d.title||'')+' '+(d.description||'')+' '+(d.source||'')+' '+(d.language||'')).toLowerCase().indexOf(q)>-1);
         });
         grid.textContent='';
         if(!list.length){state.style.display='block';state.textContent=all.length?'No courses match your search.':'No courses yet. Be the first to add one!';return;}
-        state.style.display='none';
+        state.style.display=communityUnavailable?'block':'none';
+        if(communityUnavailable)state.textContent='Community submissions could not load. The external resources are still available.';
         list.forEach(function(d){
           var url=safeUrl(d.link);if(!url)return;
           var card=document.createElement('div');card.className='cc-card';
@@ -120,21 +123,24 @@
           var h=document.createElement('h3');h.textContent=d.title;
           var p=document.createElement('p');p.textContent=d.description;
           var pills=document.createElement('div');
-          [d.category,d.level].forEach(function(t){if(!t)return;var s=document.createElement('span');s.className='cc-pill';s.textContent=t;pills.appendChild(s);});
+          [d.category,d.level,d.source?'External resource':null].forEach(function(t){if(!t)return;var s=document.createElement('span');s.className='cc-pill';s.textContent=t;pills.appendChild(s);});
           var a=document.createElement('a');a.className='cc-btn';a.textContent='Open course';a.href='course-view.html?id='+encodeURIComponent(d.id);
-          var m=document.createElement('div');m.className='cc-meta';m.textContent='Shared by '+(d.authorName||'a community member');
+          var m=document.createElement('div');m.className='cc-meta';m.textContent=d.source?d.source+' • '+d.count+' • '+d.language:'Shared by '+(d.authorName||'a community member');
           card.appendChild(h);card.appendChild(pills);card.appendChild(p);card.appendChild(a);card.appendChild(m);
           grid.appendChild(card);
         });
       }
       [qEl,cEl,lEl].forEach(function(e){e.addEventListener('input',render);});
+      if(typeof db==='undefined'){communityUnavailable=true;render();return;}
       db.collection('courses').where('status','==','approved').get().then(function(snap){
         all=snap.docs.map(function(x){var d=x.data();d.id=x.id;return d;});
         all.sort(function(a,b){return ((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0);});
+        all=all.concat(curated);
         render();
       }).catch(function(e){
         console.error(e);
-        state.textContent=(e&&e.code==='permission-denied')?'Community courses are not open yet. Check back soon.':'Could not load courses. Please try again later.';
+        communityUnavailable=true;
+        render();
       });
     })();
     </script>

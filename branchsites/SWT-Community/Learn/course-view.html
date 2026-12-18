@@ -76,14 +76,19 @@
             <ul style="margin:8px 0 0 18px;line-height:1.9">
               <li>Category: <span id="dCat"></span></li>
               <li>Level: <span id="dLvl"></span></li>
-              <li>Shared by: <span id="dBy"></span></li>
-              <li>Added on: <span id="dDate"></span></li>
+              <li><span id="dByLabel">Shared by</span>: <span id="dBy"></span></li>
+              <li id="dDateRow">Added on: <span id="dDate"></span></li>
+              <li id="dLanguageRow" hidden>Language: <span id="dLanguage"></span></li>
+              <li id="dLengthRow" hidden>Length: <span id="dLength"></span></li>
               <li>Source: <span id="dHost"></span></li>
             </ul>
           </div>
+          <p id="referenceNote" class="cc-note" style="display:none;margin-top:16px">External training reference. It does not replace your site procedures or supervised field training.</p>
           <div id="relBox" style="display:none;margin-top:28px"><h3 style="margin-bottom:10px">More in this category</h3><div id="rel" style="display:flex;flex-direction:column;gap:8px"></div></div>
           <div class="cc-actions">
             <a class="cc-btn alt" id="orig" target="_blank" rel="nofollow noopener noreferrer ugc">Open on the original site</a>
+            <a class="cc-btn alt" id="part2" target="_blank" rel="nofollow noopener noreferrer" style="display:none">Open Part 2</a>
+            <a class="cc-btn alt" id="part3" target="_blank" rel="nofollow noopener noreferrer" style="display:none">Open Part 3</a>
             <a class="cc-btn" href="add-course.html">+ Add your own course</a>
           </div>
         </div>
@@ -99,26 +104,41 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/courses-common.js"></script>
+    <script src="curated-courses-v1.js"></script>
     <script>
     (function(){
       var id=new URLSearchParams(location.search).get('id');
       var state=document.getElementById('state');
+      var curated=(window.StructuredCourseResources||[]).find(function(item){return item.id===id;});
+      if(curated){render(curated,true);return;}
       if(!id||!/^[A-Za-z0-9]{10,40}$/.test(id)){state.textContent='Course not found.';return;}
       db.collection('courses').doc(id).get().then(function(doc){
         var c=doc.exists?doc.data():null;
         if(!c||c.status!=='approved'){state.textContent='This course is not available.';return;}
+        render(c,false);
+      }).catch(function(e){console.error(e);state.textContent='Could not load this course.';});
+      function render(c,external){
         var link=null;try{var u=new URL(c.link);if(u.protocol==='https:'||u.protocol==='http:')link=u.href;}catch(e){}
         document.title=c.title+' - Structured Courses';
         document.getElementById('title').textContent=c.title;
         document.getElementById('desc').textContent=c.description;
         document.getElementById('dCat').textContent=c.category||'-';
         document.getElementById('dLvl').textContent=c.level||'-';
-        document.getElementById('dBy').textContent=c.authorName||'a community member';
+        document.getElementById('dBy').textContent=external?c.source:(c.authorName||'a community member');
+        if(external){
+          document.getElementById('dByLabel').textContent='Provider';
+          document.getElementById('dDateRow').hidden=true;
+          document.getElementById('dLanguage').textContent=c.language;
+          document.getElementById('dLength').textContent=c.count+' • about '+c.duration;
+          document.getElementById('dLanguageRow').hidden=false;
+          document.getElementById('dLengthRow').hidden=false;
+          document.getElementById('referenceNote').style.display='block';
+        }
         var dt=c.createdAt&&c.createdAt.toDate?c.createdAt.toDate():null;
         document.getElementById('dDate').textContent=dt?dt.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}):'-';
         var host='-';try{host=new URL(c.link).hostname.replace(/^www\./,'');}catch(e){}
         document.getElementById('dHost').textContent=host;
-        db.collection('courses').where('status','==','approved').get().then(function(s2){
+        if(!external)db.collection('courses').where('status','==','approved').get().then(function(s2){
           var rel=s2.docs.filter(function(x){return x.id!==id&&x.data().category===c.category;}).slice(0,4);
           if(!rel.length)return;
           var box=document.getElementById('rel');
@@ -126,8 +146,8 @@
           document.getElementById('relBox').style.display='block';
         }).catch(function(){});
         var pills=document.getElementById('pills');
-        [c.category,c.level].forEach(function(t){if(!t)return;var s=document.createElement('span');s.className='cc-pill';s.textContent=t;pills.appendChild(s);});
-        var yt=CourseUtil.yt(c.link);
+        [c.category,c.level,external?'External resource':null].forEach(function(t){if(!t)return;var s=document.createElement('span');s.className='cc-pill';s.textContent=t;pills.appendChild(s);});
+        var yt=CourseUtil.yt(external?c.video:c.link);
         var pl=document.getElementById('player');
         var src=null;
         if(yt){
@@ -142,9 +162,17 @@
         } else {document.getElementById('noembed').style.display='block';}
         var o=document.getElementById('orig');
         if(link)o.href=link;else o.style.display='none';
+        if(external&&c.parts){
+          o.textContent='Open Part 1 on the original site';
+          [2,3].forEach(function(n){
+            var part=document.getElementById('part'+n);
+            part.href=c.parts[n-1];
+            part.style.display='inline-block';
+          });
+        }
         state.style.display='none';
         document.getElementById('course').style.display='block';
-      }).catch(function(e){console.error(e);state.textContent='Could not load this course.';});
+      }
     })();
     </script>
 

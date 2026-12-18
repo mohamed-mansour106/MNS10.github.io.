@@ -630,3 +630,69 @@ window.addEventListener('beforeunload', () => {
  function start(){const style=document.createElement('style');style.textContent='.ofu-share-btn{display:inline-flex;align-items:center;align-self:flex-start;width:fit-content;gap:.35rem;min-height:40px;max-width:100%;margin:.45rem .1rem .2rem;padding:.25rem .58rem;color:#a7e5ff;background:#1b2739;border:1px solid #5e7896;border-radius:.5rem;cursor:pointer;font:inherit;font-size:.78rem;line-height:1.2}.ofu-share-btn:hover,.ofu-share-btn:focus-visible{background:#263d56;outline:2px solid #a7e5ff;outline-offset:2px}.module-card>.ofu-share-btn{align-self:flex-start}.ofu-share-card-wrap{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.ofu-share-card-wrap>a{width:100%;flex:1}.ofu-share-card-wrap>a>.feature-card{height:100%;box-sizing:border-box}.ofu-share-toast{position:fixed;bottom:66px;left:50%;transform:translateX(-50%);background:#0d1a2d;color:#fff;border:1px solid #7a91aa;border-radius:.6rem;padding:.6rem 1rem;z-index:2147483000;font:inherit;pointer-events:none}.ofu-share-toast[hidden]{display:none!important}[id^="brief-"],[id^="tab"][id*="-card-"],[id^="equation-"],[id^="tool-"]{scroll-margin-top:90px}';document.head.append(style);all();
  const dynamic=document.querySelector(library?'#modules-grid':learn?'main':'#does-not-exist');if(dynamic)new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains('ofu-share-btn'))))all();}).observe(dynamic,{childList:true,subtree:true});requestAnimationFrame(reveal);window.addEventListener('hashchange',reveal);}
  if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',start,{once:true});else start();})();
+
+// OFU Course Index: keep the original equipment tabs and put overview media in its own module.
+(() => {
+  const numbered = new Set([
+    "SWT-Community/Learn/Courses/Compressor/Compressor.html",
+    "SWT-Community/Learn/Courses/chokemanifold/chokemanifold.html",
+    "SWT-Community/Learn/Courses/burnerboom/burnerboom.html",
+    "SWT-Community/Learn/Courses/diverter-manifold/diverter-manifold.html",
+    "SWT-Community/Learn/Courses/ESD/ESD.html",
+    "SWT-Community/Learn/Courses/flowhead/flowhead.html",
+    "SWT-Community/Learn/Courses/separator/separator.html",
+    "SWT-Community/Learn/Courses/tanks/tanks.html",
+    "SWT-Community/Learn/Courses/Transfer-pump/Transfer-pump.html"
+]);
+  function mountEquipmentIndex() {
+    if (!numbered.has(location.pathname.split('/branchsites/').pop())) return;
+    const index = document.querySelector('.tabs-container > #tab0 > .course-index');
+    if (!index || typeof window.openTab !== 'function' || document.getElementById('ofu-course-video')) return;
+    const layout = index.parentElement;
+    const media = Array.from(layout.children).slice(0, Array.from(layout.children).indexOf(index));
+    if (!media.some(el => el.querySelector('video,iframe')) || !media.every(el => el.matches('h3,.video-container-modern'))) return;
+    const cards = Array.from(index.querySelectorAll(':scope > .index-card'));
+    const first = cards[0];
+    if (!first || !cards.every(el => el.querySelector('.index-number'))) return;
+    const pane = document.createElement('div');
+    pane.id = 'ofu-course-video';
+    pane.className = 'big-div tab-content';
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'back-to-index';
+    back.textContent = 'Back to Course Index';
+    const entry = document.createElement('div');
+    entry.className = 'index-card';
+    entry.tabIndex = 0;
+    entry.setAttribute('role', 'button');
+    const number = document.createElement('div');
+    number.className = 'index-number';
+    number.textContent = '01';
+    const info = document.createElement('div');
+    info.className = 'index-info';
+    const title = document.createElement('h4');
+    title.textContent = 'Video lesson';
+    const arrow = document.createElement('div');
+    arrow.className = 'index-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '→';
+    info.append(title);
+    entry.append(number, info, arrow);
+    const watch = () => { window.openTab(pane.id); back.focus({preventScroll:true}); };
+    entry.addEventListener('click', watch);
+    entry.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); watch(); }
+    });
+    back.addEventListener('click', () => {
+      pane.querySelectorAll('video').forEach(video => video.pause());
+      window.openTab(layout.id);
+      entry.focus({preventScroll:true});
+    });
+    pane.append(back, ...media);
+    layout.after(pane);
+    cards.forEach((card, i) => { card.querySelector('.index-number').textContent = String(i + 2).padStart(2, '0'); });
+    first.before(entry);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountEquipmentIndex, {once:true});
+  else mountEquipmentIndex();
+})();

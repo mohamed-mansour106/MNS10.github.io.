@@ -7,42 +7,41 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../WTAcademy/AcademyStyle.css">
     <style>
-            .library-list {
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-              gap: 15px;
-            }
-            .workshop-entry {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem 1rem; padding:15px; margin:15px 0 20px; border:1px solid #73a5d9; border-radius:14px; background:#132941; color:#ebf5ff;}
-            .workshop-entry strong {display:block; font-size:1.08rem;}
-            .workshop-entry p {margin:3px 0 0; color:#c1d8ec; font-size:.9rem;}
-            .workshop-entry a,.workshop-result a {color:#1d1306; background:#ffc366; display:inline-flex; align-items:center; min-height:44px; border-radius:9px; padding:8px 12px; font-weight:700; text-decoration:none;}
-            .workshop-entry a:focus-visible,.workshop-result a:focus-visible {outline:3px solid white; outline-offset:3px;}
-            .workshop-result a {justify-self:start; margin-top:.65rem;}
-          </style>
+.ofu-models-main{width:min(100% - 24px,1120px);margin-inline:auto}
+.ofu-models{--hm-bg:#142236;--hm-tile:#101c2d;--hm-border:#3d5571;--hm-text:#f0f7ff;--hm-soft:#c2d4e5;--hm-action:#ffc366;margin-top:22px;padding:clamp(14px,3.7vw,30px);border-radius:18px;color:var(--hm-text);background:linear-gradient(160deg,#153858 0,#13243a 320px);border:1px solid var(--hm-border);box-shadow:0 14px 30px #030a1566}
+.ofu-models *{box-sizing:border-box}.ofu-models [hidden]{display:none!important}.ofu-models-lead{display:grid;gap:5px;margin-bottom:13px}.ofu-models-kicker{color:var(--hm-action);font-size:.72rem;letter-spacing:.11em;font-weight:700;text-transform:uppercase;margin:0}.ofu-models-title{font-size:clamp(1.52rem,6.9vw,2.35rem);font-weight:750;line-height:1.12;letter-spacing:-.02em;margin:0}.ofu-models-intro{color:var(--hm-soft);font-size:.9rem;line-height:1.4;margin:0}
+.ofu-models-shortcut{display:flex;gap:7px 10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:#101e2e;border:1px solid #4b6686;border-radius:12px;padding:8px 10px;margin:0 0 14px}.ofu-models-shortcut div{flex:1 1 120px}.ofu-models-shortcut strong{font-size:.92rem;display:block;line-height:1.17}.ofu-models-shortcut p{color:var(--hm-soft);font-size:.79rem;margin:3px 0 0;line-height:1.3}.ofu-models a.ofu-models-fast{min-height:44px;display:inline-flex;align-items:center;padding:0 9px;font-weight:700;font-size:.8rem;line-height:1.2;color:var(--hm-action);white-space:nowrap;text-decoration:none;border-radius:8px}
+.ofu-models-control{display:grid;gap:7px;margin-bottom:8px}.ofu-models-label{font-size:.81rem;font-weight:700;margin:0;color:var(--hm-soft)}.ofu-models-find{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;border:1px solid #597593;border-radius:10px;background:#0e1a2a;overflow:hidden}.ofu-models-find input{box-sizing:border-box;min-width:0;min-height:44px;border:0;margin:0;padding:8px 10px;color:var(--hm-text);font-size:1rem;background:transparent;width:100%;box-shadow:none}.ofu-models-find input::placeholder{color:#a9bfd4;opacity:1}.ofu-models-find button{font-size:.8rem;font-weight:700;border:0;border-inline-start:1px solid #476485;background:transparent;color:var(--hm-action);padding:0 10px;min-height:44px;cursor:pointer}.ofu-models-find:focus-within{outline:2px solid var(--hm-action);outline-offset:2px}
+.ofu-models-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.ofu-models-filters button{color:var(--hm-text);font-size:clamp(.73rem,3.1vw,.9rem);line-height:1.2;font-weight:650;border:1px solid var(--hm-border);border-radius:8px;min-height:44px;padding:4px 3px;background:#122136;cursor:pointer}.ofu-models-filters button[aria-pressed=true]{color:#201606;border-color:var(--hm-action);background:var(--hm-action)}.ofu-models a:focus-visible,.ofu-models button:focus-visible{outline:2px solid white;outline-offset:2px}
+.ofu-models-meta{font-size:.82rem;color:var(--hm-soft);margin:9px 0 5px;min-height:1.3em}.ofu-models-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.ofu-models-item{min-width:0;display:grid;grid-template-columns:clamp(66px,22vw,105px) minmax(0,1fr);column-gap:9px;align-items:center;background:var(--hm-tile);border:1px solid #3b536e;border-radius:11px;padding:8px}.ofu-models-thumb{overflow:hidden;min-width:0;height:auto;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#325273,#172a43);border:1px solid #415978}.ofu-models-thumb img{display:block;width:100%;height:100%;min-width:0;max-height:100%;object-fit:contain;padding:3px}.ofu-models-about{min-width:0;display:grid;align-content:center;gap:2px}.ofu-models-type{color:var(--hm-action);font-size:.68rem;letter-spacing:.08em;font-weight:720;text-transform:uppercase}.ofu-models-about h2{font-size:1.02rem;line-height:1.22;margin:0;color:var(--hm-text);overflow-wrap:anywhere}.ofu-models-about p{font-size:.80rem;line-height:1.3;margin:1px 0 0;color:var(--hm-soft)}.ofu-models-about .ofu-models-open{display:inline-flex;justify-self:start;align-items:center;min-height:44px;line-height:1.2;padding:0 4px 0 0;color:var(--hm-action);font-weight:750;font-size:.82rem;text-decoration:none}.ofu-models-about .ofu-models-open:hover,.ofu-models-fast:hover{text-decoration:underline}
+.ofu-models-empty{border:1px dashed #607a9b;border-radius:10px;padding:12px;background:#101c2d;color:var(--hm-soft);font-size:.9rem;margin:7px 0 0}.ofu-models-empty strong{color:var(--hm-text)}.ofu-models-empty button{margin-top:5px;display:block;min-height:44px;border:0;padding:0 9px;border-radius:8px;background:var(--hm-action);color:#201606;font-weight:750;cursor:pointer}
+@media(min-width:680px){.ofu-models-main{width:min(100% - 40px,1120px)}.ofu-models-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ofu-models-control{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}.ofu-models-label{grid-column:1/-1}.ofu-models-filters button{padding-inline:8px}.ofu-models-shortcut{padding:10px 14px}.ofu-models-about h2{font-size:1.13rem}}
+@media(min-width:1010px){.ofu-models-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ofu-models-item{grid-template-columns:85px minmax(0,1fr)}}
+    </style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<style>.workshop-result .lab-cover{width:100%; height:clamp(109px,32vw,143px); margin:0 0 .78rem; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse at 51% 30%,#334e6f 0,#1b304b 58%,#142238 100%); border:1px solid #3e5473; border-radius:12px; box-sizing:border-box;}.workshop-result .lab-cover img{width:100%;height:100%;display:block;object-fit:contain;padding:12px 16px; box-sizing:border-box;min-height:0;max-height:none;filter:drop-shadow(0 5px 5px #081321a0);}</style></head>
+</head>
 <body>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="../index.html" class="logo">
+            <a href="../../index.html" class="logo">
                 <div class="logo-icon">W</div>
                 <span class="logo-text">Well Testing</span>
             </a>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-controls="mobileMenuOverlay" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
 
             <div class="nav-links" id="navLinks">
-                <a href="Academy.html" class="nav-link">Home</a>
-                <a href="../ask.html" class="nav-link" id="askNavLink">Ask Question</a>
-                <a href="../Learn/learn.html" class="nav-link" >Learn</a>
-                <a href="../News/News.html" class="nav-link" >Posts</a>
-                <a href="../profile.html" class="nav-link" id="profileNavLink" style="display: none;">Profile</a>
-                <a href="../login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
+                <a href="../Academy.html" class="nav-link">Home</a>
+                <a href="../../ask.html" class="nav-link" id="askNavLink">Ask Question</a>
+                <a href="../../Learn/learn.html" class="nav-link" >Learn</a>
+                <a href="../../News/News.html" class="nav-link" >Posts</a>
+                <a href="../../profile.html" class="nav-link" id="profileNavLink" style="display: none;">Profile</a>
+                <a href="../../login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
                 <button class="nav-link btn-danger" id="logoutNavBtn" style="display: none;">Sign Out</button>
             </div>
         </div>
@@ -52,23 +51,23 @@
     <div class="mobile-menu-overlay" id="mobileMenuOverlay">
         <div class="mobile-menu-header">
             <div class="logo-icon">W</div>
-            <button class="close-btn" id="closeMobileMenu">×</button>
+            <button class="close-btn" id="closeMobileMenu" type="button" aria-label="Close menu">×</button>
         </div>
 
         
 
         <div class="mobile-menu-content">
-            <a href="Academy.html" class="mobile-menu-item btn-primary">
+            <a href="../Academy.html" class="mobile-menu-item btn-primary">
                 Home
             </a>
-            <a href="../ask.html" class="mobile-menu-item" >
+            <a href="../../ask.html" class="mobile-menu-item" >
                 Ask
             </a>
             
-            <a href="../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">
+            <a href="../../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">
                 Profile
             </a>
-            <a href="../login.html" class="mobile-menu-item" id="mobileLoginLink">
+            <a href="../../login.html" class="mobile-menu-item" id="mobileLoginLink">
                 Login
             </a>
             <button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">
@@ -79,98 +78,128 @@
 
 
     <!-- Main Content -->
-    <main class="container main-content" style="width: 95%;">
+    <main class="ofu-models-main main-content">
       
       
-      <section class="section library">
-        <h2 class="section-title">Digital 3D Models</h2>
-        <p class="section-subtitle">Well Testing 3D Engineering Models .</p>
-        <div class="workshop-entry" aria-label="Repair and Assembly Lab">
-          <div><strong>Repair &amp; Assembly Lab</strong><p>Take tools apart in 3D and rebuild them piece by piece.</p></div>
-          <a href="Repair_Assembly_Lab.html">Open lab →</a>
+      <section class="ofu-models" aria-labelledby="ofu-models-title">
+        <header class="ofu-models-lead">
+          <p class="ofu-models-kicker">Well Testing Academy</p>
+          <h1 class="ofu-models-title" id="ofu-models-title">Digital 3D Models</h1>
+          <p class="ofu-models-intro">Explore equipment and controls, or rebuild tools piece by piece.</p>
+        </header>
+        <div class="ofu-models-shortcut">
+          <div><strong>Repair &amp; Assembly Lab</strong><p>Take apart real tool designs in 3D.</p></div>
+          <a class="ofu-models-fast" id="ofu-models-open-lab" href="#library-results">Browse challenges →</a>
         </div>
-        <div class="search">
-          🔍
-          <input id="library-search" placeholder="Search by title or author..." />
-        </div>
-        <div class="pill-row" id="library-filters">
-          <button class="pill active" data-filter="all">All</button>
-          <button class="pill" data-filter="Equipment">Equipment</button>
-          <button class="pill" data-filter="Panel">Panel</button>
-          <button class="pill" data-filter="Workshop">Assembly Lab</button>
-          
-          
-        </div>
-
-        <div id="library-list" class="library-list" style="display: grid;">
-          
-          
-          <!------------------------------------------->
-          <div class="library-card" data-type="Equipment" data-title="Christmass Tree Surface test tree Xmass tree Production Flow head" data-author="R.C. Earlougher Jr."  >
-            <div class="text-div">
-              <span>Equipments</span>
-            <h4>Christmass Tree</h4>
-            <p>R.C. Earlougher Jr. • 1977</p>
-            <p>Interactive Training about Well Head components</p>
-            </div>
-            <div class="cat-item position-relative overflow-hidden rounded mb-2">
-                <a class="cat-overlay text-white text-decoration-none" href="Christmass_Tree/index.html">
-                  <img class="img-fluid" src="Christmass_Tree/img/wellhead.png" alt="Air Compressor Course">
-                </a>
-            </div>
+        <div class="ofu-models-control">
+          <label class="ofu-models-label" for="library-search">Find a model or tool</label>
+          <div class="ofu-models-find">
+            <input id="library-search" type="search" placeholder="Name, brand or model no." autocomplete="off" spellcheck="false">
+            <button type="button" id="ofu-models-clear" hidden>Clear</button>
           </div>
-          <!------------------------------------------->
-          <div class="library-card" data-type="Panel" data-title="OTIS Panel Gas wellhead" data-author="R.C. Earlougher Jr."  >
-            <div class="text-div">
-              <span>Panel</span>
-            <h4>OTIS Panel</h4>
-            <p>R.C. Earlougher Jr. • 1977</p>
-            <p>Classic monograph on pressure transient testing methods and analysis.</p>
-            </div>
-            <div class="cat-item position-relative overflow-hidden rounded mb-2">
-                <a class="cat-overlay text-white text-decoration-none" href="OTIS_Panel/OTIS_Panel.html">
-                  <img class="img-fluid" src="OTIS_Panel/img/OTIS_Panel.png" alt="OTIS Panel">
-                </a>
-            </div>
-          </div>
-          
-          
-          <!------------------------------------------->
-          <div class="library-card" data-type="Equipment" data-title="Choke Manifold Equipment Course" data-author="R.C. Earlougher Jr."  >
-            <div class="text-div">
-              <span>Panels</span>
-            <h4>Choke Manifold Course</h4>
-            <p>R.C. Earlougher Jr. • 1977</p>
-            <p>Classic monograph on pressure transient testing methods and analysis.</p>
-            </div>
-            <div class="cat-item position-relative overflow-hidden rounded mb-2">
-                <a class="cat-overlay text-white text-decoration-none" href="CMD/index.html">
-                  <img class="img-fluid" src="CMD/img/CMD.png" alt="chokemanifold">
-                </a>
-            </div>
-          </div>
-          <div class="library-card workshop-result" data-type="Workshop" data-title="RIDGID heavy-duty straight pipe wrench 31020 repair disassembly assembly lab hand tool" data-author="RIDGID">
-            <div class="lab-cover"><img src="assembly-cover-wrench.webp" alt="" loading="lazy" decoding="async"></div><div class="text-div"><span>Assembly Lab</span><h4>14-inch straight pipe wrench</h4><p>RIDGID · 31020 · 7 playable pieces</p></div>
-            <a href="Repair_Assembly_Lab.html">Start wrench challenge →</a>
-          </div>
-          <div class="library-card workshop-result" data-type="Workshop" data-title="Swagelok MS-HTB-8 1/2-inch hand tube tubing bender repair disassembly assembly lab hand tool" data-author="Swagelok">
-            <div class="lab-cover"><img src="assembly-cover-bender.webp" alt="" loading="lazy" decoding="async"></div><div class="text-div"><span>Assembly Lab</span><h4>1/2-inch hand tube bender</h4><p>Swagelok · MS-HTB-8 · 21 playable pieces</p></div>
-            <a href="Repair_Assembly_Tube_Bender.html">Start tube bender challenge →</a>
-          </div>
-          <div class="library-card workshop-result" data-type="Workshop" data-title="RIDGID 150-LS 150LS 66742 X-CEL heavy duty constant swing tubing cutter repair disassembly assembly lab hand tool" data-author="RIDGID">
-            <div class="lab-cover"><img src="assembly-cover-cutter.webp" alt="" loading="lazy" decoding="async"></div><div class="text-div"><span>Assembly Lab</span><h4>150-LS tubing cutter</h4><p>RIDGID · 66742 · 14 playable pieces</p></div>
-            <a href="Repair_Assembly_Tubing_Cutter.html">Start tubing cutter challenge →</a>
-          </div>
-          <div class="library-card workshop-result" data-type="Workshop" data-title="RIDGID 21A 40080 bench yoke vise vice pipe workholding repair disassembly assembly lab hand tool" data-author="RIDGID">
-            <div class="lab-cover"><img src="assembly-cover-vise.webp" alt="" loading="lazy" decoding="async"></div><div class="text-div"><span>Assembly Lab</span><h4>21A bench yoke vise</h4><p>RIDGID · 40080 · 14 playable pieces and sets</p></div>
-            <a href="Repair_Assembly_Bench_Vise.html">Start bench vise challenge →</a>
-          </div>
-          <div class="library-card workshop-result" data-type="Workshop" data-title="RIDGID 2-S 2S 34955 35020 spiral ratchet pipe reamer repair disassembly assembly lab hand tool" data-author="RIDGID">
-            <div class="lab-cover"><img src="assembly-cover-reamer.webp" alt="" loading="lazy" decoding="async"></div><div class="text-div"><span>Assembly Lab</span><h4>2-S spiral ratchet reamer</h4><p>RIDGID · 34955 · 12 playable pieces</p></div>
-            <a href="Repair_Assembly_Spiral_Reamer.html">Start spiral reamer challenge →</a>
+          <div class="ofu-models-filters" id="library-filters" role="group" aria-label="Filter models by type">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="Equipment" aria-pressed="false">Equipment</button>
+            <button type="button" data-filter="Panel" aria-pressed="false">Panels</button>
+            <button type="button" data-filter="Lab" aria-pressed="false" aria-label="Assembly Lab">Lab</button>
           </div>
         </div>
+        <p class="ofu-models-meta" id="library-results" aria-live="polite" tabindex="-1">Browse the collection</p>
+        <div class="ofu-models-grid" id="library-list">
+          <article class="ofu-models-item" data-type="Equipment" data-search="surface test tree xmas xmass flowhead valve wellhead">
+            <div class="ofu-models-thumb"><img src="Christmass_Tree/img/wellhead.png" alt="" loading="eager" decoding="async"></div>
+            <div class="ofu-models-about">
+              <span class="ofu-models-type">Equipment</span><h2>Christmas Tree</h2><p>Explore the wellhead and valve components.</p>
+              <a class="ofu-models-open" href="Christmass_Tree/index.html" aria-label="Open model: Christmas Tree">Open model →</a>
+            </div>
+          </article>
+          <article class="ofu-models-item" data-type="Panel" data-search="otis gas wellhead panel hydraulic">
+            <div class="ofu-models-thumb"><img src="OTIS_Panel/img/OTIS_Panel.png" alt="" loading="lazy" decoding="async"></div>
+            <div class="ofu-models-about">
+              <span class="ofu-models-type">Panel</span><h2>OTIS Hydraulic Control Panel</h2><p>Explore the hydraulic control panel.</p>
+              <a class="ofu-models-open" href="OTIS_Panel/OTIS_Panel.html" aria-label="Open panel: OTIS Hydraulic Control Panel">Open panel →</a>
+            </div>
+          </article>
+          <article class="ofu-models-item" data-type="Equipment" data-search="cmd choke manifold flow pressure">
+            <div class="ofu-models-thumb"><img src="CMD/img/CMD.png" alt="" loading="lazy" decoding="async"></div>
+            <div class="ofu-models-about">
+              <span class="ofu-models-type">Equipment</span><h2>Choke Manifold</h2><p>Identify choke manifold components.</p>
+              <a class="ofu-models-open" href="CMD/index.html" aria-label="Open model: Choke Manifold">Open model →</a>
+            </div>
+          </article>
+          <article class="ofu-models-item" data-type="Lab" data-search="RIDGID heavy-duty 31020 repair disassembly assembly workshop tool">
+            <div class="ofu-models-thumb"><img src="assembly-cover-wrench.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="ofu-models-about">
+              <span class="ofu-models-type">Assembly Lab</span><h2>14-inch straight pipe wrench</h2><p>RIDGID · 31020 · 7 playable pieces</p>
+              <a class="ofu-models-open" href="Repair_Assembly_Lab.html" aria-label="Start challenge: 14-inch straight pipe wrench">Start challenge →</a>
+            </div>
+          </article>
+          <article class="ofu-models-item" data-type="Lab" data-search="Swagelok MS-HTB-8 MSHTB8 tubing hand tool repair">
+            <div class="ofu-models-thumb"><img src="assembly-cover-bender.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="ofu-models-about">
+              <span class="ofu-models-type">Assembly Lab</span><h2>1/2-inch hand tube bender</h2><p>Swagelok · MS-HTB-8 · 21 playable pieces</p>
+              <a class="ofu-models-open" href="Repair_Assembly_Tube_Bender.html" aria-label="Start challenge: 1/2-inch hand tube bender">Start challenge →</a>
+            </div>
+          </article>
+          <article class="ofu-models-item" data-type="Lab" data-search="RIDGID 150 LS 150LS 66742 XCEl X-CEL heavy duty constant swing repair hand tool">
+            <div class="ofu-models-thumb"><img src="assembly-cover-cutter.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="ofu-models-about">
+              <span class="ofu-models-type">Assembly Lab</span><h2>150-LS tubing cutter</h2><p>RIDGID · 66742 · 14 playable pieces</p>
+              <a class="ofu-models-open" href="Repair_Assembly_Tubing_Cutter.html" aria-label="Start challenge: 150-LS tubing cutter">Start challenge →</a>
+            </div>
+          </article>
+          <article class="ofu-models-item" data-type="Lab" data-search="RIDGID 21A 40080 bench yoke vice pipe workholding repair hand tool">
+            <div class="ofu-models-thumb"><img src="assembly-cover-vise.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="ofu-models-about">
+              <span class="ofu-models-type">Assembly Lab</span><h2>21A bench yoke vise</h2><p>RIDGID · 40080 · 14 playable pieces and sets</p>
+              <a class="ofu-models-open" href="Repair_Assembly_Bench_Vise.html" aria-label="Start challenge: 21A bench yoke vise">Start challenge →</a>
+            </div>
+          </article>
+          <article class="ofu-models-item" data-type="Lab" data-search="RIDGID 2-S 2S 34955 35020 spiral ratchet pipe reamer hand tool repair">
+            <div class="ofu-models-thumb"><img src="assembly-cover-reamer.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="ofu-models-about">
+              <span class="ofu-models-type">Assembly Lab</span><h2>2-S spiral ratchet reamer</h2><p>RIDGID · 34955 · 12 playable pieces</p>
+              <a class="ofu-models-open" href="Repair_Assembly_Spiral_Reamer.html" aria-label="Start challenge: 2-S spiral ratchet reamer">Start challenge →</a>
+            </div>
+          </article>
+        </div>
+        <div class="ofu-models-empty" id="ofu-models-empty" hidden><strong>No matches</strong><div>Try a shorter search or another category.</div><button type="button" id="ofu-models-reset">Show all models</button></div>
       </section>
+      <script>
+      (() => {
+        const search = document.getElementById('library-search');
+        const cards = [...document.querySelectorAll('#library-list .ofu-models-item')];
+        const filters = [...document.querySelectorAll('#library-filters button')];
+        const clear = document.getElementById('ofu-models-clear');
+        const empty = document.getElementById('ofu-models-empty');
+        const status = document.getElementById('library-results');
+        const showLab = document.getElementById('ofu-models-open-lab');
+        const labCount = cards.filter(c => c.dataset.type === 'Lab').length;
+        showLab.textContent = `Browse ${labCount} challenges →`;
+        let filter = 'all';
+        const compact = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim();
+        const keys = cards.map(c => compact(c.dataset.search + ' ' + c.textContent));
+        function update() {
+          const tokens = compact(search.value).split(/\s+/).filter(Boolean);
+          let count = 0;
+          cards.forEach((c, i) => {
+            const matches = (filter === 'all' || c.dataset.type === filter) && tokens.every(t => keys[i].includes(t));
+            c.hidden = !matches;
+            if (matches) count++;
+          });
+          clear.hidden = search.value.length === 0;
+          empty.hidden = count > 0;
+          status.textContent = count === cards.length ? `${count} models and challenges` : `${count} of ${cards.length} results`;
+          filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+        }
+        filters.forEach(b => b.addEventListener('click', () => { filter = b.dataset.filter; update(); }));
+        search.addEventListener('input', update);
+        clear.addEventListener('click', () => { search.value = ''; update(); search.focus(); });
+        document.getElementById('ofu-models-reset').addEventListener('click', () => { search.value = ''; filter = 'all'; update(); search.focus(); });
+        showLab.addEventListener('click', e => { e.preventDefault(); filter = 'Lab'; search.value = ''; update(); status.focus({preventScroll:true}); status.scrollIntoView({block:'nearest'}); });
+        update();
+      })();
+      </script>
 
 
 
@@ -431,10 +460,10 @@
         const closeBtn = document.getElementById("closeMobileMenu");
         const overlay = document.getElementById("mobileMenuOverlay");
         openBtn.addEventListener("click", function () {
-            overlay.classList.add("active")
+            overlay.classList.add("active"); openBtn.setAttribute("aria-expanded","true");
         });
         closeBtn.addEventListener("click", function () {
-            overlay.classList.remove("active")
+            overlay.classList.remove("active"); openBtn.setAttribute("aria-expanded","false"); openBtn.focus();
         });
         
 </script>
@@ -572,32 +601,6 @@
         });
       });
 
-      const librarySearch = document.getElementById("library-search");
-      const libraryFilters = document.querySelectorAll("#library-filters .pill");
-      const libraryCards = document.querySelectorAll(".library-card");
-      let currentFilter = "all";
-
-      function filterLibrary() {
-        const query = librarySearch.value.toLowerCase();
-        libraryCards.forEach((card) => {
-          const matchesFilter = currentFilter === "all" || card.dataset.type === currentFilter;
-          const text = `${card.dataset.title} ${card.dataset.author}`.toLowerCase();
-          const matchesSearch = text.includes(query);
-          card.style.display = matchesFilter && matchesSearch ? "grid" : "none";
-        });
-      }
-
-      libraryFilters.forEach((pill) => {
-        pill.addEventListener("click", () => {
-          libraryFilters.forEach((btn) => btn.classList.remove("active"));
-          pill.classList.add("active");
-          currentFilter = pill.dataset.filter;
-          filterLibrary();
-        });
-      });
-
-      librarySearch.addEventListener("input", filterLibrary);
-      filterLibrary();
     </script>
 
 

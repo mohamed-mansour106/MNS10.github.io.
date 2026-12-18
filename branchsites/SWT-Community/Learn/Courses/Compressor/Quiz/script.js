@@ -135,6 +135,7 @@ let state = {
 let timerInterval = null;
 let soundEnabled = true;
 let darkMode = false;
+const CERTIFICATE_PASS_PERCENT = 50;
 let finalScorePercent = 0;
 let signedInUser = null;
 let authChecked = false;
@@ -294,6 +295,7 @@ function finishQuiz() {
 
   finalScorePercent = Math.round((correct / questions.length) * 100);
   scoreValue.textContent = `${finalScorePercent}%`;
+  updateCertificateActions();
 
   // High score
   const best = Math.max(finalScorePercent, Number(localStorage.getItem(HIGH_KEY) || 0));
@@ -350,6 +352,8 @@ function applySound() {
 /* ===== Initialization ===== */
 function initQuiz(savedState = null) {
   isQuizFinished = false;
+  finalScorePercent = 0;
+  updateCertificateActions();
   state.shuffled = shuffleArray(questions);
 
   if (savedState) {
@@ -378,7 +382,29 @@ function formatDate(date) {
   });
 }
 
+function certificateEligible() {
+  return isQuizFinished && finalScorePercent >= CERTIFICATE_PASS_PERCENT;
+}
+
+function updateCertificateActions() {
+  const eligible = certificateEligible();
+  showCertBtn.hidden = !eligible;
+  showCertBtn.disabled = !eligible;
+  downloadCertBtn.disabled = !eligible;
+  let message = document.getElementById("compressorCertificateEligibility");
+  if (!message) {
+    message = document.createElement("p");
+    message.id = "compressorCertificateEligibility";
+    message.setAttribute("role", "status");
+    showCertBtn.before(message);
+  }
+  message.textContent = !isQuizFinished ? "" : eligible
+    ? "Passed. Your certificate is available."
+    : `A score of ${CERTIFICATE_PASS_PERCENT}% or higher is required for a certificate. Review your answers and try again.`;
+}
+
 function showCertificate() {
+  if (!certificateEligible()) return false;
   const name = getSignedInUserName();
   certRecipient.textContent = name;
   certScore.textContent = `${finalScorePercent}%`;
@@ -388,6 +414,7 @@ function showCertificate() {
 
   resultSection.classList.add("hidden");
   certificateSection.classList.remove("hidden");
+  return true;
 }
 
 function getSignedInUserName() {
@@ -527,7 +554,7 @@ showCertBtn.addEventListener("click", () => {
 });
 
 downloadCertBtn.addEventListener("click", async () => {
-  showCertificate();
+  if (!showCertificate()) return;
   try {
     await ensurePdfLibs();
     await new Promise(requestAnimationFrame);

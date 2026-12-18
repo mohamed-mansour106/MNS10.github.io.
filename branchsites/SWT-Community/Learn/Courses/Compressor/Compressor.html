@@ -694,6 +694,33 @@ main.main-content{min-width:0;max-width:100%}
         }
     </style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* Accessible dark treatment for the existing lesson and tools. */
+.compressor-training-note,.compressor-callout,.compressor-recap article,.compressor-transcript{background:#14243b;border:1px solid #3a5473;color:#e8f0fa;border-radius:12px;padding:clamp(13px,3vw,22px);margin:12px 0;}
+.compressor-training-note{border-left:4px solid #ffca61;max-width:960px;margin:18px auto;line-height:1.6;}
+.compressor-callout h4,.compressor-recap h4,.compressor-transcript summary{color:#a6d9ff;margin:0 0 8px;font-weight:700;}
+.compressor-callout p,.compressor-callout li,.compressor-recap p,.compressor-transcript p{color:#e2eaf6;line-height:1.62;}
+.compressor-callout ol,.compressor-callout ul{padding-inline-start:1.3em;margin:.55em 0;}
+.compressor-callout mark,.compressor-recap mark{color:#fff0c0;background:#533f16;padding:.08rem .17rem;border-radius:3px;box-decoration-break:clone;}
+.compressor-callout a,.compressor-recap a,.compressor-transcript a{color:#a5d7ff;text-underline-offset:3px;}
+#tab1 .explain-modern>.compressor-procedure-list,#tab3 .explain-modern>ul,#tab4 .explain-modern>ul{padding-inline-start:1.15rem;}
+#tab1 .explain-modern>.compressor-procedure-list{list-style:none;padding-inline-start:0;}
+#tab1 .compressor-procedure-list>li{margin:12px 0;}
+.compressor-index-button{width:100%;text-align:left;font:inherit;color:#fff;min-height:48px;}
+.compressor-index-button .index-title{font-size:1rem;line-height:1.35;display:block;font-weight:700;}
+.compressor-index-button:focus-visible,.compressor-transcript summary:focus-visible,.compressor-recap a:focus-visible{outline:3px solid #87d3ff;outline-offset:3px;}
+.compressor-transcript summary{cursor:pointer;padding:9px 0;min-height:44px;}
+.compressor-recap{display:grid;gap:10px;grid-template-columns:1fr 1fr;}
+.compressor-recap article{margin:0;}
+.compressor-visuals{margin-top:16px;display:grid;gap:14px;grid-template-columns:1fr 1fr;}
+.compressor-visuals figure{margin:0;padding:12px;background:#0e182a;border:1px solid #3c516b;border-radius:10px;}
+.compressor-visuals img{display:block;width:100%;height:180px;object-fit:contain;}
+.compressor-visuals a{display:block;padding-top:8px;min-height:44px;color:#a5d7ff;}
+.compressor-linklike{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;}
+.compressor-callout img{height:auto;}
+@media(max-width:620px){.compressor-recap,.compressor-visuals{grid-template-columns:1fr;}.compressor-visuals img{height:130px;}.compressor-callout{padding:14px;}}
+
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -760,32 +787,32 @@ main.main-content{min-width:0;max-width:100%}
 <div class="tabs-container">
 <div class="big-div tab-content active" id="tab0">
 <h3 style="color:#fff;text-align:center;margin:24px 0 12px;font-size:1.1rem;">Video lesson</h3>
-<div class="video-container-modern"><video controls preload="metadata" playsinline style="width:100%;height:100%;max-width:960px;border-radius:12px;background:#000" src="https://github.com/mohamed-mansour106/course-videos/releases/download/compressor/compressor.mp4"></video></div>
+<div class="video-container-modern"><video controls preload="metadata" playsinline style="width:100%;height:100%;max-width:960px;border-radius:12px;background:#000" src="https://github.com/mohamed-mansour106/course-videos/releases/download/compressor/compressor.mp4"><track kind="captions" src="compressor-en.vtt" srclang="en" label="English"></video></div><details class="compressor-transcript"><summary>Read the English transcript</summary><p>This transcript reproduces the existing video narration. It is training material, not a model-specific operating procedure.</p><h4>Pre-start checks</h4><p>Welcome. This lesson covers startup, operation, and shutdown of the Ingersoll Rand and Atlas Copco air compressors used in well testing. What do we check before starting? Do a walk around inspection. Check engine oil, compressor oil through the sight glass, and keep the fuel at 90% to prevent condensation. Make sure the radiator is full and the coolant is checked. Inspect for loose fittings, worn belts, and leaks. Install whip checks or safety clips on all air hoses. Check the battery connections and turn the isolation switch on.</p><h4>Ingersoll Rand</h4><p>How do we start the Ingersoll Rand? Turn the key to position one to activate the control panel. Use position two for the grid heater if it is cold. Turn to position three to crank and release once the engine starts. Warm up for 5 minutes, then press the service air switch to load. And shut it down? Close the service valve, let the engine idle for 5 to 10 minutes to cool down, then turn the key to position 0.</p><h4>Atlas Copco</h4><p>How does the Atlas Copco work? If the unit is new or ran out of fuel, operate the hand pump until the system is under pressure. The display shows ready to start. Press the I button and the system automatically tries to crank up to five times. Once warmed up to 40°C, press F1 to load. To shut down, press zero and wait for the cooling down countdown to finish.</p><h4>Emergencies</h4><p>What about emergencies? The red mushroom button kills all power immediately. To restart, first unlock the button manually, then press F1 on the panel to reset the software lock before cranking the engine.</p><h4>Recap</h4><p>Key numbers to remember. Warm up for 3 to 5 minutes. Cool down for 5 to 10 minutes. Keep fuel at 90%. Set the regulating valve two bar or 29 psi above working pressure. And always fit whip checks on hose connections. Thanks for watching. Always fit whip checks on every air hose.</p></details>
 <div class="explain-modern course-index">
 <h3>How to Operate Air Compressor &ndash; Course Index</h3>
-<h4>Course Modules</h4>
-<div class="index-card" onclick="openTab('tab1')"><div class="index-number">01</div><div class="index-info"><h4>1- Compressor (startup / shutdown) procedure: :-</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab2')"><div class="index-number">02</div><div class="index-info"><h4>2- Compressor Checks</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab3')"><div class="index-number">03</div><div class="index-info"><h4>Ingersoll rand air compressor</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab4')"><div class="index-number">04</div><div class="index-info"><h4>Atlas Copco Air Compressors</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab5')"><div class="index-number">05</div><div class="index-info"><h4>Air Compressor Summary:-</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab6')"><div class="index-number">06</div><div class="index-info"><h4>Brief &amp; MindMap</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab7')"><div class="index-number">07</div><div class="index-info"><h4>course Exam</h4></div><div class="index-arrow">&rarr;</div></div>
+<h4>Course Modules</h4><aside class="compressor-training-note" aria-label="Training note"><strong>Training only.</strong> Controls, limits and emergency responses depend on the unit and site. Use your equipment manual and approved site procedures for actual operations. An emergency stop is not a substitute for energy isolation.</aside>
+<button class="index-card compressor-index-button" type="button" aria-controls="tab1" onclick="openTab('tab1')"><span class="index-number" aria-hidden="true">01</span><span class="index-info"><span class="index-title">Startup and shutdown</span></span><span class="index-arrow" aria-hidden="true">&rarr;</span></button>
+<button class="index-card compressor-index-button" type="button" aria-controls="tab2" onclick="openTab('tab2')"><span class="index-number" aria-hidden="true">02</span><span class="index-info"><span class="index-title">Pre-start compressor checks</span></span><span class="index-arrow" aria-hidden="true">&rarr;</span></button>
+<button class="index-card compressor-index-button" type="button" aria-controls="tab3" onclick="openTab('tab3')"><span class="index-number" aria-hidden="true">03</span><span class="index-info"><span class="index-title">Ingersoll Rand compressor</span></span><span class="index-arrow" aria-hidden="true">&rarr;</span></button>
+<button class="index-card compressor-index-button" type="button" aria-controls="tab4" onclick="openTab('tab4')"><span class="index-number" aria-hidden="true">04</span><span class="index-info"><span class="index-title">Atlas Copco compressor</span></span><span class="index-arrow" aria-hidden="true">&rarr;</span></button>
+<button class="index-card compressor-index-button" type="button" aria-controls="tab5" onclick="openTab('tab5')"><span class="index-number" aria-hidden="true">05</span><span class="index-info"><span class="index-title">Air compressor summary</span></span><span class="index-arrow" aria-hidden="true">&rarr;</span></button>
+<button class="index-card compressor-index-button" type="button" aria-controls="tab6" onclick="openTab('tab6')"><span class="index-number" aria-hidden="true">06</span><span class="index-info"><span class="index-title">Quick recap and mind map</span></span><span class="index-arrow" aria-hidden="true">&rarr;</span></button>
+<button class="index-card compressor-index-button" type="button" aria-controls="tab7" onclick="openTab('tab7')"><span class="index-number" aria-hidden="true">07</span><span class="index-info"><span class="index-title">Course exam</span></span><span class="index-arrow" aria-hidden="true">&rarr;</span></button>
 </div>
 </div>
 <div class="big-div tab-content" id="tab1">
-<div class="video-container-modern"><iframe src="https://www.youtube.com/embed/mophKMWJk3A" title="Compressor course in Well Testing " allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="video-container-modern"><iframe src="https://www.youtube.com/embed/mophKMWJk3A" title="Compressor course in Well Testing" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
-<h3>1- Compressor (startup / shutdown) procedure: :-</h3>
-<ul>
+<h3 tabindex="-1">Startup and shutdown</h3><aside class="compressor-training-note" aria-label="Training note"><strong>Training only.</strong> Controls, limits and emergency responses depend on the unit and site. Use your equipment manual and approved site procedures for actual operations. An emergency stop is not a substitute for energy isolation.</aside>
+<ul class="compressor-procedure-list">
 <li>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
-<b><u>Startup procedure: </u></b>
+<div class="compressor-callout">
+<h4>Startup procedure</h4>
 <ol>
-<li>Walk aound the compresor to make sure everything is safe</li>
+<li>Walk around the compressor to make sure everything is safe</li>
 <li>open all the compressor doors</li>
-<li>Visually check for (loose fitting, worn hoses, fan belts, water leaking, oil leakingm etc...) </li>
+<li>Visually check for (loose fitting, worn hoses, fan belts, water leaking, oil leaks etc...) </li>
 <li>preparing the compressor for operation</li>
 <li>check oil level for engine and compressor</li>
 <li>check the <mark> battery connection and condition</mark></li>
@@ -795,7 +822,7 @@ main.main-content{min-width:0;max-width:100%}
 <li>Go to operation control panel</li>
 <li><mark>Move the ignition switch to position one</mark></li>
 <li>wait for few seconds (5-10 sec) </li>
-<li><mark>Moave the ignition switch to startup position and hold for few seconds for engine start up</mark></li>
+<li><mark>Move the ignition switch to startup position and hold for few seconds for engine start up</mark></li>
 <li>Wait (5 minutes) for engine warm up </li>
 <li>Load the compressor <mark>(push load button)</mark> and check the <mark>compressor pressure (8 Bar)</mark> </li>
 <li>Wait (3 minutes) and make sure the connection are safe and then gradually open the main air valve to scrubber and to instruments or to green burner for atomizing flaring </li>
@@ -803,8 +830,8 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </li>
 <li>
-<b><u>Shutdown procedure:  </u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
+<h4>Shutdown procedure</h4>
 <ol>
 <li>Close air discharge valve</li>
 <li>Role the <mark>ignition switch to position one</mark>, and wait for few minutes to remove the air pressure</li>
@@ -820,14 +847,14 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab2">
-<div class="video-container-modern"><img src="img/AirCompressorCourse.png" alt="SWT8 - Transfer Pumps" style="width:100%;height:100%;object-fit:contain;"></div>
+<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AirCompressorCourse.png" alt="Air compressor course illustration" style="width:100%;height:100%;object-fit:contain;"></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
-<h3>2- Compressor Checks</h3>
+<h3 tabindex="-1">Pre-start compressor checks</h3>
 <ul>
 <li>
 <b><u>Safety Clips/whip check on Air Rubber Hoses: </u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <p>Supplied air rubber hoses must be fitted with a safety protection devices to prevent hose slips or 
                                         disconnect in order to protect personnel from injury of hose whiplash. Accordingly, it is an accepted 
                                         safety practice to utilize safety clips or whip check or equivalent for all sizes of air hoses namely (3/8”, 
@@ -836,7 +863,7 @@ main.main-content{min-width:0;max-width:100%}
 </li>
 <li id="ChecksPrior">
 <b><u>Checks Prior Starting Diesel Engine of Air Compressor: </u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <ol>
 <li>Place the air compressor skid unit in a properly leveled position</li>
 <li>keep air compressor in a safe distance from green burner flare pit and flare lines </li>
@@ -857,7 +884,7 @@ main.main-content{min-width:0;max-width:100%}
 </li>
 <li>
 <b><u>Whenever Re-Fueling: </u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <ol>
 <li>Close air supply main valve.</li>
 <li>Switch off the diesel engine.</li>
@@ -876,14 +903,14 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab3">
-<div class="video-container-modern"><img src="img/compressorPanel.jpeg" alt="SWT8 - Transfer Pumps" style="width:100%;height:100%;object-fit:contain;"></div>
+<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/compressorPanel.jpeg" alt="Ingersoll Rand compressor control panel" style="width:100%;height:100%;object-fit:contain;"></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
-<h3> Ingersoll rand air compressor </h3>
+<h3 tabindex="-1">Ingersoll Rand compressor</h3>
 <ul>
 <li>
 <b><u>Starting Engine:-</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <p>All normal starting functions are incorporated in the key operated switch at compressor panel</p>
 <ol>
 <li>Turn the key switch to <mark>position (1), to activate control panel</mark></li>
@@ -900,7 +927,7 @@ main.main-content{min-width:0;max-width:100%}
 </li>
 <li>
 <b><u>Stop the Engine:-</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <ol>
 <li>Close the service valve</li>
 <li>Allow the engine to run idle/ without load for a short time period (5-10minutes) to reduce the engine temperature.</li>
@@ -909,8 +936,8 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </li>
 <li>
-<b><u>Emeregency shutdown Engine:-</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<b><u>Emergency engine shutdown</u></b>
+<div class="compressor-callout">
 <p>In the event that the unit is to be stopped in an emergency, turn the key switch located on 
                                         the instrument panel to off position (o), or push the emergency red stop switch located at 
                                         outer closure.</p>
@@ -918,7 +945,7 @@ main.main-content{min-width:0;max-width:100%}
 </li>
 <li>
 <b><u>Re-Starting Engine Post Emergency Shutdown:-</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <p>
                                         If the engine is been switched off, because of a machine malfunction, then identify and correct 
                                         the fault before attempting to re-start (check instrument panel for any indications).
@@ -940,15 +967,15 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab4">
-<div class="video-container-modern"><img src="img/AltasCopcoCompressor.jpeg" alt="SWT8 - Transfer Pumps" style="width:100%;height:100%;object-fit:contain;"></div>
+<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AltasCopcoCompressor.jpeg" alt="Atlas Copco air compressor" style="width:100%;height:100%;object-fit:contain;"></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
-<h3> Atlas Copco Air Compressors </h3>
+<h3 tabindex="-1">Atlas Copco compressor</h3>
 <ul>
 <li>
 <b><u>Control Panel</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
-<img alt="Altas Copo Air Compressor" src="img/AltasCopcoPanel.jpeg" style="width: 100%;"/>
+<div class="compressor-callout">
+<img loading="lazy" decoding="async" alt="Atlas Copco air compressor" src="img/AltasCopcoPanel.jpeg" style="width: 100%;"/>
 <div class="table-responsive-wrapper"><table>
 <thead>
 <th>References
@@ -1005,11 +1032,11 @@ main.main-content{min-width:0;max-width:100%}
 </li>
 <li>
 <b><u>Specific Starting Procedure:-</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <p>
                                         Follow this start procedure when the compressor is put <mark>in operation for the first time</mark> , <mark>after running out of fuel</mark> or <mark>changing the fuel filter</mark>.
                                     </p>
-<img alt="Altas Copo Air Compressor" src="img/fuelFilter.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Atlas Copco air compressor" src="img/fuelFilter.jpeg" style="width: 100%;"/>
 <ol>
 <li>Operate the Hand pump (1) at the pre-filter until it is under pressure.</li>
 <li>Switch the OFF/ON switch to position ON. The instrument panel will now perform a brief self-test. </li>
@@ -1023,23 +1050,23 @@ main.main-content{min-width:0;max-width:100%}
 </li>
 <li>
 <b><u>Power On/Off :-</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <p>
                                         Switch the engine on by switching the “OFF/ON” switch to the position <mark>“ON”</mark>. The instrument control panel will now perform a brief self-test, The display will show: 
                                     </p>
-<img alt="Ready to Start" src="img/readyToStart.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Ready to Start" src="img/readyToStart.jpeg" style="width: 100%;"/>
 <span>By pressing “F1”, the user goes to INFO status.</span>
 <p>When disconnecting power supply <mark>(Switching OFF)</mark> the User will be prompted to this by next display.</p>
-<img alt="Uncontrolled Stop" src="img/uncontrolledStop.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Uncontrolled Stop" src="img/uncontrolledStop.jpeg" style="width: 100%;"/>
 </div>
 </li>
 <li>
 <b><u>Starting:- </u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <p>
                                         Press the button “I”. During the starting procedure the display will show:  
                                     </p>
-<img alt="5 Attempts to Crank" src="img/crankingAttempts.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="5 Attempts to Crank" src="img/crankingAttempts.jpeg" style="width: 100%;"/>
 <p>
                                         Subsequently the system will automatically make 5 attempts to start the engine. The attempt will be indicated on the display as: ‘1/5’ first attempt of 5, ‘2/5’ second attempt of 5, etc.
                                     </p>
@@ -1051,53 +1078,53 @@ main.main-content{min-width:0;max-width:100%}
 <p>
                                         If the engine failed to start after 5 attempts the display will show: 
                                     </p>
-<img alt="Start Failure prompt" src="img/startFailure1.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Start Failure prompt" src="img/startFailure1.jpeg" style="width: 100%;"/>
 <p>
                                         When the stopping procedure has ended, the time message disappears and F1 function 
                                         appears (Reset). The display will show:                                     
                                     </p>
-<img alt="Reset Start Failure prompt" src="img/ResetStartingFailure.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Reset Start Failure prompt" src="img/ResetStartingFailure.jpeg" style="width: 100%;"/>
 </div>
 </li>
 <li>
 <b><u>Warm Up</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <p>
                                         When the engine starts up, the control box executes the following Warm-Up procedure 
                                         checks and engine keeps running at Minimum RPM, until the Coolant Water Temperature 
                                         has reached the Warm-up Temperature setting (40O / 104O F). Display will show: 
                                     </p>
-<img alt="Warm upEngine" src="img/warmUp.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Engine warm-up display" src="img/warmUp.jpeg" style="width: 100%;"/>
 <span>If the Warm-up Temperature has not been reached after 5 minutes, the Warm-up procedure will be ended, and the Control Box will proceed to Idle/NO LOADED status</span>
 </div>
 </li>
 <li>
 <b><u>Loading</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <p>
                                         By pressing button “F1” the compressor will be loaded. The pressure will rise till it reaches the setting
                                     </p>
 <span>
                                         CAUTION: The setting of the regulating valve with shut off valves should be 2 bar (29 psi) higher than the required working pressure. 
                                     </span>
-<img alt="Loading prompt" src="img/loading.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Loading prompt" src="img/loading.jpeg" style="width: 100%;"/>
 <ul>
 <li>The engine rpm is shown on the display.</li>
 <li>The status is indicated as UNLOAD when the valves are shut off.</li>
 <li>The status is indicated as LOAD when the valves are OPEN. </li>
 </ul>
 <p> (Failed to Load) The Display will show: </p>
-<img alt="Failed to Load / Not Loaded prompt" src="img/notLoaded.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Failed to Load / Not Loaded prompt" src="img/notLoaded.jpeg" style="width: 100%;"/>
 </div>
 </li>
 <li>
 <b><u>Stopping</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <ul>
 <li>To turn off the compressor first press the button “0”</li>
 <li>The engine will run for some time at minimum speed to cool down and will stop finally</li>
 <li>The remaining time (Count down) is shown in the display: </li>
-<img alt="Cooling down &amp; Stopping prompt" src="img/coolingDown.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Cooling down &amp; Stopping prompt" src="img/coolingDown.jpeg" style="width: 100%;"/>
 <li>Meanwhile the air receiver is depressurized</li>
 <li>Switch the “OFF / ON” Key to the position “OFF”</li>
 <span>CAUTION: Do not push Emergency stop during cool down process. </span>
@@ -1106,15 +1133,15 @@ main.main-content{min-width:0;max-width:100%}
 </li>
 <li>
 <b><u>Emergency Stop</u></b>
-<div style="background: white; width: 90%; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); ">
+<div class="compressor-callout">
 <p>
                                         When emergency stop button is pressed, power to all outputs is terminated, by the emergency stop itself (hardware) as well as by the software. The display will show: 
                                     </p>
-<img alt="Emergrncy Stop prompt" src="img/EmergencyStop.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Emergency Stop prompt" src="img/EmergencyStop.jpeg" style="width: 100%;"/>
 <p>
                                         When the emergency stop button is unlocked the operator can reset the emergency stop by pressing “F1”. . The display will show: 
                                     </p>
-<img alt="Unlock Emergrncy Stop prompt" src="img/unlockEmergencyStop.jpeg" style="width: 100%;"/>
+<img loading="lazy" decoding="async" alt="Unlock Emergency Stop prompt" src="img/unlockEmergencyStop.jpeg" style="width: 100%;"/>
 </div>
 </li>
 </ul>
@@ -1125,10 +1152,10 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab5">
-<div class="video-container-modern"><img src="img/AirCompressorCourse.png" alt="SWT8 - Transfer Pumps" style="width:100%;height:100%;object-fit:contain;"></div>
+<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AirCompressorCourse.png" alt="Air compressor course illustration" style="width:100%;height:100%;object-fit:contain;"></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
-<h3>Air Compressor Summary:-</h3>
+<h3 tabindex="-1">Air compressor summary</h3>
 <ol>
 <p>This course provides a comprehensive guide to the <b>Startup, Operation, and Shutdown</b> procedures for industrial air compressors, specifically focusing on <b>Ingersoll Rand</b> and <b>Atlas Copco</b> models used in well-testing environments.</p>
 <p>The training is divided into four primary modules:</p>
@@ -1247,9 +1274,18 @@ main.main-content{min-width:0;max-width:100%}
 
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
-<h3>Brief &amp; MindMap</h3>
-<img frameborder="0" src="img/mindmap1.png" style="width: 100%; height: 140dvh;"/>
-<img frameborder="0" src="img/summary1.png" style="width: 100%;"/>
+<h3 tabindex="-1">Quick recap and mind map</h3>
+<p>Use this review to remember where each topic fits. The full lesson contains the original operating steps and model-specific notes.</p>
+<div class="compressor-recap">
+  <article><h4>Before start-up</h4><p>Group the walk-around checks into fluids and cooling, mechanical condition, controls, and hose safety. Keep the full checks in the Pre-start module.</p></article>
+  <article><h4>Identify the controls</h4><p>The Ingersoll Rand and Atlas Copco examples use different control layouts. Review the correct model's panel and manual before applying any procedure.</p></article>
+  <article><h4>Remember the sequence</h4><p>Review how the course separates warm-up, loading, cooling-down and shutdown. Check the applicable model and site rules rather than transferring an example setting between units.</p></article>
+  <article><h4>Emergencies</h4><p>Know where the emergency response material is in the lesson. An emergency stop does not establish that equipment is isolated or safe to work on.</p></article>
+</div>
+<div class="compressor-visuals">
+  <figure><img src="mindmap1.webp" loading="lazy" decoding="async" alt="Mind map of checks, controls, operation and emergency topics" width="1700" height="4209"><figcaption><a href="mindmap1.webp" target="_blank" rel="noopener">Open full-size mind map (new tab)</a></figcaption></figure>
+  <figure><img src="summary1.webp" loading="lazy" decoding="async" alt="Illustrated recap of the training video; see the readable recap and full summary" width="2300" height="1284"><figcaption><a href="summary1.webp" target="_blank" rel="noopener">Open illustrated summary (new tab)</a></figcaption></figure>
+</div>
 </div>
 <div class="navigation-control-panel">
 <button class="nav-btn-modern" onclick="openTab('tab5')">&larr; Previous</button>
@@ -1257,12 +1293,11 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab7">
-
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
-<h3>course Exam</h3>
+<h3 tabindex="-1">Course exam</h3>
 
-<span>Finaly you are in the last step of achieving your Goal</span>
+<span>The exam has 20 questions and a five-minute timer. A score of 50% or higher is required for the certificate.</span>
 <h4>✅ Important Notes Before You Start the Exam</h4>
 <span style="border-left: 3px solid blueviolet;">📌 Please read these carefully before pressing the “Start Exam” button:</span>
 <ol>
@@ -1278,10 +1313,7 @@ main.main-content{min-width:0;max-width:100%}
 <span style="border-left: 3px solid blueviolet;">Leaving the page or refreshing the browser may result in automatic submission or loss of progress.</span>
 <h4>🚀 Ready to begin?</h4>
 <span style="border-left: 3px solid blueviolet; text-align: center; margin: auto;">Click the button below to start your exam. Good luck! 💪</span>
-<a href="Quiz/Quiz.html" style="text-decoration: none;">
-<p style="text-align: center; font-size: 500%;">
-<button class="button-49" role="button"><b>Go to Exam</b></button>
-</p></a>
+<a class="back-to-index compressor-linklike" href="Quiz/Quiz.html">Go to exam</a>
 </div>
 <div class="navigation-control-panel">
 <button class="nav-btn-modern" onclick="openTab('tab6')">&larr; Previous</button>
@@ -1289,7 +1321,17 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <script>
-function openTab(tabId){document.querySelectorAll(".tab-content").forEach(function(c){c.classList.remove("active")});var p=document.getElementById(tabId);if(p){p.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}}
+function openTab(tabId){
+  const panel=document.getElementById(tabId);
+  if(!panel)return;
+  document.querySelectorAll(".tab-content").forEach(section=>{
+    section.classList.toggle("active",section===panel);
+    if(section!==panel)section.querySelectorAll("video").forEach(media=>media.pause());
+  });
+  const heading=panel.querySelector("h3");
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+  window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+}
 </script>
     </main>
 

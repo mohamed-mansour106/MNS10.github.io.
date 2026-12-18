@@ -11,6 +11,10 @@
 <style>
 .et-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.et-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start}.et-nav button,.et-swap{box-sizing:border-box;min-height:44px;padding:8px 10px;border:1px solid #587492;border-radius:10px;background:#1b2739;color:#e7eef9;font:inherit;font-weight:600;cursor:pointer}.et-nav button[aria-pressed=true]{background:#183d64;border-color:#9bcfff;color:#c7e7ff}.et-view,.et-view-item,.et-view .tool-card,.et-view .two-col,.et-view .field{min-width:0}.et-view-item[hidden]{display:none!important}.et-view .tool-card{margin:0;scroll-margin-top:96px}.et-view .field{grid-template-columns:minmax(0,1fr)}.et-view .field select,.et-view .field input{width:100%;min-width:0;max-width:100%}.et-view .result-card{margin-top:12px}.et-swap{font-size:.86rem;width:max-content}.et-daq-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.et-daq-links>div{display:flex;flex-direction:column;align-items:start;gap:7px;min-width:0;padding:10px;border:1px solid #405c77;border-radius:10px}.et-daq-links small{font-weight:700;color:#a7d3fb}.et-daq-links a{margin-left:0!important;max-width:100%;white-space:normal;overflow-wrap:anywhere}.et-nav button:focus-visible,.et-swap:focus-visible{outline:2px solid #b7ddff;outline-offset:2px}@media(max-width:455px){.et-daq-links{grid-template-columns:minmax(0,1fr)}}@media(min-width:760px){.et-layout{grid-template-columns:minmax(150px,210px) minmax(0,1fr)}.et-nav{grid-template-columns:minmax(0,1fr)}.et-nav button{text-align:left}}
 </style>
+<style id="ofu-service-styles">
+#ofu-services{--svc-panel:#101b2e;--svc-card:#122239;--svc-border:#3d5574;--svc-text:#e8eef7;--svc-muted:#b8c8db;--svc-blue:#8bc5ff;--svc-btn:#b8dcff;margin:15px 0 24px;padding:clamp(14px,3vw,24px);background:var(--svc-panel);color:var(--svc-text);border:1px solid var(--svc-border);border-radius:16px;overflow-wrap:anywhere}#ofu-services *{box-sizing:border-box}#ofu-services [hidden]{display:none!important}#ofu-services p{margin:0}#ofu-services h3{font-size:clamp(1.45rem,4vw,1.85rem);margin:4px 0;line-height:1.2}#ofu-services h4{font-size:1.08rem;line-height:1.25;margin:0}#ofu-services .svc-tag{font-size:.71rem;font-weight:750;color:var(--svc-blue);letter-spacing:.12em;text-transform:uppercase}#ofu-services .svc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#ofu-services .svc-jump{display:inline-flex;min-height:44px;align-items:center;color:var(--svc-blue);text-decoration:underline}#ofu-services .svc-desc{color:var(--svc-muted);font-size:.91rem;line-height:1.5}#ofu-services .svc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}#ofu-services .svc-card{display:flex;flex-direction:column;gap:7px;background:var(--svc-card);border:1px solid var(--svc-border);border-radius:11px;padding:14px}#ofu-services .svc-card p.svc-desc{flex:1}#ofu-services button,#ofu-services .svc-mail{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:7px 12px;font:inherit;font-size:.91rem;line-height:1.25;font-weight:700;border:1px solid #769ec3;background:#1a3657;color:var(--svc-text);border-radius:8px;cursor:pointer;text-align:center}#ofu-services button:hover,#ofu-services button[aria-expanded=true],#ofu-services .svc-mail{background:var(--svc-btn);color:#0e2842;text-decoration:none}#ofu-services :focus-visible{outline:3px solid var(--svc-blue);outline-offset:3px}#ofu-services .svc-form{padding:clamp(12px,2.5vw,20px);margin:14px 0;border:1px solid #6587a9;border-radius:10px;background:#0d1a2c;scroll-margin-top:80px}#ofu-services .svc-form h4{font-size:1.35rem;margin-bottom:7px}#ofu-services .svc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px;margin-top:12px}#ofu-services .svc-field{min-width:0}#ofu-services .svc-field.svc-wide{grid-column:1/-1}#ofu-services label{display:block;color:var(--svc-text);font-size:.9rem;font-weight:700;margin-bottom:4px}#ofu-services small{font-size:.8rem;color:var(--svc-muted)}#ofu-services input:not([type=checkbox]),#ofu-services textarea{display:block;width:100%;min-height:44px;margin-bottom:3px;padding:7px 10px;border:1px solid #6a86a3;border-radius:7px;background:#0b1626;color:var(--svc-text);font:inherit;font-size:.93rem}#ofu-services textarea{min-height:78px;resize:vertical}#ofu-services .svc-check{display:flex;align-items:flex-start;gap:8px;margin:12px 0;min-height:44px}#ofu-services .svc-check input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--svc-blue)}#ofu-services .svc-actions{display:flex;gap:7px;flex-wrap:wrap}#ofu-services .svc-next{padding-top:10px;border-top:1px solid var(--svc-border);font-size:.89rem;color:var(--svc-muted)}#ofu-services .svc-next strong,#ofu-services .svc-limit strong{color:var(--svc-text)}#ofu-services .svc-limit{margin-top:9px;padding:9px 11px;border-left:3px solid #7a94b5;background:#172438;border-radius:5px;font-size:.85rem;color:var(--svc-muted)}#ofu-services .svc-draft{margin-top:12px;padding:10px;background:#142942;border-radius:8px}#ofu-services .svc-draft pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.84rem;padding:8px;background:#0c1727;margin:7px 0}#ofu-free-tools{scroll-margin-top:76px}
+@media(max-width:730px){#ofu-services .svc-cards,#ofu-services .svc-fields{grid-template-columns:minmax(0,1fr)}#ofu-services .svc-card button{align-self:flex-start}#ofu-services .svc-top{gap:1px}#ofu-services .svc-card{padding:11px}#ofu-services .svc-field.svc-wide{grid-column:auto}#ofu-services small{display:block;line-height:1.42}}
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -75,6 +79,34 @@
       <section class="section tools">
         <h2 class="section-title">Interactive Tools</h2>
         <p class="section-subtitle">Engineering calculators and conversion utilities for field work.</p>
+        <section id="ofu-services" aria-labelledby="ofu-services-title">
+          <div class="svc-top"><span class="svc-tag">Remote, scoped work</span><a href="#ofu-free-tools" class="svc-jump">Jump to free tools ↓</a></div>
+          <h3 id="ofu-services-title">Project services</h3>
+          <p class="svc-desc">Start with one CSV, one formula, or one training topic.</p>
+          <div class="svc-cards">
+            <article class="svc-card"><span class="svc-tag">01 / Data</span><h4>Well test data review</h4><p class="svc-desc">One well-test CSV → checked data, pressure and rate charts, and a printable draft report.</p><button type="button" data-ofu-service="data" aria-expanded="false" aria-controls="ofu-service-intake">Request a CSV review</button></article>
+            <article class="svc-card"><span class="svc-tag">02 / Calculator</span><h4>Engineering calculator</h4><p class="svc-desc">One engineering formula → a testable calculator with documented units, assumptions and benchmark cases.</p><button type="button" data-ofu-service="calc" aria-expanded="false" aria-controls="ofu-service-intake">Request a calculator</button></article>
+            <article class="svc-card"><span class="svc-tag">03 / Training</span><h4>Field training module</h4><p class="svc-desc">One field-training topic → slides, one worked example and a quiz with an answer key.</p><button type="button" data-ofu-service="training" aria-expanded="false" aria-controls="ofu-service-intake">Request a module</button></article>
+          </div>
+          <div id="ofu-service-intake" class="svc-form" aria-labelledby="ofu-intake-title" hidden>
+            <h4 id="ofu-intake-title" tabindex="-1"></h4>
+            <p id="ofu-intake-intro" class="svc-desc"></p>
+            <form id="ofu-request" autocomplete="off">
+              <div class="svc-fields" id="ofu-intake-fields"></div>
+              <label class="svc-check"><input type="checkbox" required> <span>I understand the scope and will not include files or confidential details in my first request.</span></label>
+              <div class="svc-actions"><button type="submit">Prepare email draft</button><button type="button" id="ofu-intake-close">Close form</button></div>
+            </form>
+            <div id="ofu-intake-draft" class="svc-draft" tabindex="-1" role="region" aria-label="Your request draft" hidden>
+              <p><strong>Draft ready. Nothing has been sent.</strong></p>
+              <p class="svc-desc">Open your email app, review the draft and send it. If no app opens, copy the draft into a new email to <span id="ofu-intake-address"></span>.</p>
+              <pre id="ofu-intake-body"></pre><a id="ofu-intake-mail" class="svc-mail" href="mailto:">Open email draft</a>
+            </div>
+          </div>
+          <p class="svc-next"><strong>What happens next:</strong> A person at OFU reviews every emailed request and confirms scope, price and timing before work starts. This site does not accept uploads. If we need a CSV, we agree how to receive an authorized, de-identified file privately.</p>
+          <p class="svc-limit"><strong>Data review scope:</strong> Remote data checking and draft reporting only. No onsite calibration, equipment or operational sign-off, or pressure transient analysis (PTA) services, including KAPPA Saphir-equivalent results. Calculators and training materials do not authorize field work.</p>
+        </section>
+        <h3 class="section-title" id="ofu-free-tools">Free interactive tools</h3>
+
 
         <div class="tool-card" id="converter">
           <div class="tool-head">⇄ Unit Converter</div>
@@ -402,6 +434,80 @@ const from=document.getElementById('conv-from'),to=document.getElementById('conv
 const daq=panels[3],links=[...daq.querySelectorAll(':scope > a')];if(links.length===2){const group=document.createElement('div');group.className='et-daq-links';daq.insertBefore(group,links[0]);links.forEach((a,i)=>{const tile=document.createElement('div');const kicker=document.createElement('small');kicker.textContent=i?'Simulation only':'FieldNotes Pro';tile.append(kicker,a);group.append(tile);});}
 function syncHash(){const raw=location.hash.slice(1);if(!raw)return;const ix=panels.findIndex(p=>p.id===raw||p.querySelector('[id]')&&document.getElementById(raw)?.closest('.tool-card')===p);if(ix>=0){show(ix);requestAnimationFrame(()=>panels[ix].scrollIntoView({block:'start'}));}}
 show(0);window.addEventListener('hashchange',syncHash);window.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(syncHash),{once:true});})();
+</script>
+<script id="ofu-service-intake-script">
+(() => {
+  'use strict';
+  const address = 'midomans987654321@gmail.com';
+  const services = {
+    data: { title: 'Well test data review', intro: 'Describe one CSV without attaching it. We can check timestamps, units, gaps, duplicates and unusual readings. Charts depend on available readings. We do not overwrite your source, guess missing values, calibrate equipment, sign off operations or provide PTA.', fields: [
+      ['Time and units', 'Example: elapsed time (s), wellhead pressure (psig), oil (bbl/d), gas (MMscfd). Mark unknowns.', true],
+      ['What should we check?', 'Describe the interval, known events or the issue without well or client identifiers.', true],
+      ['Missing columns or known issues', 'Example: rates were not recorded for the first 20 minutes.', false]] },
+    calc: { title: 'Engineering calculator', intro: 'We confirm the formula, its source and where it applies. The calculator includes units, limits, assumptions and expected-versus-actual benchmark results. It is not certified engineering design.', fields: [
+      ['Formula or reference', 'Use a shareable formula or cite its source, revision and section.', true],
+      ['Inputs, outputs and units', 'List what the calculator takes in and returns. Mark unknown units.', true],
+      ['Assumptions or benchmark', 'List any known limits, or give sample inputs and an expected result.', false]] },
+    training: { title: 'Field training module', intro: 'We agree on one learning objective and audience. The module includes slides, one worked example and a quiz with answers. It does not replace site procedures or grant certification.', fields: [
+      ['Training topic', 'Example: reading a Barton chart.', true],
+      ['Audience and experience', 'Example: first-year well testing technicians.', true],
+      ['What should learners be able to do?', 'Give one skill. You can add a preferred length or language.', true]] }
+  };
+  const get = id => document.getElementById(id);
+  const form = get('ofu-request'), intake = get('ofu-service-intake'), fields = get('ofu-intake-fields');
+  const draft = get('ofu-intake-draft'), body = get('ofu-intake-body'), mail = get('ofu-intake-mail');
+  const openers = [...document.querySelectorAll('#ofu-services [data-ofu-service]')];
+  let opener = null;
+  const clearDraft = () => { draft.hidden = true; body.textContent = ''; mail.removeAttribute('href'); };
+  function close() {
+    form.reset(); fields.replaceChildren(); clearDraft(); intake.hidden = true;
+    if (opener) { opener.setAttribute('aria-expanded','false'); opener.focus(); opener = null; }
+  }
+  for (const btn of openers) btn.addEventListener('click', () => {
+    if (opener === btn) { close(); return; }
+    opener = btn;
+    for (const b of openers) b.setAttribute('aria-expanded', String(b === btn));
+    form.reset(); clearDraft(); fields.replaceChildren();
+    const { title, intro, fields: definitions } = services[btn.dataset.ofuService];
+    get('ofu-intake-title').textContent = title;
+    get('ofu-intake-intro').textContent = intro;
+    for (const [i, [text, hint, required]] of definitions.entries()) {
+      const group = document.createElement('div'); group.className = 'svc-field' + (i === 0 ? ' svc-wide' : '');
+      const input = document.createElement('textarea'); input.id = 'ofu-intake-field-' + i;
+      input.rows = 2; input.maxLength = 160; input.required = required;
+      input.setAttribute('aria-describedby', input.id + '-hint');
+      const label = document.createElement('label'); label.htmlFor = input.id;
+      label.textContent = text + (required ? ' (required)' : ' (optional)');
+      const help = document.createElement('small'); help.id = input.id + '-hint'; help.textContent = hint + ' (160 characters max.)';
+      input.addEventListener('input', () => input.setCustomValidity(''));
+      group.append(label,input,help); fields.append(group);
+    }
+    intake.hidden = false;
+    get('ofu-intake-title').focus({ preventScroll:true }); intake.scrollIntoView({ block:'start' });
+  });
+  get('ofu-intake-close').addEventListener('click', close);
+  form.addEventListener('input', clearDraft);
+  form.addEventListener('submit', e => {
+    e.preventDefault(); if (!opener) return;
+    const { title, fields: definitions } = services[opener.dataset.ofuService];
+    const lines = [];
+    for (const [i, [label, , required]] of definitions.entries()) {
+      const input = get('ofu-intake-field-' + i);
+      const val = input.value.trim();
+      if (required && !val) { input.setCustomValidity('Enter a short description.'); input.reportValidity(); return; }
+      if (val) lines.push(label + ': ' + val);
+    }
+    const subject = 'OFU project request: ' + title;
+    const text = 'Hello OFU,\r\n\r\nI would like to request: ' + title + '\r\n\r\n' + lines.join('\r\n');
+    const safeEncode = value => encodeURIComponent(Array.from(value, c => c.length === 1 && /[\uD800-\uDFFF]/.test(c) ? '\uFFFD' : c).join(''));
+    const link = 'mailto:' + address + '?subject=' + safeEncode(subject) + '&body=' + safeEncode(text);
+    get('ofu-intake-address').textContent = address;
+    body.textContent = 'Subject: ' + subject + '\n\n' + text;
+    mail.hidden = link.length > 1800;
+    if (!mail.hidden) mail.href = link;
+    draft.hidden = false; draft.focus();
+  });
+})();
 </script>
 </body>
 </html>

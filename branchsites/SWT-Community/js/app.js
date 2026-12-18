@@ -696,3 +696,109 @@ window.addEventListener('beforeunload', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountEquipmentIndex, {once:true});
   else mountEquipmentIndex();
 })();
+
+// OFU Course Index for the audited Learn tabbed course pages. Original tabs own progress and navigation.
+(() => {
+  const routes = new Set([
+    "SWT-Community/Learn/Courses/Basic_OilField_Calculations/Basic_OilField_Calculations.html",
+    "SWT-Community/Learn/Courses/Well_Testing_crash_course/Well_Testing_crash_course.html",
+    "SWT-Community/Learn/Courses/Multistage_pump/Multistage_pump.html",
+    "SWT-Community/Learn/Courses/High_Press_Strainer/High_Press_Strainer.html",
+    "SWT-Community/Learn/Courses/Heater/Heater.html",
+    "SWT-Community/Learn/Courses/Gas_Oil_Ratio/Gas_Oil_Ratio.html"
+]);
+  const css = `
+    .ofu-course-index-view[hidden],.ofu-course-tabs-hidden{display:none!important}
+    .ofu-course-index-view{max-width:1000px;margin:25px auto;padding:clamp(18px,4vw,30px);box-sizing:border-box;border-radius:18px;border:1px solid #263449;background:#101827;color:#fff;min-width:0}
+    .ofu-course-index-view .ofu-index-title{border-left:5px solid #ffcc00;padding-left:14px;color:#ffcc00;font-size:clamp(1.3rem,4vw,1.75rem);margin:0 0 26px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
+    .ofu-course-index-view .ofu-modules-title{color:#38bdf8;font-size:1.08rem;margin:0 0 16px;text-align:left}
+    .ofu-course-index-view .ofu-module-card{display:grid;grid-template-columns:46px minmax(0,1fr) 24px;align-items:center;width:100%;box-sizing:border-box;text-align:left;gap:12px;color:#f5f7ff;background:#192131;border:1px solid #303c4f;border-radius:14px;padding:14px;margin:0 0 12px;font:inherit;cursor:pointer}
+    .ofu-course-index-view .ofu-module-card:hover,.ofu-course-index-view .ofu-module-card:focus-visible{border-color:#38bdf8;background:#203346}
+    .ofu-course-index-view .ofu-module-count{display:grid;place-items:center;color:#00e6f6;background:#113458;min-height:44px;border-radius:11px;font-weight:700}
+    .ofu-course-index-view .ofu-module-label{font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+    .ofu-course-index-view .ofu-module-arrow{color:#00e6f6;text-align:right}
+    .tab-content>.ofu-module-back{display:inline-block;background:#102b40;color:#7dd3fc;padding:10px 14px;border:1px solid #326182;border-radius:8px;margin:12px 0 16px;font-weight:700;cursor:pointer}
+    .tab-content>.ofu-module-back:hover,.tab-content>.ofu-module-back:focus-visible{border-color:#7dd3fc;background:#153951}
+    @media(max-width:420px){.ofu-course-index-view .ofu-module-card{grid-template-columns:40px minmax(0,1fr) 16px;gap:10px;padding:12px}.ofu-course-index-view .ofu-module-count{min-height:40px}}
+  `;
+  function make(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function mount() {
+    if (!routes.has(location.pathname.split('/branchsites/').pop()) || typeof window.openTab !== 'function') return;
+    const tabs = document.querySelector('main .tabs-container');
+    if (!tabs || tabs.querySelector('.course-index') || document.getElementById('ofu-course-index')) return;
+    const panes = Array.from(tabs.querySelectorAll(':scope > .tab-content'));
+    if (panes.length < 2 || !panes.every(p => /^tab\d+$/.test(p.id))) return;
+    const style = document.createElement('style');
+    style.textContent = css;
+    document.head.append(style);
+    const index = make('section', 'ofu-course-index-view');
+    index.id = 'ofu-course-index';
+    index.setAttribute('aria-labelledby', 'ofu-course-index-title');
+    const header = tabs.closest('main').querySelector('h1');
+    const course = header && header.textContent.trim();
+    const title = make('h2', 'ofu-index-title', course ? `${course} \u2013 Course Index` : 'Course Index');
+    title.id = 'ofu-course-index-title';
+    title.tabIndex = -1;
+    index.append(title, make('h3', 'ofu-modules-title', 'Course Modules'));
+    let last = null;
+    const showIndex = (focus) => {
+      tabs.querySelectorAll('video').forEach(v => { if (!v.paused) v.pause(); });
+      tabs.classList.add('ofu-course-tabs-hidden');
+      index.hidden = false;
+      if (focus) {
+        window.scrollTo(0, 0);
+        (last || title).focus({preventScroll:true});
+      }
+    };
+    const showPane = id => {
+      index.hidden = true;
+      tabs.classList.remove('ofu-course-tabs-hidden');
+      window.openTab(id);
+    };
+    let count = 0;
+    panes.forEach(pane => {
+      const heading = pane.querySelector('.explain-modern h3,.explain-modern h2,.explain-modern h4') || pane.querySelector('h2,h3,h4');
+      const label = heading && heading.textContent.trim().replace(/\s+/g, ' ');
+      const back = make('button', 'ofu-module-back', 'Back to Course Index');
+      back.type = 'button';
+      back.addEventListener('click', () => showIndex(true));
+      pane.prepend(back);
+      if (!label) return;
+      const card = make('button', 'ofu-module-card');
+      card.type = 'button';
+      card.dataset.ofuTab = pane.id;
+      const number = make('span', 'ofu-module-count', String(++count).padStart(2, '0'));
+      const arrow = make('span', 'ofu-module-arrow', '\u2192');
+      number.setAttribute('aria-hidden', 'true');
+      arrow.setAttribute('aria-hidden', 'true');
+      card.append(number, make('span', 'ofu-module-label', label), arrow);
+      card.addEventListener('click', () => {
+        last = card;
+        showPane(pane.id);
+        back.focus({preventScroll:true});
+      });
+      index.append(card);
+    });
+    tabs.before(index);
+    function routeFragment() {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+      if (!id || id === index.id) { showIndex(false); return; }
+      const target = document.getElementById(id) || Array.from(document.getElementsByName(id))[0];
+      const pane = target && target.closest('.tab-content');
+      if (pane && panes.includes(pane)) {
+        showPane(pane.id);
+        if (target !== pane) requestAnimationFrame(() => target.scrollIntoView());
+      } else { index.hidden = true; tabs.classList.remove('ofu-course-tabs-hidden'); }
+    }
+    routeFragment();
+    window.addEventListener('hashchange', routeFragment);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
+  else mount();
+})();

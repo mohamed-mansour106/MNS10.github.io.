@@ -192,9 +192,9 @@ canvas{position:absolute;inset:0;touch-action:none}
 #voyage-status,#rigup-state{grid-column:span 3;color:#c8e5ef;font:12px/1.35 system-ui;text-align:left;padding:2px 0;margin:0;min-width:0}
 #voyage-bar .voyage-title{grid-column:span 3;display:none}
 #dashboard{position:fixed;left:auto;right:10px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 62px);z-index:1004;width:min(calc(100% - 20px),440px);max-height:46dvh;height:auto;overflow:auto;overscroll-behavior:contain;display:none;box-sizing:border-box;border:1px solid #4f6f83;border-radius:12px;padding:10px;background:var(--new-bg);box-shadow:0 4px 18px #07172577;color:var(--new-text)}
-#dashboard.equipment-open,#dashboard.operator-open,#dashboard.gauges-open{display:block}
+#dashboard.equipment-open,#dashboard.gauges-open{display:block}
 #dashboard .dash-section{border:none;display:none;overflow:visible;padding:0;color:var(--new-text);font:13px/1.32 system-ui}
-#dashboard.equipment-open .equipment-tray,#dashboard.operator-open .operator-tray,#dashboard.gauges-open .gauges-tray{display:block}
+#dashboard.equipment-open .equipment-tray,#dashboard.gauges-open .gauges-tray{display:block}
 #dashboard .dash-section h4{text-align:left}#equipment-name{font:700 14px/1.2 system-ui;text-align:left;color:#c7fff0;margin:0 0 4px}
 #dynamic-ui{min-height:0;display:block;height:auto;line-height:1.35;text-align:left}#dynamic-ui .ctx-info{font-size:13px;color:#d1e8f2}
 .gauge-container{padding:6px 16px;justify-content:center;gap:40px}.move-controls{margin:0 auto}.btn-ctrl{min-width:44px;min-height:44px}
@@ -365,6 +365,16 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
 #ofu-oil-view-grade{color:#8ae1ca;font-weight:700;font-size:24px}
 #ofu-oil-view-host{position:fixed;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:8px;right:8px;z-index:1200;max-width:440px;margin:auto}
 @media(max-width:340px){#ofu-oil-view-host{top:max(76px,calc(env(safe-area-inset-top) + 66px))}}
+</style>
+<style>
+#operator-movement{position:fixed;z-index:1501;left:max(10px,env(safe-area-inset-left));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 60px);padding:5px;border:1px solid #4f6f83;border-radius:12px;background:#0a1e2ded;color:#ecfaff;box-shadow:0 4px 14px #07172566}
+#operator-movement .move-controls{display:grid;grid-template-columns:repeat(3,44px);gap:4px;width:auto;max-width:none}
+#operator-movement .btn-ctrl{box-sizing:border-box;width:44px;height:44px;padding:0;font:700 24px/1 system-ui;background:#152f42;color:#ecfaff;border-color:#527185;touch-action:none}
+#operator-movement .btn-ctrl.is-held{background:#176153;border-color:#93e5cc}
+body.operator-walking #menu-sheet,body.operator-walking #dashboard{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 172px)}
+body.operator-walking #menu-sheet{max-height:min(60dvh,calc(100dvh - 268px))}
+body.operator-walking #dashboard{max-height:min(46dvh,calc(100dvh - 268px))}
+body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 172px)}
 </style>
 </head>
 <body>
@@ -631,15 +641,13 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
     </section>
 
     <div id="choke-tags" aria-hidden="true" hidden></div>
-    <div id="dashboard">
-        <div class="dash-section operator-tray">
-            <div class="section-head"><h4>Operator controls</h4><button class="panel-close" type="button" id="close-operator">Close</button></div>
+    <div id="operator-movement" role="group" aria-label="Operator movement" hidden>
             <div class="move-controls">
                 <div></div> <button class="btn-ctrl" id="btn-f" type="button" aria-label="Move forward">↑</button> <div></div>
                 <button class="btn-ctrl" id="btn-l" type="button" aria-label="Turn left">←</button> <button class="btn-ctrl" id="btn-b" type="button" aria-label="Move backward">↓</button> <button class="btn-ctrl" id="btn-r" type="button" aria-label="Turn right">→</button>
             </div>
-        </div>
-
+    </div>
+    <div id="dashboard">
         <div class="dash-section equipment-tray">
             <div class="section-head"><h4>Equipment controls</h4><button class="panel-close" type="button" id="close-equipment">Close</button></div>
             <p id="equipment-name" aria-live="polite" hidden></p>
@@ -707,11 +715,13 @@ button:focus-visible{outline:2px solid #c6fff0;outline-offset:2px}button:disable
     <script src="../simulator/three.min.js"></script>
     <script src="../simulator/GLTFLoader.js"></script>
     <script src="../simulator/OrbitControls.js"></script>
+    <script src="offshore-operator-r03.js"></script>
 
     <script>
         // Offshore Well Testing Simulator - training simulation only.
         const DECK = 6.06;
         let scene, camera, renderer, controls, loader, worker, rig;
+        let offshoreOperatorAnimation = null, lastOperatorFrame = null;
         let isWorkerView = false;
         const sim = { choke: 0, press: 120, isOpen: false, tankLevel: 0 };
         const moveState = { f: false, b: false, l: false, r: false };
@@ -848,7 +858,7 @@ return fitSeparatorInterior;})();
             if(!separatorInterior||separatorView)return;
             if(chokeView)restoreManifoldView();if(tankView)closeTankView();
             separatorView={pos:camera.position.clone(),target:controls.target.clone()};
-            isWorkerView=false;controls.enabled=true;id('sim-camera').setAttribute('aria-pressed','false');
+            setOperatorView(false);
             if(vessel)vessel.traverse(o=>o.layers.enable(2));
             camera.layers.set(2);document.body.classList.add('sep-inspecting');id('separator-panel').hidden=false;id('separator-hud').hidden=false;sepText('separator-focus','Back to scene');
             paintSeparator();
@@ -976,8 +986,7 @@ return fitSeparatorInterior;})();
             if(tankView)closeTankView();
             if (!manifoldMesh) return;
             if (!chokeView) chokeView = { pos:camera.position.clone(), target:controls.target.clone(), worker:isWorkerView, equipment:selectedMachine };
-            isWorkerView = false;
-            controls.enabled = true;
+            setOperatorView(false);
             controls.enablePan = false;
             controls.minDistance = 2;
             handleSelection('ChokeManifold');
@@ -993,7 +1002,6 @@ return fitSeparatorInterior;})();
             controls.target.copy(center);
             camera.position.copy(center).add(offset);
             controls.update();
-            document.getElementById('sim-camera').setAttribute('aria-pressed','false');
             document.getElementById('choke-focus').textContent='Back to scene';
             document.getElementById('choke-tags').hidden=false;
             document.getElementById('choke-reset-view').hidden=false;
@@ -1004,12 +1012,10 @@ return fitSeparatorInterior;})();
             chokeView = null;
             controls.enablePan = true;
             controls.minDistance = 0;
-            isWorkerView = old.worker;
-            controls.enabled = !isWorkerView;
+            setOperatorView(old.worker);
             controls.target.copy(old.target);
             camera.position.copy(old.pos);
             controls.update();
-            document.getElementById('sim-camera').setAttribute('aria-pressed',String(isWorkerView));
             document.getElementById('choke-focus').textContent='Choke';
             document.getElementById('choke-tags').hidden=true;
             document.getElementById('choke-reset-view').hidden=true;
@@ -1144,7 +1150,7 @@ return fitSeparatorInterior;})();
             stopTankCase();
             if(!tankView)return;
             const old=tankView;tankView=null;camera.layers.mask=old.layers;showTankCutaway(false);controls.target.copy(old.target);camera.position.copy(old.pos);controls.update();
-            controls.enabled=!old.worker;isWorkerView=old.worker;document.getElementById('sim-camera').setAttribute('aria-pressed',String(old.worker));
+            setOperatorView(old.worker);
             document.getElementById('tank-focus').textContent='Oil Tank';
             if(old.equipment)handleSelection(old.equipment);
             else{selectedMachine=null;document.getElementById('equipment-name').hidden=true;document.getElementById('dynamic-ui').textContent='Select equipment in the scene to see its controls.';}
@@ -1156,7 +1162,7 @@ return fitSeparatorInterior;})();
             if(tankView){closeTankView();return;}
             tankView={target:controls.target.clone(),pos:camera.position.clone(),equipment:selectedMachine,worker:isWorkerView,layers:camera.layers.mask};
             showTankCutaway(true);
-            isWorkerView=false;controls.enabled=true;document.getElementById('sim-camera').setAttribute('aria-pressed','false');handleSelection('SurgeTank');
+            setOperatorView(false);handleSelection('SurgeTank');
             const compact=window.innerWidth<760;
             const c=rig.localToWorld(oilTank.position.clone().add(new THREE.Vector3(.1,compact?1.13:2.5,0)));
             scene.children.filter(o=>o.isLight).forEach(o=>o.layers.enable(3));
@@ -1654,10 +1660,10 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         }
         function showEquipment(key){
             if(key==='Separator'){closeEquipment();return;}
-            displaySheet('');id('dashboard').classList.add('equipment-open');id('dashboard').classList.remove('operator-open','gauges-open');
+            displaySheet('');id('dashboard').classList.add('equipment-open');id('dashboard').classList.remove('gauges-open');
             if(key==='SandFilter'||key==='HeatExchanger'||key==='ReinjectionPump'||key==='WingHose'||key==='ReinjectionHose')id('rigup-legend').hidden=true;
         }
-        function closeEquipment(){ id('dashboard').classList.remove('equipment-open','operator-open','gauges-open'); }
+        function closeEquipment(){ id('dashboard').classList.remove('equipment-open','gauges-open'); }
         function setupCompactUI(){
             id('nav-voyage').onclick=()=>displaySheet(id('voyage-bar').hidden?'voyage':'');
             id('nav-controls').onclick=()=>displaySheet(id('menu-quick').hidden?'controls':'');
@@ -1666,10 +1672,9 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             id('stern-view').onclick=()=>showOverview('stern');
             id('bow-view').onclick=()=>showOverview('bow');
             id('close-equipment').onclick=()=>{if(chokeView)restoreManifoldView();if(tankView)closeTankView();closeEquipment();};
-            id('menu-gauges').onclick=()=>{displaySheet('');id('dashboard').classList.remove('equipment-open','operator-open');id('dashboard').classList.toggle('gauges-open');};
+            id('menu-gauges').onclick=()=>{displaySheet('');id('dashboard').classList.remove('equipment-open');id('dashboard').classList.toggle('gauges-open');};
             id('close-gauges').onclick=()=>id('dashboard').classList.remove('gauges-open');
-            id('menu-operator').onclick=()=>{displaySheet('');if(!isWorkerView)toggleCamera();id('dashboard').classList.remove('equipment-open');id('dashboard').classList.toggle('operator-open',isWorkerView);};
-            id('close-operator').onclick=()=>showOverview();
+            id('menu-operator').onclick=()=>{displaySheet('');if(!isWorkerView)toggleCamera();closeEquipment();};
             id('sep-close').onclick=()=>restoreSeparatorView();
             for(const q of ['choke-focus','tank-focus','separator-focus','lineup-open','sim-camera'])id(q).addEventListener('click',()=>displaySheet(''));
             for(const [id0,key] of [['inspect-wing','WingHose'],['inspect-production','ReinjectionHose']])id(id0).onclick=()=>handleSelection(key);
@@ -1953,13 +1958,22 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 vessel.traverse(o=>{if(o.isMesh)o.layers.enable(0);});
             });
             loadAsset('offshore-coflexip-rigup.glb',configureHoses);
-            loadAsset('../simulator/worker.glb', (g) => {
+            const mountDeckOperator = (model, tick = null) => {
+                worker=new THREE.Group();worker.name='Operator';worker.position.set(20,DECK,5);worker.add(model);rig.add(worker);
+                offshoreOperatorAnimation = tick;
+                groundOffshoreOperator();
+            };
+            const loadLegacyDeckOperator = () => loadAsset('../simulator/worker.glb', (g) => {
                 const model=g.scene, b=new THREE.Box3().setFromObject(model);
                 const scale=1.78/Math.max(.001,b.max.y-b.min.y);
                 model.scale.setScalar(scale);model.position.y-=b.min.y*scale;
-                worker=new THREE.Group();worker.name='Operator';worker.position.set(20,DECK,5);worker.add(model);rig.add(worker);
-                groundOffshoreOperator();
+                mountDeckOperator(model);
             });
+            if (window.OFUOffshoreOperatorR03) {
+                window.OFUOffshoreOperatorR03.load(loader, ({ model, tick }) => mountDeckOperator(model, tick), loadLegacyDeckOperator);
+            } else {
+                loadLegacyDeckOperator();
+            }
             loadAsset('choke_manifold_interactive.glb', (gltf) => {
                 try { mountManifold(gltf); } catch (e) { manifoldLoad = 'fallback'; console.warn('Choke model issue', e); }
             });
@@ -2000,10 +2014,20 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         }
 
         function setupControls() {
-            const bind = (id, key) => {
-                const el = document.getElementById(id);
-                el.onmousedown = el.ontouchstart = (e) => { e.preventDefault(); moveState[key] = true; };
-                el.onmouseup = el.onmouseleave = el.ontouchend = el.ontouchcancel = () => moveState[key] = false;
+            const bind = (buttonId, key) => {
+                const el = id(buttonId);
+                let pointer = null, keyboard = false;
+                const sync = () => { moveState[key] = isWorkerView && (pointer !== null || keyboard); el.classList.toggle('is-held', moveState[key]); };
+                el.addEventListener('pointerdown', e => {
+                    if (!isWorkerView || e.button !== 0 || pointer !== null) return;
+                    e.preventDefault(); pointer=e.pointerId; el.setPointerCapture(pointer); sync();
+                });
+                for(const event of ['pointerup','pointercancel','lostpointercapture']) el.addEventListener(event,e=>{if(e.pointerId===pointer){pointer=null;sync();}});
+                const actionKey = e => e.key===' ' || e.key==='Enter';
+                el.addEventListener('keydown',e=>{if(actionKey(e)&&isWorkerView){e.preventDefault();keyboard=true;sync();}});
+                el.addEventListener('keyup',e=>{if(actionKey(e)){e.preventDefault();keyboard=false;sync();}});
+                el.addEventListener('blur',()=>{keyboard=false;sync();});
+                el.addEventListener('operatorstop',()=>{if(pointer!==null&&el.hasPointerCapture(pointer))el.releasePointerCapture(pointer);pointer=null;keyboard=false;sync();});
             };
             bind('btn-f', 'f'); bind('btn-b', 'b'); bind('btn-l', 'l'); bind('btn-r', 'r');
 
@@ -2016,7 +2040,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             window.addEventListener('keydown', e => {
                 if (!e.repeat && e.key.toLowerCase() === 'c' && !e.target.matches('input, textarea, select, [contenteditable]')) toggleCamera();
             });
-            window.addEventListener('blur', () => { for(const key of Object.keys(moveState)) moveState[key] = false; });
+            window.addEventListener('blur', stopOperatorMovement);
+            document.addEventListener('visibilitychange',()=>{if(document.hidden)stopOperatorMovement();});
             const surface = renderer.domElement;
             let touchOrigin = null;
             surface.addEventListener('pointerdown', e => { touchOrigin = e.isPrimary ? [e.clientX,e.clientY] : null; });
@@ -2071,14 +2096,23 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             });
         }
 
+        function stopOperatorMovement(){
+            for(const key of Object.keys(moveState))id('btn-'+key).dispatchEvent(new Event('operatorstop'));
+        }
+        function setOperatorView(active){
+            isWorkerView=active;
+            controls.enabled=!active;
+            id('operator-movement').hidden=!active;
+            document.body.classList.toggle('operator-walking',active);
+            id('sim-camera').setAttribute('aria-pressed',String(active));
+            if(!active)stopOperatorMovement();
+        }
         function toggleCamera() {
             if (!controls || !worker) return;
             if(separatorView)restoreSeparatorView();
             if (chokeView) restoreManifoldView();
             if (tankView) closeTankView();
-            isWorkerView = !isWorkerView;
-            controls.enabled = !isWorkerView;
-            document.getElementById('sim-camera').setAttribute('aria-pressed', String(isWorkerView));
+            setOperatorView(!isWorkerView);
             if (!isWorkerView) { frameOverview(); }
         }
 
@@ -2097,11 +2131,19 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(controls && !isWorkerView) controls.update();
 
             if (worker) {
+                const beforeX=worker.position.x, beforeZ=worker.position.z;
+                const dt=lastOperatorFrame===null ? 0 : (now-lastOperatorFrame)/1000;
+                lastOperatorFrame=now;
                 if (moveState.f) worker.translateZ(0.12); if (moveState.b) worker.translateZ(-0.12);
                 if (moveState.l) worker.rotation.y += 0.05; if (moveState.r) worker.rotation.y -= 0.05;
                 worker.position.x=Math.min(58.5,Math.max(1.2,worker.position.x));
                 worker.position.z=Math.min(7.1,Math.max(-7.1,worker.position.z));
                 if(moveState.f||moveState.b)groundOffshoreOperator();
+                if (offshoreOperatorAnimation) {
+                    const travel = Math.hypot(worker.position.x-beforeX, worker.position.z-beforeZ);
+                    const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;
+                    offshoreOperatorAnimation(now, signedVelocity);
+                }
                 if (isWorkerView) {
                     const offset = new THREE.Vector3(0, 2.6, -5).applyQuaternion(worker.quaternion);
                     camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));

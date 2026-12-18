@@ -624,7 +624,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
   <button id="ofu-case-oil-view" type="button" aria-describedby="ofu-oil-view-availability">Oil Manifold · Identify the oil route</button>
   <p id="ofu-oil-view-availability" hidden>Available when the skid is loaded and the vessel is not under way.</p>
   <button id="ofu-case-crane-deck" type="button" hidden>Deck crane · Move a disconnected skid</button>
-  <button id="ofu-case-crane-hose" type="button" hidden>Coflexip · Rig up and rig down by crane</button>
+  <button id="ofu-case-crane-hose" type="button" hidden>Coflexip · Rig up and rig down both hoses by crane</button>
   <p id="ofu-crane-work-availability" hidden>Berth at Well A or Well B to use the hose practice.</p>
   <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
@@ -1753,9 +1753,9 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 onFocus:frameDeckCrane,mayMove:()=>mayOpenDeckCrane()&&!isWorkerView&&!separatorView&&!chokeView&&!tankView});
             id('menu-crane').onclick=openDeckCrane;
             if(window.OFUCraneWorkPanel?.mount){
-                craneJobPanel=window.OFUCraneWorkPanel.mount({panel:id('ofu-crane-panel'),near:(a,b)=>!!a&&a.distanceTo(b)<.26,
+                craneJobPanel=window.OFUCraneWorkPanel.mount({panel:id('ofu-crane-panel'),near:(a,b,profile)=>!!a&&a.distanceTo(b)<(profile==='hose'?.095:.26),onGuideStop:()=>deckCrane?.pauseGuide?.(),
                     readHook:()=>deckCrane?.hookPoint?.(),controller:()=>craneControls,
-                    drive:(target,dt,carried)=>{const current=deckCrane?.guide?.(target,dt,carried);if(current){craneControls.adopt?.(current);deckCrane.frameLoad?.({fitDeckInspection,rig,target:deckCrane.hookPoint()});}return current;}});
+                    drive:(target,dt,carried,profile)=>{const current=deckCrane?.guide?.(target,dt,carried,profile);if(current){craneControls.adopt?.(current);deckCrane.frameLoad?.({fitDeckInspection,rig,target:deckCrane.hookPoint(),dt:profile==='hose'?dt:null});}return current;}});
                 id('ofu-case-crane-deck').onclick=()=>startCraneWork('deck');
                 id('ofu-case-crane-hose').onclick=()=>startCraneWork('hose');
             }
@@ -1766,18 +1766,24 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                available:()=>!!craneControls?.active&&!voyage.sailing&&berth===voyage.at,onChange:()=>deckCrane.clearGuide?.()};
             let view,title;
             if(kind==='hose'){
-                const ends=wingEndpoints(),group=hoseGroups.find(([k,g])=>k===berth&&g.visible)?.[1];
-                if(!ends||!group||!deckCrane.workSpots?.hose)return;
-                const fixed=rig.worldToLocal(ends.deck.getWorldPosition(V(0,0,0))),tree=rig.worldToLocal(ends.tree.getWorldPosition(V(0,0,0)));
-                view=window.OFUCraneHoseView.make({...options,group,fixed,tree,home:V(...deckCrane.workSpots.hose)});
-                title='Coflexip rig up / rig down';
+                const group=hoseGroups.find(([k,g])=>k===berth&&g.visible)?.[1], orange=wingEndpoints();
+                const cyan={deck:group?.getObjectByName('rigup_PORT_reinjection_to_production_DECK'),tree:group?.getObjectByName('rigup_PORT_reinjection_to_production_TREE')};
+                const positions=deckCrane.workSpots;
+                if(!orange||!group||!cyan.deck||!cyan.tree||!positions?.hose||!positions.reinjection)return;
+                let sequence=null;
+                const rigPoint=o=>rig.worldToLocal(o.getWorldPosition(V(0,0,0)));
+                const wing=window.OFUCraneHoseView.make({...options,group,line:'wing',fixed:rigPoint(orange.deck),tree:rigPoint(orange.tree),home:V(...positions.hose),isActive:()=>!!sequence&&sequence.current()===wing});
+                const reinjection=window.OFUCraneHoseView.make({...options,group,line:'reinjection',fixed:rigPoint(cyan.deck),tree:rigPoint(cyan.tree),home:V(...positions.reinjection),isActive:()=>!!sequence&&sequence.current()===reinjection});
+                sequence=window.OFUCraneWork.hoseSequence({wing,reinjection});
+                view={task:sequence,tick:now=>{wing.tick(now);reinjection.tick(now);},close:()=>{wing.close();reinjection.close();}};
+                title='Coflexip · Rig up and rig down both hoses';
             }else{
                 const positions=deckCrane.workSpots?.deck;if(positions?.length!==2)return;
                 view=window.OFUCraneDeckView.make({...options,pickup:V(...positions[0]),landing:V(...positions[1])});
                 title='Move a disconnected practice skid';
             }
             id('ofu-case-picker').close();openDeckCrane();
-            if(!craneControls.active||!craneJobPanel.open({title,view})){view.close();return;}
+            if(!craneControls.active||!craneJobPanel.open({title,view,profile:kind==='hose'?'hose':'deck'})){view.close();return;}
             deckCrane.frameLoad?.({fitDeckInspection,rig,target:view.task.status().target});
         }
         function setupCompactUI(){

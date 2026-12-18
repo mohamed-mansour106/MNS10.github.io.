@@ -41,5 +41,17 @@ function deckTask({near,readHook,pickup,landing,onChange,available,beforeAct=()=
   }
   return {status,act,carried:carrying,end:()=>carrying()?readHook():current,final:()=>step===2};
 }
-global.OFUCraneWork={hoseTask,deckTask};
+function hoseSequence({wing,reinjection}){
+ const lines=[wing,wing,reinjection,reinjection,reinjection,reinjection,wing,wing];
+ let step=0;
+ const current=()=>lines[step]||null;
+ function status(){
+  const view=current();if(!view)return {step:9,target:null,action:'Complete',hint:'Both hoses are back in their deck cradles.'};
+  const state=view.task.status(),label=view===wing?'Wing-to-Choke':'Reinjection';
+  return {...state,step:step+1,hint:`${step<4?'Rig up':'Rig down'} ${step%4+1}/4 · ${label}. ${state.hint}`};
+ }
+ function act(){const view=current();if(!view||!view.task.act())return false;step++;return true;}
+ return {status,act,carried:()=>!!current()?.task.carried(),current,final:()=>step===8};
+}
+global.OFUCraneWork={hoseTask,deckTask,hoseSequence};
 })(typeof window==='undefined'?globalThis:window);

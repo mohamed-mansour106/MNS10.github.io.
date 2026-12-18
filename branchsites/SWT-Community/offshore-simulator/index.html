@@ -428,10 +428,58 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
  .boiler-actions button:disabled {opacity:.46}
  .boiler-note {color:#afc7d6;margin:6px 0 0!important;line-height:1.22}
 </style>
+<style>
+/* A popup's border box never exceeds 30% of the visible viewport height. */
+:root{--ofu-sheet-limit:30vh;--ofu-sheet-limit:30dvh}
+:is(dialog,#dashboard,#separator-panel,#menu-sheet,#ofu-crane-panel,#rigup-legend,#lineup-overlay,[id^="ofu-"][id$="-host"]){
+  box-sizing:border-box;max-block-size:var(--ofu-sheet-limit)!important;max-height:var(--ofu-sheet-limit)!important;
+  max-inline-size:calc(100vw - 16px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+  scrollbar-width:thin;scrollbar-color:#608da3 #102434;scrollbar-gutter:stable;scroll-padding-block:8px;
+}
+:is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-panel){min-block-size:0}
+/* Keep the scene visible behind a modal without changing keyboard or modal behavior. */
+dialog::backdrop{background:transparent!important}
+#ofu-case-picker{overscroll-behavior:contain}
+#ofu-case-picker .ofu-picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 5px}
+#ofu-case-picker .ofu-picker-head h2{margin:0}
+#ofu-case-picker .ofu-picker-head #ofu-case-cancel{width:auto;flex:none;margin:0;white-space:nowrap}
+#ofu-case-picker .ofu-scroll-hint{font-size:12px;color:#c3dce3;margin:0 0 6px}
+dialog h2:focus{outline:none}
+#lineup-overlay{position:fixed;top:auto;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 62px);inset-inline:10px;
+ width:min(920px,calc(100% - 20px));margin-inline:auto;border:1px solid #4f6f83;border-radius:12px;background:var(--new-bg);padding:8px;box-shadow:0 4px 18px #07172577}
+#lineup-overlay .lineup-card{margin:0;padding:0;background:transparent;border:0}
+#lineup-overlay .lineup-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+#lineup-overlay .lineup-head h2{margin:0}
+#lineup-overlay .lineup-scroll{touch-action:pan-x pan-y pinch-zoom}
+#lineup-overlay .lineup-scroll svg{min-width:280px}
+#lineup-close{flex:none}
+/* A fresh touch in a narrow grip-free strip can scroll even beside hold-to-move controls. */
+#ofu-crane-panel{padding-inline-end:26px;background:linear-gradient(90deg,#0a1e2df5 calc(100% - 24px),#153348 calc(100% - 24px))}
+#ofu-crane-panel :is([data-crane-state],[data-job-distance]){touch-action:pan-y pinch-zoom}
+@media(min-height:620px){
+ #dashboard .section-head,#menu-sheet>header,#ofu-crane-panel>header,#separator-panel>.section-head,#lineup-overlay .lineup-head{
+   position:sticky;inset-block-start:-1px;z-index:2;background:#0d2434;padding-block:1px 4px
+ }
+ #dashboard .section-head{margin-inline:-3px;padding-inline:3px}
+ #separator-panel>.section-head{background:#111a21}
+ :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-panel,#lineup-overlay){scroll-padding-block-start:55px}
+}
+@media(max-width:360px){#ofu-case-picker .ofu-picker-head h2{font-size:17px}#ofu-crane-heading{font-size:12px}}
+/* A modal is the only popup visible while it is active; keep its underlay intact. */
+body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-panel,#rigup-legend,#lineup-overlay,#separator-hud,[id^="ofu-"][id$="-host"]){visibility:hidden}
+.ofu-equip-lesson h3{margin-bottom:4px;font-size:16px}
+.ofu-equip-lesson h4{margin-bottom:3px}
+.ofu-equip-lesson .ofu-equip-muted{margin-top:2px}
+@media(min-height:620px){
+ :is(#dashboard .section-head,#menu-sheet>header,#ofu-crane-panel>header,#separator-panel>.section-head,#lineup-overlay .lineup-head)::before{
+  content:"";position:absolute;inset-inline:0;inset-block-end:100%;block-size:11px;background:inherit;pointer-events:none
+ }
+}
+</style>
 </head>
 <body>
 <dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">
-  <h2 id="ofu-oil-view-result-title">Oil Manifold debrief</h2>
+  <h2 id="ofu-oil-view-result-title" tabindex="-1" autofocus>Oil Manifold debrief</h2>
   <fieldset id="ofu-oil-view-question"><legend>Where does the Oil Manifold send separator oil in this simulator?</legend>
     <button type="button" data-oil-view-answer="separator">Back to the separator.</button>
     <button type="button" data-oil-view-answer="burner">Straight to the port gas burner.</button>
@@ -445,7 +493,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-gas-view-result" aria-labelledby="ofu-gas-view-result-title">
-  <h2 id="ofu-gas-view-result-title">Gas Manifold debrief</h2>
+  <h2 id="ofu-gas-view-result-title" tabindex="-1" autofocus>Gas Manifold debrief</h2>
   <fieldset id="ofu-gas-view-question"><legend>Which connection on this skid is closed by a blind flange?</legend>
     <button type="button" data-gas-view-answer="inlet">The gas inlet from the separator.</button>
     <button type="button" data-gas-view-answer="port">The outlet to the port burner.</button>
@@ -459,7 +507,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-meter-result" aria-labelledby="ofu-meter-result-title">
-  <h2 id="ofu-meter-result-title">MPFM debrief</h2>
+  <h2 id="ofu-meter-result-title" tabindex="-1" autofocus>MPFM debrief</h2>
   <fieldset id="ofu-meter-question"><legend>What do the O, W and G lines on the MPFM display represent?</legend>
     <button type="button" data-meter-answer="pressure">Pressure, temperature and choke position.</button>
     <button type="button" data-meter-answer="totals">Three accumulated totals.</button>
@@ -473,7 +521,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-hex-result" aria-labelledby="ofu-hex-result-title">
-  <h2 id="ofu-hex-result-title">Heat Exchanger debrief</h2>
+  <h2 id="ofu-hex-result-title" tabindex="-1" autofocus>Heat Exchanger debrief</h2>
   <fieldset id="ofu-hex-question"><legend>With the same inlet and flow, what explains the lower outlet warming?</legend>
     <button type="button" data-hex-answer="process">More process fluid passed through the condensate outlet.</button>
     <button type="button" data-hex-answer="steam">Less heat was transferred from the separate steam side.</button>
@@ -487,7 +535,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-sand-result" aria-labelledby="ofu-sand-result-title">
-  <h2 id="ofu-sand-result-title">Sand Filter debrief</h2>
+  <h2 id="ofu-sand-result-title" tabindex="-1" autofocus>Sand Filter debrief</h2>
   <fieldset id="ofu-sand-question"><legend>At the same demo flow, which observation is consistent with the screen loading with solids?</legend>
     <button type="button" data-sand-answer="loaded">The pressure drop across the screen increases.</button>
     <button type="button" data-sand-answer="after">The solids drain becomes the normal process outlet.</button>
@@ -501,7 +549,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-ssv-result" aria-labelledby="ofu-ssv-result-title">
-  <h2 id="ofu-ssv-result-title">SSV / ESD debrief</h2>
+  <h2 id="ofu-ssv-result-title" tabindex="-1" autofocus>SSV / ESD debrief</h2>
   <fieldset id="ofu-ssv-question"><legend>Which part of this model is the ESD cabinet?</legend>
     <button type="button" data-ssv-answer="valve">The valve body installed in the line.</button>
     <button type="button" data-ssv-answer="actuator">The actuator mounted above the valve body.</button>
@@ -515,7 +563,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-wing-result" aria-labelledby="ofu-wing-result-title">
-  <h2 id="ofu-wing-result-title">Coflexip route debrief</h2>
+  <h2 id="ofu-wing-result-title" tabindex="-1" autofocus>Coflexip route debrief</h2>
   <fieldset id="ofu-wing-question"><legend>Which two points does the orange hose connect?</legend>
     <button type="button" data-wing-answer="cyan">Reinjection Pump outlet and the tree’s Production Valve.</button>
     <button type="button" data-wing-answer="orange">The tree’s Wing Valve and the Choke Manifold inlet.</button>
@@ -529,7 +577,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-oil-boom-result" aria-labelledby="ofu-oil-boom-result-title">
-  <h2 id="ofu-oil-boom-result-title">Oil Burner Boom debrief</h2>
+  <h2 id="ofu-oil-boom-result-title" tabindex="-1" autofocus>Oil Burner Boom debrief</h2>
   <fieldset id="ofu-oil-boom-question"><legend>What feeds the starboard flame in this simulator?</legend>
     <button type="button" data-oil-boom-answer="gas">Separator gas through the Gas Manifold.</button>
     <button type="button" data-oil-boom-answer="tank">Oil from the Oil Surge Tank through the Transfer Pump.</button>
@@ -543,7 +591,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-reinj-result" aria-labelledby="ofu-reinj-result-title">
-  <h2 id="ofu-reinj-result-title">Reinjection Pump debrief</h2>
+  <h2 id="ofu-reinj-result-title" tabindex="-1" autofocus>Reinjection Pump debrief</h2>
   <fieldset id="ofu-reinj-question"><legend id="ofu-reinj-legend"></legend>
     <button type="button" data-reinj-answer="one"></button>
     <button type="button" data-reinj-answer="two"></button>
@@ -557,7 +605,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-transfer-result" aria-labelledby="ofu-transfer-result-title">
-  <h2 id="ofu-transfer-result-title">Transfer Pump debrief</h2>
+  <h2 id="ofu-transfer-result-title" tabindex="-1" autofocus>Transfer Pump debrief</h2>
   <fieldset id="ofu-transfer-question"><legend>Where does this pump send oil from the surge tank?</legend>
     <button type="button" data-transfer-answer="correct">To the starboard oil burner.</button>
     <button type="button" data-transfer-answer="wrong1">To the Christmas Tree’s Production Valve.</button>
@@ -571,7 +619,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-boom-result" aria-labelledby="ofu-boom-result-title">
-  <h2 id="ofu-boom-result-title">Burner Boom debrief</h2>
+  <h2 id="ofu-boom-result-title" tabindex="-1" autofocus>Burner Boom debrief</h2>
   <fieldset id="ofu-boom-question"><legend id="ofu-boom-legend"></legend>
     <button type="button" data-boom-answer="correct"></button>
     <button type="button" data-boom-answer="wrong1"></button>
@@ -585,7 +633,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-choke-result" aria-labelledby="ofu-choke-result-title">
-  <h2 id="ofu-choke-result-title">Choke Manifold debrief</h2>
+  <h2 id="ofu-choke-result-title" tabindex="-1" autofocus>Choke Manifold debrief</h2>
   <fieldset id="ofu-choke-question"><legend>What does the adjustable choke control?</legend>
     <button type="button" data-choke-answer="flow">The flow rate from the well. A smaller opening gives less flow and more back pressure.</button>
     <button type="button" data-choke-answer="tank">The oil level in the surge tank.</button>
@@ -599,7 +647,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-well-result" aria-labelledby="ofu-well-result-title">
-  <h2 id="ofu-well-result-title">Wellhead debrief</h2>
+  <h2 id="ofu-well-result-title" tabindex="-1" autofocus>Wellhead debrief</h2>
   <fieldset id="ofu-well-question"><legend>Why open the Master Valve before the Wing Valve?</legend>
     <button type="button" data-well-answer="barrier">The master valve is opened first; the wing valve is the final barrier before flow leaves the tree.</button>
     <button type="button" data-well-answer="pressure">The wing valve lowers the wellhead pressure.</button>
@@ -613,7 +661,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-case-picker" aria-labelledby="ofu-case-picker-title">
-  <h2 id="ofu-case-picker-title">Choose a scenario</h2><p>Practice with the simulator's controls. Training values only.</p>
+  <div class="ofu-picker-head"><h2 id="ofu-case-picker-title" tabindex="-1" autofocus>Choose a scenario</h2><button id="ofu-case-cancel" type="button">Back to free play</button></div><p class="ofu-scroll-hint">Scroll for more scenarios. Training values only.</p>
   <button id="ofu-case-separator" type="button">Test Separator · Recover from an inlet surge</button>
   <button id="ofu-case-tank" type="button">Oil Surge Tank · Lower the level and stop</button>
   <button id="ofu-case-well" type="button">Wellhead · Open the well path</button>
@@ -640,10 +688,9 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
   <button id="ofu-case-crane-deck" type="button" hidden>Deck crane · Move a disconnected skid</button>
   <button id="ofu-case-crane-hose" type="button" hidden>Coflexip · Rig up and rig down both hoses by crane</button>
   <p id="ofu-crane-work-availability" hidden>Berth at Well A or Well B to use the hose practice.</p>
-  <button id="ofu-case-cancel" type="button">Back to free play</button>
 </dialog>
 <dialog id="ofu-tank-result" aria-labelledby="ofu-tank-result-title">
-  <h2 id="ofu-tank-result-title">Oil Surge Tank debrief</h2>
+  <h2 id="ofu-tank-result-title" tabindex="-1" autofocus>Oil Surge Tank debrief</h2>
   <fieldset id="ofu-tank-question"><legend>Why did the level fall during this exercise?</legend>
     <button type="button" data-tank-answer="outflow">Oil left the tank faster than it entered.</button>
     <button type="button" data-tank-answer="display">The gauge scale changed.</button>
@@ -657,7 +704,7 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </template>
 
 <dialog id="ofu-result" aria-labelledby="ofu-result-title">
- <p class="ofu-kicker">TEST SEPARATOR · SCENARIO 01</p><h2 id="ofu-result-title">Debrief</h2>
+ <p class="ofu-kicker">TEST SEPARATOR · SCENARIO 01</p><h2 id="ofu-result-title" tabindex="-1" autofocus>Debrief</h2>
  <fieldset id="ofu-question"><legend>What did the exercise change to trigger the disturbance?</legend>
  <button type="button" data-ofu-answer="pcv">Gas outlet (PCV) setting</button><button type="button" data-ofu-answer="inlet">Practice inlet flow</button><button type="button" data-ofu-answer="water">Water cut</button></fieldset>
  <div id="ofu-summary" hidden><p class="ofu-total" id="ofu-final-score"></p><ul id="ofu-result-rows"></ul><p id="ofu-feedback"></p><button type="button" id="ofu-retry">Try again</button></div>
@@ -775,10 +822,9 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 
     <div id="lineup-overlay" hidden role="dialog" aria-label="Flow lineup diagram">
         <div class="lineup-card">
-            <h2>Offshore well testing flow lineup</h2>
+            <div class="lineup-head"><h2>Offshore well testing flow lineup</h2><button id="lineup-close" type="button">Back to vessel</button></div>
             <p>Original surface-test equipment lineup. The direct stern hose rig-up for Wells A and B is shown separately in the vessel view and does not change the simulated process. Tap a unit to inspect it on the vessel. High-pressure line in red, gas in cyan, oil in amber, water in blue, steam in gray, chemical in green. Simulation only, not engineering guidance.</p>
             <div class="lineup-scroll" id="lineup-diagram"></div>
-            <button id="lineup-close" type="button">Back to the vessel</button>
         </div>
     </div>
 
@@ -1739,8 +1785,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             syncBerth();frameOverview();
         }
         function displaySheet(section){
-            if(section)craneControls?.close();
-            const sheet=id('menu-sheet');sheet.hidden=!section;id('menu-quick').hidden=section!=='controls';id('voyage-bar').hidden=section!=='voyage';
+            if(section){craneControls?.close();id('lineup-overlay').hidden=true;}
+            const sheet=id('menu-sheet');sheet.hidden=!section;if(section)sheet.scrollTop=0;id('menu-quick').hidden=section!=='controls';id('voyage-bar').hidden=section!=='voyage';
             for(const [id0,key] of [['nav-controls','controls'],['nav-voyage','voyage']])id(id0).setAttribute('aria-expanded',String(section===key));
         }
         function showEquipment(key){
@@ -1748,7 +1794,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             displaySheet('');id('dashboard').classList.add('equipment-open');id('dashboard').classList.remove('gauges-open');
             if(key==='SandFilter'||key==='HeatExchanger'||key==='ReinjectionPump'||key==='WingHose'||key==='ReinjectionHose')id('rigup-legend').hidden=true;
         }
-        function closeEquipment(){ id('dashboard').classList.remove('equipment-open','gauges-open'); }
+        function closeEquipment(){const tray=id('dashboard');tray.scrollTop=0;tray.classList.remove('equipment-open','gauges-open');}
         function mayOpenDeckCrane(){
             return !!rig&&!voyage.sailing&&id('ofu-start').getAttribute('aria-pressed')!=='true'&&!id('ofu-case-picker').open&&!document.querySelector('dialog[open]');
         }
@@ -2231,8 +2277,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             setupCompactUI();
             setupDeckCrane();
             setupSeparatorControls();
-            id('lineup-open').addEventListener('click',()=>{craneControls?.close();id('lineup-overlay').hidden=false;});
-            id('lineup-close').addEventListener('click',()=>{id('lineup-overlay').hidden=true;});
+            id('lineup-open').addEventListener('click',()=>{craneControls?.close();closeEquipment();displaySheet('');const lineup=id('lineup-overlay');lineup.hidden=false;lineup.scrollTop=0;id('lineup-close').focus({preventScroll:true});});
+            id('lineup-close').addEventListener('click',()=>{id('lineup-overlay').hidden=true;id('nav-controls').focus({preventScroll:true});});
             animate();
         }
 

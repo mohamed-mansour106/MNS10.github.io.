@@ -15,7 +15,7 @@ function fill(host,key,{choose,openCase,caseMode=false}={}){
  const d=data[key];if(!host||!d)return false;
  const node=(tag,content,cls)=>{const el=document.createElement(tag);if(content)el.textContent=content;if(cls)el.className=cls;return el;};
  const card=node('section',null,'ofu-equip-lesson');card.dataset.equipLesson=key;
- card.append(node('h3',d.heading),node('p',d.intro));
+ card.append(node('h3',d.heading));
  const routes=node('dl',null,'ofu-equip-routes');for(const [title,value] of d.paths){const row=node('div');row.append(node('dt',title),node('dd',value));routes.append(row);}
  const h=node('h4',d.title),constant=node('p',d.constant,'ofu-equip-muted'), btns=node('div',null,'ofu-equip-buttons');btns.setAttribute('role','group');btns.setAttribute('aria-label',d.title);
  const reading=node('div',null,'ofu-equip-reading');reading.append(node('span',d.scale));const output=node('output');output.setAttribute('aria-label',d.scale);reading.append(output);
@@ -23,7 +23,7 @@ function fill(host,key,{choose,openCase,caseMode=false}={}){
  const text=node('p');text.setAttribute('aria-live','polite');
  let controls=[];function show(i,interaction){const [v,label,index,detail]=d.modes[i];output.value=`${index} / 100`;output.textContent=output.value;meter.value=index;text.textContent=detail;controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(interaction)choose?.(v);}
  d.modes.forEach((mode,i)=>{const b=node('button',mode[1]);b.type='button';b.dataset.demoMode=mode[0];b.addEventListener('click',()=>show(i,true));controls.push(b);btns.append(b);});
- card.append(h,constant,btns,reading,meter,node('p','Demo only. Not a sensor reading or limit.','ofu-equip-muted'),text,routes);
+ card.append(h,constant,btns,reading,meter,node('p','Demo only. Not a sensor reading or limit.','ofu-equip-muted'),text,node('p',d.intro),routes);
  if(openCase&&!caseMode){const b=node('button','Start equipment scenario','ofu-equip-start');b.type='button';b.addEventListener('click',openCase);card.append(b);}
  const more=node('details');more.append(node('summary','What this demonstrates'),node('p',d.purpose));const list=node('ul');for(const [title,url] of d.links){const li=node('li'),a=node('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);list.append(li);}more.append(list);card.append(more);
  host.replaceChildren(card);show(0,false);return true;

@@ -1,21 +1,12 @@
-<!DOCTYPE html>
-    <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Share Posts | Well Testing Community</title>
-    <meta name="description" content="Share a short thought with the Well Testing community. Anyone can read the posts.">
-    <link rel="stylesheet" href="css/subfiles.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <style>/* ofu-news-header-fix: subfiles.css (blue fixed navbar + body padding) clashed with ../css/style.css (sticky navbar). Use the shared header. */
-.navbar{background:var(--secondary-color);border-bottom:1px solid var(--border-color);height:auto;padding:1rem 0;position:sticky;top:0;left:auto;width:auto;box-shadow:none;display:block}
-body{padding-top:0}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Discussions | Well Testing Community</title>
+<meta name="description" content="Share field lessons, troubleshooting tips and ideas with the Well Testing Community. Anyone can read.">
+<link rel="stylesheet" href="../css/style.css">
+<style>.fd{max-width:970px;width:min(100% - 32px,970px);margin:32px auto 60px;color:#edf4ff;overflow-wrap:anywhere;font:16px/1.55 system-ui,sans-serif}.fd h1,.fd h2,.fd h3{line-height:1.2;color:#f5f8ff;margin:.15rem 0 .55rem}.fd h1{font-size:clamp(1.95rem,6vw,3rem)}.fd h2{font-size:1.26rem}.fd h3{font-size:1.12rem}.fd p{margin:.4rem 0 .85rem}.fd a{color:#a5d2ff;text-decoration:underline;text-underline-offset:3px}.fd-hero,.fd-panel{background:#101d30;border:1px solid #34465e;border-radius:16px;padding:clamp(16px,4vw,24px);margin:0 0 14px}.fd-hero{background:linear-gradient(130deg,#102239,#153153)}.fd-guide{border-left:4px solid #6bd9c8}.fd .fd-kicker{color:#9ce8da;font-size:.75rem;font-weight:750;letter-spacing:.11em;margin:0 0 .3rem}.fd-hint,.fd-meta,.fd-status{color:#bccce0;font-size:.92rem}.fd-status:empty{display:none}.fd :is(input,select,textarea){color:#f1f7ff;background:#0a1424;border:1px solid #5d7591;border-radius:9px;font:inherit;padding:9px 10px;max-width:100%;color-scheme:dark;min-height:44px}.fd form :is(input,select,textarea){display:block;width:100%;margin:3px 0 9px}.fd label{font-weight:650}.fd form label{display:block;margin-top:10px}.fd textarea{resize:vertical}.fd :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #91ccff;outline-offset:3px}.fd .fd-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fd-feed-head{justify-content:space-between}.fd-topics{margin:12px 0}.fd .fd-action,.fd .fd-primary{min-height:44px;min-width:44px;cursor:pointer;font:inherit;font-weight:650;padding:8px 12px;border-radius:8px;border:1px solid #59708b;background:#20334b;color:#f4f8ff}.fd .fd-primary{background:#1653b7;border-color:#70a4f9}.fd button[aria-pressed=true]{background:#174f59;border-color:#89ddce;color:#f6fffd}.fd button:disabled{opacity:.65;cursor:wait}.fd .fd-post{background:#14263c;border:1px solid #39516c;border-radius:12px;margin:14px 0;padding:14px;scroll-margin-top:98px}.fd-post p,.fd-reply p{white-space:pre-wrap}.fd .fd-meta{margin:.25rem 0 .6rem}.fd .fd-reply{border-left:2px solid #6b849f;padding-left:11px;margin-top:12px}.fd-reply.fd-nested{margin-left:18px}.fd .fd-thread{margin-top:10px}.fd summary{cursor:pointer;padding:9px 0;color:#a5d2ff}.fd .fd-report{margin-top:8px}.fd [hidden]{display:none!important}@media(max-width:430px){.fd{width:calc(100% - 22px);margin-top:20px}.fd-hero,.fd-panel{padding:14px}.fd .fd-action,.fd .fd-primary{font-size:.93rem}}
 </style>
-    <link rel="shortcut icon" href="../../../../../img/logo/favicon.ico">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
-<body >
-
+</head><body>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
@@ -24,7 +15,7 @@ body{padding-top:0}
                 <span class="logo-text">Well Testing</span>
             </a>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-controls="mobileMenuOverlay">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -44,7 +35,7 @@ body{padding-top:0}
     <div class="mobile-menu-overlay" id="mobileMenuOverlay">
         <div class="mobile-menu-header">
             <div class="logo-icon">W</div>
-            <button class="close-btn" id="closeMobileMenu">×</button>
+            <button class="close-btn" id="closeMobileMenu" aria-label="Close menu">×</button>
         </div>
 
         
@@ -76,123 +67,131 @@ body{padding-top:0}
     
 
        
-                    <!-- Comment Section -->
-            <section class="comment-section" style="width: 80%;" id="answerForm">
+<main id="field-discussions" class="fd">
+  <header class="fd-hero">
+    <p class="fd-kicker">WELL TESTING COMMUNITY</p>
+    <h1>Field Discussions</h1>
+    <p>Share field lessons, troubleshooting tips and ideas for improving OFU. Anyone can read. For technical questions, use <a href="../index.html">Well Testing Q&amp;A</a>.</p>
+  </header>
+  <article class="fd-panel fd-guide" aria-labelledby="fd-guide-title">
+    <p class="fd-kicker">PINNED GUIDE</p>
+    <h2 id="fd-guide-title">Share a lesson, not a client name</h2>
+    <p>Set the scene in one sentence, then tell us what you learned or what you would change. Keep client, well and crew identifiers out of posts, along with exact locations and sensitive job details.</p>
+  </article>
+  <section class="fd-panel" aria-labelledby="fd-compose-title">
+    <h2 id="fd-compose-title">Start a discussion</h2>
+    <p>Pick a prompt if you need a place to start:</p>
+    <div class="fd-row" id="fd-prompts" aria-label="Writing prompts"></div>
+    <p class="fd-hint" id="fd-prompt" role="status"></p>
+    <form id="commentForm">
+      <label for="username">Title</label>
+      <input id="username" name="title" placeholder="Give your post a short title" maxlength="100" required>
+      <label for="comment">Your post</label>
+      <textarea id="comment" name="body" placeholder="What did you learn?" maxlength="1800" rows="4" required aria-describedby="fd-post-note"></textarea>
+      <p class="fd-hint" id="fd-post-note">Posts are public. Leave out names and anything that identifies a job or site.</p>
+      <button class="fd-primary" type="submit" disabled>Publish post</button>
+    </form>
+    <p class="fd-status" id="fd-compose-status" role="status"></p>
+  </section>
+  <section class="fd-panel" aria-labelledby="fd-feed-title">
+    <div class="fd-row fd-feed-head"><h2 id="fd-feed-title">Community posts</h2><label for="fd-order">Sort <select id="fd-order"><option value="latest">Latest</option><option value="liked">Most liked</option></select></label></div>
+    <div class="fd-row fd-topics" id="fd-topics" aria-label="Browse by theme"></div>
+    <p class="fd-hint">Topics are suggested from the text of each post. Likes still work as they did before.</p>
+    <p class="fd-status" id="fd-feed-status" role="status">Loading posts…</p>
+    <div id="commentsContainer"></div>
+    <button id="fd-more" class="fd-action" type="button" hidden>Load more posts</button>
+  </section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+const mobileMenu=document.getElementById("mobileMenuOverlay");
+document.getElementById("mobileMenuBtn").addEventListener("click",()=>mobileMenu.classList.add("active"));
+document.getElementById("closeMobileMenu").addEventListener("click",()=>mobileMenu.classList.remove("active"));
+if(window.firebase?.apps?.length){
+ firebase.auth().onAuthStateChanged(user=>{
+   for(const id of ["loginNavLink","mobileLoginLink"])document.getElementById(id).style.display=user?"none":"";
+   for(const id of ["profileNavLink","mobileProfileLink","logoutNavBtn","mobileLogoutBtn"])document.getElementById(id).style.display=user?"":"none";
+ });
+ const logout=async()=>{await firebase.auth().signOut();location.href="../login.html";};
+ for(const id of ["logoutNavBtn","mobileLogoutBtn"])document.getElementById(id).addEventListener("click",logout);
+}
+</script>
+<script type="module">
+const $=id=>document.getElementById(id);
+const choice={lesson:['Field lesson','What did you learn that another crew could use?'],tips:['Troubleshooting tip','Describe a symptom and what helped you narrow down its cause.'],idea:['Improvement idea','What would make an OFU lesson, reference or simulator easier to use?']};
+const dateFmt=new Intl.DateTimeFormat('en',{dateStyle:'medium'});
+const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=String(text);if(cls)el.className=cls;return el;};
+const button=(label)=>{const b=node('button',label,'fd-action');b.type='button';return b;};
+function theme(p){const t=(p.title+' '+p.body).toLowerCase();if(/\b(idea|improv|suggest|feature|simulator)\w*/.test(t))return 'idea';if(/\b(troubleshoot|symptom|alarm|fault|problem|tip)\w*/.test(t))return 'tips';if(/\b(lesson|learn|handover|check|debrief)\w*/.test(t))return 'lesson';return '';}
+function mountLegacyDiscussions(service){
+ const container=$('commentsContainer'),status=$('fd-feed-status'),loadMore=$('fd-more');
+ const form=$('commentForm'),submit=form.querySelector('button[type=submit]'),formStatus=$('fd-compose-status');
+ let order='latest',topic='',cursor=null,cache=new Map(),directId=new URLSearchParams(location.search).get('post'),generation=0,allLoaded=false;
+ for(const [key,[label,prompt]] of Object.entries(choice)){
+   const b=button(label);b.setAttribute('aria-pressed','false');b.onclick=()=>{
+     for(const x of $('fd-prompts').children)x.setAttribute('aria-pressed',String(x===b));
+     $('fd-prompt').textContent=prompt;$('comment').placeholder=prompt;
+   };$('fd-prompts').append(b);
+ }
+ for(const [k,label] of [['','All topics'],...Object.entries(choice).map(([name,x])=>[name,x[0]])]){
+   const b=button(label);b.setAttribute('aria-pressed',String(k===''));b.onclick=()=>{
+     topic=k;for(const e of $('fd-topics').children)e.setAttribute('aria-pressed',String(e===b));draw();
+   };$('fd-topics').append(b);
+ }
+ function share(id,where){
+   const url=new URL(location.href);url.hash='';url.search='';url.searchParams.set('post',id);
+   const fallback=()=>{const link=node('a',url.href);link.href=url.href;where.replaceChildren('Copy this link: ',link);};
+   if(navigator.clipboard)navigator.clipboard.writeText(url.href).then(()=>{where.textContent='Post link copied.';}).catch(fallback);else fallback();
+ }
+ function card(p){
+   const a=node('article',undefined,'fd-post');a.id='post-'+p.id;
+   const meta=node('div',undefined,'fd-meta');const tag=theme(p);if(tag)meta.append(node('span',choice[tag][0]));
+   if(p.date&&Number.isFinite(p.date.getTime())){if(meta.children.length)meta.append(' · ');const d=node('time',dateFmt.format(p.date));d.dateTime=p.date.toISOString();meta.append(d);}
+   if(meta.children.length)a.append(meta);a.append(node('h3',p.title),node('p',p.body));
+   const row=node('div',undefined,'fd-row'),heart=button('❤️ '+(p.likes||0)),shareBtn=button('Share link'),msg=node('p','','fd-status');
+   heart.setAttribute('aria-label','Like this post. '+(p.likes||0)+' likes');msg.setAttribute('role','status');row.append(heart,shareBtn);a.append(row,msg);
+   heart.onclick=async()=>{heart.disabled=true;try{await service.like(p.id);p.likes=(p.likes||0)+1;heart.textContent='❤️ '+p.likes;heart.setAttribute('aria-label','Like this post. '+p.likes+' likes');msg.textContent='Like added.';}catch{msg.textContent='Could not add a like. Try again.';}finally{heart.disabled=false;}};
+   shareBtn.onclick=()=>share(p.id,msg);return a;
+ }
+ function draw(){
+   const shown=[...cache.values()].filter(p=>!topic||theme(p)===topic);
+   container.replaceChildren(...shown.map(card));
+   status.textContent=shown.length?'':cache.size&&topic?(allLoaded?'No posts match this topic.':'No matching posts loaded yet. Load more or try another topic.'):'No posts yet. Share the first field lesson or idea.';
+   loadMore.hidden=allLoaded;
+ }
+ async function load(reset=false){
+   const version=++generation;loadMore.disabled=true;status.textContent=reset?'Loading posts…':'Loading more posts…';
+   if(reset){cache.clear();cursor=null;allLoaded=false;container.replaceChildren();loadMore.hidden=true;}
+   try{
+     const result=await service.list(order,cursor);if(version!==generation)return;
+     let direct=null;
+     if(reset&&directId&&!result.items.some(p=>p.id===directId)){try{direct=await service.get(directId);}catch{}}
+     if(version!==generation)return;
+     if(direct)cache.set(direct.id,direct);for(const p of result.items)cache.set(p.id,p);
+     cursor=result.cursor;allLoaded=!cursor;draw();
+     if(reset&&directId){const target=document.getElementById('post-'+directId);if(target)target.scrollIntoView({block:'start'});else status.textContent='That discussion link is unavailable. You can still browse the feed.';}
+   }catch{
+     if(version!==generation)return;
+     status.textContent='Could not load posts.';const retry=button('Try again');retry.onclick=()=>load(reset);status.append(' ',retry);
+   }finally{if(version===generation)loadMore.disabled=false;}
+ }
+ loadMore.onclick=()=>load();$('fd-order').onchange=e=>{order=e.target.value;directId=null;load(true);};
+ submit.disabled=false;
+ form.onsubmit=async e=>{
+   e.preventDefault();const title=$('username').value.trim(),body=$('comment').value.trim();if(!title||!body){formStatus.textContent='Enter both a title and a message.';return;}
+   submit.disabled=true;formStatus.textContent='Publishing…';
+   try{await service.publish(title,body);form.reset();formStatus.textContent='Your post was published.';directId=null;order='latest';$('fd-order').value='latest';$('fd-topics').firstElementChild.click();await load(true);}
+   catch{formStatus.textContent='Could not publish. Your text is still here; try again.';}finally{submit.disabled=false;}
+ };
+ load(true);
+}
 
-            <h2>Share your Thinking 🤔💭 </h2>
-            <p>Short thoughts from the community. Anyone can read them. Add a title and a message to share yours.</p>
-
-            <form id="commentForm">
-                <input 
-                type="text" 
-                id="username" 
-                placeholder="Title " 
-                required
-                >
-
-                <textarea 
-                id="comment" 
-                placeholder="Think about  ..." 
-                required
-                ></textarea>
-
-                <button type="submit">
-                Think.. 
-                </button>
-            </form>
-
-            <div id="commentsContainer"></div>
-
-            </section>
-
-            <div id="answerAuthWarning" style="display: none; text-align: center; padding: 40px; background: var(--bg-card); border-radius: 12px; margin: 60px auto; max-width: 600px;">
-                <p style="color: var(--text-muted); font-size: 16px;">Please log in to share your thinking.</p>
-                <a href="login.html" style="display: inline-block; margin-top: 15px; padding: 10px 20px; background: var(--accent); color: white; border-radius: 8px; text-decoration: none;">Login</a>
-            </div>
-
-
-
-           
-
-
-
-
- 
-
-    <!----------------- start Firebase database scripts---------------->
-    
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-
-    <!-- Custom Scripts -->
-    <script src="../js/auth.js"></script>
-    <script src="../js/firestore.js"></script>
-    <script src="../js/app.js"></script>
-
-    <script>
-  const loginLink = document.getElementById("loginNavLink");
-  const logoutBtn = document.getElementById("logoutNavBtn");
-  const profileLink = document.getElementById("profileNavLink");
-
-  const answerForm = document.getElementById("answerForm");
-  const answerWarning = document.getElementById("answerAuthWarning");
-
-  firebase.auth().onAuthStateChanged((user) => {
-    if (user) {
-      // ✅ Logged in
-      if (loginLink) loginLink.style.display = "none";
-      if (logoutBtn) logoutBtn.style.display = "inline-block";
-      if (profileLink) profileLink.style.display = "inline-block";
-
-      if (answerForm) answerForm.style.display = "block";
-      if (answerWarning) answerWarning.style.display = "none";
-
-      console.log("Logged in as:", user.email);
-    } else {
-      // ❌ Not logged in
-      if (loginLink) loginLink.style.display = "inline-block";
-      if (logoutBtn) logoutBtn.style.display = "none";
-      if (profileLink) profileLink.style.display = "none";
-
-      if (answerForm) answerForm.style.display = "none";
-      if (answerWarning) answerWarning.style.display = "block";
-    }
-  });
-    </script>
-
-    <script>
-  const logoutNavBtn = document.getElementById("logoutNavBtn");
-  if (logoutNavBtn) {
-    logoutNavBtn.addEventListener("click", async () => {
-      await firebase.auth().signOut();
-      window.location.href = "login.html";
-    });
-  }
-    </script>
-
-    
-    
-       <!----------------- start Firebase database scripts---------------->
-
-
-        <!--firestore verificatio n --><script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    onSnapshot,
-    query,
-    orderBy,
-    doc,
-    updateDoc,
-    increment,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
-
-  const firebaseConfig = {
+try {
+ const [A,F]=await Promise.all([import('https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js')]);
+ const app=A.initializeApp({
     apiKey: "AIzaSyA3d8n_PiXZ7hFXGPFx3tI6Dgasl3DyoBY",
     authDomain: "samygroup-1ee50.firebaseapp.com",
     projectId: "samygroup-1ee50",
@@ -200,95 +199,21 @@ body{padding-top:0}
     messagingSenderId: "230412274397",
     appId: "1:230412274397:web:ce031af97a29d6d8b96934"
 
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  // ===== Comments =====
-  const form = document.getElementById("commentForm");
-  const container = document.getElementById("commentsContainer");
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById("username").value;
-    const comment = document.getElementById("comment").value;
-
-    await addDoc(collection(db, "comments"), {
-      name,
-      comment,
-      likes: 0,
-      timestamp: serverTimestamp()
-    });
-
-    form.reset();
   });
-
-  const esc=(s)=>String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
-  function loadComments() {
-    const q = query(
-      collection(db, "comments"),
-      orderBy("timestamp", "desc")
-    );
-
-    onSnapshot(q, (snapshot) => {
-      container.innerHTML = snapshot.empty ? '<p style="opacity:.7;text-align:center">No posts yet. Be the first to share.</p>' : "";
-      snapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        container.innerHTML += `
-          <div class="comment">
-            <strong>${esc(data.name)}</strong>
-            <p>${esc(data.comment)}</p>
-            <button onclick="likeComment('${docSnap.id}')">
-              ❤️ ${data.likes || 0}
-            </button>
-            <hr>
-          </div>
-        `;
-      });
-    });
-  }
-
-  window.likeComment = async (id) => {
-    const ref = doc(db, "comments", id);
-    await updateDoc(ref, {
-      likes: increment(1)
-    });
-  };
-
-  loadComments();
+ const db=F.getFirestore(app),collection=F.collection(db,'comments');
+ const row=doc=>{
+   const d=doc.data();return {id:doc.id,title:typeof d.name==='string'?d.name:'Untitled post',body:typeof d.comment==='string'?d.comment:'',likes:Number.isSafeInteger(d.likes)&&d.likes>=0?d.likes:0,date:typeof d.timestamp?.toDate==='function'?d.timestamp.toDate():null};
+ };
+ const validId=id=>typeof id==='string'&&id.length<=1200&&id.length>0&&!id.includes('/');
+ mountLegacyDiscussions({
+   async list(order,cursor){const terms=[F.orderBy(order==='liked'?'likes':'timestamp','desc')];if(cursor)terms.push(F.startAfter(cursor));terms.push(F.limit(13));const s=await F.getDocs(F.query(collection,...terms));return {items:s.docs.slice(0,12).map(row),cursor:s.size>12?s.docs[11]:null};},
+   async get(id){if(!validId(id))return null;const x=await F.getDoc(F.doc(collection,id));return x.exists()?row(x):null;},
+   async publish(name,comment){await F.addDoc(collection,{name,comment,likes:0,timestamp:F.serverTimestamp()});},
+   async like(id){if(!validId(id))throw Error('Invalid post.');await F.updateDoc(F.doc(collection,id),{likes:F.increment(1)});}
+ });
+}catch(e){
+ document.getElementById('fd-feed-status').textContent='Could not connect to discussions. Reload the page to try again.';
+ document.getElementById('fd-compose-status').textContent='Posting is temporarily unavailable.';
+}
 </script>
-
-
-       
-
-    
-    </div>
-
-   
-    <script>
-
-      /*********************************
- * TOGGLE BUTTON MOBILE MENU OVERLAY
- *********************************/
-
-        const openBtn = document.getElementById("mobileMenuBtn");
-        const closeBtn = document.getElementById("closeMobileMenu");
-        const overlay = document.getElementById("mobileMenuOverlay");
-        openBtn.addEventListener("click", function () {
-            overlay.classList.add("active")
-        });
-        closeBtn.addEventListener("click", function () {
-            overlay.classList.remove("active")
-        });
-        
-    </script>
-
-
-
-
-</body>
-</html>
-
+</body></html>

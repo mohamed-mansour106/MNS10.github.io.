@@ -476,6 +476,20 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
  }
 }
 </style>
+<style>
+.chemical-panel {padding:8px 9px!important;font-size:12px}
+#chemical-status {margin:1px 0 6px;color:#cef5e3;font-weight:750}
+.chemical-readings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:4px}
+.chemical-readings>div {border:1px solid #3c665e;border-radius:6px;background:#102e30;padding:5px 8px;line-height:1.12}
+.chemical-readings span,.chemical-readings output {display:block}.chemical-readings span {color:#a9d3c7;font-size:11px}
+.chemical-readings output {color:#e9fff7;font-weight:700;font-size:16px;padding-top:2px}
+.chemical-rate {display:grid;grid-template-columns:auto minmax(90px,1fr);align-items:center;gap:10px;color:#e7f8f0;min-height:38px}
+.chemical-rate input {width:100%;min-width:0;accent-color:#47d694;margin:0}
+.chemical-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.chemical-actions button {border:1px solid #51766b;border-radius:7px;background:#174044;color:#eff9ff;font-family:inherit;font-size:12px;font-weight:650;line-height:1.14;min-height:39px;padding:3px 5px}
+.chemical-actions button[aria-pressed=true] {border-color:#83f2bb;background:#1b5848}.chemical-actions button:disabled {opacity:.46}
+.chemical-note {color:#accac3;margin:6px 0 0!important;line-height:1.2}
+</style>
 </head>
 <body>
 <dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">
@@ -1489,7 +1503,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 gasPort:gasDelivered()>0.05,
                 oil:!!(latestSep&&latestSep.running&&latestSep.oilOut>0.05),
                 oilPump:tankDumping&&sim.tankLevel>0,
-                chem:sim.isOpen,
+                chem:chemicalDelivered()>0,
                 steam:boiler.steam>4 && !!boilerTarget()
             };
             for(const key of Object.keys(streams)){
@@ -1908,6 +1922,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 }});return;
             }
             if(key==='SSV'&&ssvCase.berth){ui.innerHTML='<div class="ctx-info"><b>Surface Safety Valve and ESD cabinet</b><br>The skid shows the valve body, actuator and separate cabinet. This model has no active trip input or flow interlock.</div>';return;}
+            if(key==='ChemTank'){buildChemicalPanel(ui);return;}
             if(key==='Boiler'){buildBoilerPanel(ui);return;}
             if(key==='AirCompressors'){ui.textContent='Lifting frame, acoustic enclosure, cooling louvers and service controls. Visual only.';return;}
             if(['SandFilter','HeatExchanger','ReinjectionPump','WingHose','ReinjectionHose'].includes(key)){ui.innerHTML=`<div class="ctx-info">${u.desc}<br><br>Visual training rig-up only. No change to flow calculations.</div>`;return;}
@@ -2017,6 +2032,57 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             id('boiler-reset').onclick=()=>{if(boiler.feed&&boiler.tripped){boiler.tripped=false;boiler.enabled=boiler.request=false;boiler.steam=0;}paintBoiler();};
             paintBoiler();
         }
+        // Training control loop only. Rate is a unitless index, never a field dose.
+        const chemical={model:null,running:false,outlet:false,command:50,stock:100,level:0,last:0,nextPaint:0,phase:0};
+        function chemicalDelivered(){return chemical.running&&chemical.outlet&&chemical.stock>0&&!voyage.sailing?chemical.command:0;}
+        function mountChemicalInjection(gltf){
+            const m=gltf.scene, stub=vessel.getObjectByName('chem_1_seg0');
+            const parts=Object.fromEntries(['Chemical_discharge_connection','Chemical_isolation_pivot','Chemical_pulse_marker','Chemical_gauge_level','Chemical_ready_lamp','Chemical_delivery_lamp'].map(n=>[n,m.getObjectByName(n)]));
+            if(Object.values(parts).some(x=>!x)||!stub?.geometry?.attributes.position)return;
+            m.name='BlenderChemicalInjection';m.position.set(15,6.06,1.8);m.userData.inspect='ChemTank';m.updateMatrixWorld(true);
+            if(parts.Chemical_discharge_connection.getWorldPosition(V(0,0,0)).distanceTo(V(15,7.15,1.16))>.016)return;
+            const g=stub.geometry.clone(),p=g.attributes.position;g.computeBoundingBox();const {min,max}=g.boundingBox;
+            if(Math.abs(min.z+.5)>.02||Math.abs(max.z-1.8)>.02){g.dispose();return;}
+            for(let i=0;i<p.count;i++)p.setZ(i,-.5+(p.getZ(i)+.5)*(1.66/2.3));
+            p.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();
+            const lamp=name=>{const o=parts[name];o.material=o.material.clone();return o.material;};
+            Object.assign(chemical,{model:m,pivot:parts.Chemical_isolation_pivot,stroke:parts.Chemical_pulse_marker,gauge:parts.Chemical_gauge_level,readyLamp:lamp('Chemical_ready_lamp'),deliveryLamp:lamp('Chemical_delivery_lamp')});
+            chemical.strokeY=chemical.stroke.position.y;chemical.gaugeY=chemical.gauge.position.y;
+            vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});stub.geometry=g;
+            removeNames(vessel,n=>/^chem_(?:post|foot|rail|base$|tank$)|^chem_1_j0$/.test(n));paintChemical();
+        }
+        function paintChemical(){
+            const delivery=chemicalDelivered(), set=(key,value)=>{const e=id('chemical-'+key);if(e&&e.textContent!==value)e.textContent=value;};
+            const status=voyage.sailing?'Unavailable while the vessel moves':chemical.stock<=0?'Tank empty · pump stopped':!chemical.running?'Pump stopped':!chemical.outlet?'Outlet isolated · no delivery':!delivery?'Rate is zero · no delivery':'Delivering to the choke line';
+            set('status',status);set('rate',String(delivery));set('stock',Math.ceil(chemical.stock)+'%');set('setting',String(chemical.command));
+            if(chemical.pivot){
+                chemical.pivot.rotation.y=chemical.outlet?0:Math.PI/2;
+                chemical.gauge.scale.y=Math.max(.02,chemical.stock/100);chemical.gauge.position.y=chemical.gaugeY-.2095*(1-chemical.stock/100);
+                chemical.readyLamp.emissive.setHex(0xffb12b);chemical.readyLamp.emissiveIntensity=chemical.running&&!delivery?1.2:.02;
+                chemical.deliveryLamp.emissive.setHex(0x3fee80);chemical.deliveryLamp.emissiveIntensity=delivery?1.5:.02;
+            }
+            for(const [key,on,yes,no,disabled] of [['pump',chemical.running,'Stop pump','Start pump',!chemical.stock||!!voyage.sailing],['valve',chemical.outlet,'Isolate outlet','Open outlet',!!voyage.sailing],['refill',false,'Refill demo tank','Refill demo tank',chemical.running||!!voyage.sailing||chemical.stock===100]]){
+                const e=id('chemical-'+key);if(!e)continue;const t=on?yes:no;if(e.textContent!==t)e.textContent=t;
+                if(key!=='refill')e.setAttribute('aria-pressed',String(on));e.disabled=disabled;
+            }
+        }
+        function tickChemical(now){
+            const dt=chemical.last?Math.min(.15,Math.max(0,(now-chemical.last)/1000)):0;chemical.last=now;
+            if(voyage.sailing)chemical.running=chemical.outlet=false;
+            const delivery=chemicalDelivered(), line=streams.chem?.mat;
+            if(line?.color){if(chemical.idleLineColor===undefined)chemical.idleLineColor=line.color.getHex();line.color.setHex(delivery?0x299455:chemical.idleLineColor);}
+            chemical.stock=Math.max(0,chemical.stock-dt*delivery*.042);
+            if(!chemical.stock)chemical.running=false;
+            if(delivery)chemical.phase+=dt*(2.4+delivery*.085);else chemical.phase=0;
+            if(chemical.stroke)chemical.stroke.position.y=chemical.strokeY+Math.sin(chemical.phase)*.064;
+            if(now>=chemical.nextPaint){chemical.nextPaint=now+125;paintChemical();}
+        }
+        function buildChemicalPanel(ui){
+            ui.innerHTML=`<div class="ctx-info chemical-panel"><p id="chemical-status" role="status"></p><div class="chemical-readings"><div><span>Demo tank</span><output id="chemical-stock"></output></div><div><span>Delivery index</span><output id="chemical-rate"></output></div></div><label class="chemical-rate" for="chemical-range"><span>Set rate <output id="chemical-setting"></output> / 100</span><input id="chemical-range" type="range" min="0" max="100" step="5"></label><div class="chemical-actions"><button type="button" id="chemical-pump"></button><button type="button" id="chemical-valve"></button><button type="button" id="chemical-refill"></button></div><p class="chemical-note">The green route shows demo delivery to the choke line. Training only. Well readings do not change.</p></div>`;
+            id('chemical-range').value=chemical.command;id('chemical-range').oninput=e=>{chemical.command=Number(e.target.value);paintChemical();};
+            id('chemical-pump').onclick=()=>{chemical.running=!chemical.running;paintChemical();};id('chemical-valve').onclick=()=>{chemical.outlet=!chemical.outlet;paintChemical();};
+            id('chemical-refill').onclick=()=>{if(!chemical.running){chemical.stock=100;paintChemical();}};paintChemical();
+        }
         function paintOilBoomStatus(){
             const status=id('oil-boom-status');if(!status)return;
             const note=oilIntensity>0.02?'Burning. The pump is sending surge tank oil to the burner.':'Off. No oil flame is visible.';
@@ -2104,6 +2170,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const world=rig.localToWorld(new THREE.Vector3(...local));
             if(key==='SandFilter'||key==='HeatExchanger'){frameDeckSkid(key,world);return;}
             if(key==='SSV'&&vessel?.getObjectByName('BlenderSSVESD')){fitDeckInspection(rig.localToWorld(V(5,7.60,-.42)),[.88,1.63,1.74],V(.94,.52,-.39),.18);return;}
+            if(key==='ChemTank'&&chemical.model){fitDeckInspection(rig.localToWorld(V(15,6.9,1.8)),[.85,.86,.71],V(-.35,1.22,-.92),.42);return;}
             if(key==='Boiler'&&boiler.model){fitDeckInspection(rig.localToWorld(V(36.3,8.15,-4)),[1.83,1.36,1.14],V(.15,1.70,.70),.45);return;}
             if(key==='DataCabin'){fitDeckInspection(world,[2.75,1.55,1.20],V(-1,.68,-.54),.20);return;}
             if(key==='Pump'){fitDeckInspection(world,[1.75,.83,.79],V(.3,.96,-1),.16);return;}
@@ -2219,6 +2286,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     clearSteamAtGasSkid();
                 });
                 loadAsset('offshore-steam-boiler.glb',mountSteamBoiler);
+                loadAsset('offshore-chemical-injection.glb',mountChemicalInjection);
                 loadAsset('offshore-air-compressor.glb',gltf=>{
                     const pack=gltf.scene;pack.name='AirCompressors';pack.position.set(36.3,DECK,4.2);
                     removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});fitDeckBases();
@@ -2460,6 +2528,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickPump(now);
             tickMPFM(now);
             tickBoiler(now);
+            tickChemical(now);
             tickVoyage(now);
             craneJobPanel?.tick(now);craneControls?.tick(now);deckCrane?.tick?.(now);
             renderer.render(scene, camera);

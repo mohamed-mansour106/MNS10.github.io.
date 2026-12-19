@@ -25,6 +25,150 @@
  .te-jump a{white-space:nowrap;padding:10px 14px}
 }
 </style>
+<style id="te-course-styles">
+#te-app{color-scheme:dark;--bg:#0c1625;--panel:#13243a;--panel2:#102035;--line:#2c4769;--ink:#f1f6ff;--muted:#b7cae3;--blue:#9ac8ff;--hot:#76b6ff;--mint:#8ce4c2;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+#te-app *{box-sizing:border-box}
+#te-app{margin:0}
+#te-app button,#te-app input,#te-app textarea{font:inherit}
+#te-app a{color:var(--blue)}
+#te-app button,#te-app a,#te-app summary{touch-action:manipulation}
+#te-app button{cursor:pointer}
+#te-app button:focus-visible,#te-app a:focus-visible,#te-app summary:focus-visible,#te-app input:focus-visible,#te-app textarea:focus-visible{outline:3px solid #b9d9ff;outline-offset:3px}
+#te-app button:disabled{cursor:not-allowed;opacity:.68}
+#te-app h1,#te-app h2,#te-app h3,#te-app p{margin:0}
+#te-app h1,#te-app h2,#te-app h3{line-height:1.14;letter-spacing:-.03em}
+#te-app h1{font-size:clamp(36px,7vw,72px)}
+#te-app h2{font-size:clamp(24px,4.7vw,36px)}
+#te-app h3{font-size:22px}
+#te-app small{font-size:.83rem}
+#te-app ul,#te-app ol{padding-left:1.3rem}
+#te-app .wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+#te-app .top{background:#0b1422;border-bottom:1px solid #1c314a}
+#te-app .top-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#te-app .brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:750;line-height:1.18}
+#te-app .logo{display:grid;place-items:center;flex:none;width:35px;height:35px;background:#235687;border:1px solid #5780a8;border-radius:9px;color:#fff;font-weight:850;font-size:18px}
+#te-app .flag{flex:none;padding:4px 8px;border:1px solid #415978;border-radius:6px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+#te-app .bread{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:13px}
+#te-app .bread a,#te-app .plain{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+#te-app .hero{position:relative;overflow:hidden;padding:clamp(20px,4.4vw,48px);background:linear-gradient(108deg,#1a3b62,#132a46 63%,#132841);border:1px solid #3b618a;border-radius:18px}
+#te-app .hero-copy,#te-app .hero-foot{position:relative;z-index:1}
+#te-app .hero p{max-width:35ch;color:#d0e1f8;margin-top:10px;font-size:clamp(16px,2vw,20px)}
+#te-app .hero .eyebrow{display:block;margin-bottom:7px;color:#a8d1ff}
+#te-app .hero-art{position:absolute;right:0;top:0;width:45%;height:100%;color:#88b9fa;opacity:.66}
+#te-app .hero-foot{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:22px}
+#te-app .eyebrow,#te-app .index,#te-app .badge{text-transform:uppercase;letter-spacing:.09em;font-size:.69rem;font-weight:800}
+#te-app .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;gap:8px;border:1px solid #4a6c92;border-radius:8px;background:#182f4a;color:var(--ink);text-decoration:none;font-weight:740;line-height:1.25}
+#te-app .btn:hover{background:#234364}
+#te-app .primary{background:var(--hot);border-color:var(--hot);color:#09192b}
+#te-app .primary:hover{background:#9bcbff}
+#te-app .route-head,#te-app .section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px 14px;margin:26px 0 12px}
+#te-app .route-head p,#te-app .section-head p,#te-app .muted{color:var(--muted)}
+#te-app .route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#te-app .track,#te-app .box{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0;padding:17px}
+#te-app .track:first-child{border-color:#5786b8;background:linear-gradient(150deg,#1a3554,#15263d 64%)}
+#te-app .track-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px}
+#te-app .index{color:var(--blue)}
+#te-app .badge{display:inline-flex;padding:3px 7px;border:1px solid #486484;border-radius:999px;color:#c9def9;letter-spacing:.04em}
+#te-app .badge.ready{background:#12392e;color:var(--mint);border-color:#37785e}
+#te-app .track p{color:var(--muted);margin:8px 0 2px}
+#te-app .track ul{margin:11px 0 4px;color:#dceaff;font-size:14px}
+#te-app .track li+li{margin-top:5px}
+#te-app .sample-link{display:inline-flex;min-height:44px;align-items:center;font-weight:750;text-underline-offset:3px}
+#te-app .progress-block{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:15px}
+#te-app .progress-block p{margin:7px 0;color:var(--muted)}
+#te-app .progress-block h3{font-size:18px}
+#te-app .progress-block progress{display:block;width:100%;height:8px;margin:12px 0 4px;accent-color:var(--hot);border:0}
+#te-app .progress-block progress::-webkit-progress-bar{background:#243d59;border-radius:12px}
+#te-app .progress-block progress::-webkit-progress-value{background:var(--hot);border-radius:12px}
+#te-app .progress-block progress::-moz-progress-bar{background:var(--hot);border-radius:12px}
+#te-app .foot{display:flex;flex-wrap:wrap;align-items:center;gap:1px 14px;border-top:1px solid #233c59;margin-top:25px;padding:14px 0 20px;color:var(--muted);font-size:13px}
+#te-app .foot a{min-height:44px;display:inline-flex;align-items:center}
+#te-app .lesson-hero h1{font-size:clamp(32px,6.3vw,58px)}
+#te-app .lesson-hero p{max-width:44ch}
+#te-app .stagebar{display:flex;gap:8px;margin:15px 0 12px}
+#te-app .stagebar button{flex:1 1 0;min-width:0;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:8px;background:#142840;color:#cfdef3;font-weight:740}
+#te-app .stagebar button[aria-pressed=true]{background:#254a73;border-color:#81baff;color:#fff}
+#te-app .lesson-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(235px,1fr);gap:12px;align-items:start}
+#te-app .exercise>p,#te-app .glossary>p{color:var(--muted);margin-top:8px}
+#te-app .exercise h2{font-size:clamp(24px,3.6vw,33px)}
+#te-app .tips{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+#te-app .tips li{border-top:1px solid #355273;padding-top:8px;color:#c5d8ee}
+#te-app .tips strong{display:block;color:#e7f2ff}
+#te-app .audio-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border:1px solid #355576;border-radius:8px;background:#102036;margin:14px 0}
+#te-app .audio-box small{color:var(--muted)}
+#te-app audio{display:block;width:100%;max-width:450px}
+#te-app .transcript{margin:8px 0}
+#te-app .transcript summary,#te-app details.sample-cert summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--blue);font-weight:700}
+#te-app .line{border-left:2px solid #5b93d0;padding:4px 0 4px 10px;margin:3px 0 12px;color:#e3efff}
+#te-app .line b{display:block;color:var(--blue);font-size:13px}
+#te-app .next{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+#te-app .practice-list{padding-left:20px}
+#te-app .practice-list li+li{margin-top:5px}
+#te-app textarea{display:block;width:100%;min-height:100px;border:1px solid #587698;border-radius:8px;padding:10px;background:#0c192a;color:var(--ink);resize:vertical}
+#te-app label[for=practice-draft]{display:block;margin:12px 0 6px;font-weight:700}
+#te-app .quiz{margin-top:14px}
+#te-app .quiz fieldset{border:0;padding:0;margin:0 0 13px;min-width:0}
+#te-app .quiz legend{font-weight:750;margin-bottom:5px}
+#te-app .choice{display:flex;align-items:flex-start;gap:10px;min-height:44px;border:1px solid #375675;padding:9px;margin:5px 0;border-radius:8px;cursor:pointer}
+#te-app .choice:has(input:checked){background:#1e4268;border-color:#87b6e7}
+#te-app .choice input{margin:4px 0 0;accent-color:var(--hot);flex:none;width:16px;height:16px}
+#te-app .feedback{font-size:14px;color:var(--muted);margin:4px 0 0}
+#te-app .feedback.correct,#te-app .success{color:var(--mint)}
+#te-app .feedback.retry,#te-app .warn{color:#ffd7a2}
+#te-app .result{padding:12px;border:1px solid #497096;border-radius:8px;background:#11243a;margin-top:13px}
+#te-app .result p+p{margin-top:5px}
+#te-app .cert{margin-top:3px;border:1px solid #58789e;border-radius:9px;background:#0d2036;padding:14px;max-width:42ch}
+#te-app .cert .eyebrow{color:#ffda9a}
+#te-app .cert p{margin-top:6px}
+#te-app .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+#te-app [hidden]{display:none!important}
+@media(max-width:760px){#te-app .route-grid,#te-app .progress-block,#te-app .lesson-grid{grid-template-columns:minmax(0,1fr)}
+#te-app .hero-art{width:63%;opacity:.26}
+#te-app .track ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+#te-app .track li+li{margin:0}
+#te-app .hero-foot{margin-top:18px}
+#te-app .glossary{order:2}}
+@media(max-width:350px){#te-app .wrap{width:calc(100% - 24px)}
+#te-app .track,#te-app .box{padding:13px}
+#te-app .track ul{grid-template-columns:minmax(0,1fr)}
+#te-app .brand{font-size:12px}
+#te-app .flag{font-size:10px}}
+@media print{#te-app .top,#te-app .bread,#te-app .foot,#te-app .stagebar,#te-app .next,#te-app .quiz,#te-app .glossary{display:none!important}}
+#te-app .track .lesson-list{display:grid;gap:5px;grid-template-columns:minmax(0,1fr);list-style:none;padding:0;margin:13px 0 0}
+#te-app .track .lesson-list li+li{margin:0}
+#te-app .track .lesson-list li{min-width:0}
+#te-app .lesson-link{display:grid;grid-template-columns:22px minmax(0,1fr) 14px;gap:6px;align-items:center;min-height:44px;padding:6px 9px;background:#0f2137;border:1px solid #355578;border-radius:7px;color:#e7f1ff;text-decoration:none;font-weight:680;line-height:1.3}
+#te-app .lesson-link:hover{background:#244465;text-decoration:underline;text-underline-offset:3px}
+#te-app .lesson-num,#te-app .lesson-mark{color:#a9cdf5;font-size:12px}
+#te-app .lesson-mark{font-size:15px;text-align:right}
+#te-app .model{white-space:pre-wrap}
+#te-app .final-body{margin-top:14px;max-width:780px}
+#te-app .final-body p{margin-top:8px}
+#te-app .final-body.cert-full{border-color:#587eab;background:linear-gradient(128deg,#1d3c61,#112338);padding:clamp(18px,4vw,34px)}
+#te-app .cert-full .eyebrow{display:block;color:#ffd38d;margin-bottom:8px}
+#te-app .cert-full h2{font-size:clamp(29px,5vw,48px)}
+#te-app .cert-full .next{justify-content:flex-start}
+#te-app .progress-block a.btn{margin-top:5px}
+#te-app .next .btn{max-width:100%;white-space:normal;text-align:center}
+#te-app .stagebar button{font-size:clamp(14px,4vw,16px);white-space:nowrap}
+@media(max-width:760px){#te-app .hero-art{opacity:.19}
+#te-app .lesson-title{overflow-wrap:anywhere}}
+#te-app{width:100%;max-width:100%;padding-bottom:1px}
+#te-app .hero,#te-app .box,#te-app .track,#te-app .cert-full{box-sizing:border-box}
+#te-app .hero{min-height:0;display:block;text-align:left;box-shadow:none}
+#te-app .hero-foot{display:flex}
+#te-app .bread{position:static;width:auto;background:transparent;padding:0;border:0;box-shadow:none}
+#te-app .top{display:none}
+#te-app .btn,#te-app .stagebar button{font-family:inherit;letter-spacing:normal;text-transform:none;box-shadow:none}
+#te-app .quiz input[type=radio]{appearance:auto;display:inline-block;min-width:16px;min-height:16px}
+#te-app .track h3,#te-app .box h2,#te-app .box h3,#te-app .route-head h2,#te-app h1{color:var(--ink)}
+#te-app .lesson-grid aside{position:static}
+#te-app .foot{margin-bottom:0}
+#te-app .te-course-flag{color:#b7cae3;text-transform:uppercase;letter-spacing:.06em;font-weight:800;font-size:.72rem}
+#te-phrasebook[hidden],#te-app [hidden]{display:none!important}
+#te-phrasebook #daily,#te-phrasebook .note-card{scroll-margin-top:96px}
+
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -84,10 +228,49 @@
 
 
     <!-- Main Content -->
-    <main class="container main-content" style="width: 95%;">
-      <p style="margin:14px 0"><a href="Academy.html">&larr; Back to Well Testing Academy</a></p>
+<main id="te-shell">
+<section id="te-app" aria-label="Talk English courses" hidden>
+<div class="wrap" id="te-course-wrap">
+<section aria-labelledby="catalog-title" id="catalog">
+<nav aria-label="Breadcrumb" class="bread"><a href="Academy.html">Well Testing Academy</a><span aria-hidden="true">/</span><span aria-current="page">Talk English</span></nav>
+<div class="hero"><svg aria-hidden="true" class="hero-art" fill="none" preserveaspectratio="xMidYMid slice" viewbox="0 0 480 255"><defs><pattern height="16" id="dots" patternunits="userSpaceOnUse" width="16"><circle cx="2" cy="2" fill="currentColor" opacity=".27" r="1"></circle></pattern></defs><rect fill="url(#dots)" height="255" width="480"></rect><path d="M15 151h137l10-16 13 41 12-58 14 36h43m80 0h146" opacity=".7" stroke="currentColor" stroke-width="2"></path><g stroke="currentColor" stroke-width="3" transform="translate(222 32) rotate(10 52 94)"><path d="M16 70V7m12 63V43m59 26V58h13v12" stroke-linecap="round"></path><rect fill="#183455" height="141" rx="14" width="110" x="3" y="69"></rect><rect height="40" rx="6" width="82" x="17" y="88"></rect><path d="M30 110h16l6-10 7 17 8-10h14m-56 41h60m-60 14h60m-60 14h60" stroke-linecap="round"></path><circle cx="28" cy="194" r="3"></circle><circle cx="46" cy="194" r="3"></circle><circle cx="64" cy="194" r="3"></circle></g><path d="M349 76a55 55 0 0 1 12 43m9-72a90 90 0 0 1 17 79m5-104a121 121 0 0 1 24 112" opacity=".61" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg><div class="hero-copy"><span class="eyebrow">Oilfield English courses</span><h1 id="catalog-title" tabindex="-1">Talk English</h1><p>Practise the English you need to hand over a shift, explain a well test and write a clear report.</p></div><div class="hero-foot"><a class="btn primary" href="#lesson/shift-handover" id="hero-action">Start Shift handover <span aria-hidden="true">→</span></a><small>3 tracks · 12 lessons · Final assessment</small></div></div>
+<div class="route-head"><h2>Your learning path</h2><p>Start with the words you use every shift.</p></div>
+<div class="route-grid" id="tracks"></div>
+<div class="progress-block"><section class="box"><h3>Course progress</h3><p id="progress-label">0 of 12 lessons complete</p><progress aria-labelledby="progress-label" id="progress" max="12" value="0"></progress><small class="muted" id="save-note">Saved in this browser only.</small></section><section class="box"><h3>Final assessment</h3><p id="final-status">Complete all 12 lessons to unlock the final. Pass it to view the sample certificate.</p><a class="btn" hidden="" href="#final" id="final-link">Open final assessment <span aria-hidden="true">→</span></a><a class="btn" hidden="" href="#certificate" id="certificate-link">View sample certificate <span aria-hidden="true">→</span></a></section></div>
+<div class="foot"><span>Quick reference</span><a href="#phrasebook">Open the Talk English phrasebook →</a></div></section>
+<section aria-labelledby="lesson-title" hidden="" id="lesson">
+<nav aria-label="Breadcrumb" class="bread"><a href="#courses">Talk English courses</a><span aria-hidden="true">/</span><span aria-current="page" id="crumb-lesson">Lesson</span></nav>
+<div class="hero lesson-hero"><span class="eyebrow" id="lesson-label"></span><h1 id="lesson-title" tabindex="-1"></h1><p id="lesson-goal"></p></div>
+<div aria-label="Lesson sections" class="stagebar" role="group"><button aria-pressed="true" data-step="learn" type="button">1. Listen</button><button aria-pressed="false" data-step="practice" type="button">2. Practise</button><button aria-pressed="false" data-step="quiz" type="button">3. Quiz</button></div>
+<div class="lesson-grid"><div>
+<section class="box exercise" id="step-learn"><h2 tabindex="-1">Listen to the example</h2><p id="listen-note"></p>
+<div class="audio-box" id="sound"><audio aria-label="Lesson audio example" controls="" id="lesson-audio" preload="metadata"></audio><small>Read the transcript if you cannot play the audio.</small><small id="lesson-audio-status"></small></div>
+<details class="transcript" id="transcript"><summary>Read the transcript</summary><div id="speech-lines"></div></details>
+<div class="next"><button class="btn primary" data-step="practice" type="button">Try it yourself <span aria-hidden="true">→</span></button></div></section>
+<section class="box exercise" hidden="" id="step-practice"><h2 id="practice-title" tabindex="-1"></h2><p id="practice-prompt"></p><ul class="practice-list" id="practice-notes"></ul><label for="practice-draft">Draft your answer</label><textarea autocomplete="off" id="practice-draft" placeholder="Type your answer here…"></textarea><p><small>You can also practise aloud. This page does not record audio, save or send your draft.</small></p><details class="transcript" id="model-answer"><summary>Compare with a sample answer</summary><div class="line model" id="model-text"></div></details><div class="next"><button class="btn primary" data-step="quiz" type="button">Take the quiz <span aria-hidden="true">→</span></button></div></section>
+<section class="box exercise" hidden="" id="step-quiz"><h2 tabindex="-1">Check your understanding</h2><p>Answer all three correctly to mark the lesson complete. You can retry.</p><form class="quiz" id="quiz" novalidate=""></form><div aria-live="polite" class="result" hidden="" id="result" tabindex="-1"></div><div class="next" hidden="" id="done-nav"><a class="btn" href="#courses">Back to courses</a><a class="btn primary" href="#courses" id="next-lesson">Next lesson</a></div></section>
+</div><aside aria-label="Useful phrases" class="box glossary"><span class="index">Phrase notes</span><h3>What to say</h3><ul class="tips" id="phrases"></ul><p><small>Fictional examples for language practice only. Not field procedures.</small></p></aside></div>
+</section>
+<section aria-labelledby="final-title" hidden="" id="final">
+<nav aria-label="Breadcrumb" class="bread"><a href="#courses">Talk English courses</a><span aria-hidden="true">/</span><span aria-current="page">Final assessment</span></nav>
+<div class="hero lesson-hero"><span class="eyebrow">All three tracks</span><h1 id="final-title" tabindex="-1">Final assessment</h1><p>Use what you learned across the three tracks. Get at least 8 of 9 right to pass.</p></div>
+<section class="box exercise final-body" id="final-body"><h2>Choose the clearest English</h2><p>Read each fictional situation and choose the best answer. You can retry.</p><form class="quiz" id="final-quiz" novalidate=""></form><div aria-live="polite" class="result" hidden="" id="final-result" tabindex="-1"></div><div class="next" hidden="" id="final-done-nav"><a class="btn" href="#courses">Back to courses</a><a class="btn primary" href="#certificate">View sample certificate <span aria-hidden="true">→</span></a></div></section>
+<div class="box final-body" hidden="" id="final-lock"><h2>Finish the lessons first</h2><p class="muted" id="final-lock-status"></p><div class="next"><a class="btn primary" href="#courses" id="final-resume">Continue learning <span aria-hidden="true">→</span></a></div></div>
+</section>
+<section aria-labelledby="certificate-title" hidden="" id="certificate">
+<nav aria-label="Breadcrumb" class="bread"><a href="#courses">Talk English courses</a><span aria-hidden="true">/</span><span aria-current="page">Sample certificate</span></nav>
+<div class="hero lesson-hero"><span class="eyebrow">Completion</span><h1 id="certificate-title" tabindex="-1">Sample certificate</h1><p>This sample is not an official credential.</p></div>
+<section class="box final-body cert-full" id="certificate-body"><span class="eyebrow">Sample · Not issued</span><h2>Talk English</h2><p>Oilfield English course completed</p><p class="muted">12 lessons · On Shift, Field Communication, Reports &amp; Interviews</p><p id="certificate-score"></p><div class="next"><a class="btn primary" href="#courses">Back to courses <span aria-hidden="true">→</span></a></div></section>
+<div class="box final-body" hidden="" id="certificate-lock"><h2>The final assessment is required</h2><p class="muted">Finish all 12 lessons and pass the final with at least 8 of 9 correct to view the sample certificate.</p><div class="next"><a class="btn primary" href="#final">Check assessment status <span aria-hidden="true">→</span></a></div></div>
+</section>
+
+</div>
+</section>
+
+    <section id="te-phrasebook" class="container main-content" style="width: 95%;" aria-label="Talk English phrasebook">
+      <p style="margin:14px 0"><a href="#courses">&larr; Back to Talk English courses</a></p>
       <section class="section notes">
-        <h2 class="section-title">Talk English</h2>
+        <h2 class="section-title">Talk English phrasebook</h2>
         <p class="section-subtitle">Practical English for oilfield and well testing engineers. Short phrases you can use on shift, in reports and in meetings.</p>
         <ul class="te-jump" aria-label="Sections"><li><a href="#daily">Daily report</a></li><li><a href="#describe">Well test</a></li><li><a href="#safety">Safety</a></li><li><a href="#radio">Radio</a></li><li><a href="#meetings">Meetings</a></li><li><a href="#pretask">Pre-job</a></li><li><a href="#troubleshoot">Troubleshooting</a></li><li><a href="#rigup">Rig-up</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#interview">Interviews</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#email">Emails</a></li><li><a href="#practice">Practice</a></li></ul>
         <p class="te-tip">How to use this page: pick the situation you face on shift, read the phrases aloud, then change the numbers and names to match your own job.</p>
@@ -146,8 +329,131 @@
           <ul style="line-height:1.9;color:var(--muted)"><li>Write your daily report in English, even if you also write it in Arabic.</li><li>Read one page of a well testing book aloud each day.</li><li>Record yourself explaining one test result in 60 seconds and listen back.</li><li>Learn the terms in the <a href="Dictionary.html">dictionary</a> and <a href="Terms.html">terms and abbreviations</a> pages.</li></ul>
         </article>
       </section>
-    </main>
+    </section>
 
+
+</main>
+<script id="curriculum-data" type="application/json">{"tracks":[{"id":"on-shift","level":"Starter","title":"On Shift","description":"Give a short handover and confirm the details.","lessons":["shift-handover","numbers-and-units","radio-calls","repeat-and-confirm"]},{"id":"field-communication","level":"Intermediate","title":"Field Communication","description":"Describe what happened and ask for clarification.","lessons":["pre-job-briefings","reporting-a-concern","describing-a-well-test","equipment-status-updates"]},{"id":"reports-and-interviews","level":"Advanced","title":"Reports & Interviews","description":"Explain results clearly in writing and in conversation.","lessons":["daily-reports","emails-and-updates","meetings-and-recommendations","well-testing-interviews"]}],"lessons":{"shift-handover":{"title":"Shift handover","goal":"Give a clear update in three parts: the current status, the last reading and what still needs doing.","listen":"Listen for what is complete and what is still pending.","speech":[["Outgoing operator","At the end of my shift, Well A-3 was flowing steadily. The last reading was 1,200 barrels per day at 6 p.m. I uploaded the log, but the supervisor's review is still pending."],["Incoming operator","Copy. The log is uploaded, and the supervisor's review is still pending. I'll follow up and update the log."]],"phrases":[["The last reading was…","Say the value, unit and time."],["The review is still pending.","The review has not been completed."],["Copy. I'll follow up.","Confirm what you heard and state who will do the next step."]],"practice":"Give your own update","prompt":"For this fictional shift, you're handing over Well B-2. Put these notes into a 20-second update.","notes":["The well was flowing steadily.","Last reading: 950 barrels per day at 7 p.m.","Log uploaded. Supervisor's review still pending."],"model":"At the end of my shift, Well B-2 was flowing steadily. The last reading was 950 barrels per day at 7 p.m. The log is uploaded, but the supervisor's review is still pending.","questions":[["What still needed to happen at the end of the first handover?",["Upload the shift log.","Get the supervisor’s review.","Take the last reading."],1,"The log was already uploaded. The supervisor’s review was still pending.","Listen for the words ‘still pending’."],["Which reading includes the value, unit and time?",["It was steady around six.","It was 1,200, as usual.","It was 1,200 barrels per day at 6 p.m."],2,"A complete reading includes 1,200, barrels per day and 6 p.m.","Check every part of the reading."],["Which reply confirms the outstanding action?",["Copy. The review is still pending. I’ll follow up.","Fine, we can leave it.","Yes, the review is already done."],0,"This reply repeats what is pending and says who will follow up.","Look for an unfinished task and an owner."]]},"numbers-and-units":{"title":"Numbers and units","goal":"Say a value, its unit and the time. Keep measured values separate from estimates.","listen":"Listen for the difference between the exact reading and the earlier estimate.","speech":[["Shift log example","At 14:35, the log showed 950 barrels per day. That was the recorded value. An hour earlier, the estimate was about 900 barrels per day. Use the word ‘about’ when the value is an estimate."]],"phrases":[["The log showed…","Use this to name a reported reading without guessing."],["About nine hundred","‘About’ signals an estimate. ‘Approximately’ works in a report."],["At fourteen thirty-five","This is how you can say 14:35 in 24-hour time."]],"practice":"Say both readings","prompt":"Give a one-sentence update for each entry. Make the difference between the estimate and the recorded value clear.","notes":["13:10: estimated rate of 880 barrels per day.","14:10: recorded rate of 925 barrels per day."],"model":"At thirteen ten, the rate was estimated at about 880 barrels per day. At fourteen ten, the log showed 925 barrels per day.","questions":[["What did the log show at 14:35?",["About 900 barrels per day.","950 psi.","950 barrels per day."],2,"950 barrels per day was the recorded rate at 14:35.","Listen for the number immediately after the time."],["Which word makes 900 an estimate?",["About.","Exactly.","Recorded."],0,"‘About’ says the value is approximate.","Choose the word that does not claim precision."],["What does 14:35 mean in 12-hour time?",["4:35 p.m.","2:35 p.m.","2:35 a.m."],1,"Subtract 12 from 14 to get 2:35 p.m.","Hours after noon in this notation use p.m."]]},"radio-calls":{"title":"Radio calls","goal":"Identify who you are calling and who you are. Ask for a missed detail rather than guessing.","listen":"Listen for who is calling whom, and what the listener asks to hear again.","speech":[["Radio-language example","Control, this is the test unit. The updated log is ready for review. If you missed the time, say, ‘Could you repeat the time, please?’ Then repeat the time back to make sure you heard it correctly."]],"phrases":[["Control, this is the test unit.","Call the listener by name and identify your own station."],["Could you repeat the time, please?","Ask for the specific detail you missed."],["To confirm, I heard…","Repeat the detail back instead of assuming you heard it correctly."]],"practice":"Make the call and clarify","prompt":"You are calling Control from the test unit. Give the short update, then play the role of Control and ask for one missing detail.","notes":["The summary is ready.","The follow-up time was unclear."],"model":"Control, this is the test unit. The summary is ready. / Test unit, this is Control. Could you repeat the follow-up time, please?","questions":[["Who starts the call in the example?",["The test unit.","The supervisor.","Control."],0,"‘This is the test unit’ identifies the speaker.","The first name is the listener, not the speaker."],["What is ready for review?",["The chart.","The updated log.","The final report."],1,"The update says the log is ready for review.","Listen to the second sentence."],["What do you say if only the time was unclear?",["Copy, I understood everything.","I’ll guess it means six.","Could you repeat the time, please?"],2,"Ask for the specific detail you missed.","Pick the reply that asks without guessing."]]},"repeat-and-confirm":{"title":"Repeat and confirm","goal":"Use a readback to confirm the task, the person responsible and the deadline.","listen":"Identify who will send the log, who will review it and when it will be sent.","speech":[["Readback example","To confirm, I'll send the updated log at 7 p.m. You'll review it when it arrives. Is that right? A useful readback states who will do what, and when."]],"phrases":[["To confirm…","Signal that you are checking what was agreed."],["I'll send it at…","Give the owner, action and time in one line."],["Is that right?","Invite the other person to confirm or correct the details."]],"practice":"Read the plan back","prompt":"You and the reviewer have agreed the following. Repeat the plan back to them and invite a correction.","notes":["You send the draft summary at 4 p.m.","The reviewer checks the numbers tomorrow morning."],"model":"To confirm, I'll send the draft summary at 4 p.m., and you'll check the numbers tomorrow morning. Is that right?","questions":[["When will the speaker send the updated log?",["When the review is done.","At 7 p.m.","At 7 a.m."],1,"The speaker says ‘I'll send the updated log at 7 p.m.’.","Listen for the deadline attached to ‘send’."],["Who will review the log?",["The other person.","The speaker.","No one; it is already reviewed."],0,"‘You'll review it’ names the listener as the reviewer.","Contrast ‘I’ll’ with ‘you’ll’."],["Which line is the best readback?",["Sure, soon.","I think somebody will send it.","I’ll send the draft at 4 p.m., and you’ll check it tomorrow. Is that right?"],2,"It includes an action, owners, timing and a confirmation question.","Choose the line a listener can correct precisely."]]},"pre-job-briefings":{"title":"Pre-job briefings","goal":"State roles clearly and invite questions before a team moves on.","listen":"Listen for each person's role and the words that invite questions.","speech":[["Briefing example","Before we start the briefing, let's confirm our roles. Maya is keeping the log, and Omar is the point of contact. Does anyone have a question before we move on?"]],"phrases":[["Let's confirm our roles.","Use this to check who is responsible for each task."],["The point of contact","The person others should go to for questions or updates."],["Does anyone have a question?","Give people a chance to say what is unclear."]],"practice":"Open the briefing","prompt":"Give a short introduction from these fictional notes. Finish by giving the group a chance to ask about their roles.","notes":["Sam maintains the log.","Leila coordinates updates.","Some team members have not worked together before."],"model":"Before we start, let's confirm our roles. Sam is keeping the log, and Leila is the point of contact for updates. Does anyone have a question before we move on?","questions":[["Who is keeping the log?",["Omar.","The whole team.","Maya."],2,"Maya is named as the person keeping the log.","Listen for the name next to ‘keeping the log’."],["What does ‘point of contact’ describe?",["The person to ask for information.","The time the briefing ends.","The place the log is stored."],0,"A point of contact is a person who receives or handles questions.","Look for a role, not a time or place."],["Which question makes it easiest for someone to raise confusion?",["We're all ready, right?","Does anyone have a question about their role?","Why didn't you understand?"],1,"An open, specific invitation gives people room to speak up.","Choose the one that does not assume understanding or assign blame."]]},"reporting-a-concern":{"title":"Reporting a concern","goal":"Report an observation with a time and place, state what you don't know, and ask for the next step.","listen":"Separate what was heard from what the speaker does not know.","speech":[["Concern report example","I noticed an unfamiliar noise near the test unit at 10:15. I don't know the cause. I'm reporting what I heard and where I heard it. Could the supervisor confirm the next step?"]],"phrases":[["I noticed…","Start with an observation you can describe."],["I don't know the cause.","Say when a cause is unconfirmed. Do not turn a guess into a fact."],["Could you confirm the next step?","Ask for a clear response without claiming a decision."]],"practice":"Give a factual report","prompt":"Put these fictional notes into a concise spoken update. Report the observation, not a diagnosis.","notes":["At 11:20 you heard a new sound near the test area.","You don't know where the sound came from.","Ask the supervisor to confirm what happens next."],"model":"At 11:20, I heard a new sound near the test area. I haven't confirmed the source. Could the supervisor confirm the next step?","questions":[["What did the speaker directly observe?",["A confirmed equipment failure.","An unfamiliar noise near the test unit.","A completed inspection."],1,"The speaker heard a noise and did not confirm its cause.","Choose the observation rather than an explanation."],["Which wording keeps uncertainty clear?",["The equipment definitely failed.","It was probably nothing.","I haven't confirmed the source."],2,"This states what is unknown without adding a guess.","Choose wording that does not overstate the evidence."],["What does the speaker ask the supervisor to do?",["Confirm the next step.","Sign the final report.","Confirm a particular cause."],0,"The request is for the next step, not a diagnosis.","Listen for the sentence phrased as a question."]]},"describing-a-well-test":{"title":"Describing a well test","goal":"Explain the order of events and qualify anything that may affect how someone reads the test record.","listen":"Listen for the sequence and the detail the reviewer should know about.","speech":[["Well test summary example","The shift log lists a drawdown period followed by a buildup period. The rate was not steady during the first period. That makes the rate history useful context for anyone reviewing the data."]],"phrases":[["Followed by…","State what came next without making the listener guess the order."],["The rate was not steady.","Describe the recorded change without claiming its cause."],["Useful context for review","Explain why a recorded fact belongs in the summary."]],"practice":"Summarise the sequence","prompt":"Write two or three lines from this fictional log. Say what came first, what came next, and what the reviewer should check.","notes":["First entry: drawdown period.","Next entry: buildup period.","Two rate changes are listed during drawdown."],"model":"The log records a drawdown period followed by a buildup period. It lists two rate changes during drawdown. Check the rate history when reviewing the data.","questions":[["Which period is recorded first?",["The buildup period.","They were recorded at the same time.","The drawdown period."],2,"‘Drawdown followed by a buildup’ puts drawdown first.","The period before ‘followed by’ came first."],["Which detail is flagged for review?",["The rate was not steady in the first period.","The gauge was replaced.","There was no shift log."],0,"The note flags a variable rate during the first period.","Listen to the sentence beginning ‘The rate’."],["Which revision keeps the summary factual?",["The test definitely failed because the gauge was wrong.","The log shows two rate changes during drawdown.","The test proved the rate should be changed."],1,"This describes the log and does not invent a cause or recommendation.","Choose the checkable detail from the record."]]},"equipment-status-updates":{"title":"Equipment status updates","goal":"Describe a mismatch, note the time and state how it was handed over without guessing why it happened.","listen":"Listen for what stayed the same, what changed and what the speaker did next.","speech":[["Status update example","The display stayed at the same value while the log changed. I haven't confirmed why. I noted the difference at 9:20 and asked the team to review both records."]],"phrases":[["X stayed the same while Y changed.","Use ‘while’ to contrast two observations."],["I noted the difference at…","Give the time so the next person can find the same entry."],["I asked the team to review both records.","State what has been requested without reporting it as done."]],"practice":"Explain a mismatch","prompt":"Give a short update for the incoming team. Keep the observation separate from the next action.","notes":["The display had a value; the written log was blank.","You noticed the mismatch at 12:05.","You asked the team to compare the records."],"model":"The display showed a value, but the written log was blank. I noted the difference at 12:05. I haven't confirmed the cause, and I asked the team to compare the two records.","questions":[["What changed in the audio?",["The log changed, but the display stayed the same.","The display changed, but the log stayed the same.","Both changed by the same amount."],0,"The speaker explicitly contrasts the changing log and unchanged display.","Listen for the two things linked by ‘while’."],["When was the difference noted?",["9:02.","9:20.","12:05."],1,"The example records the difference at 9:20.","Listen to the last sentence; do not use the time from the practice prompt."],["Which status correctly describes the review?",["The team fixed the display.","The cause has been confirmed.","The team was asked to review both records."],2,"The request was made; the clip doesn't say a review was completed.","Keep a request separate from a result."]]},"daily-reports":{"title":"Daily reports","goal":"Write a short daily report that separates completed work, open issues and the next owner.","listen":"Listen for one completed action, one exception and who will follow up.","speech":[["Daily report example","We completed the planned data review this morning. The afternoon file is missing two time stamps. I flagged both in the shift log. The next shift will check the original record before closing the report."]],"phrases":[["We completed…","Use past tense for work already done."],["The file is missing…","Name the open item and say where it was recorded."],["The next shift will check…","Set a clear owner for work still to do."]],"practice":"Turn notes into a report","prompt":"Write a three-sentence update. Put the finished work first, then the open issue, then the next owner and task.","notes":["Morning summary sent.","Two entries in the draft chart have no time stamps.","Incoming shift will compare the chart with the original log."],"model":"We sent the morning summary. Two entries in the draft chart are missing time stamps. The incoming shift will compare the draft with the original log before closing the report.","questions":[["What was completed in the audio?",["The draft report was closed.","The planned data review.","The original record was checked by the next shift."],1,"The planned data review happened in the morning.","Choose the action described in the past tense as completed."],["Where were the missing time stamps flagged?",["In the shift log.","In the interview summary.","Only in a radio call."],0,"Both missing time stamps were flagged in the shift log.","Listen to the sentence beginning ‘I flagged’."],["Which sentence gives a clear next step?",["Someone should check something.","The report is probably fine.","The next shift will check the original record before closing the report."],2,"This names the owner, action and point when it must be done.","Pick the line the next shift can act on."]]},"emails-and-updates":{"title":"Emails and updates","goal":"Write a concise email that explains the attachment, asks for a specific action and sets a clear deadline.","listen":"Listen for what is attached, what to check and when the reply is due.","speech":[["Email example read aloud","Hi team. The draft test report is attached. Could you check the time stamps on page two and send any corrections by 3 p.m. on Tuesday? I'll update the report after the review."]],"phrases":[["The draft report is attached.","Name the file and its status so the reader knows which version it is."],["Could you check the time stamps on page 2?","A clear request says exactly what to review."],["By 3 p.m. on Tuesday","Give the day and time. Add a timezone when readers are in different locations."]],"practice":"Write a short review email","prompt":"Write a subject and three lines for a fictional email. This is a draft exercise; nothing is sent.","notes":["Attach the draft daily report.","Ask the team to check the well name on page 1.","Request corrections by noon on Thursday, UAE time."],"model":"Subject: Draft daily report for review\n\nHi team,\nThe draft daily report is attached. Could you check the well name on page 1 and send any corrections by noon on Thursday, UAE time? I'll update the draft after the review.\nThanks.","questions":[["What is attached in the audio example?",["The draft test report.","The signed final test report.","The original instrument log."],0,"The speaker says the draft test report is attached.","Look for the status word that appears before ‘test report’."],["What correction does the email request?",["A new approved test date.","Checks of the time stamps on page 2.","An update to every chart."],1,"The email asks specifically about time stamps on page 2.","Listen for the page number."],["Which deadline matches the email?",["Thursday at noon.","Tuesday at 3 a.m.","Tuesday by 3 p.m."],2,"The agreement in this example is Tuesday by 3 p.m.","Use the audio deadline, not the practice exercise deadline."]]},"meetings-and-recommendations":{"title":"Meetings and recommendations","goal":"Give a recommendation with a reason, then ask a focused clarification question.","listen":"Catch the recommendation, its reason and the follow-up question.","speech":[["Meeting example","I recommend checking the time stamps before we circulate the chart. Two records show different start times. Could we confirm which record the team used to prepare the report?"]],"phrases":[["I recommend checking…","Offer a concrete next step, rather than starting with blame."],["Two records show different…","Name the evidence that backs your recommendation."],["Could we confirm which record…?","Ask a precise question that helps the group make a decision."]],"practice":"Make a clear recommendation","prompt":"In two or three sentences, say what you recommend, why, and which detail you want the group to confirm.","notes":["Two drafts list different file names.","The report is about to be circulated.","Confirm which source file was used."],"model":"I recommend checking the file names before we circulate the report. The two drafts list different names. Could we confirm which source file the team used?","questions":[["What does the speaker recommend?",["Circulating the chart without changes.","Removing both records.","Checking the time stamps before sharing the chart."],2,"The recommendation is to check the time stamps first.","Listen for what comes after ‘I recommend’."],["What reason is given?",["Two records show different start times.","The printing failed.","The presentation was cancelled."],0,"The inconsistent start times are the concrete reason.","Pick the evidence mentioned in the second sentence."],["Which question helps the team resolve the difference?",["Why is this always wrong?","Which record did we use to prepare the report?","Can we skip it?"],1,"It asks for the source of the report, which the team can verify.","Choose a precise, answerable question."]]},"well-testing-interviews":{"title":"Well testing interviews","goal":"Answer a behaviour question with the situation, your role, your action and the result.","listen":"Notice how the speaker separates their own role from the team's result.","speech":[["Interview example","On one shift, two records showed different start times. I was responsible for the handover notes. I checked the original log with the outgoing operator and corrected the summary. The next shift received one confirmed time."]],"phrases":[["On one shift…","Open with one real situation, not a list of general claims."],["I was responsible for…","Make your role clear without taking credit for someone else's work."],["The next shift received…","Describe the observable result. Do not invent a number or achievement."]],"practice":"Answer a behaviour question","prompt":"Try a 30-second answer to ‘Tell me about a time you found an error in a report.’ The notes are fictional. For a real interview, use an example you actually experienced.","notes":["Two draft summaries used different well names.","Your role was reviewing the handover summary.","You checked the source log with the outgoing team and fixed the draft.","The incoming team got one version with the confirmed name."],"model":"On one shift, two draft summaries listed different well names. I was responsible for reviewing the handover summary. I checked the source log with the outgoing team and corrected the draft. The incoming team received one version with the confirmed name.","questions":[["Which sentence identifies the speaker's role?",["Two records showed different start times.","I was responsible for the handover notes.","The next shift received one confirmed time."],1,"‘I was responsible for…’ names the role explicitly.","Choose the sentence that explains what the speaker owned."],["What action did the speaker take?",["They checked the original log with the outgoing operator.","They chose the earlier time without checking.","They sent both times with no explanation."],0,"The speaker checked the source log together with the outgoing operator.","Listen for the action immediately after the role."],["Which is the result of the speaker's action?",["The interview started at 2 p.m.","Everyone received two versions.","The next shift received one confirmed time."],2,"The result is that the incoming team had one verified value.","Choose what changed for the incoming team."]]}},"final":[["You have an estimate of 1,000 barrels per day and a recorded reading of 1,030 barrels per day at 18:20. Which is the clearest update?",["It was about 1,030, probably at 18:20.","The estimate was about 1,000 barrels per day. The 18:20 reading was 1,030 barrels per day.","The reading was exactly 1,000 and then went up."],1,"The wording separates the estimate from the time-stamped reading.","Review Numbers and units: an estimate and a reading are different."],["The reviewer said ‘send the draft’ but you missed the time. What should you say?",["I’ll send it sometime today.","Copy, I'll send it at six.","Could you repeat the deadline, please?"],2,"Ask for the missing detail before confirming it.","Review Radio calls: clarify the specific detail you missed."],["Which handover gives the next shift a clear action?",["The log is uploaded. The review is pending; could you check it before closing the report?","Everything is basically done.","The log is complete, so the review is already closed."],0,"This separates finished work from the pending action.","Review Shift handover: separate complete and pending work."],["You notice a change in a display but cannot confirm why. Which update is factual?",["The sensor definitely failed.","The display changed at 10:10. I haven't confirmed the cause.","It's probably fine, so don't record it."],1,"This gives the observation and identifies what remains unknown.","Review Reporting a concern: keep observations and causes separate."],["What does ‘drawdown followed by buildup’ mean?",["Buildup came first.","They happened together.","Drawdown came first."],2,"‘Followed by’ introduces the later event.","Review Describing a well test: check the sequence."],["Which briefing line gives the team room to speak up?",["Maya is keeping the log. Does anyone have a question about their role?","We all understand, so no questions.","Someone will take care of the log."],0,"It names the owner and invites a specific question.","Review Pre-job briefings: give roles and invite clarification."],["Which email line gives a clear review request?",["Please check as soon as possible.","See report. It might be wrong.","Please check the time stamps on page two and reply by 3 p.m. Tuesday."],2,"It says what to check, where to find it and when to reply.","Review Emails and updates: include a specific action and deadline."],["Two sources disagree on the report's start time. What is the best meeting contribution?",["The earlier time is obviously right.","The records disagree. I recommend checking the original log. Which record did we use?","Delete both times from the report."],1,"It explains the issue, suggests a check and asks a focused question.","Review Meetings and recommendations: recommendation, reason, clarification."],["In an interview, which line gives an observable result?",["The incoming team received a corrected summary with one confirmed time.","I always work perfectly.","The log had two different times."],0,"This explains what changed after the speaker acted.","Review Well testing interviews: distinguish the situation from the result."]]}</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), read=id=>JSON.parse($(id).textContent), key='ofu.talk-english.course.v1';
+const {tracks,lessons,final}=read('curriculum-data');
+let audioRequest; function audioLibrary(){if(window.ofuTalkEnglishAudio)return Promise.resolve(window.ofuTalkEnglishAudio); if(!audioRequest)audioRequest=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='TalkEnglishAudio.js';s.onload=()=>window.ofuTalkEnglishAudio?resolve(window.ofuTalkEnglishAudio):reject(new Error('Audio library missing'));s.onerror=()=>{s.remove();reject(new Error('Audio unavailable'));};document.head.append(s);}).catch(e=>{audioRequest=null;throw e;});return audioRequest;}
+const order=tracks.flatMap(t=>t.lessons), stages=['learn','practice','quiz'];
+const titles={catalog:'catalog-title',lesson:'lesson-title',final:'final-title',certificate:'certificate-title'};
+const state={done:new Set(),last:null,best:null};let storage=true, lessonId=null;
+try{
+ const parsed=JSON.parse(localStorage.getItem(key)||'{}');
+ state.done=new Set((Array.isArray(parsed.done)?parsed.done:[]).filter(id=>order.includes(id)));
+ state.last=order.includes(parsed.last)?parsed.last:null;
+ state.best=Number.isInteger(parsed.best)&&parsed.best>=0&&parsed.best<=final.length?parsed.best:null;
+}catch(e){storage=false;}
+function save(){try{localStorage.setItem(key,JSON.stringify({done:[...state.done],last:state.last,best:state.best}));storage=true;}catch(e){storage=false;}}
+const count=()=>state.done.size, all=()=>count()===order.length, passed=()=>all()&&state.best!==null&&state.best>=8;
+const firstOpen=()=>{if(state.last&&!state.done.has(state.last))return state.last;return order.find(id=>!state.done.has(id));};
+const lessonURL=id=>'#lesson/'+id;
+function mk(tag,text,cls){const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;}
+function attach(parent,...els){parent.append(...els);return parent;}
+function withURL(a,url){a.href=url;return a;}
+function spanArrow(){const s=mk('span','→');s.setAttribute('aria-hidden','true');return s;}
+function labelLink(el,text,url){el.replaceChildren(document.createTextNode(text+' '),spanArrow());el.href=url;}
+function updateCatalog(){
+ $('tracks').replaceChildren(...tracks.map((track,i)=>{
+  const num=track.lessons.filter(id=>state.done.has(id)).length;
+  const top=attach(mk('div',null,'track-top'),mk('span','0'+(i+1)+' · '+track.level,'index'),mk('span',num+' / '+track.lessons.length+' complete','badge'+(num===track.lessons.length?' ready':'')));
+  const list=mk('ol',null,'lesson-list');
+  track.lessons.forEach((id,j)=>{
+   const done=state.done.has(id), link=withURL(mk('a',null,'lesson-link'),lessonURL(id));
+   const index=mk('span','0'+(j+1),'lesson-num'), mark=mk('span',done?'✓':'→','lesson-mark');index.setAttribute('aria-hidden','true');mark.setAttribute('aria-hidden','true');
+   link.append(index,mk('span',lessons[id].title),mark);if(done)link.append(mk('span',' (complete)','sr'));list.append(attach(mk('li'),link));
+  });
+  return attach(mk('article',null,'track'),top,mk('h3',track.title),mk('p',track.description),list);
+ }));
+ $('progress-label').textContent=count()+' of '+order.length+' lessons complete';$('progress').max=order.length;$('progress').value=count();
+ $('save-note').textContent=storage?'Saved in this browser only.':'Progress is available until this page is closed or refreshed.';
+ const next=firstOpen();
+ if(next){labelLink($('hero-action'),(state.last||count()?'Continue: ':'Start: ')+lessons[next].title,lessonURL(next));}
+ else if(passed()){labelLink($('hero-action'),'View sample certificate','#certificate');}
+ else labelLink($('hero-action'),'Take the final assessment','#final');
+ $('final-status').textContent=passed()?'Final passed with '+state.best+' of '+final.length+' correct. The sample certificate is ready.':all()?'Ready to take. Score at least 8 of 9 to pass.':'Complete all 12 lessons to unlock the final. Pass it to view the sample certificate.';
+ $('final-link').hidden=!all()||passed();$('certificate-link').hidden=!passed();
+}
+function showStage(n,move){
+ stages.forEach(s=>{$('step-'+s).hidden=s!==n;});
+ document.querySelectorAll('.stagebar button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.step===n)));
+ if(n!=='learn')$('lesson-audio').pause();
+ if(move){const h=$('step-'+n).querySelector('h2');h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});}
+}
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>showStage(b.dataset.step,true)));
+function quiz(form,result,questions,threshold,update){
+ form.replaceChildren();result.hidden=true;result.replaceChildren();
+ questions.forEach(([question,choices],i)=>{
+  const fs=mk('fieldset');fs.append(mk('legend',(i+1)+'. '+question));
+  choices.forEach((label,j)=>{const l=mk('label',null,'choice'),r=mk('input');r.type='radio';r.name='q'+i;r.value=String(j);l.append(r,mk('span',label));fs.append(l);});
+  fs.append(mk('p',null,'feedback'));form.append(fs);
+ });
+ const btn=mk('button','Check answers','btn primary');btn.type='submit';form.append(btn);
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const answers=new FormData(form), items=[...form.querySelectorAll('.feedback')];result.hidden=false;result.replaceChildren();
+  if(questions.some((_,i)=>!answers.has('q'+i))){
+   items.forEach(f=>{f.textContent='';f.className='feedback';});result.append(mk('p','Choose an answer for every question before checking.','warn'));result.focus();return;
+  }
+  let score=0;
+  questions.forEach((q,i)=>{const right=Number(answers.get('q'+i))===q[2],f=items[i];if(right)score++;f.className='feedback '+(right?'correct':'retry');f.textContent=right?'Correct. '+q[3]:q[4];});
+  const isPass=score>=threshold;const note=update(score,isPass);
+  result.append(mk('p',score+' of '+questions.length+' correct. '+note,isPass?'success':'warn'));result.focus();
+ };
+}
+function updateNext(id){
+ const next=$('next-lesson'), idx=order.indexOf(id);$('done-nav').hidden=!state.done.has(id);
+ if(idx<order.length-1){labelLink(next,'Next: '+lessons[order[idx+1]].title,lessonURL(order[idx+1]));}
+ else if(passed()){labelLink(next,'View sample certificate','#certificate');}
+ else if(all()){labelLink(next,'Take the final assessment','#final');}
+ else{const pending=firstOpen();labelLink(next,'Continue: '+lessons[pending].title,lessonURL(pending));}
+}
+function showLesson(id){
+ const data=lessons[id], track=tracks.find(t=>t.lessons.includes(id));lessonId=id;
+ state.last=id;save();
+ $('crumb-lesson').textContent='Lesson '+(track.lessons.indexOf(id)+1);$('lesson-title').textContent=data.title;
+ $('lesson-label').textContent=track.title+' · Lesson '+(track.lessons.indexOf(id)+1)+' of '+track.lessons.length;
+ $('lesson-goal').textContent=data.goal;$('listen-note').textContent=data.listen;
+ const audio=$('lesson-audio'), audioStatus=$('lesson-audio-status');audio.pause();audio.removeAttribute('src');audio.load();audio.setAttribute('aria-label',data.title+': audio example');audioStatus.textContent='Loading audio…';
+ audioLibrary().then(library=>{if(lessonId!==id)return; if(!library[id])throw new Error('Clip missing');audio.src='data:audio/mpeg;base64,'+library[id];audio.load();audioStatus.textContent='';}).catch(()=>{if(lessonId===id)audioStatus.textContent='Audio could not load. The transcript is available below.';});
+ $('transcript').open=false;$('speech-lines').replaceChildren(...data.speech.map(([name,line])=>attach(mk('div',null,'line'),mk('b',name),document.createTextNode(line))));
+ $('practice-title').textContent=data.practice;$('practice-prompt').textContent=data.prompt;$('practice-notes').replaceChildren(...data.notes.map(n=>mk('li',n)));
+ $('practice-draft').value='';$('model-answer').open=false;$('model-text').textContent=data.model;
+ $('phrases').replaceChildren(...data.phrases.map(([name,detail])=>attach(mk('li'),mk('strong','“'+name+'”'),document.createTextNode(detail))));
+ quiz($('quiz'),$('result'),data.questions,data.questions.length,(_score,isPass)=>{
+  if(isPass){state.done.add(id);save();updateNext(id);return 'Lesson complete.';}
+  return state.done.has(id)?'Try again for a better result. Your prior completion is still saved.':'Review the hints and try again.';
+ });updateNext(id);showStage('learn',false);
+}
+function showFinal(){
+ const locked=!all();$('final-body').hidden=locked;$('final-lock').hidden=!locked;
+ if(locked){const n=order.length-count();$('final-lock-status').textContent=n+' lesson'+(n===1?'':'s')+' left to complete.';$('final-resume').href=lessonURL(firstOpen());return;}
+ $('final-done-nav').hidden=!passed();
+ quiz($('final-quiz'),$('final-result'),final,8,(score,isPass)=>{
+  state.best=Math.max(state.best??0,score);save();$('final-done-nav').hidden=!passed();
+  return isPass?'Final passed. The sample certificate is ready.':passed()?'You can retry. Your prior pass is still saved.':'You need 8 correct to pass. Review the hints and try again.';
+ });
+}
+function showCertificate(){const yes=passed();$('certificate-body').hidden=!yes;$('certificate-lock').hidden=yes;$('certificate-score').textContent=yes?'Final assessment passed · '+state.best+' / '+final.length+' correct':'';}
+function route(focus){
+ const hash=location.hash;const anchors=new Set(['#phrasebook','#daily','#describe','#safety','#radio','#meetings','#pretask','#troubleshoot','#rigup','#instructions','#interview','#numbers','#email','#practice']); if(anchors.has(hash)){if(lessonId)$('lesson-audio').pause();lessonId=null;$('te-app').hidden=true;$('te-phrasebook').hidden=false;const point=hash==='#phrasebook'?$('te-phrasebook'):document.getElementById(hash.slice(1));requestAnimationFrame(()=>point?.scrollIntoView());return;} $('te-app').hidden=false;$('te-phrasebook').hidden=true;const raw=hash.startsWith('#lesson/')?hash.slice(8):hash==='#shift-handover'?'shift-handover':null;
+ let page=raw&&order.includes(raw)?'lesson':hash==='#final'?'final':hash==='#certificate'?'certificate':'catalog';
+ Object.keys(titles).forEach(id=>{$(id).hidden=id!==page;});
+ if(page==='lesson'){showLesson(raw);}else{
+  if(lessonId)$('lesson-audio').pause();lessonId=null;
+  if(page==='catalog')updateCatalog();else if(page==='final')showFinal();else showCertificate();
+ }
+ if(focus){window.scrollTo(0,0);$(titles[page]).focus({preventScroll:true});}
+}
+window.addEventListener('hashchange',()=>route(true));
+route(false);
+})();
+
+</script>
     <!-- Footer -->
     <footer class="footer">
         <div class="container">

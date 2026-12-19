@@ -657,3 +657,50 @@ body.dark .option {
     border: 2px solid #000;
   }
 }
+
+/* Match the native artwork ratio and keep the text inside its unprinted area. */
+#certificateCard {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 920px);
+  aspect-ratio: 716 / 555;
+  padding: 0;
+  display: block;
+  background-size: 100% 100%;
+}
+#certificateCard .certificate-lines {
+  position: absolute;
+  inset: 28% 13% 39%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+#certificateCard .certificate-lines > * { margin: 0; }
+#certificateCard .certificate-header { font-size: 2.3cqw; line-height: 1.07; }
+#certificateCard .certificate-title { font-size: 5.1cqw; line-height: .98; text-wrap: balance; }
+#certificateCard .certificate-name { display: inline; max-width: none; }
+#certificateCard .certificate-title[data-long-name] { font-size: 4cqw; }
+#certificateCard .certificate-subtitle { font-size: 3.05cqw; line-height: 1.05; }
+#certificateCard .certificate-content { font-size: 2.7cqw; line-height: 1.05; }
+#certificateCard .certificate-footer {
+  position: absolute;
+  top: 61.35%;
+  inset-inline: 12%;
+  width: auto;
+  margin: 0;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr) minmax(0, 1.25fr);
+  gap: 1cqw;
+  font-size: 2.2cqw;
+  line-height: 1.04;
+}
+#certificateCard .certificate-footer span {
+  margin-top: .40cqw;
+  font-size: 2.36cqw;
+  line-height: 1.06;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  #certificateCard:not([data-pdf-capture]) { width: calc(100% + 20px); margin-inline: -10px; }
+}
+#certificateCard[data-pdf-capture] { width: 746px; max-width: none; }

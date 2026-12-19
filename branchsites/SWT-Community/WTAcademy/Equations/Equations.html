@@ -20,6 +20,18 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
 .math-swipe-note{display:block;font-size:12px;color:#c1cfe0;margin-top:3px}
 }</style>
 <style>.equation-pin-row{min-width:0;position:relative}.equation-pin-row:has(.library-card[style*="display: none"]){display:none}.equation-pin-row:has(.equation-pin-button:not([hidden])) .library-card>h4,.equation-pin-row:has(.equation-pin-button:not([hidden])) .library-card>span{padding-inline-end:46px}.equation-pin-button{position:absolute;inset-inline-end:8px;top:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:#1a2434;border:1px solid #526478;color:#e2eaf6;cursor:pointer}.equation-pin-button[hidden],.equation-pin-badge[hidden]{display:none}.equation-pin-button[aria-pressed=true]{color:#ffda73;border-color:#a78137;background:#2a251b}.equation-pin-button[aria-pressed=true] svg{fill:currentColor}.equation-pin-button:focus-visible{outline:2px solid #fff;outline-offset:2px}.equation-pin-badge{position:absolute;bottom:10px;inset-inline-end:10px;color:#ffda73;font-size:11px;pointer-events:none}.equation-pin-row.is-pinned .library-card{border-color:#a78137}.equation-pin-status{font-size:13px;color:#c0d0e6;margin:6px 0}</style>
+<style>
+#equation-calculators{scroll-margin-top:94px;margin-top:16px}
+.eq-calculator-jump,.eq-calculator-move a{display:inline-block;padding:10px 14px;color:#c7e7ff;background:#183d64;border:1px solid #82acd5;border-radius:9px;font-weight:650;text-decoration:none}
+.eq-calculator-jump:focus-visible,.eq-calculator-move a:focus-visible{outline:2px solid #afe8ff;outline-offset:3px}
+#equation-calculators .eq-calculator-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+#equation-calculators :is(.tool-card,.field,.two-col){min-width:0}
+#equation-calculators .tool-card{margin:0;scroll-margin-top:94px}
+#equation-calculators .field{display:grid;grid-template-columns:minmax(0,1fr)}
+#equation-calculators .field :is(input,select){box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+#equation-calculators [hidden]{display:none!important}
+@media(max-width:480px){#equation-calculators .two-col{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -85,6 +97,8 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
         <div id="gauge_div"></div>
     </header>
       
+      <a class="eq-calculator-jump" href="#equation-calculators">Open interactive calculators ↓</a>
+
       <section class="section library">
         <h2 class="section-title">Digital Equations Library</h2>
         <p class="section-subtitle">Curated collection of well testing engineering resources.</p>
@@ -1058,10 +1072,11 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
 
 
 
-      <section class="section tools" style="display: none;">
-        <h2 class="section-title">Interactive Tools</h2>
-        <p class="section-subtitle">Engineering calculators and conversion utilities for field work.</p>
+      <section class="section tools" id="equation-calculators" aria-labelledby="equation-calculators-title">
+        <h2 class="section-title" id="equation-calculators-title">Interactive Calculators</h2>
+        <p class="section-subtitle">Use these tools for training and practice.</p>
 
+        <div class="eq-calculator-grid">
         <div class="tool-card" id="converter">
           <div class="tool-head">⇄ Unit Converter</div>
           <div class="pill-row" id="converter-tabs">
@@ -1083,6 +1098,7 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
             <label>To</label>
             <select id="conv-to"></select>
           </div>
+          <button type="button" class="pill" id="equation-swap-units">Swap units</button>
           <div class="result-card">
             <div>Result</div>
             <strong id="conv-result">6894.7600</strong>
@@ -1090,7 +1106,7 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
           </div>
         </div>
 
-        <div class="tool-card">
+        <div class="tool-card" id="equation-skin-factor-estimator">
           <div class="tool-head">⦿ Skin Factor Estimator</div>
           <div class="two-col">
             <div class="field">
@@ -1117,7 +1133,7 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
           </div>
         </div>
 
-        <div class="tool-card">
+        <div class="tool-card" id="equation-horner-time-calculator">
           <div class="tool-head">⏱ Horner Time Calculator</div>
           <div class="two-col">
             <div class="field">
@@ -1134,6 +1150,7 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
             <strong id="horner-result">11.000</strong>
             <small id="horner-log">log10 = 1.0414</small>
           </div>
+        </div>
         </div>
       </section>
 
@@ -1329,9 +1346,8 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
         const to = convTo.value;
         const factorFrom = unitMap[currentType].units[from];
         const factorTo = unitMap[currentType].units[to];
-        const base = value * factorFrom;
-        const result = base / factorTo;
-        convResult.textContent = result.toFixed(4);
+        const result = value / factorFrom * factorTo;
+        convResult.textContent = result !== 0 && Math.abs(result) < 0.0001 ? result.toExponential(6) : result.toFixed(4);
         convUnit.textContent = to;
       }
 
@@ -1346,6 +1362,12 @@ main.main-content,.library,#library-list,.library-card,.library-card>p{min-width
 
       [convValue, convFrom, convTo].forEach((el) => el.addEventListener("input", updateConversion));
       populateUnits(currentType);
+      document.getElementById("equation-swap-units").addEventListener("click", () => {
+        const previousFrom = convFrom.value;
+        convFrom.value = convTo.value;
+        convTo.value = previousFrom;
+        updateConversion();
+      });
 
       const p1hr = document.getElementById("p1hr");
       const pwf = document.getElementById("pwf");

@@ -50,7 +50,7 @@
                 <span class="logo-text">Well Testing</span>
             </a>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-controls="mobileMenuOverlay" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -70,10 +70,10 @@
     </nav>
 
          <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" inert>
         <div class="mobile-menu-header">
             <div class="logo-icon">W</div>
-            <button class="close-btn" id="closeMobileMenu">×</button>
+            <button class="close-btn" id="closeMobileMenu" type="button" aria-label="Close navigation menu">×</button>
         </div>
 
         
@@ -274,7 +274,7 @@
                 <div class="feature-card">
                     <div>💹</div>
                     <h4>Well Testing Questions' Bank</h4>
-                    <p>Test Your Knowledge in Well Testing.</p>
+                    <p>Sign in to take the timed Mixed Exam. A new timer starts when the exam loads after sign-in.</p>
                 </div>
             </a>
 
@@ -410,11 +410,21 @@
         const openBtn = document.getElementById("mobileMenuBtn");
         const closeBtn = document.getElementById("closeMobileMenu");
         const overlay = document.getElementById("mobileMenuOverlay");
-        openBtn.addEventListener("click", function () {
-            overlay.classList.add("active")
-        });
-        closeBtn.addEventListener("click", function () {
-            overlay.classList.remove("active")
+        function setMobileMenu(open) {
+            const wasOpen = openBtn.getAttribute("aria-expanded") === "true";
+            if (!open && wasOpen) openBtn.focus();
+            overlay.toggleAttribute("inert", !open);
+            overlay.classList.toggle("active", open);
+            openBtn.setAttribute("aria-expanded", String(open));
+            if (open && !wasOpen) closeBtn.focus();
+        }
+        openBtn.addEventListener("click", () => setMobileMenu(true));
+        closeBtn.addEventListener("click", () => setMobileMenu(false));
+        overlay.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                setMobileMenu(false);
+            }
         });
         
 </script>

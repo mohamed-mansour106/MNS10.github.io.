@@ -26,6 +26,18 @@
     
 <style>body{background:#0c1728!important}.hero1{position:relative;margin:0!important;padding:86px 20px 10px!important;min-height:0!important;text-align:left}.hero1 .hero1-card{max-width:1100px;margin:auto;text-align:left;padding:32px 28px!important;background:linear-gradient(135deg,#163955,#14243b);border:1px solid #345471;border-radius:19px}.hero1 h1{line-height:1.04;font-size:clamp(34px,6vw,64px);margin:12px 0;color:#fff}.hero1 .hero1-card p{max-width:670px;line-height:1.48;color:#c0d5e5;margin:8px 0 20px;font-size:clamp(15px,2.4vw,19px)}.hero1 .badge,.hub-kicker{font-weight:800;font-size:11px;letter-spacing:.14em;color:#99dfda}.hub-primary{display:inline-flex;align-items:center;min-height:44px;color:#ffffff!important;background:#245dd8;font-size:14px;font-weight:750;text-decoration:none;padding:10px 14px;border-radius:9px}.hub-primary:focus-visible,.hub-shortcuts a:focus-visible{outline:3px solid #a7ffef;outline-offset:3px}.hub-shortcuts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:15px}.hub-shortcuts a{color:#c6e5ff;font-size:12px;text-decoration:underline}.preview-flag{display:block;max-width:1100px;margin:8px auto 0;font-size:10px;color:#b7c9d9;letter-spacing:.1em}.hub-section{width:min(calc(100% - 40px),1100px);margin:20px auto 38px;scroll-margin-top:100px}.hub-intro h2{font-size:clamp(25px,4vw,35px);margin:3px 0;color:#f3f8fd}.hub-intro p:not(.hub-kicker){font-size:14px;line-height:1.4;margin:4px 0 15px;color:#bdcde1}.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.hub-card{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:#16253a;border:1px solid #37465c;border-radius:14px;padding:15px;min-width:0}.hub-feature{grid-column:1/-1;background:#183454;border:1px solid #4b75a0;padding:18px}.hub-card h3{color:#f4f8ff;font-size:clamp(17px,3vw,24px);line-height:1.18;margin:4px 0 6px}.hub-card p{color:#c1d0e0;font-size:13px;line-height:1.48;margin:0 0 6px}.hub-feature .hub-primary{margin-top:7px}.hub-symbol{width:36px;height:36px;display:grid;place-items:center;background:#263e57;color:#a9c5d8;border-radius:9px;font-size:12px;font-weight:800}.hub-feature .hub-symbol{background:#2d5990;color:#cbe7ff}.hub-state{font-size:10px;font-weight:800;color:#b2c1d1;letter-spacing:.11em}.hub-feature .hub-state{color:#9be2ca}#courses{scroll-margin-top:95px}@media(max-width:670px){.hub-grid{grid-template-columns:1fr}.hero1 .hero1-card{padding:23px 19px!important}.hub-section{margin-top:13px}.hub-card{padding:13px}.hub-feature{padding:15px}}</style>
 <style>.ofu-howto{width:min(1060px,calc(100% - 40px));box-sizing:border-box;margin:8px auto 14px;padding:19px 21px;border:1px solid #2b536c;background:#122940;border-radius:19px;color:#eff7ff}.ofu-howto-copy{max-width:620px}.ofu-howto-kicker{font-weight:800;font-size:.68rem;color:#88eadd!important;letter-spacing:.10em;margin:0 0 5px!important}.ofu-howto h2{font-size:clamp(1.38rem,5vw,1.8rem);line-height:1.2;margin:0 0 7px;color:#f3faff}.ofu-howto-copy>p:not(.ofu-howto-kicker){color:#c2d4e8;font-size:.87rem;margin:0 0 12px;line-height:1.4}.ofu-howto button{font:inherit;font-weight:700;font-size:.85rem;background:#174d69;color:#f2fbff;border:1px solid #4cb4b9;border-radius:10px;min-height:44px;padding:8px 12px;cursor:pointer}.ofu-howto button span{margin-left:9px;opacity:.76;font-weight:500}.ofu-howto video{aspect-ratio:4/5;background:#081222;width:min(100%,530px);display:block;margin:16px auto 0;border-radius:12px}.ofu-howto video[hidden]{display:none}</style>
+<style>
+@media (max-width: 600px) {
+  /* Keep the existing install and notification controls clear of Quick Question. */
+  body:has(#ofuPwaBox > button) .ofu-mcq-wrap { --ofu-popup-clearance: 60px; }
+  body:has(#ofuPwaBox > button + button) .ofu-mcq-wrap { --ofu-popup-clearance: 106px; }
+  body:has(#ofuPwaBox > button) .ofu-mcq-wrap { bottom: var(--ofu-popup-clearance) !important; }
+  body:has(#ofuPwaBox > button) .ofu-mcq-wrap .ofu-mcq {
+    max-height: calc(100vh - var(--ofu-popup-clearance) - 24px) !important;
+    max-height: calc(100dvh - var(--ofu-popup-clearance) - 24px) !important;
+  }
+}
+</style>
 </head>
   <body >
     <!-- Header -->
@@ -38,7 +50,7 @@
                 <span class="logo-text">OilField University</span>
             </a>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-controls="mobileMenuOverlay" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -57,10 +69,10 @@
 
 
          <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" inert>
         <div class="mobile-menu-header">
             <div class="logo-icon">W</div>
-            <button class="close-btn" id="closeMobileMenu">×</button>
+            <button class="close-btn" id="closeMobileMenu" type="button" aria-label="Close navigation menu">×</button>
         </div>
 
         
@@ -238,7 +250,7 @@
                 <div class="feature-card">
                     <div>💹</div>
                     <h4>Well Testing Questions' Bank</h4>
-                    <p>Test Your Knowledge in Well Testing.</p>
+                    <p>Sign in to take the timed Mixed Exam. A new timer starts when the exam loads after sign-in.</p>
                 </div>
             </a>
 
@@ -378,11 +390,21 @@
         const openBtn = document.getElementById("mobileMenuBtn");
         const closeBtn = document.getElementById("closeMobileMenu");
         const overlay = document.getElementById("mobileMenuOverlay");
-        openBtn.addEventListener("click", function () {
-            overlay.classList.add("active")
-        });
-        closeBtn.addEventListener("click", function () {
-            overlay.classList.remove("active")
+        function setMobileMenu(open) {
+            const wasOpen = openBtn.getAttribute("aria-expanded") === "true";
+            if (!open && wasOpen) openBtn.focus();
+            overlay.toggleAttribute("inert", !open);
+            overlay.classList.toggle("active", open);
+            openBtn.setAttribute("aria-expanded", String(open));
+            if (open && !wasOpen) closeBtn.focus();
+        }
+        openBtn.addEventListener("click", () => setMobileMenu(true));
+        closeBtn.addEventListener("click", () => setMobileMenu(false));
+        overlay.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                setMobileMenu(false);
+            }
         });
         
 </script>

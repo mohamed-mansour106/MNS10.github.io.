@@ -1,0 +1,36 @@
+#popupCertificate:has([data-ofu-legacy-art]) > .popup-content {
+  box-sizing:border-box; width:min(94vw,960px) !important; max-width:94vw !important;
+  padding-inline:clamp(6px,2vw,22px) !important;
+}
+.certificate-container[data-ofu-legacy-art] {
+  box-sizing:border-box !important; position:relative !important; container-type:inline-size;
+  display:block !important; width:min(100%,860px) !important; min-width:0 !important; max-width:100% !important;
+  height:auto !important; min-height:0 !important; max-height:none !important; aspect-ratio:716 / 555;
+  text-align:center !important; margin:0 auto !important; padding:0 !important; border:0 !important;
+  border-radius:12px !important; box-shadow:none !important; overflow:hidden !important;
+  background:linear-gradient(to bottom,rgba(255,255,255,.10),rgba(255,255,255,.16)),url('./branchsites/SWT-Community/Bank/quiz.png') center / 100% 100% no-repeat !important;
+}
+.certificate-container[data-ofu-legacy-art]::before, .certificate-container[data-ofu-legacy-art]::after { content:none !important; display:none !important; }
+.certificate-container[data-ofu-legacy-art] > br { display:none; }
+[data-ofu-legacy-art] .ofu-legacy-certificate-lines {
+  position:absolute; inset:28% 12% 39%; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center;
+}
+[data-ofu-legacy-art] .ofu-legacy-certificate-lines > * {
+  box-sizing:border-box; position:static !important; max-width:100%; min-width:0; padding:0 !important; margin:0 !important;
+  transform:none !important; translate:none !important; letter-spacing:.052em !important; overflow-wrap:anywhere;
+}
+[data-ofu-legacy-art] .certificate-header { font:600 2.15cqw/1.08 Cairo,sans-serif !important; color:#5b3a1b !important; text-transform:uppercase; }
+[data-ofu-legacy-art] .certificate-title { font:400 4.6cqw/.98 'Pinyon Script',cursive !important; color:#6b2f16 !important; text-wrap:balance; }
+[data-ofu-legacy-art] .certificate-title[data-uppercase-name] { font:italic 700 4.05cqw/1.05 Georgia,serif !important; }
+[data-ofu-legacy-art] .certificate-title[data-long-name] { font-size:3.7cqw !important; }
+[data-ofu-legacy-art] .certificate-subtitle { font:400 3.05cqw/1.05 'Great Vibes',cursive !important; color:#7a5633 !important; }
+[data-ofu-legacy-art] .certificate-content,
+[data-ofu-legacy-art] .certificate-content strong { font:700 2.65cqw/1.07 Cairo,sans-serif !important; color:#2d3748 !important; }
+[data-ofu-legacy-art] .certificate-footer {
+  position:absolute !important; top:61.35% !important; left:12% !important; right:12% !important; width:auto !important;
+  display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1cqw;
+  margin:0 !important; padding:0 !important; transform:none !important; translate:none !important;
+  font:400 2.2cqw/1.04 Cairo,sans-serif !important; color:#5f3d1e !important; letter-spacing:.052em !important;
+}
+[data-ofu-legacy-art] .certificate-footer > div { margin:0 !important; padding:0 !important; }
+[data-ofu-legacy-art] .certificate-footer span { font:700 2.36cqw/1.06 Cairo,sans-serif !important; color:#111827 !important; white-space:nowrap; }

@@ -69,3 +69,53 @@
   root.OFU_TOUR_AUTO = true; var ts = document.createElement("script"); ts.src = base + "ofu-tour.js"; document.head.appendChild(ts);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
 })(window);
+
+/* Load only the legacy certificate presentation on the audited OFU pages. */
+(() => {
+  const source = document.currentScript;
+  if (!source?.src) return;
+  const root = new URL('./',source.src);
+  if (location.origin !== root.origin || !location.pathname.startsWith(root.pathname)) return;
+  const routes = new Set([
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/Equipments/ESD/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/Equipments/Transfer-pump/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/Equipments/burnerboom/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/Equipments/chokemanifold/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/Equipments/diverter-manifold/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/Equipments/flowhead/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/Equipments/separator/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/Equipments/tanks/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter1/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter10/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter2/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter3/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter4/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter5/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter6/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter7/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter8/Exam.html",
+    "branchsites/College/OFU/petro/SWT/Q&A/courses/course/courses/basic-knowledge/Chapter9/Exam.html",
+    "branchsites/College/OFU/petro/safety/safetycourse/IPP/IPPintro/Exam.html",
+    "branchsites/College/OFU/petro/safety/safetycourse/IPP/IPPmodule1/Exam.html",
+    "branchsites/College/OFU/petro/safety/safetycourse/IPP/IPPmodule2/Exam.html",
+    "branchsites/College/OFU/petro/safety/safetycourse/IPP/IPPmodule3/Exam.html",
+    "branchsites/College/OFU/petro/safety/safetycourse/IPP/IPPmodule4/Exam.html",
+    "branchsites/College/OFU/petro/safety/safetycourse/IPP/IPPmodule5/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/Compressor/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/ESD/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/Field_Specialist_L1/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/Transfer-pump/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/burnerboom/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/chokemanifold/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/diverter-manifold/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/flowhead/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/separator/Exam.html",
+    "branchsites/SWT-Community/Learn/Courses/tanks/Exam.html"
+  ]);
+  let page;
+  try { page = decodeURI(location.pathname.slice(root.pathname.length)).replace(/%26/gi,'&'); } catch (_) { return; }
+  if (!routes.has(page)) return;
+  const script = document.createElement('script');
+  script.src = new URL('ofu-legacy-certificate-appearance.js',source.src);
+  document.head.append(script);
+})();

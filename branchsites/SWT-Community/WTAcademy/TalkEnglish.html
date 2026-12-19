@@ -164,6 +164,9 @@
 #te-app .track h3,#te-app .box h2,#te-app .box h3,#te-app .route-head h2,#te-app h1{color:var(--ink)}
 #te-app .lesson-grid aside{position:static}
 #te-app .foot{margin-bottom:0}
+#te-app .te-reference-links{display:flex;flex-wrap:wrap;gap:0 16px}
+#te-app .te-reference-links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:560px){#te-app .foot:has(.te-reference-links){align-items:flex-start;flex-direction:column}}
 #te-app .te-course-flag{color:#b7cae3;text-transform:uppercase;letter-spacing:.06em;font-weight:800;font-size:.72rem}
 #te-phrasebook[hidden],#te-app [hidden]{display:none!important}
 #te-phrasebook #daily,#te-phrasebook .note-card{scroll-margin-top:96px}
@@ -237,7 +240,7 @@
 <div class="route-head"><h2>Your learning path</h2><p>Start with the words you use every shift.</p></div>
 <div class="route-grid" id="tracks"></div>
 <div class="progress-block"><section class="box"><h3>Course progress</h3><p id="progress-label">0 of 12 lessons complete</p><progress aria-labelledby="progress-label" id="progress" max="12" value="0"></progress><small class="muted" id="save-note">Saved in this browser only.</small></section><section class="box"><h3>Final assessment</h3><p id="final-status">Complete all 12 lessons to unlock the final. Pass it to view the sample certificate.</p><a class="btn" hidden="" href="#final" id="final-link">Open final assessment <span aria-hidden="true">→</span></a><a class="btn" hidden="" href="#certificate" id="certificate-link">View sample certificate <span aria-hidden="true">→</span></a></section></div>
-<div class="foot"><span>Quick reference</span><a href="#phrasebook">Open the Talk English phrasebook →</a></div></section>
+<div class="foot"><span>Quick reference</span><div class="te-reference-links"><a href="#phrasebook">Open the Talk English phrasebook →</a><a href="English-Field.pdf" download>Download English Field workbook (PDF)</a></div></div></section>
 <section aria-labelledby="lesson-title" hidden="" id="lesson">
 <nav aria-label="Breadcrumb" class="bread"><a href="#courses">Talk English courses</a><span aria-hidden="true">/</span><span aria-current="page" id="crumb-lesson">Lesson</span></nav>
 <div class="hero lesson-hero"><span class="eyebrow" id="lesson-label"></span><h1 id="lesson-title" tabindex="-1"></h1><p id="lesson-goal"></p></div>

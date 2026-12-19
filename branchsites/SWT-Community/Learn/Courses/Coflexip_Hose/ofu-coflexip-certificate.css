@@ -1,0 +1,15 @@
+/* Appearance only. The assessment remains responsible for when this card is shown. */
+#assessment #certificate {
+  box-sizing:border-box; position:relative; container-type:inline-size;
+  width:min(100%,calc(100vw - 5rem),860px); min-width:0; max-width:100%; aspect-ratio:716 / 555;
+  padding:0; border:0; border-radius:12px; overflow:hidden; box-shadow:none;
+  background:linear-gradient(to bottom,rgba(255,255,255,.10),rgba(255,255,255,.16)), url('../../../Bank/quiz.png') center/100% 100% no-repeat;
+}
+#assessment #certificate > :is(h3,h4,p) {
+  position:absolute; inset-inline:12%; margin:0; padding:0; letter-spacing:normal;
+  color:#57351b; text-align:center; text-wrap:balance;
+}
+#assessment #certificate > h3 { top:27.5%; font:700 3.25cqw/1.12 Cairo,system-ui,sans-serif; }
+#assessment #certificate > p:first-of-type { top:37%; font:400 2.6cqw/1.18 Cairo,system-ui,sans-serif; }
+#assessment #certificate > h4 { top:48%; color:#283345; font:700 3.05cqw/1.12 Cairo,system-ui,sans-serif; }
+#assessment #certificate > p:last-of-type { top:61.5%; font:600 2.24cqw/1.12 Cairo,system-ui,sans-serif; }

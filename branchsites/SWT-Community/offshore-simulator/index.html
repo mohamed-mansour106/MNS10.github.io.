@@ -490,6 +490,17 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
 .chemical-actions button[aria-pressed=true] {border-color:#83f2bb;background:#1b5848}.chemical-actions button:disabled {opacity:.46}
 .chemical-note {color:#accac3;margin:6px 0 0!important;line-height:1.2}
 </style>
+<style>
+.oil-manifold-panel{padding:8px 9px!important;font-size:12px}
+#oman-status{margin:2px 0 6px;font-weight:750;color:#ffe7ba}
+.oman-grid,.oman-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.oman-grid{margin-bottom:6px}
+.oman-grid>div{border:1px solid #6b5a49;border-radius:7px;background:#25232a;padding:5px 8px;line-height:1.16}
+.oman-grid span,.oman-grid output{display:block}.oman-grid span{color:#d6ccb8;font-size:11px}.oman-grid output{color:#fff7e7;font-size:16px;font-weight:700;padding-top:3px}
+.oman-buttons button{border:1px solid #93794c;background:#413425;color:#fff7e8;border-radius:7px;min-height:39px;font-family:inherit;font-size:12px;font-weight:650;padding:3px 5px}
+.oman-buttons button[aria-pressed=true]{border-color:#e4a75c;background:#644524}.oman-buttons button:disabled{opacity:.5}
+.oman-note{margin:6px 0 0!important;color:#d9c9ae;line-height:1.2}
+</style>
 </head>
 <body>
 <dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">
@@ -1274,7 +1285,7 @@ return fitSeparatorInterior;})();
         function pumpRate(){return 22*(pumpState.rpm/3000)*(.4+.6*pumpState.gear/5);}
         function updateOilTank(now){
             const dt=tankLastFrame?Math.min(.1,(now-tankLastFrame)/1000):0;tankLastFrame=now;
-            if(!oilBoomCase.saved&&!transferCase.saved&&latestSep&&latestSep.running&&!latestSep.limit)sim.tankLevel+=latestSep.oilOut*.32*dt;
+            if(!oilBoomCase.saved&&!transferCase.saved)sim.tankLevel+=oilManifoldTankRate()*.32*dt;
             if(tankDumping)sim.tankLevel=Math.max(0,sim.tankLevel-(tankCase.saved?9:pumpRate())*dt);
             sim.tankLevel=Math.max(0,Math.min(100,sim.tankLevel));
             if(tankDumping&&sim.tankLevel===0){tankDumping=false;const s=document.getElementById('tank-state');if(s)s.textContent='The tank is empty.';if(selectedMachine==='SurgeTank')paintOilTank();}
@@ -1484,7 +1495,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             for(const o of kill)o.parent.remove(o);
         }
         function setupStreams(root){
-            const defs=[['fl',0xff5a2a,n=>/^fl_/.test(n)],['gas',0x36c5f0,n=>/^gas_/.test(n)],['oil',0xe8a13a,n=>/^oil_[123]_/.test(n)],['oilPump',0xe8a13a,n=>/^oil_4_/.test(n)],['chem',0x4dd07a,n=>/^chem_1_/.test(n)],['steam',0xbfcbd4,n=>/^steam_/.test(n)]];
+            const defs=[['fl',0xff5a2a,n=>/^fl_/.test(n)],['gas',0x36c5f0,n=>/^gas_/.test(n)],['oil',0xe8a13a,n=>/^oil_[13]_/.test(n)],['oilTankFeed',0xe8a13a,n=>/^oil_2_/.test(n)],['oilPump',0xe8a13a,n=>/^oil_4_/.test(n)],['chem',0x4dd07a,n=>/^chem_1_/.test(n)],['steam',0xbfcbd4,n=>/^steam_/.test(n)]];
             for(const [key,color,test] of defs){
                 const meshes=[];
                 root.traverse(o=>{if(o.isMesh&&test(o.name))meshes.push(o);});
@@ -1502,6 +1513,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 gas:gasAvailable()>0.05,
                 gasPort:gasDelivered()>0.05,
                 oil:!!(latestSep&&latestSep.running&&latestSep.oilOut>0.05),
+                oilTankFeed:oilManifoldTankRate()>0.05,
                 oilPump:tankDumping&&sim.tankLevel>0,
                 chem:chemicalDelivered()>0,
                 steam:boiler.steam>4 && !!boilerTarget()
@@ -1642,7 +1654,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             // jumper runs follow them up; the oil manifold outlet and the deck-edge burner line stay fixed.
             const tank=oilTank?.getObjectByName('BlenderOilSurgeTank'),pump=rig.getObjectByName('BlenderTransferPump');
             rig.updateWorldMatrix(true,true);
-            if(!tank||!pump||fittedDeckParts.has(tank)||!streams.oil?.mat||!streams.oilPump?.mat)return;
+            if(!tank||!pump||fittedDeckParts.has(tank)||!streams.oil?.mat||!streams.oilTankFeed?.mat||!streams.oilPump?.mat)return;
             const inTank=tank.getObjectByName('Separator_liquid_inlet_flange'),outTank=tank.getObjectByName('Oil_outlet_flange');
             const inPump=pump.getObjectByName('Suction_spool_flange'),outPump=pump.getObjectByName('Discharge_outlet_flange');
             if(!inTank||!outTank||!inPump||!outPump)return;
@@ -1653,7 +1665,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const a=anchor(inTank),b=anchor(outTank),c=anchor(inPump),d=anchor(outPump);
             const replace=(name,points,r,mat)=>{const part=scenePipe(vessel,name,points,r,mat);part.traverse(o=>o.layers.enable(2));};
             removeNames(vessel,n=>/^oil_2_(?:seg[12]|j[123])$|^oil_3_|^oil_bow_seg1$/.test(n));
-            replace('oil_tank_in',[[31,6.85,-4.2],[31,6.85,-5.44],[31,a[1],-5.44],[a[0],a[1],-5.44],a],.081,streams.oil.mat);
+            replace('oil_tank_in',[[31,6.85,-4.2],[31,6.85,-5.44],[31,a[1],-5.44],[a[0],a[1],-5.44],a],.081,streams.oilTankFeed.mat);
             replace('oil_transfer_suction',[b,[b[0],b[1],-5.36],[33.87,b[1],-5.36],[33.87,Math.max(6.88,c[1]),-5.36],[33.87,Math.max(6.88,c[1]),c[2]],[33.12,Math.max(6.88,c[1]),c[2]],[33.12,c[1],c[2]],c],.085,streams.oil.mat);
             replace('oil_transfer_discharge',[d,[29.89,d[1],d[2]],[29.89,d[1],6.03],[30.50,6.80,6.03]],.070,streams.oilPump.mat);
         }
@@ -1922,6 +1934,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 }});return;
             }
             if(key==='SSV'&&ssvCase.berth){ui.innerHTML='<div class="ctx-info"><b>Surface Safety Valve and ESD cabinet</b><br>The skid shows the valve body, actuator and separate cabinet. This model has no active trip input or flow interlock.</div>';return;}
+            if(key==='OilManifold'){buildOilManifoldPanel(ui);return;}
             if(key==='ChemTank'){buildChemicalPanel(ui);return;}
             if(key==='Boiler'){buildBoilerPanel(ui);return;}
             if(key==='AirCompressors'){ui.textContent='Lifting frame, acoustic enclosure, cooling louvers and service controls. Visual only.';return;}
@@ -2083,6 +2096,40 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             id('chemical-pump').onclick=()=>{chemical.running=!chemical.running;paintChemical();};id('chemical-valve').onclick=()=>{chemical.outlet=!chemical.outlet;paintChemical();};
             id('chemical-refill').onclick=()=>{if(!chemical.running){chemical.stock=100;paintChemical();}};paintChemical();
         }
+        const oilManifold={model:null,inlet:true,tank:true,nextPaint:0,paths:{}};
+        function oilManifoldSupply(){return latestSep?.running&&latestSep.oilOut>0?latestSep.oilOut:0;}
+        function oilManifoldTankRate(){return oilManifold.inlet&&oilManifold.tank&&!latestSep?.limit?oilManifoldSupply():0;}
+        function mountOilManifold(gltf){
+            const m=gltf.scene, part=n=>m.getObjectByName(n), inlet=part('Oil_inlet_connection'),outlet=part('Oil_outlet_connection');
+            const handles=[part('Oil_inlet_pivot'),part('Oil_outlet_pivot')],lamps=[part('Oil_open_lamp'),part('Oil_isolated_lamp')];
+            if(!inlet||!outlet||!part('oman_v1_wheel')||[...handles,...lamps].some(x=>!x))return;
+            m.name='BlenderOilManifold';m.position.set(27.5,6.39,-4.2);m.userData.inspect='OilManifold';m.updateMatrixWorld(true);
+            if(inlet.getWorldPosition(V(0,0,0)).distanceTo(V(26,7.05,-4.2))>.015||outlet.getWorldPosition(V(0,0,0)).distanceTo(V(28.6,6.85,-4.2))>.015)return;
+            m.traverse(o=>{if(!o.isMesh)return;o.layers.enable(2);const type=/^Oil_route_(in|header|out)(?:\.|_|$)/.exec(o.name)?.[1];if(!type)return;
+                const s=oilManifold.paths[type]||(oilManifold.paths[type]=o.material.clone());s.emissive.setHex(0xe8a13a);o.material=s;
+            });
+            removeNames(vessel,n=>/^oman_/.test(n));vessel.add(m);
+            Object.assign(oilManifold,{model:m,handles,lamps:lamps.map(x=>{x.material=x.material.clone();return x.material;})});paintOilManifold();
+        }
+        function paintOilManifold(){
+            const supply=oilManifoldSupply(),rate=oilManifoldTankRate(),closed=!oilManifold.inlet||!oilManifold.tank;
+            const status=voyage.sailing?'Controls unavailable while the vessel moves':!oilManifold.inlet?'Inlet isolated':!oilManifold.tank?'Tank outlet isolated':latestSep?.running&&latestSep.limit?'No tank delivery · separator limited':rate>.05?'Routing oil to the surge tank':'Route open · waiting for separator oil';
+            const set=(n,v)=>{const e=id('oman-'+n);if(e&&e.textContent!==v)e.textContent=v;};
+            set('status',status);set('supply',supply.toFixed(2));set('rate',rate.toFixed(2));
+            const valves=[['inlet',oilManifold.inlet,'Isolate inlet','Open inlet'],['tank',oilManifold.tank,'Isolate tank outlet','Open tank outlet']];
+            for(const [i,[key,open,yes,no]] of valves.entries()){
+                const e=id('oman-'+key);if(e){const title=open?yes:no;if(e.textContent!==title)e.textContent=title;e.disabled=!!voyage.sailing;e.setAttribute('aria-pressed',String(open));}
+                if(oilManifold.handles)oilManifold.handles[i].rotation.y=open?0:Math.PI/2;
+            }
+            if(oilManifold.lamps){oilManifold.lamps[0].emissive.setHex(0xffaf42);oilManifold.lamps[0].emissiveIntensity=rate>.05?1.1:.02;oilManifold.lamps[1].emissive.setHex(0xff3e24);oilManifold.lamps[1].emissiveIntensity=closed?1.25:.02;}
+            for(const [key,on] of Object.entries({in:supply>.05,header:supply>.05&&oilManifold.inlet,out:rate>.05}))if(oilManifold.paths[key])oilManifold.paths[key].emissiveIntensity=on?.46:0;
+            const line=streams.oilTankFeed?.mat;if(line?.color){if(oilManifold.idle===undefined)oilManifold.idle=line.color.getHex();line.color.setHex(rate>.05?0xb46d24:oilManifold.idle);}
+        }
+        function tickOilManifold(now){if(now>=oilManifold.nextPaint){oilManifold.nextPaint=now+120;paintOilManifold();}}
+        function buildOilManifoldPanel(ui){
+            ui.innerHTML=`<div class="ctx-info oil-manifold-panel"><p id="oman-status" role="status"></p><div class="oman-grid"><div><span>Separator oil</span><output id="oman-supply"></output></div><div><span>To surge tank</span><output id="oman-rate"></output></div></div><div class="oman-buttons"><button id="oman-inlet" type="button"></button><button id="oman-tank" type="button"></button></div><p class="oman-note">Rates in sim units/s. The three capped branches are inactive. No upstream pressure effects are modeled.</p></div>`;
+            id('oman-inlet').onclick=()=>{oilManifold.inlet=!oilManifold.inlet;paintOilManifold();};id('oman-tank').onclick=()=>{oilManifold.tank=!oilManifold.tank;paintOilManifold();};paintOilManifold();
+        }
         function paintOilBoomStatus(){
             const status=id('oil-boom-status');if(!status)return;
             const note=oilIntensity>0.02?'Burning. The pump is sending surge tank oil to the burner.':'Off. No oil flame is visible.';
@@ -2170,6 +2217,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const world=rig.localToWorld(new THREE.Vector3(...local));
             if(key==='SandFilter'||key==='HeatExchanger'){frameDeckSkid(key,world);return;}
             if(key==='SSV'&&vessel?.getObjectByName('BlenderSSVESD')){fitDeckInspection(rig.localToWorld(V(5,7.60,-.42)),[.88,1.63,1.74],V(.94,.52,-.39),.18);return;}
+            if(key==='OilManifold'&&oilManifold.model){fitDeckInspection(rig.localToWorld(V(27.5,7.08,-4.2)),[1.55,.71,.83],V(.38,1.55,-.95),.30);return;}
             if(key==='ChemTank'&&chemical.model){fitDeckInspection(rig.localToWorld(V(15,6.9,1.8)),[.85,.86,.71],V(-.35,1.22,-.92),.42);return;}
             if(key==='Boiler'&&boiler.model){fitDeckInspection(rig.localToWorld(V(36.3,8.15,-4)),[1.83,1.36,1.14],V(.15,1.70,.70),.45);return;}
             if(key==='DataCabin'){fitDeckInspection(world,[2.75,1.55,1.20],V(-1,.68,-.54),.20);return;}
@@ -2290,6 +2338,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 });
                 loadAsset('offshore-steam-boiler.glb',mountSteamBoiler);
                 loadAsset('offshore-chemical-injection.glb',mountChemicalInjection);
+                loadAsset('offshore-oil-manifold.glb',mountOilManifold);
                 loadAsset('offshore-air-compressor.glb',gltf=>{
                     const pack=gltf.scene;pack.name='AirCompressors';pack.position.set(36.3,DECK,4.2);
                     removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});fitDeckBases();
@@ -2503,7 +2552,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const skids=[
                 ['SSV / ESD','BlenderSSVESD',/^(?:ssv_(?!in_)|esd_panel$)/],['Sand filter','SandFilter',/^sandf_/],
                 ['Heat exchanger','HeatExchanger',/^hex_/],['MPFM','BlenderMPFM',/^mpfm_/],['Gas manifold','BlenderGasManifold',/^gman_/],
-                ['Oil manifold',null,/^oman_/],['Chemical injection','BlenderChemicalInjection',/^chem_(?!1_)/],['Steam boiler','BlenderSteamBoiler',/^boiler_/],
+                ['Oil manifold','BlenderOilManifold',/^oman_/],['Chemical injection','BlenderChemicalInjection',/^chem_(?!1_)/],['Steam boiler','BlenderSteamBoiler',/^boiler_/],
                 ['Air compressors','AirCompressors',/^airc_/,'AirCompressorFoundation']
             ];
             for(const [name,model,fallback,foundation] of skids){
@@ -2613,6 +2662,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickMPFM(now);
             tickBoiler(now);
             tickChemical(now);
+            tickOilManifold(now);
             tickVoyage(now);
             craneJobPanel?.tick(now);craneControls?.tick(now);deckCrane?.tick?.(now);
             renderer.render(scene, camera);
@@ -3771,8 +3821,8 @@ gasViewResult.querySelectorAll('[data-gas-view-answer]').forEach(b=>b.onclick=()
 const oilViewCase={berth:null,phase:0,score:0,seen:new Set()};
 const oilViewResult=id('ofu-oil-view-result');
 const oilViewParts={
- inlet:['oil_1_j2',[.49,.42,.38],[-.59,.40,.76],'Separator-side inlet','This line descends on the separator side. The simplified model does not show every joint.'],
- wheels:['oman_v1_wheel',[.87,.36,.39],[.34,1.24,.44],'Header and handwheels','The wheels are visual details in the model. This drill moves the camera only.'],
+ inlet:['oil_1_j2',[.49,.42,.38],[-.59,.40,.76],'Separator-side inlet','This line descends on the separator side. This is the upstream connection into the manifold.'],
+ wheels:['oman_v1_wheel',[.87,.36,.39],[.34,1.24,.44],'Header and handwheels','The handwheels identify the valves. This drill moves the camera only.'],
  outlet:['oil_2_j0',[.55,.37,.38],[.76,.53,.60],'Surge-tank outlet','This line leads from the manifold toward the oil surge tank in the simulator.']
 };
 const oilViewPrompts=[

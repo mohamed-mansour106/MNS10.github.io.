@@ -15,6 +15,7 @@
 #ofu-services{--svc-panel:#101b2e;--svc-card:#122239;--svc-border:#3d5574;--svc-text:#e8eef7;--svc-muted:#b8c8db;--svc-blue:#8bc5ff;--svc-btn:#b8dcff;margin:15px 0 24px;padding:clamp(14px,3vw,24px);background:var(--svc-panel);color:var(--svc-text);border:1px solid var(--svc-border);border-radius:16px;overflow-wrap:anywhere}#ofu-services *{box-sizing:border-box}#ofu-services [hidden]{display:none!important}#ofu-services p{margin:0}#ofu-services h3{font-size:clamp(1.45rem,4vw,1.85rem);margin:4px 0;line-height:1.2}#ofu-services h4{font-size:1.08rem;line-height:1.25;margin:0}#ofu-services .svc-tag{font-size:.71rem;font-weight:750;color:var(--svc-blue);letter-spacing:.12em;text-transform:uppercase}#ofu-services .svc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#ofu-services .svc-jump{display:inline-flex;min-height:44px;align-items:center;color:var(--svc-blue);text-decoration:underline}#ofu-services .svc-desc{color:var(--svc-muted);font-size:.91rem;line-height:1.5}#ofu-services .svc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}#ofu-services .svc-card{display:flex;flex-direction:column;gap:7px;background:var(--svc-card);border:1px solid var(--svc-border);border-radius:11px;padding:14px}#ofu-services .svc-card p.svc-desc{flex:1}#ofu-services button,#ofu-services .svc-mail{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:7px 12px;font:inherit;font-size:.91rem;line-height:1.25;font-weight:700;border:1px solid #769ec3;background:#1a3657;color:var(--svc-text);border-radius:8px;cursor:pointer;text-align:center}#ofu-services button:hover,#ofu-services button[aria-expanded=true],#ofu-services .svc-mail{background:var(--svc-btn);color:#0e2842;text-decoration:none}#ofu-services :focus-visible{outline:3px solid var(--svc-blue);outline-offset:3px}#ofu-services .svc-form{padding:clamp(12px,2.5vw,20px);margin:14px 0;border:1px solid #6587a9;border-radius:10px;background:#0d1a2c;scroll-margin-top:80px}#ofu-services .svc-form h4{font-size:1.35rem;margin-bottom:7px}#ofu-services .svc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px;margin-top:12px}#ofu-services .svc-field{min-width:0}#ofu-services .svc-field.svc-wide{grid-column:1/-1}#ofu-services label{display:block;color:var(--svc-text);font-size:.9rem;font-weight:700;margin-bottom:4px}#ofu-services small{font-size:.8rem;color:var(--svc-muted)}#ofu-services input:not([type=checkbox]),#ofu-services textarea{display:block;width:100%;min-height:44px;margin-bottom:3px;padding:7px 10px;border:1px solid #6a86a3;border-radius:7px;background:#0b1626;color:var(--svc-text);font:inherit;font-size:.93rem}#ofu-services textarea{min-height:78px;resize:vertical}#ofu-services .svc-check{display:flex;align-items:flex-start;gap:8px;margin:12px 0;min-height:44px}#ofu-services .svc-check input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--svc-blue)}#ofu-services .svc-actions{display:flex;gap:7px;flex-wrap:wrap}#ofu-services .svc-next{padding-top:10px;border-top:1px solid var(--svc-border);font-size:.89rem;color:var(--svc-muted)}#ofu-services .svc-next strong,#ofu-services .svc-limit strong{color:var(--svc-text)}#ofu-services .svc-limit{margin-top:9px;padding:9px 11px;border-left:3px solid #7a94b5;background:#172438;border-radius:5px;font-size:.85rem;color:var(--svc-muted)}#ofu-services .svc-draft{margin-top:12px;padding:10px;background:#142942;border-radius:8px}#ofu-services .svc-draft pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.84rem;padding:8px;background:#0c1727;margin:7px 0}#ofu-free-tools{scroll-margin-top:76px}
 @media(max-width:730px){#ofu-services .svc-cards,#ofu-services .svc-fields{grid-template-columns:minmax(0,1fr)}#ofu-services .svc-card button{align-self:flex-start}#ofu-services .svc-top{gap:1px}#ofu-services .svc-card{padding:11px}#ofu-services .svc-field.svc-wide{grid-column:auto}#ofu-services small{display:block;line-height:1.42}}
 </style>
+<style>.eq-calculator-move a{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:3px;color:#d8edff;font-weight:700;overflow-wrap:anywhere}</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -108,79 +109,7 @@
         <h3 class="section-title" id="ofu-free-tools">Free interactive tools</h3>
 
 
-        <div class="tool-card" id="converter">
-          <div class="tool-head">⇄ Unit Converter</div>
-          <div class="pill-row" id="converter-tabs">
-            <button class="pill active" data-type="pressure">Pressure</button>
-            <button class="pill" data-type="permeability">Permeability</button>
-            <button class="pill" data-type="viscosity">Viscosity</button>
-            <button class="pill" data-type="length">Length</button>
-            <button class="pill" data-type="volume">Volume</button>
-          </div>
-          <div class="field">
-            <label>Value</label>
-            <input type="number" id="conv-value" value="1000" />
-          </div>
-          <div class="field">
-            <label>From</label>
-            <select id="conv-from"></select>
-          </div>
-          <div class="field">
-            <label>To</label>
-            <select id="conv-to"></select>
-          </div>
-          <div class="result-card">
-            <div>Result</div>
-            <strong id="conv-result">6894.7600</strong>
-            <small id="conv-unit">kPa</small>
-          </div>
-        </div>
-
-        <div class="tool-card">
-          <div class="tool-head">⦿ Skin Factor Estimator</div>
-          <div class="two-col">
-            <div class="field">
-              <label>P1hr (psi)</label>
-              <input type="number" id="p1hr" value="3800" style="width: 100%;"/>
-            </div>
-            <div class="field">
-              <label>Pwf (psi)</label>
-              <input type="number" id="pwf" value="3500" style="width: 100%;"/>
-            </div>
-            <div class="field">
-              <label>Slope m (psi/cycle)</label>
-              <input type="number" id="slope" value="52" style="width: 100%;"/>
-            </div>
-            <div class="field">
-              <label>k/(φμct rw²)</label>
-              <input type="number" id="kterm" value="1000000" style="width: 100%;" />
-            </div>
-          </div>
-          <div class="result-card">
-            <div>Skin Factor (S)</div>
-            <strong id="skin-result">3.45</strong>
-            <small id="skin-label">Slight damage</small>
-          </div>
-        </div>
-
-        <div class="tool-card">
-          <div class="tool-head">⏱ Horner Time Calculator</div>
-          <div class="two-col">
-            <div class="field">
-              <label>Production Time tp (hr)</label>
-              <input type="number" id="tp" value="100" style="width: 100%;"/>
-            </div>
-            <div class="field">
-              <label>Shut-in Time Δt (hr)</label>
-              <input type="number" id="dt" value="10" style="width: 100%;"/>
-            </div>
-          </div>
-          <div class="result-card">
-            <div>Horner Time Ratio</div>
-            <strong id="horner-result">11.000</strong>
-            <small id="horner-log">log10 = 1.0414</small>
-          </div>
-        </div>
+<p class="eq-calculator-move" style="scroll-margin-top:96px"><span id="converter" style="scroll-margin-top:96px"></span><span id="tool-skin-factor-estimator" style="scroll-margin-top:96px"></span><span id="tool-horner-time-calculator" style="scroll-margin-top:96px"></span>Unit Converter, Skin Factor Estimator and Horner Time Calculator are now in the Equation Hub.<br><a href="Equations/Equations.html#equation-calculators">Open Equation Hub calculators</a></p>
         <div class="tool-card">
           <div class="tool-head">📡 Data Acquisition (FieldNotes Pro)</div>
           <p style="margin:6px 0 10px;opacity:.85;">Import CSV or run a simulated well test: GOR, water cut and charts. Simulation only, no real sensor connection.</p>
@@ -263,176 +192,13 @@
         
 </script>
     
-    <script>
-      const unitMap = {
-        pressure: {
-          units: { psi: 1, kPa: 6.89476, bar: 0.0689476, MPa: 0.00689476 },
-        },
-        permeability: {
-          units: { md: 1, "m²": 9.869233e-16, "μm²": 0.0009869233 },
-        },
-        viscosity: {
-          units: { cp: 1, "Pa·s": 0.001, "mPa·s": 1 },
-        },
-        length: {
-          units: { ft: 1, m: 0.3048, in: 12 },
-        },
-        volume: {
-          units: { bbl: 1, "m³": 0.158987, L: 158.987 },
-        },
-      };
 
-      const convTabs = document.querySelectorAll("#converter-tabs .pill");
-      const convValue = document.getElementById("conv-value");
-      const convFrom = document.getElementById("conv-from");
-      const convTo = document.getElementById("conv-to");
-      const convResult = document.getElementById("conv-result");
-      const convUnit = document.getElementById("conv-unit");
-
-      let currentType = "pressure";
-
-      function populateUnits(type) {
-        const units = Object.keys(unitMap[type].units);
-        convFrom.innerHTML = units.map((u) => `<option>${u}</option>`).join("");
-        convTo.innerHTML = units.map((u) => `<option>${u}</option>`).join("");
-        convFrom.value = units[0];
-        convTo.value = units[1] || units[0];
-        updateConversion();
-      }
-
-      function updateConversion() {
-        const value = parseFloat(convValue.value) || 0;
-        const from = convFrom.value;
-        const to = convTo.value;
-        const factorFrom = unitMap[currentType].units[from];
-        const factorTo = unitMap[currentType].units[to];
-        const result = value / factorFrom * factorTo;
-        convResult.textContent = result !== 0 && Math.abs(result) < 0.0001 ? result.toExponential(6) : result.toFixed(4);
-        convUnit.textContent = to;
-      }
-
-      convTabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          convTabs.forEach((btn) => btn.classList.remove("active"));
-          tab.classList.add("active");
-          currentType = tab.dataset.type;
-          populateUnits(currentType);
-        });
-      });
-
-      [convValue, convFrom, convTo].forEach((el) => el.addEventListener("input", updateConversion));
-      populateUnits(currentType);
-
-      const p1hr = document.getElementById("p1hr");
-      const pwf = document.getElementById("pwf");
-      const slope = document.getElementById("slope");
-      const kterm = document.getElementById("kterm");
-      const skinResult = document.getElementById("skin-result");
-      const skinLabel = document.getElementById("skin-label");
-
-      function updateSkin() {
-        const s = (parseFloat(p1hr.value) - parseFloat(pwf.value)) / (parseFloat(slope.value) || 1) - Math.log10(parseFloat(kterm.value) || 1);
-        const sVal = isFinite(s) ? s : 0;
-        skinResult.textContent = sVal.toFixed(2);
-        if (sVal < 0) skinLabel.textContent = "Stimulated";
-        else if (sVal < 5) skinLabel.textContent = "Slight damage";
-        else skinLabel.textContent = "Severe damage";
-      }
-
-      [p1hr, pwf, slope, kterm].forEach((el) => el.addEventListener("input", updateSkin));
-      updateSkin();
-
-      const tp = document.getElementById("tp");
-      const dt = document.getElementById("dt");
-      const hornerResult = document.getElementById("horner-result");
-      const hornerLog = document.getElementById("horner-log");
-
-      function updateHorner() {
-        const tpVal = parseFloat(tp.value) || 0;
-        const dtVal = parseFloat(dt.value) || 1;
-        const ratio = (tpVal + dtVal) / dtVal;
-        hornerResult.textContent = ratio.toFixed(3);
-        hornerLog.textContent = `log10 = ${Math.log10(ratio).toFixed(4)}`;
-      }
-
-      [tp, dt].forEach((el) => el.addEventListener("input", updateHorner));
-      updateHorner();
-
-      const eqInputs = document.querySelectorAll(".eq-input");
-      function updateEquations() {
-        const radial = {
-          q: parseFloat(document.querySelector('[data-eq="radial"][data-key="q"]').value) || 0,
-          mu: parseFloat(document.querySelector('[data-eq="radial"][data-key="mu"]').value) || 0,
-          k: parseFloat(document.querySelector('[data-eq="radial"][data-key="k"]').value) || 0,
-          h: parseFloat(document.querySelector('[data-eq="radial"][data-key="h"]').value) || 1,
-        };
-        const radialResult = ((162.6 * radial.q * radial.mu) / (radial.k * radial.h || 1)).toFixed(2);
-        document.getElementById("radial-result").textContent = isFinite(radialResult) ? radialResult : "0.00";
-
-        const hornerEq = {
-          tp: parseFloat(document.querySelector('[data-eq="horner"][data-key="tp"]').value) || 0,
-          dt: parseFloat(document.querySelector('[data-eq="horner"][data-key="dt"]').value) || 1,
-        };
-        document.getElementById("horner-eq-result").textContent = ((hornerEq.tp + hornerEq.dt) / hornerEq.dt).toFixed(2);
-
-        const perm = {
-          q: parseFloat(document.querySelector('[data-eq="perm"][data-key="q"]').value) || 0,
-          mu: parseFloat(document.querySelector('[data-eq="perm"][data-key="mu"]').value) || 0,
-          m: parseFloat(document.querySelector('[data-eq="perm"][data-key="m"]').value) || 1,
-          h: parseFloat(document.querySelector('[data-eq="perm"][data-key="h"]').value) || 1,
-        };
-        const permResult = (162.6 * perm.q * perm.mu) / (perm.m * perm.h || 1);
-        document.getElementById("perm-result").textContent = permResult.toFixed(2);
-      }
-
-      eqInputs.forEach((input) => input.addEventListener("input", updateEquations));
-      updateEquations();
-
-      document.querySelectorAll(".accordion-header").forEach((header) => {
-        header.addEventListener("click", () => {
-          const acc = header.closest(".accordion");
-          acc.classList.toggle("open");
-        });
-      });
-
-      const librarySearch = document.getElementById("library-search");
-      const libraryFilters = document.querySelectorAll("#library-filters .pill");
-      const libraryCards = document.querySelectorAll(".library-card");
-      let currentFilter = "all";
-
-      function filterLibrary() {
-        const query = librarySearch.value.toLowerCase();
-        libraryCards.forEach((card) => {
-          const matchesFilter = currentFilter === "all" || card.dataset.type === currentFilter;
-          const text = `${card.dataset.title} ${card.dataset.author}`.toLowerCase();
-          const matchesSearch = text.includes(query);
-          card.style.display = matchesFilter && matchesSearch ? "grid" : "none";
-        });
-      }
-
-      libraryFilters.forEach((pill) => {
-        pill.addEventListener("click", () => {
-          libraryFilters.forEach((btn) => btn.classList.remove("active"));
-          pill.classList.add("active");
-          currentFilter = pill.dataset.filter;
-          filterLibrary();
-        });
-      });
-
-      librarySearch.addEventListener("input", filterLibrary);
-      filterLibrary();
-    </script>
 
 
 <script>
-(()=>{'use strict';const host=document.querySelector('main .section.tools');if(!host)return;const panels=[...host.querySelectorAll(':scope > .tool-card')];if(panels.length!==4)return;
-const title=['Unit Converter','Skin Factor','Horner Time','Data Acquisition'];const grid=document.createElement('div');grid.className='et-layout';const nav=document.createElement('div');nav.className='et-nav';nav.setAttribute('role','group');nav.setAttribute('aria-label','Select an engineering tool');const view=document.createElement('div');view.className='et-view';host.insertBefore(grid,panels[0]);grid.append(nav,view);
-const buttons=panels.map((p,i)=>{const wrapper=document.createElement('div');wrapper.id='et-view-'+(i+1);wrapper.className='et-view-item';view.append(wrapper);wrapper.append(p);const b=document.createElement('button');b.type='button';b.textContent=title[i];b.setAttribute('aria-controls',wrapper.id);nav.append(b);b.addEventListener('click',()=>show(i));return b;});
-function show(active){panels.forEach((p,i)=>{p.parentElement.hidden=active!==i;buttons[i].setAttribute('aria-pressed',String(active===i));});}
-const from=document.getElementById('conv-from'),to=document.getElementById('conv-to');if(from&&to){const swap=document.createElement('button');swap.type='button';swap.className='et-swap';swap.textContent='Swap units';to.parentElement.after(swap);swap.addEventListener('click',()=>{const prev=from.value;from.value=to.value;to.value=prev;to.dispatchEvent(new Event('input',{bubbles:true}));});}
-const daq=panels[3],links=[...daq.querySelectorAll(':scope > a')];if(links.length===2){const group=document.createElement('div');group.className='et-daq-links';daq.insertBefore(group,links[0]);links.forEach((a,i)=>{const tile=document.createElement('div');const kicker=document.createElement('small');kicker.textContent=i?'Simulation only':'FieldNotes Pro';tile.append(kicker,a);group.append(tile);});}
-function syncHash(){const raw=location.hash.slice(1);if(!raw)return;const ix=panels.findIndex(p=>p.id===raw||p.querySelector('[id]')&&document.getElementById(raw)?.closest('.tool-card')===p);if(ix>=0){show(ix);requestAnimationFrame(()=>panels[ix].scrollIntoView({block:'start'}));}}
-show(0);window.addEventListener('hashchange',syncHash);window.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(syncHash),{once:true});})();
+(()=>{'use strict';const host=document.querySelector('main .section.tools');if(!host)return;
+const daq=host.querySelector(':scope > .tool-card'),links=[...daq.querySelectorAll(':scope > a')];if(links.length===2){const group=document.createElement('div');group.className='et-daq-links';daq.insertBefore(group,links[0]);links.forEach((a,i)=>{const tile=document.createElement('div');const kicker=document.createElement('small');kicker.textContent=i?'Simulation only':'FieldNotes Pro';tile.append(kicker,a);group.append(tile);});}
+})();
 </script>
 <script id="ofu-service-intake-script">
 (() => {

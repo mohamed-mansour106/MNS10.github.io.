@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UIC Pressure Falloff Testing Guideline | OFU Digital Library</title>
+  <link rel="stylesheet" href="copy.css">
+  <style>
+    body { margin:0; color:#eef4ff; background:#0b1220; font:1rem/1.55 system-ui,sans-serif; }
+    .book-shell { width:100%; min-width:0; max-width:960px; padding:1rem; margin:auto; }
+    .book-shell a { color:#9bdcff; text-decoration:underline; }
+    .book-shell h1 { font-size:clamp(1.35rem,4vw,2rem); line-height:1.2; margin:.6rem 0; }
+    .book-shell p { margin:.4rem 0; }
+    .publication { color:#b5c4d8; font-size:.9rem; }
+    .book-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:1rem 0 .65rem; }
+    .book-tools button { font:inherit; font-size:.88rem; color:#ecf6ff; background:#1b2c43; border:1px solid #55708f; border-radius:.45rem; padding:.43rem .6rem; min-height:2.75rem; cursor:pointer; }
+    .book-tools button:disabled { opacity:.55; cursor:default; }
+    .book-tools a { font-size:.9rem; padding:.45rem; }
+    .book-shell :focus-visible { outline:2px solid #facc67; outline-offset:2px; }
+    #book-page-count { font-size:.9rem; font-variant-numeric:tabular-nums; min-width:5.8rem; text-align:center; }
+    #book-stage { width:100%; min-height:6rem; max-height:72vh; overflow:auto; border:1px solid #30425c; border-radius:.5rem; background:#070d17; }
+    #book-stage canvas { display:block; margin:0 auto; background:white; max-width:none; }
+    #book-status.warning { color:#ffd68a; }
+  </style>
+  <script defer src="pdf.min.js"></script>
+  <script defer src="well-testing-book-reader.js"></script>
+</head>
+<body>
+  <main class="book-shell">
+    <a href="library.html#well-testing-books">← Back to Well Testing Books &amp; References</a>
+    <h1>UIC Pressure Falloff Testing Guideline</h1>
+    <p class="publication">U.S. EPA Region 6 · Third revision · United States technical reference</p>
+    <p class="publication">Original PDF unchanged. <a href="https://www.epa.gov/sites/default/files/2015-07/documents/guideline.pdf">EPA source</a> · <a href="https://www.epa.gov/web-policies-and-procedures/epa-disclaimers">Reuse terms</a></p>
+    <div class="book-tools" role="group" aria-label="PDF controls">
+      <button id="book-prev" type="button" disabled>Previous</button>
+      <output id="book-page-count" aria-live="polite">Loading…</output>
+      <button id="book-next" type="button" disabled>Next</button>
+      <button id="book-out" type="button" aria-label="Zoom out" disabled>−</button>
+      <button id="book-in" type="button" aria-label="Zoom in" disabled>+</button>
+      <a id="book-download" href="uic-pressure-falloff-testing-guideline.pdf" download>Download PDF</a>
+    </div>
+    <p id="book-status" class="publication" role="status"></p>
+    <div id="book-stage" role="region" aria-label="PDF viewing area" tabindex="0"></div>
+    <noscript>Use the Download PDF link to read the guide without JavaScript.</noscript>
+  </main>
+</body>
+</html>

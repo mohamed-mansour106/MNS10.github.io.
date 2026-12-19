@@ -720,6 +720,20 @@ main.main-content{min-width:0;max-width:100%}
 .compressor-callout img{height:auto;}
 @media(max-width:620px){.compressor-recap,.compressor-visuals{grid-template-columns:1fr;}.compressor-visuals img{height:130px;}.compressor-callout{padding:14px;}}
 
+/* Air Compressor module explainers */
+.compressor-module-video{margin:12px 0 20px;padding:clamp(10px,2vw,18px);border:1px solid #365777;background:#111e32;border-radius:14px;min-width:0;}
+.compressor-module-video>figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;color:#e8f4ff;font-size:1rem;font-weight:700;margin:0 0 10px;}
+.compressor-module-video .compressor-video-duration{font-size:.8rem;color:#b9cde2;font-weight:500;}
+.compressor-module-video>video{display:block;width:100%;aspect-ratio:16 / 9;height:auto;background:#0d1829;border-radius:9px;}
+.compressor-module-video details{margin-top:10px;color:#dbe9f7;line-height:1.6;}
+.compressor-module-video details summary{display:flex;align-items:center;min-height:44px;color:#a6d9ff;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+.compressor-module-video details summary::before{content:"+";font-weight:700;margin-right:.55em;}
+.compressor-module-video details[open] summary::before{content:"−";}
+.compressor-module-video video:focus-visible,.compressor-module-video summary:focus-visible{outline:3px solid #87d3ff;outline-offset:3px;}
+.compressor-module-video details p{margin:.45em 0;color:#dbe9f7;}
+.compressor-related-video summary{min-height:44px;cursor:pointer;color:#a6d9ff;text-decoration:underline;}
+@media(max-width:620px){.tab-content:not(#tab0) .explain-modern{padding-inline:clamp(12px,3.5vw,20px);}}
+
 </style>
 </head>
 <body>
@@ -801,10 +815,19 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab1">
-<div class="video-container-modern"><iframe src="https://www.youtube.com/embed/mophKMWJk3A" title="Compressor course in Well Testing" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
-<h3 tabindex="-1">Startup and shutdown</h3><aside class="compressor-training-note" aria-label="Training note"><strong>Training only.</strong> Controls, limits and emergency responses depend on the unit and site. Use your equipment manual and approved site procedures for actual operations. An emergency stop is not a substitute for energy isolation.</aside>
+<h3 tabindex="-1">Startup and shutdown</h3>
+<figure class="compressor-module-video" aria-labelledby="compressor-clip-1">
+  <figcaption id="compressor-clip-1"><span>Section explainer</span><span class="compressor-video-duration">0:55 · English audio &amp; captions</span></figcaption>
+  <video controls playsinline preload="none" poster="section-01-startup-shutdown.webp" aria-label="Video: Startup and shutdown">
+    <source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-air-compressor-sections-v1/01-startup-shutdown.mp4" type="video/mp4">
+    <track kind="captions" src="section-01-startup-shutdown-en.vtt" srclang="en" label="English">
+    Your browser cannot play this video. Read the English transcript below.
+  </video>
+  <details><summary>Read the English transcript</summary><p>Picture a shift about to begin. First identify the compressor and use the site checklist. A clear walk-around, the right setup, and an unloaded start are what separate a ready unit from one you should leave off.</p><p>After the engine starts, read the panel and let the unit warm up as its manual requires. A running engine does not mean the compressor is ready to supply air. Use the unit&#x27;s ready indication and inspect for abnormal readings.</p><p>Once the approved procedure allows loading, watch the pressure as you bring the air supply into service. A rising gauge should match what the job and the unit allow. Stop and report anything outside the approved range.</p><p>For a normal stop, follow the model&#x27;s unload, cool-down, and stop sequence. A stopped engine does not prove the line is depressurized. Before disconnecting or servicing, follow the site isolation procedure and verify zero stored energy.</p></details>
+</figure>
+<aside class="compressor-training-note" aria-label="Training note"><strong>Training only.</strong> Controls, limits and emergency responses depend on the unit and site. Use your equipment manual and approved site procedures for actual operations. An emergency stop is not a substitute for energy isolation.</aside>
 <ul class="compressor-procedure-list">
 <li>
 <div class="compressor-callout">
@@ -839,7 +862,9 @@ main.main-content{min-width:0;max-width:100%}
 </ol>
 </div>
 </li>
-</ul>
+</ul><details class="compressor-related-video"><summary>Optional: previous course video</summary><div class="video-container-modern"><iframe src="https://www.youtube.com/embed/mophKMWJk3A" title="Compressor course in Well Testing" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</details>
+
 </div>
 <div class="navigation-control-panel">
 <button class="nav-btn-modern" onclick="openTab('tab0')">&larr; Course Index</button>
@@ -847,10 +872,21 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab2">
-<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AirCompressorCourse.png" alt="Air compressor course illustration" style="width:100%;height:100%;object-fit:contain;"></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
 <h3 tabindex="-1">Pre-start compressor checks</h3>
+<figure class="compressor-module-video" aria-labelledby="compressor-clip-2">
+  <figcaption id="compressor-clip-2"><span>Section explainer</span><span class="compressor-video-duration">0:59 · English audio &amp; captions</span></figcaption>
+  <video controls playsinline preload="none" poster="section-02-pre-start-checks.webp" aria-label="Video: Pre-start compressor checks">
+    <source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-air-compressor-sections-v1/02-pre-start-checks.mp4" type="video/mp4">
+    <track kind="captions" src="section-02-pre-start-checks-en.vtt" srclang="en" label="English">
+    Your browser cannot play this video. Read the English transcript below.
+  </video>
+  <details><summary>Read the English transcript</summary><p>Divide the walk-around into four groups. First, fluids and cooling. Using the manufacturer&#x27;s check points, confirm engine oil, compressor oil, fuel and coolant are within the specified limits. Never open a hot pressurized coolant system.</p><p>Walk the perimeter. Look for fresh oil or coolant, damaged hoses or fittings, missing guards and visible damage. Check the unit sits securely in the approved position. A fresh leak is a reason to stop and report, not to start and see.</p><p>Next, check battery condition, the isolator, and that the controls and warnings are in their expected state. Match the panel and the checklist to the actual machine. Make sure guards and enclosure doors are secured as required before running.</p><p>Trace the air path from the outlet to the equipment it supplies. Look for damaged or poorly seated couplings and confirm the specified safety clips or hose restraints are fitted. A restraint does not replace a sound connection.</p></details>
+</figure>
+<aside class="compressor-training-note" aria-label="Training note"><strong>Training only.</strong> Follow the manual for the actual unit and the approved site procedure.</aside>
+<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AirCompressorCourse.png" alt="Air compressor course illustration" style="width:100%;height:100%;object-fit:contain;"></div>
+
 <ul>
 <li>
 <b><u>Safety Clips/whip check on Air Rubber Hoses: </u></b>
@@ -903,10 +939,21 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab3">
-<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/compressorPanel.jpeg" alt="Ingersoll Rand compressor control panel" style="width:100%;height:100%;object-fit:contain;"></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
 <h3 tabindex="-1">Ingersoll Rand compressor</h3>
+<figure class="compressor-module-video" aria-labelledby="compressor-clip-3">
+  <figcaption id="compressor-clip-3"><span>Section explainer</span><span class="compressor-video-duration">0:50 · English audio &amp; captions</span></figcaption>
+  <video controls playsinline preload="none" poster="section-03-ingersoll-rand.webp" aria-label="Video: Ingersoll Rand compressor">
+    <source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-air-compressor-sections-v1/03-ingersoll-rand.mp4" type="video/mp4">
+    <track kind="captions" src="section-03-ingersoll-rand-en.vtt" srclang="en" label="English">
+    Your browser cannot play this video. Read the English transcript below.
+  </video>
+  <details><summary>Read the English transcript</summary><p>The Ingersoll Rand example in this module uses a keyed panel. Identify the actual unit first. The key positions and cold-start controls can differ between models, so use the labels and instructions for the machine in front of you.</p><p>In the course example, the key first powers the panel and then starts the engine. A running engine is only the first step. Observe the gauges and any warnings during the manufacturer&#x27;s warm-up period.</p><p>The Service Air control on this example loads the compressor after warm-up. Think of it as the change between having an engine running and making compressed air available. Check the readings as air is brought into use.</p><p>The keyed example separates taking air out of service from stopping the engine. Follow the model&#x27;s unload and cool-down sequence. Never use a position or timing from this lesson as a substitute for that unit&#x27;s instructions.</p></details>
+</figure>
+<aside class="compressor-training-note" aria-label="Training note"><strong>Training only.</strong> Follow the manual for the actual unit and the approved site procedure.</aside>
+<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/compressorPanel.jpeg" alt="Ingersoll Rand compressor control panel" style="width:100%;height:100%;object-fit:contain;"></div>
+
 <ul>
 <li>
 <b><u>Starting Engine:-</u></b>
@@ -967,10 +1014,21 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab4">
-<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AltasCopcoCompressor.jpeg" alt="Atlas Copco air compressor" style="width:100%;height:100%;object-fit:contain;"></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
 <h3 tabindex="-1">Atlas Copco compressor</h3>
+<figure class="compressor-module-video" aria-labelledby="compressor-clip-4">
+  <figcaption id="compressor-clip-4"><span>Section explainer</span><span class="compressor-video-duration">0:52 · English audio &amp; captions</span></figcaption>
+  <video controls playsinline preload="none" poster="section-04-atlas-copco.webp" aria-label="Video: Atlas Copco compressor">
+    <source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-air-compressor-sections-v1/04-atlas-copco.mp4" type="video/mp4">
+    <track kind="captions" src="section-04-atlas-copco-en.vtt" srclang="en" label="English">
+    Your browser cannot play this video. Read the English transcript below.
+  </video>
+  <details><summary>Read the English transcript</summary><p>The Atlas Copco example uses a display-led controller. Before touching Start, identify the controller and read its status. A ready message and a fault message tell you different things. Do not try to start through a fault.</p><p>After an authorized start, watch the panel as the unit warms up. The start command is not the same as the load command. Use the ready indications and the labels in the manual for that controller before loading.</p><p>In the course example, the normal stop request begins a cool-down countdown. Verify the final stopped state instead of assuming that a button press has stopped everything. Follow the site&#x27;s procedure before touching connected equipment.</p><p>An alarm message is a clue, not permission to reset and restart. Record what the controller shows and follow the approved fault response. Restart only after the cause has been addressed and the procedure allows it.</p></details>
+</figure>
+<aside class="compressor-training-note" aria-label="Training note"><strong>Training only.</strong> Follow the manual for the actual unit and the approved site procedure.</aside>
+<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AltasCopcoCompressor.jpeg" alt="Atlas Copco air compressor" style="width:100%;height:100%;object-fit:contain;"></div>
+
 <ul>
 <li>
 <b><u>Control Panel</u></b>
@@ -1152,10 +1210,21 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 </div>
 <div class="big-div tab-content" id="tab5">
-<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AirCompressorCourse.png" alt="Air compressor course illustration" style="width:100%;height:100%;object-fit:contain;"></div>
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
 <h3 tabindex="-1">Air compressor summary</h3>
+<figure class="compressor-module-video" aria-labelledby="compressor-clip-5">
+  <figcaption id="compressor-clip-5"><span>Section explainer</span><span class="compressor-video-duration">1:00 · English audio &amp; captions</span></figcaption>
+  <video controls playsinline preload="none" poster="section-05-compressor-summary.webp" aria-label="Video: Air compressor summary">
+    <source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-air-compressor-sections-v1/05-compressor-summary.mp4" type="video/mp4">
+    <track kind="captions" src="section-05-compressor-summary-en.vtt" srclang="en" label="English">
+    Your browser cannot play this video. Read the English transcript below.
+  </video>
+  <details><summary>Read the English transcript</summary><p>Put the two course examples side by side. The Ingersoll Rand example uses a keyed panel. The Atlas Copco example uses a display-led controller. Different interfaces do not change the question you ask first: is this unit ready for the next step?</p><p>Both examples separate engine start from air delivery. Before loading, confirm the unit is ready and the job is within its approved limits. Temperatures, pressures, times, and button labels are model and site information, not values to transfer.</p><p>Instead of saying the compressor is on, give a useful handover. Say which unit you checked, whether it is unloaded or supplying air, what readings you saw, and what still needs attention. That tells the next operator where they are in the sequence.</p><p>Both examples distinguish a normal shutdown from emergency action. Neither a stop button nor an idle gauge replaces the site&#x27;s isolation and verification procedure before maintenance or disconnection. Think about the air still stored downstream.</p></details>
+</figure>
+<aside class="compressor-training-note" aria-label="Training note"><strong>Training only.</strong> Follow the manual for the actual unit and the approved site procedure.</aside>
+<div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AirCompressorCourse.png" alt="Air compressor course illustration" style="width:100%;height:100%;object-fit:contain;"></div>
+
 <ol>
 <p>This course provides a comprehensive guide to the <b>Startup, Operation, and Shutdown</b> procedures for industrial air compressors, specifically focusing on <b>Ingersoll Rand</b> and <b>Atlas Copco</b> models used in well-testing environments.</p>
 <p>The training is divided into four primary modules:</p>
@@ -1275,6 +1344,17 @@ main.main-content{min-width:0;max-width:100%}
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
 <h3 tabindex="-1">Quick recap and mind map</h3>
+<figure class="compressor-module-video" aria-labelledby="compressor-clip-6">
+  <figcaption id="compressor-clip-6"><span>Section explainer</span><span class="compressor-video-duration">0:51 · English audio &amp; captions</span></figcaption>
+  <video controls playsinline preload="none" poster="section-06-mind-map-recap.webp" aria-label="Video: Quick recap and mind map">
+    <source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-air-compressor-sections-v1/06-mind-map-recap.mp4" type="video/mp4">
+    <track kind="captions" src="section-06-mind-map-recap-en.vtt" srclang="en" label="English">
+    Your browser cannot play this video. Read the English transcript below.
+  </video>
+  <details><summary>Read the English transcript</summary><p>Put the portable compressor at the center of the map. The first branch is Checks: fluids, mechanical condition, controls, and hoses. Try to name the four groups before replaying the walk-around lesson.</p><p>The second branch is Controls. Ask which unit and controller are in front of you. Then find the start, load, and normal stop controls in the correct manual. Similar-looking buttons are not proof that two units behave the same way.</p><p>The third branch is Sequence. Explain out loud why warm-up comes before load and why a normal shutdown may include cool-down. If either transition is fuzzy, go back to its section and check the explanation.</p><p>The final branch is Exceptions. What would make you stop, report a fault, or check for stored air? Use the map to find what you need to review. It is a study tool, not a field checklist.</p></details>
+</figure>
+<aside class="compressor-training-note" aria-label="Training note"><strong>Training only.</strong> Follow the manual for the actual unit and the approved site procedure.</aside>
+
 <p>Use this review to remember where each topic fits. The full lesson contains the original operating steps and model-specific notes.</p>
 <div class="compressor-recap">
   <article><h4>Before start-up</h4><p>Group the walk-around checks into fluids and cooling, mechanical condition, controls, and hose safety. Keep the full checks in the Pre-start module.</p></article>
@@ -1296,6 +1376,16 @@ main.main-content{min-width:0;max-width:100%}
 <button class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
 <div class="explain-modern">
 <h3 tabindex="-1">Course exam</h3>
+<figure class="compressor-module-video" aria-labelledby="compressor-clip-7">
+  <figcaption id="compressor-clip-7"><span>Exam orientation</span><span class="compressor-video-duration">0:48 · English audio &amp; captions</span></figcaption>
+  <video controls playsinline preload="none" poster="section-07-course-exam.webp" aria-label="Video: Course exam">
+    <source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-air-compressor-sections-v1/07-course-exam.mp4" type="video/mp4">
+    <track kind="captions" src="section-07-course-exam-en.vtt" srclang="en" label="English">
+    Your browser cannot play this video. Read the English transcript below.
+  </video>
+  <details><summary>Read the English transcript</summary><p>This video explains the exam screen, not the answers. Sign in first. When you are ready, choose Go to exam. A new attempt starts when the quiz loads after sign-in, so make sure you have a few uninterrupted minutes.</p><p>The exam has twenty questions and five minutes. The question counter and the time left are at the top. Choose an option, then use Next and Previous to move through the questions.</p><p>On the last question, the Next button changes to Finish. Use it to submit when you are ready. If time runs out, the attempt ends automatically. The result screen tells you how you did.</p><p>You need fifty percent or higher for the certificate. After a passing attempt, use the certificate option on the result screen. If you want to prepare first, go back to the Course Index and revisit any module you need.</p></details>
+</figure>
+
 
 <span>The exam has 20 questions and a five-minute timer. A score of 50% or higher is required for the certificate.</span>
 <h4>✅ Important Notes Before You Start the Exam</h4>

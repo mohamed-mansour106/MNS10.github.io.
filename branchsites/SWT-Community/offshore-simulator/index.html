@@ -2241,11 +2241,14 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             scene.add(sea);
 
             loader = new THREE.GLTFLoader();
-            const loadAsset = (path, loaded) => loader.load(path, loaded, undefined, () => {
-                setTimeout(() => loader.load(path + '?retry=1', loaded, undefined, () => {
-                    console.warn('Simulator model could not be loaded:', path);
-                }), 750);
-            });
+            const loadAsset = (path, loaded) => {
+                const ready=asset=>{loaded(asset);walkCollisionDirty=true;};
+                loader.load(path,ready,undefined,()=>{
+                    setTimeout(()=>loader.load(path+'?retry=1',ready,undefined,()=>{
+                        console.warn('Simulator model could not be loaded:',path);
+                    }),750);
+                });
+            };
 
             // The Blender vessel, with the simplified placeholder units removed so the
             // working OFU models take their slots.
@@ -2258,7 +2261,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 rig.add(vessel);
                 if(typeof window.OFUDeckCrane?.load==='function'){
                     window.OFUDeckCrane.load({THREE,loader,rig,vessel,scene,DECK}).then(model=>{
-                        if(model&&craneControls?.mount(model)){deckCrane=model;rig.add(model.root);}
+                        if(model&&craneControls?.mount(model)){deckCrane=model;rig.add(model.root);walkCollisionDirty=true;}
                     }).catch(()=>console.warn('Deck crane is not available. Other simulator controls are unchanged.'));
                 }
                 groundOffshoreOperator();
@@ -2454,6 +2457,85 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if (!isWorkerView) { frameOverview(); }
         }
 
+        // Walking collision uses the mounted equipment footprint in vessel coordinates.
+        // It is separate from crane collision, camera travel, and the process model.
+        const walkRadius=.33;
+        let walkCollisionDirty=true, walkObstacles=[];
+        function rebuildWalkObstacles(){
+            if(!walkCollisionDirty)return;
+            walkCollisionDirty=false;walkObstacles=[];
+            if(!vessel)return;
+            rig.updateWorldMatrix(true,true);
+            const inv=rig.matrixWorld.clone().invert(),mat=new THREE.Matrix4(),v=V(0,0,0);
+            const pointsOf=root=>{
+                const points=[];
+                root?.traverse(o=>{
+                    if(!o.isMesh||!o.geometry||/label|^lbl_|placard|transmitter readings/i.test(o.name))return;
+                    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+                    const b=o.geometry.boundingBox;if(!b||b.isEmpty())return;
+                    mat.multiplyMatrices(inv,o.matrixWorld);
+                    const corners=[];
+                    for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){
+                        v.set(x,y,z).applyMatrix4(mat);corners.push([v.x,v.y,v.z]);
+                    }
+                    // Do not project geometry wholly below the deck or above a walking operator.
+                    if(Math.max(...corners.map(p=>p[1]))<DECK-.08||Math.min(...corners.map(p=>p[1]))>DECK+2.30)return;
+                    for(const [x,,z] of corners)points.push([x,z]);
+                });
+                return points;
+            };
+            const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+            function add(name,roots){
+                const points=roots.filter(Boolean).flatMap(pointsOf).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+                if(points.length<3)return;
+                function half(ps){const out=[];for(const p of ps){while(out.length>1&&cross(out.at(-2),out.at(-1),p)<1e-7)out.pop();out.push(p);}out.pop();return out;}
+                const hull=half(points).concat(half(points.slice().reverse()));if(hull.length<3)return;
+                const edges=hull.map(([x,z],i)=>{const q=hull[(i+1)%hull.length],dx=q[0]-x,dz=q[1]-z,n=Math.hypot(dx,dz);return n>1e-6?[x,z,-dz/n,dx/n]:null;}).filter(Boolean);
+                if(edges.length>=3)walkObstacles.push({name,hull,edges});
+            }
+            const deck=name=>vessel.getObjectByName(name),rigUnit=name=>rig.getObjectByName(name);
+            const groups=[
+                ['Separator',separatorMesh],['Choke manifold',manifoldMesh],['Wellhead',rigUnit('Wellhead')],['Reinjection pump',rigUnit('ReinjectionPump')],
+                ['Surge tank',rigUnit('SurgeTank'),deck('SurgeTankFoundation')],['Transfer pump',rigUnit('Pump'),deck('TransferPumpFoundation')],
+                ['Data cabin',deck('cabin'),deck('cabin_door'),deck('DataCabinFoundation')],['Deckhouse',deck('deckhouse1')]
+            ];
+            for(const [name,...roots] of groups)add(name,roots);
+            const skids=[
+                ['SSV / ESD','BlenderSSVESD',/^(?:ssv_(?!in_)|esd_panel$)/],['Sand filter','SandFilter',/^sandf_/],
+                ['Heat exchanger','HeatExchanger',/^hex_/],['MPFM','BlenderMPFM',/^mpfm_/],['Gas manifold','BlenderGasManifold',/^gman_/],
+                ['Oil manifold',null,/^oman_/],['Chemical injection','BlenderChemicalInjection',/^chem_(?!1_)/],['Steam boiler','BlenderSteamBoiler',/^boiler_/],
+                ['Air compressors','AirCompressors',/^airc_/,'AirCompressorFoundation']
+            ];
+            for(const [name,model,fallback,foundation] of skids){
+                const mounted=model&&deck(model), roots=mounted?[mounted]:vessel.children.filter(o=>fallback.test(o.name));
+                if(foundation)roots.push(deck(foundation));add(name,roots);
+            }
+            const crane=deckCrane?.root;
+            for(const part of ['Crane preview pedestal riser','Pedestal','CraneConsole'])add('Deck crane · '+part,[crane?.getObjectByName(part)]);
+            // A boom spans beyond the deck. Test its deck-height pieces individually instead of fencing off its whole reach.
+            for(const name of ['BurnerBoomGas','BurnerBoomOil'])rigUnit(name)?.traverse(o=>{if(o.isMesh)add(name,[o]);});
+        }
+        function walkDepth(o,x,z){
+            let depth=Infinity;
+            for(const [px,pz,nx,nz] of o.edges){depth=Math.min(depth,(x-px)*nx+(z-pz)*nz+walkRadius);if(depth<=0)return depth;}
+            return depth;
+        }
+        function walkStep(x,z,dx,dz){
+            rebuildWalkObstacles();
+            const clampX=v=>Math.min(58.5,Math.max(1.2,v)),clampZ=v=>Math.min(7.1,Math.max(-7.1,v));
+            function clear(nx,nz){
+                return walkObstacles.every(o=>{
+                    const next=walkDepth(o,nx,nz);
+                    // If a detailed asset loads around the operator, allow stepping out but not further in.
+                    return next<=0||next<walkDepth(o,x,z)-.00001;
+                });
+            }
+            const nx=clampX(x+dx),nz=clampZ(z+dz);
+            if(clear(nx,nz))return [nx,nz];
+            // Slide along the equipment edge without changing facing or the requested walking speed.
+            const steps=Math.abs(dx)>Math.abs(dz)?[[nx,z],[x,nz]]:[[x,nz],[nx,z]];
+            return steps.find(([ax,az])=>(ax!==x||az!==z)&&clear(ax,az))||[x,z];
+        }
         const operatorRay=new THREE.Raycaster();
         function groundOffshoreOperator(){
             const deck=vessel?.getObjectByName('Deck');if(!worker||!deck)return;
@@ -2472,11 +2554,13 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 const beforeX=worker.position.x, beforeZ=worker.position.z;
                 const dt=lastOperatorFrame===null ? 0 : (now-lastOperatorFrame)/1000;
                 lastOperatorFrame=now;
-                if (moveState.f) worker.translateZ(0.12); if (moveState.b) worker.translateZ(-0.12);
+                const stride=.12*(Number(moveState.f)-Number(moveState.b));
+                if(stride&&vessel){
+                    const next=walkStep(beforeX,beforeZ,Math.sin(worker.rotation.y)*stride,Math.cos(worker.rotation.y)*stride);
+                    worker.position.x=next[0];worker.position.z=next[1];
+                    if(next[0]!==beforeX||next[1]!==beforeZ)groundOffshoreOperator();
+                }
                 if (moveState.l) worker.rotation.y += 0.05; if (moveState.r) worker.rotation.y -= 0.05;
-                worker.position.x=Math.min(58.5,Math.max(1.2,worker.position.x));
-                worker.position.z=Math.min(7.1,Math.max(-7.1,worker.position.z));
-                if(moveState.f||moveState.b)groundOffshoreOperator();
                 if (offshoreOperatorAnimation) {
                     const travel = Math.hypot(worker.position.x-beforeX, worker.position.z-beforeZ);
                     const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;

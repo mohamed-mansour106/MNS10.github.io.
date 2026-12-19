@@ -1,0 +1,17 @@
+{
+  "name": "Surface well-test choke manifold",
+  "scope": "Schematic dual-path teaching example, not tied to an OEM model or dimensions",
+  "modules": [
+    {"id":"chokes","name":"Chokes and monitoring","components":[
+      {"id":"adjustable","name":"Adjustable choke","target":"Adjustable flow branch","quantity":1},
+      {"id":"fixed-choke","name":"Fixed choke","target":"Fixed flow branch","quantity":1},
+      {"id":"gauge","name":"Pressure gauge","target":"Inlet-side pressure gauge port","quantity":1}
+    ]},
+    {"id":"connections","name":"Isolation and connections","components":[
+      {"id":"adj-isolation","name":"Adjustable-branch valve pair","target":"Adjustable branch valve positions","quantity":1},
+      {"id":"fixed-isolation","name":"Fixed-branch valve pair","target":"Fixed branch valve positions","quantity":1},
+      {"id":"inlet","name":"Inlet connection (IN)","target":"Inlet end of the manifold","quantity":1},
+      {"id":"outlet","name":"Outlet connection (OUT)","target":"Outlet end of the manifold","quantity":1}
+    ]}
+  ]
+}

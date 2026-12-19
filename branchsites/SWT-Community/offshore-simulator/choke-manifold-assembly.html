@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101824">
+  <title>Choke Manifold Assembly | Offshore Simulator</title>
+  <link rel="stylesheet" href="../WTAcademy/3D_Models/repair-assembly-lab.css">
+  <script type="module" src="repair-assembly-choke.js"></script>
+  <link rel="stylesheet" href="repair-assembly-choke.css">
+  <link rel="stylesheet" href="../WTAcademy/3D_Models/repair-assembly-list-layout.css">
+</head>
+<body>
+<header class="top scenario-parent-link"><div class="top-in"><a class="back" href="./">← Back to Offshore Simulator</a></div></header>
+<main class="scenario-assembly" aria-label="Choke Manifold assembly exercise">
+  <section class="bench" aria-labelledby="tool-title">
+    <div class="bench-head"><div><div class="eyebrow">WELL TESTING EQUIPMENT</div><h2 id="tool-title">Choke Manifold</h2><p>Surface well testing · dual-path example</p></div><div class="docs"><button type="button" data-doc="manual">Manual</button><button type="button" data-doc="sop">SOP</button></div></div>
+    <p class="module-lead">Rebuild a simplified dual-path choke manifold in seven component groups across two stations. Virtual placement only.</p>
+    <nav id="stations" class="station-list" aria-label="Choose a puzzle station"></nav>
+    <div id="viewport" class="viewport" role="region" aria-label="Interactive model">
+      <div class="view-top"><span id="mode" class="mode">ASSEMBLED</span><span class="axes" aria-hidden="true">XYZ / 3D</span></div>
+      <div id="renderer" class="renderer" aria-hidden="true"></div>
+      <div id="fallback" class="fallback" hidden>Interactive 3D isn’t available on this device. You can still try the assembly puzzle below and open the manufacturer references under Manual.</div>
+      <div id="pins" class="pins"></div>
+      <div class="view-bottom"><span id="orbit-help">Drag to rotate</span><div class="orbit"><button type="button" id="rotate-left" aria-label="Rotate left">↶</button><button type="button" id="rotate-right" aria-label="Rotate right">↷</button><button type="button" id="reset-view" aria-label="Reset view">⌂</button></div></div>
+    </div>
+    <div class="controls"><button type="button" id="disassemble" class="primary">Disassemble</button><button type="button" id="restart" hidden>Restart puzzle</button><button type="button" id="hint" hidden>Hint</button><button type="button" id="deselect-part" hidden>Cancel selection</button></div>
+    <div class="task"><div class="task-head"><h3 id="task-title">Your challenge</h3><span id="progress-count">0 / 3 placed</span></div><progress id="progress" max="3" value="0" aria-label="Parts placed"></progress><p id="status" role="status" aria-live="polite">Select Disassemble, then match each loose component to its position on the model.</p></div>
+    <div id="game" hidden>
+      <p class="lab-alt">Either order works. In the 3D view, tap a loose part first to reveal the destinations. You can also use the original position-first controls below.</p>
+      <section class="slots" aria-labelledby="slot-title"><h3 id="slot-title">1. Choose the position</h3><div class="slot-list" id="slot-list"></div></section>
+      <section class="parts" aria-labelledby="part-title"><h3 id="part-title">2. Choose the matching piece</h3><div class="part-list" id="part-list"></div></section>
+    </div>
+    <details class="model-note"><summary>Model scope and sources</summary><p>This simplified layout shows an adjustable branch, a fixed branch, four isolation valves, a representative pressure gauge and the inlet and outlet connections. Valve pairs score as one piece each. Colors and fitting labels are learning cues, not industry conventions. The shapes are not to scale and do not match a specific skid, pressure rating or manufacturer model. The reference configurations vary; internal parts and optional bypasses are outside this exercise.</p></details>
+  </section>
+</main>
+<dialog id="manual" aria-labelledby="manual-title"><div class="dialog-inner"><form method="dialog"><button class="close-doc" aria-label="Close manual" autofocus>×</button></form><span class="eyebrow">MANUFACTURER REFERENCES</span><h2 id="manual-title">Choke manifold references</h2><p>Use these sources to recognize the equipment. This teaching model does not reproduce a particular skid.</p><ul class="doc-links"><li><a target="_blank" rel="noopener noreferrer" href="https://www.slb.com/-/media/files/testing-services/product-sheet/floor-choke-manifold-ps.ashx#page=1">SLB Floor Choke Manifold ↗</a><small>Page 1: dual flow paths, fixed and adjustable chokes, and pressure monitoring.</small></li><li><a target="_blank" rel="noopener noreferrer" href="https://exploreexpro.exprogroup.com/Content/Shared/DataSheets/Well_Flow_Management/WFM-WT-ChokeManifold.pdf">Expro choke manifold data sheet ↗</a><small>Isolation valve configurations and upstream and downstream monitoring ports.</small></li><li><a target="_blank" rel="noopener noreferrer" href="https://assets.nov.com/NCP4N68N/at/qcrf3m75k4kg9b7x5p8tqc3p/ISE_WellTestingBrochure_ENG_v02.pdf">NOV Surface Well Test Equipment ↗</a><small>See the Choke Manifolds and Choke Technology sections for equipment variants.</small></li></ul><p class="note">These are equipment references, not a service manual for a specific asset.</p></div></dialog>
+<dialog id="sop" aria-labelledby="sop-title"><div class="dialog-inner"><form method="dialog"><button class="close-doc" aria-label="Close SOP" autofocus>×</button></form><span class="eyebrow">TRAINING SOP / SIMULATOR ONLY</span><h2 id="sop-title">Virtual disassembly &amp; rebuild</h2><p class="note">OFU exercise only. The numbered positions refer only to this game. Do not use this preview to operate, open, service, test or return pressure equipment to service.</p><ol><li>Open the Manual and compare the two flow branches with the manufacturer references.</li><li>Choose a station and select <strong>Disassemble</strong>. Rotate the view to examine the loose pieces.</li><li>Tap a loose 3D piece and then a numbered destination, or choose a position first and then its matching piece. A wrong match does not move the piece. Use Hint if you get stuck.</li><li>Finish both stations to match all seven component groups. You can play them in either order. The result confirms the virtual puzzle only.</li></ol></div></dialog>
+<script>
+  if (window.parent !== window && new URLSearchParams(location.search).get('embedded') === '1') {
+    document.querySelector('.scenario-parent-link').hidden = true;
+    document.body.classList.add('scenario-in-simulator');
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) window.parent.postMessage('ofu-close-choke-assembly', location.origin);
+    });
+  }
+</script>
+</body>
+</html>

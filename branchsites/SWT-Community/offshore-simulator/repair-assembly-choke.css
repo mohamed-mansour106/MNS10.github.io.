@@ -1,0 +1,12 @@
+.module-lead{margin:.7rem 0 .55rem;color:#a9bad0;font-size:.85rem;line-height:1.5}
+.station-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.38rem;margin:0 0 .85rem}
+.station-list button{display:flex;align-items:center;justify-content:flex-start;text-align:left;min-height:3rem;font-size:.75rem;line-height:1.3;padding:.4rem .48rem;gap:.27rem}
+.station-list button[aria-pressed=true]{border-color:#ffcb78;background:#352e2d;color:#ffe1af}
+.station-list button[data-complete=true]::after{content:'✓';color:#83e5b2;margin-left:auto}
+.station-list button span{overflow-wrap:anywhere}
+@media(max-width:370px){.station-list button{font-size:.69rem;padding:.34rem .3rem}}
+#game .lab-alt{grid-column:1/-1;margin:.05rem 0 .2rem;padding:.6rem .72rem;border-left:2px solid #7a98ba;color:#c5d6e7;background:#152334;font-size:.83rem;line-height:1.42}
+.task-head #progress-count{white-space:nowrap;flex:none}
+
+main.scenario-assembly{max-width:980px;margin-inline:auto;padding-top:.65rem}
+.scenario-in-simulator :is(#manual,#sop){max-height:30vh;max-height:30dvh;overflow:auto;overscroll-behavior:contain}

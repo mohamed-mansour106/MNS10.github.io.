@@ -140,7 +140,15 @@ body.sep-inspecting #dashboard{display:none}
 #separator-panel button:focus-visible,#separator-panel input:focus-visible,#separator-focus:focus-visible{outline:2px solid #b8fff0;outline-offset:2px}
 @media(min-width:760px){.sep-panel-inner{grid-template-columns:1fr 1fr}.sep-panel-col{display:grid;align-content:start;gap:8px}}
 @media(max-width:759px){.sep-panel-col{display:grid;gap:8px}}
-    </style>
+    
+/* Isolated virtual placement exercise. The deck stays loaded underneath. */
+#ofu-choke-assembly-screen{position:fixed;inset:0;z-index:100000;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0c1421;color:#f2f7ff;overflow:hidden;touch-action:auto}
+#ofu-choke-assembly-screen:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr)}
+.ofu-choke-assembly-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));border-bottom:1px solid #34465e;background:#101824;font:700 13px/1.35 system-ui,sans-serif}
+#ofu-choke-assembly-close{min-height:44px;padding:6px 10px;border:1px solid #5d7c9b;border-radius:7px;background:#203349;color:#fff;font:inherit;touch-action:manipulation;white-space:nowrap}
+#ofu-choke-assembly-close:focus-visible{outline:2px solid #9cdaff;outline-offset:2px}
+#ofu-choke-assembly-frame{display:block;width:100%;height:100%;border:0;touch-action:auto}
+</style>
     <style>
         #voyage-bar { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1002; background: var(--bg); border: 1px solid var(--panel-border); border-radius: 8px; padding: 5px 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 96vw; box-sizing: border-box; direction: ltr; }
         #voyage-bar .voyage-title { color: #fff; font-size: 12px; font-weight: 700; }
@@ -685,12 +693,21 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
   <section class="ofu-well-card" aria-label="Wellhead scenario"><div class="ofu-tank-tray"><span id="ofu-well-step"></span><strong id="ofu-well-score" aria-label="Score"></strong></div><h2 id="ofu-well-title"></h2><p id="ofu-well-task"></p><p id="ofu-well-progress" role="status"></p><button id="ofu-well-reopen" type="button" hidden>Open debrief</button><button id="ofu-well-exit" type="button">Exit scenario</button></section>
 </template>
 
+<section id="ofu-choke-assembly-screen" aria-labelledby="ofu-choke-assembly-title" hidden>
+  <div class="ofu-choke-assembly-bar">
+    <span id="ofu-choke-assembly-title">OFFSHORE SIMULATOR<br>Choke Manifold Assembly</span>
+    <button id="ofu-choke-assembly-close" type="button">Exit scenario</button>
+  </div>
+  <iframe id="ofu-choke-assembly-frame" title="Choke Manifold assembly exercise"></iframe>
+</section>
+
 <dialog id="ofu-case-picker" aria-labelledby="ofu-case-picker-title">
   <div class="ofu-picker-head"><h2 id="ofu-case-picker-title" tabindex="-1" autofocus>Choose a scenario</h2><button id="ofu-case-cancel" type="button">Back to free play</button></div><p class="ofu-scroll-hint">Scroll for more scenarios. Training values only.</p>
   <button id="ofu-case-separator" type="button">Test Separator · Recover from an inlet surge</button>
   <button id="ofu-case-tank" type="button">Oil Surge Tank · Lower the level and stop</button>
   <button id="ofu-case-well" type="button">Wellhead · Open the well path</button>
   <button id="ofu-case-choke" type="button">Choke Manifold · Bring the well on</button>
+  <button id="ofu-case-choke-assembly" type="button">Choke Manifold · Disassemble and rebuild</button>
   <button id="ofu-case-boom" type="button">Burner Boom · Trace and light the burner</button>
   <button id="ofu-case-oil-boom" type="button">Oil Burner Boom · Verify the starboard flame</button>
   <button id="ofu-case-transfer" type="button">Transfer Pump · Send oil to the starboard burner</button>
@@ -2665,7 +2682,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickOilManifold(now);
             tickVoyage(now);
             craneJobPanel?.tick(now);craneControls?.tick(now);deckCrane?.tick?.(now);
-            renderer.render(scene, camera);
+            if (id("ofu-choke-assembly-screen").hidden) renderer.render(scene, camera);
         }
         // Scenario mode. Uses the native separator model; no persistence or network.
 const ofuStages=[
@@ -3900,5 +3917,57 @@ oilViewResult.querySelectorAll('[data-oil-view-answer]').forEach(b=>b.onclick=()
         window.onload = init;
     </script>
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
+<script>
+(() => {
+  const screen = document.getElementById('ofu-choke-assembly-screen');
+  const frame = document.getElementById('ofu-choke-assembly-frame');
+  const picker = document.getElementById('ofu-case-picker');
+  const opener = document.getElementById('ofu-case-choke-assembly');
+  const close = document.getElementById('ofu-choke-assembly-close');
+  const section = '#choke-manifold-assembly';
+  let returnToPicker = false;
+  const background = new Set();
+  function disableBackground(node) {
+    if (node !== screen && node instanceof HTMLElement && !node.inert) { node.inert = true; background.add(node); }
+  }
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) disableBackground(node);
+  });
+  function show(fromPicker = false) {
+    if (!screen.hidden) return;
+    returnToPicker = fromPicker;
+    if (picker.open) picker.close();
+    frame.src = './choke-manifold-assembly.html?embedded=1';
+    for (const node of document.body.children) disableBackground(node);
+    observer.observe(document.body, {childList:true});
+    screen.hidden = false;
+    close.focus({preventScroll:true});
+    if (location.hash !== section) history.replaceState(history.state, '', section);
+  }
+  opener.addEventListener('click', () => show(true));
+  function exit() {
+    if (screen.hidden) return;
+    screen.hidden = true;
+    observer.disconnect();
+    for (const node of background) node.inert = false;
+    background.clear();
+    frame.removeAttribute('src');
+    if (location.hash === section) history.replaceState(history.state, '', location.pathname + location.search);
+    if (returnToPicker) {
+      picker.showModal();
+      opener.focus();
+    } else document.getElementById('ofu-start').focus();
+  }
+  close.addEventListener('click', exit);
+  screen.addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key === 'Escape') exit();
+  });
+  window.addEventListener('message', event => {
+    if (!screen.hidden && event.source === frame.contentWindow && event.origin === location.origin && event.data === 'ofu-close-choke-assembly') exit();
+  });
+  if (location.hash === section) show();
+})();
+</script>
 </body>
 </html>

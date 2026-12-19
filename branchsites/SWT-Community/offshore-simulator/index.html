@@ -3452,13 +3452,20 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 const beforeX=worker.position.x, beforeZ=worker.position.z;
                 const dt=lastOperatorFrame===null ? 0 : (now-lastOperatorFrame)/1000;
                 lastOperatorFrame=now;
-                const stride=dataCabin.mode==="deck" ? .12*(Number(moveState.f)-Number(moveState.b)):0;
-                if(stride&&vessel){
-                    const next=walkStep(beforeX,beforeZ,Math.sin(worker.rotation.y)*stride,Math.cos(worker.rotation.y)*stride);
-                    worker.position.x=next[0];worker.position.z=next[1];
-                    if(next[0]!==beforeX||next[1]!==beforeZ)groundOffshoreOperator();
+                // The saved quaternion can have several equivalent Euler decompositions.
+                // Use its actual forward vector so walking stays aligned to the camera after an inspection.
+                const walkInput=deckWalkActive()&&!deckWalkBlocked();
+                if(walkInput){
+                    const turn=(Number(moveState.l)-Number(moveState.r))*.05;
+                    if(turn)worker.quaternion.premultiply(qYaw(turn));
+                    const stride=.12*(Number(moveState.f)-Number(moveState.b));
+                    if(stride){
+                        const forward=V(0,0,1).applyQuaternion(worker.quaternion);forward.y=0;forward.normalize();
+                        const next=walkStep(beforeX,beforeZ,forward.x*stride,forward.z*stride);
+                        worker.position.x=next[0];worker.position.z=next[1];
+                        if(next[0]!==beforeX||next[1]!==beforeZ)groundOffshoreOperator();
+                    }
                 }
-                if (moveState.l) worker.rotation.y += 0.05; if (moveState.r) worker.rotation.y -= 0.05;
                 if (offshoreOperatorAnimation) {
                     const travel = Math.hypot(worker.position.x-beforeX, worker.position.z-beforeZ);
                     const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;

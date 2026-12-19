@@ -509,6 +509,27 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
 .oman-buttons button[aria-pressed=true]{border-color:#e4a75c;background:#644524}.oman-buttons button:disabled{opacity:.5}
 .oman-note{margin:6px 0 0!important;color:#d9c9ae;line-height:1.2}
 </style>
+<style>
+.daq-panel{padding:7px 9px!important;font-size:12px}
+.daq-top{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:#99eddd;margin-bottom:5px}
+.daq-top span{font-size:11px;color:#ccdee4}
+.daq-readings,.daq-actions{display:grid;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:5px}
+.daq-readings div{min-width:0;border:1px solid #39716f;background:#132d3a;border-radius:6px;padding:4px 5px;line-height:1.1}
+.daq-readings span,.daq-readings output{display:block}.daq-readings span{font-size:10px;color:#d1edf0}.daq-readings output{font-size:15px;padding-top:3px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.daq-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.daq-actions button{min-height:44px;border:1px solid #518e8a;border-radius:7px;background:#195258;color:#ebfffb;font:700 12px system-ui;padding:2px 5px}.daq-actions button[aria-pressed=true]{background:#803c24;border-color:#f7a56b}.daq-actions button:disabled{opacity:.55}
+.daq-label{font-size:10px;font-weight:650;margin:1px 0 3px;color:#c9e5df}#daq-trend{position:static;inset:auto;touch-action:auto;display:block;width:100%;height:30px;border-radius:4px}
+.daq-note{margin:4px 0 0!important;line-height:1.3;color:#c9dde1}
+#daq-entry[hidden],#daq-inside[hidden],#daq-dock[hidden],#daq-inside button[hidden]{display:none!important}
+#daq-entry,#daq-inside button,#daq-dock button{border:1px solid #67aaa2;background:#124a50;color:#effffb;min-height:44px;border-radius:8px;font:700 12px system-ui;padding:5px 9px;touch-action:manipulation}
+#daq-entry{position:fixed;z-index:1502;right:11px;bottom:73px;max-width:calc(100vw - 184px);box-shadow:0 3px 9px #092a32b0}
+.inside-daq #compact-nav,.inside-daq #operator-movement,.inside-daq #dashboard,.inside-daq #menu-sheet,.inside-daq #lineup-overlay{display:none!important}
+#daq-inside{position:fixed;z-index:1521;bottom:max(11px,env(safe-area-inset-bottom));left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;padding:6px 7px;background:#0d2434f2;border:1px solid #4a8793;border-radius:9px;color:#d9fff4;font:700 12px system-ui;max-width:850px;margin:auto}
+#daq-inside>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}#daq-inside button{min-height:39px}#daq-inside span{padding:2px 3px;max-width:13ch;line-height:1.12}
+#daq-dock{position:fixed;z-index:1520;left:8px;right:8px;bottom:76px;height:45dvh;max-width:850px;margin:auto;overflow:hidden;background:#0c1d2a;border:1px solid #4a8595;border-radius:9px;box-shadow:0 5px 20px #09243390;display:flex;flex-direction:column}
+#daq-dock header{min-height:35px;display:flex;justify-content:space-between;align-items:center;padding:2px 6px 2px 10px;color:#d8fff7;background:#163345;font:700 12px system-ui}#daq-dock button{min-height:36px}#daq-app-frame{display:block;border:0;width:100%;height:100%;flex:1 1 auto;min-height:0;background:#0c1825}
+@media(max-width:360px){.daq-app-open #daq-inside>span{display:none}.daq-app-open #daq-inside{justify-content:flex-end}#daq-dock{bottom:73px}}
+@media(max-height:500px){#daq-dock{right:8px;left:auto;width:min(52vw,550px);height:calc(100dvh - 80px)}}
+</style>
 </head>
 <body>
 <dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">
@@ -800,6 +821,9 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
  <details data-crane-reference><summary>Crane reference</summary><ul></ul><p>Training simulation only. The preview positions and limits are not a load chart.</p></details>
 </section>
     <div id="choke-tags" aria-hidden="true" hidden></div>
+    <button type="button" id="daq-entry" hidden>Enter lab cabin</button>
+    <div id="daq-inside" role="group" aria-label="Cabin controls" hidden><span>Data Acquisition Cabin</span><div><button type="button" id="daq-sit">Sit at workstation</button><button type="button" id="daq-show-app" hidden>Use FieldNotes Pro</button><button type="button" id="daq-stand" hidden>Stand up</button><button type="button" id="daq-leave">Exit cabin</button></div></div>
+    <section id="daq-dock" aria-label="FieldNotes Pro workstation" hidden><header>Workstation <button type="button" id="daq-hide-app">Hide panel</button></header><iframe id="daq-app-frame" title="FieldNotes Pro offshore training workspace" referrerpolicy="same-origin"></iframe></section>
     <div id="operator-movement" role="group" aria-label="Operator movement" hidden>
             <div class="move-controls">
                 <div></div> <button class="btn-ctrl" id="btn-f" type="button" aria-label="Move forward">↑</button> <div></div>
@@ -1954,6 +1978,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(key==='OilManifold'){buildOilManifoldPanel(ui);return;}
             if(key==='ChemTank'){buildChemicalPanel(ui);return;}
             if(key==='Boiler'){buildBoilerPanel(ui);return;}
+            if(key==='DataCabin'){buildDataCabinPanel(ui);return;}
             if(key==='AirCompressors'){ui.textContent='Lifting frame, acoustic enclosure, cooling louvers and service controls. Visual only.';return;}
             if(['SandFilter','HeatExchanger','ReinjectionPump','WingHose','ReinjectionHose'].includes(key)){ui.innerHTML=`<div class="ctx-info">${u.desc}<br><br>Visual training rig-up only. No change to flow calculations.</div>`;return;}
             ui.innerHTML=`<div class="ctx-info"><b>${u.name}</b><br>${u.desc}<br><br>Context unit from the reference layout — visual only in this simulator.</div>`;
@@ -2147,6 +2172,173 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             ui.innerHTML=`<div class="ctx-info oil-manifold-panel"><p id="oman-status" role="status"></p><div class="oman-grid"><div><span>Separator oil</span><output id="oman-supply"></output></div><div><span>To surge tank</span><output id="oman-rate"></output></div></div><div class="oman-buttons"><button id="oman-inlet" type="button"></button><button id="oman-tank" type="button"></button></div><p class="oman-note">Rates in sim units/s. The three capped branches are inactive. No upstream pressure effects are modeled.</p></div>`;
             id('oman-inlet').onclick=()=>{oilManifold.inlet=!oilManifold.inlet;paintOilManifold();};id('oman-tank').onclick=()=>{oilManifold.tank=!oilManifold.tank;paintOilManifold();};paintOilManifold();
         }
+        // Read-only training logger. It never changes valves, flow, pressure, or scenario state.
+        const dataCabin={model:null,recording:false,rows:[],base:0,next:0,nextPaint:0,live:null,screens:[],lamp:null,history:[],histNext:0,epoch:0,mode:'deck',workspace:false,door:null,transition:0,frameReady:false};
+        function cabinSample(){
+            const connected=!voyage.sailing&&voyage.at!=='C', sep=latestSep;
+            return {well:connected?Number(sim.press.toFixed(1)):null, sep:sep?Number(sep.pressure.toFixed(1)):null,
+                oil:Number(oilManifoldTankRate().toFixed(2)), state:voyage.sailing?'Under way':connected?`Well ${voyage.at}`:'No well connected'};
+        }
+        function mountDataCabin(gltf){
+            const pad=vessel.getObjectByName('DataCabinFoundation'),m=gltf.scene,lamp=m.getObjectByName('DAQ_record_lens');
+            const door=m.getObjectByName('Cabin_door_pivot');
+            const screens=['FieldNotes','Chart'].map(n=>m.getObjectByName('DAQ_'+n+'_screen'));
+            if(!pad?.geometry||!lamp||!door||screens.some(n=>!n))return;
+            pad.geometry.computeBoundingBox();const top=pad.geometry.boundingBox.max.y;if(!Number.isFinite(top))return;
+            m.name='BlenderDataCabin';m.position.set(36.5,top,1);m.userData.inspect='DataCabin';
+            vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
+            ['cabin','cabin_win','cabin_door'].forEach(n=>{const o=vessel.getObjectByName(n);if(o)o.visible=false;});
+            lamp.material=lamp.material.clone();lamp.material.emissive.setHex(0x3effa9);dataCabin.lamp=lamp.material;dataCabin.model=m;dataCabin.door=door;dataCabin.screenKey=null;walkCollisionDirty=true;
+            const glazing=new THREE.MeshBasicMaterial({color:0x143945,transparent:true,opacity:.73,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+            for(const x of [-.934,-.477]){
+                const pane=new THREE.Mesh(new THREE.PlaneGeometry(.381,.753),glazing);pane.name='Tinted observation glass';pane.position.set(x,1.366,-1.111);pane.layers.enable(2);m.add(pane);
+            }
+            for(const [i,n] of screens.entries()){
+                const c=document.createElement('canvas');c.width=i?650:500;c.height=i?360:330;
+                const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+                const o=new THREE.Mesh(new THREE.PlaneGeometry(i?1.273:.894,i?.749:.566),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));
+                o.name=i?'Live Charts Display':'FieldNotes Pro Display';o.position.copy(n.position);o.position.z-=.007;o.rotation.y=Math.PI;o.layers.enable(2);m.add(o);
+                dataCabin.screens.push([c.getContext('2d'),t]);
+            }
+            const light=new THREE.PointLight(0xe9fff3,.64,4,1.5);light.position.set(-.44,1.93,.13);m.add(light);
+            paintDataCabin();
+        }
+        function cabinTrend(ctx,x,y,w,h,a=dataCabin.rows.slice(-24),channel='sep',color='#59e8ba'){
+            const f=a.map(r=>r[channel]), nums=f.filter(n=>n!==null);
+            ctx.fillStyle='#0b242e';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#28515b';ctx.lineWidth=1;
+            for(const frac of [.25,.5,.75]){const y2=y+h*frac;ctx.beginPath();ctx.moveTo(x,y2);ctx.lineTo(x+w,y2);ctx.stroke();}
+            if(!nums.length)return;const low=Math.min(...nums)-.3,hi=Math.max(...nums)+.3,py=n=>y+h-4-(h-8)*(n-low)/(hi-low);
+            let active=false;ctx.strokeStyle=color;ctx.lineWidth=2.6;ctx.beginPath();
+            f.forEach((v,i)=>{if(v===null){active=false;return;}const x2=x+5+(w-10)*i/Math.max(1,f.length-1),y2=py(v);if(active)ctx.lineTo(x2,y2);else ctx.moveTo(x2,y2);active=true;});ctx.stroke();
+            if(nums.length===1){const i=f.findIndex(v=>v!==null);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x+5+(w-10)*i/Math.max(1,f.length-1),py(nums[0]),2.8,0,2*Math.PI);ctx.fill();}
+        }
+        function paintDataCabin(){
+            const r=dataCabin.live||cabinSample(),fmt=(n,d)=>n===null?'—':n.toFixed(d),rows=dataCabin.rows;
+            const fields={well:fmt(r.well,1),sep:fmt(r.sep,1),oil:fmt(r.oil,2),state:r.state,status:dataCabin.recording?`Recording · ${rows.length}/60 samples`:rows.length?`Stopped · ${rows.length}/60 samples captured`:'Live readings · not recording'};
+            for(const [k,v] of Object.entries(fields)){const o=id('daq-'+k);if(o&&o.textContent!==v)o.textContent=v;}
+            const plot=id('daq-trend'),last=rows.at(-1),plotKey=String(last?.elapsed??'')+':'+rows.length;
+            if(plot&&(plot.dataset.key!==plotKey||plot!==dataCabin.lastPlot)){plot.dataset.key=plotKey;dataCabin.lastPlot=plot;cabinTrend(plot.getContext('2d'),0,0,plot.width,plot.height);}
+            const record=id('daq-record');if(record){const label=dataCabin.recording?'Stop recording':'Start recording';if(record.textContent!==label)record.textContent=label;record.setAttribute('aria-pressed',String(dataCabin.recording));id('daq-download').disabled=dataCabin.recording||!rows.length;}
+            if(dataCabin.lamp)dataCabin.lamp.emissiveIntensity=dataCabin.recording?1.8:.040;
+            if(dataCabin.mode==='seated'&&dataCabin.frameReady)postFieldNotes();
+            const chartKey=dataCabin.history.at(-1)?.elapsed;
+            const screenKey=[fields.well,fields.sep,fields.oil,plotKey,chartKey,Number(dataCabin.recording)].join('|');
+            if(screenKey===dataCabin.screenKey)return;dataCabin.screenKey=screenKey;
+            for(const [i,[ctx,t]] of dataCabin.screens.entries()){
+                const {width:w,height:h}=ctx.canvas;ctx.fillStyle='#081925';ctx.fillRect(0,0,w,h);
+                ctx.fillStyle='#123748';ctx.fillRect(0,0,w,61);ctx.fillStyle='#adf5e5';ctx.font='700 31px sans-serif';
+                ctx.fillText(i?'LIVE CHARTS':'FieldNotes Pro',24,40);ctx.fillStyle='#adc8d3';ctx.font='700 19px sans-serif';ctx.fillText(i?'SIM UNITS':'OFFSHORE TRAINING',w-(i?128:210),40);
+                if(i){
+                    const a=dataCabin.history.slice(-24);
+                    for(const [j,k,title,v,col] of [[0,'well','WELL PRESSURE',fields.well,'#78bffc'],[1,'sep','SEP. PRESSURE',fields.sep,'#6cf2c1'],[2,'oil','OIL TO TANK',fields.oil,'#ffd28b']]){
+                        const y=78+91*j;ctx.fillStyle=col;ctx.font='700 21px sans-serif';ctx.fillText(title+'  '+v,24,y+16);cabinTrend(ctx,24,y+24,w-48,51,a,k,col);
+                    }
+                }else{
+                    for(const [j,title,val] of [[0,'WELL PRESSURE',fields.well],[1,'SEP. PRESSURE',fields.sep],[2,'OIL TO TANK',fields.oil]]){
+                        const y=77+j*69;ctx.fillStyle='#133242';ctx.fillRect(24,y,w-48,59);ctx.fillStyle='#b7d5e1';ctx.font='700 20px sans-serif';ctx.fillText(title,41,y+35);
+                        ctx.textAlign='right';ctx.fillStyle='#eefffc';ctx.font='bold 34px monospace';ctx.fillText(val,w-47,y+40);ctx.textAlign='left';
+                    }
+                    ctx.fillStyle=dataCabin.recording?'#ffb58e':'#79eac5';ctx.font='700 21px sans-serif';
+                    ctx.fillText(dataCabin.recording?'● REC  '+rows.length+'/60':'● LIVE  '+fields.state,25,h-16);
+                }
+                t.needsUpdate=true;
+            }
+        }
+        function tickDataCabin(now){
+            if(!dataCabin.recording&&!dataCabin.model&&!id('daq-status'))return;
+            if(now<dataCabin.nextPaint&&!dataCabin.recording)return;
+            if(now<dataCabin.nextPaint&&now<dataCabin.next)return;
+            dataCabin.live=cabinSample();
+            if(dataCabin.model&&now>=dataCabin.histNext){
+                if(!dataCabin.epoch)dataCabin.epoch=now;
+                dataCabin.history.push({...dataCabin.live,elapsed:Math.round(now-dataCabin.epoch)/1000});
+                if(dataCabin.history.length>60)dataCabin.history.shift();dataCabin.histNext=now+1000;
+            }
+            if(dataCabin.recording&&now>=dataCabin.next){
+                dataCabin.rows.push({...dataCabin.live,elapsed:Math.round(now-dataCabin.base)/1000});
+                dataCabin.next=now+1000;if(dataCabin.rows.length===60)dataCabin.recording=false;
+            }
+            dataCabin.nextPaint=now+260;paintDataCabin();
+        }
+        function buildDataCabinPanel(ui){
+            ui.innerHTML=`<div class="ctx-info daq-panel"><div class="daq-top"><b id="daq-status" role="status"></b><span id="daq-state"></span></div><div class="daq-readings"><div><span>Well pressure</span><output id="daq-well"></output></div><div><span>Sep. pressure</span><output id="daq-sep"></output></div><div><span>Oil to tank</span><output id="daq-oil"></output></div></div><div class="daq-actions"><button type="button" id="daq-record"></button><button type="button" id="daq-download">Download CSV</button></div><div class="daq-label">Separator pressure trend · last 24 samples</div><canvas id="daq-trend" width="500" height="60" role="img" aria-label="Trend of recorded separator pressure samples"></canvas><p class="daq-note">Sim units only. Records up to 60 samples at about 1 s intervals in this tab. Starting over replaces the prior recording. Does not control the process.</p></div>`;
+            id('daq-record').onclick=()=>setCabinRecording(!dataCabin.recording);
+            id('daq-download').onclick=downloadCabinLog;
+            dataCabin.live=cabinSample();paintDataCabin();
+        }
+        function setCabinRecording(start){
+            if(start===dataCabin.recording)return;
+            if(!start){dataCabin.recording=false;paintDataCabin();return;}
+            const now=performance.now();Object.assign(dataCabin,{recording:true,base:now,next:now,rows:[]});tickDataCabin(now);
+        }
+        function downloadCabinLog(){
+            if(dataCabin.recording||!dataCabin.rows.length)return;
+            const values=dataCabin.rows.map(r=>[r.elapsed,r.state,r.well??'',r.sep??'',r.oil].join(','));
+            const csv=new Blob([['elapsed_s,vessel_state,well_pressure_sim,separator_pressure_sim,oil_to_tank_sim',...values].join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+            const a=document.createElement('a'),u=URL.createObjectURL(csv);a.href=u;a.download='OFU-training-cabin-log.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+        }
+        const cabinProto='ofu-fieldnotes-offshore-v1', cabinApp='../../College/OFU/petro/SWT/numbers/Data-acquisition/fieldnotes_lite_offline/offshore-session.html';
+        function postFieldNotes(){
+            const to=id('daq-app-frame').contentWindow;if(!to)return;
+            to.postMessage({proto:cabinProto,action:'snapshot',snapshot:{live:dataCabin.live||cabinSample(),recording:dataCabin.recording,rows:dataCabin.rows,recent:dataCabin.history}},location.origin);
+        }
+        window.addEventListener('message',e=>{
+            if(dataCabin.mode!=='seated'||!dataCabin.workspace||e.origin!==location.origin||e.source!==id('daq-app-frame').contentWindow||e.data?.proto!==cabinProto)return;
+            if(e.data.action==='ready'){dataCabin.frameReady=true;postFieldNotes();}
+            else if(dataCabin.frameReady&&e.data.action==='start')setCabinRecording(true);
+            else if(dataCabin.frameReady&&e.data.action==='stop')setCabinRecording(false);
+            else if(dataCabin.frameReady&&e.data.action==='download')downloadCabinLog();
+        });
+        function nearCabinDoor(){return !!(dataCabin.model&&worker&&isWorkerView&&!voyage.sailing&&Math.hypot(worker.position.x-33.61,worker.position.z-.83)<.83&&worker.position.x<34.12);}
+        function updateCabinButtons(){
+            const inCabin=dataCabin.mode!=='deck', seated=dataCabin.mode==='seated';
+            id('daq-entry').hidden=inCabin||!nearCabinDoor();id('daq-inside').hidden=!inCabin;id('daq-dock').hidden=!seated||!dataCabin.workspace;
+            id('daq-sit').hidden=seated;id('daq-stand').hidden=!seated;id('daq-show-app').hidden=!seated||dataCabin.workspace;
+            document.body.classList.toggle('inside-daq',inCabin);document.body.classList.toggle('daq-app-open',seated&&dataCabin.workspace);
+        }
+        function enterDataCabin(){
+            if(!nearCabinDoor()||dataCabin.mode!=='deck')return;
+            stopOperatorMovement();closeEquipment();displaySheet('');craneControls?.close();
+            id('lineup-overlay').hidden=true;selectedMachine=null;
+            dataCabin.mode='standing';dataCabin.transition=performance.now();dataCabin.priorNear=camera.near;dataCabin.priorFov=camera.fov;dataCabin.cameraFit='';
+            dataCabin.door.rotation.y=Math.PI/2;worker.visible=false;id('operator-movement').hidden=true;updateCabinButtons();id('daq-sit').focus({preventScroll:true});
+        }
+        function hideFieldNotes(){
+            dataCabin.workspace=false;updateCabinButtons();
+        }
+        function openFieldNotes(){
+            if(dataCabin.mode!=='seated')return;dataCabin.workspace=true;const frame=id('daq-app-frame');
+            if(!frame.getAttribute('src')){dataCabin.frameReady=false;frame.src=cabinApp;}
+            updateCabinButtons();if(dataCabin.frameReady)postFieldNotes();
+        }
+        function sitInDataCabin(){
+            if(dataCabin.mode!=='standing')return;dataCabin.mode='seated';openFieldNotes();id('daq-stand').focus({preventScroll:true});
+        }
+        function standInDataCabin(){
+            if(dataCabin.mode!=='seated')return;dataCabin.mode='standing';hideFieldNotes();id('daq-sit').focus({preventScroll:true});
+        }
+        function leaveDataCabin(){
+            if(dataCabin.mode==='deck')return false;
+            dataCabin.mode='deck';dataCabin.workspace=false;dataCabin.door.rotation.y=0;worker.visible=true;camera.clearViewOffset();camera.near=dataCabin.priorNear;camera.fov=dataCabin.priorFov;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+            id('operator-movement').hidden=!isWorkerView;updateCabinButtons();if(!voyage.sailing&&nearCabinDoor())id('daq-entry').focus({preventScroll:true});return true;
+        }
+        function tickDataCabinView(now){
+            if(dataCabin.mode==='deck'){updateCabinButtons();return false;}
+            if(voyage.sailing){leaveDataCabin();return false;}
+            const seated=dataCabin.mode==='seated', dock=seated&&dataCabin.workspace, m=dataCabin.model;
+            const width=innerWidth,height=innerHeight,portrait=width<height*.88;
+            const f=seated?(dock ? .49 : portrait ? .57 : .83) : portrait ? .73 : .85;
+            const virtual=Math.round(height*f), offset=seated?(dock?-18:Math.round(height*-.12)):Math.round(height*-.09);
+            const fit=`${width}:${height}:${virtual}:${offset}:${seated}`;
+            if(fit!==dataCabin.cameraFit){dataCabin.cameraFit=fit;camera.near=.025;camera.fov=seated?(portrait?90:70):(portrait?88:69);camera.setViewOffset(width,virtual,0,offset,width,height);}
+            const eye=seated?V(.20,1.29,-1.00):V(-1.44,1.53,-.82),target=seated?V(.04,1.27,.60):V(.14,1.27,.58);
+            camera.position.copy(m.localToWorld(eye));camera.lookAt(m.localToWorld(target));
+            dataCabin.door.rotation.y=Math.PI/2*Math.max(0,Math.min(1,1-(now-dataCabin.transition-430)/650));
+            return true;
+        }
+        id('daq-entry').onclick=enterDataCabin;id('daq-sit').onclick=sitInDataCabin;id('daq-stand').onclick=standInDataCabin;id('daq-leave').onclick=leaveDataCabin;
+        id('daq-show-app').onclick=openFieldNotes;id('daq-hide-app').onclick=()=>{hideFieldNotes();id('daq-show-app').focus({preventScroll:true});};
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dataCabin.mode!=='deck'){if(dataCabin.workspace)hideFieldNotes();else if(dataCabin.mode==='seated')standInDataCabin();else leaveDataCabin();}});
         function paintOilBoomStatus(){
             const status=id('oil-boom-status');if(!status)return;
             const note=oilIntensity>0.02?'Burning. The pump is sending surge tank oil to the burner.':'Off. No oil flame is visible.';
@@ -2237,7 +2429,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(key==='OilManifold'&&oilManifold.model){fitDeckInspection(rig.localToWorld(V(27.5,7.08,-4.2)),[1.55,.71,.83],V(.38,1.55,-.95),.30);return;}
             if(key==='ChemTank'&&chemical.model){fitDeckInspection(rig.localToWorld(V(15,6.9,1.8)),[.85,.86,.71],V(-.35,1.22,-.92),.42);return;}
             if(key==='Boiler'&&boiler.model){fitDeckInspection(rig.localToWorld(V(36.3,8.15,-4)),[1.83,1.36,1.14],V(.15,1.70,.70),.45);return;}
-            if(key==='DataCabin'){fitDeckInspection(world,[2.75,1.55,1.20],V(-1,.68,-.54),.20);return;}
+            if(key==='DataCabin'){const p=dataCabin.model;if(p){fitDeckInspection(rig.localToWorld(V(36.5,p.position.y+1.15,1)),[2.54,1.18,1.23],V(-.41,1.85,-.92),.40);}else fitDeckInspection(world,[2.75,1.55,1.20],V(-1,.68,-.54),.20);return;}
             if(key==='Pump'){fitDeckInspection(world,[1.75,.83,.79],V(.3,.96,-1),.16);return;}
             if(key==='MPFM'&&vessel?.getObjectByName('BlenderMPFM')){fitDeckInspection(rig.localToWorld(V(17.5,7.28,4.2)),[1.20,1.55,1.20],V(.98,.76,-.44),.41);return;}
             if(key==='GasManifold'&&gasManifold.model){fitDeckInspection(rig.localToWorld(V(23.5,6.72,-4.2)),[1.57,.73,.84],V(.39,.95,-1),.29);return;}
@@ -2356,6 +2548,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 loadAsset('offshore-steam-boiler.glb',mountSteamBoiler);
                 loadAsset('offshore-chemical-injection.glb',mountChemicalInjection);
                 loadAsset('offshore-oil-manifold.glb',mountOilManifold);
+                loadAsset('offshore-data-acquisition-cabin.glb',mountDataCabin);
                 loadAsset('offshore-air-compressor.glb',gltf=>{
                     const pack=gltf.scene;pack.name='AirCompressors';pack.position.set(36.3,DECK,4.2);
                     removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});fitDeckBases();
@@ -2468,6 +2661,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 const hits = ray.intersectObjects(scene.children, true).filter(hit=>{let o=hit.object;while(o){if(!o.visible)return false;o=o.parent;}return true;});
                 if(hits.length > 0) {
                     const hitMesh = hits[0].object;
+                    if(dataCabin.mode!=='deck'){if(/^(FieldNotes Pro Display|Live Charts Display)$/.test(hitMesh.name)){if(dataCabin.mode==='standing')sitInDataCabin();else openFieldNotes();}return;}
                     if(hitMesh.name==='Sea')return;
                     let a=hitMesh;
                     while(a&&a!==scene){
@@ -2516,6 +2710,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function toggleCamera() {
             craneControls?.close();
             if (!controls || !worker) return;
+            if(leaveDataCabin())return;
             if(separatorView)restoreSeparatorView();
             if (chokeView) restoreManifoldView();
             if (tankView) closeTankView();
@@ -2563,7 +2758,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const groups=[
                 ['Separator',separatorMesh],['Choke manifold',manifoldMesh],['Wellhead',rigUnit('Wellhead')],['Reinjection pump',rigUnit('ReinjectionPump')],
                 ['Surge tank',rigUnit('SurgeTank'),deck('SurgeTankFoundation')],['Transfer pump',rigUnit('Pump'),deck('TransferPumpFoundation')],
-                ['Data cabin',deck('cabin'),deck('cabin_door'),deck('DataCabinFoundation')],['Deckhouse',deck('deckhouse1')]
+                ['Data cabin',dataCabin.model||deck('cabin'),!dataCabin.model&&deck('cabin_door'),deck('DataCabinFoundation')],['Deckhouse',deck('deckhouse1')]
             ];
             for(const [name,...roots] of groups)add(name,roots);
             const skids=[
@@ -2620,7 +2815,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 const beforeX=worker.position.x, beforeZ=worker.position.z;
                 const dt=lastOperatorFrame===null ? 0 : (now-lastOperatorFrame)/1000;
                 lastOperatorFrame=now;
-                const stride=.12*(Number(moveState.f)-Number(moveState.b));
+                const stride=dataCabin.mode==="deck" ? .12*(Number(moveState.f)-Number(moveState.b)):0;
                 if(stride&&vessel){
                     const next=walkStep(beforeX,beforeZ,Math.sin(worker.rotation.y)*stride,Math.cos(worker.rotation.y)*stride);
                     worker.position.x=next[0];worker.position.z=next[1];
@@ -2632,7 +2827,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;
                     offshoreOperatorAnimation(now, signedVelocity);
                 }
-                if (isWorkerView) {
+                if (!tickDataCabinView(now)&&isWorkerView) {
                     const offset = new THREE.Vector3(0, 2.6, -5).applyQuaternion(worker.quaternion);
                     camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));
                     camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0, 1.9, 4).applyQuaternion(worker.quaternion))));
@@ -2680,6 +2875,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickBoiler(now);
             tickChemical(now);
             tickOilManifold(now);
+            tickDataCabin(now);
             tickVoyage(now);
             craneJobPanel?.tick(now);craneControls?.tick(now);deckCrane?.tick?.(now);
             if (id("ofu-choke-assembly-screen").hidden) renderer.render(scene, camera);

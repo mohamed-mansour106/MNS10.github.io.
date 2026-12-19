@@ -1,0 +1,134 @@
+/* Keep projected dots at their 3D coordinates. Clamp only the desktop label. */
+.hotspot {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
+}
+.hotspot-dot {
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+.hotspot-number {
+    display: none;
+}
+.hotspot-label {
+    position: absolute;
+    top: calc(50% + 12px);
+    left: 50%;
+    margin: 0;
+    width: max-content;
+    max-width: min(220px, calc(100vw - 16px));
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transform: translateX(clamp(calc(8px - var(--pin-x)), -50%, calc(100vw - var(--pin-x) - 100% - 8px)));
+}
+.hotspot:focus-visible,
+.training-parts-toggle:focus-visible,
+.training-parts button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+#dashboard {
+    z-index: 19;
+    height: auto;
+    min-height: 75px;
+    gap: 12px;
+}
+body:has(> #ofuBadge) #dashboard {
+    padding-left: 60px;
+}
+.training-parts-toggle,
+.training-parts,
+.training-touch-help {
+    display: none;
+}
+
+@media (max-width: 720px), (pointer: coarse) {
+    #top-panel {
+        top: 8px;
+        left: 8px;
+        max-width: calc(100% - 116px);
+        padding: 8px;
+        overflow-wrap: anywhere;
+    }
+    #cam-overlay { top: 8px; right: 8px; }
+    #cam-overlay button { min-height: 44px; padding: 8px; font-size: 11px; }
+    .hotspot { width: 36px; height: 36px; }
+    .hotspot-dot {
+        width: 24px;
+        height: 24px;
+        border-width: 2px;
+        color: #031813;
+        font-size: 11px;
+        font-weight: 800;
+    }
+    .hotspot-number { display: inline; }
+    .hotspot-label { display: none; }
+    .hotspot:hover .hotspot-dot { transform: none; }
+    #dashboard {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        min-height: 0;
+        padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+        gap: 8px;
+    }
+    .dash-section { min-width: 0; }
+    .training-model-summary,
+    .training-desktop-help { display: none; }
+    .training-touch-help { display: block; }
+    .training-touch-help p { font-size: 11px; line-height: 1.25; }
+    .training-parts-toggle,
+    .training-parts button {
+        color: white;
+        background: #102521;
+        border: 1px solid #168c75;
+        border-radius: 6px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        min-height: 44px;
+    }
+    .training-parts-toggle { display: block; width: 100%; padding: 6px; }
+    .training-parts {
+        position: absolute;
+        bottom: calc(100% + 8px);
+        right: 8px;
+        width: min(360px, calc(100% - 16px));
+        max-height: min(30vh, calc(100vh - 145px));
+        max-height: min(30dvh, calc(100dvh - 145px));
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-color: #168c75 #102521;
+        background: var(--bg);
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        padding: 10px;
+    }
+    .training-parts:not([hidden]) { display: block; }
+    .training-parts p { color: #ccc; font-size: 12px; margin: 0 0 8px; }
+    .training-parts ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 6px; }
+    .training-parts button {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 5px 8px;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+    .training-parts button span:first-child {
+        display: grid;
+        place-items: center;
+        min-height: 24px;
+        background: var(--accent);
+        color: #031813;
+        border-radius: 50%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hotspot-dot { animation: none; }
+}

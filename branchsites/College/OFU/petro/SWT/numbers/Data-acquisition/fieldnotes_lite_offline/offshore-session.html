@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FieldNotes Pro | Offshore training</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0c1825;color:#effbff}*{box-sizing:border-box}body{margin:0}header{padding:10px 12px 8px;border-bottom:1px solid #31556d;background:#122a41;display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}header strong{font-size:16px}header span{background:#193c49;color:#a8ecdd;font-size:11px;font-weight:650;padding:4px 7px;border:1px solid #427c82;border-radius:5px}main{max-width:900px;padding:8px 11px 12px;margin:auto}.crumb{font-weight:720;color:#9ee5d7;margin:1px 0 7px;font-size:12px}.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 7px}.readings div{padding:6px;background:#102a39;border:1px solid #375c70;border-radius:6px}.readings dt{font-size:10px;color:#c8e5ec}.readings dd{font-size:19px;font-weight:750;margin:1px 0 0;font-variant-numeric:tabular-nums}.controls,.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}button{min-height:43px;border:1px solid #5b849e;border-radius:6px;background:#1a4660;color:#f1faff;font:650 12px system-ui;padding:4px 9px;touch-action:manipulation}button[aria-pressed=true]{background:#713a28;border-color:#e7a36e}button:disabled{opacity:.48}.tabs button{min-height:34px;background:#11293b}.tabs button[aria-selected=true]{background:#17605d;border-color:#68b9ab}button:focus-visible{outline:2px solid #9ff4dd;outline-offset:2px}#workspace{border-top:1px solid #243d50;padding-top:6px}table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;padding:0 0 4px}th,td{text-align:right;padding:4px;border-bottom:1px solid #294452}th:first-child,td:first-child{text-align:left}canvas{display:block;width:100%;height:166px;margin:2px 0 6px}small{display:block;color:#bee0e9;font-size:11px;line-height:1.25}a{color:#a2e6de}[hidden]{display:none!important}
+</style></head><body>
+<header><strong>FieldNotes Pro</strong><span>OFFSHORE TRAINING</span></header>
+<main><p class="crumb" id="status" role="status">Connecting to the Offshore Simulator…</p>
+<dl class="readings" aria-label="Live readings in simulator units"><div><dt>Well pressure</dt><dd id="well">—</dd></div><div><dt>Separator pressure</dt><dd id="sep">—</dd></div><div><dt>Oil to tank</dt><dd id="oil">—</dd></div></dl>
+<div class="controls"><button id="record" type="button" disabled>Start recording</button><button id="export" type="button" disabled>Download CSV</button></div>
+<div id="workspace"><div class="tabs" role="tablist" aria-label="Workspace view"><button id="log-tab" role="tab" aria-controls="log" aria-selected="true" type="button">Sample log</button><button id="trend-tab" role="tab" aria-controls="trends" aria-selected="false" type="button">Charts</button></div>
+<section id="log" role="tabpanel" aria-labelledby="log-tab"><table><caption>Recent recorded samples · sim units</caption><thead><tr><th scope="col">Elapsed</th><th scope="col">Well P</th><th scope="col">Sep. P</th><th scope="col">Oil</th></tr></thead><tbody id="rows"><tr><td colspan="4">No training samples recorded.</td></tr></tbody></table></section>
+<section id="trends" role="tabpanel" aria-labelledby="trend-tab" hidden><canvas id="p-chart" aria-label="Well and separator pressure trend"></canvas><canvas id="o-chart" aria-label="Oil to tank trend"></canvas></section></div>
+<p><small>Connected readings use simulator units only. This read-only training workspace does not control the process or write to your FieldNotes Pro projects. A new recording replaces the old one.</small></p><p id="solo" hidden><a href="index.html">Open the standard FieldNotes Pro app</a></p>
+</main>
+<script src="js/utils.js?v=20"></script><script src="js/chartEngine.js?v=20"></script>
+<script>
+'use strict';
+const proto='ofu-fieldnotes-offshore-v1',id=x=>document.getElementById(x),n=(v,d=1)=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(d):'—';
+const chart=window.ChartEngine?new ChartEngine():null,cp=id('p-chart'),co=id('o-chart');chart?.attach(cp);chart?.attach(co);
+let snap=null,key=null,connected=false;let parentOk=false;
+try{const p=new URL(document.referrer);parentOk=window.parent!==window&&p.origin===location.origin&&/\/branchsites\/SWT-Community\/offshore-simulator\/(?:index\.html)?$/.test(p.pathname);}catch{}
+function send(action){if(parentOk)window.parent.postMessage({proto,action},location.origin);}
+function draw(){if(!chart||!snap||id('trends').hidden)return;const data=snap.recent, fs=(k,name,color)=>({name,color,points:data.filter(q=>Number.isFinite(q[k])).map((q,i)=>({x:q.elapsed,y:q[k]})),axis:'left'});chart.render(cp,{axisLabels:{x:'Elapsed s',left:'Training pressure'},series:[fs('well','Well','#6dbcf5'),fs('sep','Separator','#85eed0')]},{});chart.render(co,{axisLabels:{x:'Elapsed s',left:'Oil · sim units/s'},series:[fs('oil','Oil to tank','#f8cb71')]},{});}
+function changeView(on){id('trends').hidden=!on;id('log').hidden=on;id('log-tab').setAttribute('aria-selected',String(!on));id('trend-tab').setAttribute('aria-selected',String(on));if(on)draw();}
+id('log-tab').onclick=()=>changeView(false);id('trend-tab').onclick=()=>changeView(true);window.addEventListener('resize',draw);
+function paint(){const {live,recording,rows}=snap;id('well').textContent=n(live.well);id('sep').textContent=n(live.sep);id('oil').textContent=n(live.oil,2);
+ const status=live.state+' · '+(recording?'Recording '+rows.length+'/60':rows.length?'Captured '+rows.length+'/60':'Live · not recording');if(id('status').textContent!==status)id('status').textContent=status;
+ const b=id('record');b.disabled=false;b.textContent=recording?'Stop recording':'Start recording';b.setAttribute('aria-pressed',String(recording));id('export').disabled=recording||!rows.length;
+ id('rows').replaceChildren(...(rows.length?rows.slice(-4).reverse().map(r=>{const tr=document.createElement('tr');for(const val of [n(r.elapsed)+' s',n(r.well),n(r.sep),n(r.oil,2)]){const td=document.createElement('td');td.textContent=val;tr.append(td);}return tr;}):[Object.assign(document.createElement('tr'),{innerHTML:'<td colspan="4">No training samples recorded.</td>'})]));
+ const k=snap.recent.at(-1)?.elapsed;if(key!==k){key=k;draw();}
+}
+window.addEventListener('message',e=>{if(!parentOk||e.origin!==location.origin||e.source!==window.parent||e.data?.proto!==proto||e.data.action!=='snapshot')return;const s=e.data.snapshot;if(!s||!s.live||!Array.isArray(s.rows)||!Array.isArray(s.recent)||s.rows.length>60||s.recent.length>60)return;snap=s;connected=true;paint();});
+id('record').onclick=()=>{if(connected)send(snap.recording?'stop':'start');};id('export').onclick=()=>{if(connected)send('download');};
+if(parentOk)send('ready');else{id('status').textContent='Open this training workspace from the Offshore Simulator cabin.';id('solo').hidden=false;}
+</script></body></html>

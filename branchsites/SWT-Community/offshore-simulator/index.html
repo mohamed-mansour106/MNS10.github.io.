@@ -586,6 +586,18 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
 @media(max-width:360px){.daq-app-open #daq-inside>span{display:none}.daq-app-open #daq-inside{justify-content:flex-end}#daq-dock{bottom:73px}}
 @media(max-height:500px){#daq-dock{right:8px;left:auto;width:min(52vw,550px);height:calc(100dvh - 80px)}}
 </style>
+<style id="ofu-toolbar-top-layout">
+:root{--ofu-nav-top:calc(max(10px,env(safe-area-inset-top)) + 52px);--ofu-nav-clear:calc(var(--ofu-nav-top) + 62px);--ofu-foot:max(8px,env(safe-area-inset-bottom))}
+#compact-nav{top:var(--ofu-nav-top);bottom:auto;inset-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+#operator-movement,#walk-interaction{bottom:var(--ofu-foot)}
+#menu-sheet,body.operator-walking #menu-sheet{top:var(--ofu-nav-clear);bottom:auto}
+#walk-valve-status,#walk-return{top:var(--ofu-nav-clear)}
+#arrival-rigup.complete{display:none!important}
+#walk-valve-status{margin-block-start:0}
+body.operator-walking #dashboard,body.operator-walking #rigup-legend{bottom:calc(var(--ofu-foot) + 112px)}
+@media (max-width:350px){:root{--ofu-nav-top:calc(max(10px,env(safe-area-inset-top)) + 67px)}}
+@media (min-width:760px){:root{--ofu-nav-top:calc(max(14px,env(safe-area-inset-top)) + 52px)}}
+</style>
 </head>
 <body>
 <dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">

@@ -598,6 +598,9 @@ body.operator-walking #dashboard,body.operator-walking #rigup-legend{bottom:calc
 @media (max-width:350px){:root{--ofu-nav-top:calc(max(10px,env(safe-area-inset-top)) + 67px)}}
 @media (min-width:760px){:root{--ofu-nav-top:calc(max(14px,env(safe-area-inset-top)) + 52px)}}
 </style>
+<style id="ofu-cabin-look-style">
+#daq-look-hint{position:fixed;z-index:1519;top:calc(max(10px,env(safe-area-inset-top)) + 68px);left:50%;transform:translateX(-50%);margin:0;max-width:calc(100vw - 24px);width:max-content;box-sizing:border-box;padding:7px 10px;border:1px solid #426679;border-radius:8px;background:#102738e8;color:#e5f8fc;font:650 12px/1.2 system-ui;text-align:center;pointer-events:none}
+</style>
 </head>
 <body>
 <dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">
@@ -893,6 +896,7 @@ body.operator-walking #dashboard,body.operator-walking #rigup-legend{bottom:calc
 </section>
     <div id="choke-tags" aria-hidden="true" hidden></div>
     <button type="button" id="daq-entry" hidden>Enter lab cabin</button>
+    <p id="daq-look-hint" hidden>Swipe left or right to look around</p>
     <div id="daq-inside" role="group" aria-label="Cabin controls" hidden><span>Data Acquisition Cabin</span><div><button type="button" id="daq-sit">Sit at workstation</button><button type="button" id="daq-show-app" hidden>Use FieldNotes Pro</button><button type="button" id="daq-stand" hidden>Stand up</button><button type="button" id="daq-leave">Exit cabin</button></div></div>
     <section id="daq-dock" aria-label="FieldNotes Pro workstation" hidden><header>Workstation <button type="button" id="daq-hide-app">Hide panel</button></header><iframe id="daq-app-frame" title="FieldNotes Pro offshore training workspace" referrerpolicy="same-origin"></iframe></section>
     <button id="operator-scene-select" type="button" aria-label="Take control of the operator" hidden><span>Take control</span></button>
@@ -2580,7 +2584,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             id('oman-inlet').onclick=()=>{oilManifold.inlet=!oilManifold.inlet;paintOilManifold();};id('oman-tank').onclick=()=>{oilManifold.tank=!oilManifold.tank;paintOilManifold();};paintOilManifold();
         }
         // Read-only training logger. It never changes valves, flow, pressure, or scenario state.
-        const dataCabin={model:null,recording:false,rows:[],base:0,next:0,nextPaint:0,live:null,screens:[],lamp:null,history:[],histNext:0,epoch:0,mode:'deck',workspace:false,door:null,transition:0,frameReady:false};
+        const dataCabin={model:null,recording:false,rows:[],base:0,next:0,nextPaint:0,live:null,screens:[],lamp:null,history:[],histNext:0,epoch:0,mode:'deck',lookYaw:0,workspace:false,door:null,transition:0,frameReady:false};
         function cabinSample(){
             const connected=berthHosesConnected(), sep=latestSep;
             return {well:connected?Number(sim.press.toFixed(1)):null, sep:sep?Number(sep.pressure.toFixed(1)):null,
@@ -2700,6 +2704,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function updateCabinButtons(){
             const inCabin=dataCabin.mode!=='deck', seated=dataCabin.mode==='seated';
             id('daq-entry').hidden=inCabin||!nearCabinDoor();id('daq-inside').hidden=!inCabin;id('daq-dock').hidden=!seated||!dataCabin.workspace;
+            id('daq-look-hint').hidden=!seated||dataCabin.workspace;
             id('daq-sit').hidden=seated;id('daq-stand').hidden=!seated;id('daq-show-app').hidden=!seated||dataCabin.workspace;
             document.body.classList.toggle('inside-daq',inCabin);document.body.classList.toggle('daq-app-open',seated&&dataCabin.workspace);
         }
@@ -2719,7 +2724,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             updateCabinButtons();if(dataCabin.frameReady)postFieldNotes();
         }
         function sitInDataCabin(){
-            if(dataCabin.mode!=='standing')return;dataCabin.mode='seated';openFieldNotes();id('daq-stand').focus({preventScroll:true});
+            if(dataCabin.mode!=='standing')return;dataCabin.mode='seated';dataCabin.lookYaw=0;openFieldNotes();id('daq-stand').focus({preventScroll:true});
         }
         function standInDataCabin(){
             if(dataCabin.mode!=='seated')return;dataCabin.mode='standing';hideFieldNotes();id('daq-sit').focus({preventScroll:true});
@@ -2739,6 +2744,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const fit=`${width}:${height}:${virtual}:${offset}:${seated}`;
             if(fit!==dataCabin.cameraFit){dataCabin.cameraFit=fit;camera.near=.025;camera.fov=seated?(portrait?90:70):(portrait?88:69);camera.setViewOffset(width,virtual,0,offset,width,height);}
             const eye=seated?V(.20,1.29,-1.00):V(-1.44,1.53,-.82),target=seated?V(.04,1.27,.60):V(.14,1.27,.58);
+            if(seated){target.sub(eye).applyQuaternion(qYaw(dataCabin.lookYaw)).add(eye);}
             camera.position.copy(m.localToWorld(eye));camera.lookAt(m.localToWorld(target));
             dataCabin.door.rotation.y=Math.PI/2*Math.max(0,Math.min(1,1-(now-dataCabin.transition-430)/650));
             return true;
@@ -3080,12 +3086,21 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             document.addEventListener('visibilitychange',()=>{if(document.hidden)stopOperatorMovement();});
             const surface = renderer.domElement;
             let touchOrigin = null;
-            let tiltGesture=null;
+            let tiltGesture=null,cabinLook=null;
             surface.addEventListener('pointerdown',e=>{
                 touchOrigin=e.isPrimary?[e.clientX,e.clientY]:null;
+                cabinLook=e.isPrimary&&e.button===0&&dataCabin.mode==='seated'&&!dataCabin.workspace?{id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,drag:false}:null;
                 tiltGesture=e.isPrimary&&deckWalkActive()&&!deckWalkBlocked()&&!sandAction?{pointer:e.pointerId,y:e.clientY,drag:false}:null;
             });
             surface.addEventListener('pointermove',e=>{
+                const g=cabinLook;
+                if(g?.id===e.pointerId&&dataCabin.mode==='seated'&&!dataCabin.workspace){
+                    if(!g.drag){const dx=Math.abs(e.clientX-g.x),dy=Math.abs(e.clientY-g.y);
+                        if(dx>8&&dx>=dy){g.drag=true;touchOrigin=null;surface.setPointerCapture(e.pointerId);}
+                        else if(dy>8&&dy>dx)cabinLook=null;
+                    }
+                    if(g.drag){dataCabin.lookYaw=Math.max(-.73,Math.min(.73,dataCabin.lookYaw-(e.clientX-g.last)*.0055));g.last=e.clientX;return;}
+                }
                 if(touchOrigin&&Math.hypot(e.clientX-touchOrigin[0],e.clientY-touchOrigin[1])>7){
                     touchOrigin=null;
                     if(tiltGesture?.pointer===e.pointerId){tiltGesture.drag=true;surface.setPointerCapture(e.pointerId);}
@@ -3095,10 +3110,11 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     tiltGesture.y=e.clientY;
                 }
             });
-            surface.addEventListener('pointercancel',()=>{touchOrigin=null;tiltGesture=null;});
+            surface.addEventListener('pointercancel',()=>{touchOrigin=null;tiltGesture=null;cabinLook=null;});
+            surface.addEventListener('lostpointercapture',()=>{cabinLook=null;});
             surface.addEventListener('pointerup', (e) => {
                 const start = touchOrigin;
-                touchOrigin = null;tiltGesture=null;
+                touchOrigin = null;tiltGesture=null;cabinLook=null;
                 if(sandAction || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
                 const bounds = renderer.domElement.getBoundingClientRect();

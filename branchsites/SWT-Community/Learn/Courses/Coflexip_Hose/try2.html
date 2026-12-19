@@ -1154,13 +1154,13 @@
                 </button>
             </div>
 
-            <div id="examResult" class="hidden mt-10 rounded-3xl p-8 border text-center font-bold text-xl"></div>
+            <div id="examResult" role="status" class="hidden mt-10 rounded-3xl p-8 border text-center font-bold text-xl"></div>
 
             <!-- CERTIFICATE -->
-            <div id="certificate" class="hidden mt-12 bg-gradient-to-r from-blue-950 to-slate-900 rounded-3xl p-10 border border-blue-500 text-center shadow-2xl">
-                <h3 class="text-5xl font-bold text-yellow-400 mb-4 font-serif">Certificate of Completion</h3>
+            <div id="certificate" class="hidden mt-12 bg-gradient-to-r from-blue-950 to-slate-900 rounded-3xl p-5 sm:p-10 border border-blue-500 text-center shadow-2xl">
+                <h3 class="text-3xl sm:text-5xl font-bold text-yellow-400 mb-4 font-serif">Certificate of Completion</h3>
                 <p class="text-xl text-slate-300">This certifies that the candidate has successfully passed technical review for</p>
-                <h4 class="text-3xl font-bold text-white mt-4 tracking-wide">Coflexip Hoses Rigging, Operation, & Structural Procedures</h4>
+                <h4 class="text-2xl sm:text-3xl font-bold text-white mt-4 tracking-wide">Coflexip Hoses Rigging, Operation, & Structural Procedures</h4>
                 <p class="mt-6 text-slate-400 text-sm font-mono uppercase tracking-widest">Well Testing Academy Industrial Training Program</p>
             </div>
         </section>
@@ -1182,85 +1182,9 @@
     <script src="../../../js/auth.js"></script>
     <script src="../../../js/firestore.js"></script>
     <script src="../../../js/app.js"></script>
+    <script src="coflexip-assessment.js"></script>
 
     <script>
-        // Track completed lessons to advance progress bar metrics
-        const completedLessons = new Set();
-        const totalLessons = 14;
-
-        function scrollToCourse() {
-            document.getElementById('course').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function scrollToAssessment() {
-            // Uncover assessment container tab automatically
-            document.getElementById('assessment').classList.remove('hidden');
-            document.getElementById('assessment').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function markComplete(lessonNumber, btn) {
-            completedLessons.add(lessonNumber);
-            btn.innerText = "✓ Completed";
-            btn.className = "bg-slate-800 text-slate-400 font-semibold px-5 py-2 rounded-xl cursor-not-allowed";
-            btn.disabled = true;
-
-            // Unhide the subsequent lesson cards sequentially
-            const nextLesson = document.getElementById(`lesson${lessonNumber + 1}`);
-            if (nextLesson) {
-                nextLesson.classList.remove('hidden');
-            } else if (lessonNumber === totalLessons) {
-                document.getElementById('assessment').classList.remove('hidden');
-            }
-
-            // Update user progress metrics panel
-            const progressPercent = Math.round((completedLessons.size / totalLessons) * 100);
-            document.getElementById('progressBar').style.width = `${progressPercent}%`;
-            document.getElementById('progressText').innerText = `${progressPercent}%`;
-        }
-
-        function checkAnswer(button, isCorrect) {
-            const siblings = button.parentNode.querySelectorAll('.quiz-option');
-            siblings.forEach(el => {
-                el.classList.remove('border-green-500', 'bg-green-950/40', 'text-green-300', 'border-red-500', 'bg-red-950/40', 'text-red-300');
-                el.disabled = true;
-            });
-
-            if (isCorrect) {
-                button.classList.add('border-green-500', 'bg-green-950/40', 'text-green-300');
-            } else {
-                button.classList.add('border-red-500', 'bg-red-950/40', 'text-red-300');
-                // Highlight the correct answer alternative
-                siblings.forEach(el => {
-                    const handler = el.getAttribute('onclick') || '';
-                    if (handler.includes('true')) {
-                        el.classList.add('border-green-500', 'bg-green-950/40', 'text-green-300');
-                    }
-                });
-            }
-        }
-
-        function calculateFieldMBR() {
-            const idValue = parseFloat(document.getElementById('hoseIdInput').value);
-            const inchesResult = 12 * idValue;
-            const feetResult = inchesResult / 12;
-            const metersResult = (inchesResult * 0.0254).toFixed(2);
-
-            document.getElementById('mbrInches').innerText = `${inchesResult.toFixed(1)} Inches`;
-            document.getElementById('mbrMetric').innerText = `${feetResult.toFixed(1)} ft (${metersResult} m) radius`;
-        }
-
-        function submitFinalExam() {
-            const examResultDiv = document.getElementById('examResult');
-            examResultDiv.classList.remove('hidden', 'bg-green-950/50', 'border-green-500', 'text-green-400');
-            
-            // For UI validation simply unlock the final verification components
-            examResultDiv.innerText = "Evaluation Successful: 100% Score Achieved!";
-            examResultDiv.classList.add('bg-green-950/50', 'border-green-500', 'text-green-400');
-            
-            document.getElementById('certificate').classList.remove('hidden');
-            document.getElementById('certificate').scrollIntoView({ behavior: 'smooth' });
-        }
-
         // Firebase Auth listener fallback simulation
         firebase.auth().onAuthStateChanged((user) => {
             const loginLink = document.getElementById("loginNavLink");

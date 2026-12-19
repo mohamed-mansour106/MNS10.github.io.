@@ -137,6 +137,8 @@ let soundEnabled = true;
 let darkMode = false;
 const CERTIFICATE_PASS_PERCENT = 50;
 let finalScorePercent = 0;
+let passedCurrentQuiz = false;
+let quizAttempt = 0;
 let signedInUser = null;
 let authChecked = false;
 let isQuizFinished = false;
@@ -177,6 +179,9 @@ const certDate = document.getElementById("certDate");
 const certId = document.getElementById("certId");
 const certCourse = document.getElementById("certCourse");
 
+const failedModal = document.getElementById("failedModal");
+const failedCloseBtn = document.getElementById("failedCloseBtn");
+const linkedinBtn = document.getElementById("linkedinBtn");
 const resumeModal = document.getElementById("resumeModal");
 const continueBtn = document.getElementById("continueBtn");
 const startOverBtn = document.getElementById("startOverBtn");
@@ -294,8 +299,13 @@ function finishQuiz() {
   });
 
   finalScorePercent = Math.round((correct / questions.length) * 100);
+  passedCurrentQuiz = questions.length > 0 && correct * 100 >= questions.length * CERTIFICATE_PASS_PERCENT;
+  showCertBtn.classList.toggle("hidden", !passedCurrentQuiz);
+  if (!passedCurrentQuiz) {
+    failedModal.classList.remove("hidden");
+    failedCloseBtn.focus();
+  }
   scoreValue.textContent = `${finalScorePercent}%`;
-  updateCertificateActions();
 
   // High score
   const best = Math.max(finalScorePercent, Number(localStorage.getItem(HIGH_KEY) || 0));
@@ -352,8 +362,10 @@ function applySound() {
 /* ===== Initialization ===== */
 function initQuiz(savedState = null) {
   isQuizFinished = false;
+  passedCurrentQuiz = false;
   finalScorePercent = 0;
-  updateCertificateActions();
+  quizAttempt++;
+  failedModal.classList.add("hidden");
   state.shuffled = shuffleArray(questions);
 
   if (savedState) {
@@ -382,29 +394,12 @@ function formatDate(date) {
   });
 }
 
-function certificateEligible() {
-  return isQuizFinished && finalScorePercent >= CERTIFICATE_PASS_PERCENT;
-}
-
-function updateCertificateActions() {
-  const eligible = certificateEligible();
-  showCertBtn.hidden = !eligible;
-  showCertBtn.disabled = !eligible;
-  downloadCertBtn.disabled = !eligible;
-  let message = document.getElementById("compressorCertificateEligibility");
-  if (!message) {
-    message = document.createElement("p");
-    message.id = "compressorCertificateEligibility";
-    message.setAttribute("role", "status");
-    showCertBtn.before(message);
-  }
-  message.textContent = !isQuizFinished ? "" : eligible
-    ? "Passed. Your certificate is available."
-    : `A score of ${CERTIFICATE_PASS_PERCENT}% or higher is required for a certificate. Review your answers and try again.`;
+function canIssueCertificate() {
+  return isQuizFinished && passedCurrentQuiz;
 }
 
 function showCertificate() {
-  if (!certificateEligible()) return false;
+  if (!canIssueCertificate()) return false;
   const name = getSignedInUserName();
   certRecipient.textContent = name;
   certScore.textContent = `${finalScorePercent}%`;
@@ -549,23 +544,39 @@ restartBtn.addEventListener("click", () => {
   initQuiz();
 });
 
+failedCloseBtn.addEventListener("click", () => {
+  failedModal.classList.add("hidden");
+  restartBtn.focus();
+});
+
+// The page also installs a LinkedIn handler. Block it before it runs if the attempt has not passed.
+linkedinBtn.addEventListener("click", (event) => {
+  if (!canIssueCertificate() || certificateSection.classList.contains("hidden")) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, true);
+
 showCertBtn.addEventListener("click", () => {
   showCertificate();
 });
 
 downloadCertBtn.addEventListener("click", async () => {
   if (!showCertificate()) return;
+  const attempt = quizAttempt;
   try {
     await ensurePdfLibs();
     await new Promise(requestAnimationFrame);
     await new Promise(requestAnimationFrame);
 
+    if (!canIssueCertificate() || attempt !== quizAttempt) return;
     const { jsPDF } = window.jspdf;
     const certEl = document.getElementById("certificateCard");
     const canvas = await html2canvas(certEl, {
       scale: 2,
       backgroundColor: "#ffffff"
     });
+    if (!canIssueCertificate() || attempt !== quizAttempt) return;
     const imgData = canvas.toDataURL("image/png");
     const pdf = new jsPDF("landscape", "pt", "a4");
     const pdfWidth = pdf.internal.pageSize.getWidth();

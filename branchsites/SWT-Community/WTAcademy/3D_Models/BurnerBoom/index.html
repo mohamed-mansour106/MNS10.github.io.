@@ -266,6 +266,7 @@ button {
     }
 }
 </style>
+<link rel="stylesheet" href="../training-hotspots.css">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 
@@ -286,9 +287,9 @@ button {
 <div id="hotspot-layer"></div>
 
 <!-- Information Popup -->
-<div id="info-popup">
+<div id="info-popup" role="dialog" aria-labelledby="popup-title">
 
-    <button id="popup-close" onclick="closePopup()">×</button>
+    <button id="popup-close" aria-label="Close component details" onclick="closePopup()">×</button>
 
     <div id="popup-tag">WELLHEAD COMPONENT</div>
 
@@ -314,22 +315,32 @@ button {
 <!-- Dashboard -->
 <div id="dashboard">
 
-    <div class="dash-section">
+    <div class="dash-section training-model-summary">
         <h4>3D MODEL</h4>
         <p>Burner Boom Equipment</p>
     </div>
     
     <div class="dash-section">
-        <h4>INTERACTIVE POINTS</h4>
-        <p>Click a green marker to learn more</p>
+        <div class="training-desktop-help">
+            <h4>INTERACTIVE POINTS</h4>
+            <p>Click a green marker to learn more</p>
+        </div>
+        <button type="button" class="training-parts-toggle" aria-expanded="false" aria-controls="training-parts">Component labels</button>
     </div>
     
     <div class="dash-section">
         <h4>CAMERA</h4>
-        <p>Drag to rotate | Scroll to zoom</p>
+        <p class="training-desktop-help">Drag to rotate | Scroll to zoom</p>
+        <div class="training-touch-help"><p>Drag to rotate<br>Pinch to zoom</p></div>
     </div>
 
+    <div id="training-parts" class="training-parts" aria-label="Component labels" hidden>
+        <p>Scroll for more names. Tap one for details.</p>
+        <ul></ul>
+    </div>
 </div>
+
+<script src="../training-hotspots.js"></script>
 
 <!-- Three.js Libraries -->
 <script src="../../../simulator/three.min.js"></script>
@@ -634,26 +645,22 @@ function createHotspots(box) {
 
     hotspotObjects = [];
 
-    components.forEach(component => {
+    trainingHotspots.reset();
+
+    components.forEach((component, index) => {
 
         const marker = document.createElement("button");
 
         marker.className = "hotspot";
 
         marker.innerHTML = `
-            <span class="hotspot-dot"></span>
-            <span class="hotspot-label">${component.name}</span>
+            <span class="hotspot-dot" aria-hidden="true"><span class="hotspot-number"></span></span>
+            <span class="hotspot-label" aria-hidden="true">${component.name}</span>
         `;
 
         marker.title = component.name;
 
-        marker.addEventListener("click", function(e) {
-
-            e.stopPropagation();
-
-            openPopup(component);
-
-        });
+        trainingHotspots.bind(marker, component, index + 1, openPopup);
 
         hotspotLayer.appendChild(marker);
 
@@ -696,10 +703,10 @@ function updateHotspots() {
         const visible =
             projected.z > -1 &&
             projected.z < 1 &&
-            x > 0 &&
-            x < width &&
-            y > 0 &&
-            y < height;
+            x >= 18 &&
+            x <= width - 18 &&
+            y >= 18 &&
+            y <= height - 18;
 
         hotspot.element.style.display =
             visible ? "flex" : "none";
@@ -707,6 +714,7 @@ function updateHotspots() {
         if(visible) {
 
             hotspot.element.style.left = x + "px";
+            hotspot.element.style.setProperty("--pin-x", x + "px");
 
             hotspot.element.style.top = y + "px";
 

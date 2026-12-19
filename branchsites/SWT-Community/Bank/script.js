@@ -16056,6 +16056,7 @@ function formatDate(date) {
 function showCertificate() {
   const name = getSignedInUserName();
   certRecipient.textContent = name;
+  certRecipient.parentElement.toggleAttribute("data-long-name", [...name].length > 38);
   certScore.textContent = `${finalScorePercent}%`;
   certCourse.textContent = document.querySelector(".title")?.textContent || "Skill Exam";
   certDate.textContent = formatDate(new Date());
@@ -16233,9 +16234,14 @@ downloadCertBtn.addEventListener("click", async () => {
 
     const { jsPDF } = window.jspdf;
     const certEl = document.getElementById("certificateCard");
+    if (document.fonts) await document.fonts.ready;
     const canvas = await html2canvas(certEl, {
       scale: 2,
-      backgroundColor: "#ffffff"
+      backgroundColor: "#ffffff",
+      windowWidth: 1000,
+      onclone: (clonedDocument) => {
+        clonedDocument.getElementById("certificateCard").setAttribute("data-pdf-capture", "");
+      }
     });
     const imgData = canvas.toDataURL("image/png");
     const pdf = new jsPDF("landscape", "pt", "a4");
@@ -16243,14 +16249,11 @@ downloadCertBtn.addEventListener("click", async () => {
     const pdfHeight = pdf.internal.pageSize.getHeight();
 
     const imgRatio = canvas.width / canvas.height;
-    const pdfRatio = pdfWidth / pdfHeight;
-    let renderWidth = pdfWidth;
-    let renderHeight = pdfHeight;
-    if (imgRatio > pdfRatio) {
-      renderHeight = pdfWidth / imgRatio;
-    } else {
-      renderWidth = pdfHeight * imgRatio;
-    }
+    const margin = 12;
+    const usableWidth = pdfWidth - margin * 2;
+    const usableHeight = pdfHeight - margin * 2;
+    const renderWidth = Math.min(usableWidth, usableHeight * imgRatio);
+    const renderHeight = renderWidth / imgRatio;
     const x = (pdfWidth - renderWidth) / 2;
     const y = (pdfHeight - renderHeight) / 2;
 

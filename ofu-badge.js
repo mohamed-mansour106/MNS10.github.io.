@@ -1,3 +1,17 @@
+/* Load OFU's display selection behavior only on OFU routes. */
+(() => {
+  const depot = '/MNS10.github.io./';
+  const base = location.pathname.startsWith(depot) ? depot : '/';
+  const route = location.pathname.slice(base.length);
+  if (route !== 'branchsites/College/OFU.html' && !/^(branchsites\/SWT-Community\/|branchsites\/College\/OFU\/)/.test(route)) return;
+  if (document.getElementById('ofu-display-selection-script')) return;
+  const script = document.createElement('script');
+  script.id = 'ofu-display-selection-script';
+  script.src = base + 'ofu-display-selection.js';
+  script.async = false;
+  (document.head || document.documentElement).appendChild(script);
+})();
+
 /* OFU position badge: a small shield in the bottom-left corner for a signed-in user. Tap opens the profile.
    No Firebase here. The position is saved in this browser by ofu-xp-hooks.js on the community pages (key ofu_badge),
    so any page of the site can show it with this one small file. Signed-out visitors see nothing. */

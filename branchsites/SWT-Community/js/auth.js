@@ -1,3 +1,17 @@
+/* Load OFU's display selection behavior only on OFU routes. */
+(() => {
+  const depot = '/MNS10.github.io./';
+  const base = location.pathname.startsWith(depot) ? depot : '/';
+  const route = location.pathname.slice(base.length);
+  if (route !== 'branchsites/College/OFU.html' && !/^(branchsites\/SWT-Community\/|branchsites\/College\/OFU\/)/.test(route)) return;
+  if (document.getElementById('ofu-display-selection-script')) return;
+  const script = document.createElement('script');
+  script.id = 'ofu-display-selection-script';
+  script.src = base + 'ofu-display-selection.js';
+  script.async = false;
+  (document.head || document.documentElement).appendChild(script);
+})();
+
 /*********************************
  * Firebase Config
  *********************************/

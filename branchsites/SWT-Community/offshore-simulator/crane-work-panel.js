@@ -1,7 +1,7 @@
 /* Activity state and view are separate from crane drive control. */
 ((global)=>{
 'use strict';
-function mount({panel,near,readHook,onExit,controller,drive,onGuideStop}){
+function mount({panel,near,readHook,onExit,onTarget,controller,drive,onGuideStop}){
  const root=panel.querySelector('[data-crane-job]'),name=root.querySelector('[data-job-title]');
  const message=root.querySelector('[data-job-step]'),distance=root.querySelector('[data-job-distance]');
  const act=root.querySelector('[data-job-action]'),guide=root.querySelector('[data-job-guide]'),exit=root.querySelector('[data-job-exit]');
@@ -15,7 +15,7 @@ function mount({panel,near,readHook,onExit,controller,drive,onGuideStop}){
  function paint(now){
   if(!current||now<next)return;
   next=now+110;
-  const state=current.view.task.status(),hook=readHook(),target=state.target;
+  const state=current.view.task.status(),hook=readHook(),target=state.target;onTarget?.(target);
   message.textContent=(blocked&&held?"Preview clearance limit. Release and adjust the crane.":state.hint);distance.hidden=!target||!hook;
   if(!distance.hidden)distance.textContent=`Hook to marker: ${hook.distanceTo(target).toFixed(1)} m`;
   act.hidden=!target;act.disabled=!target||!atTarget(hook,target);act.textContent=state.action;
@@ -28,7 +28,7 @@ function mount({panel,near,readHook,onExit,controller,drive,onGuideStop}){
  }
  function close(){
   if(!current)return;
-  stop();const view=current.view;current=null;root.hidden=true;view.close();onExit?.();
+  stop();const view=current.view;current=null;root.hidden=true;view.close();onTarget?.(null);onExit?.();
  }
  function tick(now){
   if(!current)return;

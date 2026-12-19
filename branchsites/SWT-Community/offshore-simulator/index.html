@@ -182,6 +182,9 @@ canvas{position:absolute;inset:0;touch-action:none}
 #mini-header{position:absolute;top:0;inset-inline:0;z-index:1002;padding:max(10px,env(safe-area-inset-top)) 12px 6px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none;color:var(--new-text);font:13px/1.2 system-ui}
 #mini-id,#mini-status{background:#0a1e2ded;padding:8px 10px;border:1px solid #466174;border-radius:10px;box-shadow:0 2px 10px #17304436}
 #mini-header strong,#mini-header small{display:block}#mini-header strong{font-size:12px;letter-spacing:.025em}#mini-header small{margin-top:3px;color:#b1d2dc;font-size:10px}#mini-status{text-align:right;min-width:84px}#mini-status strong{color:#c6fff0}
+#arrival-rigup{position:fixed;z-index:1012;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 64px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 42px);box-sizing:border-box;border:1px solid #6fa998;border-radius:11px;background:#102c3cf8;color:#edf9f7;padding:8px 12px;text-align:center;box-shadow:0 3px 15px #112e4b77;font:13px/1.3 system-ui;pointer-events:none}
+#arrival-rigup[hidden]{display:none}#arrival-rigup strong,#arrival-rigup span{display:block}#arrival-rigup span{color:#c3f8df}#arrival-rigup.complete{border-color:#89ddbe;top:calc(max(8px,env(safe-area-inset-top)) + 64px);bottom:auto}
+#compact-nav[inert] .nav-inner{opacity:.64}
 #compact-nav{position:fixed;z-index:1010;bottom:max(8px,env(safe-area-inset-bottom));inset-inline:10px;display:flex;justify-content:center;pointer-events:none}
 #compact-nav .nav-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#0a1e2df2;border:1px solid #49697f;border-radius:13px;padding:4px;pointer-events:auto;width:min(100%,416px);box-shadow:0 3px 16px #07172566;box-sizing:border-box}
 #compact-nav button,.mini-sheet button,.panel-close{min-height:44px;background:#152f42;border:1px solid #3f5f73;border-radius:8px;padding:4px 7px;color:#ecfaff;font:700 12px/1.22 system-ui;touch-action:manipulation}
@@ -383,6 +386,18 @@ body.operator-walking #menu-sheet,body.operator-walking #dashboard{bottom:calc(m
 body.operator-walking #menu-sheet{max-height:min(60dvh,calc(100dvh - 268px))}
 body.operator-walking #dashboard{max-height:min(46dvh,calc(100dvh - 268px))}
 body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 172px)}
+#walk-interaction{box-sizing:border-box;position:fixed;z-index:1501;right:max(10px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 60px);width:min(284px,calc(100vw - 180px));padding:7px;border:1px solid #4f6f83;border-radius:12px;background:#0a1e2df7;color:#e6f5f8;box-shadow:0 4px 14px #07172566;font:650 12px/1.25 system-ui}
+#walk-interaction[hidden],#walk-action[hidden],#walk-return[hidden],body.operator-walking #daq-entry{display:none!important}
+#walk-prompt{margin:0;padding:2px 3px;min-height:2.5em;align-content:center}
+#walk-action,#walk-return{min-height:44px;padding:4px 7px;border:1px solid #82cfba;border-radius:8px;background:#15574d;color:#f2fff9;touch-action:manipulation;font:750 12px/1.25 system-ui}
+#walk-action{width:100%;text-align:start;overflow-wrap:anywhere}
+#walk-action small{display:block;color:#c6e8df;font-weight:600;margin-top:2px}
+#walk-action:focus-visible,#walk-return:focus-visible,.walk-inspect button:focus-visible{outline:2px solid #e0fff5;outline-offset:2px}
+#walk-return{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 80px);z-index:1510}
+.walk-inspect{margin:8px 0 2px;padding:7px 8px;border:1px solid #466272;border-radius:8px;color:#e6f5f8}
+.walk-inspect legend{padding:0 4px;color:#c7fff0;font-weight:700}.walk-inspect button{min-height:44px;text-align:left;width:100%;margin:2px 0}.walk-inspect p{margin:5px 0 1px}
+#walk-crane-hose[hidden],#walk-crane-note[hidden]{display:none!important}
+#walk-crane-hose,.walk-bow-view{min-height:44px;border:1px solid #82cfba;border-radius:8px;background:#15574d;color:#f2fff9;padding:6px 9px;font:700 13px system-ui;margin:3px 0 6px;touch-action:manipulation}
 </style>
 <style>
 #ofu-crane-panel[hidden],#menu-crane[hidden]{display:none!important}
@@ -400,6 +415,21 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 #ofu-crane-panel details{font:.77rem/1.35 system-ui;margin:6px 0 0;color:#c7e8ef}
 #ofu-crane-panel summary{cursor:pointer;padding:12px 0;min-height:44px;box-sizing:border-box}
 #ofu-crane-panel details a{color:#90eded}
+@media(max-width:640px){
+ #ofu-crane-panel{max-height:min(38dvh,310px);padding:6px 7px}
+ #ofu-crane-panel [data-crane-rows]{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}
+ #ofu-crane-panel .ofu-crane-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;border:1px solid #344f60;border-radius:7px;padding:2px;min-width:0;margin:0}
+ #ofu-crane-panel .ofu-crane-row>span{grid-column:1/-1;display:flex;justify-content:space-between;gap:2px;align-items:baseline;font-size:11px;padding:0 2px}
+ #ofu-crane-panel .ofu-crane-row button{min-width:0;min-height:44px;padding:3px 1px;font-size:11px}
+ #ofu-crane-panel .ofu-crane-header-actions{gap:3px}
+ #ofu-crane-panel .ofu-crane-header-actions button{padding:3px 5px;font-size:11px}
+ #ofu-crane-panel:has(.ofu-crane-job:not([hidden])) [data-crane-state]{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+ #ofu-crane-panel .ofu-crane-job:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:3px 5px;margin-top:2px}
+ #ofu-crane-panel .ofu-crane-job-head,#ofu-crane-panel .ofu-crane-job p{grid-column:1/-1;margin:0}
+ #ofu-crane-panel [data-job-exit]{max-width:82px;padding:3px 5px;font-size:11px}
+ #ofu-crane-panel .ofu-crane-job [data-job-action],#ofu-crane-panel .ofu-crane-job [data-job-guide]{width:100%;margin:0;padding:4px;font-size:11px}
+}
+
 #ofu-crane-panel details ul,#ofu-crane-panel details p{margin:0 0 6px}
 
 
@@ -775,6 +805,7 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
 </dialog>
 
     <header id="mini-header"><div id="mini-id"><strong>OFFSHORE WELL TESTING</strong><small>Training simulation only</small></div><div id="mini-status"><strong id="mini-location" role="status">Well A</strong><small id="mini-docking">Stern berthed</small></div></header>
+    <aside id="arrival-rigup" hidden aria-label="Automatic Coflexip rig-up"><strong>Automatic crane rig-up</strong><span id="arrival-rigup-note" role="status"></span></aside>
     <nav id="compact-nav" aria-label="Simulator views"><div class="nav-inner"><button id="nav-overview" type="button">Vessel view</button><button id="nav-voyage" type="button" aria-expanded="false">Voyage</button><button id="nav-controls" type="button" aria-expanded="false">Controls</button><button id="ofu-start" type="button" disabled aria-pressed="false">Scenario</button></div></nav>
     <section id="menu-sheet" class="mini-sheet" aria-label="View controls" hidden>
        <header><strong>Simulator controls</strong><button id="menu-close" type="button">Close</button></header>
@@ -807,8 +838,10 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
     </section>
 
     <section id="ofu-crane-panel" class="mini-sheet" aria-labelledby="ofu-crane-heading" hidden>
- <header><strong id="ofu-crane-heading">Deck crane</strong><div class="ofu-crane-header-actions"><button type="button" data-crane-fit>Fit view</button><button type="button" data-crane-reset>Stow</button><button type="button" data-crane-close>Close</button></div></header>
+ <header><strong id="ofu-crane-heading">Deck crane</strong><div class="ofu-crane-header-actions"><button type="button" data-crane-fit>Fit work area</button><button type="button" data-crane-reset>Stow</button><button type="button" data-crane-close>Close</button></div></header>
  <p data-crane-state ></p>
+ <button id="walk-crane-hose" type="button" hidden>Coflexip hose rig-up practice</button>
+ <p id="walk-crane-note" hidden>For the hose rig-up drill, berth at Well A or Well B.</p>
 <section class="ofu-crane-job" data-crane-job hidden aria-label="Crane practice">
   <div class="ofu-crane-job-head"><strong data-job-title></strong><button type="button" data-job-exit>Exit practice</button></div>
   <p data-job-step aria-live="polite"></p>
@@ -830,6 +863,11 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
                 <button class="btn-ctrl" id="btn-l" type="button" aria-label="Turn left">←</button> <button class="btn-ctrl" id="btn-b" type="button" aria-label="Move backward">↓</button> <button class="btn-ctrl" id="btn-r" type="button" aria-label="Turn right">→</button>
             </div>
     </div>
+    <aside id="walk-interaction" aria-label="Nearby equipment" hidden>
+        <p id="walk-prompt">Walk up to equipment to interact.</p>
+        <button id="walk-action" type="button" hidden><span id="walk-target-title"></span><small id="walk-target-action"></small></button>
+    </aside>
+    <button id="walk-return" type="button" hidden>Return to operator</button>
     <div id="dashboard">
         <div class="dash-section equipment-tray">
             <div class="section-head"><h4>Equipment controls</h4><button class="panel-close" type="button" id="close-equipment">Close</button></div>
@@ -992,7 +1030,7 @@ return fitSeparatorInterior;})();
         const formatSep=v=>v.toFixed(1);
         function separatorValues(){
             const {gas,oil,water}=inventory, c=separatorSettings;
-            const feed=separatorMode==='choke'?(sim.isOpen?Math.round(sim.choke/64*100):0):c.feed;
+            const feed=separatorMode==='choke'?(sim.isOpen&&berthHosesConnected()?Math.round(sim.choke/64*100):0):c.feed;
             const total=oil+water, pressure=100*gas/Math.max(10,100-total);
             return {feed,total,pressure,gasIn:feed*.058,oilIn:feed*.044*(1-c.waterCut/100),waterIn:feed*.044*c.waterCut/100,
              gasOut:Math.min(gas/separatorStep,.83*c.pcv/100*Math.sqrt(pressure)),oilOut:Math.min(oil/separatorStep,.52*c.oilValve/100*Math.sqrt(oil)),waterOut:Math.min(water/separatorStep,.60*c.waterValve/100*Math.sqrt(water)),limit:total>=90||pressure>=160};
@@ -1307,7 +1345,7 @@ return fitSeparatorInterior;})();
                 legacyShell.forEach(o=>{root.remove(o);o.geometry.dispose();});
                 model.traverse(o=>o.layers.enable(3));
                 tankModelParts={covers,section,labels:root.children.filter(o=>o.isSprite)};
-                showTankCutaway(Boolean(tankView));fitDeckBases();
+                showTankCutaway(Boolean(tankView));fitDeckBases();walkCollisionDirty=true;
             },undefined,()=>{console.warn('Using built-in Oil Surge Tank fallback');});
             root.traverse(o=>o.layers.enable(3));
             oilTank=root;rig.add(root);document.getElementById('tank-focus').hidden=false;paintOilTank();
@@ -1397,7 +1435,7 @@ return fitSeparatorInterior;})();
                     if(/^ProductionValvePort$|^WingValvePort$/.test(child.name))continue;
                     root.remove(child);
                 }
-                root.add(detailed);
+                root.add(detailed);walkCollisionDirty=true;
                 for(let i=0;i<6;i++)wheels[i]=replacements[i];
             });
         }
@@ -1477,7 +1515,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 g.add(model);
                 fallback.forEach(o=>g.remove(o));
                 pumpParts={plungers:[],fly:newFly,lamps:newLamps,lever:newLever,knob:newKnob,R,lampOn,lampOff};
-                newLamps.forEach((l,i)=>{l.material=i+1===pumpState.gear?lampOn:lampOff;});fitDeckBases();
+                newLamps.forEach((l,i)=>{l.material=i+1===pumpState.gear?lampOn:lampOff;});fitDeckBases();walkCollisionDirty=true;
             },undefined,()=>{});
         }
         function tickPump(now){
@@ -1772,26 +1810,85 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             for(const [key,c] of Object.entries(BERTH)){if(key==='C')continue;const g=hoseSet.clone(true);g.name='Coflexip_'+key;g.position.set(c.x,0,c.z);g.rotation.y=c.yaw;scene.add(g);hoseGroups.push([key,g]);}
             syncBerth();
         }
+        // Voyage-only rig-up animation. The manual Scenario uses its unchanged full practice sequence.
+        const arrival={state:'ready',berth:null,start:0,last:0,phase:0,views:null,blocked:0};
+        const arrivalBusy=()=>arrival.state==='waiting'||arrival.state==='lifting';
+        const berthHosesConnected=()=>!voyage.sailing&&voyage.at!=='C'&&arrival.state==='ready';
+        function setArrivalNote(text){id('arrival-rigup').hidden=!text;sepText('arrival-rigup-note',text);}
+        function lockArrival(active){
+            id('compact-nav').inert=active;id('voyage-go').disabled=active;controls.enabled=!active&&!isWorkerView;
+            if(active){id('rigup-legend').hidden=true;document.activeElement?.blur();}
+        }
+        function beginArrivalRigUp(now){
+            Object.assign(arrival,{state:'waiting',berth:voyage.at,start:now,last:now,phase:0,views:null,blocked:0});
+            overviewMode='stern';frameOverview(false);syncBerth();lockArrival(true);
+            setArrivalNote('Stern berthed at Well '+voyage.at+' · Preparing the crane');
+        }
+        function endArrivalRigUp(ok){
+            arrival.state=ok?'ready':'failed';
+            if(arrival.views)for(const v of arrival.views)v.close();
+            arrival.views=null;deckCrane?.clearGuide();lockArrival(false);
+            syncBerth();frameOverview();
+            setArrivalNote(ok?'Well '+ voyage.at+' · Both Coflexip hoses connected':'Rig-up unavailable · Hoses remain disconnected');
+            id('arrival-rigup').classList.toggle('complete',ok);
+        }
+        function makeArrivalHoses(group){
+            const points=[['wing','wing_to_choke','hose'],['reinjection','reinjection_to_production','reinjection']].map(([line,path,spot])=>({line,deck:group.getObjectByName('rigup_PORT_'+path+'_DECK'),tree:group.getObjectByName('rigup_PORT_'+path+'_TREE'),home:deckCrane.workSpots[spot]}));
+            if(!points.every(p=>p.deck&&p.tree&&p.home))return null;
+            const toRig=o=>rig.worldToLocal(o.getWorldPosition(V(0,0,0)));
+            return points.map((p,index)=>window.OFUCraneHoseView.make({THREE,rig,group,adapter:deckCrane,line:p.line,fixed:toRig(p.deck),tree:toRig(p.tree),home:V(...p.home),readHook:deckCrane.hookPoint,available:()=>arrival.state==='lifting',onChange:deckCrane.clearGuide,isActive:()=>Math.floor(arrival.phase/2)===index}));
+        }
+        const arrivalSteps=['Orange hose · Pick up','Orange hose · Connect at the well','Cyan hose · Pick up','Cyan hose · Connect at the well'];
+        function tickArrivalRigUp(now){
+            if(!arrivalBusy())return;
+            if(arrival.state==='waiting'){
+                if(now-arrival.start<520)return;
+                const group=hoseGroups.find(([key])=>key===arrival.berth)?.[1];
+                if(!group||!deckCrane?.workSpots||!window.OFUCraneHoseView){if(now-arrival.start>=12000)endArrivalRigUp(false);return;}
+                const views=makeArrivalHoses(group);if(!views){endArrivalRigUp(false);return;}
+                arrival.views=views;arrival.state='lifting';arrival.last=now;group.visible=true;
+                setArrivalNote('1 of 4 · '+arrivalSteps[0]);return;
+            }
+            if(!arrival.views||now-arrival.start>115000){endArrivalRigUp(false);return;}
+            const delta=Math.min(.22,Math.max(0,(now-arrival.last)/1000));arrival.last=now;
+            const view=arrival.views[Math.floor(arrival.phase/2)], task=view.task;
+            const step=task.status();
+            if(!step.target){endArrivalRigUp(false);return;}
+            if(deckCrane.hookPoint().distanceTo(step.target)<=.11&&task.act()){
+                arrival.phase++;arrival.blocked=0;
+                if(arrival.phase===4){endArrivalRigUp(true);return;}
+                setArrivalNote((arrival.phase+1)+' of 4 · '+arrivalSteps[arrival.phase]);
+            }else if(delta>0){
+                const frames=Math.ceil(delta*5/.05);
+                for(let i=0;i<frames;i++){
+                    const moved=deckCrane.guide(step.target,delta*5/frames,task.carried(),'hose');
+                    if(moved===false){arrival.blocked+=delta/frames;if(arrival.blocked>1.5){endArrivalRigUp(false);return;}}
+                    else arrival.blocked=0;
+                }
+            }
+            for(const v of arrival.views)v.tick(now);
+        }
         function syncBerth(){
-            const connected=!voyage.sailing&&voyage.at!=='C';
-            for(const [key,g] of hoseGroups)g.visible=connected&&voyage.at===key;
-            if(onDeckHead)onDeckHead.visible=!connected;
+            const connected=berthHosesConnected(), berthed=!voyage.sailing&&voyage.at!=='C';
+            for(const [key,g] of hoseGroups)g.visible=(connected||arrival.state==='lifting')&&voyage.at===key;
+            if(onDeckHead)onDeckHead.visible=!berthed;
             id('stern-view').disabled=!connected;
-            id('mini-docking').textContent=voyage.sailing?'Under way':connected?'Stern berthed':'Training waypoint';
+            id('mini-docking').textContent=voyage.sailing?'Under way':arrivalBusy()?'Crane rig-up in progress':berthed?'Stern berthed':'Training waypoint';
             id('rigup-state').textContent=connected?'Both hoses lead to Well '+voyage.at+' only.':'Hoses disconnected.';
             if(!connected)id('rigup-legend').hidden=true;
         }
         function setVoyageStatus(t){id('voyage-status').textContent=t;id('mini-location').textContent=t;}
         function sailTo(name){
-            craneControls?.close();
-            if(voyage.sailing||name===voyage.at)return;
+            if(voyage.sailing||arrivalBusy()||name===voyage.at)return;
+            craneJobPanel?.close();craneControls?.close();deckCrane?.reset();
+            arrival.state='ready';setArrivalNote('');id('arrival-rigup').classList.remove('complete');
             if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();if(isWorkerView)toggleCamera();
             const a=BERTH[voyage.at],b=BERTH[name];
             const from=V(a.x,0,a.z),to=V(b.x,0,b.z);
             const out=berthPoint(a,V(32,0,0)),approach=berthPoint(b,V(34,0,0));
             const delta=approach.clone().sub(out),heading=Math.atan2(-delta.z,delta.x);
             voyage.sailing={name,from,to,out,approach,a,b,t0:performance.now(),dur:6300,heading};
-            overviewMode='ship'; id('menu-sheet').hidden=true; closeEquipment(); id('rigup-legend').hidden=true;setVoyageStatus('Sailing to Well '+name);id('voyage-go').disabled=true;syncBerth();
+            overviewMode='ship'; displaySheet(''); closeEquipment(); id('rigup-legend').hidden=true;setVoyageStatus('Sailing to Well '+name);id('voyage-go').disabled=true;syncBerth();
         }
         const smooth=(x)=>x*x*(3-2*x),mixAngle=(a,b,x)=>a+(((b-a+Math.PI*3)%(Math.PI*2))-Math.PI)*x;
         function tickVoyage(now){
@@ -1805,7 +1902,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             rig.position.y=Math.sin(now*.0008)*.16*Math.sin(Math.PI*k);rig.rotation.x=0;rig.rotation.z=0;rig.updateMatrixWorld(true);
             frameOverview(false);
             if(k>=1){voyage.at=s.name;voyage.sailing=null;rig.position.copy(s.to);rig.rotation.set(0,s.b.yaw,0);rig.updateMatrixWorld(true);id('voyage-go').disabled=false;
-                setVoyageStatus('Well '+s.name);syncBerth();frameOverview();}
+                setVoyageStatus('Well '+s.name);if(s.name==='C'){syncBerth();frameOverview();}else beginArrivalRigUp(now);}
         }
         function overviewPose(stern,isPortrait){
             // View from aft quarters so the long vessel remains visible on a phone.
@@ -1814,6 +1911,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             return {center:V(voyage.at==='C'?27:20,6,0),dir:isPortrait?V(-.80,.66,.34):V(-.50,.89,.79),sx:voyage.at==='C'?34:43,sz:8.2};
         }
         function frameOverview(paint=true){
+            if(craneView.applied){camera.clearViewOffset();craneView.applied=false;craneView.focus=null;}
             const stern=overviewMode==='stern',narrow=camera.aspect<.95, p=overviewPose(stern,narrow), q=qYaw(rig.rotation.y);
             const center=rig.localToWorld(p.center),forward=p.dir.clone().normalize();
             const right=V(0,1,0).cross(forward).normalize(),up=forward.clone().cross(right).normalize();
@@ -1821,7 +1919,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             for(const x of [-p.sx,p.sx])for(const y of [-4,5])for(const z of [-p.sz,p.sz]){const v=V(x,y,z);dist=Math.max(dist,v.dot(forward)+Math.max(Math.abs(v.dot(right))/(tan*ax*.92),Math.abs(v.dot(up))/(tan*.88)));}
             const offset=forward.multiplyScalar(dist).applyQuaternion(q);
             camera.position.copy(center).add(offset);controls.target.copy(center);controls.update();
-            if(paint)id('rigup-legend').hidden=!stern||!!voyage.sailing||voyage.at==='C';
+            if(paint)id('rigup-legend').hidden=!stern||!berthHosesConnected();
         }
         function fitDeckInspection(center,dims,dir,bias=.12){
             dir.normalize();const q=qYaw(rig.rotation.y),right=V(0,1,0).cross(dir).normalize(),up=dir.clone().cross(right).normalize();
@@ -1863,12 +1961,51 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         }
         function closeEquipment(){const tray=id('dashboard');tray.scrollTop=0;tray.classList.remove('equipment-open','gauges-open');}
         function mayOpenDeckCrane(){
-            return !!rig&&!voyage.sailing&&id('ofu-start').getAttribute('aria-pressed')!=='true'&&!id('ofu-case-picker').open&&!document.querySelector('dialog[open]');
+            return !!rig&&!voyage.sailing&&!arrivalBusy()&&id('ofu-start').getAttribute('aria-pressed')!=='true'&&!id('ofu-case-picker').open&&!document.querySelector('dialog[open]');
         }
-        function frameDeckCrane(fitAll=false){
-            deckCrane?.frame?.({fitDeckInspection,rig,camera,controls,fitAll});
+        const craneView={enabled:true,applied:false,last:0,distance:0,focus:null,directTarget:null};
+        function craneWorkFit(force=false,now=performance.now()){
+            if(!deckCrane||!camera||!controls)return;
+            const auto=typeof arrivalBusy==='function'&&arrivalBusy(),manual=!!craneControls?.active;
+            if(!auto&&!manual){if(craneView.applied){camera.clearViewOffset();craneView.applied=false;craneView.focus=null;craneView.directTarget=null;}return;}
+            if(!auto&&!craneView.enabled&&!force)return;
+            if(!force&&now-craneView.last<70)return;
+            craneView.last=now;
+            const host=renderer.domElement.getBoundingClientRect(),back=id('walk-return');
+            const top=Math.max(id('mini-header').getBoundingClientRect().bottom+14,back&&!back.hidden?back.getBoundingClientRect().bottom+8:0);
+            const panel=(auto?id('arrival-rigup'):id('ofu-crane-panel')).getBoundingClientRect();
+            const bottom=Math.max(top+112,panel.top-15);
+            const safeY=Math.min(.84,(bottom-top)/host.height*.89),safeX=.88;
+            const target=auto?arrival.views?.[Math.floor(arrival.phase/2)]?.task.status().target:craneView.directTarget;
+            const hook=deckCrane.hookPoint(), dir=V(-.47,1,-.44).normalize(),up0=V(0,1,0);
+            const right=up0.cross(dir).normalize(),up=dir.clone().cross(right).normalize();
+            const points=[hook.clone().add(V(0,.42,0)),hook.clone().add(V(0,-.42,0))];
+            const foot=(p,x,z)=>{for(const dx of [-x,x])for(const dz of [-z,z])points.push(p.clone().add(V(dx,0,dz)));};
+            if(target){foot(target,1.25,1.15);foot(V(target.x,Math.min(target.y,6.4),target.z),1.0,.9);}
+            else if(auto){foot(V(-3,6.4,0),10,5.7);foot(V(-13.5,8,0),1.4,2.7);}
+            else {foot(V(hook.x,6.15,hook.z),3.3,2.5);foot(V(12,6.18,-4),6.5,2.8);}
+            // Keep both the crane and the action visible without letting the full vessel dominate the frame.
+            if(!target){const base=deckCrane.root.getObjectByName('CraneConsole');if(base){const p=rig.worldToLocal(base.getWorldPosition(V(0,0,0)));points.push(p);}}
+            const box=new THREE.Box3().setFromPoints(points),center=box.getCenter(V(0,0,0));
+            if(force||!craneView.focus)craneView.focus=center.clone();
+            else craneView.focus.lerp(center,.31);
+            const f=craneView.focus,reachTan=Math.tan(camera.fov*Math.PI/360),aspect=host.width/host.height;
+            let distance=5;
+            for(const point of points){
+                const p=point.clone().sub(f);
+                distance=Math.max(distance,p.dot(dir)+Math.max(Math.abs(p.dot(right))/(reachTan*aspect*safeX),Math.abs(p.dot(up))/(reachTan*safeY))+.6);
+            }
+            craneView.distance=force||!craneView.applied?distance:Math.max(distance,craneView.distance*.78+distance*.22);
+            const offset=host.height/2-(top+bottom)/2;
+            camera.setViewOffset(host.width,host.height,0,offset,host.width,host.height);craneView.applied=true;
+            controls.target.copy(rig.localToWorld(f.clone()));
+            camera.position.copy(rig.localToWorld(f.clone().addScaledVector(dir,craneView.distance)));
+            controls.update();
         }
+        function frameDeckCrane(){craneView.enabled=true;craneWorkFit(true);}
+        function aimCraneJob(target,reset=false){craneView.directTarget=target?.clone()||null;if(reset)frameDeckCrane();}
         function openDeckCrane(){
+            craneView.directTarget=null;
             if(!craneControls?.ready||!mayOpenDeckCrane())return;
             if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();if(isWorkerView)toggleCamera();
             closeEquipment();displaySheet('');selectedMachine=null;id('equipment-name').hidden=true;
@@ -1880,9 +2017,9 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 onFocus:frameDeckCrane,mayMove:()=>mayOpenDeckCrane()&&!isWorkerView&&!separatorView&&!chokeView&&!tankView});
             id('menu-crane').onclick=openDeckCrane;
             if(window.OFUCraneWorkPanel?.mount){
-                craneJobPanel=window.OFUCraneWorkPanel.mount({panel:id('ofu-crane-panel'),near:(a,b,profile)=>!!a&&a.distanceTo(b)<(profile==='hose'?.095:.26),onGuideStop:()=>deckCrane?.pauseGuide?.(),
+                craneJobPanel=window.OFUCraneWorkPanel.mount({panel:id('ofu-crane-panel'),onTarget:target=>aimCraneJob(target),near:(a,b,profile)=>!!a&&a.distanceTo(b)<(profile==='hose'?.095:.26),onGuideStop:()=>deckCrane?.pauseGuide?.(),
                     readHook:()=>deckCrane?.hookPoint?.(),controller:()=>craneControls,
-                    drive:(target,dt,carried,profile)=>{const current=deckCrane?.guide?.(target,dt,carried,profile);if(current){craneControls.adopt?.(current);deckCrane.frameLoad?.({fitDeckInspection,rig,target:deckCrane.hookPoint(),dt:profile==='hose'?dt:null});}return current;}});
+                    drive:(target,dt,carried,profile)=>{const current=deckCrane?.guide?.(target,dt,carried,profile);if(current){craneControls.adopt?.(current);aimCraneJob(target);}return current;}});
                 id('ofu-case-crane-deck').onclick=()=>startCraneWork('deck');
                 id('ofu-case-crane-hose').onclick=()=>startCraneWork('hose');
             }
@@ -1911,7 +2048,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             id('ofu-case-picker').close();openDeckCrane();
             if(!craneControls.active||!craneJobPanel.open({title,view,profile:kind==='hose'?'hose':'deck'})){view.close();return;}
-            deckCrane.frameLoad?.({fitDeckInspection,rig,target:view.task.status().target});
+            aimCraneJob(view.task.status().target,true);
         }
         function setupCompactUI(){
             id('nav-voyage').onclick=()=>displaySheet(id('voyage-bar').hidden?'voyage':'');
@@ -1920,11 +2057,11 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             id('menu-close').onclick=()=>displaySheet('');
             id('stern-view').onclick=()=>showOverview('stern');
             id('bow-view').onclick=()=>showOverview('bow');
-            id('close-equipment').onclick=()=>{if(chokeView)restoreManifoldView();if(tankView)closeTankView();closeEquipment();};
+            id('close-equipment').onclick=()=>{if(chokeView)restoreManifoldView();if(tankView)closeTankView();closeEquipment();walkStation.opened=null;if(isWorkerView&&!id('walk-action').hidden)id('walk-action').focus({preventScroll:true});};
             id('menu-gauges').onclick=()=>{displaySheet('');id('dashboard').classList.remove('equipment-open');id('dashboard').classList.toggle('gauges-open');};
             id('close-gauges').onclick=()=>id('dashboard').classList.remove('gauges-open');
             id('menu-operator').onclick=()=>{displaySheet('');if(!isWorkerView)toggleCamera();closeEquipment();};
-            id('sep-close').onclick=()=>restoreSeparatorView();
+            id('sep-close').onclick=()=>walkStation.inspect==='Separator'?finishWalkInspection():restoreSeparatorView();
             for(const q of ['choke-focus','tank-focus','separator-focus','lineup-open','sim-camera'])id(q).addEventListener('click',()=>displaySheet(''));
             for(const [id0,key] of [['inspect-wing','WingHose'],['inspect-production','ReinjectionHose']])id(id0).onclick=()=>handleSelection(key);
         }
@@ -1986,7 +2123,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         const EQUIP_NAMES={Wellhead:'Wellhead / Flowhead',ChokeManifold:'Choke Manifold',Separator:'Separator',SurgeTank:'Oil Surge Tank',BurnerBoomGas:'Gas Burner Boom (port)',BurnerBoomOil:'Oil Burner Boom (starboard)',Pump:'Transfer Pump'};
         const mpfm={on:true,held:null,total:[0,0,0],last:0,nextPaint:0,screen:null,tex:null,screenKey:''};
         function mpfmSample(){
-            const feed=sim.isOpen&&!voyage.sailing&&voyage.at!=='C'?Math.round(sim.choke/64*100):0,wc=separatorSettings.waterCut/100;
+            const feed=sim.isOpen&&berthHosesConnected()?Math.round(sim.choke/64*100):0,wc=separatorSettings.waterCut/100;
             return {feed,wc,rates:[feed*.044*(1-wc),feed*.044*wc,feed*.058]};
         }
         function mountMPFMDisplay(pack){
@@ -2175,7 +2312,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         // Read-only training logger. It never changes valves, flow, pressure, or scenario state.
         const dataCabin={model:null,recording:false,rows:[],base:0,next:0,nextPaint:0,live:null,screens:[],lamp:null,history:[],histNext:0,epoch:0,mode:'deck',workspace:false,door:null,transition:0,frameReady:false};
         function cabinSample(){
-            const connected=!voyage.sailing&&voyage.at!=='C', sep=latestSep;
+            const connected=berthHosesConnected(), sep=latestSep;
             return {well:connected?Number(sim.press.toFixed(1)):null, sep:sep?Number(sep.pressure.toFixed(1)):null,
                 oil:Number(oilManifoldTankRate().toFixed(2)), state:voyage.sailing?'Under way':connected?`Well ${voyage.at}`:'No well connected'};
         }
@@ -2320,7 +2457,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function leaveDataCabin(){
             if(dataCabin.mode==='deck')return false;
             dataCabin.mode='deck';dataCabin.workspace=false;dataCabin.door.rotation.y=0;worker.visible=true;camera.clearViewOffset();camera.near=dataCabin.priorNear;camera.fov=dataCabin.priorFov;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-            id('operator-movement').hidden=!isWorkerView;updateCabinButtons();if(!voyage.sailing&&nearCabinDoor())id('daq-entry').focus({preventScroll:true});return true;
+            id('operator-movement').hidden=!isWorkerView;updateCabinButtons();if(!voyage.sailing&&nearCabinDoor()){paintWalkOffer(performance.now(),true);id('walk-action').focus({preventScroll:true});}return true;
         }
         function tickDataCabinView(now){
             if(dataCabin.mode==='deck'){updateCabinButtons();return false;}
@@ -2480,6 +2617,9 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             controls.target.set(22, 7.5, 0);
             controls.maxPolarAngle = Math.PI / 2.02;
             controls.maxDistance = 900;
+            controls.addEventListener('start',()=>{if(craneControls?.active)craneView.enabled=false;});
+            const craneLayout=new ResizeObserver(()=>{if(craneControls?.active&&craneView.enabled)craneWorkFit(true);});
+            craneLayout.observe(id('ofu-crane-panel'));
 
             scene.add(new THREE.HemisphereLight(0xffffff, 0x2a4a5a, 1.25));
             const sun = new THREE.DirectionalLight(0xfff3e0, 1.6);
@@ -2629,9 +2769,31 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 el.addEventListener('operatorstop',()=>{if(pointer!==null&&el.hasPointerCapture(pointer))el.releasePointerCapture(pointer);pointer=null;keyboard=false;sync();});
             };
             bind('btn-f', 'f'); bind('btn-b', 'b'); bind('btn-l', 'l'); bind('btn-r', 'r');
+            id('walk-action').onclick=()=>requestWalkInteraction();
+            id('walk-return').onclick=finishWalkInspection;
+            id('walk-crane-hose').onclick=()=>{
+                if(walkStation.inspect!=='DeckCrane'||!craneControls?.active)return;
+                startCraneWork('hose');
+                if(craneJobPanel?.active){id('walk-crane-hose').hidden=true;id('walk-return').focus({preventScroll:true});}
+            };
+            id('ofu-crane-panel').querySelector('[data-crane-close]').addEventListener('click',()=>{if(walkStation.inspect==='DeckCrane')finishWalkInspection();});
+            id('ofu-crane-panel').querySelector('[data-job-exit]').addEventListener('click',()=>{if(walkStation.inspect==='DeckCrane'&&wingEndpoints())id('walk-crane-hose').hidden=false;});
+            const walking={arrowup:'f',w:'f',arrowdown:'b',s:'b',arrowleft:'l',a:'l',arrowright:'r',d:'r'};
+            window.addEventListener('keydown',e=>{
+                if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select,[contenteditable]')||!deckWalkActive()||deckWalkBlocked())return;
+                const key=e.key.toLowerCase();
+                if(key==='e'&&!e.repeat){e.preventDefault();requestWalkInteraction();}
+                else if(Object.hasOwn(walking,key)){
+                    const k=walking[key];moveState[k]=true;id('btn-'+k).classList.add('is-held');e.preventDefault();
+                }
+            });
+            window.addEventListener('keyup',e=>{
+                const key=e.key.toLowerCase();if(!Object.hasOwn(walking,key))return;
+                const k=walking[key];moveState[k]=false;id('btn-'+k).classList.remove('is-held');
+            });
 
             const cameraButton = document.getElementById('sim-camera');
-            id('separator-focus').addEventListener('click',()=>separatorView?restoreSeparatorView():openSeparator());
+            id('separator-focus').addEventListener('click',()=>walkStation.inspect==='Separator'?finishWalkInspection():separatorView?restoreSeparatorView():openSeparator());
             cameraButton.addEventListener('click', toggleCamera);
             document.getElementById('tank-focus').addEventListener('click',focusTank);
             document.getElementById('choke-focus').addEventListener('click',() => chokeView ? restoreManifoldView() : focusManifold());
@@ -2649,7 +2811,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             surface.addEventListener('pointerup', (e) => {
                 const start = touchOrigin;
                 touchOrigin = null;
-                if(!e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
+                if(arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
                 const bounds = renderer.domElement.getBoundingClientRect();
                 const px = (e.clientX - bounds.left) / bounds.width;
@@ -2662,6 +2824,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 if(hits.length > 0) {
                     const hitMesh = hits[0].object;
                     if(dataCabin.mode!=='deck'){if(/^(FieldNotes Pro Display|Live Charts Display)$/.test(hitMesh.name)){if(dataCabin.mode==='standing')sitInDataCabin();else openFieldNotes();}return;}
+                    if(isWorkerView)return; // On deck, use the explicit nearby button; no remote raycast actuation.
                     if(hitMesh.name==='Sea')return;
                     let a=hitMesh;
                     while(a&&a!==scene){
@@ -2705,11 +2868,11 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             id('operator-movement').hidden=!active;
             document.body.classList.toggle('operator-walking',active);
             id('sim-camera').setAttribute('aria-pressed',String(active));
-            if(!active)stopOperatorMovement();
+            if(!active){stopOperatorMovement();clearWalkOffer();if(walkStation.opened)closeEquipment();walkStation.opened=null;}
         }
         function toggleCamera() {
             craneControls?.close();
-            if (!controls || !worker) return;
+            if (!controls || !worker || arrivalBusy()) return;
             if(leaveDataCabin())return;
             if(separatorView)restoreSeparatorView();
             if (chokeView) restoreManifoldView();
@@ -2797,6 +2960,160 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const steps=Math.abs(dx)>Math.abs(dz)?[[nx,z],[x,nz]]:[[x,nz],[nx,z]];
             return steps.find(([ax,az])=>(ax!==x||az!==z)&&clear(ax,az))||[x,z];
         }
+        // Deck walk stations use the same vessel-local footprints as walking collision.
+        // Only stations added here can be activated by proximity. Nothing is operated automatically.
+        const walkKeys={
+            'Separator':'Separator','Choke manifold':'ChokeManifold','Wellhead':'Wellhead','Reinjection pump':'ReinjectionPump',
+            'Surge tank':'SurgeTank','Transfer pump':'Pump','SSV / ESD':'SSV','Sand filter':'SandFilter',
+            'Heat exchanger':'HeatExchanger','MPFM':'MPFM','Gas manifold':'GasManifold','Oil manifold':'OilManifold',
+            'Chemical injection':'ChemTank','Steam boiler':'Boiler','Air compressors':'AirCompressors','Deck crane · CraneConsole':'DeckCrane'
+        };
+        const reach=1.5, stayReach=1.8;
+        const walkStation={current:null,opened:null,next:0,inspect:null};
+        const walkTitle=key=>key==='Wellhead'&&voyage.at!=='C'?'Well '+voyage.at+' Christmas Tree':
+            key==='DeckCrane'?'Deck Crane':key==='MPFM'?'Multiphase Meter':EQUIP_NAMES[key]||CONTEXT_UNITS[key]?.name||key;
+        function nearestFoot(o,x,z){
+            let best=null;
+            for(let i=0;i<o.hull.length;i++){
+                const [a,b]=o.hull[i],[c,d]=o.hull[(i+1)%o.hull.length],dx=c-a,dz=d-b;
+                const k=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz||1)));
+                const tx=a+k*dx,tz=b+k*dz,dist=Math.hypot(tx-x,tz-z);
+                if(!best||dist<best.dist)best={dist,x:tx,z:tz};
+            }
+            return best;
+        }
+        function walkCandidates(){
+            if(!worker||!vessel||voyage.sailing)return [];
+            rebuildWalkObstacles();
+            const {x,z}=worker.position,list=[];
+            // A straight short reach to an equipment face must not cross a different skid.
+            function offer(key,dist,tx,tz,foot){
+                if(dist>stayReach)return;
+                const obstructed=dist>.46&&walkObstacles.some(o=>o!==foot&&!o.name.startsWith('BurnerBoom')&&
+                    [.27,.48,.70].some(t=>walkDepth(o,x+(tx-x)*t,z+(tz-z)*t)>walkRadius+.055));
+                if(!obstructed)list.push({key,dist});
+            }
+            for(const o of walkObstacles){
+                const key=walkKeys[o.name];
+                if(!key||key==='Wellhead'&&voyage.at!=='C'||key==='Separator'&&!separatorInterior||key==='DeckCrane'&&!craneControls?.ready)continue;
+                const p=nearestFoot(o,x,z);offer(key,p.dist,p.x,p.z,o);
+            }
+            const point=(key,tx,tz)=>offer(key,Math.hypot(tx-x,tz-z),tx,tz);
+            // The well platform is not walkable. Use the stern access point when berthed.
+            if(voyage.at!=='C'&&treeGroups[voyage.at])point('Wellhead',1.28,0);
+            const hoses=hoseGroups.find(([key,g])=>key===voyage.at&&g.visible)?.[1];
+            if(hoses){
+                for(const [key,name] of [['WingHose','rigup_PORT_wing_to_choke_DECK'],['ReinjectionHose','rigup_PORT_reinjection_to_production_DECK']]){
+                    const obj=hoses.getObjectByName(name);if(!obj)continue;
+                    const p=rig.worldToLocal(obj.getWorldPosition(V(0,0,0)));
+                    // Use the deck-side hose segment just before the fitting, not a point inside its host skid.
+                    point(key,p.x-(key==='WingHose'?1.16:1.04),p.z);
+                }
+            }
+            if(nearCabinDoor())list.push({key:'DataCabin',dist:0});
+            for(const [side,key] of [['gas','BurnerBoomGas'],['oil','BurnerBoomOil']]){
+                if(!rig.getObjectByName(key))continue;
+                const p=BOOM_FEET[side];point(key,p.x,p.z);
+                // The bridge blocks the main deck's view. Safe observation stations are on the deck aft of it.
+                point(key,38.2,side==='gas'?-6.22:6.22);
+            }
+            return list.sort((a,b)=>a.dist-b.dist||a.key.localeCompare(b.key));
+        }
+        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing);}
+        function deckWalkBlocked(){return !!(document.querySelector('dialog[open]')||!id('lineup-overlay').hidden||!id('menu-sheet').hidden||!id('ofu-choke-assembly-screen').hidden);}
+        function clearWalkOffer(){
+            walkStation.current=null;id('walk-interaction').hidden=true;id('walk-action').removeAttribute('data-equipment');
+        }
+        function paintWalkOffer(now=performance.now(),force=false){
+            if(!deckWalkActive()||deckWalkBlocked()||walkStation.inspect){clearWalkOffer();return;}
+            if(!force&&now<walkStation.next)return;
+            walkStation.next=now+90;
+            const candidates=walkCandidates(),best=candidates.find(a=>a.dist<=reach),current=candidates.find(a=>a.key===walkStation.current);
+            const key=current&&(!best||current.dist<=best.dist+.24)?current.key:best?.key||null;
+            if(walkStation.opened&&!candidates.some(c=>c.key===walkStation.opened)){
+                const shouldFocus=id('dashboard').contains(document.activeElement);
+                if(selectedMachine===walkStation.opened){id('dashboard').classList.remove('equipment-open');selectedMachine=null;}
+                walkStation.opened=null;
+                if(shouldFocus)id('btn-f').focus({preventScroll:true});
+            }
+            const button=id('walk-action'),prompt=id('walk-prompt'),box=id('walk-interaction'),wasFocused=document.activeElement===button;
+            box.hidden=false;
+            if(key){
+                const title=walkTitle(key),label=key==='DataCabin'?'Enter lab cabin':'Interact';
+                if(button.dataset.equipment!==key||id('walk-target-title').textContent!==title){
+                    button.dataset.equipment=key;id('walk-target-title').textContent=title;
+                    id('walk-target-action').textContent=label+(matchMedia('(pointer:fine)').matches?' · E':'');
+                    button.setAttribute('aria-label',label+': '+title);
+                }
+            }else button.removeAttribute('data-equipment');
+            walkStation.current=key;
+            button.hidden=!key;prompt.hidden=!!key;
+            if(!key&&wasFocused)id('btn-f').focus({preventScroll:true});
+        }
+        function requestWalkInteraction(key=walkStation.current){
+            if(!key||!deckWalkActive()||deckWalkBlocked()||!walkCandidates().some(c=>c.key===key&&c.dist<=(key===walkStation.current?stayReach:reach)))return;
+            stopOperatorMovement();
+            if(key==='DataCabin'){enterDataCabin();clearWalkOffer();return;}
+            if(key==='Separator'||key==='DeckCrane'){
+                walkStation.inspect=key;handleSelection(key);
+                const opened=key==='Separator'?separatorView:craneControls?.active;
+                if(opened){
+                    if(key==='DeckCrane'){
+                        const drill=!!(craneJobPanel&&deckCrane?.workSpots?.hose&&deckCrane.workSpots.reinjection&&wingEndpoints());
+                        id('walk-crane-hose').hidden=!drill;
+                        id('walk-crane-note').hidden=drill;
+                    }
+                    id('walk-return').hidden=false;id('walk-return').focus({preventScroll:true});return;}
+                walkStation.inspect=null;return;
+            }
+            handleSelection(key);walkStation.opened=key;
+            addWalkCheck(id('dynamic-ui'),key);
+            if(key==='BurnerBoomGas'||key==='BurnerBoomOil'){
+                const zoom=document.createElement('button');zoom.type='button';zoom.className='walk-bow-view';zoom.textContent='Look at this boom';
+                zoom.onclick=()=>{
+                    walkStation.inspect=key;setOperatorView(false);
+                    const tip=boomTips[key==='BurnerBoomGas'?'gas':'oil'];
+                    fitDeckInspection(rig.localToWorld(tip.clone().add(V(-1.7,0,0))),[7.5,3.2,3],V(.1,.63,key==='BurnerBoomGas'?-1:1),.04);
+                    id('walk-return').hidden=false;id('walk-return').focus({preventScroll:true});
+                };id('dynamic-ui').prepend(zoom);
+            }
+            id('close-equipment').focus({preventScroll:true});
+        }
+        function finishWalkInspection(){
+            const key=walkStation.inspect;if(!key)return;
+            walkStation.inspect=null;id('walk-return').hidden=true;
+            if(key==='Separator'&&separatorView)restoreSeparatorView();
+            if(key==='DeckCrane'){
+                if(craneJobPanel?.active)craneJobPanel.close();
+                if(craneControls?.active)craneControls.close();
+                id('walk-crane-hose').hidden=true;id('walk-crane-note').hidden=true;
+            }
+            if(voyage.sailing||dataCabin.mode!=='deck')return;
+            setOperatorView(true);paintWalkOffer(performance.now(),true);
+            (id('walk-action').hidden?id('btn-f'):id('walk-action')).focus({preventScroll:true});
+        }
+        const walkChecks={
+            SSV:['Identify the separate cabinet on the SSV skid.','ESD cabinet','Oil-level display'],
+            AirCompressors:['Identify the visible feature used to lift the package.','Lifting frame','Cooling louvers'],
+            ReinjectionPump:['Which line is shown on this pump?','Cyan rig-up to the tree','Oil line to the burner'],
+            WingHose:['Which line are you inspecting?','Orange wing-to-choke hose','Cyan reinjection hose'],
+            ReinjectionHose:['Which line are you inspecting?','Cyan reinjection hose','Orange wing-to-choke hose'],
+            BurnerBoomGas:['Which side carries the gas boom?','Port','Starboard'],
+            BurnerBoomOil:['Which side carries the oil boom?','Starboard','Port']
+        };
+        function addWalkCheck(ui,key){
+            const check=walkChecks[key];if(!check)return;
+            const group=document.createElement('fieldset');group.className='walk-inspect';
+            const legend=document.createElement('legend');legend.textContent='Equipment check';group.append(legend);
+            const question=document.createElement('p');question.textContent=check[0];group.append(question);
+            const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Identification only. These choices do not change the simulation.';
+            const answers=key==='BurnerBoomOil'||key==='WingHose'||key==='AirCompressors'?[2,1]:[1,2];
+            for(const index of answers){
+                const button=document.createElement('button');button.type='button';button.textContent=check[index];
+                button.onclick=()=>{status.textContent=index===1?'Correct: '+check[1]+'.':'Not quite. Look at the unit and try again.';};group.append(button);
+            }
+            group.append(status);ui.append(group);
+        }
         const operatorRay=new THREE.Raycaster();
         function groundOffshoreOperator(){
             const deck=vessel?.getObjectByName('Deck');if(!worker||!deck)return;
@@ -2833,6 +3150,11 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0, 1.9, 4).applyQuaternion(worker.quaternion))));
                 }
             }
+
+            if(walkStation.inspect==='DeckCrane'&&!craneControls?.active||walkStation.inspect==='Separator'&&!separatorView){
+                walkStation.inspect=null;id('walk-return').hidden=true;id('walk-crane-hose').hidden=true;id('walk-crane-note').hidden=true;
+            }
+            paintWalkOffer(now);
 
             // well pressure follows the choke (training index, not PSI)
             if (sim.isOpen && sim.choke > 0) {
@@ -2876,8 +3198,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             tickChemical(now);
             tickOilManifold(now);
             tickDataCabin(now);
-            tickVoyage(now);
-            craneJobPanel?.tick(now);craneControls?.tick(now);deckCrane?.tick?.(now);
+            tickVoyage(now);tickArrivalRigUp(now);
+            craneJobPanel?.tick(now);craneControls?.tick(now);deckCrane?.tick?.(now);craneWorkFit(false,now);
             if (id("ofu-choke-assembly-screen").hidden) renderer.render(scene, camera);
         }
         // Scenario mode. Uses the native separator model; no persistence or network.

@@ -1,0 +1,51 @@
+/* Match the native artwork ratio and keep the text inside its unprinted area. */
+#certificateSection #certificateCard[data-ofu-ornamental] {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 920px) !important;
+  aspect-ratio: 716 / 555;
+  padding: 0 !important;
+  display: block;
+  background-size: 100% 100% !important;
+  background-image: linear-gradient(to bottom,rgba(255,255,255,.10),rgba(255,255,255,.16)),url("../Bank/quiz.png") !important;
+}
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-lines {
+  position: absolute;
+  inset: 28% 13% 39%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-lines > * { margin: 0 !important; }
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-header { font-size: 2.3cqw !important; line-height: 1.07 !important; }
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-title { font-size: 4.8cqw !important; line-height: .98 !important; text-wrap: balance !important; }
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-name { display: inline; max-width: none; }
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-title[data-long-name] { font-size: 4cqw !important; }
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-subtitle { font-size: 3.05cqw !important; line-height: 1.05 !important; }
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-content { font-size: 2.7cqw !important; line-height: 1.05 !important; }
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-footer {
+  position: absolute;
+  top: 61.35% !important;
+  left: 12% !important; right: 12% !important;
+  inset-inline: 12% !important;
+  width: auto !important;
+  margin: 0 !important;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr) minmax(0, 1.25fr) !important;
+  gap: 1cqw !important;
+  font-size: 2.2cqw !important;
+  line-height: 1.04 !important;
+}
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-footer span {
+  margin-top: .40cqw !important;
+  font-size: 2.36cqw !important;
+  line-height: 1.06 !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 560px) {
+  #certificateSection #certificateCard[data-ofu-ornamental]:not([data-pdf-capture]) { width: calc(100% + 20px) !important; margin-inline: -10px; }
+}
+
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-title { padding: 0 !important; }
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-lines > * { min-width: 0; }
+#certificateSection #certificateCard[data-ofu-ornamental] .certificate-content:last-child { font-size: 2.45cqw !important; line-height: 1.03 !important; }

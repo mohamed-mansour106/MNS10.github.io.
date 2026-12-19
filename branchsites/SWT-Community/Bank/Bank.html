@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="bank-exam.css?v=case-mix-1" />
     <title>Questions' Bank</title>
   <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>#studyAgainResult{display:flex;width:fit-content;align-items:center;min-height:44px;margin-top:8px;text-decoration:none} #studyAgainResult[hidden]{display:none!important} #ofu-bank-review{scroll-margin-top:88px}</style>
 </head>
   <body>
     <div class="app">
@@ -112,11 +113,12 @@
               </div>
               <button id="showCertBtn" class="btn primary">View Certificate</button>
               <button id="restartBtn" class="btn primary">Start Over</button>
+              <a id="studyAgainResult" class="btn ghost" href="#ofu-bank-review" hidden>Study Again</a>
             </div>
           </div>
 
           <div class="analysis">
-            <h3>Detailed Analysis</h3>
+            <h3 id="ofu-bank-review" tabindex="-1">Detailed Analysis</h3>
             <div id="analysisList" class="analysis-list"></div>
           </div>
         </section>
@@ -177,7 +179,7 @@
         <p>You scored less than 50%. Study a bit more and try again.</p>
         <div class="modal-actions">
           <button id="failedCloseBtn" class="btn primary">OK</button>
-          <a class="btn ghost" href="Transfer-pump.html">Study Again</a>
+          <a id="studyAgainFromModal" class="btn ghost" href="#ofu-bank-review">Study Again</a>
         </div>
       </div>
     </div>
@@ -197,6 +199,34 @@
 <!-- Exam JavaScript -->
 <script src="script.js?v=case-mix-2"></script>
 <script src="bank-practice.js?v=case-mix-2"></script>
+<script id="ofu-bank-study-again">
+(() => {
+  'use strict';
+  const result = document.getElementById('resultSection');
+  const score = document.getElementById('scoreValue');
+  const answers = document.getElementById('analysisList');
+  const action = document.getElementById('studyAgainResult');
+  const heading = document.getElementById('ofu-bank-review');
+  function syncAction() {
+    const match = /^([0-9]+)%$/.exec(score.textContent.trim());
+    action.hidden = result.classList.contains('hidden') || !match || Number(match[1]) >= 50 || !answers.firstElementChild;
+  }
+  const observer = new MutationObserver(syncAction);
+  observer.observe(result, { attributes: true, attributeFilter: ['class'] });
+  observer.observe(score, { childList: true, subtree: true, characterData: true });
+  observer.observe(answers, { childList: true });
+  syncAction();
+  function openReview(event) {
+    event.preventDefault();
+    if (result.classList.contains('hidden') || !answers.firstElementChild) return;
+    document.getElementById('failedModal').classList.add('hidden');
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start' });
+  }
+  action.addEventListener('click', openReview);
+  document.getElementById('studyAgainFromModal').addEventListener('click', openReview);
+})();
+</script>
 </body>
 </html>
 

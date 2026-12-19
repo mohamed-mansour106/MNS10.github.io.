@@ -206,6 +206,17 @@ canvas{position:absolute;inset:0;touch-action:none}
 #dashboard.equipment-open,#dashboard.gauges-open{display:block}
 #dashboard .dash-section{border:none;display:none;overflow:visible;padding:0;color:var(--new-text);font:13px/1.32 system-ui}
 #dashboard.equipment-open .equipment-tray,#dashboard.gauges-open .gauges-tray{display:block}
+#walk-valve-status{position:fixed;z-index:1050;top:calc(max(8px,env(safe-area-inset-top)) + 64px);left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;pointer-events:none;background:#123a36f8;color:#d5ffed;border:1px solid #89cfbd;border-radius:8px;margin:0;padding:7px 10px;font:700 12px system-ui}
+.sand-wheel-demo{padding:4px 0 5px}
+.sand-wheel-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sand-wheel-actions button{border:1px solid #6a8696;border-radius:8px;background:#183847;color:#edf8fb;padding:6px 5px;min-height:54px;font:700 12px/1.12 system-ui;touch-action:manipulation}
+.sand-wheel-actions button b,.sand-wheel-actions button span{display:block}
+.sand-wheel-actions button span{margin-top:4px;font-size:13px;color:#d8e6ec}
+.sand-wheel-actions button small{display:block;margin-top:3px;color:#bedadf;font-size:10px}
+.sand-wheel-actions button[aria-disabled=true]{cursor:progress}
+.sand-wheel-actions button[data-state=open]{background:#164e47;border-color:#85c7b2}.sand-wheel-actions button[data-state=open] span{color:#c6ffe7}
+.sand-wheel-actions button:focus-visible{outline:2px solid #c6ffe7;outline-offset:1px}
+#sand-wheel-note{font:11px/1.22 system-ui;color:#c6dce4;text-align:left;margin:4px 0 0}
 #dashboard .dash-section h4{text-align:left}#equipment-name{font:700 14px/1.2 system-ui;text-align:left;color:#c7fff0;margin:0 0 4px}
 #dynamic-ui{min-height:0;display:block;height:auto;line-height:1.35;text-align:left}#dynamic-ui .ctx-info{font-size:13px;color:#d1e8f2}
 .gauge-container{padding:6px 16px;justify-content:center;gap:40px}.move-controls{margin:0 auto}.btn-ctrl{min-width:44px;min-height:44px}
@@ -868,6 +879,7 @@ body:has(dialog[open]) :is(#dashboard,#separator-panel,#menu-sheet,#ofu-crane-pa
         <button id="walk-action" type="button" hidden><span id="walk-target-title"></span><small id="walk-target-action"></small></button>
     </aside>
     <button id="walk-return" type="button" hidden>Return to operator</button>
+    <p id="walk-valve-status" role="status" hidden></p>
     <div id="dashboard">
         <div class="dash-section equipment-tray">
             <div class="section-head"><h4>Equipment controls</h4><button class="panel-close" type="button" id="close-equipment">Close</button></div>
@@ -1206,7 +1218,7 @@ return fitSeparatorInterior;})();
                 ${detailed ? '<p class="choke-hint">Gate valves are visual only. The gauges and the separator feed follow the well state and choke opening.</p><div id="choke-part-status" role="status"></div>' : '<p class="choke-hint">The interactive choke model could not load.</p>'}</div>`;
             ui.querySelector('.well-control').addEventListener('click',()=>{sim.isOpen=!sim.isOpen;refreshChokePanel();});
             ui.querySelector('input').addEventListener('input',e=>setChokeValue(Number(e.target.value)));
-            for (const b of ui.querySelectorAll('[data-gate]')) b.addEventListener('click', () => activateGateOrChoke(Number(b.dataset.gate)));
+            for (const b of ui.querySelectorAll('[data-gate]')) b.addEventListener('click', () => {const gate=Number(b.dataset.gate);if(isWorkerView){if(canTouchChokeGate(gate))startChokeAction(gate);}else activateGateOrChoke(gate);});
             ui.querySelector('#choke-minus')?.addEventListener('click',()=>{latestChokeHint='';setChokeValue(sim.choke-2);});
             ui.querySelector('#choke-plus')?.addEventListener('click',()=>activateGateOrChoke(5));
             refreshChokePanel();
@@ -1750,6 +1762,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         }
         function insertDeckModel(key,gltf){
             const d=deckModels[key],m=gltf.scene;m.name=key;m.position.set(...d.p);vessel.add(m);removeNames(vessel,n=>d.old.test(n)&&!m.getObjectByName(n));
+            if(key==='SandFilter')fitSandWheels(m);
             const oldPipe=vessel.getObjectByName(key==='SandFilter'?'fl_2_seg2':'fl_4_seg2');if(!oldPipe)return;
             const std=streams.fl?.mat||oldPipe.material,steam=streams.steam?.mat||oldPipe.material;
             const install=(name,pts,r,mat)=>{const meshGroup=scenePipe(vessel,name,pts,r,mat);meshGroup.traverse(o=>o.layers.enable(2));};
@@ -2097,6 +2110,162 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             AirCompressors:{pos:[36.3,7.2,4.2],name:'Air Compressor',desc:'Skid-mounted compressor package with a lifting frame, acoustic enclosure, cooling louvers and a service control panel. Instrument air is shown for context only.'},
             DataCabin:{pos:[36.5,7.5,1.0],name:'Data Acquisition Cabin',desc:'The lab cabin where test data is recorded and monitored.'}
         };
+        // Independent handwheel animations for familiarization. No connection to the process model.
+        const sandWheelSpec={inlet:['Process inlet','sandf_isolation_wheel_wheel_'],drain:['Solids drain','sandf_sand_drain_wheel_']};
+        const sandWheels={inlet:{open:true,angle:0},drain:{open:false,angle:0}};
+        function fitSandWheels(pack){
+            for(const [key,[,prefix]] of Object.entries(sandWheelSpec)){
+                const parts=['hub','rim','spokes'].map(s=>pack.getObjectByName(prefix+s));
+                const parent=parts[1]?.parent;if(!parent||parts.some(p=>!p||p.parent!==parent))continue;
+                const wheel=new THREE.Group();wheel.name='Sand filter '+key+' handwheel';wheel.userData.demoSandWheel=key;
+                wheel.position.copy(parts[1].position);parent.add(wheel);
+                for(const part of parts){part.position.sub(wheel.position);wheel.add(part);}
+                sandWheels[key].wheel=wheel;
+            }
+        }
+        function sandWheelFromObject(o){
+            for(let node=o;node&&node!==scene;node=node.parent)if(node.userData.demoSandWheel)return node.userData.demoSandWheel;
+            return null;
+        }
+        function canDemoSandWheel(key){
+            if(!sandWheels[key]?.wheel||sandCase.berth||voyage.sailing||arrivalBusy()||separatorView||chokeView||tankView||craneControls?.active||deckWalkBlocked())return false;
+            return !isWorkerView||walkCandidates().some(c=>c.key==='SandFilter'&&c.dist<=(walkStation.current==='SandFilter'?stayReach:reach));
+        }
+        function paintSandWheelDemo(){
+            for(const [key,[name]] of Object.entries(sandWheelSpec)){
+                const button=id('sand-wheel-'+key),d=sandWheels[key],value=d.open?'Open':'Closed';
+                if(!button)continue;
+                button.dataset.state=value.toLowerCase();button.setAttribute('aria-pressed',String(d.open));
+                button.setAttribute('aria-label',name);button.querySelector('span').textContent=value;
+                button.setAttribute('aria-disabled',String(!!sandAction));
+                button.querySelector('small').textContent=sandAction?.key===key?'Operator turning…':d.open?'Close':'Open';
+            }
+        }
+        function addSandWheelDemo(ui){
+            if(!Object.values(sandWheels).every(d=>d.wheel))return;
+            const card=document.createElement('section');card.className='sand-wheel-demo';card.setAttribute('aria-label','Simulated Sand Filter valves');
+            card.innerHTML=`<div class="sand-wheel-actions">${Object.entries(sandWheelSpec).map(([key,[name]])=>`<button type="button" id="sand-wheel-${key}" aria-describedby="sand-wheel-note"><b>${name}</b><span></span><small></small></button>`).join('')}</div><p id="sand-wheel-note">Animation only. No process-flow changes.</p>`;
+            ui.prepend(card);
+            for(const key of Object.keys(sandWheelSpec))id('sand-wheel-'+key).onclick=()=>startSandAction(key);
+            paintSandWheelDemo();
+        }
+        let sandAction=null;
+        const sandSmooth=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
+        function aimSandBone(bone,child,wanted){
+            bone.updateWorldMatrix(true,true);
+            const a=bone.getWorldPosition(V(0,0,0));
+            const from=child.getWorldPosition(V(0,0,0)).sub(a).normalize(),to=wanted.clone().sub(a).normalize();
+            const q=bone.parent.getWorldQuaternion(new THREE.Quaternion());
+            const rot=new THREE.Quaternion().setFromUnitVectors(from,to);
+            bone.quaternion.premultiply(q.clone().invert().multiply(rot).multiply(q));
+            bone.updateWorldMatrix(true,true);
+        }
+        function solveSandLimb(joint,mid,end,target,pole){
+            joint.updateWorldMatrix(true,true);
+            const a=joint.getWorldPosition(V(0,0,0)),b=mid.getWorldPosition(V(0,0,0)),c=end.getWorldPosition(V(0,0,0));
+            const u=a.distanceTo(b),v=b.distanceTo(c),dir=target.clone().sub(a),dist=Math.max(Math.abs(u-v)+.003,Math.min(u+v-.003,dir.length()));
+            dir.normalize();
+            const side=pole.clone().addScaledVector(dir,-pole.dot(dir)).normalize();
+            const along=(u*u+dist*dist-v*v)/(2*dist),bend=Math.sqrt(Math.max(0,u*u-along*along));
+            aimSandBone(joint,mid,a.clone().addScaledVector(dir,along).addScaledVector(side,bend));
+            aimSandBone(mid,end,a.clone().addScaledVector(dir,dist));
+        }
+        function canTouchChokeGate(key){
+            return !!(!sandAction&&deckWalkActive()&&!deckWalkBlocked()&&chokeWheels[key-1]?.obj&&
+                walkCandidates().some(c=>c.key==='ChokeManifold'&&c.dist<=(walkStation.current==='ChokeManifold'?stayReach:reach)));
+        }
+        function chokeGateFromObject(object){
+            for(let n=object;n&&n!==manifoldMesh;n=n.parent){const m=/^Valve_([1-4])_Wheel(?:_|$)/.exec(n.name);if(m)return Number(m[1]);}
+            return null;
+        }
+        function startSandAction(key){
+            if(canDemoSandWheel(key))startValveAction('sand',key,sandWheels[key]);
+        }
+        function startChokeAction(key){
+            if(!canTouchChokeGate(key))return;
+            const gate=chokeWheels[key-1];
+            startValveAction('choke',key,{open:gate.open,angle:gate.angle,wheel:gate.obj,gate});
+        }
+        function valveNotice(text){
+            const box=id('walk-valve-status');box.hidden=false;box.textContent=text;box.dataset.hideAt=String(performance.now()+3900);
+        }
+        function makePreviewAccessStep(x,y,z,yaw){
+            const platform=new THREE.Group();platform.name='Fictional simulator access platform';
+            platform.position.set(x,y,z);platform.rotation.y=yaw;
+            const steel=new THREE.MeshStandardMaterial({color:0x394b57,roughness:.85});
+            const tread=new THREE.MeshStandardMaterial({color:0xa5afb7,roughness:.84});
+            const edge=new THREE.MeshStandardMaterial({color:0xe1ad36,roughness:.74});
+            const part=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);platform.add(o);};
+            for(const [level,back,depth] of [[.21,-.80,.29],[.42,-.52,.29],[.63,-.04,.68]]){
+                part(.64,.052,depth,tread,0,level-.026,back);
+                part(.66,.028,.036,edge,0,level-.012,back-depth/2);
+                for(const x of [-.28,.28])for(const z of [back-depth/2+.08,back+depth/2-.08])part(.042,level-.052,.042,steel,x,(level-.052)/2,z);
+            }
+            rig.add(platform);return platform;
+        }
+        function startValveAction(kind,key,d){
+            if(sandAction||!worker)return;
+            const bones={};
+            worker.traverse(o=>{if(o.isBone)bones[o.name]=o;});
+            const names=['upper_armL','forearmL','handL','upper_armR','forearmR','handR','thighL','shinL','footL','thighR','shinR','footR'];
+            if(!names.every(n=>bones[n]))return;
+            stopOperatorMovement();
+            const wheel=rig.worldToLocal(d.wheel.getWorldPosition(V(0,0,0))),high=kind==='sand'&&key==='inlet',low=kind==='sand'&&key==='drain';
+            const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const ox=high?-.45:low?.10:key%2===1?-.14:.14,oz=high?-.34:low?.58:key<=2?.62:-.62;
+            const position=V(wheel.x+ox,DECK+(high?.61:low?-.28:0),wheel.z+oz),yaw=Math.atan2(-ox,-oz);
+            const saved={p:worker.position.clone(),q:worker.quaternion.clone(),bones:names.map(n=>[bones[n],bones[n].quaternion.clone()]),cx:camera.position.clone(),target:controls.target.clone(),ctrl:controls.enabled};
+            worker.position.copy(position);groundOffshoreOperator();const floor=worker.position.y;
+            const step=high?makePreviewAccessStep(position.x,floor-.008,position.z,yaw):null;
+            worker.position.y=floor+(high?.63:low?-.49:0);position.y=worker.position.y;
+            worker.rotation.y=yaw;worker.updateWorldMatrix(true,true);
+            const layers=new Map(),show=root=>root?.traverse(o=>{if(o.isMesh||o.isLight){layers.set(o,o.layers.mask);o.layers.enable(7);}});
+            saved.mask=camera.layers.mask;saved.layers=layers;
+            if(kind==='choke'){
+                for(const root of [worker,manifoldMesh,vessel?.getObjectByName('Deck'),...scene.children.filter(o=>o.isLight)])show(root);
+                camera.layers.set(7);
+            }
+            const r=bones.upper_armR.getWorldPosition(V(0,0,0)),l=bones.upper_armL.getWorldPosition(V(0,0,0)),center=d.wheel.getWorldPosition(V(0,0,0));
+            const arm=r.distanceTo(center)<=l.distanceTo(center)?'R':'L';
+            sandAction={kind,key,d,bones,step,arm,saved,t:performance.now(),high,low,reduced,position,wheel,yaw,open:!d.open,angle:d.angle};
+            const surface=V(wheel.x+ox*.47,high?8.05:low?7.13:wheel.y-.15,wheel.z+oz*.50);
+            const dir=high?V(-1,.86,-.64):low?V(-.68,1.06,1):V(key===3?.77:-.77,1.26,key<=2?.79:-.79);
+            fitDeckInspection(rig.localToWorld(surface),high?[.77,1.18,.88]:[.82,1.04,.90],dir,high?.53:.37);
+            controls.enabled=false;id('compact-nav').inert=true;id('operator-movement').hidden=true;id('walk-interaction').hidden=true;
+            paintSandWheelDemo();valveNotice(kind==='choke'?'Gate valve '+key+' · Operator turning':(key==='inlet'?'Process inlet · Simulator access step':'Solids drain · Operator turning'));
+        }
+        const valveGripArc=a=>a.low?Math.max(-.69,Math.min(.69,(a.d.angle-a.angle)*.5)):(a.d.angle-a.angle)*.75;
+        function tickSandAction(now){
+            const a=sandAction;if(!a){const box=id('walk-valve-status');if(!box.hidden&&now>=Number(box.dataset.hideAt))box.hidden=true;return false;}
+            const e=now-a.t, reach=sandSmooth(e/470),turn=sandSmooth((e-490)/720),release=sandSmooth((e-1220)/390), end=e>= (a.reduced?810:2100);
+            const grip=a.reduced?(e>200?1:0):reach*(1-release),rotation=a.reduced?(e>320?1:0):turn;
+            const dest=a.kind==='choke'?(a.open?1.65:0):(a.open?0:Math.PI*2/3);
+            a.d.angle=a.angle+(dest-a.angle)*rotation;
+            if(a.d.gate){const g=a.d.gate;g.goal=g.angle=a.d.angle;if(rotation>=1&&g.open!==a.open){g.open=a.open;g.wanted=g.open?.068:0;g.tag.classList.toggle('on',g.open);latestChokeHint='Gate Valve '+a.key+': '+(g.open?'Open':'Closed');refreshChokePanel();}}
+            else a.d.wheel.rotation.y=a.d.angle;
+            if(rotation>=1&&a.d.open!==a.open){a.d.open=a.open;paintSandWheelDemo();}
+            if(a.low){
+                for(const side of ['L','R']){
+                    const x=side==='L'?-.14:.14,foot=worker.localToWorld(V(x,.60,-.045));
+                    const pole=worker.localToWorld(V(0,0,1)).sub(worker.getWorldPosition(V(0,0,0)));
+                    solveSandLimb(a.bones['thigh'+side],a.bones['shin'+side],a.bones['foot'+side],foot,pole);
+                }
+            }
+            const natural=a.bones['hand'+a.arm].getWorldPosition(V(0,0,0));
+            const rimAngle=Math.atan2(a.position.z-a.wheel.z,a.position.x-a.wheel.x)+valveGripArc(a);
+            const radius=a.kind==='choke'?.237:.145;
+            const gripPoint=rig.localToWorld(V(a.wheel.x+Math.cos(rimAngle)*radius,a.wheel.y+.027,a.wheel.z+Math.sin(rimAngle)*radius));
+            const pole=worker.localToWorld(V(a.arm==='L'?-.75:.75,-.4,.12)).sub(worker.getWorldPosition(V(0,0,0)));
+            solveSandLimb(a.bones['upper_arm'+a.arm],a.bones['forearm'+a.arm],a.bones['hand'+a.arm],natural.lerp(gripPoint,grip),pole);
+            if(end){
+                worker.position.copy(a.saved.p);worker.quaternion.copy(a.saved.q);for(const [bone,q] of a.saved.bones)bone.quaternion.copy(q);
+                camera.layers.mask=a.saved.mask;for(const [obj,mask] of a.saved.layers)obj.layers.mask=mask;
+                if(a.step){a.step.parent?.remove(a.step);const materials=new Set();a.step.traverse(o=>{if(o.isMesh){o.geometry.dispose();materials.add(o.material);}});materials.forEach(m=>m.dispose());}
+                controls.target.copy(a.saved.target);camera.position.copy(a.saved.cx);controls.update();controls.enabled=a.saved.ctrl;
+                id('compact-nav').inert=false;id('operator-movement').hidden=!isWorkerView;sandAction=null;paintSandWheelDemo();valveNotice((a.kind==='choke'?'Gate valve '+a.key:a.key==='inlet'?'Process inlet':'Solids drain')+' · '+(a.open?'Open':'Closed'));
+            }
+            return true;
+        }
         function buildContextPanel(ui,key){
             const u=CONTEXT_UNITS[key];
             if(key==='HeatExchanger'&&window.OFUEquipmentLessons?.fill){
@@ -2109,7 +2278,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 const active=!!sandCase.berth;
                 window.OFUEquipmentLessons.fill(ui,key,{caseMode:active,openCase:()=>startSandCase(),choose:mode=>{
                     if(sandCase.berth&&sandCase.phase===2){sandCase.compared.add(mode);drawSandCase(sandCase.compared.size===2?'Both modes compared. Open the debrief.':'One of two modes compared.');}
-                }});return;
+                }});if(!active)addSandWheelDemo(ui);return;
             }
             if(key==='SSV'&&ssvCase.berth){ui.innerHTML='<div class="ctx-info"><b>Surface Safety Valve and ESD cabinet</b><br>The skid shows the valve body, actuator and separate cabinet. This model has no active trip input or flow interlock.</div>';return;}
             if(key==='OilManifold'){buildOilManifoldPanel(ui);return;}
@@ -2805,13 +2974,26 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             document.addEventListener('visibilitychange',()=>{if(document.hidden)stopOperatorMovement();});
             const surface = renderer.domElement;
             let touchOrigin = null;
-            surface.addEventListener('pointerdown', e => { touchOrigin = e.isPrimary ? [e.clientX,e.clientY] : null; });
-            surface.addEventListener('pointermove', e => { if(touchOrigin && Math.hypot(e.clientX-touchOrigin[0],e.clientY-touchOrigin[1]) > 7) touchOrigin=null; });
-            surface.addEventListener('pointercancel', () => { touchOrigin = null; });
+            let tiltGesture=null;
+            surface.addEventListener('pointerdown',e=>{
+                touchOrigin=e.isPrimary?[e.clientX,e.clientY]:null;
+                tiltGesture=e.isPrimary&&deckWalkActive()&&!deckWalkBlocked()&&!sandAction?{pointer:e.pointerId,y:e.clientY,drag:false}:null;
+            });
+            surface.addEventListener('pointermove',e=>{
+                if(touchOrigin&&Math.hypot(e.clientX-touchOrigin[0],e.clientY-touchOrigin[1])>7){
+                    touchOrigin=null;
+                    if(tiltGesture?.pointer===e.pointerId){tiltGesture.drag=true;surface.setPointerCapture(e.pointerId);}
+                }
+                if(tiltGesture?.pointer===e.pointerId&&tiltGesture.drag){
+                    operatorTilt=Math.max(-.49,Math.min(1.20,operatorTilt+(e.clientY-tiltGesture.y)*.0105));
+                    tiltGesture.y=e.clientY;
+                }
+            });
+            surface.addEventListener('pointercancel',()=>{touchOrigin=null;tiltGesture=null;});
             surface.addEventListener('pointerup', (e) => {
                 const start = touchOrigin;
-                touchOrigin = null;
-                if(arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
+                touchOrigin = null;tiltGesture=null;
+                if(sandAction || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
                 const bounds = renderer.domElement.getBoundingClientRect();
                 const px = (e.clientX - bounds.left) / bounds.width;
@@ -2824,7 +3006,14 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 if(hits.length > 0) {
                     const hitMesh = hits[0].object;
                     if(dataCabin.mode!=='deck'){if(/^(FieldNotes Pro Display|Live Charts Display)$/.test(hitMesh.name)){if(dataCabin.mode==='standing')sitInDataCabin();else openFieldNotes();}return;}
-                    if(isWorkerView)return; // On deck, use the explicit nearby button; no remote raycast actuation.
+                    const sandWheel=sandWheelFromObject(hitMesh);
+                    if(sandWheel&&canDemoSandWheel(sandWheel)){
+                        if(!isWorkerView&&(selectedMachine!=='SandFilter'||!id('dashboard').classList.contains('equipment-open')))handleSelection('SandFilter');
+                        startSandAction(sandWheel);return;
+                    }
+                    const chokeGate=chokeGateFromObject(hitMesh);
+                    if(chokeGate&&canTouchChokeGate(chokeGate)){startChokeAction(chokeGate);return;}
+                    if(isWorkerView)return; // Other nearby equipment keeps its explicit Interact button.
                     if(hitMesh.name==='Sea')return;
                     let a=hitMesh;
                     while(a&&a!==scene){
@@ -2872,7 +3061,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         }
         function toggleCamera() {
             craneControls?.close();
-            if (!controls || !worker || arrivalBusy()) return;
+            if (!controls || !worker || arrivalBusy() || sandAction) return;
             if(leaveDataCabin())return;
             if(separatorView)restoreSeparatorView();
             if (chokeView) restoreManifoldView();
@@ -3019,7 +3208,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             return list.sort((a,b)=>a.dist-b.dist||a.key.localeCompare(b.key));
         }
-        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing);}
+        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction);}
         function deckWalkBlocked(){return !!(document.querySelector('dialog[open]')||!id('lineup-overlay').hidden||!id('menu-sheet').hidden||!id('ofu-choke-assembly-screen').hidden);}
         function clearWalkOffer(){
             walkStation.current=null;id('walk-interaction').hidden=true;id('walk-action').removeAttribute('data-equipment');
@@ -3114,6 +3303,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             group.append(status);ui.append(group);
         }
+        let operatorTilt=0;
         const operatorRay=new THREE.Raycaster();
         function groundOffshoreOperator(){
             const deck=vessel?.getObjectByName('Deck');if(!worker||!deck)return;
@@ -3144,17 +3334,17 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;
                     offshoreOperatorAnimation(now, signedVelocity);
                 }
-                if (!tickDataCabinView(now)&&isWorkerView) {
-                    const offset = new THREE.Vector3(0, 2.6, -5).applyQuaternion(worker.quaternion);
+                if (!tickSandAction(now)&&!tickDataCabinView(now)&&isWorkerView) {
+                    const tilt=Math.sin(operatorTilt),offset=new THREE.Vector3(0,2.6+2.7*tilt,-5+.96*Math.abs(tilt)).applyQuaternion(worker.quaternion);
                     camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));
-                    camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0, 1.9, 4).applyQuaternion(worker.quaternion))));
+                    camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0,1.9-1.45*tilt,4-1.4*Math.abs(tilt)).applyQuaternion(worker.quaternion))));
                 }
             }
 
             if(walkStation.inspect==='DeckCrane'&&!craneControls?.active||walkStation.inspect==='Separator'&&!separatorView){
                 walkStation.inspect=null;id('walk-return').hidden=true;id('walk-crane-hose').hidden=true;id('walk-crane-note').hidden=true;
             }
-            paintWalkOffer(now);
+            if(!sandAction)paintWalkOffer(now);
 
             // well pressure follows the choke (training index, not PSI)
             if (sim.isOpen && sim.choke > 0) {

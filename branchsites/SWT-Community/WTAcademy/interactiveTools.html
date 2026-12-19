@@ -306,9 +306,8 @@
         const to = convTo.value;
         const factorFrom = unitMap[currentType].units[from];
         const factorTo = unitMap[currentType].units[to];
-        const base = value * factorFrom;
-        const result = base / factorTo;
-        convResult.textContent = result.toFixed(4);
+        const result = value / factorFrom * factorTo;
+        convResult.textContent = result !== 0 && Math.abs(result) < 0.0001 ? result.toExponential(6) : result.toFixed(4);
         convUnit.textContent = to;
       }
 

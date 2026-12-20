@@ -585,6 +585,10 @@ function openPanel(id){
     + '<div><h2>'+e.name+'</h2><div class="role">'+e.role+' - '+e.office+'</div></div>'
     + '<div class="badge '+e.status+'">'+stAr(e)+'</div></div>'
     + '<div class="sect"><h3>بيشتغل على</h3><div class="nowtask">'+e.currentTask+'</div></div>'
+    + (e.id === 'cc' ? '<div class="sect" id="adam-ai-directories"><h3>أدلة الذكاء الاصطناعي</h3>'
+      + '<div class="rule" style="display:block"><a href="./ai-tools.html" style="color:#7dd3fc;font-weight:700;display:inline-flex;align-items:center;min-height:44px">دليل أدوات الذكاء الاصطناعي</a><br><span style="opacity:.8">أدوات متصنّفة ومواقع مفيدة</span></div>'
+      + '<div class="rule" style="display:block"><a href="./ai-jobs.html" style="color:#7dd3fc;font-weight:700;display:inline-flex;align-items:center;min-height:44px">دليل AI حسب المهنة</a><br><span style="opacity:.8">اختار شغلك وشوف الأدوات حسب المهمة</span></div>'
+      + '</div>' : '')
     + (e.id === 'cc' ? '<div class="sect" id="adam-sales-platforms"><h3>المواقع ومنصات البيع</h3>'
       + '<div class="rule"><a href="#portfolio" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700">موقع CopyCode</a><br><span style="opacity:.8">نماذج أعمالنا وخدماتنا</span></div>'
       + '<div class="rule"><a href="https://mostaql.com/projects/skill/excel" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700">مستقل</a><br><span style="opacity:.8">طلبات مشاريع Excel</span></div>'

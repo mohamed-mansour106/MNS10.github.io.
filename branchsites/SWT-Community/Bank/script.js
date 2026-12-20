@@ -1223,10 +1223,10 @@ const questions =  [
     explanation: ' in plant wash oil to dissolve salt and break Emulsion  '
   },
   {
-    question: ' What is the unit for Salt in Crude oil ? ',
-    options: [ " PSI ", " PPM ", " PTB  ", " BBL " ],
+    question: "Which oilfield unit reports crude-oil salt content in pounds per thousand barrels?",
+    options: [" PSI ", " PPM ", "PTB", " BBL "],
     correctIndex: 2,
-    explanation: ' the unit for Salt in Crude Oil is PTB = Pound per Thousand Barrels  '
+    explanation: "PTB means pounds per thousand barrels of crude oil. It reports the salt content of the crude sample, not the salinity of a separate water sample."
   },
   {
     question: ' Air Supply is 120 Psi, but Fisher supply gauge is 0 psi, what is the first component to check ? ',
@@ -1241,10 +1241,10 @@ const questions =  [
     explanation: ' Weir plate is a plate separate water compartment from oil compartment, it is holds water which be below oil by density of the liquid and passes oil which be above water to go to oil compartment '
   },
   {
-    question: ' What does PTB stand for ? ',
-    options: [ " Production Per Thousand Barrels ", " Pound Per Tank Barrel ", " Pressure per Thousand Barrel  ", " Pound per Thousand Barrel " ],
+    question: "In a crude-oil salt test, what does PTB stand for?",
+    options: [" Production Per Thousand Barrels ", " Pound Per Tank Barrel ", " Pressure per Thousand Barrel  ", "Pounds per thousand barrels"],
     correctIndex: 3,
-    explanation: ' PTB measure the salinity of water in Crude oil Stands for Pound per Thousand Barrel '
+    explanation: "PTB expresses the salt content of crude oil as pounds of salt per thousand barrels of crude oil."
   },
   {
     question: ' What is the difference between Carry Over and Carry Under ? ',
@@ -1928,10 +1928,10 @@ const questions =  [
       explanation: 'LOT stands for Leak Off Test, used to determine the pressure at which the formation begins to accept fluid.'
   },
   {
-      question: 'What does LVF stand for?',
-      options: ["Liquid Volume Factor", "Level Volume Fraction", "Low Velocity Flow", "Liquid Vapor Fraction"],
+      question: "In multiphase flow metering, what does LVF stand for?",
+      options: ["Liquid Volume Factor", "Liquid Volume Fraction", "Low Velocity Flow", "Liquid Vapor Fraction"],
       correctIndex: 1,
-      explanation: 'LVF stands for Level Volume Fraction, describing the fraction of volume occupied by liquid at a particular level or measurement.'
+      explanation: "LVF is the liquid volumetric flow rate divided by the total liquid and gas volumetric flow rate, with both measured at the same actual conditions."
   },
   {
       question: 'What does LWD stand for?',
@@ -1947,7 +1947,7 @@ const questions =  [
   },
   {
       question: 'What does MDT stand for?',
-      options: ["Modular Formation Dynamic Tester", "Measurement Drilling Tool", "Maximum Downhole Temperature", "Multi-Directional Testing"],
+      options: ["Modular Formation Dynamics Tester", "Measurement Drilling Tool", "Maximum Downhole Temperature", "Multi-Directional Testing"],
       correctIndex: 0,
       explanation: 'MDT stands for Modular Formation Dynamics Tester, a wireline formation testing tool used to obtain pressure and fluid samples.'
   },
@@ -2282,10 +2282,10 @@ const questions =  [
       explanation: 'SC stands for Separator Condition, referring to the pressure and temperature conditions inside the separator.'
   },
   {
-      question: 'What does SCABA stand for?',
+      question: "What does SCBA stand for?",
       options: ["Self-Contained Breathing Apparatus", "Safety Control Air Breathing Assembly", "Surface Controlled Air Breathing Apparatus", "Standard Compressed Air Breathing Arrangement"],
       correctIndex: 0,
-      explanation: 'SCABA stands for Self-Contained Breathing Apparatus, respiratory protection equipment used in hazardous atmospheres.'
+      explanation: "SCBA stands for Self-Contained Breathing Apparatus. It supplies breathing air from a cylinder carried by the wearer."
   },
   {
       question: 'What does SCF stand for?',
@@ -3093,15 +3093,15 @@ const questions =  [
   },
   {
       question: 'Which abbreviation represents equipment worn to protect workers from workplace hazards?',
-      options: ["ESD", "SCABA", "HIPPS", "PPE"],
+      options: ["ESD", "PTW", "HIPPS", "PPE"],
       correctIndex: 3,
       explanation: 'PPE stands for Personal Protective Equipment, including helmets, gloves, safety glasses, and protective clothing.'
   },
   {
       question: 'Which equipment provides respiratory protection in an atmosphere that may contain H2S?',
-      options: ["SCABA", "LCV", "MPFM", "DWT"],
+      options: ["SCBA", "LCV", "MPFM", "DWT"],
       correctIndex: 0,
-      explanation: 'SCABA stands for Self-Contained Breathing Apparatus, providing breathing air independent of the surrounding atmosphere.'
+      explanation: "SCBA stands for Self-Contained Breathing Apparatus. It provides breathing air independent of the surrounding atmosphere."
   },
   {
       question: 'Which gas is represented by H2S and requires special precautions because of its toxicity?',
@@ -3524,10 +3524,10 @@ const questions =  [
       explanation: 'Sep. T stands for Separator Temperature, the temperature inside the separator.'
   },
   {
-      question: 'Which abbreviation represents the liquid level inside a separator?',
+      question: "Which abbreviation identifies the valve that regulates liquid level in a separator?",
       options: ["LCM", "LVF", "DFL", "LCV"],
       correctIndex: 3,
-      explanation: 'LCV is the Level Control Valve used to regulate liquid level. DFL represents Dynamic Fluid Level.'
+      explanation: "LCV stands for Level Control Valve. It regulates liquid discharge to control the level in the separator."
   },
   {
       question: 'Which abbreviation represents the fluid level in a well while it is producing?',
@@ -3656,10 +3656,10 @@ const questions =  [
       explanation: ' THP Tubing Head Pressure .'
   },
   {
-      question: ' What does CHP mean ?',
+      question: "In a wellhead pressure reading, what does CHP stand for?",
       options: [" Casing Head Pressure ", " Control Head Pressure ", " Central Head Pressure ", " Casing High Pressure "],
-      correctIndex: 1,
-      explanation: ' CHP Casing Head Pressure .'
+      correctIndex: 0,
+      explanation: "CHP stands for Casing Head Pressure, the pressure measured at the casing head."
   },
   {
       question: ' What does FLP mean ?',
@@ -4106,7 +4106,7 @@ const questions =  [
   },
   {
     question: "During an H2S survey, the tank hatch area measures 50 ppm H2S. What is the immediate requirement before proceeding with manual gauging?",
-    options: ["Hold your breath while opening the hatch", "Wear a filtered dust mask", "Use Supplied Air Respirator (SCBA) and follow H2S safety protocols", "Stand upwind and use a long stick"],
+    options: ["Hold your breath while opening the hatch", "Wear a filtered dust mask", "Use Self-Contained Breathing Apparatus (SCBA) and follow H2S safety protocols", "Stand upwind and use a long stick"],
     correctIndex: 2,
     explanation: "50 ppm is above the Short Term Exposure Limit (STEL). SCBA or supplied air is mandatory for life safety."
   },

@@ -2557,7 +2557,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             OilManifold:{pos:[27.5,7.3,-4.2],name:'Oil Manifold',desc:'Routes separator oil to the surge tank.'},
             ChemTank:{pos:[14.9,6.9,1.0],name:'Chemical Injection',desc:'Pumps chemicals (demulsifier, corrosion inhibitor) into the flowline at the choke.'},
             Boiler:{pos:[36.3,7.6,-4.0],name:'Steam Boiler',desc:'Supplies steam to the heat exchanger.'},
-            AirCompressors:{pos:[36.3,7.2,4.2],name:'Air Compressor',desc:'Skid-mounted compressor package with a lifting frame, acoustic enclosure, cooling louvers and a service control panel. Instrument air is shown for context only.'},
+            AirCompressors:{pos:[36.3,7.2,4.2],name:'Air Compressor',desc:'Skid-mounted compressor package with a lifting frame, acoustic enclosure, cooling louvers and a service control panel. Practice starting the instrument-air package in the simulator.'},
             DataCabin:{pos:[36.5,7.5,1.0],name:'Data Acquisition Cabin',desc:'The lab cabin where test data is recorded and monitored.'}
         };
         // Independent handwheel animations for familiarization. No connection to the process model.
@@ -2788,6 +2788,105 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             };
             paintSsvDemo();
         }
+        const acDeck={active:null,model:null,parts:{}};
+        function acDeckface(o,label,x,y,z,w=.18,h=.043){
+            const c=document.createElement('canvas');c.width=512;c.height=112;const d=c.getContext('2d');d.fillStyle='#102530';d.fillRect(0,0,c.width,c.height);d.fillStyle='#f6fafa';d.textAlign='center';d.font='bold 77px sans-serif';d.fillText(label,256,83,495);
+            const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),toneMapped:false}));mesh.position.set(x,y,z);o.add(mesh);return mesh;
+        }
+        function acDeckbutton(parent,key,caption,x,y,z,r,color,labelY=-.069){
+            const a=new THREE.Group();a.name=caption+' push button';a.position.set(x,y,z);parent.add(a);
+            const back=new THREE.Mesh(new THREE.CylinderGeometry(r*1.25,r*1.25,.027,26),new THREE.MeshStandardMaterial({color:0x17252f,metalness:.45}));back.rotation.x=Math.PI/2;a.add(back);
+            const cap=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.036,27),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.24,roughness:.49}));cap.rotation.x=Math.PI/2;cap.position.z=.028;cap.userData.acDeckpart=key;a.add(cap);back.userData.acDeckpart=key;
+            const label=acDeckface(a,caption,0,labelY,.028,r*3.5,.047);label.userData.acDeckpart=key;
+            return acDeck.parts[key]={root:a,cap,label:caption,normal:V(0,0,1),press:true};
+        }
+        function acDeckwheel(parent,key,label,x,y,z,color){
+            const g=new THREE.Group();g.name=label+' handwheel';g.position.set(x,y,z);g.userData.acDeckpart=key;parent.add(g);
+            const c=new THREE.MeshStandardMaterial({color,roughness:.50,metalness:.39});g.add(new THREE.Mesh(new THREE.TorusGeometry(.146,.021,10,30),c));
+            for(let i=0;i<3;i++){const o=new THREE.Mesh(new THREE.BoxGeometry(.277,.022,.026),c);o.rotation.z=i*Math.PI/3;g.add(o);}
+            const hub=new THREE.Mesh(new THREE.CylinderGeometry(.039,.043,.092,18),c);hub.rotation.x=Math.PI/2;g.add(hub);acDeckface(parent,label,x,y-.205,z+.032,.29,.06).userData.acDeckpart=key;
+            return acDeck.parts[key]={root:g,label,normal:V(0,0,1),press:false};
+        }
+        function acDeckpick(hit,ray){
+            for(let x=hit?.object;x&&x!==acDeck.model;x=x.parent)if(x.userData.acDeckpart)return x.userData.acDeckpart;
+            for(const [key,o] of Object.entries(acDeck.parts)){
+                const a=o.root,center=a.getWorldPosition(V(0,0,0)),normal=V(0,0,1).applyQuaternion(a.getWorldQuaternion(new THREE.Quaternion()));
+                const pt=ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(normal,center),V(0,0,0));
+                if(pt&&a.worldToLocal(pt.clone()).length()<(o.press?.075:.186)&&(!hit||ray.ray.origin.distanceTo(pt)<=hit.distance+.079))return key;
+            }
+            return null;
+        }
+        function acDeckgrip(part){return part.root.localToWorld(part.press?V(0,-.008,part.cap.position.z+.040):V(-.123,.082,.041));}
+        function acDecktap(key){
+            if(!key||!deckWalkActive()||deckWalkBlocked()||arrivalBusy()||acDeck.active)return false;
+            const part=acDeck.parts[key],g=part.root,p=rig.worldToLocal(g.getWorldPosition(V(0,0,0))),from=worker.position.clone();
+            if(Math.hypot(p.x-from.x,p.z-from.z)>1.72)return false;
+            const hold=acDeckguard(key);if(hold){valveNotice(hold);return true;}
+            rebuildWalkObstacles();let best=null;
+            for(const dz of [.43,.51,.62,.73,.87,.99,1.10])for(const dx of [0,.13,-.13,.27,-.27,.43,-.43]){
+                const x=p.x+dx,z=p.z+dz;
+                if(x<1.2||x>58.5||Math.abs(z)>7.10||[.25,.5,.75,1].some(k=>walkObstacles.some(o=>walkDepth(o,from.x+(x-from.x)*k,from.z+(z-from.z)*k)>.008)))continue;
+                const cost=Math.hypot(x-from.x,z-from.z)*.50+Math.abs(dz-.48)*1.6+Math.abs(dx)*.65;if(!best||cost<best.cost)best={x,z,cost};
+            }
+            if(!best){valveNotice('Move in front of this control to reach it');return true;}
+            const b={};worker.traverse(o=>{if(o.isBone)b[o.name]=o;});const names=['L','R'].flatMap(side=>['upper_arm','forearm','hand','thigh','shin','foot'].map(n=>n+side));if(!names.every(n=>b[n]))return false;
+            const s={part,key,p,from,angle:g.rotation.z,workerQ:worker.quaternion.clone(),ct:controls.target.clone(),cp:camera.position.clone(),cq:camera.quaternion.clone(),ctrl:controls.enabled,mask:camera.layers.mask,b,saved:names.map(n=>[b[n],b[n].quaternion.clone()]),t:performance.now(),layers:new Map()};
+            acDeck.active=s;stopOperatorMovement();closeEquipment();clearWalkOffer();
+            const face=V(best.x-p.x,0,best.z-p.z).normalize();worker.position.set(best.x,from.y,best.z);groundOffshoreOperator();s.low=Math.max(0,Math.min(.49,worker.position.y+1.24-p.y));worker.position.y-=s.low;
+            worker.rotation.y=Math.atan2(-face.x,-face.z);worker.updateWorldMatrix(true,true);
+            const grip=acDeckgrip(part);s.arm=['L','R'].sort((a,d)=>b['upper_arm'+a].getWorldPosition(V(0,0,0)).distanceTo(grip)-b['upper_arm'+d].getWorldPosition(V(0,0,0)).distanceTo(grip))[0];
+            for(const root of [worker,acDeck.model,vessel?.getObjectByName('Deck'),...scene.children.filter(o=>o.isLight)])root?.traverse(o=>{if(o.isMesh||o.isLight){s.layers.set(o,o.layers.mask);o.layers.enable(6);}});
+            acDeck.model.traverse(o=>{if(o.isMesh&&s.layers.has(o)&&/^(airc_(lifting|roof)|Corner_(upright|brace)|Frame_(side|top|upright))/i.test(o.name))o.layers.disable(6);});
+            camera.layers.set(6);fitDeckInspection(rig.localToWorld(p.clone().add(V(-.12,.19,.24))),[.69,.98,.59],V(.54,.42,1),.23);
+            controls.enabled=false;id('compact-nav').inert=true;id('operator-movement').hidden=true;
+            valveNotice(part.label+(part.press?' · Operator pressing':' · Operator turning'));return true;
+        }
+        function acDecktick(now){
+            const s=acDeck.active;if(!s)return false;
+            const elapsed=now-s.t,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, {part,key,b}=s;
+            const reach=sandSmooth(elapsed/(reduced?155:470)),act=sandSmooth((elapsed-(reduced?160:465))/(reduced?135:590)),release=sandSmooth((elapsed-(reduced?360:1325))/(reduced?120:340));
+            if(part.press)part.cap.position.z=.028-act*(1-release)*.020;else part.root.rotation.z=s.angle+act*1.12;
+            part.root.updateWorldMatrix(true,true);
+            if(act===1&&!s.committed){s.committed=true;s.result=acDeckguard(key)||acDeckapply(key);}
+            const side=s.arm,hand=b['hand'+side].getWorldPosition(V(0,0,0)),pole=worker.localToWorld(V(side==='L'?-.85:.85,-.39,.09)).sub(worker.getWorldPosition(V(0,0,0)));
+            for(const k of ['L','R'])if(s.low){const foot=worker.localToWorld(V(k==='L'?-.13:.13,s.low,-.04));const knee=worker.localToWorld(V(0,0,1)).sub(worker.getWorldPosition(V(0,0,0)));solveSandLimb(b['thigh'+k],b['shin'+k],b['foot'+k],foot,knee);}
+            solveSandLimb(b['upper_arm'+side],b['forearm'+side],b['hand'+side],hand.lerp(acDeckgrip(part),reach*(1-release)),pole);
+            if(elapsed>(reduced?600:1800)){
+                if(part.press)part.cap.position.z=.028;worker.position.copy(s.from);worker.quaternion.copy(s.workerQ);for(const [bone,q] of s.saved)bone.quaternion.copy(q);
+                for(const [o,m] of s.layers)o.layers.mask=m;camera.layers.mask=s.mask;camera.position.copy(s.cp);camera.quaternion.copy(s.cq);controls.target.copy(s.ct);controls.enabled=s.ctrl;
+                id('compact-nav').inert=false;id('operator-movement').hidden=!isWorkerView;acDeck.active=null;valveNotice(s.result||part.label);
+            }
+            return true;
+        }
+        const acSim={on:false,level:0,load:false,last:null,next:0,lamp:null,screen:null};
+        function acDeckmount(m){
+            acDeck.model=m;m.userData.inspect='AirCompressors';
+            acDeckbutton(m,'start','START',1.14,1.06,1.003,.050,0x1cb773);
+            acDeckface(m,'E-STOP',1.300,1.304,.945,.159,.045);
+            for(const n of ['airc_status_lamp','airc_status_lamp001','airc_status_lamp002']){const o=m.getObjectByName(n);if(o?.material?.clone)o.material=o.material.clone();}
+            const c=document.createElement('canvas');c.width=512;c.height=224;const tex=new THREE.CanvasTexture(c);
+            const panel=new THREE.Mesh(new THREE.PlaneGeometry(.193,.080),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));panel.position.set(1.30,1.505,.954);m.add(panel);acSim.screen={c,tex,last:''};paintAirCompressor();
+        }
+        function acDeckguard(key){if(voyage.sailing)return 'Compressor unavailable while the vessel moves';if(key==='start'&&acSim.on)return 'AC-01 is already running';if(key==='stop'&&!acSim.on)return 'AC-01 is already stopped';return '';}
+        function acDeckapply(key){acSim.on=key==='start';acSim.load=acSim.on;paintAirCompressor();return acSim.on?'AC-01 started · air building':'AC-01 stopped';}
+        function tickAirCompressor(now){
+            const dt=acSim.last===null?0:Math.max(0,Math.min(.15,(now-acSim.last)/1000));acSim.last=now;
+            if(voyage.sailing)acSim.on=acSim.load=false;
+            if(acSim.on){if(acSim.load){acSim.level=Math.min(100,acSim.level+dt*28);if(acSim.level>=100)acSim.load=false;}else{acSim.level=Math.max(0,acSim.level-dt*1.6);if(acSim.level<=82)acSim.load=true;}}
+            else acSim.level=Math.max(0,acSim.level-dt*6);
+            if(now>acSim.next){acSim.next=now+125;paintAirCompressor();}
+        }
+        function paintAirCompressor(){
+            const caption=!acSim.on?'Stopped':acSim.load?'Running · building air':'Running · standby',n=Math.round(acSim.level);
+            if(acDeck.parts.start){acDeck.parts.start.cap.material.emissiveIntensity=acSim.on?.78:.24;const lamps=['airc_status_lamp','airc_status_lamp001','airc_status_lamp002'];lamps.forEach((l,i)=>{const o=acDeck.model.getObjectByName(l);if(o?.material?.emissive){o.material.emissive.setHex([0x43f8b3,0xffce6b,0x8ebff5][i]);o.material.emissiveIntensity=[acSim.on,acSim.on&&acSim.load,!acSim.on][i]?1.25:.03;}});}
+            const x=acSim.screen, read=caption+n;if(x&&x.last!==read){x.last=read;const g=x.c.getContext('2d');g.fillStyle='#0b1721';g.fillRect(0,0,512,224);g.textAlign='center';g.fillStyle=acSim.on?'#b7ffe4':'#d2e3ed';g.font='bold 66px sans-serif';g.fillText(acSim.on?(acSim.load?'BUILDING AIR':'AIR READY'):'STOPPED',256,87,490);g.font='bold 62px sans-serif';g.fillText('AIR '+n+'/100',256,174);x.tex.needsUpdate=true;}
+            if(id('ac-state')){id('ac-state').textContent=caption;id('ac-air').textContent=n+' / 100';id('ac-start').disabled=!!acDeckguard('start');id('ac-stop').disabled=!!acDeckguard('stop');}
+        }
+        function buildAirCompressorPanel(ui){
+            ui.innerHTML=`<div class="ctx-info boiler-panel"><b>AC-01 · Instrument air</b><p id="ac-state" role="status"></p><div class="boiler-readings"><div><span>Simulated air index</span><output id="ac-air"></output></div></div><div class="boiler-actions"><button id="ac-start" type="button">Start</button><button id="ac-stop" type="button">Stop</button></div><p>Clean, dry compressed air powers pneumatic instruments, actuators and control valves. The simulated index is not PSI.</p></div>`;
+            id('ac-start').onclick=()=>{if(!acDeckguard('start'))acDeckapply('start');};id('ac-stop').onclick=()=>{if(!acDeckguard('stop'))acDeckapply('stop');};paintAirCompressor();
+        }
+
         function buildContextPanel(ui,key){
             const u=CONTEXT_UNITS[key];
             if(key==='HeatExchanger'&&window.OFUEquipmentLessons?.fill){
@@ -2808,7 +2907,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(key==='ChemTank'){buildChemicalPanel(ui);return;}
             if(key==='Boiler'){buildBoilerPanel(ui);return;}
             if(key==='DataCabin'){buildDataCabinPanel(ui);return;}
-            if(key==='AirCompressors'){ui.textContent='Lifting frame, acoustic enclosure, cooling louvers and service controls. Visual only.';return;}
+            if(key==='AirCompressors'){buildAirCompressorPanel(ui);return;}
             if(['SandFilter','HeatExchanger','ReinjectionPump','WingHose','ReinjectionHose'].includes(key)){ui.innerHTML=`<div class="ctx-info">${u.desc}<br><br>Visual training rig-up only. No change to flow calculations.</div>`;return;}
             ui.innerHTML=`<div class="ctx-info"><b>${u.name}</b><br>${u.desc}<br><br>Context unit from the reference layout — visual only in this simulator.</div>`;
         }
@@ -3422,7 +3521,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 loadAsset('offshore-data-acquisition-cabin.glb',mountDataCabin);
                 loadAsset('offshore-air-compressor.glb',gltf=>{
                     const pack=gltf.scene;pack.name='AirCompressors';pack.position.set(36.3,DECK,4.2);
-                    removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});fitDeckBases();
+                    removeNames(vessel,n=>/^airc_|^lbl_airc/i.test(n));acDeckmount(pack);vessel.add(pack);pack.traverse(o=>{if(o.isMesh)o.layers.enable(2);});fitDeckBases();
                 });
                 vessel.traverse(o=>{if(o.isMesh)o.layers.enable(0);});
             });
@@ -3567,7 +3666,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             surface.addEventListener('pointerup', (e) => {
                 const start = touchOrigin;
                 touchOrigin = null;tiltGesture=null;cabinLook=null;
-                if(sandAction || tankSight.active || sepHardware.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
+                if(sandAction || tankSight.active || sepHardware.active || acDeck.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
                 const bounds = renderer.domElement.getBoundingClientRect();
                 const px = (e.clientX - bounds.left) / bounds.width;
@@ -3590,6 +3689,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                         if(isWorkerView){if(shDeckTap(sepPart))return;}
                         else if(separatorView&&!deckWalkBlocked()){shOpen(sepPart);return;}
                     }
+                    if(isWorkerView){const part=acDeckpick(hits.find(h=>!belongsToOperator(h.object)),ray);if(part&&acDecktap(part))return;}
                     const sandWheel=sandWheelFromObject(hitMesh);
                     if(sandWheel&&canDemoSandWheel(sandWheel)){
                         if(!isWorkerView&&(selectedMachine!=='SandFilter'||!id('dashboard').classList.contains('equipment-open')))handleSelection('SandFilter');
@@ -3829,7 +3929,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             return list.sort((a,b)=>a.dist-b.dist||a.key.localeCompare(b.key));
         }
-        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active);}
+        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active);}
         function deckWalkBlocked(){return !!(document.querySelector('dialog[open]')||!id('lineup-overlay').hidden||!id('menu-sheet').hidden||!id('ofu-choke-assembly-screen').hidden);}
         function clearWalkOffer(){
             walkStation.current=null;id('walk-interaction').hidden=true;id('walk-action').removeAttribute('data-equipment');
@@ -3961,7 +4061,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;
                     offshoreOperatorAnimation(now, signedVelocity);
                 }
-                if (!tickSandAction(now)&&!tsTick(now)&&!shTickAction(now)&&!tickDataCabinView(now)&&isWorkerView&&!sepHardware.fisherView) {
+                if (!tickSandAction(now)&&!tsTick(now)&&!shTickAction(now)&&!acDecktick(now)&&!tickDataCabinView(now)&&isWorkerView&&!sepHardware.fisherView) {
                     const tilt=Math.sin(operatorTilt),offset=new THREE.Vector3(0,2.6+2.7*tilt,-5+.96*Math.abs(tilt)).applyQuaternion(worker.quaternion);
                     camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));
                     camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0,1.9-1.45*tilt,4-1.4*Math.abs(tilt)).applyQuaternion(worker.quaternion))));
@@ -3971,14 +4071,14 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(walkStation.inspect==='DeckCrane'&&!craneControls?.active||walkStation.inspect==='Separator'&&!separatorView){
                 walkStation.inspect=null;id('walk-return').hidden=true;id('walk-crane-hose').hidden=true;id('walk-crane-note').hidden=true;
             }
-            if(!sandAction&&!tankSight.active&&!sepHardware.active&&!sepHardware.fisherView)paintWalkOffer(now);trackOperatorSelect(now);
+            if(!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!sepHardware.fisherView)paintWalkOffer(now);trackOperatorSelect(now);
 
             // well pressure follows the choke (training index, not PSI)
             if (sim.isOpen && sim.choke > 0) {
                 if (sim.press < 800) sim.press += 0.1;
             } else if (sim.press > 120) sim.press -= 0.05;
 
-            updateSeparator(now);
+            updateSeparator(now);tickAirCompressor(now);
             gasIntensity = Math.min(1,gasDelivered()/0.6);
             paintGasManifold();
             oilIntensity = (tankDumping && sim.tankLevel>0) ? Math.min(1, pumpRate()/22) : 0;

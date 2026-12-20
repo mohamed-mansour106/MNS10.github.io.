@@ -53,6 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
  scadaCard.insertAdjacentHTML('afterend', `<article id="slb-welltest-drawdown-prep" class="library-card" data-type="Software" data-title="SLB WellTest: Drawdown Prep" data-author="Mohamed Mansour"><div class="text-div"><span>Software</span><h4><a href="Courses/SLB_WellTest_Drawdown_Prep/SLB_WellTest_Drawdown_Prep.html">SLB WellTest: Drawdown Prep</a></h4><p>Prepare pressure, rate and event data for drawdown analysis using a fictional example. No live software walkthrough.</p><div class="course-badges"><span class="cb cb-v">1 English video lesson</span></div><p>Open course →</p></div></article>`);
  const diagnosticAfter = document.getElementById('slb-welltest-drawdown-prep');
  diagnosticAfter.insertAdjacentHTML('afterend', `<article id="welltest-first-diagnostic" class="library-card" data-type="Software" data-title="WellTest: From Drawdown Prep to the First Diagnostic" data-author="Mohamed Mansour"><div class="text-div"><span>Software</span><h4><a href="Courses/WellTest_First_Diagnostic/WellTest_First_Diagnostic.html">WellTest: From Drawdown Prep to the First Diagnostic</a></h4><p>Follow a version-labeled, recreated WellTest workflow and practice deciding whether a separate data package is ready for analysis.</p><div class="course-badges"><span class="cb cb-v">2 English video lessons</span><span class="cb cb-d">Practice PDF</span></div><p>Open course →</p></div></article>`);
+ const restoreAfter = document.getElementById('welltest-first-diagnostic');
+ restoreAfter.insertAdjacentHTML('afterend', `<article id="ofu-fieldnotes-project-restore" class="library-card" data-type="Software" data-title="OFU FieldNotes Pro: Save, Reopen and Check a Project" data-author="Mohamed Mansour"><div class="text-div"><span>Software</span><h4><a href="Courses/OFU_FieldNotes_Project_Restore/OFU_FieldNotes_Project_Restore.html">OFU FieldNotes Pro: Save, Reopen and Check a Project</a></h4><p>Save an editable project, reopen it in a fresh session and verify the restored demo records.</p><div class="course-badges"><span class="cb cb-v">1 English video lesson</span></div><p>Open course →</p></div></article>`);
  const scadaLink = scadaCard.querySelector('a[href]');
  scadaCard.style.cursor = 'pointer';
  scadaCard.addEventListener('click', e => {
@@ -77,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
   currentFilter = 'Software'; filterLibrary();
  });
  filters.querySelectorAll('.pill:not([data-filter="Software"])').forEach(p => p.addEventListener('click', () => pill.classList.remove('active')));
- if (['#saphir-data-preparation', '#fekete-fieldnotes', '#scada-ofu-simulator', '#welltest-first-diagnostic'].includes(location.hash)) {
+ if (['#saphir-data-preparation', '#fekete-fieldnotes', '#scada-ofu-simulator', '#welltest-first-diagnostic', '#ofu-fieldnotes-project-restore'].includes(location.hash)) {
   pill.click();
   document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
  } else filterLibrary();

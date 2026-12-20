@@ -2042,7 +2042,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function gasDelivered(){return gasManifold.inlet&&gasManifold.port?gasAvailable():0;}
         function syncGasManifold(){
             const m=gasManifold.model;
-            if(m){m.getObjectByName('Port_lever_pivot').rotation.y=gasManifold.port?0:Math.PI/2;m.getObjectByName('Inlet_lever_pivot').rotation.z=gasManifold.inlet?0:-Math.PI/2;}
+            if(m){if(gmDeck.active?.key!=='port')m.getObjectByName('Port_lever_pivot').rotation.y=gasManifold.port?0:Math.PI/2;if(gmDeck.active?.key!=='inlet')m.getObjectByName('Inlet_lever_pivot').rotation.z=gasManifold.inlet?0:-Math.PI/2;}
             for(const key of ['inlet','port']){const b=id('gman-'+key);if(b){b.setAttribute('aria-pressed',String(gasManifold[key]));b.textContent=(key==='inlet'?'Gas inlet':'Port outlet')+': '+(gasManifold[key]?'Open':'Closed');}}
             paintGasManifold();
         }
@@ -2054,7 +2054,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         }
         function buildGasManifoldPanel(ui){
             ui.innerHTML=`<div class="ctx-info gman-info"><p id="gman-state"></p><p>Gas rates (sim units/s)</p><div class="gman-rates"><div>Separator outlet<output id="gman-available"></output></div><div>To port burner<output id="gman-delivered"></output></div></div><div class="gman-controls"><button type="button" id="gman-inlet"></button><button type="button" id="gman-port"></button></div><p>Spare outlet: capped, not connected.</p><p><small>Training routing only. No pressure or venting model.</small></p></div>`;
-            for(const key of ['inlet','port'])id('gman-'+key).onclick=()=>{gasManifold[key]=!gasManifold[key];syncGasManifold();};syncGasManifold();
+            for(const key of ['inlet','port'])id('gman-'+key).onclick=()=>{if(!gmDeckguard(key))gmDeckapply(key);};syncGasManifold();
         }
 
         function stripSimplified(root){
@@ -3202,6 +3202,95 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function omDeckguard(key){return voyage.sailing?'Oil manifold unavailable while the vessel moves':key==='capped'?'Capped branch · no active route':'';}
         function omDeckapply(key){oilManifold[key]=!oilManifold[key];paintOilManifold();return omDeck.parts[key].label+(oilManifold[key]?' open':' isolated');}
 
+        const gmDeck={active:null,model:null,parts:{}};
+        function gmDeckface(o,label,x,y,z,w=.18,h=.043){
+            const c=document.createElement('canvas');c.width=512;c.height=112;const d=c.getContext('2d');d.fillStyle='#102530';d.fillRect(0,0,c.width,c.height);d.fillStyle='#f6fafa';d.textAlign='center';d.font='bold 77px sans-serif';d.fillText(label,256,83,495);
+            const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),toneMapped:false}));mesh.position.set(x,y,z);o.add(mesh);return mesh;
+        }
+        function gmDeckbutton(parent,key,caption,x,y,z,r,color,labelY=-.069){
+            const a=new THREE.Group();a.name=caption+' push button';a.position.set(x,y,z);parent.add(a);
+            const back=new THREE.Mesh(new THREE.CylinderGeometry(r*1.25,r*1.25,.027,26),new THREE.MeshStandardMaterial({color:0x17252f,metalness:.45}));back.rotation.x=Math.PI/2;a.add(back);
+            const cap=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.036,27),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.24,roughness:.49}));cap.rotation.x=Math.PI/2;cap.position.z=.028;cap.userData.gmDeckpart=key;a.add(cap);back.userData.gmDeckpart=key;
+            const label=gmDeckface(a,caption,0,labelY,.028,r*3.5,.047);label.userData.gmDeckpart=key;
+            return gmDeck.parts[key]={root:a,cap,label:caption,normal:V(0,0,1),press:true};
+        }
+        function gmDeckwheel(parent,key,label,x,y,z,color){
+            const g=new THREE.Group();g.name=label+' handwheel';g.position.set(x,y,z);g.userData.gmDeckpart=key;parent.add(g);
+            const c=new THREE.MeshStandardMaterial({color,roughness:.50,metalness:.39});g.add(new THREE.Mesh(new THREE.TorusGeometry(.146,.021,10,30),c));
+            for(let i=0;i<3;i++){const o=new THREE.Mesh(new THREE.BoxGeometry(.277,.022,.026),c);o.rotation.z=i*Math.PI/3;g.add(o);}
+            const hub=new THREE.Mesh(new THREE.CylinderGeometry(.039,.043,.092,18),c);hub.rotation.x=Math.PI/2;g.add(hub);gmDeckface(parent,label,x,y-.205,z+.032,.29,.06).userData.gmDeckpart=key;
+            return gmDeck.parts[key]={root:g,label,normal:V(0,0,1),press:false};
+        }
+        function gmDeckpick(hit,ray){
+            for(let x=hit?.object;x&&x!==gmDeck.model;x=x.parent)if(x.userData.gmDeckpart)return x.userData.gmDeckpart;
+            for(const [key,o] of Object.entries(gmDeck.parts)){
+                if(o.turn3d)continue;const a=o.root,center=a.getWorldPosition(V(0,0,0)),normal=V(0,0,1).applyQuaternion(a.getWorldQuaternion(new THREE.Quaternion()));
+                const pt=ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(normal,center),V(0,0,0));
+                if(pt&&a.worldToLocal(pt.clone()).length()<(o.press?.075:.186)&&(!hit||ray.ray.origin.distanceTo(pt)<=hit.distance+.079))return key;
+            }
+            return null;
+        }
+        function gmDeckgrip(part){return part.root.localToWorld(part.grip?.clone()||(part.press?V(0,-.008,part.cap.position.z+.040):V(-.123,.082,.041)));}
+        function gmDecktap(key){
+            if(!key||!deckWalkActive()||deckWalkBlocked()||arrivalBusy()||gmDeck.active)return false;
+            if(key==='capped'){const at=rig.worldToLocal(gmDeck.model.getWorldPosition(V(0,0,0)));if(Math.hypot(at.x-worker.position.x,at.z-worker.position.z)>2.13)return false;valveNotice(gmDeckguard(key));return true;}
+            const part=gmDeck.parts[key],g=part.root,p=rig.worldToLocal(g.getWorldPosition(V(0,0,0))),from=worker.position.clone();
+            if(Math.hypot(p.x-from.x,p.z-from.z)>1.72)return false;
+            const hold=gmDeckguard(key);if(hold){valveNotice(hold);return true;}
+            rebuildWalkObstacles();let best=null;
+            if(!part.press||key==='request'){const bear=Math.atan2(from.z-p.z,from.x-p.x);for(const r of [.46,.54,.64,.76,.88,.98,1.13])for(const d of [0,-.25,.25,-.54,.54,-.88,.88,-1.18,1.18]){const a=bear+d,x=p.x+r*Math.cos(a),z=p.z+r*Math.sin(a);if(x<1.2||x>58.5||Math.abs(z)>7.10||[.25,.50,.75,1].some(k=>walkObstacles.some(o=>walkDepth(o,from.x+(x-from.x)*k,from.z+(z-from.z)*k)>.008)))continue;const cost=Math.abs(r-.54)*1.55+Math.abs(d)*.25+Math.hypot(x-from.x,z-from.z)*.63;if(!best||cost<best.cost)best={x,z,cost};}}
+            for(const dz of [.43,.51,.62,.73,.87,.99,1.10])for(const dx of [0,.13,-.13,.27,-.27,.43,-.43]){
+                const x=p.x+dx,z=p.z+dz;
+                if(x<1.2||x>58.5||Math.abs(z)>7.10||[.25,.5,.75,1].some(k=>walkObstacles.some(o=>walkDepth(o,from.x+(x-from.x)*k,from.z+(z-from.z)*k)>.008)))continue;
+                const cost=Math.hypot(x-from.x,z-from.z)*.50+Math.abs(dz-.48)*1.6+Math.abs(dx)*.65;if(!best||cost<best.cost)best={x,z,cost};
+            }
+            if(!best&&Math.hypot(from.x-p.x,from.z-p.z)<.87)best={x:from.x,z:from.z,cost:99};
+            if(!best){valveNotice('Move in front of this control to reach it');return true;}
+            const b={};worker.traverse(o=>{if(o.isBone)b[o.name]=o;});const names=['L','R'].flatMap(side=>['upper_arm','forearm','hand','thigh','shin','foot'].map(n=>n+side));if(!names.every(n=>b[n]))return false;
+            const s={part,key,p,from,angle:g.rotation[part.axis||'z'],towards:part.target?.(),workerQ:worker.quaternion.clone(),ct:controls.target.clone(),cp:camera.position.clone(),cq:camera.quaternion.clone(),ctrl:controls.enabled,mask:camera.layers.mask,b,hipBase:b.hips?.position.clone(),hipQ:b.hips?.quaternion.clone(),saved:names.map(n=>[b[n],b[n].quaternion.clone()]),t:performance.now(),layers:new Map()};
+            gmDeck.active=s;stopOperatorMovement();closeEquipment();clearWalkOffer();
+            const face=V(best.x-p.x,0,best.z-p.z).normalize();worker.position.set(best.x,from.y,best.z);groundOffshoreOperator();s.low=Math.max(0,Math.min(part.turn3d?.17:.49,worker.position.y+1.24-p.y));worker.position.y-=s.low;
+            worker.quaternion.copy(qYaw(Math.atan2(-face.x,-face.z)));worker.updateWorldMatrix(true,true);
+            if(part.turn3d){const base=worker.getWorldPosition(V(0,0,0));s.feet={};s.feetQ={};for(const side of ['L','R']){const foot=b['foot'+side],at=worker.localToWorld(V(side==='L'?.17:-.17,0,side==='L'?.09:-.10));at.y=base.y+s.low+.09;s.feet[side]=at;s.feetQ[side]=foot.getWorldQuaternion(new THREE.Quaternion());}}
+            const grip=gmDeckgrip(part);s.arm=['L','R'].sort((a,d)=>b['upper_arm'+a].getWorldPosition(V(0,0,0)).distanceTo(grip)-b['upper_arm'+d].getWorldPosition(V(0,0,0)).distanceTo(grip))[0];
+            for(const root of [worker,gmDeck.model,vessel?.getObjectByName('Deck'),...scene.children.filter(o=>o.isLight)])root?.traverse(o=>{if(o.isMesh||o.isLight){s.layers.set(o,o.layers.mask);o.layers.enable(6);}});
+            gmDeck.model.traverse(o=>{if(o.isMesh&&s.layers.has(o)&&/^(airc_(lifting|roof)|Corner_(upright|brace)|Frame_(side|top|upright)|Upper.?cage|Cage.?upright|Lifting.?eye|Manifold.?skid.?label)/i.test(o.name))o.layers.disable(6);});
+            camera.layers.set(6);fitDeckInspection(rig.localToWorld(p.clone().add(V(-.12,.19,.24))),[.69,.98,.59],V(part.oilSide??(face.x*.73+.53),.61,face.z*(part.oilSide ? .56 : .91)+(face.z>=0?.32:-.32)),.23);
+            controls.enabled=false;id('compact-nav').inert=true;id('operator-movement').hidden=true;
+            valveNotice(part.label+(part.press?' · Operator pressing':' · Operator turning'));return true;
+        }
+        function gmDecktick(now){
+            const s=gmDeck.active;if(!s)return false;
+            const elapsed=now-s.t,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, {part,key,b}=s;
+            const reach=sandSmooth(elapsed/(reduced?155:470)),act=sandSmooth((elapsed-(reduced?160:465))/(reduced?135:590)),release=sandSmooth((elapsed-(reduced?360:1325))/(reduced?120:340));
+            if(part.press)part.cap.position.z=.028-act*(1-release)*.020;else if(part.turn3d)part.root.rotation[part.axis]=THREE.MathUtils.lerp(s.angle,s.towards,act);else part.root.rotation.z=s.angle+act*1.12;
+            part.root.updateWorldMatrix(true,true);
+            if(act===1&&!s.committed){s.committed=true;s.result=gmDeckguard(key)||gmDeckapply(key);}
+            const side=s.arm;
+            if(s.hipBase&&s.hipQ){const h=b.hips;h.position.copy(s.hipBase);h.quaternion.copy(s.hipQ);h.updateWorldMatrix(true,true);if((!part.press||gmDeck.model.name==='MPFM'||gmDeck.model.getObjectByName('MPFM measuring control station'))&&reach>0){
+                const origin=h.getWorldPosition(V(0,0,0)),shoulder=b['upper_arm'+side].getWorldPosition(V(0,0,0)),goal=gmDeckgrip(part),diff=goal.clone().sub(shoulder),flat=diff.clone();flat.y=0;
+                if(flat.lengthSq()>.001){flat.normalize();const f=reach*(1-release)*Math.min(1,Math.max(0,(diff.length()-.47)/.45)),up=shoulder.clone().sub(origin).normalize(),axis=up.cross(flat).normalize(),q=h.parent.getWorldQuaternion(new THREE.Quaternion()),rot=new THREE.Quaternion().setFromAxisAngle(axis,f*(part.turn3d?.71:.99));h.quaternion.premultiply(q.clone().invert().multiply(rot).multiply(q));h.position.copy(h.parent.worldToLocal(origin.clone().addScaledVector(flat,(part.turn3d?.32:.25)*f).add(V(0,-.10*f,0))));h.updateWorldMatrix(true,true);}
+            }}
+            const hand=b['hand'+side].getWorldPosition(V(0,0,0)),pole=worker.localToWorld(V(side==='L'?-.85:.85,-.39,.09)).sub(worker.getWorldPosition(V(0,0,0)));
+            for(const k of ['L','R'])if(s.low||s.feet){const foot=s.feet?.[k]||worker.localToWorld(V(k==='L'?-.13:.13,s.low,-.04));const knee=worker.localToWorld(V(0,0,1)).sub(worker.getWorldPosition(V(0,0,0)));solveSandLimb(b['thigh'+k],b['shin'+k],b['foot'+k],foot,knee);if(s.feetQ){const ankle=b['foot'+k];ankle.quaternion.copy(ankle.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(s.feetQ[k]));}}
+            solveSandLimb(b['upper_arm'+side],b['forearm'+side],b['hand'+side],hand.lerp(gmDeckgrip(part),reach*(1-release)),pole);
+            if(elapsed>(reduced?600:1800)){
+                if(part.press)part.cap.position.z=.028;if(s.hipBase){b.hips.position.copy(s.hipBase);b.hips.quaternion.copy(s.hipQ);}worker.position.copy(s.from);worker.quaternion.copy(s.workerQ);for(const [bone,q] of s.saved)bone.quaternion.copy(q);
+                for(const [o,m] of s.layers)o.layers.mask=m;camera.layers.mask=s.mask;camera.position.copy(s.cp);camera.quaternion.copy(s.cq);controls.target.copy(s.ct);controls.enabled=s.ctrl;
+                id('compact-nav').inert=false;id('operator-movement').hidden=!isWorkerView;gmDeck.active=null;valveNotice(s.result||part.label);
+            }
+            return true;
+        }
+        function gmDeckmount(m){
+            gmDeck.model=m;
+            for(const [key,name,label,axis,closed,grip] of [['inlet','Inlet_lever_pivot','Gas inlet','z',-Math.PI/2,[.245,0,0]],['port','Port_lever_pivot','Port burner outlet','y',Math.PI/2,[.264,.015,0]]]){
+                const root=m.getObjectByName(name);if(!root)continue;root.userData.gmDeckpart=key;gmDeck.parts[key]={root,label,press:false,turn3d:true,oilSide:key==='inlet'?1.01:undefined,axis,grip:V(...grip),target:()=>gasManifold[key]?closed:0};
+            }
+            const cap=m.getObjectByName('Standby_lever_pivot');if(cap)cap.userData.gmDeckpart='capped';
+        }
+        function gmDeckguard(key){return voyage.sailing?'Gas manifold unavailable while the vessel moves':key==='capped'?'Capped spare · no active route':gasViewCase.berth?'This inspection drill does not operate valves':'';}
+        function gmDeckapply(key){gasManifold[key]=!gasManifold[key];syncGasManifold();return gmDeck.parts[key].label+(gasManifold[key]?' open':' isolated');}
+
         function buildContextPanel(ui,key){
             const u=CONTEXT_UNITS[key];
             if(key==='HeatExchanger'&&window.OFUEquipmentLessons?.fill){
@@ -3828,7 +3917,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     const m=gltf.scene;
                     if(!m.getObjectByName('Port_lever_pivot')||!m.getObjectByName('Inlet_lever_pivot')||!m.getObjectByName('Separator_inlet_connection'))return;
                     m.name='BlenderGasManifold';m.position.set(23.5,DECK,-4.2);m.userData.inspect='GasManifold';
-                    vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});removeNames(vessel,n=>/^gman_/.test(n));gasManifold.model=m;syncGasManifold();
+                    vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});removeNames(vessel,n=>/^gman_/.test(n));gasManifold.model=m;gmDeckmount(m);syncGasManifold();
                     clearSteamAtGasSkid();
                 });
                 loadAsset('offshore-steam-boiler.glb',mountSteamBoiler);
@@ -3982,7 +4071,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             surface.addEventListener('pointerup', (e) => {
                 const start = touchOrigin;
                 touchOrigin = null;tiltGesture=null;cabinLook=null;
-                if(sandAction || tankSight.active || sepHardware.active || acDeck.active || stDeck.active || meterDeck.active || omDeck.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
+                if(sandAction || tankSight.active || sepHardware.active || acDeck.active || stDeck.active || meterDeck.active || omDeck.active || gmDeck.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
                 const bounds = renderer.domElement.getBoundingClientRect();
                 const px = (e.clientX - bounds.left) / bounds.width;
@@ -4009,6 +4098,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     if(isWorkerView){const part=stDeckpick(hits.find(h=>!belongsToOperator(h.object)),ray);if(part&&stDecktap(part))return;}
                     if(isWorkerView){const part=meterDeckpick(hits.find(h=>!belongsToOperator(h.object)),ray);if(part&&meterDecktap(part))return;}
                     if(isWorkerView){const part=omDeckpick(hits.find(h=>!belongsToOperator(h.object)),ray);if(part&&omDecktap(part))return;}
+                    if(isWorkerView){const part=gmDeckpick(hits.find(h=>!belongsToOperator(h.object)),ray);if(part&&gmDecktap(part))return;}
                     const sandWheel=sandWheelFromObject(hitMesh);
                     if(sandWheel&&canDemoSandWheel(sandWheel)){
                         if(!isWorkerView&&(selectedMachine!=='SandFilter'||!id('dashboard').classList.contains('equipment-open')))handleSelection('SandFilter');
@@ -4248,7 +4338,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             return list.sort((a,b)=>a.dist-b.dist||a.key.localeCompare(b.key));
         }
-        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active);}
+        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active);}
         function deckWalkBlocked(){return !!(document.querySelector('dialog[open]')||!id('lineup-overlay').hidden||!id('menu-sheet').hidden||!id('ofu-choke-assembly-screen').hidden);}
         function clearWalkOffer(){
             walkStation.current=null;id('walk-interaction').hidden=true;id('walk-action').removeAttribute('data-equipment');
@@ -4380,7 +4470,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;
                     offshoreOperatorAnimation(now, signedVelocity);
                 }
-                if (!tickSandAction(now)&&!tsTick(now)&&!shTickAction(now)&&!acDecktick(now)&&!stDecktick(now)&&!meterDecktick(now)&&!omDecktick(now)&&!tickDataCabinView(now)&&isWorkerView&&!sepHardware.fisherView) {
+                if (!tickSandAction(now)&&!tsTick(now)&&!shTickAction(now)&&!acDecktick(now)&&!stDecktick(now)&&!meterDecktick(now)&&!omDecktick(now)&&!gmDecktick(now)&&!tickDataCabinView(now)&&isWorkerView&&!sepHardware.fisherView) {
                     const tilt=Math.sin(operatorTilt),offset=new THREE.Vector3(0,2.6+2.7*tilt,-5+.96*Math.abs(tilt)).applyQuaternion(worker.quaternion);
                     camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));
                     camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0,1.9-1.45*tilt,4-1.4*Math.abs(tilt)).applyQuaternion(worker.quaternion))));
@@ -4390,7 +4480,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(walkStation.inspect==='DeckCrane'&&!craneControls?.active||walkStation.inspect==='Separator'&&!separatorView){
                 walkStation.inspect=null;id('walk-return').hidden=true;id('walk-crane-hose').hidden=true;id('walk-crane-note').hidden=true;
             }
-            if(!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!sepHardware.fisherView)paintWalkOffer(now);trackOperatorSelect(now);
+            if(!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!sepHardware.fisherView)paintWalkOffer(now);trackOperatorSelect(now);
 
             // well pressure follows the choke (training index, not PSI)
             if (sim.isOpen && sim.choke > 0) {

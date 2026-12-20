@@ -127,6 +127,12 @@
 #sh-equipment button span{font-size:10px;color:#c9ede7}
 #sh-equipment button:disabled{opacity:.48}
 #sh-route{color:#aee9dc;font-size:11px;font-weight:bold}
+#sep-valve-response{display:grid;gap:6px;background:#112733;border:1px solid #446577;border-radius:8px;padding:8px;margin:8px 0}
+#sep-valve-response h3{font-size:13px;margin:0}
+#sep-valve-response label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:12px;color:#def1f6}
+#sep-valve-response input{width:100%;accent-color:#71d6cf;margin:0;height:31px}
+#sep-valve-response .slope{font-variant-numeric:tabular-nums;font-size:11px;color:#bde9e4}
+#sep-valve-response small{color:#b6d6e1;font-size:11px;line-height:1.35}
 #sh-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:30dvh;overflow:hidden}
 #sh-dialog{box-sizing:border-box;width:min(94vw,460px);inset:0;margin:auto;background:#132633;color:#f0f9fa;border:1px solid #639897;border-radius:12px;padding:15px 16px;overflow:auto}
 #sh-dialog::backdrop{background:#07141b99}
@@ -988,6 +994,13 @@ body.operator-walking #dashboard,body.operator-walking #rigup-legend{bottom:calc
                 <div class="sep-inline" role="group" aria-label="Inlet source"><button id="sep-choke-mode" type="button" aria-pressed="true">3D choke</button><button id="sep-practice-mode" type="button" aria-pressed="false">Practice inlet</button></div>
                 <p id="sep-source"></p>
                 <div class="sep-inline"><button id="sep-run" type="button">Run</button><button id="sep-reset" type="button">Reset</button></div>
+                <section id="sep-valve-response" aria-labelledby="sep-response-title">
+                    <h3 id="sep-response-title">Valve response · simulated</h3>
+                    <label for="sep-input-oilValve">Oil LCV<span id="sep-value-oilValve"></span></label><input type="range" min="0" max="100" id="sep-input-oilValve"><output class="slope" id="sep-response-oil"></output>
+                    <label for="sep-input-waterValve">Water outlet<span id="sep-value-waterValve"></span></label><input type="range" min="0" max="100" id="sep-input-waterValve"><output class="slope" id="sep-response-water"></output>
+                    <label for="sep-input-pcv">Gas PCV<span id="sep-value-pcv"></span></label><input type="range" min="0" max="100" id="sep-input-pcv"><output class="slope" id="sep-response-pcv"></output>
+                    <small>Oil LCV changes the oil layer; the water outlet changes the water layer. The gas PCV changes vessel pressure. Inlet flow and the other valves still affect the result.</small>
+                </section>
                 <div class="sep-values" aria-label="Simulated outlet rates"><div>Gas outlet<output id="sep-gas-rate" aria-label="Gas outlet rate"></output></div><div>Oil outlet<output id="sep-oil-rate" aria-label="Oil outlet rate"></output></div><div>Water outlet<output id="sep-water-rate" aria-label="Water outlet rate"></output></div></div>
                 <p id="sep-status" role="status"></p>
                 <div id="sh-equipment" role="group" aria-label="Separator skid hardware">
@@ -1400,24 +1413,39 @@ return fitSeparatorInterior;})();
         }
         function sepText(name,text){const el=id(name);if(el.textContent!==text)el.textContent=text;}
         function paintSeparator(m=separatorValues()){
-            sepText('sep-hud-total',formatSep(m.total)+'%');sepText('sep-hud-p',formatSep(m.pressure));sepText('sep-hud-o',formatSep(inventory.oil)+'%');sepText('sep-hud-w',formatSep(inventory.water)+'%');
+            paintSepResponse(m);sepText('sep-hud-total',formatSep(m.total)+'%');sepText('sep-hud-p',formatSep(m.pressure));sepText('sep-hud-o',formatSep(inventory.oil)+'%');sepText('sep-hud-w',formatSep(inventory.water)+'%');
             sepText('sep-gas-rate',formatSep(m.gasOut));sepText('sep-oil-rate',formatSep(m.oilOut));sepText('sep-water-rate',formatSep(m.waterOut));
             sepText('sep-source',`Mixed inlet: ${m.feed}% · ${separatorMode==='choke'?'Set by the well and choke.':'Set with the practice slider.'}`);
             id('sep-status').dataset.limit=String(m.limit);
             sepText('sep-status',m.limit?'Demo limit reached. Reset to run again.':separatorRunning?(m.feed?'Running · Mixed inlet on':'Running · No inlet flow'):inventory.time?'Paused':'Ready to run');
             sepText('sep-run',m.limit?'Limit reached':separatorRunning?'Pause':'Run');id('sep-run').disabled=m.limit;shReadout(m);
         }
+        function syncSepResponse(){
+            for(const [idName,auto] of [['oilValve','oilAuto'],['waterValve','waterAuto']]){
+                const input=id('sep-input-'+idName);input.disabled=Boolean(separatorSettings[auto]||sepResponseLocked);
+            }
+        }
+        function paintSepResponse(m){
+            const o=m.oilIn-m.oilOut,w=m.waterIn-m.waterOut,g=m.gasIn-m.gasOut,volume=Math.max(10,100-m.total);
+            const slope=100*g/volume+(m.total<90?100*inventory.gas*(o+w)/(volume*volume):0);
+            const msg=(n,unit)=>!separatorRunning||m.limit?'Paused':Math.abs(n)<.025?'Steady':(n>0?'Rising +':'Falling ')+n.toFixed(2)+' '+unit+'/s';
+            sepText('sep-response-oil',formatSep(inventory.oil)+'% · '+msg(o,'%'));sepText('sep-response-water',formatSep(inventory.water)+'% · '+msg(w,'%'));
+            sepText('sep-response-pcv',formatSep(m.pressure)+' index · '+msg(slope,'index'));
+            syncSepResponse();
+            if(separatorSettings.oilAuto)sepText('sep-value-oilValve','Auto · '+Math.round(m.oilCommand)+'%');
+            if(separatorSettings.waterAuto)sepText('sep-value-waterValve','Auto · '+Math.round(m.waterCommand)+'%');
+        }
         function syncSeparatorControls(){
             id('sep-choke-mode').setAttribute('aria-pressed',String(separatorMode==='choke'));
             id('sep-practice-mode').setAttribute('aria-pressed',String(separatorMode==='practice'));
             id('sep-row-feed').hidden=separatorMode!=='practice';
-            id('sep-row-oilValve').hidden=separatorSettings.oilAuto;id('sep-row-waterValve').hidden=separatorSettings.waterAuto;
+            syncSepResponse();
             for(const [key] of sepFields){id('sep-input-'+key).value=separatorSettings[key];sepText('sep-value-'+key,separatorSettings[key]+'%');}
             paintSeparator();
         }
         function setupSeparatorControls(){
             id('sh-dialog').addEventListener('close',shCloseInstrument);
-            id('sep-sliders').innerHTML=sepFields.map(([key,label])=>`<div class="sep-slider" id="sep-row-${key}"><label for="sep-input-${key}">${label}<output id="sep-value-${key}" aria-hidden="true"></output></label><input id="sep-input-${key}" type="range" min="0" max="100"></div>`).join('');
+            id('sep-sliders').innerHTML=sepFields.filter(([k])=>k==='feed'||k==='waterCut').map(([key,label])=>`<div class="sep-slider" id="sep-row-${key}"><label for="sep-input-${key}">${label}<output id="sep-value-${key}" aria-hidden="true"></output></label><input id="sep-input-${key}" type="range" min="0" max="100"></div>`).join('');
             for(const [key] of sepFields)id('sep-input-'+key).addEventListener('input',()=>{separatorSettings[key]=Number(id('sep-input-'+key).value);sepText('sep-value-'+key,separatorSettings[key]+'%');paintSeparator();});
             for(const k of Object.keys(shLabel)){id('sh-'+k).disabled=true;id('sh-'+k).onclick=()=>shOpen(k);}
             id('sep-choke-mode').onclick=()=>{separatorMode='choke';syncSeparatorControls();};
@@ -4142,7 +4170,8 @@ function ofuRender(status){
  id('ofu-hint').hidden=!info.hint;id('ofu-debrief-open').hidden=ofu.stage<3;
  ofuPanel.querySelectorAll('.ofu-progress i').forEach((x,i)=>{x.classList.toggle('done',i<ofu.stage);x.classList.toggle('active',i===ofu.stage);});
 }
-function ofuLock(on){for(const [key] of sepFields){const el=id("sep-input-"+key);if(el)el.disabled=on;}}
+let sepResponseLocked=false;
+function ofuLock(on){sepResponseLocked=on;for(const [key] of sepFields){const el=id("sep-input-"+key);if(el)el.disabled=on;}}
 function ofuAward(points){ofu.scoreLog[ofu.stage]=points;ofu.score+=points;}
 function ofuSnapshot(){return {inventory:{...inventory},settings:{...separatorSettings},mode:separatorMode,running:separatorRunning};}
 function ofuBegin(retry=false){

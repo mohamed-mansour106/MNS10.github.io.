@@ -619,11 +619,16 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
         <h1 style="color: #fff; text-align: center; margin-bottom: 10px; font-weight: 700;">Basic Oil Field Calculations</h1>
         <p style="text-align: center; color: #94a3b8; margin-bottom: 30px;">Prepared by Learning and Development Team | Well Testing Services</p>
         
-        <div style="max-width:960px;margin:24px auto 12px;">
-<h3 style="color:#fff;text-align:center;margin:0 0 12px;font-size:1.1rem;">Video lesson</h3>
-<video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000;display:block" src="https://github.com/mohamed-mansour106/course-videos/releases/download/basic-oilfield-calculations/basic-oilfield-calculations.mp4"></video>
-</div>
-<div class="tabs-container">
+        <div class="tabs-container">
+            <div class="big-div tab-content" id="tab0">
+                <div class="explain-modern">
+                    <h3>Video lesson</h3>
+                    <p>6 text lessons and a final exam.</p>
+                    <video controls preload="none" playsinline style="width:100%;border-radius:12px;background:#000;display:block" src="https://github.com/mohamed-mansour106/course-videos/releases/download/basic-oilfield-calculations/basic-oilfield-calculations.mp4"></video>
+                </div>
+                
+            </div>
+            
                     
             <!-- TAB 1: MEASUREMENT SYSTEMS -->
             <div class="big-div tab-content active" id="tab1">
@@ -923,10 +928,11 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
             const activePercentage = (currentStep / totalSteps) * 100;
             
             const progressBar = document.getElementById('courseProgressBar');
-            if (progressBar) {
+            if (progressBar && currentStep > 0) {
                 progressBar.style.width = activePercentage + '%';
             }
 
+            if (tabId !== 'tab0') document.querySelector('#tab0 video')?.pause();
             const tabContents = document.querySelectorAll('.tab-content');
             tabContents.forEach(content => {
                 content.classList.remove('active');

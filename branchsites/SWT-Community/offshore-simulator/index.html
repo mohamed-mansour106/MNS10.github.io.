@@ -1339,6 +1339,116 @@ return fitSeparatorInterior;})();
         }
         // ---- Oil surge tank (fed by the separator oil outlet in the lineup) ----
         let oilTank, oilVolume, oilSurface, tankView=null, tankDumping=false, tankLastFrame=0;
+        const tankSight={root:null,fluid:null,meniscus:null,face:null,parts:{},active:null,last:-1,outlet:true};
+        const tsLabel={outlet:'Tank outlet isolation',drain:'Tank drain to pump'};
+        function tsBuild(root){
+            const frame=new THREE.Group();frame.name='Oil tank exterior sight glass';frame.position.set(-2.61,0,.92);frame.rotation.y=-1.20;root.add(frame);tankSight.root=frame;
+            const mat=(color,metalness=.4)=>new THREE.MeshStandardMaterial({color,metalness,roughness:.40});
+            const steel=mat(0x849ca7),dark=mat(0x152938),green=mat(0x4f8a8b),brass=mat(0xc8892a);
+            const gold=new THREE.MeshStandardMaterial({color:0xf8a628,emissive:0xffa128,emissiveIntensity:.63,roughness:.25});
+            const edge=new THREE.MeshBasicMaterial({color:0xffdb73});
+            const mesh=(g,m,x,y,z,o=frame)=>{const n=new THREE.Mesh(g,m);n.position.set(x,y,z);o.add(n);return n;};
+            const box=(w,h,d,m,x,y,z,o)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,o);
+            const pipe=(x,y,z,r,h,m,o)=>mesh(new THREE.CylinderGeometry(r,r,h,18),m,x,y,z,o);
+            const low=3.35, high=12.30, travel=high-low;
+            box(1.36,travel+.54,.22,dark,0,(low+high)/2,.025);
+            box(.51,travel,.065,green,-.23,(low+high)/2,.153);
+            const liquid=box(.40,1,.063,gold,-.23,low,.224), meniscus=box(.48,.109,.064,edge,-.23,low,.263);
+            tankSight.fluid={o:liquid,low,travel};tankSight.meniscus=meniscus;
+            box(.525,travel,.04,new THREE.MeshPhysicalMaterial({color:0x6feafb,opacity:.18,transparent:true,depthWrite:false,roughness:.16}),-.23,(low+high)/2,.30).renderOrder=5;
+            for(const y of [low-.16,high+.15]){pipe(-.23,y,.182,.31,.27,steel);const j=pipe(-.23,y,-.18,.104,.76,steel);j.rotation.x=Math.PI/2;}
+            const panel=document.createElement('canvas');panel.width=160;panel.height=1024;const c=panel.getContext('2d');c.fillStyle='#11232d';c.fillRect(0,0,160,1024);c.font='bold 47px sans-serif';c.textBaseline='middle';
+            for(const v of [0,25,50,75,100]){const y=978-v*9.31;c.fillStyle='#a9e8ed';c.fillRect(0,y-3,33,6);c.fillStyle='#f1fdff';c.fillText(String(v),41,y);}
+            const track=new THREE.CanvasTexture(panel);mesh(new THREE.PlaneGeometry(.70,travel+.34),new THREE.MeshBasicMaterial({map:track,side:THREE.DoubleSide}),.31,(low+high)/2,.17);
+            const live=document.createElement('canvas');live.width=640;live.height=240;const map=new THREE.CanvasTexture(live);tankSight.face={map,c:live.getContext('2d')};
+            mesh(new THREE.PlaneGeometry(2.5,.94),new THREE.MeshBasicMaterial({map}),.07,1.35,.35);
+            for(const [key,x] of [['outlet',-.62],['drain',.62]]){
+                const body=pipe(x,2.47,.17,.25,.33,key==='outlet'?green:brass);body.rotation.z=Math.PI/2;
+                const spindle=pipe(x,2.47,.34,.080,.31,steel);spindle.rotation.x=Math.PI/2;
+                const wheel=new THREE.Group();wheel.name=tsLabel[key]+' handwheel';wheel.userData.tsValve=key;wheel.position.set(x,2.52,.53);frame.add(wheel);tankSight.parts[key]=wheel;
+                mesh(new THREE.TorusGeometry(.31,.052,12,28),key==='outlet'?green:brass,0,0,0,wheel);
+                for(let i=0;i<3;i++){const blade=box(.61,.052,.035,steel,0,0,0,wheel);blade.rotation.z=i*Math.PI/3;}
+                const plate=document.createElement('canvas');plate.width=448;plate.height=130;const d=plate.getContext('2d');d.fillStyle='#132a35';d.fillRect(0,0,448,130);d.font='800 62px sans-serif';d.fillStyle='#f4fafc';d.textAlign='center';d.fillText(key.toUpperCase(),224,91);const tx=new THREE.CanvasTexture(plate);
+                mesh(new THREE.PlaneGeometry(1.05,.305),new THREE.MeshBasicMaterial({map:tx}),x,1.97,.49);
+            }
+            frame.traverse(o=>o.layers.enable(3));
+        }
+        function tsPaint(){
+            if(!tankSight.root)return;
+            const v=THREE.MathUtils.clamp(sim.tankLevel,0,100),fill=tankSight.fluid,h=v*fill.travel/100;
+            fill.o.visible=h>.002;fill.o.scale.y=Math.max(.001,h);fill.o.position.y=fill.low+h/2;tankSight.meniscus.visible=fill.o.visible;tankSight.meniscus.position.y=fill.low+h;
+            const n=Math.round(v);if(tankSight.last!==n){tankSight.last=n;const {c,map}=tankSight.face;c.fillStyle='#132531';c.fillRect(0,0,640,240);c.strokeStyle='#84bdc1';c.lineWidth=9;c.strokeRect(6,6,628,228);c.fillStyle='#c4e9e6';c.textAlign='center';c.font='bold 60px sans-serif';c.fillText('OIL LEVEL',320,75);c.fillStyle='#ffda7b';c.font='bold 101px sans-serif';c.fillText(n+'%',320,194);map.needsUpdate=true;}
+            if(!tankSight.active){tankSight.parts.outlet.rotation.z=tankSight.outlet?0:1.57;tankSight.parts.drain.rotation.z=tankDumping?0:1.57;}
+            const b=id('ts-outlet');if(b){b.setAttribute('aria-pressed',String(tankSight.outlet));const s=tankSight.outlet?'Outlet valve: Open':'Outlet valve: Closed';if(b.textContent!==s)b.textContent=s;}
+        }
+        function tsSet(key){
+            let msg='';
+            if(key==='outlet'){
+                tankSight.outlet=!tankSight.outlet;if(!tankSight.outlet)tankDumping=false;msg=tankSight.outlet?'Tank outlet open':'Tank outlet closed · pump stopped';
+            }else if(tankDumping){tankDumping=false;msg='Drain closed · pump stopped';}
+            else if(!tankSight.outlet)msg='Tank outlet is closed';
+            else if(sim.tankLevel<=0)msg='Tank is empty';
+            else{tankDumping=true;msg='Drain open · pumping in the simulator';}
+            const status=id('tank-state');if(status)status.textContent=msg;
+            if(oilBoomCase.saved)oilBoomCase.stopped=!tankDumping&&oilBoomCase.seenLit;
+            paintOilTank();return msg;
+        }
+        function tsFind(hit,ray){
+            for(let x=hit?.object;x&&x!==oilTank;x=x.parent)if(x.userData.tsValve)return x.userData.tsValve;
+            for(const [key,w] of Object.entries(tankSight.parts)){
+                const center=w.getWorldPosition(V(0,0,0)),normal=V(0,0,1).applyQuaternion(w.getWorldQuaternion(new THREE.Quaternion()));
+                const a=ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(normal,center),V(0,0,0));
+                if(a&&w.worldToLocal(a.clone()).length()<.37&&(!hit||ray.ray.origin.distanceTo(a)<=hit.distance+.024))return key;
+            }
+            return null;
+        }
+        function tsTap(key){
+            if(!deckWalkActive()||deckWalkBlocked()||arrivalBusy()||tankSight.active)return false;
+            const target=tankSight.parts[key],p=rig.worldToLocal(target.getWorldPosition(V(0,0,0))),from=worker.position;
+            if(Math.hypot(p.x-from.x,p.z-from.z)>1.60)return false;
+            if(key==='drain'&&!tankDumping&&(!tankSight.outlet||sim.tankLevel<=0)){valveNotice(!tankSight.outlet?'Tank outlet is closed':'Tank is empty');return true;}
+            return tsStartTurn(key,target,p);
+        }
+        function tsStartTurn(key,target,p){
+            rebuildWalkObstacles();
+            const from=worker.position.clone(), bearing=Math.atan2(from.z-p.z,from.x-p.x);let best=null;
+            for(const r of [.57,.68,.79,.90,.99,1.09,1.18])for(const delta of [0,-.22,.22,-.5,.5,-.77,.77,-1,1]){
+                const t=bearing+delta,x=p.x+r*Math.cos(t),z=p.z+r*Math.sin(t);
+                if(x<1.2||x>58.5||Math.abs(z)>7.10||[.25,.5,.75,1].some(v=>walkObstacles.some(o=>walkDepth(o,from.x+(x-from.x)*v,from.z+(z-from.z)*v)>0)))continue;
+                const cost=Math.hypot(x-from.x,z-from.z)+Math.abs(r-.65)*1.4+Math.abs(delta)*.25;if(!best||cost<best.cost)best={x,z,cost};
+            }
+            if(!best){valveNotice('Move beside the handwheel to reach it');return true;}
+            const b={};worker.traverse(o=>{if(o.isBone)b[o.name]=o;});
+            const names=['L','R'].flatMap(side=>['upper_arm','forearm','hand','thigh','shin','foot'].map(n=>n+side));if(!names.every(n=>b[n]))return false;
+            const s={key,target,p,from,workerQ:worker.quaternion.clone(),ct:controls.target.clone(),cp:camera.position.clone(),cq:camera.quaternion.clone(),ctrl:controls.enabled,mask:camera.layers.mask,b,saved:names.map(n=>[b[n],b[n].quaternion.clone()]),t:performance.now(),open:!(key==='outlet'?tankSight.outlet:tankDumping),angle:target.rotation.z,layers:new Map()};
+            tankSight.active=s;stopOperatorMovement();closeEquipment();clearWalkOffer();
+            const face=V(best.x-p.x,0,best.z-p.z).normalize();worker.position.set(best.x,from.y,best.z);groundOffshoreOperator();
+            s.low=Math.max(0,Math.min(.42,worker.position.y+1.03-p.y));worker.position.y-=s.low;worker.rotation.y=Math.atan2(-face.x,-face.z);worker.updateWorldMatrix(true,true);
+            const grip=target.localToWorld(V(.275,0,0));s.arm=['L','R'].sort((a,b0)=>b['upper_arm'+a].getWorldPosition(V(0,0,0)).distanceTo(grip)-b['upper_arm'+b0].getWorldPosition(V(0,0,0)).distanceTo(grip))[0];
+            for(const root of [worker,oilTank,vessel?.getObjectByName('Deck'),...scene.children.filter(o=>o.isLight)])root?.traverse(o=>{if(o.isMesh||o.isLight){s.layers.set(o,o.layers.mask);o.layers.enable(6);}});
+            camera.layers.set(6);fitDeckInspection(rig.localToWorld(p.clone().addScaledVector(face,.30).add(V(0,.22,0))),[.94,1.42,.89],V(face.x*.71+.54,.72,face.z*.94+.38),.32);
+            controls.enabled=false;id('compact-nav').inert=true;id('operator-movement').hidden=true;
+            valveNotice(tsLabel[key]+' · Operator turning');return true;
+        }
+        function tsTick(now){
+            const s=tankSight.active;if(!s)return false;
+            const elapsed=now-s.t,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const reach=sandSmooth(elapsed/(reduced?190:470)),turn=sandSmooth((elapsed-(reduced?190:460))/(reduced?160:820)),release=sandSmooth((elapsed-(reduced?380:1310))/(reduced?140:410));
+            s.target.rotation.z=THREE.MathUtils.lerp(s.angle,s.open?0:1.72,turn);s.target.updateWorldMatrix(true,true);
+            if(turn===1&&!s.committed){s.committed=true;s.result=tsSet(s.key);}
+            const grip=s.target.localToWorld(V(.275,.04,.024)), side=s.arm,b=s.b, hand=b['hand'+side].getWorldPosition(V(0,0,0));
+            const pole=worker.localToWorld(V(side==='L'?-.85:.85,-.39,.09)).sub(worker.getWorldPosition(V(0,0,0)));
+            for(const k of ['L','R'])if(s.low){const foot=worker.localToWorld(V(k==='L'?-.13:.13,s.low,-.04));const knee=worker.localToWorld(V(0,0,1)).sub(worker.getWorldPosition(V(0,0,0)));solveSandLimb(b['thigh'+k],b['shin'+k],b['foot'+k],foot,knee);}
+            solveSandLimb(b['upper_arm'+side],b['forearm'+side],b['hand'+side],hand.lerp(grip,reach*(1-release)),pole);
+            if(elapsed>(reduced?650:1900)){
+                worker.position.copy(s.from);worker.quaternion.copy(s.workerQ);for(const [bone,q] of s.saved)bone.quaternion.copy(q);
+                for(const [o,m] of s.layers)o.layers.mask=m;
+                camera.layers.mask=s.mask;camera.position.copy(s.cp);camera.quaternion.copy(s.cq);controls.target.copy(s.ct);controls.enabled=s.ctrl;
+                id('compact-nav').inert=false;id('operator-movement').hidden=!isWorkerView;tankSight.active=null;valveNotice(s.result||tsLabel[s.key]);
+            }
+            return true;
+        }
+
         const oilBase=1.22, oilTravel=12.1, oilDemo=60;
         let tankModelParts=null;
         function showTankCutaway(open){
@@ -1391,18 +1501,20 @@ return fitSeparatorInterior;})();
                 tankModelParts={covers,section,labels:root.children.filter(o=>o.isSprite)};
                 showTankCutaway(Boolean(tankView));fitDeckBases();walkCollisionDirty=true;
             },undefined,()=>{console.warn('Using built-in Oil Surge Tank fallback');});
+            tsBuild(root);
             root.traverse(o=>o.layers.enable(3));
             oilTank=root;rig.add(root);document.getElementById('tank-focus').hidden=false;paintOilTank();
         }
         function paintOilTank(){
             if(!oilVolume) return;
+            tsPaint();
             const h=oilTravel*sim.tankLevel/100;
             oilVolume.visible=oilSurface.visible=h>.001&&(!tankModelParts||Boolean(tankView));
             oilVolume.scale.y=Math.max(.001,h);oilVolume.position.y=oilBase+h*.5;oilSurface.position.y=oilBase+h;
             const output=document.getElementById('tank-level');
             if(output){const v=sim.tankLevel.toFixed(1)+'%';if(output.textContent!==v)output.textContent=v;
                 const bar=document.getElementById('tank-meter');bar.value=sim.tankLevel;
-                const btn=document.getElementById('tank-dump');btn.textContent=tankDumping?'Stop pump':'Pump to oil burner';btn.disabled=!tankDumping&&sim.tankLevel<=0;
+                const btn=document.getElementById('tank-dump');btn.textContent=tankDumping?'Stop pump':'Pump to oil burner';btn.disabled=!tankDumping&&(sim.tankLevel<=0||!tankSight.outlet);
             }
         }
         function pumpRate(){return 22*(pumpState.rpm/3000)*(.4+.6*pumpState.gear/5);}
@@ -1415,10 +1527,11 @@ return fitSeparatorInterior;})();
             paintOilTank();
         }
         function buildTankPanel(ui){
-            ui.innerHTML=`<div class="tank-panel"><div class="tank-level-row"><span>Oil level</span><output id="tank-level" dir="ltr"></output></div><progress id="tank-meter" max="100" aria-label="Oil level"></progress><button id="tank-sample" type="button">Fill to 60%</button><button id="tank-dump" type="button">Pump to oil burner</button><p id="tank-state" role="status">The separator oil outlet fills this tank. The pump sends oil to the starboard burner boom. Training simulation only.</p></div>`;
+            ui.innerHTML=`<div class="tank-panel"><div class="tank-level-row"><span>Oil level</span><output id="tank-level" dir="ltr"></output></div><progress id="tank-meter" max="100" aria-label="Oil level"></progress><button id="tank-sample" type="button">Fill to 60%</button><button id="ts-outlet" type="button" aria-pressed="true">Outlet valve: Open</button><button id="tank-dump" type="button">Pump to oil burner</button><p id="tank-state" role="status">The separator oil outlet fills this tank. The pump sends oil to the starboard burner boom. Training simulation only.</p></div>`;
             const status=ui.querySelector('#tank-state');
             ui.querySelector('#tank-sample').onclick=()=>{if(oilBoomCase.saved){oilBoomCase.seenLit=false;oilBoomCase.stopped=false;}tankDumping=false;sim.tankLevel=oilDemo;status.textContent='Practice level loaded.';paintOilTank();};
-            ui.querySelector('#tank-dump').onclick=()=>{if(sim.tankLevel===0)return;tankDumping=!tankDumping;if(oilBoomCase.saved)oilBoomCase.stopped=!tankDumping&&oilBoomCase.seenLit;status.textContent=tankDumping?'Pumping to the oil burner…':'Pump stopped.';paintOilTank();};
+            ui.querySelector('#ts-outlet').onclick=()=>tsSet('outlet');
+            ui.querySelector('#tank-dump').onclick=()=>tsSet('drain');
             if(tankDumping)status.textContent='Pumping to the oil burner…';paintOilTank();
         }
         function closeTankView(){
@@ -1443,7 +1556,7 @@ return fitSeparatorInterior;})();
             const c=rig.localToWorld(oilTank.position.clone().add(new THREE.Vector3(.1,compact?1.13:2.5,0)));
             scene.children.filter(o=>o.isLight).forEach(o=>o.layers.enable(3));
             camera.layers.set(3);
-            const direction=new THREE.Vector3(.40,.18,1).applyQuaternion(rig.quaternion).normalize();
+            const direction=new THREE.Vector3(-1.44,.16,.59).applyQuaternion(rig.quaternion).normalize();
             controls.target.copy(c);camera.position.copy(c).addScaledVector(direction,compact?13.3:11);controls.update();
             document.getElementById('tank-focus').textContent='Back to scene';
         }
@@ -3115,7 +3228,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             surface.addEventListener('pointerup', (e) => {
                 const start = touchOrigin;
                 touchOrigin = null;tiltGesture=null;cabinLook=null;
-                if(sandAction || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
+                if(sandAction || tankSight.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
                 const bounds = renderer.domElement.getBoundingClientRect();
                 const px = (e.clientX - bounds.left) / bounds.width;
@@ -3128,6 +3241,11 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 if(hits.length > 0) {
                     const hitMesh = hits[0].object;
                     if(dataCabin.mode!=='deck'){if(/^(FieldNotes Pro Display|Live Charts Display)$/.test(hitMesh.name)){if(dataCabin.mode==='standing')sitInDataCabin();else openFieldNotes();}return;}
+                    const tankValve=tsFind(isWorkerView?hits.find(h=>!belongsToOperator(h.object)):hits[0],ray);
+                    if(tankValve){
+                        if(isWorkerView){if(tsTap(tankValve))return;}
+                        else if(tankView&&!deckWalkBlocked()){tsSet(tankValve);return;}
+                    }
                     const sandWheel=sandWheelFromObject(hitMesh);
                     if(sandWheel&&canDemoSandWheel(sandWheel)){
                         if(!isWorkerView&&(selectedMachine!=='SandFilter'||!id('dashboard').classList.contains('equipment-open')))handleSelection('SandFilter');
@@ -3367,7 +3485,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             return list.sort((a,b)=>a.dist-b.dist||a.key.localeCompare(b.key));
         }
-        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction);}
+        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active);}
         function deckWalkBlocked(){return !!(document.querySelector('dialog[open]')||!id('lineup-overlay').hidden||!id('menu-sheet').hidden||!id('ofu-choke-assembly-screen').hidden);}
         function clearWalkOffer(){
             walkStation.current=null;id('walk-interaction').hidden=true;id('walk-action').removeAttribute('data-equipment');
@@ -3499,7 +3617,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;
                     offshoreOperatorAnimation(now, signedVelocity);
                 }
-                if (!tickSandAction(now)&&!tickDataCabinView(now)&&isWorkerView) {
+                if (!tickSandAction(now)&&!tsTick(now)&&!tickDataCabinView(now)&&isWorkerView) {
                     const tilt=Math.sin(operatorTilt),offset=new THREE.Vector3(0,2.6+2.7*tilt,-5+.96*Math.abs(tilt)).applyQuaternion(worker.quaternion);
                     camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));
                     camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0,1.9-1.45*tilt,4-1.4*Math.abs(tilt)).applyQuaternion(worker.quaternion))));
@@ -3509,7 +3627,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(walkStation.inspect==='DeckCrane'&&!craneControls?.active||walkStation.inspect==='Separator'&&!separatorView){
                 walkStation.inspect=null;id('walk-return').hidden=true;id('walk-crane-hose').hidden=true;id('walk-crane-note').hidden=true;
             }
-            if(!sandAction)paintWalkOffer(now);trackOperatorSelect(now);
+            if(!sandAction&&!tankSight.active)paintWalkOffer(now);trackOperatorSelect(now);
 
             // well pressure follows the choke (training index, not PSI)
             if (sim.isOpen && sim.choke > 0) {
@@ -3676,10 +3794,10 @@ function drawTankCase(note){
 function startTankCase(){
  if(!oilTank)return;
  if(ofu.saved)ofuExit();if(wellCase.saved)stopWellCase();if(chokeCase.saved)stopChokeCase();
- if(!tankCase.saved)tankCase.saved={level:sim.tankLevel,dumping:tankDumping,separator:separatorRunning};
+ if(!tankCase.saved)tankCase.saved={level:sim.tankLevel,dumping:tankDumping,separator:separatorRunning,outlet:tankSight.outlet};
  if(tankResult.open)tankResult.close();
  Object.assign(tankCase,{phase:0,drained:false,score:0,feedback:''});
- sim.tankLevel=0;tankDumping=false;separatorRunning=false;separatorAccumulator=0;
+ sim.tankLevel=0;tankDumping=false;tankSight.outlet=true;separatorRunning=false;separatorAccumulator=0;
  if(!tankView)focusTank();else handleSelection('SurgeTank');
  document.body.classList.add('ofu-tank-active');id('ofu-start').setAttribute('aria-pressed','true');
  tankCaseCard();paintOilTank();
@@ -3687,7 +3805,7 @@ function startTankCase(){
 function stopTankCase(){
  if(!tankCase.saved)return;
  const prev=tankCase.saved;tankCase.saved=null;
- sim.tankLevel=prev.level;tankDumping=prev.dumping;separatorRunning=prev.separator;separatorAccumulator=0;
+ sim.tankLevel=prev.level;tankDumping=prev.dumping;tankSight.outlet=prev.outlet;separatorRunning=prev.separator;separatorAccumulator=0;
  document.body.classList.remove('ofu-tank-active');id('ofu-start').setAttribute('aria-pressed','false');
  if(tankResult.open)tankResult.close();id('ofu-tank-step')?.closest('.ofu-tank-card').remove();
  paintOilTank();
@@ -4032,16 +4150,16 @@ function drawTransferCase(note=''){
 function startTransferCase(){
  if(!oilTank||!pumpParts||voyage.sailing)return;
  if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();
- if(!transferCase.saved)transferCase.saved={gear:pumpState.gear,rpm:pumpState.rpm,ang:pumpState.ang,level:sim.tankLevel,dumping:tankDumping,berth:voyage.at};
+ if(!transferCase.saved)transferCase.saved={gear:pumpState.gear,rpm:pumpState.rpm,ang:pumpState.ang,level:sim.tankLevel,dumping:tankDumping,outlet:tankSight.outlet,berth:voyage.at};
  if(transferResult.open)transferResult.close();
  Object.assign(transferCase,{phase:0,score:0,started:false});
- pumpState.gear=1;pumpState.rpm=100;sim.tankLevel=0;tankDumping=false;
+ pumpState.gear=1;pumpState.rpm=100;sim.tankLevel=0;tankDumping=false;tankSight.outlet=true;
  focusLineupUnit('Pump');drawTransferCase();
 }
 function stopTransferCase(){
  const prev=transferCase.saved;if(!prev)return;transferCase.saved=null;
  if(tankView)closeTankView();
- Object.assign(pumpState,{gear:prev.gear,rpm:prev.rpm,ang:prev.ang});sim.tankLevel=prev.level;tankDumping=prev.dumping;
+ Object.assign(pumpState,{gear:prev.gear,rpm:prev.rpm,ang:prev.ang});sim.tankLevel=prev.level;tankDumping=prev.dumping;tankSight.outlet=prev.outlet;
  if(transferResult.open)transferResult.close();id('ofu-transfer-host')?.remove();
  if(selectedMachine==='Pump')buildPumpPanel(id('dynamic-ui'));paintOilTank();
 }
@@ -4200,10 +4318,10 @@ function startOilBoomCase(){
  if(!oilBoomReady())return;
  if(separatorView)restoreSeparatorView();if(chokeView)restoreManifoldView();if(tankView)closeTankView();
  const c=oilBoomCase;
- if(!c.saved)c.saved={level:sim.tankLevel,dumping:tankDumping,pump:{...pumpState},berth:voyage.at};
+ if(!c.saved)c.saved={level:sim.tankLevel,dumping:tankDumping,outlet:tankSight.outlet,pump:{...pumpState},berth:voyage.at};
  if(oilBoomResult.open)oilBoomResult.close();
  Object.assign(c,{phase:0,score:0,seenLit:false,stopped:false});
- sim.tankLevel=0;tankDumping=false;oilIntensity=0;
+ sim.tankLevel=0;tankDumping=false;tankSight.outlet=true;oilIntensity=0;
  Object.assign(pumpState,{gear:2,rpm:600}); // Preset simulation rate for a visible, inspectable flame.
  showOverview('bow');selectedMachine=null;id('equipment-name').hidden=true;
  id('dynamic-ui').textContent='Select equipment in the scene to see its controls.';
@@ -4212,7 +4330,7 @@ function startOilBoomCase(){
 function stopOilBoomCase(){
  const prev=oilBoomCase.saved;if(!prev)return;oilBoomCase.saved=null;
  if(tankView)closeTankView();
- sim.tankLevel=prev.level;tankDumping=prev.dumping;Object.assign(pumpState,prev.pump);
+ sim.tankLevel=prev.level;tankDumping=prev.dumping;tankSight.outlet=prev.outlet;Object.assign(pumpState,prev.pump);
  oilIntensity=(tankDumping&&sim.tankLevel>0)?Math.min(1,pumpRate()/22):0;
  paintOilTank();paintOilBoomStatus();
  if(oilBoomResult.open)oilBoomResult.close();id('ofu-oil-boom-host')?.remove();

@@ -637,6 +637,30 @@ body.operator-walking #dashboard,body.operator-walking #rigup-legend{bottom:calc
 <style id="ofu-cabin-look-style">
 #daq-look-hint{position:fixed;z-index:1519;top:calc(max(10px,env(safe-area-inset-top)) + 68px);left:50%;transform:translateX(-50%);margin:0;max-width:calc(100vw - 24px);width:max-content;box-sizing:border-box;padding:7px 10px;border:1px solid #426679;border-radius:8px;background:#102738e8;color:#e5f8fc;font:650 12px/1.2 system-ui;text-align:center;pointer-events:none}
 </style>
+<style>
+#shrinkage-station[hidden],#shr-launch[hidden]{display:none!important}
+#shrinkage-station{position:fixed;z-index:1502;bottom:max(9px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(430px,calc(100% - 18px));max-height:55dvh;overflow:auto;box-sizing:border-box;background:#0d2636f5;color:#edf8ff;border:1px solid #507789;border-radius:15px;padding:11px 12px;box-shadow:0 5px 18px #051c2c80;font:13px/1.35 system-ui,sans-serif}
+#shrinkage-station header{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #315467;padding-bottom:7px;margin-bottom:7px}
+#shrinkage-station h2{font-size:16px;line-height:1.2;margin:0;color:#fff}
+#shrinkage-station small{display:block;color:#b5d3df;margin-top:2px}
+#shrinkage-station p{margin:5px 0 8px}
+#shrinkage-station button,#shr-launch{font:700 13px/1.18 system-ui,sans-serif;color:#effeff;background:#154354;border:1px solid #558593;border-radius:8px;min-height:44px;padding:5px 8px;touch-action:manipulation}
+#shrinkage-station button:disabled{opacity:.53}
+#shrinkage-station button[data-next="true"]{background:#145b4c;border-color:#87e4b8;box-shadow:inset 0 0 0 1px #87e4b850}
+#shrinkage-station #shr-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:6px}
+#shrinkage-station #shr-step{color:#abf5cc;font-weight:750}
+#shrinkage-station #shr-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:7px 0 5px}
+#shrinkage-station #shr-data span{padding:5px 6px;background:#152f43;border-radius:5px;color:#f0faff}
+#shrinkage-station #shr-data b{display:block;font-size:13px;margin-top:1px;color:#ffda82;font-variant-numeric:tabular-nums}
+#shrinkage-station #shr-note{color:#bfdae5;font-size:11px;min-height:15px}
+#shrinkage-station #shr-method{font-size:11px;margin-top:4px;color:#c5dde8}
+#shrinkage-station #shr-buttons[hidden],#shrinkage-station #shr-method[hidden],#shrinkage-station #shr-repeat[hidden]{display:none}
+body.shr-screen #compact-nav,body.shr-screen #mini-header{opacity:.24;pointer-events:none}
+#shr-launch{position:fixed;z-index:1505;top:calc(env(safe-area-inset-top) + 155px);left:50%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 2px 7px #0008}
+
+#shrinkage-station #shr-exit{flex:0 0 108px}
+@media(max-width:360px){#shrinkage-station{padding:9px 10px}#shrinkage-station #shr-data {margin:5px 0 4px}#shrinkage-station #shr-note {line-height:1.2}}
+</style>
 </head>
 <body>
 <dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">
@@ -1029,6 +1053,19 @@ body.operator-walking #dashboard,body.operator-walking #rigup-legend{bottom:calc
         </div>
     </div>
 
+    <aside id="shrinkage-station" aria-label="Shrinkage tester" hidden>
+      <header><div><h2>Shrinkage tester</h2><small>Separator skid · training only</small></div><button id="shr-exit" type="button">Back to deck</button></header>
+      <div id="shr-step"></div><p id="shr-hint"></p>
+      <div id="shr-buttons">
+        <button type="button" data-shr="gas">Gas inlet</button><button type="button" data-shr="oil">Oil inlet</button>
+        <button type="button" data-shr="flash">Flash valve</button><button type="button" data-shr="read">Read gauge</button>
+      </div>
+      <div id="shr-data"><span>Initial oil reading<b id="shr-start">—</b></span><span>Final oil reading<b id="shr-final">—</b></span><span>Factor at 60°F<b id="shr-factor">—</b></span><span>Estimated GOR2<b id="shr-gor">—</b></span></div>
+      <div id="shr-note" role="status" aria-live="polite"></div>
+      <button id="shr-repeat" type="button" hidden>Next practice sample</button>
+      <details id="shr-method" hidden><summary>Calculation and limits</summary><p>Factor = stabilized oil ÷ initial oil. The simulated final oil is already at 60°F. Estimated residual gas uses a Katz-data fit only when 0.740 &lt; factor &lt; 1.000. GOR2 is standard gas per stock-tank barrel, not total GOR or a direct meter reading.</p></details>
+    </aside>
+
     <script src="../simulator/three.min.js"></script>
     <script src="../simulator/GLTFLoader.js"></script>
     <script src="../simulator/OrbitControls.js"></script>
@@ -1369,6 +1406,184 @@ return fitSeparatorInterior;})();
                 for(const n of [0,25,50,75,100]){const y=750-n*6.5;c.fillStyle='#c9dce6';c.fillRect(130,y,23,4);c.font='35px sans-serif';c.fillText(String(n),191,y+13);}c.fillStyle='#fff1b3';c.font='bold 63px sans-serif';c.fillText(Math.round(m.total)+'%',128,848);scale.gm.needsUpdate=true;}
             const lamp=sepHardware.relief.lamp.material;lamp.emissive.setHex(m.pressureTrip?0xff3311:0x144a44);lamp.emissiveIntensity=m.pressureTrip?(Math.sin(now*.013)>.0?1:.30):.45;
             const part=sepHardware.daniel.carrier;part.position.y=.39+Math.max(0,(part.userData.flash||0)-now)/720*.15;
+        }
+
+        // Training measurement on the existing separator-skid shrinkage cylinder; independent of the separator process and scored cases.
+        const shr={root:null,model:null,parts:{},view:null,hand:null,stage:0,sample:0,oil:0,flashAt:0,note:'',readStart:false,readEnd:false};
+        const shrSamples=[.923,.844,.730];
+        const shrSteps=[
+            ['gas','Equalize the tester','Open the gas inlet on this isolated training charge.'],
+            ['oil','Fill with simulated oil','Open the oil inlet and watch the gauge rise to the reference mark.'],
+            ['oil','Isolate the oil inlet','Close the oil inlet before the flash.'],
+            ['gas','Isolate the gas inlet','Close the gas inlet to trap the sample.'],
+            ['read','Record the starting level','Read the simulated separator-condition level before flashing.'],
+            ['flash','Flash the isolated sample','Open the flash valve. The gauge drops as gas comes out of the oil.'],
+            [null,'Let the level settle','The simulation speeds up this wait. Observe the falling oil level.'],
+            ['read','Take the final reading','Read the stabilized oil at 60°F to calculate the shrinkage factor and estimated GOR2.'],
+            [null,'Result recorded','Compare the two levels. GOR2 estimates residual gas from the separator oil.']
+        ];
+        function shrEstimate(f){return f>.740&&f<1 ? 1e4/4.67*(1/(f+2.1*(f-.81)**2*(1-f)**.8)-1):null;}
+        function shrMount(model){
+            const sight=model.getObjectByName('Shrinkage_sight_inset');if(!sight)return;
+            shr.model=model;
+            const rack=new THREE.Group();rack.name='Shrinkage test controls';rack.position.copy(rig.worldToLocal(sight.getWorldPosition(V(0,0,0))));rack.position.z+=.089;
+            rig.add(rack);shr.root=rack;
+            model.traverse(o=>{if(/^Shrinkage_/i.test(o.name))o.userData.shrInstrument=true;});
+            for(const n of ['Shrinkage_cap','Shrinkage_cap_stem']){const o=model.getObjectByName(n);if(o)o.visible=true;}
+            const glass=document.createElement('canvas');glass.width=96;glass.height=520;
+            const tex=new THREE.CanvasTexture(glass);tex.encoding=THREE.sRGBEncoding;tex.minFilter=THREE.LinearFilter;
+            const gauge=new THREE.Mesh(new THREE.PlaneGeometry(.087,.947),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+            gauge.position.set(-.002,0,-.073);gauge.userData.shrPart='read';rack.add(gauge);
+            shr.gauge={glass,tex,mesh:gauge,last:-1};
+            const steel=new THREE.MeshStandardMaterial({color:0x637989,metalness:.31,roughness:.56});
+            const dark=new THREE.MeshStandardMaterial({color:0x122e3d,roughness:.64});
+            const knob=(key,dx,y,color)=>{
+                const base=new THREE.Mesh(new THREE.BoxGeometry(.155,.145,.16),steel);base.position.set(dx,y,-.012);base.userData.shrPart=key;rack.add(base);
+                const grip=new THREE.Group();grip.position.set(dx,y,.113);grip.userData.shrPart=key;rack.add(grip);
+                const paint=new THREE.MeshStandardMaterial({color,metalness:.11,roughness:.57,emissive:color,emissiveIntensity:.15});
+                const boss=new THREE.Mesh(new THREE.CylinderGeometry(.043,.043,.05,16),dark);boss.rotation.x=Math.PI/2;grip.add(boss);
+                const wheel=new THREE.Mesh(new THREE.TorusGeometry(.068,.014,8,24),paint);grip.add(wheel);
+                const cross=new THREE.Mesh(new THREE.BoxGeometry(.124,.025,.022),paint);grip.add(cross);
+                const bar=new THREE.Mesh(new THREE.BoxGeometry(.025,.122,.021),paint);grip.add(bar);
+                shr.parts[key]=grip;
+            };
+            knob('gas',.171,.405,0x45c6cf);knob('oil',.182,-.221,0xe7ae47);knob('flash',.368,.202,0xea6658);
+            shr.parts.read=gauge;shrPaintGauge();
+        }
+        function shrPaintGauge(){
+            if(!shr.gauge)return;
+            const {glass,tex}=shr.gauge,n=Math.round(shr.oil*10)/10;if(shr.gauge.last===n)return;shr.gauge.last=n;
+            const c=glass.getContext('2d'),row=494-(n/100)*462;
+            c.fillStyle='#101c2e';c.fillRect(0,0,96,520);c.fillStyle='#263d49';c.fillRect(7,22,38,475);
+            c.fillStyle='#e99628';c.fillRect(8,row,36,494-row);if(n>0){c.fillStyle='#ffe184';c.fillRect(8,row,36,5);}
+            for(let i=0;i<=10;i++){const y=494-46.2*i;c.fillStyle=i%2===0?'#e4f4ff':'#8cabc0';c.fillRect(47,y,i%2===0?13:8,2);if(i%2===0){c.font='bold 17px sans-serif';c.fillText(String(i*10),62,y+5);}}
+            tex.needsUpdate=true;
+        }
+        function shrPoint(){return shr.root?rig.worldToLocal(shr.root.getWorldPosition(V(0,0,0))):null;}
+        function shrWalkOffer(){const p=shrPoint();if(!p||!worker)return null;const x=worker.position.x-p.x,z=worker.position.z-p.z,d=Math.hypot(x,z-.65);return z>.24&&d<1.06?{key:'ShrinkageTester',dist:d*.12}:null;}
+        function shrFit(){
+            const p=shrPoint();if(!p||!shr.view)return;
+            const standing=shr.view.spot,dir=V(.80,.43,1.05);
+            fitDeckInspection(rig.localToWorld(V(p.x+.04,p.y+.18,(p.z+standing.z)*.5)),[.64,.90,.57],dir,.28);
+        }
+        function shrOpen(){
+            if(!shrWalkOffer()||!deckWalkActive()||deckWalkBlocked()||arrivalBusy())return;
+            stopOperatorMovement();closeEquipment();clearWalkOffer();
+            const p=shrPoint(),o=worker.position.clone();
+            rebuildWalkObstacles();
+            const candidates=[-.35,-.25,-.10,.08,.25,.39].flatMap(dx=>[.51,.58,.66,.74,.83,.95].map(dz=>V(p.x+dx,o.y,p.z+dz)));
+            const valid=candidates.filter(a=>[.25,.50,.75,1].every(t=>!walkObstacles.some(q=>walkDepth(q,THREE.MathUtils.lerp(o.x,a.x,t),THREE.MathUtils.lerp(o.z,a.z,t))>.012)));
+            valid.sort((a,b)=>Math.abs(a.z-p.z-.60)*2+Math.abs(a.x-p.x+.28)+a.distanceTo(o)*.27-(Math.abs(b.z-p.z-.60)*2+Math.abs(b.x-p.x+.28)+b.distanceTo(o)*.27));
+            const spot=valid[0]||o.clone();
+            if(Math.hypot(p.x-spot.x,p.z-spot.z)>1.11){valveNotice('Walk around to the front of the shrinkage gauge');return;}
+            const heading=qYaw(Math.atan2(p.x-spot.x,p.z-spot.z));
+            const bones={};worker.traverse(n=>{if(n.isBone)bones[n.name]=n;});
+            if(!['upper_armR','forearmR','handR','upper_armL','forearmL','handL'].every(n=>bones[n])){valveNotice('The rigged operator needs to finish loading');return;}
+            const view=shr.view={from:o,spot,heading,readyAt:performance.now()+340,oldQ:worker.quaternion.clone(),bones,layer:camera.layers.mask,layers:new Map(),cp:camera.position.clone(),cq:camera.quaternion.clone(),ct:controls.target.clone()};
+            for(const root of [worker,shr.model,shr.root,vessel.getObjectByName('Deck'),...scene.children.filter(n=>n.isLight)])root?.traverse(n=>{if(n.isMesh||n.isLight){view.layers.set(n,n.layers.mask);n.layers.enable(7);}});
+            shr.model.traverse(n=>{if(n.isMesh&&/^Corner_(upright|brace)/i.test(n.name))n.layers.disable(7);});
+            camera.layers.set(7);controls.enabled=false;id('operator-movement').hidden=true;id('compact-nav').inert=true;
+            id('shrinkage-station').hidden=false;document.body.classList.add('shr-screen');
+            shrFit();shrRefresh();id('shr-exit').focus({preventScroll:true});
+        }
+        function shrClose(){
+            if(!shr.view||shr.hand)return;
+            const v=shr.view;shr.view=null;
+            for(const [o,mask] of v.layers)o.layers.mask=mask;
+            camera.layers.mask=v.layer;camera.position.copy(v.cp);camera.quaternion.copy(v.cq);controls.target.copy(v.ct);
+            id('shrinkage-station').hidden=true;document.body.classList.remove('shr-screen');id('compact-nav').inert=false;
+            id('operator-movement').hidden=!isWorkerView;controls.enabled=!isWorkerView;paintWalkOffer(performance.now(),true);
+        }
+        function shrRefresh(){
+            const [key,title,hint]=shrSteps[shr.stage];
+            id('shr-step').textContent=(shr.stage===8?'Complete':`${shr.stage+1}/8`)+' · '+title;
+            id('shr-hint').textContent=hint;
+            id('shr-note').textContent=shr.note||'Touch a control on the tester or use its button.';
+            id('shr-start').textContent=shr.readStart?'100.0 relative units':'—';
+            id('shr-final').textContent=shr.readEnd?(shr.oil.toFixed(1)+' relative units'):'—';
+            const f=shr.readEnd?shr.oil/100:null,g=f===null?null:shrEstimate(f);
+            id('shr-factor').textContent=f===null?'—':f.toFixed(3);
+            id('shr-gor').textContent=f===null?'—':g===null?'Outside fit range':g.toFixed(0)+' scf/STB';
+            id('shr-exit').disabled=!!shr.hand;
+            for(const b of id('shr-buttons').querySelectorAll('[data-shr]')){
+                const k=b.dataset.shr;
+                b.dataset.next=String(key===k);b.disabled=!!shr.hand||!key;
+                if(k==='gas')b.textContent=shr.stage>=1&&shr.stage<=3?'Gas inlet · Open':'Gas inlet · Shut';
+                if(k==='oil')b.textContent=shr.stage===2?'Oil inlet · Open':'Oil inlet · Shut';
+                if(k==='flash')b.textContent=shr.stage>=6?'Flash valve · Open':'Flash valve · Shut';
+            }
+            id('shr-buttons').hidden=shr.stage===8;id('shr-method').hidden=shr.stage!==8;id('shr-repeat').hidden=shr.stage!==8;
+        }
+        function shrAction(key){
+            if(!shr.view||shr.hand||performance.now()<shr.view.readyAt)return;
+            if(shrSteps[shr.stage][0]!==key){shr.note=shr.stage===6?'Wait for a stable level.':'Not yet. '+shrSteps[shr.stage][2];shrRefresh();return;}
+            const p=shr.parts[key],b=shr.view.bones;
+            const target=p.getWorldPosition(V(0,0,0));
+            const arm=['L','R'].sort((a,d)=>b['upper_arm'+a].getWorldPosition(V(0,0,0)).distanceTo(target)-b['upper_arm'+d].getWorldPosition(V(0,0,0)).distanceTo(target))[0];
+            const names=['L','R'].flatMap(side=>['upper_arm','forearm','hand','thigh','shin','foot'].map(n=>n+side));
+            const at=p.rotation.z,to=key==='read'?at:([0,1,5].includes(shr.stage)?1.40:0);
+            shr.hand={key,p,b,arm,t:performance.now(),at,to,saved:names.filter(n=>b[n]).map(n=>[b[n],b[n].quaternion.clone()]),hip:b.hips?.position.clone()};
+            shr.note=key==='read'?'Operator is reading the scale.':'Operator is turning the '+(key==='flash'?'flash valve.':key+' inlet.');shrRefresh();
+        }
+        function shrCommit(now){
+            const old=shr.stage++;
+            if(old===0)shr.note='Training chamber equalized to separator conditions.';
+            if(old===1){shr.oil=100;shr.note='Reference level: 100.0 relative units.';}
+            if(old===2)shr.note='Oil inlet is shut.';
+            if(old===3)shr.note='Both inlets are shut. Sample isolated.';
+            if(old===4){shr.readStart=true;shr.note='Initial level recorded.';}
+            if(old===5){shr.flashAt=now;shr.note='Simulated flash in progress.';}
+            if(old===7){shr.readEnd=true;shr.note=shrEstimate(shr.oil/100)===null?'No GOR2: the measured factor is outside the correlation range.':'Residual GOR estimate, not gas measured by a meter.';}
+        }
+        function shrTick(now){
+            if(shr.stage===6){
+                const t=Math.min(1,(now-shr.flashAt)/4300),end=shrSamples[shr.sample]*100;
+                shr.oil=THREE.MathUtils.lerp(100,end,1-Math.pow(1-t,2));
+                if(t===1){shr.oil=end;shr.stage=7;shr.note='Stable reading at 60°F.';if(shr.view)shrRefresh();}
+            }
+            shrPaintGauge();
+            if(!shr.view)return false;
+            const s=shr.hand,v=shr.view;
+            if(now<v.readyAt){const t=sandSmooth(1-(v.readyAt-now)/340);worker.position.lerpVectors(v.from,v.spot,t);worker.quaternion.slerpQuaternions(v.oldQ,v.heading,t);groundOffshoreOperator();}
+            else if(!v.placed){worker.position.copy(v.spot);worker.quaternion.copy(v.heading);groundOffshoreOperator();v.placed=true;}
+            if(!s)return true;
+            const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, e=now-s.t;
+            const grip=sandSmooth(e/(reduced?150:420)),turn=sandSmooth((e-(reduced?160:410))/(reduced?130:550)),off=sandSmooth((e-(reduced?350:1270))/(reduced?150:360)),amount=grip*(1-off);
+            s.p.rotation.z=THREE.MathUtils.lerp(s.at,s.to,turn);s.p.updateWorldMatrix(true,true);
+            if(turn===1&&!s.committed){s.committed=true;shrCommit(now);shrRefresh();}
+            const a=s.arm,b=s.b,goal=s.key==='read'?s.p.localToWorld(V(.020,shr.stage>=7?.30:.40,.025)):s.p.localToWorld(V(-.054,.035,.028));
+            if(s.hip&&b.hips){const h=b.hips;h.position.copy(s.hip);h.updateWorldMatrix(true,true);
+                const o=h.getWorldPosition(V(0,0,0)),sh=b['upper_arm'+a].getWorldPosition(V(0,0,0)),d=goal.clone().sub(sh),flat=d.clone();flat.y=0;
+                if(flat.lengthSq()>.0001){const lean=Math.min(.28,Math.max(0,d.length()-.51))*amount;h.position.copy(h.parent.worldToLocal(o.addScaledVector(flat.normalize(),lean)));h.updateWorldMatrix(true,true);}
+            }
+            const hand=b['hand'+a].getWorldPosition(V(0,0,0)),pole=worker.localToWorld(V(a==='L'?-.85:.85,-.39,.1)).sub(worker.getWorldPosition(V(0,0,0)));
+            solveSandLimb(b['upper_arm'+a],b['forearm'+a],b['hand'+a],hand.lerp(goal,amount),pole);
+            if(e>(reduced?550:1730)){if(s.hip)b.hips.position.copy(s.hip);for(const [bone,q] of s.saved)bone.quaternion.copy(q);shr.hand=null;shrRefresh();}
+            return true;
+        }
+        function shrTap(hits){
+            if(!isWorkerView||!shr.root)return false;
+            const hit=hits.find(h=>!belongsToOperator(h.object));if(!hit)return !!shr.view;
+            for(let n=hit.object;n&&n!==scene;n=n.parent){
+                if(n.userData.shrPart||n.userData.shrInstrument){
+                    if(shr.view){const key=n.userData.shrPart||(n.userData.shrInstrument?'read':null);if(key)shrAction(key);}
+                    else if(shrWalkOffer())shrOpen();else valveNotice('Walk to the front of the shrinkage tester');
+                    return true;
+                }
+            }
+            return !!shr.view;
+        }
+        function shrSetup(){
+            id('shr-exit').onclick=shrClose;
+            id('shr-repeat').onclick=()=>{
+                if(shr.stage!==8||shr.hand)return;
+                shr.sample=(shr.sample+1)%shrSamples.length;shr.stage=0;shr.oil=0;shr.readStart=false;shr.readEnd=false;shr.note='New simulated charge ready.';
+                for(const [k,part] of Object.entries(shr.parts))if(k!=='read')part.rotation.z=0;
+                id('shr-method').open=false;shrRefresh();
+            };
+            for(const b of id('shr-buttons').querySelectorAll('[data-shr]'))b.onclick=()=>shrAction(b.dataset.shr);
+            window.addEventListener('resize',shrFit);
+            window.addEventListener('keydown',e=>{if(shr.view&&e.key==='Escape'){e.preventDefault();shrClose();}});
         }
 
         const initialInventory={gas:36,oil:23,water:15,time:0};
@@ -4079,7 +4294,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 m.position.set(24.26, DECK-bareBounds.min.y*separatorScale, 0.13);
                 m.name = 'Separator';
                 rig.add(m);
-                separatorMesh=m;separatorInterior=fitSeparatorInterior(m);shMount(m);fitDeckBases();walkCollisionDirty=true;
+                separatorMesh=m;separatorInterior=fitSeparatorInterior(m);shMount(m);fitDeckBases();shrMount(m);walkCollisionDirty=true;
                 for(const k of Object.keys(shLabel))id('sh-'+k).disabled=!shAnchor(k);
                 if(separatorInterior){
                     m.traverse(o=>o.layers.enable(2));
@@ -4125,6 +4340,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 el.addEventListener('blur',()=>{keyboard=false;sync();});
                 el.addEventListener('operatorstop',()=>{if(pointer!==null&&el.hasPointerCapture(pointer))el.releasePointerCapture(pointer);pointer=null;keyboard=false;sync();});
             };
+            shrSetup();
             bind('btn-f', 'f'); bind('btn-b', 'b'); bind('btn-l', 'l'); bind('btn-r', 'r');
             id('operator-scene-select').onclick=takeOperator;
             id('walk-action').onclick=()=>requestWalkInteraction();
@@ -4192,7 +4408,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             surface.addEventListener('pointerup', (e) => {
                 const start = touchOrigin;
                 touchOrigin = null;tiltGesture=null;cabinLook=null;
-                if(sandAction || tankSight.active || sepHardware.active || acDeck.active || stDeck.active || meterDeck.active || omDeck.active || gmDeck.active || boomDeck.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
+                if(shr.hand || sandAction || tankSight.active || sepHardware.active || acDeck.active || stDeck.active || meterDeck.active || omDeck.active || gmDeck.active || boomDeck.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
                 const bounds = renderer.domElement.getBoundingClientRect();
                 const px = (e.clientX - bounds.left) / bounds.width;
@@ -4202,6 +4418,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 ray.layers.mask=camera.layers.mask;
                 ray.setFromCamera(mouse, camera);
                 const hits = ray.intersectObjects(scene.children, true).filter(hit=>{let o=hit.object;while(o){if(!o.visible)return false;o=o.parent;}return true;});
+                if(shrTap(hits))return;
                 if(hits.length > 0) {
                     const hitMesh = hits[0].object;
                     if(dataCabin.mode!=='deck'){if(/^(FieldNotes Pro Display|Live Charts Display)$/.test(hitMesh.name)){if(dataCabin.mode==='standing')sitInDataCabin();else openFieldNotes();}return;}
@@ -4313,6 +4530,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         }
         function toggleCamera() {
             craneControls?.close();
+            if(shr.view){shrClose();return;}
             if (!controls || !worker || arrivalBusy() || sandAction) return;
             if(leaveDataCabin())return;
             if(separatorView)restoreSeparatorView();
@@ -4412,7 +4630,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         const reach=1.5, stayReach=1.8;
         const walkStation={current:null,opened:null,next:0,inspect:null};
         const walkTitle=key=>key==='Wellhead'&&voyage.at!=='C'?'Well '+voyage.at+' Christmas Tree':
-            key==='DeckCrane'?'Deck Crane':key==='MPFM'?'Multiphase Meter':EQUIP_NAMES[key]||CONTEXT_UNITS[key]?.name||key;
+            key==='ShrinkageTester'?'Shrinkage Tester':key==='DeckCrane'?'Deck Crane':key==='MPFM'?'Multiphase Meter':EQUIP_NAMES[key]||CONTEXT_UNITS[key]?.name||key;
         function nearestFoot(o,x,z){
             let best=null;
             for(let i=0;i<o.hull.length;i++){
@@ -4451,6 +4669,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     point(key,p.x-(key==='WingHose'?1.16:1.04),p.z);
                 }
             }
+            const tester=shrWalkOffer();if(tester)list.push(tester);
             if(nearCabinDoor())list.push({key:'DataCabin',dist:0});
             for(const [side,key] of [['gas','BurnerBoomGas'],['oil','BurnerBoomOil']]){
                 if(!rig.getObjectByName(key))continue;
@@ -4460,7 +4679,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             return list.sort((a,b)=>a.dist-b.dist||a.key.localeCompare(b.key));
         }
-        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!boomDeck.active);}
+        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&!shr.view&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!boomDeck.active);}
         function deckWalkBlocked(){return !!(document.querySelector('dialog[open]')||!id('lineup-overlay').hidden||!id('menu-sheet').hidden||!id('ofu-choke-assembly-screen').hidden);}
         function clearWalkOffer(){
             walkStation.current=null;id('walk-interaction').hidden=true;id('walk-action').removeAttribute('data-equipment');
@@ -4494,6 +4713,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function requestWalkInteraction(key=walkStation.current){
             if(!key||!deckWalkActive()||deckWalkBlocked()||!walkCandidates().some(c=>c.key===key&&c.dist<=(key===walkStation.current?stayReach:reach)))return;
             stopOperatorMovement();
+            if(key==='ShrinkageTester'){shrOpen();return;}
             if(key==='DataCabin'){enterDataCabin();clearWalkOffer();return;}
             if(key==='Separator'||key==='DeckCrane'){
                 walkStation.inspect=key;handleSelection(key);
@@ -4592,7 +4812,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;
                     offshoreOperatorAnimation(now, signedVelocity);
                 }
-                if (!tickSandAction(now)&&!tsTick(now)&&!shTickAction(now)&&!acDecktick(now)&&!stDecktick(now)&&!meterDecktick(now)&&!omDecktick(now)&&!gmDecktick(now)&&!boomDecktick(now)&&!tickDataCabinView(now)&&isWorkerView&&!sepHardware.fisherView) {
+                if (!shrTick(now)&&!tickSandAction(now)&&!tsTick(now)&&!shTickAction(now)&&!acDecktick(now)&&!stDecktick(now)&&!meterDecktick(now)&&!omDecktick(now)&&!gmDecktick(now)&&!boomDecktick(now)&&!tickDataCabinView(now)&&isWorkerView&&!sepHardware.fisherView) {
                     const tilt=Math.sin(operatorTilt),offset=new THREE.Vector3(0,2.6+2.7*tilt,-5+.96*Math.abs(tilt)).applyQuaternion(worker.quaternion);
                     camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));
                     camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0,1.9-1.45*tilt,4-1.4*Math.abs(tilt)).applyQuaternion(worker.quaternion))));
@@ -4602,7 +4822,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(walkStation.inspect==='DeckCrane'&&!craneControls?.active||walkStation.inspect==='Separator'&&!separatorView){
                 walkStation.inspect=null;id('walk-return').hidden=true;id('walk-crane-hose').hidden=true;id('walk-crane-note').hidden=true;
             }
-            if(!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!boomDeck.active&&!sepHardware.fisherView)paintWalkOffer(now);trackOperatorSelect(now);
+            if(!shr.view&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!boomDeck.active&&!sepHardware.fisherView)paintWalkOffer(now);trackOperatorSelect(now);
 
             // well pressure follows the choke (training index, not PSI)
             if (sim.isOpen && sim.choke > 0) {

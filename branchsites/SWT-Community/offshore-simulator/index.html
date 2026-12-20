@@ -662,6 +662,7 @@ body.shr-screen #compact-nav,body.shr-screen #mini-header{opacity:.24;pointer-ev
 #shrinkage-station #shr-exit{flex:0 0 108px}
 @media(max-width:360px){#shrinkage-station{padding:9px 10px}#shrinkage-station #shr-data {margin:5px 0 4px}#shrinkage-station #shr-note {line-height:1.2}}
 </style>
+<link rel="stylesheet" href="sample-lab.css">
 </head>
 <body>
 <dialog id="ofu-oil-view-result" aria-labelledby="ofu-oil-view-result-title">
@@ -924,6 +925,7 @@ body.shr-screen #compact-nav,body.shr-screen #mini-header{opacity:.24;pointer-ev
         <button id="bow-view" type="button">Bow burners</button>
         <button id="menu-gauges" type="button">Scene gauges</button>
         <button id="menu-operator" type="button">Walk on deck</button>
+        <button id="menu-sample-lab" type="button" disabled>Lab 2 · Accommodation</button>
         <button id="menu-crane" type="button" aria-controls="ofu-crane-panel" aria-expanded="false" hidden disabled>Deck crane</button>
     </div>
 
@@ -956,6 +958,15 @@ body.shr-screen #compact-nav,body.shr-screen #mini-header{opacity:.24;pointer-ev
  <details data-crane-reference><summary>Crane reference</summary><ul></ul><p>Training simulation only. The preview positions and limits are not a load chart.</p></details>
 </section>
     <div id="choke-tags" aria-hidden="true" hidden></div>
+    <section id="ofu-slab" hidden aria-label="Accommodation Sample Testing Lab">
+        <div class="slab-top"><b>Accommodation · Lab 2 · Training only</b><button type="button" id="ofu-slab-exit">Exit to deck</button></div>
+        <h2 id="ofu-slab-title">Accommodation entrance</h2><p id="ofu-slab-task"></p><p id="ofu-slab-status" role="status" aria-live="polite"></p>
+    </section>
+    <div id="ofu-slab-tags" hidden aria-label="Nearby lab controls"></div>
+    <section id="ofu-slab-read" hidden aria-label="BS&amp;W readout"><div id="ofu-slab-figure" hidden></div>
+        <form id="ofu-slab-record" hidden><label for="ofu-slab-value">BS&amp;W (% by volume)</label><div><input id="ofu-slab-value" inputmode="decimal" maxlength="9" autocomplete="off"><button id="ofu-slab-submit" type="submit">Record</button></div></form>
+        <button type="button" id="ofu-slab-repeat" hidden>Repeat exercise</button>
+    </section>
     <button type="button" id="daq-entry" hidden>Enter lab cabin</button>
     <p id="daq-look-hint" hidden>Swipe left or right to look around</p>
     <div id="daq-inside" role="group" aria-label="Cabin controls" hidden><span>Data Acquisition Cabin</span><div><button type="button" id="daq-sit">Sit at workstation</button><button type="button" id="daq-show-app" hidden>Use FieldNotes Pro</button><button type="button" id="daq-stand" hidden>Stand up</button><button type="button" id="daq-leave">Exit cabin</button></div></div>
@@ -1071,6 +1082,7 @@ body.shr-screen #compact-nav,body.shr-screen #mini-header{opacity:.24;pointer-ev
     <script src="../simulator/GLTFLoader.js"></script>
     <script src="../simulator/OrbitControls.js"></script>
     <script src="offshore-operator-r03.js"></script>
+    <script src="sample-lab.js"></script>
     <script src="long-crane-rig.js"></script>
     <script src="offshore-crane-controls.js"></script>
     <script src="offshore-crane-model.js"></script>
@@ -4404,6 +4416,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 fitForedeckLines();
                 rig.add(vessel);
                 fitSeparatorGasOutletRiser();
+                sampleTestingLab.make();
                 if(typeof window.OFUDeckCrane?.load==='function'){
                     window.OFUDeckCrane.load({THREE,loader,rig,vessel,scene,DECK}).then(model=>{
                         if(model&&craneControls?.mount(model)){deckCrane=model;rig.add(model.root);walkCollisionDirty=true;}
@@ -4533,7 +4546,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             window.addEventListener('keydown',e=>{
                 if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select,[contenteditable]')||!deckWalkActive()||deckWalkBlocked())return;
                 const key=e.key.toLowerCase();
-                if(key==='e'&&!e.repeat){e.preventDefault();requestWalkInteraction();}
+                if(key==='e'&&!e.repeat){if(sampleTestingLab.active())return;e.preventDefault();requestWalkInteraction();}
                 else if(Object.hasOwn(walking,key)){
                     const k=walking[key];moveState[k]=true;id('btn-'+k).classList.add('is-held');e.preventDefault();
                 }
@@ -4585,6 +4598,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             surface.addEventListener('pointerup', (e) => {
                 const start = touchOrigin;
                 touchOrigin = null;tiltGesture=null;cabinLook=null;
+                if(sampleTestingLab.active())return;
                 if(shr.hand || sandAction || tankSight.active || sepHardware.active || acDeck.active || stDeck.active || meterDeck.active || omDeck.active || gmDeck.active || boomDeck.active || extraDeck.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
                 const bounds = renderer.domElement.getBoundingClientRect();
@@ -4598,6 +4612,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 if(shrTap(hits))return;
                 if(hits.length > 0) {
                     const hitMesh = hits[0].object;
+                    if(sampleTestingLab.hit(hitMesh)){sampleTestingLab.start();return;}
                     if(dataCabin.mode!=='deck'){if(/^(FieldNotes Pro Display|Live Charts Display)$/.test(hitMesh.name)){if(dataCabin.mode==='standing')sitInDataCabin();else openFieldNotes();}return;}
                     const tankValve=tsFind(isWorkerView?hits.find(h=>!belongsToOperator(h.object)):hits[0],ray);
                     if(tankValve){
@@ -4857,7 +4872,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             return list.sort((a,b)=>a.dist-b.dist||a.key.localeCompare(b.key));
         }
-        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&!shr.view&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!boomDeck.active&&!extraDeck.active);}
+        function deckWalkActive(){if(sampleTestingLab.active())return sampleTestingLab.canWalk();return !!(isWorkerView&&worker&&vessel&&!shr.view&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!boomDeck.active&&!extraDeck.active);}
         function deckWalkBlocked(){return !!(document.querySelector('dialog[open]')||!id('lineup-overlay').hidden||!id('menu-sheet').hidden||!id('ofu-choke-assembly-screen').hidden);}
         function clearWalkOffer(){
             walkStation.current=null;id('walk-interaction').hidden=true;id('walk-action').removeAttribute('data-equipment');
@@ -4965,6 +4980,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function animate() {
             requestAnimationFrame(animate);
             const now=performance.now();
+            if(sampleTestingLab.update(now)){renderer.render(scene,camera);return;}
             if(controls && !isWorkerView) controls.update();
 
             if (worker) {
@@ -6301,6 +6317,7 @@ id('ofu-oil-view-retry').onclick=startOilViewCase;
 id('ofu-oil-view-close').onclick=()=>{oilViewResult.close();id('ofu-oil-view-reopen')?.focus();};
 oilViewResult.querySelectorAll('[data-oil-view-answer]').forEach(b=>b.onclick=()=>gradeOilViewCase(b.dataset.oilViewAnswer==='tank'));
 
+        const sampleTestingLab=makeSampleTestingLab();
         window.onload = init;
     </script>
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>

@@ -480,6 +480,9 @@ body.operator-walking #rigup-legend{bottom:calc(max(8px,env(safe-area-inset-bott
 </style>
 <style> .boiler-panel {padding:8px 9px!important;font-size:12px}
  .boiler-panel p {margin:2px 0 6px}
+ .boiler-flame-status{display:flex;align-items:center;gap:7px;color:#c3dbe3;font-weight:750}
+ .boiler-flame-status[data-firing=true]{color:#ffd17d}
+ .boiler-flame-status svg{height:18px;width:15px;flex:none;fill:currentColor}
  #boiler-status {font-weight:750;color:#d9effc}
  .boiler-readings,.boiler-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
  .boiler-readings {margin-bottom:6px}
@@ -2548,8 +2551,40 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             power.onclick=()=>{mpfm.on=!mpfm.on;mpfm.held=null;sync();};hold.onclick=()=>{mpfm.held=mpfm.held?null:mpfmSample();sync();};reset.onclick=()=>{mpfm.total.fill(0);sync();};sync();
         }
         // Isolated training state. Indices are not pressures, temperatures or operating limits.
-        const boiler={model:null,enabled:false,request:false,feed:true,tripped:false,steam:0,last:0,nextPaint:0,lamps:[]};
+        const boiler={model:null,enabled:false,request:false,feed:true,tripped:false,steam:0,last:0,nextPaint:0,lamps:[],sight:null};
         function boilerTarget(){return boiler.enabled&&boiler.request&&boiler.feed&&!boiler.tripped&&!voyage.sailing?100:0;}
+        // The flame is shown inside a simulated inspection window, never out of the exhaust.
+        function mountBurnerSight(model){
+            const port=new THREE.Group();port.name='Burner flame inspection window';port.position.set(.43,1.86,.205);model.add(port);
+            const steel=new THREE.MeshStandardMaterial({color:0x8da7b6,metalness:.67,roughness:.41});
+            const charcoal=new THREE.MeshStandardMaterial({color:0x15252d,metalness:.24,roughness:.61});
+            const shell=new THREE.Mesh(new THREE.CylinderGeometry(.253,.229,.117,36),charcoal);shell.rotation.x=Math.PI/2;shell.position.z=.042;port.add(shell);
+            const lip=new THREE.Mesh(new THREE.TorusGeometry(.221,.026,12,40),steel);lip.position.z=.108;port.add(lip);
+            const screw=new THREE.SphereGeometry(.014,8,6);
+            for(let i=0;i<8;i++){const a=i*Math.PI/4,r=.227,o=new THREE.Mesh(screw,steel);o.position.set(r*Math.sin(a),r*Math.cos(a),.119);port.add(o);}
+            const c=document.createElement('canvas');c.width=c.height=192;const ctx=c.getContext('2d'),tex=new THREE.CanvasTexture(c);
+            const o=new THREE.Mesh(new THREE.CircleGeometry(.199,48),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));o.name='Furnace view inside glass';o.position.z=.116;port.add(o);
+            boiler.sight={port,c,ctx,tex,lit:null,previous:0,phase:0};
+        }
+        function paintBurnerSight(now,flameOn){
+            const s=boiler.sight;if(!s)return;
+            const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if(s.lit===flameOn&&(!flameOn||still||now<s.previous+72))return;
+            s.lit=flameOn;s.port.userData.firing=flameOn;s.previous=now;
+            const {ctx,c,tex}=s, n=c.width;
+            ctx.fillStyle='#09161e';ctx.fillRect(0,0,n,n);
+            const rim=ctx.createRadialGradient(88,90,14,96,96,106);rim.addColorStop(0,flameOn?'#5b2108':'#162832');rim.addColorStop(1,'#050d14');ctx.fillStyle=rim;ctx.fillRect(0,0,n,n);
+            if(flameOn){
+                const w=still?0:Math.sin(now*.011)*6, flick=still?0:Math.sin(now*.019)*7;
+                const glow=ctx.createRadialGradient(96,112,6,96,112,78);glow.addColorStop(0,'#ff9b32');glow.addColorStop(.55,'#a64017');glow.addColorStop(1,'#07131a00');ctx.fillStyle=glow;ctx.fillRect(14,25,164,158);
+                const outer=ctx.createLinearGradient(90,153,90,31);outer.addColorStop(0,'#fff2a1');outer.addColorStop(.40,'#ffc05a');outer.addColorStop(1,'#fd6024');
+                ctx.beginPath();ctx.moveTo(56,149);ctx.bezierCurveTo(37,130,54,104,68+w,88);ctx.bezierCurveTo(67,110,83,97,99+w,35+flick);ctx.bezierCurveTo(124,57,118,86,132,93);ctx.bezierCurveTo(140,93,139,83,143+w,77);ctx.bezierCurveTo(166,118,145,150,125,160);ctx.bezierCurveTo(99,177,70,168,56,149);ctx.fillStyle=outer;ctx.fill();
+                ctx.beginPath();ctx.moveTo(81,157);ctx.bezierCurveTo(71,147,80,128,99+w*.5,105-flick*.3);ctx.bezierCurveTo(95,124,107,124,116,113);ctx.bezierCurveTo(133,144,117,167,102,169);ctx.bezierCurveTo(95,168,85,163,81,157);ctx.fillStyle='#fff6bf';ctx.fill();
+            }
+            const shine=ctx.createLinearGradient(38,32,83,117);shine.addColorStop(0,'#b8d6e331');shine.addColorStop(1,'#b8d6e300');ctx.fillStyle=shine;
+            ctx.beginPath();ctx.moveTo(24,72);ctx.quadraticCurveTo(33,38,69,21);ctx.lineTo(105,21);ctx.lineTo(43,102);ctx.closePath();ctx.fill();tex.needsUpdate=true;
+        }
+
         function mountSteamBoiler(gltf){
             const m=gltf.scene, outlet=m.getObjectByName('Steam_outlet_connection');
             const old=vessel.getObjectByName('steam_1_seg0');
@@ -2566,7 +2601,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             // Shorten only the hidden overlap inside the skid; the downstream route is unchanged.
             for(let i=0;i<p.count;i++)p.setX(i,34+(p.getX(i)-34)*(.55/2.3));
             p.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();
-            vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
+            mountBurnerSight(m);vessel.add(m);m.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
             old.geometry=g;removeNames(vessel,n=>/^boiler_|^steam_1_j0$/.test(n));
             boiler.model=m;boiler.pivot=pivot;boiler.lamps=lamps.map(l=>{l.material=l.material.clone();return l.material;});
             paintBoiler();
@@ -2582,7 +2617,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function paintBoiler(){
             const set=(key,value)=>{const o=id('boiler-'+key);if(o&&o.textContent!==value)o.textContent=value;};
             set('status',boilerStatus());set('steam',String(Math.round(boiler.steam)));set('feed-state',boiler.feed?'Available':'Low');
-            const canDeliver=!!boilerTarget();
+            const canDeliver=!!boilerTarget();paintBurnerSight(performance.now(),canDeliver);
+            const badge=id('boiler-flame-badge');if(badge){badge.dataset.firing=String(canDeliver);set('flame-state',canDeliver?'Burner firing':'Burner off');}
             if(boiler.pivot)boiler.pivot.rotation.y=canDeliver?0:Math.PI/2;
             for(const [i,l] of boiler.lamps.entries()){
                 const active=[canDeliver,boiler.steam>6,boiler.tripped][i];l.emissive.setHex([0xffa534,0x34d8f0,0xff412e][i]);l.emissiveIntensity=active?1.3:0.04;
@@ -2604,7 +2640,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(now<boiler.nextPaint)return;boiler.nextPaint=now+110;paintBoiler();
         }
         function buildBoilerPanel(ui){
-            ui.innerHTML=`<div class="ctx-info boiler-panel"><p id="boiler-status" role="status"></p><div class="boiler-readings"><div><span>Feedwater</span><output id="boiler-feed-state"></output></div><div><span>Steam delivery / 100</span><output id="boiler-steam"></output></div></div><div class="boiler-actions"><button type="button" id="boiler-burner"></button><button type="button" id="boiler-request"></button><button type="button" id="boiler-feed"></button><button type="button" id="boiler-reset"></button></div><p class="boiler-note">Follow the lit steam line to the exchanger. Steam never mixes with the well stream. Simulated values only.</p></div>`;
+            ui.innerHTML=`<div class="ctx-info boiler-panel"><div id="boiler-flame-badge" class="boiler-flame-status" role="status"><svg aria-hidden="true" viewBox="0 0 24 28"><path d="M12 1c1 7-7 8-7 16-2-1-2-3-2-3C-2 24 6 28 12 28s13-5 11-13c-1 2-2 3-4 4 2-8-2-13-7-18zm0 23c-6 0-4-6 0-9-1 3 2 3 3 2 2 4-1 7-3 7z"/></svg><span id="boiler-flame-state"></span></div><p id="boiler-status" role="status"></p><div class="boiler-readings"><div><span>Feedwater</span><output id="boiler-feed-state"></output></div><div><span>Steam delivery / 100</span><output id="boiler-steam"></output></div></div><div class="boiler-actions"><button type="button" id="boiler-burner"></button><button type="button" id="boiler-request"></button><button type="button" id="boiler-feed"></button><button type="button" id="boiler-reset"></button></div><p class="boiler-note">Follow the lit steam line to the exchanger. Steam never mixes with the well stream. Simulated values only.</p></div>`;
             id('boiler-burner').onclick=()=>{boiler.enabled=!boiler.enabled;if(!boilerTarget())boiler.steam=0;paintBoiler();};
             id('boiler-request').onclick=()=>{boiler.request=!boiler.request;if(!boilerTarget())boiler.steam=0;paintBoiler();};
             id('boiler-feed').onclick=()=>{boiler.feed=!boiler.feed;if(!boiler.feed){boiler.tripped=true;boiler.enabled=boiler.request=false;boiler.steam=0;}paintBoiler();};

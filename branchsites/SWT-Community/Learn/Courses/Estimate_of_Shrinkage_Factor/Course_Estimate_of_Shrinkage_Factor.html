@@ -572,11 +572,16 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
     <main class="container main-content" style="margin-top: 40px;">
         <h1 style="color: #fff; text-align: center; margin-bottom: 10px; font-weight: 700;">How to Estimate of Shrinkage Factor </h1>
         
-        <div style="max-width:960px;margin:24px auto 12px;">
-<h3 style="color:#fff;text-align:center;margin:0 0 12px;font-size:1.1rem;">Video lesson</h3>
-<video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000;display:block" src="https://github.com/mohamed-mansour106/course-videos/releases/download/shrinkage-factor/shrinkage-factor.mp4"></video>
-</div>
-<div class="tabs-container">
+        <div class="tabs-container">
+            <div class="big-div tab-content" id="tab0">
+                <div class="explain-modern">
+                    <h3>Video lesson</h3>
+                    <p>The recording covers 5 lessons. This page has 9 core modules, 8 review entries and a separate final exam.</p>
+                    <video controls preload="none" playsinline style="width:100%;border-radius:12px;background:#000;display:block" src="https://github.com/mohamed-mansour106/course-videos/releases/download/shrinkage-factor/shrinkage-factor.mp4"></video>
+                </div>
+                
+            </div>
+            
                     
             <!-- MODULE TAB SECTION ONE: STARTUP & SHUTDOWN METHODS -->
             <div class="big-div tab-content active" id="tab1">
@@ -2521,15 +2526,16 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
          */
         function openTab(tabId) {
             const currentStep = parseInt(tabId.replace('tab', ''));
-            const totalSteps = 19; 
+            const totalSteps = 18; 
             
             const activePercentage = (currentStep / totalSteps) * 100;
             
             const progressBar = document.getElementById('courseProgressBar');
-            if (progressBar) {
+            if (progressBar && currentStep > 0) {
                 progressBar.style.width = activePercentage + '%';
             }
 
+            if (tabId !== 'tab0') document.querySelector('#tab0 video')?.pause();
             const tabContents = document.querySelectorAll('.tab-content');
             tabContents.forEach(content => {
                 content.classList.remove('active');
@@ -2555,5 +2561,19 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
             closeBtn.addEventListener("click", () => overlay.classList.remove("active"));
         }
     </script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const index = document.getElementById('ofu-course-index');
+          if (!index) return;
+          for (const [tab, title] of [['tab1', 'Core modules'], ['tab10', 'Review and practice'], ['tab18', 'Final exam']]) {
+            const card = index.querySelector(`[data-ofu-tab="${tab}"]`);
+            if (!card) continue;
+            const heading = document.createElement('h4');
+            heading.textContent = title;
+            heading.style.cssText = 'color:#a7e5ff;margin:20px 0 10px;text-align:left';
+            card.before(heading);
+          }
+        });
+        </script>
 </body>
 </html>

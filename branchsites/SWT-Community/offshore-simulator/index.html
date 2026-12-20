@@ -2490,6 +2490,40 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             const clear=scenePipe(vessel,'steam_gas_skid_clearance',[[34,6.75,-4.2],[25.3,6.75,-4.2],[25.3,6.75,-2.97],[21.72,6.75,-2.97],[21.72,6.75,-4.2],[19.02,6.75,-4.2]],.07,mat);
             clear.traverse(o=>o.layers.enable(2));
         }
+        // Visual join only, using the existing modeled gas path and its material.
+        function fitSeparatorGasOutletRiser(){
+            const name='Separator gas outlet riser';
+            if(!vessel||!separatorMesh||vessel.getObjectByName(name))return;
+            const flange=separatorMesh.getObjectByName('Gas_flange'),face=separatorMesh.getObjectByName('Gas_flange_insert'),
+                  joint=vessel.getObjectByName('gas_1_j0'),straight=vessel.getObjectByName('gas_1_seg0');
+            if(!flange||!face||!joint?.geometry||!straight?.material||straight.material!==streams.gas?.mat)return;
+            const local=(obj,p)=>vessel.worldToLocal(obj.localToWorld(p));
+            const from=local(face,V(0,0,0));
+            const out=local(flange,V(0,1,0)).sub(local(flange,V(0,0,0))).normalize();
+            if(out.x>-.98)return; // Leave an unfamiliar asset untouched, rather than guessing which face to join.
+            joint.geometry.computeBoundingBox();
+            const to=local(joint,joint.geometry.boundingBox.getCenter(V(0,0,0)));
+            const foot=from.clone().addScaledVector(out,.37),top=foot.clone();top.y=to.y;
+            const approach=to.clone().add(V(0,0,.36));
+            const points=[from,foot,top,approach,to];
+            const path=new THREE.CurvePath(),line=(a,b)=>path.add(new THREE.LineCurve3(a,b));
+            let last=points[0];
+            for(let i=1;i<points.length-1;i++){
+                const a=points[i-1],v=points[i],b=points[i+1],d=Math.min(.27,v.distanceTo(a)*.57,v.distanceTo(b)*.57);
+                const enter=v.clone().lerp(a,d/v.distanceTo(a)),exit=v.clone().lerp(b,d/v.distanceTo(b));
+                line(last,enter);path.add(new THREE.QuadraticBezierCurve3(enter,v,exit));last=exit;
+            }
+            line(last,to);
+            // Match the overhead pipe's diameter and preserve the modeled flow indication.
+            const group=new THREE.Group();group.name=name;
+            group.userData.ports={from:from.toArray(),to:to.toArray()};
+            const pipe=new THREE.Mesh(new THREE.TubeGeometry(path,116,.13,14,false),straight.material);
+            pipe.name='Separator gas flange to overhead inlet';group.add(pipe);
+            const collar=new THREE.Mesh(new THREE.CylinderGeometry(.168,.168,.052,24),new THREE.MeshStandardMaterial({color:0x405776,roughness:.52,metalness:.42}));
+            collar.name='Separator gas outlet mating flange';collar.position.copy(from).addScaledVector(out,.025);
+            collar.quaternion.setFromUnitVectors(V(0,1,0),out);group.add(collar);
+            group.traverse(o=>{if(o.isMesh)o.layers.enable(2);});vessel.add(group);walkCollisionDirty=true;
+        }
         function fitForedeckLines(){
             const gas=vessel.getObjectByName('gas_2_seg0').material,oil=vessel.getObjectByName('oil_4_seg0').material;
             removeNames(vessel,n=>/^gas_2_|^oil_4_/.test(n));
@@ -4239,6 +4273,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 setupStreams(vessel);
                 fitForedeckLines();
                 rig.add(vessel);
+                fitSeparatorGasOutletRiser();
                 if(typeof window.OFUDeckCrane?.load==='function'){
                     window.OFUDeckCrane.load({THREE,loader,rig,vessel,scene,DECK}).then(model=>{
                         if(model&&craneControls?.mount(model)){deckCrane=model;rig.add(model.root);walkCollisionDirty=true;}
@@ -4306,7 +4341,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 m.position.set(24.26, DECK-bareBounds.min.y*separatorScale, 0.13);
                 m.name = 'Separator';
                 rig.add(m);
-                separatorMesh=m;separatorInterior=fitSeparatorInterior(m);shMount(m);fitDeckBases();shrMount(m);walkCollisionDirty=true;
+                separatorMesh=m;separatorInterior=fitSeparatorInterior(m);shMount(m);fitDeckBases();shrMount(m);fitSeparatorGasOutletRiser();walkCollisionDirty=true;
                 for(const k of Object.keys(shLabel))id('sh-'+k).disabled=!shAnchor(k);
                 if(separatorInterior){
                     m.traverse(o=>o.layers.enable(2));
@@ -4590,7 +4625,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             const deck=name=>vessel.getObjectByName(name),rigUnit=name=>rig.getObjectByName(name);
             const groups=[
-                ['Separator',separatorMesh],['Choke manifold',manifoldMesh],['Wellhead',rigUnit('Wellhead')],['Reinjection pump',rigUnit('ReinjectionPump')],
+                ['Separator',separatorMesh,deck('Separator gas outlet riser')],['Choke manifold',manifoldMesh],['Wellhead',rigUnit('Wellhead')],['Reinjection pump',rigUnit('ReinjectionPump')],
                 ['Surge tank',rigUnit('SurgeTank'),deck('SurgeTankFoundation')],['Transfer pump',rigUnit('Pump'),deck('TransferPumpFoundation')],
                 ['Data cabin',dataCabin.model||deck('cabin'),!dataCabin.model&&deck('cabin_door'),deck('DataCabinFoundation')],['Deckhouse',deck('deckhouse1')]
             ];

@@ -36,6 +36,7 @@ function makeSampleTestingLab(){
         makePTB(ins);
         makeHydrometer(ins,'oil');
         makeHydrometer(ins,'water');
+        makeDrager(ins);
         for(const x of [-2.30,2.30]){const light=new THREE.PointLight(0xe1fff7,.38,6,1.75);light.position.set(x,2.45,3.24);ins.add(light);}
         feature('door',door,[1.04,1.07,-.12]);s.doorFeature=s.features.door;
         makeBench(ins,'electric',4.52,'01  ELECTRIC CENTRIFUGE','offshore-lab-electric.glb');
@@ -104,21 +105,26 @@ function makeSampleTestingLab(){
             Object.assign(slot,model);if(s.selected===variant)s.device=slot.device;draw();
         },failed:note=>{s.note=note;draw();}});Object.assign(slot,m);
     }
-    const isAir=()=>s.selected==='air',isGas=()=>s.selected==='gas',isPTB=()=>s.selected==='ptb',isHydro=()=>['oil','water'].includes(s.selected),isSide=()=>isGas()||isPTB()||isHydro(),activeSpin=()=>['spin','air-spin','air-stop','air-coast','gas-checking','gas-measuring','ptb-checking','ptb-measuring','hyd-settle','hyd-measuring'].includes(s.st);
-    const stationKeys=['electric','air','gas','ptb','oil','water'];
-    const stationNo={electric:'01',air:'02',gas:'03',ptb:'04',oil:'05',water:'06'};
-    const stationName={electric:'electric centrifuge',air:'pneumatic centrifuge',gas:'Ranarex',ptb:'salt analyzer',oil:'oil hydrometer',water:'water hydrometer'};
+    function makeDrager(ins){
+        const features={door:s.doorFeature};const slot=s.setups.tubes={key:'tubes',offset:0,features,device:null,props:[],st:'tube-loadH',cycle:0,loaded:new Set,seen:new Set,angle:0};
+        const m=mountSampleLabDrager({THREE,scene:ins,loader,cube,text,bench,navy,metal,feature:(key,obj,local)=>feature(key,obj,local,features),ready:model=>{Object.assign(slot,model);if(s.selected==='tubes')s.device=slot.device;draw();},failed:note=>{s.note=note;draw();}});Object.assign(slot,m);
+    }
+    const isAir=()=>s.selected==='air',isGas=()=>s.selected==='gas',isPTB=()=>s.selected==='ptb',isHydro=()=>['oil','water'].includes(s.selected),isTubes=()=>s.selected==='tubes',isSide=()=>isGas()||isPTB()||isHydro()||isTubes(),activeSpin=()=>['spin','air-spin','air-stop','air-coast','gas-checking','gas-measuring','ptb-checking','ptb-measuring','hyd-settle','hyd-measuring','tube-developH','tube-developC'].includes(s.st);
+    const stationKeys=['electric','air','gas','ptb','oil','water','tubes'];
+    const stationNo={electric:'01',air:'02',gas:'03',ptb:'04',oil:'05',water:'06',tubes:'07'};
+    const stationName={electric:'electric centrifuge',air:'pneumatic centrifuge',gas:'Ranarex',ptb:'salt analyzer',oil:'oil hydrometer',water:'water hydrometer',tubes:'detector tube trainer'};
     const gasNear=()=>Math.hypot(worker.position.x+1.59,worker.position.z-6.17)<.98;
     const ptbNear=()=>Math.hypot(worker.position.x-1.60,worker.position.z-2.42)<.88;
     const hydroSlot=()=>s.setups[s.selected];
     const hydroNear=()=>{const a=hydroSlot().stance;return Math.hypot(worker.position.x-a.x,worker.position.z-a.z)<.95;};
-    const sideNear=()=>isGas()?gasNear():isPTB()?ptbNear():hydroNear();
+    const tubeSlot=()=>s.setups.tubes, tubeNear=()=>Math.hypot(worker.position.x-2.31,worker.position.z-7.61)<.86;
+    const sideNear=()=>isGas()?gasNear():isPTB()?ptbNear():isTubes()?tubeNear():hydroNear();
     const relZ=()=>worker.position.z-s.offset;
     function backupBench(){const old=s.setups[s.selected];for(const key of ['st','cycle','loaded','seen','angle'])old[key]=s[key];}
     function receiveBench(key){const next=s.setups[key];s.selected=key;for(const v of ['offset','station','features','device','props','st','cycle','loaded','seen','angle'])s[v]=next[v];}
     function chooseBench(key){if(s.mode!=='inside'||s.selected===key||s.pending||s.route||activeSpin()||!s.setups[key]?.device)return;
         stopOperatorMovement();const from=s.selected;backupBench();receiveBench(key);s.mark=null;s.note='';id('ofu-slab-value').value='';id('ofu-slab-second-value').value='';
-        const z=worker.position.z, exitZ=from==='electric'?Math.max(1.02,Math.min(z,3.64)):from==='air'?Math.max(5.90,z):from==='water'?6.12:6.17, destZ={electric:3.34,air:6.70,gas:6.17,ptb:2.42,water:6.12}[key],destX={electric:0,air:0,gas:-1.59,ptb:1.60,water:1.64}[key];
+        const z=worker.position.z, exitZ=from==='electric'?Math.max(1.02,Math.min(z,3.64)):from==='air'?Math.max(5.90,z):from==='water'?6.12:from==='tubes'?7.52:6.17, destZ={electric:3.34,air:6.70,gas:6.17,ptb:2.42,water:6.12,tubes:7.61}[key],destX={electric:0,air:0,gas:-1.59,ptb:1.60,water:1.64,tubes:2.31}[key];
         const laneX=exitZ<3.49?1.74:2.08, via=vec(2.08,0,3.68);
         let waypoints;
         if(key==='ptb')waypoints=from==='electric'?[vec(1.64,0,Math.min(3.68,z)),vec(1.60,0,destZ)]:[vec(2.08,0,exitZ),via,vec(1.74,0,3.68),vec(1.60,0,destZ)];
@@ -131,6 +137,7 @@ function makeSampleTestingLab(){
             else if(key==='ptb')waypoints=[vec(1.60,0,2.42)];
             else waypoints=[cross,vec(1.74,0,3.65),via,vec(2.08,0,destZ),vec(destX,0,destZ)];
         }
+        if(from==='tubes')waypoints.unshift(vec(2.13,0,7.44));
         if(from==='water'&&key==='gas')waypoints=[vec(-1.59,0,6.17)];
         if(from==='gas'&&key==='water')waypoints=[vec(1.64,0,6.12)];
         s.route={waypoints,face:key==='oil'||key==='gas'?-Math.PI/2:key==='ptb'||key==='water'?Math.PI/2:0,sideGate:[from,key].some(k=>k==='ptb'||k==='oil'||k==='water')};draw();
@@ -200,11 +207,23 @@ function makeSampleTestingLab(){
       'hyd-read':['Read the scale and temperature','Inspect the hydrometer at the liquid surface and read the thermometer.'],
       'report':['Record the readings','Enter both observed values. The training readings are not corrected to a reference temperature.'],
       'done':['Result recorded','Both fictional observations have been recorded.']};
+    const tubeStages={
+        'tube-loadH':['Select the H₂S training tube','Move the sealed mock tube to the simulator holder.'],
+        'tube-runH':['Run the H₂S demonstration','Operate the blue pump handle to start the fictional stain animation.'],
+        'tube-developH':['Watch the H₂S stain','Wait for the fictional stain edge to stop moving.'],
+        'tube-readH':['Read the H₂S tube','Inspect where the stain ends on the fictional ppm scale.'],
+        'tube-loadC':['Select the CO₂ training tube','Use the other sealed mock tube. It has its own scale.'],
+        'tube-runC':['Run the CO₂ demonstration','Operate the blue pump handle again in the simulation.'],
+        'tube-developC':['Watch the CO₂ stain','Wait for the fictional stain edge to stop moving.'],
+        'tube-readC':['Read the CO₂ tube','Inspect where the stain ends on the fictional volume-percent scale.'],
+        'report':['Record both tube readings','Enter the H₂S reading in ppm and the CO₂ reading in percent by volume.'],
+        'done':['Result recorded','Both readings are fictional. Do not use them for exposure or clearance decisions.']};
     for(const name of stationKeys)id('slab-choice-'+name).onclick=()=>chooseBench(name);
-    const labels={door:'Open accommodation door',lid:'Open lid',A:'Load Tube A',B:'Load Tube B',arm:'Enable air supply',stop:'Turn regulator off',close:'Close & latch',start:'Press Start',readA:'Read Tube A',readB:'Read Tube B',checkGas:'Check reference air',sampleGas:'Select sample',openGas:'Open dial panel',runGas:'Compare gas and air',closeGas:'Close dial panel',readGas:'Inspect SG dial',ptbRef:'Check reference',ptbJar:'Move sample jar',ptbProbe:'Lower electrodes',ptbRun:'Measure salt',ptbLift:'Raise electrodes',ptbRead:'Inspect PTB display',hydJar:'Move sample bottle',hydFloat:'Place hydrometer',hydTemp:'Place thermometer',hydRead:'Inspect the scale',hydTempRead:'Read temperature'};
+    const labels={door:'Open accommodation door',lid:'Open lid',A:'Load Tube A',B:'Load Tube B',arm:'Enable air supply',stop:'Turn regulator off',close:'Close & latch',start:'Press Start',readA:'Read Tube A',readB:'Read Tube B',checkGas:'Check reference air',sampleGas:'Select sample',openGas:'Open dial panel',runGas:'Compare gas and air',closeGas:'Close dial panel',readGas:'Inspect SG dial',ptbRef:'Check reference',ptbJar:'Move sample jar',ptbProbe:'Lower electrodes',ptbRun:'Measure salt',ptbLift:'Raise electrodes',ptbRead:'Inspect PTB display',hydJar:'Move sample bottle',hydFloat:'Place hydrometer',hydTemp:'Place thermometer',hydRead:'Inspect the scale',hydTempRead:'Read temperature',tubeLoadH2S:'Move H₂S tube',tubeLoadCO2:'Move CO₂ tube',tubePump:'Press blue handle',tubeReadH2S:'Inspect H₂S scale',tubeReadCO2:'Inspect CO₂ scale'};
     for(const [key,label] of Object.entries(labels)){const b=document.createElement('button');b.type='button';b.className='slab-hot';b.id='slab-hot-'+key;b.hidden=true;b.innerHTML='<i aria-hidden="true"></i><span></span>';b.querySelector('span').textContent=label;b.onclick=()=>tap(key);tags.append(b);}
     function actions(){
         if(s.mode==='approach')return s.door.rotation.y>1.12?[]:['door'];if(s.mode!=='inside'||s.route||!s.device)return [];
+        if(isTubes())return !tubeNear()?[]:({'tube-loadH':['tubeLoadH2S'],'tube-runH':['tubePump'],'tube-readH':['tubeReadH2S'],'tube-loadC':['tubeLoadCO2'],'tube-runC':['tubePump'],'tube-readC':['tubeReadCO2'],'report':s.mark==='H2S'?['tubeReadCO2']:['tubeReadH2S']}[s.st]||[]);
         if(isHydro())return !hydroNear()?[]:({'hyd-fill':['hydJar'],'hyd-place':['hydFloat'],'hyd-temp':['hydTemp'],'hyd-read':s.seen.has('scale')?['hydTempRead']:['hydRead'],'report':s.mark==='scale'?['hydTempRead']:['hydRead']}[s.st]||[]);
         if(isPTB())return !ptbNear()?[]:({'ptb-check':['ptbRef'],'ptb-jar':['ptbJar'],'ptb-probe':['ptbProbe'],'ptb-start':['ptbRun'],'ptb-lift':['ptbLift'],'ptb-read':['ptbRead'],'report':['ptbRead']}[s.st]||[]);
         if(isGas())return !gasNear()?[]:({'gas-check':['checkGas'],'gas-select':['sampleGas'],'gas-open':['openGas'],'gas-run':['runGas'],'gas-close':['closeGas'],'gas-read':['readGas'],'report':['readGas']}[s.st]||[]);
@@ -217,18 +236,18 @@ function makeSampleTestingLab(){
     function draw(){
         if(s.mode==='deck')return;
         const entry=s.mode==='approach',walk=!entry&&(isSide()?!sideNear():relZ()<2.52);
-        const pair=entry?['Accommodation entrance',s.door.rotation.y>1.12?'Walk through the open Lab 2 door using ↑ or W.':'Walk forward to the labeled door to reach the handle.']:s.route?['Walking to Station '+stationNo[s.selected],'Follow the operator through the same lab.']:walk?['Walk to Station '+stationNo[s.selected],'Use ↑ or W to approach the '+stationName[s.selected]+'.']:!s.device?['Loading the Blender instrument','Keep the operator near the bench.']:(isHydro()?hydroStages[s.st]:isPTB()?ptbStages[s.st]:isGas()?gasStages[s.st]:(isAir()&&airInfo[s.st]||info[s.st]));
+        const pair=entry?['Accommodation entrance',s.door.rotation.y>1.12?'Walk through the open Lab 2 door using ↑ or W.':'Walk forward to the labeled door to reach the handle.']:s.route?['Walking to Station '+stationNo[s.selected],'Follow the operator through the same lab.']:walk?['Walk to Station '+stationNo[s.selected],'Use ↑ or W to approach the '+stationName[s.selected]+'.']:!s.device?['Loading the Blender instrument','Keep the operator near the bench.']:(isTubes()?tubeStages[s.st]:isHydro()?hydroStages[s.st]:isPTB()?ptbStages[s.st]:isGas()?gasStages[s.st]:(isAir()&&airInfo[s.st]||info[s.st]));
         title.textContent=pair[0];instruction.textContent=pair[1];status.textContent=s.pending?s.pending.note:s.note;choices.hidden=entry;
         for(const name of stationKeys){const b=id('slab-choice-'+name);b.setAttribute('aria-pressed',String(s.selected===name));b.disabled=!s.setups[name]?.device||!!s.route||!!s.pending||activeSpin();}
         const open=!!s.mark||['report','done'].includes(s.st)&&s.mode==='inside'&&!walk&&!s.route;read.hidden=!open;document.body.classList.toggle('slab-reading',open);id('ofu-slab-record').hidden=s.st!=='report';id('ofu-slab-repeat').hidden=s.st!=='done';
-        id('ofu-slab-temp-row').hidden=!isHydro();const submit=id('ofu-slab-submit'),form=id('ofu-slab-record'),target=isHydro()?form:id('ofu-slab-primary-row');form.classList.toggle('slab-two-fields',isHydro());if(submit.parentElement!==target)target.append(submit);id('ofu-slab-units').textContent=isHydro()?(s.selected==='oil'?'Observed oil gravity (°API)':'Observed water SG (unitless)'):isPTB()?'Salt in crude (PTB)':isGas()?'Gas SG (unitless)':'BS&W (% by volume)';const zone=id('ofu-slab-figure');zone.innerHTML=s.mark?(isHydro()?hydroDisplay(s.mark):isPTB()?ptbDisplay():isGas()?gasDial(s.mark):tip(s.mark)):'';zone.hidden=!s.mark;
+        const two=isHydro()||isTubes();id('ofu-slab-temp-row').hidden=!two;id('ofu-slab-temp-row').querySelector('label').textContent=isTubes()?'CO₂ (% by volume)':'Temperature (°C)';const submit=id('ofu-slab-submit'),form=id('ofu-slab-record'),target=two?form:id('ofu-slab-primary-row');form.classList.toggle('slab-two-fields',two);if(submit.parentElement!==target)target.append(submit);id('ofu-slab-units').textContent=isTubes()?'H₂S (ppm)':isHydro()?(s.selected==='oil'?'Observed oil gravity (°API)':'Observed water SG (unitless)'):isPTB()?'Salt in crude (PTB)':isGas()?'Gas SG (unitless)':'BS&W (% by volume)';const zone=id('ofu-slab-figure');zone.innerHTML=s.mark?(isTubes()?tubeDisplay(s.mark):isHydro()?hydroDisplay(s.mark):isPTB()?ptbDisplay():isGas()?gasDial(s.mark):tip(s.mark)):'';zone.hidden=!s.mark;
         id('slab-hot-lid').classList.toggle('slab-locked',activeSpin());
     }
-    function prepare(d=s.device,slot=s.setups[s.selected]){if(!d)return;if(['ptb','oil','water'].includes(slot?.key)){slot.reset();return;}if(slot?.key==='gas'){d.hinge.rotation.y=0;d.Cutaway.visible=false;d.ControlDial.rotation.z=0;d.GaugeNeedle.rotation.z=0;d.RatioCam.rotation.z=0;for(const w of ['GasWheel','AirWheel','GasImpulse','AirImpulse'])d[w].rotation.z=0;return;}d.lid.rotation.x=0;d.rotor.rotation.y=0;d.a.rotation.z=0;d.b.rotation.z=0;
+    function prepare(d=s.device,slot=s.setups[s.selected]){if(!d)return;if(['ptb','oil','water','tubes'].includes(slot?.key)){slot.reset();return;}if(slot?.key==='gas'){d.hinge.rotation.y=0;d.Cutaway.visible=false;d.ControlDial.rotation.z=0;d.GaugeNeedle.rotation.z=0;d.RatioCam.rotation.z=0;for(const w of ['GasWheel','AirWheel','GasImpulse','AirImpulse'])d[w].rotation.z=0;return;}d.lid.rotation.x=0;d.rotor.rotation.y=0;d.a.rotation.z=0;d.b.rotation.z=0;
         for(const k of ['A','B']){d[k].position.y=0;d[k].visible=false;}d.fa.visible=d.fb.visible=false;
         if(slot?.key==='air'){d.reg.rotation.z=0;d.needle.rotation.z=.95;d.c.rotation.x=d.d.rotation.x=0;for(const section of d.hose)section.visible=false;slot.airLever.rotation.x=-.7;}
     }
-    function reset(){s.st=isHydro()?'hyd-fill':isPTB()?'ptb-check':isGas()?'gas-check':'closed';s.loaded.clear();s.seen.clear();s.mark=null;s.note='';s.cycle=0;s.angle=0;id('ofu-slab-value').value='';id('ofu-slab-second-value').value='';for(const prop of s.props||[]){prop.visible=true;prop.position.y=1.025;}prepare();draw();}
+    function reset(){s.st=isTubes()?'tube-loadH':isHydro()?'hyd-fill':isPTB()?'ptb-check':isGas()?'gas-check':'closed';s.loaded.clear();s.seen.clear();s.mark=null;s.note='';s.cycle=0;s.angle=0;id('ofu-slab-value').value='';id('ofu-slab-second-value').value='';for(const prop of s.props||[]){prop.visible=true;prop.position.y=1.025;}prepare();draw();}
     function fieldsNear(key){if(key==='door')return worker.position.z> -1.62;const point=s.room.worldToLocal(s.features[key]());return Math.hypot(point.x-worker.position.x,point.z-worker.position.z)<2.10;}
     function tap(key){
         if(s.pending||!actions().includes(key)||!fieldsNear(key))return;
@@ -242,13 +261,15 @@ function makeSampleTestingLab(){
         if(tube){bx=key==='A'?-.88:.88;bz=3.72+s.offset;}
         
         if(isHydro()&&key!=='door'){const a=hydroSlot().stance;bx=a.x;bz=THREE.MathUtils.clamp(pt.z,a.z-.72,a.z+.68);}
-        const sound={door:'Operator opens the accommodation door',lid:'Operator grips the centrifuge lid',A:'Operator transfers Tube A',B:'Operator transfers Tube B',close:'Operator latches the lid',arm:'Operator flips the air supply lever',stop:'Operator turns the regulator off',start:isAir()?'Operator turns the regulator on':'Operator presses the start control',readA:'Operator checks Tube A',readB:'Operator checks Tube B',checkGas:'Operator turns the selector to reference air',sampleGas:'Operator selects the fictional sample',openGas:'Operator opens the dial panel',runGas:'Operator starts the gas comparison',closeGas:'Operator closes the dial panel',readGas:'Operator checks the dial at eye level',ptbRef:'Operator presses the reference-check key',ptbJar:'Operator moves the prepared sample jar',ptbProbe:'Operator lowers the electrode pair',ptbRun:'Operator presses the measurement key',ptbLift:'Operator lifts the electrodes',ptbRead:'Operator reads the PTB display',hydJar:'Operator transfers the fictional sample',hydFloat:'Operator lowers the weighted hydrometer',hydTemp:'Operator places the thermometer',hydRead:'Operator checks the liquid line at eye level',hydTempRead:'Operator checks the temperature display'};
+        if(isTubes()&&key!=='door'){bx=THREE.MathUtils.clamp(pt.x,1.82,2.92);bz=7.70;}
+        const sound={tubeLoadH2S:'Operator places the mock H₂S tube',tubeLoadCO2:'Operator places the mock CO₂ tube',tubePump:'Operator moves the simulated pump grip',tubeReadH2S:'Operator checks the H₂S stain edge',tubeReadCO2:'Operator checks the CO₂ stain edge',door:'Operator opens the accommodation door',lid:'Operator grips the centrifuge lid',A:'Operator transfers Tube A',B:'Operator transfers Tube B',close:'Operator latches the lid',arm:'Operator flips the air supply lever',stop:'Operator turns the regulator off',start:isAir()?'Operator turns the regulator on':'Operator presses the start control',readA:'Operator checks Tube A',readB:'Operator checks Tube B',checkGas:'Operator turns the selector to reference air',sampleGas:'Operator selects the fictional sample',openGas:'Operator opens the dial panel',runGas:'Operator starts the gas comparison',closeGas:'Operator closes the dial panel',readGas:'Operator checks the dial at eye level',ptbRef:'Operator presses the reference-check key',ptbJar:'Operator moves the prepared sample jar',ptbProbe:'Operator lowers the electrode pair',ptbRun:'Operator presses the measurement key',ptbLift:'Operator lifts the electrodes',ptbRead:'Operator reads the PTB display',hydJar:'Operator transfers the fictional sample',hydFloat:'Operator lowers the weighted hydrometer',hydTemp:'Operator places the thermometer',hydRead:'Operator checks the liquid line at eye level',hydTempRead:'Operator checks the temperature display'};
         const pend={key,note:sound[key],bones,t:performance.now(),from:worker.position.clone(),q:worker.quaternion.clone(),stand:vec(bx,0,bz),rotStart:key==='door'?s.door.rotation.y:s.device?.lid?.rotation.x||0,gasHinge:s.device?.hinge?.rotation.y,gasDial:s.device?.ControlDial?.rotation.z,low:key==='hydRead'?.24:key==='start'?.20:key==='door'?.06:tube?.17:key==='close'?.04:.085,restore:keys.map(k=>[bones[k],bones[k].quaternion.clone()])};
         s.pending=pend;stopOperatorMovement();s.note='';document.body.classList.add('slab-reach');draw();
     }
     function restoreBones(a){for(const [bone,q] of a.restore)bone.quaternion.copy(q);}
     function finish(key){
         if(key==='door'){s.door.rotation.y=1.52;s.shell.visible=false;worker.position.x=0;worker.quaternion.identity();s.note='Accommodation door open.';}
+        else if(isTubes())finishTube(key);
         else if(isHydro())finishHydro(key);
         else if(isPTB())finishPTB(key);
         else if(isGas())finishGas(key);
@@ -260,6 +281,16 @@ function makeSampleTestingLab(){
         else if(key==='stop'){s.st='air-coast';s.cycle=performance.now();s.note='Regulator off. The rotor is coasting.';}
         else {s.mark=key.at(-1);s.seen.add(s.mark);if(s.seen.size===2)s.st='report';s.note=`Tube ${s.mark}: read the highlighted boundary.`;}
         draw();
+    }
+    function finishTube(key){
+        const slot=tubeSlot();
+        if(key.startsWith('tubeLoad')){const gas=key.endsWith('H2S')?'H2S':'CO2';slot.move(gas,1);s.st=gas==='H2S'?'tube-runH':'tube-runC';s.note='Sealed training tube in place.';}
+        else if(key==='tubePump'){s.st=s.st==='tube-runH'?'tube-developH':'tube-developC';s.cycle=performance.now();s.note='Watch the simulated color front.';}
+        else{const gas=key.endsWith('H2S')?'H2S':'CO2';s.mark=gas;s.seen.add(gas);s.st=s.seen.size===2?'report':'tube-loadC';s.note=gas==='H2S'?'Read the line in ppm.':'Read the line in percent by volume.';}
+    }
+    function tubeDisplay(gas){
+        const h=gas==='H2S',a=h?['0','1','2','3','4','5']:['0.00','0.02','0.04','0.06','0.08','0.10'],edge=h?130:164,unit=h?'ppm':'% by volume',name=h?'H₂S':'CO₂';
+        return `<svg viewBox="0 0 236 117" role="img" aria-label="Fictional ${name} stain ends at ${h?'3 ppm':'0.08 percent by volume'}"><text x="118" y="17" fill="#b8f5e5" text-anchor="middle" font-size="13" font-weight="750">${name} · STAIN EDGE</text><rect x="28" y="31" width="175" height="34" rx="11" fill="#bfd8d6" stroke="#f0fffb"/><path d="M38 34 H${edge} V62 H38 Q31 60 31 49 Q31 36 38 34" fill="${h?'#ae542e':'#c04676'}"/><path d="M${edge} 27 V73" stroke="#ffe6aa" stroke-width="2" stroke-dasharray="4 2"/>${a.map((v,i)=>`<path d="M${28+34*i} 65v8" stroke="#edf8f6"/><text x="${28+34*i}" y="85" text-anchor="middle" fill="#edf8f6" font-size="11">${v}</text>`).join('')}<text x="118" y="108" text-anchor="middle" fill="#d7e7ed" font-size="11">Fictional scale · ${unit}</text></svg>`;
     }
     function finishHydro(key){
         if(key==='hydJar'){s.st='hyd-place';s.note='The cylinder now contains a fictional sample.';}
@@ -294,6 +325,7 @@ function makeSampleTestingLab(){
     }
     function tip(k){const y=k==='A'?(isAir()?78:62):46;const value=k==='A'?(isAir()?'0.4':'0.6'):'0.8';return `<svg viewBox="0 0 175 122" role="img" aria-label="Tube ${k} graduation aligns to ${value} milliliters"><defs><clipPath id="slab-tipclip"><path d="M37 30h40l-16 79h-8z"/></clipPath></defs><text x="9" y="16" fill="#e9fff6" font-size="13" font-weight="700">Tube ${k} · graduation</text><path d="M37 30h40l-16 79h-8z" fill="#9f673e" stroke="#d5e0e4" stroke-width="2"/><g clip-path="url(#slab-tipclip)"><rect x="33" y="${y}" width="47" height="70" fill="#6ccada"/><rect x="33" y="95" width="47" height="15" fill="#6f4032"/></g><g fill="#e4f3f4" font-size="12" font-family="monospace">${[1,.8,.6,.4,.2].map((v,i)=>`<path d="M78 ${30+i*16}h14" stroke="#deedef"/><text x="98" y="${34+i*16}">${v.toFixed(1)}</text>`).join('')}<text x="123" y="106">mL</text></g><path d="M42 ${y}h51" stroke="#ffdc96" stroke-dasharray="3 2"/></svg>`;}
     function record(e){e.preventDefault();if(s.st!=='report')return;
+        if(isTubes()){const parse=k=>{const t=id(k).value.trim().replace(',','.');return /^\d+(?:\.\d+)?$/.test(t)?Number(t):NaN;};if(parse('ofu-slab-value')!==3||parse('ofu-slab-second-value')!==.08){s.note='Not quite. Check each stain edge and its units.';draw();return;}s.st='done';s.mark=null;s.note='Correct: 3 ppm H₂S and 0.08% CO₂ by volume.';draw();return;}
         if(isHydro()){const a=hydroSlot().read,parse=k=>{const t=id(k).value.trim().replace(',','.');return /^\d+(?:\.\d+)?$/.test(t)?Number(t):NaN;};
             if(parse('ofu-slab-value')!==a.value||parse('ofu-slab-second-value')!==a.temp){s.note='Not quite. Recheck the liquid-line value and the temperature in °C.';draw();return;}
             s.st='done';s.mark=null;s.note=`Correct: ${a.value} ${a.unit} observed at ${a.temp} °C. No reference-temperature correction applied.`;draw();return;
@@ -304,6 +336,9 @@ function makeSampleTestingLab(){
         worker.position.copy(p.from).lerp(p.stand,ap);worker.position.y=-p.low*reach*(1-release);
         const point=s.room.worldToLocal(s.features[k]());const face=Math.atan2(point.x-worker.position.x,point.z-worker.position.z);worker.quaternion.slerp(qYaw(face),Math.max(.15,ap));worker.updateWorldMatrix(true,true);
         if(k==='door'){s.door.rotation.y=act*1.52;if(act>.17)s.shell.visible=false;}
+        else if(isTubes()){
+            const slot=tubeSlot();if(k==='tubePump')slot.press(act*(1-release));else if(k.startsWith('tubeLoad')){const h=k.endsWith('H2S');slot.move(h?'H2S':'CO2',act);if(!h)slot.move('H2S',1-act);}
+        }
         else if(isHydro()){
             const slot=hydroSlot(),rest=slot.rest,lerp=THREE.MathUtils.lerp,arc=Math.sin(act*Math.PI);
             if(k==='hydJar'){const lift=smooth(act*3),back=smooth((act-.60)/.40);d.jar.position.set(lerp(lerp(rest.x,-.98,lift),rest.x,back),lerp(lerp(rest.y,2.13,lift),rest.y,back),lerp(lerp(rest.z,.10,lift),rest.z,back));d.jar.rotation.z=-(smooth((act-.20)/.3)-back)*1.23;d.SampleFill.visible=act>.20;d.SampleFill.scale.y=Math.max(.01,smooth((act-.25)/.43));}
@@ -341,11 +376,13 @@ function makeSampleTestingLab(){
         const z=move==='ptbJar'?2.85:move==='ptbProbe'||move==='ptbLift'?2.85:2.60;
         aim(vec(portrait?-.62:-1.25,close?2.22:2.31,z-1.05),vec(2.53,1.37,z));
     }
+    function fitTube(portrait){const action=s.pending?.key,center=action==='tubePump'?2.49:2.40;aim(vec(portrait?1.90:1.61,2.20,portrait?6.47:6.19),vec(center,1.48,8.65));}
     function fitHydro(portrait){const a=hydroSlot().stance,dir=a.x>0?1:-1,work=s.pending?.key;
         const z=a.z+(work==='hydJar'?.13:work==='hydTemp'?-.12:0);
         aim(vec(a.x-dir*(portrait?2.34:3.03),work==='hydRead'?1.88:2.21,z+(s.selected==='water'?.88:-dir*.99)),vec(a.x+dir*1.10,1.43,z));
     }
     function fit(){const a=camera.aspect,portrait=a<.84;const fov=s.route?(portrait?97:80):isSide()&&s.mode==='inside'?(portrait?86:64):portrait?(isAir()&&s.mode==='inside'&&!s.route&&!s.pending?(activeSpin()?70:96):70):58;if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}if(s.mode==='approach'){const near=worker.position.z> -1.65;const atDoor=s.door.rotation.y>1.12;if(!near&&!s.pending)aim(vec(portrait?-2.48:-4.92,3.26,-6.37),vec(-.2,1.93,-.06));else if(s.pending)aim(vec(portrait?-2.14:-3.05,1.88,-3.55),vec(0,1.12,-.11));else aim(vec(atDoor?.76:.68,1.89,worker.position.z-2.73),vec(.015,1.31,-.03));}
+    else if(isTubes()&&!s.route&&s.mode==='inside')fitTube(portrait);
     else if(isHydro()&&!s.route&&s.mode==='inside')fitHydro(portrait);
     else if(isPTB()&&!s.route&&s.mode==='inside')fitPTB(portrait);
     else if(isGas()&&!s.route&&s.mode==='inside')fitGas(portrait);
@@ -371,13 +408,14 @@ function makeSampleTestingLab(){
         const wants=Number(moveState.f)-Number(moveState.b),turn=Number(moveState.l)-Number(moveState.r),previous=worker.position.clone(),wasSideNear=isSide()&&sideNear();
         if(s.route){walkRoute(dt);}else if(!s.pending&&!s.mark){
             if(turn)worker.quaternion.premultiply(qYaw(turn*dt*1.80));
-            if(wants){const f=vec(0,0,1).applyQuaternion(worker.quaternion);const next=worker.position.clone().addScaledVector(f,dt*1.52*wants);next.x=THREE.MathUtils.clamp(next.x,s.mode==='approach'?-.50:-3.1,s.mode==='approach'?.50:3.1);const zmax=s.mode==='approach'?s.door.rotation.y>1.12?.48:-.54:isSide()?8.60:3.65+s.offset;next.z=THREE.MathUtils.clamp(next.z,s.mode==='approach'?-2.80:.24,zmax);if(s.mode==='approach'||Object.values(s.setups).every(slot=>slot.key==='oil'?(Math.abs(next.z-2.52)>1.04||next.x>-1.98):slot.key==='ptb'?(Math.abs(next.z-2.42)>1.04||next.x<1.98):slot.key==='gas'?(Math.abs(next.z-6.17)>.98||next.x>-1.89):slot.key==='water'?(Math.abs(next.z-6.12)>1.01||next.x<2.12):(Math.abs(next.x)>1.70||Math.abs(next.z-slot.station.position.z)>.73)))worker.position.copy(next);}
+            if(wants){const f=vec(0,0,1).applyQuaternion(worker.quaternion);const next=worker.position.clone().addScaledVector(f,dt*1.52*wants);next.x=THREE.MathUtils.clamp(next.x,s.mode==='approach'?-.50:-3.1,s.mode==='approach'?.50:3.1);const zmax=s.mode==='approach'?s.door.rotation.y>1.12?.48:-.54:isSide()?8.60:3.65+s.offset;next.z=THREE.MathUtils.clamp(next.z,s.mode==='approach'?-2.80:.24,zmax);if(s.mode==='approach'||Object.values(s.setups).every(slot=>slot.key==='oil'?(Math.abs(next.z-2.52)>1.04||next.x>-1.98):slot.key==='ptb'?(Math.abs(next.z-2.42)>1.04||next.x<1.98):slot.key==='gas'?(Math.abs(next.z-6.17)>.98||next.x>-1.89):slot.key==='water'?(Math.abs(next.z-6.12)>1.01||next.x<2.12):slot.key==='tubes'?(next.z<8.16||next.x<1.54):(Math.abs(next.x)>1.70||Math.abs(next.z-slot.station.position.z)>.73)))worker.position.copy(next);}
         }
         offshoreOperatorAnimation?.(now,worker.position.distanceTo(previous)/Math.max(dt,.001)*(s.route?1:Math.sign(wants)));
         if(s.mode==='approach'&&worker.position.z>.33){s.mode='inside';s.note='';s.shell.visible=false;draw();}
         if(isSide()?wasSideNear!==sideNear():(previous.z<s.offset+2.52)!==(relZ()<2.52))draw();
         playReach(now,dt);
-        if(isHydro()&&activeSpin()&&s.device){const d=s.device,settling=s.st==='hyd-settle',progress=Math.min(1,(now-s.cycle)/(settling?2430:1870));
+        if(isTubes()&&activeSpin()&&s.device){const k=s.st==='tube-developH'?'H2S':'CO2',p=Math.min(1,(now-s.cycle)/2100);tubeSlot().stain(k,smooth(p));if(p===1){s.st=k==='H2S'?'tube-readH':'tube-readC';s.note='The simulated stain edge is stable.';draw();}}
+        else if(isHydro()&&activeSpin()&&s.device){const d=s.device,settling=s.st==='hyd-settle',progress=Math.min(1,(now-s.cycle)/(settling?2430:1870));
             if(settling){d.Float.position.y=.18+Math.sin(progress*19)*.125*(1-progress);d.Float.rotation.z=.085*Math.sin(progress*19)*(1-progress);}
             if(progress===1){s.st=settling?'hyd-temp':'hyd-read';s.note=settling?'Hydrometer settled.':'The thermometer display is stable.';if(!settling){d.screen.visible=true;d.dash.visible=false;}draw();}
         }else if(isPTB()&&activeSpin()&&s.device){

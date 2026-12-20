@@ -5431,10 +5431,10 @@ const questions =  [
     explanation: "F1 is an intermediate parameter derived from separator pressure and corrected gas gravity."
   },
   {
-    question: "What does F2 primarily account for?",
-    options: ["Gas compressibility", "Separator temperature", "Oil gravity correction", "Reservoir pressure depletion"],
+    question: "In the oil shrinkage model, what does the correction term F_API account for?",
+    options: ["How easily the gas compresses", "The temperature of the separator", "The effect of oil gravity on the estimated shrinkage", "The drop in reservoir pressure during production"],
     correctIndex: 2,
-    explanation: "F2 adjusts the calculation based on oil API gravity."
+    explanation: "F_API is the label used here for the term that brings the oil's API gravity into the shrinkage estimate. It is separate from gas compressibility and separator temperature."
   },
   {
     question: "What is Fvol used for?",
@@ -9621,10 +9621,10 @@ const questions =  [
   },
   {
     category: "New Courses: Pressure Derivative and Diagnostic Plots",
-    question: "What should be written down at the end?",
-    options: ["Nothing", "The color", "What was assumed", "The crew size only"],
+    question: "After interpreting a pressure buildup test, what should you record alongside the results so someone else can check your interpretation?",
+    options: ["Only the name of the software used", "Only the total shut-in time", "The reservoir model used and its key assumptions", "Only the final pressure reading"],
     correctIndex: 2,
-    explanation: "Assumptions affect the result."
+    explanation: "Results such as permeability and skin depend on the model and assumptions used to interpret the data. Recording the assumptions helps another analyst check whether they fit the test."
   },
   {
     category: "New Courses: Reservoir Boundaries in Well Tests",
@@ -14044,10 +14044,10 @@ const questions =  [
   },
   {
     category: "New Material: Pressure, Flow and Safety Devices",
-    question: "What is a flow target?",
-    options: ["A flow meter","A type of choke bean","A pump","A sacrificial target in a T fitting, often lead filled, that takes the erosion"],
+    question: "Why is a flow target fitted in a tee downstream of the choke?",
+    options: ["To measure the flow rate leaving the choke", "To control the choke opening", "To separate gas from the liquid", "To take the impact of sand in the flow and reduce wear on the pipe wall"],
     correctIndex: 3,
-    explanation: "Fluid hits the target instead of the pipe wall."
+    explanation: "The flow enters the tee and turns out through the side outlet. The target faces the incoming flow at the closed end of the tee, where it takes the impact of sand that would otherwise hit the pipe wall."
   },
   {
     category: "New Material: Pressure, Flow and Safety Devices",
@@ -15617,10 +15617,10 @@ const questions =  [
   },
   {
     category: "New Material: Choke Staging and Manifold Passing",
-    question: "What is a flow target?",
-    options: ["A tee after the choke whose dead branch is filled with lead or a hard alloy", "A target painted on the separator", "A type of pressure gauge", "A valve before the choke"],
+    question: "Why is a flow target fitted in a tee downstream of the choke?",
+    options: ["To take the impact of sand in the flow and reduce wear on the pipe wall", "To measure the flow rate leaving the choke", "To control the choke opening", "To separate gas from the liquid"],
     correctIndex: 0,
-    explanation: "It is the first line of defense against erosion right after the choke."
+    explanation: "The flow enters the tee and turns out through the side outlet. The target faces the incoming flow at the closed end of the tee, where it takes the impact of sand that would otherwise hit the pipe wall."
   },
   {
     category: "New Material: Choke Staging and Manifold Passing",

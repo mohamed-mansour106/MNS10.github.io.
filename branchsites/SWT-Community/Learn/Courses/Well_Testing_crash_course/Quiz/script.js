@@ -91,7 +91,7 @@ const questions = [
     explanation: "Key objectives include reservoir pressure, temperature, permeability, thickness, skin factor, boundaries, productivity index, gas deliverability, and AOFP."
   },
   {
-    question: "The skin factor obtained from a well test indicates:",
+    question: "In this course, a positive skin factor can indicate:",
     options: [
       "The roughness of the flowline",
       "Formation damage around the wellbore",
@@ -99,7 +99,7 @@ const questions = [
       "The API gravity of the oil"
     ],
     correctIndex: 1,
-    explanation: "Skin factor quantifies formation damage near the wellbore, one of the reservoir properties a test reveals."
+    explanation: "A positive skin factor indicates additional pressure drop near the wellbore. Formation damage is one possible cause."
   },
   {
     question: "AOFP stands for:",
@@ -135,92 +135,92 @@ const questions = [
     explanation: "Good well testing leads to better reservoir management, higher oil recovery, safer operations, and more accurate production forecasting."
   },
   {
-    question: "Gas hydrates form when:",
+    question: "A well is already producing and the team records pressure after the well is shut in. Which type of test is this?",
     options: [
-      "Water vapor is present, pressure drops suddenly, and gas temperature decreases rapidly",
-      "The oil is too hot",
-      "The separator is too large",
-      "The gas contains no water at all"
+      "Drawdown",
+      "Pressure buildup",
+      "A fluid sample only",
+      "A casing inspection"
+    ],
+    correctIndex: 1,
+    explanation: "Pressure buildup measures the pressure recovery after production stops."
+  },
+  {
+    question: "A previously shut-in well starts producing and pressure drops. Which response is being observed?",
+    options: [
+      "Drawdown",
+      "Pressure buildup",
+      "Tubing expansion",
+      "Fluid sampling"
     ],
     correctIndex: 0,
-    explanation: "Hydrates are ice-like crystals that form when a wet gas stream sees a sudden pressure drop and rapid temperature drop, and they can plug chokes, flowlines, and separators."
+    explanation: "Drawdown is the pressure response as production begins or increases."
   },
   {
-    question: "How does an indirect fired heater prevent hydrate formation?",
+    question: "The crew changes the flow rate during a test. What should be paired with the pressure record to interpret the response?",
     options: [
-      "By cooling the gas further",
-      "By raising the gas temperature before the pressure reduction point",
-      "By removing all water with a filter",
-      "By increasing the pressure drop"
+      "The color of the flowline",
+      "The crew schedule",
+      "The measured rate history",
+      "The age of the equipment"
     ],
-    correctIndex: 1,
-    explanation: "Heating the gas upstream of the choke keeps its temperature above the hydrate formation zone after the pressure drops."
+    correctIndex: 2,
+    explanation: "Pressure and rate should be interpreted together because the pressure response depends on when and how the rate changed."
   },
   {
-    question: "Heating crude oil during cold weather operations helps because it:",
+    question: "The laboratory needs to study how the reservoir fluids behave under different pressures and temperatures. What does it need from the test?",
     options: [
-      "Dissolves wax deposits, prevents new wax, reduces viscosity, and improves flow",
-      "Increases the wax appearance temperature",
-      "Makes the oil heavier",
-      "Has no effect on flow"
+      "A teardown photo",
+      "A handwheel position",
+      "The casing size",
+      "A representative fluid sample"
     ],
-    correctIndex: 0,
-    explanation: "Below the wax appearance temperature, wax deposits in pipelines; heating dissolves wax and lowers viscosity so the crude moves more easily."
+    correctIndex: 3,
+    explanation: "A representative fluid sample is used for pressure, volume and temperature analysis."
   },
   {
-    question: "Why does heating help with stable oil-water emulsions?",
+    question: "Which test result helps describe how easily fluid can flow through reservoir rock?",
     options: [
-      "It makes the emulsion stronger",
-      "It reduces viscosity and weakens the emulsion so oil and water separate more easily",
-      "It turns the water into gas",
-      "It increases the water cut"
-    ],
-    correctIndex: 1,
-    explanation: "Heat lowers the fluid viscosity and breaks down the emulsion, improving oil-water separation, especially from high water cut wells."
-  },
-  {
-    question: "How does heating improve three-phase separator performance with foaming crudes?",
-    options: [
-      "It increases foam stability",
-      "It reduces foam stability and improves gas-liquid and oil-water separation",
-      "It plugs the foam breaker",
-      "It has no effect on foam"
-    ],
-    correctIndex: 1,
-    explanation: "Heating weakens foam, which improves gas-liquid and oil-water separation and raises overall separator efficiency."
-  },
-  {
-    question: "Indirect fired heaters are supplied as:",
-    options: [
-      "Skid-mounted, self-contained units needing minimal site installation",
-      "Permanent concrete structures",
-      "Subsea-only equipment",
-      "Truck engines"
+      "Permeability",
+      "The flowline paint color",
+      "The crew size",
+      "The equipment serial number"
     ],
     correctIndex: 0,
-    explanation: "The heater arrives as a skid-mounted package; typical site work is erecting the chimney, connecting fuel, and filling the water/glycol heating medium."
+    explanation: "Permeability is a measure of how readily the rock transmits fluid."
   },
   {
-    question: "After installation, how are the heater process coil and instrument piping pressure tested?",
+    question: "What does a skin factor describe in the context of a well test?",
     options: [
-      "No testing is required",
-      "The coil gets a hydrostatic test and the instrument piping is normally air tested at 125 psi",
-      "Both are tested with produced gas",
-      "Only the chimney is tested"
+      "The density of surface water",
+      "Additional or reduced pressure drop near the wellbore",
+      "The length of a flowline",
+      "The diameter of the sampling bottle"
     ],
     correctIndex: 1,
-    explanation: "A hydrostatic test verifies the process coil integrity, while the instrument piping is normally air tested at 125 psi for tightness."
+    explanation: "Skin describes an extra or reduced pressure drop associated with the near-wellbore region; it is not simply a measurement of formation damage."
   },
   {
-    question: "During heater installation, the chimney stack must be:",
+    question: "Water production rises between tests. Why can a new well test be useful?",
     options: [
-      "Left in its horizontal shipping cradle",
-      "Raised to the vertical position with a bolted flange connection and a high-temperature gasket",
-      "Removed completely",
-      "Installed inside the heater shell"
+      "It makes all older results invalid",
+      "It removes water from the reservoir",
+      "It helps compare current performance with earlier results",
+      "It replaces fluid sampling"
     ],
-    correctIndex: 1,
-    explanation: "The chimney ships horizontally, is lifted vertical, and bolted with a high-temperature gasket so combustion gases are directed safely away from personnel and equipment."
+    correctIndex: 2,
+    explanation: "Repeated testing helps track changes in well and reservoir behavior over time."
+  },
+  {
+    question: "Which description best fits a planned well test?",
+    options: [
+      "A single gauge reading with no production context",
+      "A static inventory of valves on the deck",
+      "A final report with no recorded measurements",
+      "A controlled change with pressure, temperature and flow measurements"
+    ],
+    correctIndex: 3,
+    explanation: "A well test records the well’s response under controlled conditions to help evaluate the well and reservoir."
   }
 ];
 
@@ -317,7 +317,18 @@ function saveProgress() {
 
 function loadProgress() {
   const saved = localStorage.getItem(QUIZ_KEY);
-  if (saved) return JSON.parse(saved);
+  if (saved) {
+    try {
+      const prior = JSON.parse(saved);
+      const currentStems = new Set(questions.map(item => item.question));
+      if (Array.isArray(prior.shuffled) && prior.shuffled.length === questions.length &&
+          prior.shuffled.every(item => item && currentStems.has(item.question))) return prior;
+      // The retired heater items make an unfinished attempt incompatible. Keep score history.
+      localStorage.removeItem(QUIZ_KEY);
+    } catch (err) {
+      localStorage.removeItem(QUIZ_KEY);
+    }
+  }
   return null;
 }
 

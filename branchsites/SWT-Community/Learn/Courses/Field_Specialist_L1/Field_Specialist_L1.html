@@ -696,6 +696,7 @@ main.main-content{min-width:0;max-width:100%}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 p[style*="color: #555"] mjx-container{font-size:80%}
 </style>
+<style>.ofu-overview-card{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.ofu-overview-card:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}.ofu-overview-card .index-title{font-weight:700}</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -759,23 +760,24 @@ p[style*="color: #555"] mjx-container{font-size:80%}
     <!-- Main Content -->
     <main class="container main-content" style="margin-top: 40px;">
 <h1 style="color: #fff; text-align: center; margin-bottom: 10px; font-weight: 700;">Field Specialist Course</h1>
-<div style="max-width:960px;margin:24px auto 12px;">
-<h3 style="color:#fff;text-align:center;margin:0 0 12px;font-size:1.1rem;">Video lesson</h3>
-<video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000;display:block" src="https://github.com/mohamed-mansour106/course-videos/releases/download/field-specialist-l1/field-specialist-l1.mp4"></video>
-</div>
 <div class="tabs-container">
 <div class="big-div tab-content active" id="tab0">
 <div class="explain-modern course-index">
 <h3>Field Specialist Course &ndash; Course Index</h3>
 <h4>Course Modules</h4>
-<div class="index-card" onclick="openTab('tab1')"><div class="index-number">01</div><div class="index-info"><h4>1- Porosity (∅):-</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab2')"><div class="index-number">02</div><div class="index-info"><h4>2- Permeability (K)</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab3')"><div class="index-number">03</div><div class="index-info"><h4>reservoir pressure</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab4')"><div class="index-number">04</div><div class="index-info"><h4>Flow Regimes</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab5')"><div class="index-number">05</div><div class="index-info"><h4>productivity index</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab6')"><div class="index-number">06</div><div class="index-info"><h4>Basic Drive Mechanisms</h4></div><div class="index-arrow">&rarr;</div></div>
-<div class="index-card" onclick="openTab('tab7')"><div class="index-number">07</div><div class="index-info"><h4>course Exam</h4></div><div class="index-arrow">&rarr;</div></div>
+<button class="index-card ofu-overview-card" type="button" aria-controls="overview-video" onclick="openTab('overview-video')"><span class="index-number" aria-hidden="true">01</span><span class="index-info"><span class="index-title">Overview video</span></span><span class="index-arrow" aria-hidden="true">&rarr;</span></button>
+<div class="index-card" onclick="openTab('tab1')"><div class="index-number">02</div><div class="index-info"><h4>1- Porosity (∅):-</h4></div><div class="index-arrow">&rarr;</div></div>
+<div class="index-card" onclick="openTab('tab2')"><div class="index-number">03</div><div class="index-info"><h4>2- Permeability (K)</h4></div><div class="index-arrow">&rarr;</div></div>
+<div class="index-card" onclick="openTab('tab3')"><div class="index-number">04</div><div class="index-info"><h4>reservoir pressure</h4></div><div class="index-arrow">&rarr;</div></div>
+<div class="index-card" onclick="openTab('tab4')"><div class="index-number">05</div><div class="index-info"><h4>Flow Regimes</h4></div><div class="index-arrow">&rarr;</div></div>
+<div class="index-card" onclick="openTab('tab5')"><div class="index-number">06</div><div class="index-info"><h4>productivity index</h4></div><div class="index-arrow">&rarr;</div></div>
+<div class="index-card" onclick="openTab('tab6')"><div class="index-number">07</div><div class="index-info"><h4>Basic Drive Mechanisms</h4></div><div class="index-arrow">&rarr;</div></div>
+<div class="index-card" onclick="openTab('tab7')"><div class="index-number">08</div><div class="index-info"><h4>course Exam</h4></div><div class="index-arrow">&rarr;</div></div>
 </div>
+</div>
+<div class="big-div tab-content" id="overview-video">
+<button type="button" class="back-to-index" onclick="openTab('tab0')">Back to Course Index</button>
+<div class="explain-modern"><h3>Overview video</h3><video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000;display:block" src="https://github.com/mohamed-mansour106/course-videos/releases/download/field-specialist-l1/field-specialist-l1.mp4"></video></div>
 </div>
 <div class="big-div tab-content" id="tab1">
 <div class="video-container-modern"><iframe src="https://player.vimeo.com/video/1172963462?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Porosity" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
@@ -1123,7 +1125,7 @@ p[style*="color: #555"] mjx-container{font-size:80%}
 </div>
 </div>
 <script>
-function openTab(tabId){document.querySelectorAll(".tab-content").forEach(function(c){c.classList.remove("active")});var p=document.getElementById(tabId);if(p){p.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}}
+function openTab(tabId){if(tabId!=="overview-video")document.querySelector("#overview-video video")?.pause();document.querySelectorAll(".tab-content").forEach(function(c){c.classList.remove("active")});var p=document.getElementById(tabId);if(p){p.classList.add("active");const heading=p.querySelector("h3");if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}window.scrollTo({top:0,behavior:"smooth"});}}
 </script>
     </main>
 

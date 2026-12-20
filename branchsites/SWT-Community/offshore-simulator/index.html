@@ -1854,7 +1854,7 @@ return fitSeparatorInterior;})();
         function updateOilTank(now){
             const dt=tankLastFrame?Math.min(.1,(now-tankLastFrame)/1000):0;tankLastFrame=now;
             if(!oilBoomCase.saved&&!transferCase.saved)sim.tankLevel+=oilManifoldTankRate()*.32*dt;
-            if(tankDumping)sim.tankLevel=Math.max(0,sim.tankLevel-(tankCase.saved?9:pumpRate())*dt);
+            if(tankDumping&&boomOilRouteOpen())sim.tankLevel=Math.max(0,sim.tankLevel-(tankCase.saved?9:pumpRate())*dt);
             sim.tankLevel=Math.max(0,Math.min(100,sim.tankLevel));
             if(tankDumping&&sim.tankLevel===0){tankDumping=false;const s=document.getElementById('tank-state');if(s)s.textContent='The tank is empty.';if(selectedMachine==='SurgeTank')paintOilTank();}
             paintOilTank();
@@ -2012,7 +2012,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(!pumpParts)return;
             if(tickPump.last===undefined)tickPump.last=now;
             const dt=Math.min(.25,(now-tickPump.last)/1000);tickPump.last=now;
-            if(tankDumping)pumpState.ang+=dt*(pumpState.rpm/60)*2*Math.PI*.02;
+            if(tankDumping&&boomOilRouteOpen())pumpState.ang+=dt*(pumpState.rpm/60)*2*Math.PI*.02;
             const P=pumpParts;
             P.plungers.forEach(o=>{const s=P.R*Math.cos(pumpState.ang+o.ph);o.p.position.x=1.3+s;o.cx.position.x=.30+s;});
             P.fly.rotation.z=-pumpState.ang;
@@ -2083,7 +2083,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                 gasPort:gasDelivered()>0.05,
                 oil:!!(latestSep&&latestSep.running&&latestSep.oilOut>0.05),
                 oilTankFeed:oilManifoldTankRate()>0.05,
-                oilPump:tankDumping&&sim.tankLevel>0,
+                oilPump:boomOilRouteOpen()&&tankDumping&&sim.tankLevel>0,
                 chem:chemicalDelivered()>0,
                 steam:boiler.steam>4 && !!boilerTarget()
             };
@@ -3291,6 +3291,127 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         function gmDeckguard(key){return voyage.sailing?'Gas manifold unavailable while the vessel moves':key==='capped'?'Capped spare · no active route':gasViewCase.berth?'This inspection drill does not operate valves':'';}
         function gmDeckapply(key){gasManifold[key]=!gasManifold[key];syncGasManifold();return gmDeck.parts[key].label+(gasManifold[key]?' open':' isolated');}
 
+        const boomDeck={active:null,model:null,parts:{}};
+        function boomDeckface(o,label,x,y,z,w=.18,h=.043){
+            const c=document.createElement('canvas');c.width=512;c.height=112;const d=c.getContext('2d');d.fillStyle='#102530';d.fillRect(0,0,c.width,c.height);d.fillStyle='#f6fafa';d.textAlign='center';d.font='bold 77px sans-serif';d.fillText(label,256,83,495);
+            const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),toneMapped:false}));mesh.position.set(x,y,z);o.add(mesh);return mesh;
+        }
+        function boomDeckbutton(parent,key,caption,x,y,z,r,color,labelY=-.069){
+            const a=new THREE.Group();a.name=caption+' push button';a.position.set(x,y,z);parent.add(a);
+            const back=new THREE.Mesh(new THREE.CylinderGeometry(r*1.25,r*1.25,.027,26),new THREE.MeshStandardMaterial({color:0x17252f,metalness:.45}));back.rotation.x=Math.PI/2;a.add(back);
+            const cap=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.036,27),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.24,roughness:.49}));cap.rotation.x=Math.PI/2;cap.position.z=.028;cap.userData.boomDeckpart=key;a.add(cap);back.userData.boomDeckpart=key;
+            const label=boomDeckface(a,caption,0,labelY,.028,r*3.5,.047);label.userData.boomDeckpart=key;
+            return boomDeck.parts[key]={root:a,cap,label:caption,normal:V(0,0,1),press:true};
+        }
+        function boomDeckwheel(parent,key,label,x,y,z,color){
+            const g=new THREE.Group();g.name=label+' handwheel';g.position.set(x,y,z);g.userData.boomDeckpart=key;parent.add(g);
+            const c=new THREE.MeshStandardMaterial({color,roughness:.50,metalness:.39});g.add(new THREE.Mesh(new THREE.TorusGeometry(.146,.021,10,30),c));
+            for(let i=0;i<3;i++){const o=new THREE.Mesh(new THREE.BoxGeometry(.277,.022,.026),c);o.rotation.z=i*Math.PI/3;g.add(o);}
+            const hub=new THREE.Mesh(new THREE.CylinderGeometry(.039,.043,.092,18),c);hub.rotation.x=Math.PI/2;g.add(hub);boomDeckface(parent,label,x,y-.205,z+.032,.29,.06).userData.boomDeckpart=key;
+            return boomDeck.parts[key]={root:g,label,normal:V(0,0,1),press:false};
+        }
+        function boomDeckpick(hit,ray){
+            for(let x=hit?.object;x&&x!==boomDeck.model;x=x.parent)if(x.userData.boomDeckpart)return x.userData.boomDeckpart;
+            for(const [key,o] of Object.entries(boomDeck.parts)){
+                if(o.turn3d)continue;const a=o.root,center=a.getWorldPosition(V(0,0,0)),normal=V(0,0,1).applyQuaternion(a.getWorldQuaternion(new THREE.Quaternion()));
+                const pt=ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(normal,center),V(0,0,0));
+                if(pt&&a.worldToLocal(pt.clone()).length()<(o.press?.075:.186)&&(!hit||ray.ray.origin.distanceTo(pt)<=hit.distance+.079))return key;
+            }
+            return null;
+        }
+        function boomDeckgrip(part){return part.root.localToWorld(part.grip?.clone()||(part.press?V(0,-.008,part.cap.position.z+.040):V(-.123,.082,.041)));}
+        function boomDecktap(key){
+            if(!key||!deckWalkActive()||deckWalkBlocked()||arrivalBusy()||boomDeck.active)return false;
+            const part=boomDeck.parts[key],g=part.root,p=rig.worldToLocal(g.getWorldPosition(V(0,0,0))),from=worker.position.clone();
+            if(Math.hypot(p.x-from.x,p.z-from.z)>1.72)return false;
+            const hold=boomDeckguard(key);if(hold){valveNotice(hold);return true;}
+            rebuildWalkObstacles();let best=null;
+            if(!part.press||key==='request'){const bear=Math.atan2(from.z-p.z,from.x-p.x);for(const r of [.46,.54,.64,.76,.88,.98,1.13])for(const d of [0,-.25,.25,-.54,.54,-.88,.88,-1.18,1.18]){const a=bear+d,x=p.x+r*Math.cos(a),z=p.z+r*Math.sin(a);if(x<1.2||x>58.5||Math.abs(z)>7.10||[.25,.50,.75,1].some(k=>walkObstacles.some(o=>walkDepth(o,from.x+(x-from.x)*k,from.z+(z-from.z)*k)>.008)))continue;const cost=Math.abs(r-.54)*1.55+Math.abs(d)*.25+Math.hypot(x-from.x,z-from.z)*.63;if(!best||cost<best.cost)best={x,z,cost};}}
+            for(const dz of [.43,.51,.62,.73,.87,.99,1.10])for(const dx of [0,.13,-.13,.27,-.27,.43,-.43]){
+                const x=p.x+dx,z=p.z+dz;
+                if(x<1.2||x>58.5||Math.abs(z)>7.10||[.25,.5,.75,1].some(k=>walkObstacles.some(o=>walkDepth(o,from.x+(x-from.x)*k,from.z+(z-from.z)*k)>.008)))continue;
+                const cost=Math.hypot(x-from.x,z-from.z)*.50+Math.abs(dz-.48)*1.6+Math.abs(dx)*.65;if(!best||cost<best.cost)best={x,z,cost};
+            }
+            if(!best&&Math.hypot(from.x-p.x,from.z-p.z)<.87)best={x:from.x,z:from.z,cost:99};
+            if(!best){valveNotice('Move in front of this control to reach it');return true;}
+            const b={};worker.traverse(o=>{if(o.isBone)b[o.name]=o;});const names=['L','R'].flatMap(side=>['upper_arm','forearm','hand','thigh','shin','foot'].map(n=>n+side));if(!names.every(n=>b[n]))return false;
+            const s={part,key,p,from,angle:g.rotation[part.axis||'z'],towards:part.target?.(),workerQ:worker.quaternion.clone(),ct:controls.target.clone(),cp:camera.position.clone(),cq:camera.quaternion.clone(),ctrl:controls.enabled,mask:camera.layers.mask,b,hipBase:b.hips?.position.clone(),hipQ:b.hips?.quaternion.clone(),saved:names.map(n=>[b[n],b[n].quaternion.clone()]),t:performance.now(),layers:new Map()};
+            boomDeck.active=s;stopOperatorMovement();closeEquipment();clearWalkOffer();
+            const face=V(best.x-p.x,0,best.z-p.z).normalize();worker.position.set(best.x,from.y,best.z);groundOffshoreOperator();s.low=Math.max(0,Math.min(part.turn3d?.30:.49,worker.position.y+1.24-p.y));worker.position.y-=s.low;
+            worker.quaternion.copy(qYaw(Math.atan2(-face.x,-face.z)));worker.updateWorldMatrix(true,true);
+            if(part.turn3d){const base=worker.getWorldPosition(V(0,0,0));s.feet={};s.feetQ={};for(const side of ['L','R']){const foot=b['foot'+side],at=worker.localToWorld(V(side==='L'?.17:-.17,0,side==='L'?.09:-.10));at.y=base.y+s.low+.09;s.feet[side]=at;s.feetQ[side]=foot.getWorldQuaternion(new THREE.Quaternion());}}
+            const grip=boomDeckgrip(part);s.arm=['L','R'].sort((a,d)=>b['upper_arm'+a].getWorldPosition(V(0,0,0)).distanceTo(grip)-b['upper_arm'+d].getWorldPosition(V(0,0,0)).distanceTo(grip))[0];
+            for(const root of [worker,boomDeck.model,vessel?.getObjectByName('Deck'),...scene.children.filter(o=>o.isLight)])root?.traverse(o=>{if(o.isMesh||o.isLight){s.layers.set(o,o.layers.mask);o.layers.enable(6);}});
+            boomDeck.model.traverse(o=>{if(o.isMesh&&s.layers.has(o)&&/^(airc_(lifting|roof)|Corner_(upright|brace)|Frame_(side|top|upright)|Upper.?cage|Cage.?upright|Lifting.?eye|Manifold.?skid.?label)/i.test(o.name))o.layers.disable(6);});
+            camera.layers.set(6);fitDeckInspection(rig.localToWorld(p.clone().add(V(-.12,.19,.24))),[.69,.98,.59],V(part.oilSide??(face.x*.73+.53),.61,face.z*(part.oilSide ? .56 : .91)+(face.z>=0?.32:-.32)),.23);
+            controls.enabled=false;id('compact-nav').inert=true;id('operator-movement').hidden=true;
+            valveNotice(part.label+(part.press?' · Operator pressing':' · Operator turning'));return true;
+        }
+        function boomDecktick(now){
+            const s=boomDeck.active;if(!s)return false;
+            const elapsed=now-s.t,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, {part,key,b}=s;
+            const reach=sandSmooth(elapsed/(reduced?155:470)),act=sandSmooth((elapsed-(reduced?160:465))/(reduced?135:590)),release=sandSmooth((elapsed-(reduced?360:1325))/(reduced?120:340));
+            if(part.press)part.cap.position.z=.028-act*(1-release)*.020;else if(part.turn3d)part.root.rotation[part.axis]=THREE.MathUtils.lerp(s.angle,s.towards,act);else part.root.rotation.z=s.angle+act*1.12;
+            part.root.updateWorldMatrix(true,true);
+            if(act===1&&!s.committed){s.committed=true;s.result=boomDeckguard(key)||boomDeckapply(key);}
+            const side=s.arm;
+            if(s.hipBase&&s.hipQ){const h=b.hips;h.position.copy(s.hipBase);h.quaternion.copy(s.hipQ);h.updateWorldMatrix(true,true);if((!part.press||boomDeck.model.name==='MPFM'||boomDeck.model.getObjectByName('MPFM measuring control station'))&&reach>0){
+                const origin=h.getWorldPosition(V(0,0,0)),shoulder=b['upper_arm'+side].getWorldPosition(V(0,0,0)),goal=boomDeckgrip(part),diff=goal.clone().sub(shoulder),flat=diff.clone();flat.y=0;
+                if(flat.lengthSq()>.001){flat.normalize();const f=reach*(1-release)*Math.min(1,Math.max(0,(diff.length()-.47)/.45)),up=shoulder.clone().sub(origin).normalize(),axis=up.cross(flat).normalize(),q=h.parent.getWorldQuaternion(new THREE.Quaternion()),rot=new THREE.Quaternion().setFromAxisAngle(axis,f*(part.turn3d?.71:.99));h.quaternion.premultiply(q.clone().invert().multiply(rot).multiply(q));h.position.copy(h.parent.worldToLocal(origin.clone().addScaledVector(flat,(part.turn3d?.39:.25)*f).add(V(0,-.10*f,0))));h.updateWorldMatrix(true,true);}
+            }}
+            const hand=b['hand'+side].getWorldPosition(V(0,0,0)),pole=worker.localToWorld(V(side==='L'?-.85:.85,-.39,.09)).sub(worker.getWorldPosition(V(0,0,0)));
+            for(const k of ['L','R'])if(s.low||s.feet){const foot=s.feet?.[k]||worker.localToWorld(V(k==='L'?-.13:.13,s.low,-.04));const knee=worker.localToWorld(V(0,0,1)).sub(worker.getWorldPosition(V(0,0,0)));solveSandLimb(b['thigh'+k],b['shin'+k],b['foot'+k],foot,knee);if(s.feetQ){const ankle=b['foot'+k];ankle.quaternion.copy(ankle.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(s.feetQ[k]));}}
+            solveSandLimb(b['upper_arm'+side],b['forearm'+side],b['hand'+side],hand.lerp(boomDeckgrip(part),reach*(1-release)),pole);
+            if(elapsed>(reduced?600:1800)){
+                if(part.press)part.cap.position.z=.028;if(s.hipBase){b.hips.position.copy(s.hipBase);b.hips.quaternion.copy(s.hipQ);}worker.position.copy(s.from);worker.quaternion.copy(s.workerQ);for(const [bone,q] of s.saved)bone.quaternion.copy(q);
+                for(const [o,m] of s.layers)o.layers.mask=m;camera.layers.mask=s.mask;camera.position.copy(s.cp);camera.quaternion.copy(s.cq);controls.target.copy(s.ct);controls.enabled=s.ctrl;
+                id('compact-nav').inert=false;id('operator-movement').hidden=!isWorkerView;boomDeck.active=null;valveNotice(s.result||part.label);
+            }
+            return true;
+        }
+        const boomTraining={gas:true,oil:true,gasRoute:true,oilRoute:true,carry:false,drops:[],previous:0};
+        function boomDeckmount(){
+            const stations=new THREE.Group();stations.name='Burner boom deck control stations';rig.add(stations);boomDeck.model=stations;
+            for(const [side,z,tag] of [['gas',-6.11,'PORT  GAS'],['oil',5.15,'STBD  OIL']]){
+                const g=new THREE.Group();g.position.set(38.20,7.13,z);stations.add(g);
+                const mat=new THREE.MeshStandardMaterial({color:0x183b50,metalness:.33,roughness:.51});
+                const panel=new THREE.Mesh(new THREE.BoxGeometry(.76,.49,.11),mat);g.add(panel);const post=new THREE.Mesh(new THREE.BoxGeometry(.12,1.04,.11),mat);post.position.y=-.63;g.add(post);
+                boomDeckface(g,tag,0,.16,.062,.65,.08);
+                boomDeckbutton(g,side+'Start','START',-.235,-.010,.083,.054,0x22a762);
+                boomDeckbutton(g,side+'Stop','STOP',-.034,-.010,.083,.054,0xcf5750);
+                const wheel=boomDeckwheel(g,side+'Route','INLET',.215,-.025,.092,0xe8b64a);wheel.turn3d=true;wheel.oilSide=1.03;wheel.axis='z';wheel.grip=V(-.143,-.028,.064);wheel.target=()=>boomTraining[side+'Route']?1.21:0;
+                g.traverse(o=>{if(o.isMesh)o.layers.enable(2);});
+            }
+            const mesh=new THREE.SphereGeometry(.50,8,6),mat=new THREE.MeshBasicMaterial({color:0xffaa36,toneMapped:false});
+            for(let i=0;i<16;i++){const p=new THREE.Mesh(mesh,mat);p.name='Simulated liquid carryover droplet';p.visible=false;p.scale.set(.19,.35,.19);rig.add(p);boomTraining.drops.push(p);}
+        }
+        function boomDeckguard(key){
+            if(voyage.sailing)return 'Boom training controls unavailable while the vessel moves';
+            if(boomCase.saved||oilBoomCase.saved)return 'Boom deck controls are independent of the scored drills';
+            const side=key.startsWith('oil')?'oil':'gas';return key.endsWith('Start')&&boomTraining[side]?'Boom is already enabled':key.endsWith('Stop')&&!boomTraining[side]?'Boom is already stopped':'';
+        }
+        function boomDeckapply(key){
+            const side=key.startsWith('oil')?'oil':'gas',name=side==='gas'?'Port gas boom':'Starboard oil boom';
+            if(key.endsWith('Route')){const t=side+'Route';boomTraining[t]=!boomTraining[t];paintBoomTraining();return name+(boomTraining[t]?' inlet open':' inlet isolated');}
+            boomTraining[side]=key.endsWith('Start');paintBoomTraining();return name+(boomTraining[side]?' enabled · waiting for routed flow':' stopped');
+        }
+        function paintBoomTraining(){
+            for(const side of ['gas','oil']){const line=id('boom-train-'+side);if(!line)continue;const value=side==='gas'?gasIntensity:oilIntensity;const text=side==='gas'&&boomTraining.carry?'FAULT · liquid carryover at the gas tip':!boomTraining[side]?'Burner disabled':!boomTraining[side+'Route']?'Boom inlet isolated':value>.02?'Burning · receiving routed flow':'Enabled · waiting for flow';if(line.textContent!==text)line.textContent=text;}
+        }
+        function showBoomTraining(ui,side){
+            const gas=side==='gas';if((gas?boomCase.saved:oilBoomCase.saved)){ui.innerHTML=gas?`<div class="ctx-info"><b>Gas burner (port boom)</b><br>${gasIntensity>0.02?'Burning. The flame follows gas delivered through the port manifold outlet.':'Off. Waiting for gas routed to the burner.'}</div>`:`<div class="ctx-info"><b>Oil burner (starboard boom)</b><br><span id="oil-boom-status" role="status"></span></div>`;if(!gas)paintOilBoomStatus();return;}ui.innerHTML=`<div class="ctx-info boiler-panel"><b>${gas?'Port gas flare':'Starboard oil burner'}</b><p id="boom-train-${side}" role="status"></p><p>${gas?'Normal gas comes from the separator through the gas manifold. Liquid at the gas tip is an abnormal carryover fault.':'Normal oil burner feed is routed from the surge tank. It is separate from carryover into the gas route.'}</p><div class="boiler-actions"><button type="button" data-boom="Start">Enable</button><button type="button" data-boom="Stop">Stop</button><button type="button" data-boom="Route">Toggle inlet</button></div><p>Training controls only. No field operating sequence is modeled.</p></div>`;
+            for(const button of ui.querySelectorAll('[data-boom]'))button.onclick=()=>{const key=side+button.dataset.boom;if(!boomDeckguard(key))boomDeckapply(key);};paintBoomTraining();
+        }
+        function boomOilRouteOpen(){return oilBoomCase.saved||tankCase.saved||transferCase.saved||boomTraining.oilRoute;}
+        function boomHasWellFeed(){return separatorMode==='choke'&&sim.isOpen&&berthHosesConnected()&&latestSep?.feed>0;}
+        function tickBoomTraining(now){
+            const source=latestSep,route=gasManifold.inlet&&gasManifold.port&&boomTraining.gasRoute;
+            const fault=!!(source?.running&&boomTraining.gas&&boomHasWellFeed()&&inventory.oil>15&&source.total>=78&&route&&gasAvailable()>.01&&!voyage.sailing&&!boomCase.saved);
+            if(fault&&!boomTraining.carry)valveNotice('Simulated fault · liquid carryover at the gas flare');boomTraining.carry=fault;
+            for(let i=0;i<boomTraining.drops.length;i++){const p=boomTraining.drops[i];p.visible=fault;if(!fault)continue;const t=((now*.0012+i*.139)%1.82);p.position.copy(boomTips.gas).add(V(.20+2.10*t,1.41*t-2.34*t*t,-.3+Math.sin(i*1.42)*.32*t));}
+            if(now>boomTraining.previous){boomTraining.previous=now+150;paintBoomTraining();}
+        }
+
         function buildContextPanel(ui,key){
             const u=CONTEXT_UNITS[key];
             if(key==='HeatExchanger'&&window.OFUEquipmentLessons?.fill){
@@ -3730,8 +3851,8 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             else if (name === "Pump") buildPumpPanel(ui);
             else if (name === "GasManifold") buildGasManifoldPanel(ui);
             else if (name === "MPFM") buildMPFMPanel(ui);
-            else if (name === "BurnerBoomGas") ui.innerHTML = `<div class="ctx-info"><b>Gas burner (port boom)</b><br>${gasIntensity>0.02?'Burning. The flame follows gas delivered through the port manifold outlet.':'Off. Run the separator with the gas inlet and port outlet open.'}</div>`;
-            else if (name === "BurnerBoomOil") {ui.innerHTML = `<div class="ctx-info"><b>Oil burner (starboard boom)</b><br><span id="oil-boom-status" role="status"></span></div>`;paintOilBoomStatus();}
+            else if (name === "BurnerBoomGas") showBoomTraining(ui,'gas');
+            else if (name === "BurnerBoomOil") showBoomTraining(ui,'oil');
             else if (CONTEXT_UNITS[name]) {
                 buildContextPanel(ui,name);
                 if(name==='SSV'&&ssvDemo.badge&&!ssvCase.berth&&!isWorkerView&&!voyage.sailing&&!arrivalBusy())frameSsvDemo();
@@ -3969,7 +4090,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             });
             loadAsset('offshore-burner-boom.glb', (g) => {
                 mountBoom(g,'BurnerBoomGas',BOOM_FEET.gas,boomTips.gas);
-                mountBoom(g,'BurnerBoomOil',BOOM_FEET.oil,boomTips.oil);
+                mountBoom(g,'BurnerBoomOil',BOOM_FEET.oil,boomTips.oil);boomDeckmount();
             });
 
             onDeckHead=mountWellhead();
@@ -4071,7 +4192,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             surface.addEventListener('pointerup', (e) => {
                 const start = touchOrigin;
                 touchOrigin = null;tiltGesture=null;cabinLook=null;
-                if(sandAction || tankSight.active || sepHardware.active || acDeck.active || stDeck.active || meterDeck.active || omDeck.active || gmDeck.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
+                if(sandAction || tankSight.active || sepHardware.active || acDeck.active || stDeck.active || meterDeck.active || omDeck.active || gmDeck.active || boomDeck.active || arrivalBusy() || !e.isPrimary || !start || Math.hypot(e.clientX-start[0],e.clientY-start[1]) > 7) return;
                 const ray = new THREE.Raycaster();
                 const bounds = renderer.domElement.getBoundingClientRect();
                 const px = (e.clientX - bounds.left) / bounds.width;
@@ -4099,6 +4220,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     if(isWorkerView){const part=meterDeckpick(hits.find(h=>!belongsToOperator(h.object)),ray);if(part&&meterDecktap(part))return;}
                     if(isWorkerView){const part=omDeckpick(hits.find(h=>!belongsToOperator(h.object)),ray);if(part&&omDecktap(part))return;}
                     if(isWorkerView){const part=gmDeckpick(hits.find(h=>!belongsToOperator(h.object)),ray);if(part&&gmDecktap(part))return;}
+                    if(isWorkerView){const part=boomDeckpick(hits.find(h=>!belongsToOperator(h.object)),ray);if(part&&boomDecktap(part))return;}
                     const sandWheel=sandWheelFromObject(hitMesh);
                     if(sandWheel&&canDemoSandWheel(sandWheel)){
                         if(!isWorkerView&&(selectedMachine!=='SandFilter'||!id('dashboard').classList.contains('equipment-open')))handleSelection('SandFilter');
@@ -4338,7 +4460,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             }
             return list.sort((a,b)=>a.dist-b.dist||a.key.localeCompare(b.key));
         }
-        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active);}
+        function deckWalkActive(){return !!(isWorkerView&&worker&&vessel&&dataCabin.mode==='deck'&&!voyage.sailing&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!boomDeck.active);}
         function deckWalkBlocked(){return !!(document.querySelector('dialog[open]')||!id('lineup-overlay').hidden||!id('menu-sheet').hidden||!id('ofu-choke-assembly-screen').hidden);}
         function clearWalkOffer(){
             walkStation.current=null;id('walk-interaction').hidden=true;id('walk-action').removeAttribute('data-equipment');
@@ -4470,7 +4592,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
                     const signedVelocity = dt>0 ? travel/Math.min(dt,.1)*(Number(moveState.f)-Number(moveState.b)) : 0;
                     offshoreOperatorAnimation(now, signedVelocity);
                 }
-                if (!tickSandAction(now)&&!tsTick(now)&&!shTickAction(now)&&!acDecktick(now)&&!stDecktick(now)&&!meterDecktick(now)&&!omDecktick(now)&&!gmDecktick(now)&&!tickDataCabinView(now)&&isWorkerView&&!sepHardware.fisherView) {
+                if (!tickSandAction(now)&&!tsTick(now)&&!shTickAction(now)&&!acDecktick(now)&&!stDecktick(now)&&!meterDecktick(now)&&!omDecktick(now)&&!gmDecktick(now)&&!boomDecktick(now)&&!tickDataCabinView(now)&&isWorkerView&&!sepHardware.fisherView) {
                     const tilt=Math.sin(operatorTilt),offset=new THREE.Vector3(0,2.6+2.7*tilt,-5+.96*Math.abs(tilt)).applyQuaternion(worker.quaternion);
                     camera.position.copy(rig.localToWorld(worker.position.clone().add(offset)));
                     camera.lookAt(rig.localToWorld(worker.position.clone().add(new THREE.Vector3(0,1.9-1.45*tilt,4-1.4*Math.abs(tilt)).applyQuaternion(worker.quaternion))));
@@ -4480,7 +4602,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(walkStation.inspect==='DeckCrane'&&!craneControls?.active||walkStation.inspect==='Separator'&&!separatorView){
                 walkStation.inspect=null;id('walk-return').hidden=true;id('walk-crane-hose').hidden=true;id('walk-crane-note').hidden=true;
             }
-            if(!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!sepHardware.fisherView)paintWalkOffer(now);trackOperatorSelect(now);
+            if(!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!boomDeck.active&&!sepHardware.fisherView)paintWalkOffer(now);trackOperatorSelect(now);
 
             // well pressure follows the choke (training index, not PSI)
             if (sim.isOpen && sim.choke > 0) {
@@ -4488,9 +4610,10 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             } else if (sim.press > 120) sim.press -= 0.05;
 
             updateSeparator(now);tickAirCompressor(now);
-            gasIntensity = Math.min(1,gasDelivered()/0.6);
+            gasIntensity=(boomCase.saved||boomHasWellFeed()&&boomTraining.gas&&boomTraining.gasRoute)&&!voyage.sailing?Math.min(1,gasDelivered()/0.6):0;
             paintGasManifold();
-            oilIntensity = (tankDumping && sim.tankLevel>0) ? Math.min(1, pumpRate()/22) : 0;
+            oilIntensity = !voyage.sailing&&(oilBoomCase.saved||boomTraining.oil&&boomTraining.oilRoute)&&tankDumping&&sim.tankLevel>0?Math.min(1,pumpRate()/22):0;
+            tickBoomTraining(now);
             tickFlames(now,fireParticlesGas, boomTips.gas, gasIntensity);
             tickFlames(now,fireParticlesOil, boomTips.oil, oilIntensity);
             paintOilBoomStatus();

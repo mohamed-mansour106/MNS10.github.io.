@@ -33,6 +33,7 @@ function makeSampleTestingLab(){
         cube('Exit sign mount',s.front,[0,2.42,.082],[.91,.30,.055],teal);text(s.front,'EXIT TO DECK',[0,2.42,.115],[.82,.24]);
         const signBase=cube('Training fit plan sign',ins,[0,2.22,9.421],[3.2,.52,.035],navy);const sign=text(ins,'SAMPLE TESTING LAB',[0,2.22,9.396],[3.11,.46],{major:true});sign.rotation.y=Math.PI;
         makeRanarex(ins);
+        makePTB(ins);
         for(const x of [-2.30,2.30]){const light=new THREE.PointLight(0xe1fff7,.38,6,1.75);light.position.set(x,2.45,3.24);ins.add(light);}
         feature('door',door,[1.04,1.07,-.12]);s.doorFeature=s.features.door;
         makeBench(ins,'electric',4.52,'01  ELECTRIC CENTRIFUGE','offshore-lab-electric.glb');
@@ -88,19 +89,32 @@ function makeSampleTestingLab(){
             slot.device=d;prepare(d,slot);if(s.selected==='gas')s.device=d;draw();
         },undefined,()=>{s.note='The Ranarex model could not load in this preview.';draw();});
     }
-    const isAir=()=>s.selected==='air',isGas=()=>s.selected==='gas',activeSpin=()=>['spin','air-spin','air-stop','air-coast','gas-checking','gas-measuring'].includes(s.st);
-    const stationKeys=['electric','air','gas'];
-    const stationNo={electric:'01',air:'02',gas:'03'};
-    const stationName={electric:'electric centrifuge',air:'pneumatic centrifuge',gas:'Ranarex'};
+    function makePTB(ins){
+        const features={door:s.doorFeature};const slot=s.setups.ptb={key:'ptb',offset:0,features,device:null,props:[],st:'ptb-check',cycle:0,loaded:new Set,seen:new Set,angle:0};
+        const m=mountSampleLabPTB({THREE,scene:ins,loader,cube,text,bench,navy,metal,feature:(key,obj,local)=>feature(key,obj,local,features),ready:model=>{
+            Object.assign(slot,model);if(s.selected==='ptb')s.device=slot.device;draw();
+        },failed:note=>{s.note=note;draw();}});
+        Object.assign(slot,m);
+    }
+    const isAir=()=>s.selected==='air',isGas=()=>s.selected==='gas',isPTB=()=>s.selected==='ptb',activeSpin=()=>['spin','air-spin','air-stop','air-coast','gas-checking','gas-measuring','ptb-checking','ptb-measuring'].includes(s.st);
+    const stationKeys=['electric','air','gas','ptb'];
+    const stationNo={electric:'01',air:'02',gas:'03',ptb:'04'};
+    const stationName={electric:'electric centrifuge',air:'pneumatic centrifuge',gas:'Ranarex',ptb:'salt analyzer'};
     const gasNear=()=>Math.hypot(worker.position.x+1.59,worker.position.z-6.17)<.98;
+    const ptbNear=()=>Math.hypot(worker.position.x-1.60,worker.position.z-2.42)<.88;
+    const sideNear=()=>isGas()?gasNear():ptbNear();
     const relZ=()=>worker.position.z-s.offset;
     function backupBench(){const old=s.setups[s.selected];for(const key of ['st','cycle','loaded','seen','angle'])old[key]=s[key];}
     function receiveBench(key){const next=s.setups[key];s.selected=key;for(const v of ['offset','station','features','device','props','st','cycle','loaded','seen','angle'])s[v]=next[v];}
     function chooseBench(key){if(s.mode!=='inside'||s.selected===key||s.pending||s.route||activeSpin()||!s.setups[key]?.device)return;
         stopOperatorMovement();const from=s.selected;backupBench();receiveBench(key);s.mark=null;s.note='';id('ofu-slab-value').value='';
-        const z=worker.position.z, exitZ=from==='electric'?Math.max(1.02,Math.min(z,3.64)):from==='air'?Math.max(5.90,z):6.17, destZ={electric:3.34,air:6.70,gas:6.17}[key];
-        const waypoints=from==='gas'?[vec(2.08,0,6.17),vec(2.08,0,destZ),vec(0,0,destZ)]:[vec(2.08,0,exitZ),vec(2.08,0,destZ),vec(key==='gas'?-1.59:0,0,destZ)];
-        s.route={waypoints,face:key==='gas'?-Math.PI/2:0};draw();
+        const z=worker.position.z, exitZ=from==='electric'?Math.max(1.02,Math.min(z,3.64)):from==='air'?Math.max(5.90,z):6.17, destZ={electric:3.34,air:6.70,gas:6.17,ptb:2.42}[key],destX={electric:0,air:0,gas:-1.59,ptb:1.60}[key];
+        const laneX=exitZ<3.49?1.74:2.08, via=vec(2.08,0,3.68);
+        let waypoints;
+        if(key==='ptb')waypoints=from==='electric'?[vec(1.64,0,Math.min(3.68,z)),vec(1.60,0,destZ)]:[vec(2.08,0,exitZ),via,vec(1.74,0,3.68),vec(1.60,0,destZ)];
+        else if(from==='ptb')waypoints=key==='electric'?[vec(1.62,0,3.34),vec(0,0,3.34)]:[vec(1.76,0,3.60),via,vec(2.08,0,destZ),vec(destX,0,destZ)];
+        else waypoints=[vec(laneX,0,exitZ),...(laneX<2?[vec(laneX,0,3.64),via]:[]),vec(2.08,0,destZ),vec(destX,0,destZ)];
+        s.route={waypoints,face:key==='gas'?-Math.PI/2:key==='ptb'?Math.PI/2:0,sideGate:from==='ptb'||key==='ptb'};draw();
     }
     function walkRoute(dt){let a=s.route;if(!a)return;const p=a.waypoints[0];const displacement=p.clone().sub(worker.position),dist=displacement.length();const stride=1.72*dt;
         if(dist<=Math.max(.025,stride)){worker.position.copy(p);a.waypoints.shift();if(!a.waypoints.length){s.route=null;worker.quaternion.copy(qYaw(a.face));draw();}return;}
@@ -119,7 +133,7 @@ function makeSampleTestingLab(){
     }
     function exitLab(){
         if(s.mode==='deck')return false;
-        stopOperatorMovement();if(s.pending)restoreBones(s.pending);if((isAir()||isGas())&&(s.pending||activeSpin()||s.st==='air-armed'))reset();s.pending=null;s.mode='deck';s.route=null;s.mark=null;s.ins.visible=false;s.outside.visible=true;s.door.visible=true;s.shell.visible=s.orig.shell;s.door.rotation.y=0;
+        stopOperatorMovement();if(s.pending)restoreBones(s.pending);if((isAir()||isGas()||isPTB())&&(s.pending||activeSpin()||s.st==='air-armed'))reset();s.pending=null;s.mode='deck';s.route=null;s.mark=null;s.ins.visible=false;s.outside.visible=true;s.door.visible=true;s.shell.visible=s.orig.shell;s.door.rotation.y=0;
         for(const [o,mask] of s.layers)o.layers.mask=mask;
         s.orig.parent.add(worker);worker.position.copy(s.orig.pos);worker.quaternion.copy(s.orig.q);lastOperatorFrame=null;document.body.classList.remove('slab-view','slab-reach','slab-reading');
         panel.hidden=tags.hidden=read.hidden=true;camera.near=s.orig.near;camera.fov=s.orig.fov;camera.layers.mask=s.orig.mask;camera.position.copy(s.orig.cp);camera.quaternion.copy(s.orig.cq);camera.updateProjectionMatrix();controls.target.copy(s.orig.ct);
@@ -147,11 +161,23 @@ function makeSampleTestingLab(){
         'gas-read':['Read gas specific gravity','Inspect the pointer on the stabilized training dial.'],
         'report':['Record gas specific gravity','Report the observed ratio to reference air. It has no units.'],
         'done':['Result recorded','The fictional gas specific gravity is 0.80 relative to air.']};
+    const ptbStages={
+      'ptb-check':['Check the reference','Press the analyzer’s reference-check key.'],
+      'ptb-checking':['Checking the reference','The analyzer is checking its fictional reference.'],
+      'ptb-jar':['Place the prepared sample','Move the fictional sample jar beneath the electrode pair.'],
+      'ptb-probe':['Lower the electrode pair','Bring the model electrodes into the mock sample.'],
+      'ptb-start':['Start the salt measurement','Press the measurement key and watch the simulated conductivity signal.'],
+      'ptb-measuring':['Measuring the sample','Wait for the fictional PTB value to stabilize.'],
+      'ptb-lift':['Raise the electrode pair','Lift the electrodes out of the jar.'],
+      'ptb-read':['Read salt in crude','Inspect the stable value on the analyzer.'],
+      'report':['Record salt in crude','Enter the analyzer reading in PTB, pounds of salt per thousand barrels of crude.'],
+      'done':['Result recorded','The fictional salt-in-crude result is 18.4 PTB.']};
     for(const name of stationKeys)id('slab-choice-'+name).onclick=()=>chooseBench(name);
-    const labels={door:'Open accommodation door',lid:'Open lid',A:'Load Tube A',B:'Load Tube B',arm:'Enable air supply',stop:'Turn regulator off',close:'Close & latch',start:'Press Start',readA:'Read Tube A',readB:'Read Tube B',checkGas:'Check reference air',sampleGas:'Select sample',openGas:'Open dial panel',runGas:'Compare gas and air',closeGas:'Close dial panel',readGas:'Inspect SG dial'};
+    const labels={door:'Open accommodation door',lid:'Open lid',A:'Load Tube A',B:'Load Tube B',arm:'Enable air supply',stop:'Turn regulator off',close:'Close & latch',start:'Press Start',readA:'Read Tube A',readB:'Read Tube B',checkGas:'Check reference air',sampleGas:'Select sample',openGas:'Open dial panel',runGas:'Compare gas and air',closeGas:'Close dial panel',readGas:'Inspect SG dial',ptbRef:'Check reference',ptbJar:'Move sample jar',ptbProbe:'Lower electrodes',ptbRun:'Measure salt',ptbLift:'Raise electrodes',ptbRead:'Inspect PTB display'};
     for(const [key,label] of Object.entries(labels)){const b=document.createElement('button');b.type='button';b.className='slab-hot';b.id='slab-hot-'+key;b.hidden=true;b.innerHTML='<i aria-hidden="true"></i><span></span>';b.querySelector('span').textContent=label;b.onclick=()=>tap(key);tags.append(b);}
     function actions(){
         if(s.mode==='approach')return s.door.rotation.y>1.12?[]:['door'];if(s.mode!=='inside'||s.route||!s.device)return [];
+        if(isPTB())return !ptbNear()?[]:({'ptb-check':['ptbRef'],'ptb-jar':['ptbJar'],'ptb-probe':['ptbProbe'],'ptb-start':['ptbRun'],'ptb-lift':['ptbLift'],'ptb-read':['ptbRead'],'report':['ptbRead']}[s.st]||[]);
         if(isGas())return !gasNear()?[]:({'gas-check':['checkGas'],'gas-select':['sampleGas'],'gas-open':['openGas'],'gas-run':['runGas'],'gas-close':['closeGas'],'gas-read':['readGas'],'report':['readGas']}[s.st]||[]);
         if(relZ()<2.52||relZ()>4.13)return [];
         if(s.st==='air-ready')return ['arm'];if(s.st==='air-armed')return ['start'];if(s.st==='air-stop')return ['stop','lid'];
@@ -161,19 +187,19 @@ function makeSampleTestingLab(){
     }
     function draw(){
         if(s.mode==='deck')return;
-        const entry=s.mode==='approach',walk=!entry&&(isGas()?!gasNear():relZ()<2.52);
-        const pair=entry?['Accommodation entrance',s.door.rotation.y>1.12?'Walk through the open Lab 2 door using ↑ or W.':'Walk forward to the labeled door to reach the handle.']:s.route?['Walking to Station '+stationNo[s.selected],'Follow the operator through the same lab.']:walk?['Walk to Station '+stationNo[s.selected],'Use ↑ or W to approach the '+stationName[s.selected]+'.']:!s.device?['Loading the Blender instrument','Keep the operator near the bench.']:(isGas()?gasStages[s.st]:(isAir()&&airInfo[s.st]||info[s.st]));
+        const entry=s.mode==='approach',walk=!entry&&((isGas()||isPTB())?!sideNear():relZ()<2.52);
+        const pair=entry?['Accommodation entrance',s.door.rotation.y>1.12?'Walk through the open Lab 2 door using ↑ or W.':'Walk forward to the labeled door to reach the handle.']:s.route?['Walking to Station '+stationNo[s.selected],'Follow the operator through the same lab.']:walk?['Walk to Station '+stationNo[s.selected],'Use ↑ or W to approach the '+stationName[s.selected]+'.']:!s.device?['Loading the Blender instrument','Keep the operator near the bench.']:(isPTB()?ptbStages[s.st]:isGas()?gasStages[s.st]:(isAir()&&airInfo[s.st]||info[s.st]));
         title.textContent=pair[0];instruction.textContent=pair[1];status.textContent=s.pending?s.pending.note:s.note;choices.hidden=entry;
         for(const name of stationKeys){const b=id('slab-choice-'+name);b.setAttribute('aria-pressed',String(s.selected===name));b.disabled=!s.setups[name]?.device||!!s.route||!!s.pending||activeSpin();}
         const open=!!s.mark||['report','done'].includes(s.st)&&s.mode==='inside'&&!walk&&!s.route;read.hidden=!open;document.body.classList.toggle('slab-reading',open);id('ofu-slab-record').hidden=s.st!=='report';id('ofu-slab-repeat').hidden=s.st!=='done';
-        id('ofu-slab-units').textContent=isGas()?'Gas SG (unitless)':'BS&W (% by volume)';const zone=id('ofu-slab-figure');zone.innerHTML=s.mark?(isGas()?gasDial(s.mark):tip(s.mark)):'';zone.hidden=!s.mark;
+        id('ofu-slab-units').textContent=isPTB()?'Salt in crude (PTB)':isGas()?'Gas SG (unitless)':'BS&W (% by volume)';const zone=id('ofu-slab-figure');zone.innerHTML=s.mark?(isPTB()?ptbDisplay():isGas()?gasDial(s.mark):tip(s.mark)):'';zone.hidden=!s.mark;
         id('slab-hot-lid').classList.toggle('slab-locked',activeSpin());
     }
-    function prepare(d=s.device,slot=s.setups[s.selected]){if(!d)return;if(slot?.key==='gas'){d.hinge.rotation.y=0;d.Cutaway.visible=false;d.ControlDial.rotation.z=0;d.GaugeNeedle.rotation.z=0;d.RatioCam.rotation.z=0;for(const w of ['GasWheel','AirWheel','GasImpulse','AirImpulse'])d[w].rotation.z=0;return;}d.lid.rotation.x=0;d.rotor.rotation.y=0;d.a.rotation.z=0;d.b.rotation.z=0;
+    function prepare(d=s.device,slot=s.setups[s.selected]){if(!d)return;if(slot?.key==='ptb'){slot.reset();return;}if(slot?.key==='gas'){d.hinge.rotation.y=0;d.Cutaway.visible=false;d.ControlDial.rotation.z=0;d.GaugeNeedle.rotation.z=0;d.RatioCam.rotation.z=0;for(const w of ['GasWheel','AirWheel','GasImpulse','AirImpulse'])d[w].rotation.z=0;return;}d.lid.rotation.x=0;d.rotor.rotation.y=0;d.a.rotation.z=0;d.b.rotation.z=0;
         for(const k of ['A','B']){d[k].position.y=0;d[k].visible=false;}d.fa.visible=d.fb.visible=false;
         if(slot?.key==='air'){d.reg.rotation.z=0;d.needle.rotation.z=.95;d.c.rotation.x=d.d.rotation.x=0;for(const section of d.hose)section.visible=false;slot.airLever.rotation.x=-.7;}
     }
-    function reset(){s.st=isGas()?'gas-check':'closed';s.loaded.clear();s.seen.clear();s.mark=null;s.note='';s.cycle=0;s.angle=0;id('ofu-slab-value').value='';for(const prop of s.props||[]){prop.visible=true;prop.position.y=1.025;}prepare();draw();}
+    function reset(){s.st=isPTB()?'ptb-check':isGas()?'gas-check':'closed';s.loaded.clear();s.seen.clear();s.mark=null;s.note='';s.cycle=0;s.angle=0;id('ofu-slab-value').value='';for(const prop of s.props||[]){prop.visible=true;prop.position.y=1.025;}prepare();draw();}
     function fieldsNear(key){if(key==='door')return worker.position.z> -1.62;const point=s.room.worldToLocal(s.features[key]());return Math.hypot(point.x-worker.position.x,point.z-worker.position.z)<2.10;}
     function tap(key){
         if(s.pending||!actions().includes(key)||!fieldsNear(key))return;
@@ -183,16 +209,17 @@ function makeSampleTestingLab(){
         const keys=['L','R'].flatMap(e=>['upper_arm','forearm','hand','thigh','shin','foot'].map(k=>k+e));if(!keys.every(k=>bones[k]))return;
         const pt=s.room.worldToLocal(s.features[key]());const tube=key==='A'||key==='B';
         let bx=THREE.MathUtils.clamp(pt.x,-1.19,1.19), bz=key==='door'?-.48:Math.min(3.74+s.offset,pt.z-.29);
-        if(key==='close')bz=3.78+s.offset;if(isGas()&&key!=='door'){bx=-1.51;bz=THREE.MathUtils.clamp(pt.z,5.57,6.72);}
+        if(key==='close')bz=3.78+s.offset;if(isGas()&&key!=='door'){bx=-1.51;bz=THREE.MathUtils.clamp(pt.z,5.57,6.72);}if(isPTB()&&key!=='door'){bx=1.67;bz=THREE.MathUtils.clamp(pt.z,1.72,3.19);}
         if(tube){bx=key==='A'?-.88:.88;bz=3.72+s.offset;}
         
-        const sound={door:'Operator opens the accommodation door',lid:'Operator grips the centrifuge lid',A:'Operator transfers Tube A',B:'Operator transfers Tube B',close:'Operator latches the lid',arm:'Operator flips the air supply lever',stop:'Operator turns the regulator off',start:isAir()?'Operator turns the regulator on':'Operator presses the start control',readA:'Operator checks Tube A',readB:'Operator checks Tube B',checkGas:'Operator turns the selector to reference air',sampleGas:'Operator selects the fictional sample',openGas:'Operator opens the dial panel',runGas:'Operator starts the gas comparison',closeGas:'Operator closes the dial panel',readGas:'Operator checks the dial at eye level'};
+        const sound={door:'Operator opens the accommodation door',lid:'Operator grips the centrifuge lid',A:'Operator transfers Tube A',B:'Operator transfers Tube B',close:'Operator latches the lid',arm:'Operator flips the air supply lever',stop:'Operator turns the regulator off',start:isAir()?'Operator turns the regulator on':'Operator presses the start control',readA:'Operator checks Tube A',readB:'Operator checks Tube B',checkGas:'Operator turns the selector to reference air',sampleGas:'Operator selects the fictional sample',openGas:'Operator opens the dial panel',runGas:'Operator starts the gas comparison',closeGas:'Operator closes the dial panel',readGas:'Operator checks the dial at eye level',ptbRef:'Operator presses the reference-check key',ptbJar:'Operator moves the prepared sample jar',ptbProbe:'Operator lowers the electrode pair',ptbRun:'Operator presses the measurement key',ptbLift:'Operator lifts the electrodes',ptbRead:'Operator reads the PTB display'};
         const pend={key,note:sound[key],bones,t:performance.now(),from:worker.position.clone(),q:worker.quaternion.clone(),stand:vec(bx,0,bz),rotStart:key==='door'?s.door.rotation.y:s.device?.lid?.rotation.x||0,gasHinge:s.device?.hinge?.rotation.y,gasDial:s.device?.ControlDial?.rotation.z,low:key==='start'?.20:key==='door'?.06:tube?.17:key==='close'?.04:.085,restore:keys.map(k=>[bones[k],bones[k].quaternion.clone()])};
         s.pending=pend;stopOperatorMovement();s.note='';document.body.classList.add('slab-reach');draw();
     }
     function restoreBones(a){for(const [bone,q] of a.restore)bone.quaternion.copy(q);}
     function finish(key){
         if(key==='door'){s.door.rotation.y=1.52;s.shell.visible=false;worker.position.x=0;worker.quaternion.identity();s.note='Accommodation door open.';}
+        else if(isPTB())finishPTB(key);
         else if(isGas())finishGas(key);
         else if(key==='lid'){s.st=s.st==='stopped'?'read':'load';s.note=s.st==='read'?'Rotor stopped. Both samples are ready to read.':'Lid open. Load the two tubes.';}
         else if(key==='A'||key==='B'){s.loaded.add(key);s.note=s.loaded.size===2?'Opposing pair loaded. Close and latch the lid.':`Tube ${key} seated. Load the opposite tube.`;}
@@ -203,6 +230,15 @@ function makeSampleTestingLab(){
         else {s.mark=key.at(-1);s.seen.add(s.mark);if(s.seen.size===2)s.st='report';s.note=`Tube ${s.mark}: read the highlighted boundary.`;}
         draw();
     }
+    function finishPTB(key){const slot=s.setups.ptb;
+        if(key==='ptbRef'){s.st='ptb-checking';s.cycle=performance.now();slot.display('REF CHECK');s.note='Reference check in progress.';}
+        else if(key==='ptbJar'){s.st='ptb-probe';s.note='Prepared fictional sample seated beneath the probe.';}
+        else if(key==='ptbProbe'){s.st='ptb-start';s.note='Both electrodes are in the simulated sample.';}
+        else if(key==='ptbRun'){s.st='ptb-measuring';s.cycle=performance.now();slot.display('MEASURING');s.note='The signal represents simulated conductivity.';}
+        else if(key==='ptbLift'){s.st='ptb-read';s.note='Probe clear of the jar. The display holds the result.';}
+        else if(key==='ptbRead'){s.st='report';s.mark='ptb';s.note='Use the displayed PTB value.';}
+    }
+    function ptbDisplay(){return `<svg viewBox="0 0 236 116" role="img" aria-label="The fictional salt analyzer shows 18.4 PTB"><text x="118" y="19" fill="#a9efde" text-anchor="middle" font-size="13" font-weight="750">SALT IN CRUDE</text><rect x="13" y="30" width="210" height="58" rx="7" fill="#0a1c25" stroke="#9ac8c6"/><text x="36" y="70" fill="#b5ffe7" font-size="37" font-weight="790">18.4</text><text x="151" y="69" fill="#ebfff7" font-size="18" font-weight="720">PTB</text><text x="118" y="108" text-anchor="middle" fill="#d8e9ef" font-size="11">Pounds per thousand barrels of crude</text></svg>`;}
     function finishGas(key){const d=s.device;
         if(key==='checkGas'){s.st='gas-checking';s.cycle=performance.now();s.note='Reference air is simulated in both chambers.';}
         else if(key==='sampleGas'){s.st='gas-open';s.note='Fictional gas sample selected.';}
@@ -216,13 +252,17 @@ function makeSampleTestingLab(){
         return `<svg viewBox="0 0 236 143" role="img" aria-label="${reference?'Reference air check: 1.000':'The fictional Ranarex pointer is at 0.80'}"><text x="118" y="17" fill="#b8f5e5" text-anchor="middle" font-size="13" font-weight="750">${reference?'REFERENCE AIR CHECK':'GAS SG RELATIVE TO AIR'}</text>${vals.map((v,i)=>{const a=(i-2)*.55,[x,y]=pt(a,58),[e,f]=pt(a,68),[tx,ty]=pt(a,85);return `<path d="M${x} ${y}L${e} ${f}" stroke="#b2ced5"/><text x="${tx}" y="${ty+5}" fill="#e4f5f8" text-anchor="middle" font-size="12">${v}</text>`;}).join('')}<path d="M118 110L${pt(a,63).join(' ')}" stroke="#ffd494" stroke-width="3"/><circle cx="118" cy="110" r="5" fill="#9bccc9"/><text x="118" y="135" text-anchor="middle" fill="#d7e7ed" font-size="11">${reference?'Air to air: 1.000':'Unitless ratio · training dial'}</text></svg>`;
     }
     function tip(k){const y=k==='A'?(isAir()?78:62):46;const value=k==='A'?(isAir()?'0.4':'0.6'):'0.8';return `<svg viewBox="0 0 175 122" role="img" aria-label="Tube ${k} graduation aligns to ${value} milliliters"><defs><clipPath id="slab-tipclip"><path d="M37 30h40l-16 79h-8z"/></clipPath></defs><text x="9" y="16" fill="#e9fff6" font-size="13" font-weight="700">Tube ${k} · graduation</text><path d="M37 30h40l-16 79h-8z" fill="#9f673e" stroke="#d5e0e4" stroke-width="2"/><g clip-path="url(#slab-tipclip)"><rect x="33" y="${y}" width="47" height="70" fill="#6ccada"/><rect x="33" y="95" width="47" height="15" fill="#6f4032"/></g><g fill="#e4f3f4" font-size="12" font-family="monospace">${[1,.8,.6,.4,.2].map((v,i)=>`<path d="M78 ${30+i*16}h14" stroke="#deedef"/><text x="98" y="${34+i*16}">${v.toFixed(1)}</text>`).join('')}<text x="123" y="106">mL</text></g><path d="M42 ${y}h51" stroke="#ffdc96" stroke-dasharray="3 2"/></svg>`;}
-    function record(e){e.preventDefault();if(s.st!=='report')return;const v=id('ofu-slab-value').value.trim().replace(',','.');if(!/^\d+(?:\.\d+)?$/.test(v)||Math.abs(Number(v)-(isGas()?.80:isAir()?1.2:1.4))>.0001){s.note=isGas()?'Not quite. Recheck the stabilized pointer on the gas SG dial.':'Not quite. Add the two indicated mL readings on the 100 mL crude basis.';draw();return;}s.st='done';s.mark=null;s.note=isGas()?'Correct. This sample is less dense than the reference air.':isAir()?'Correct: 0.4 + 0.8 = 1.2 mL on the 100 mL crude basis.':'Correct: 0.6 + 0.8 = 1.4 mL on the 100 mL crude basis.';draw();}
+    function record(e){e.preventDefault();if(s.st!=='report')return;const v=id('ofu-slab-value').value.trim().replace(',','.');if(!/^\d+(?:\.\d+)?$/.test(v)||Math.abs(Number(v)-(isPTB()?18.4:isGas()?.80:isAir()?1.2:1.4))>.0001){s.note=isPTB()?'Not quite. Recheck the value and record it in PTB.':isGas()?'Not quite. Recheck the stabilized pointer on the gas SG dial.':'Not quite. Add the two indicated mL readings on the 100 mL crude basis.';draw();return;}s.st='done';s.mark=null;s.note=isPTB()?'Correct: 18.4 pounds of salt per thousand barrels of crude.':isGas()?'Correct. This sample is less dense than the reference air.':isAir()?'Correct: 0.4 + 0.8 = 1.2 mL on the 100 mL crude basis.':'Correct: 0.6 + 0.8 = 1.4 mL on the 100 mL crude basis.';draw();}
     function playReach(now,dt){
         const p=s.pending;if(!p)return false;const k=p.key,d=s.device,e=now-p.t,r=matchMedia('(prefers-reduced-motion: reduce)').matches;
         const ap=smooth(e/(r?130:420)),reach=smooth((e-(r?105:300))/(r?140:440)),act=smooth((e-(r?225:800))/(r?190:590)),release=smooth((e-(r?400:1270))/(r?115:350));
         worker.position.copy(p.from).lerp(p.stand,ap);worker.position.y=-p.low*reach*(1-release);
         const point=s.room.worldToLocal(s.features[k]());const face=Math.atan2(point.x-worker.position.x,point.z-worker.position.z);worker.quaternion.slerp(qYaw(face),Math.max(.15,ap));worker.updateWorldMatrix(true,true);
         if(k==='door'){s.door.rotation.y=act*1.52;if(act>.17)s.shell.visible=false;}
+        else if(isPTB()){
+            if(k==='ptbJar'){d.SampleVessel.position.set(THREE.MathUtils.lerp(2.35,1.03,act),THREE.MathUtils.lerp(-.33,0,act)+Math.sin(act*Math.PI)*.40,THREE.MathUtils.lerp(.18,0,act));}
+            if(k==='ptbProbe'||k==='ptbLift')d.Probe.position.y=k==='ptbProbe'?THREE.MathUtils.lerp(.20,-.51,act):THREE.MathUtils.lerp(-.51,.20,act);
+        }
         else if(isGas()){
             const a={checkGas:-.45,sampleGas:-1.05,runGas:-1.62}[k];if(a!==undefined)d.ControlDial.rotation.z=THREE.MathUtils.lerp(p.gasDial,a,act);
             if(k==='openGas'||k==='closeGas'){d.hinge.rotation.y=THREE.MathUtils.lerp(p.gasHinge,k==='openGas'?-1.90:0,act);d.Cutaway.visible=Math.abs(d.hinge.rotation.y)>.08;}
@@ -246,12 +286,17 @@ function makeSampleTestingLab(){
         const aimAt=open?vec(-2.60,1.56,6.60):vec(-2.68,1.57,6.18);
         const eye=vec(portrait?.62:1.03,reach?2.11:2.24,open?5.74:5.48);aim(eye,aimAt);
     }
-    function fit(){const a=camera.aspect,portrait=a<.84;const fov=s.route?(portrait?97:80):isGas()&&s.mode==='inside'?(portrait?86:64):portrait?(isAir()&&s.mode==='inside'&&!s.route&&!s.pending?(activeSpin()?70:96):70):58;if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}if(s.mode==='approach'){const near=worker.position.z> -1.65;const atDoor=s.door.rotation.y>1.12;if(!near&&!s.pending)aim(vec(portrait?-2.48:-4.92,3.26,-6.37),vec(-.2,1.93,-.06));else if(s.pending)aim(vec(portrait?-2.14:-3.05,1.88,-3.55),vec(0,1.12,-.11));else aim(vec(atDoor?.76:.68,1.89,worker.position.z-2.73),vec(.015,1.31,-.03));}
+    function fitPTB(portrait){const close=s.mark||s.st==='ptb-read',move=s.pending?.key;
+        const z=move==='ptbJar'?2.85:move==='ptbProbe'||move==='ptbLift'?2.85:2.60;
+        aim(vec(portrait?-.62:-1.25,close?2.22:2.31,z-1.05),vec(2.53,1.37,z));
+    }
+    function fit(){const a=camera.aspect,portrait=a<.84;const fov=s.route?(portrait?97:80):(isGas()||isPTB())&&s.mode==='inside'?(portrait?86:64):portrait?(isAir()&&s.mode==='inside'&&!s.route&&!s.pending?(activeSpin()?70:96):70):58;if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}if(s.mode==='approach'){const near=worker.position.z> -1.65;const atDoor=s.door.rotation.y>1.12;if(!near&&!s.pending)aim(vec(portrait?-2.48:-4.92,3.26,-6.37),vec(-.2,1.93,-.06));else if(s.pending)aim(vec(portrait?-2.14:-3.05,1.88,-3.55),vec(0,1.12,-.11));else aim(vec(atDoor?.76:.68,1.89,worker.position.z-2.73),vec(.015,1.31,-.03));}
+    else if(isPTB()&&!s.route&&s.mode==='inside')fitPTB(portrait);
     else if(isGas()&&!s.route&&s.mode==='inside')fitGas(portrait);
     else if(s.pending){
         // A three-quarter angle keeps the rigged operator's hand and front panel visible together.
         const side=['A','readA','arm'].includes(s.pending.key)?-1:1;benchAim(vec(side*(portrait?2.04:2.58),portrait?2.12:1.94,portrait?1.82:2.54),vec(side*.24,1.14,4.06));
-    }else if(s.route){const p=worker.position,sideShift=p.x<.65&&p.z>5.40?.64:2.05;aim(vec(Math.min(3.26,p.x+sideShift),2.23,Math.max(.36,p.z-.95)),vec(p.x,1.13,p.z));}
+    }else if(s.route){const p=worker.position,sideShift=s.route.sideGate&&p.z<3.55?-1.72:p.x<.65&&p.z>5.40?.64:2.05;aim(vec(THREE.MathUtils.clamp(p.x+sideShift,-3.26,3.26),2.23,Math.max(.36,p.z-.95)),vec(p.x,1.13,p.z));}
     else if(s.mode==='inside'&&relZ()>2.45){const spinning=activeSpin();if(isAir()&&portrait&&!spinning)benchAim(vec(0,2.22,1.65),vec(0,1.22,4.04));else benchAim(vec(portrait?.72:2.90,spinning?2.36:portrait?2.12:1.89,spinning?2.27:portrait?(innerWidth<365?-.55:.12):2.16),vec(0,spinning?1.28:1.10,4.04));}
     else{const q=worker.quaternion,y=worker.position.y;const lead=vec(0,0,1).applyQuaternion(q);const pos=worker.position.clone();const eye=pos.clone().addScaledVector(lead,-(portrait?2.26:2.55)).add(vec(.92,1.90-y,0));const target=pos.clone().addScaledVector(lead,1.40).add(vec(0,1.23-y,0));aim(eye,target);}}
     function placeTags(now){
@@ -267,16 +312,20 @@ function makeSampleTestingLab(){
     function update(now){
         if(s.mode==='deck'){start.disabled=!allowed();return false;}
         const dt=s.last?Math.min(.115,(now-s.last)/1000):.016;s.last=now;
-        const wants=Number(moveState.f)-Number(moveState.b),turn=Number(moveState.l)-Number(moveState.r),previous=worker.position.clone(),wasGasNear=isGas()&&gasNear();
+        const wants=Number(moveState.f)-Number(moveState.b),turn=Number(moveState.l)-Number(moveState.r),previous=worker.position.clone(),wasSideNear=(isGas()||isPTB())&&sideNear();
         if(s.route){walkRoute(dt);}else if(!s.pending&&!s.mark){
             if(turn)worker.quaternion.premultiply(qYaw(turn*dt*1.80));
-            if(wants){const f=vec(0,0,1).applyQuaternion(worker.quaternion);const next=worker.position.clone().addScaledVector(f,dt*1.52*wants);next.x=THREE.MathUtils.clamp(next.x,s.mode==='approach'?-.50:-3.1,s.mode==='approach'?.50:3.1);const zmax=s.mode==='approach'?s.door.rotation.y>1.12?.48:-.54:isGas()?8.60:3.65+s.offset;next.z=THREE.MathUtils.clamp(next.z,s.mode==='approach'?-2.80:.24,zmax);if(s.mode==='approach'||Object.values(s.setups).every(slot=>slot.key==='gas'?(Math.abs(next.z-6.17)>.98||next.x>-1.89):(Math.abs(next.x)>1.70||Math.abs(next.z-slot.station.position.z)>.73)))worker.position.copy(next);}
+            if(wants){const f=vec(0,0,1).applyQuaternion(worker.quaternion);const next=worker.position.clone().addScaledVector(f,dt*1.52*wants);next.x=THREE.MathUtils.clamp(next.x,s.mode==='approach'?-.50:-3.1,s.mode==='approach'?.50:3.1);const zmax=s.mode==='approach'?s.door.rotation.y>1.12?.48:-.54:(isGas()||isPTB())?8.60:3.65+s.offset;next.z=THREE.MathUtils.clamp(next.z,s.mode==='approach'?-2.80:.24,zmax);if(s.mode==='approach'||Object.values(s.setups).every(slot=>slot.key==='ptb'?(Math.abs(next.z-2.42)>1.04||next.x<1.98):slot.key==='gas'?(Math.abs(next.z-6.17)>.98||next.x>-1.89):(Math.abs(next.x)>1.70||Math.abs(next.z-slot.station.position.z)>.73)))worker.position.copy(next);}
         }
         offshoreOperatorAnimation?.(now,worker.position.distanceTo(previous)/Math.max(dt,.001)*(s.route?1:Math.sign(wants)));
         if(s.mode==='approach'&&worker.position.z>.33){s.mode='inside';s.note='';s.shell.visible=false;draw();}
-        if(isGas()?wasGasNear!==gasNear():(previous.z<s.offset+2.52)!==(relZ()<2.52))draw();
+        if((isGas()||isPTB())?wasSideNear!==sideNear():(previous.z<s.offset+2.52)!==(relZ()<2.52))draw();
         playReach(now,dt);
-        if(isGas()&&activeSpin()&&s.device){const d=s.device,check=s.st==='gas-checking',duration=check?2450:4100,progress=Math.min(1,(now-s.cycle)/duration);
+        if(isPTB()&&activeSpin()&&s.device){
+            const d=s.device,slot=s.setups.ptb,check=s.st==='ptb-checking',progress=Math.min(1,(now-s.cycle)/(check?1700:3300));
+            if(!check){d.Signal.visible=true;d.Signal.scale.setScalar(1+.09*Math.sin((now-s.cycle)*.021));}
+            if(progress===1){s.st=check?'ptb-jar':'ptb-lift';s.note=check?'The fictional reference passed.':'Measurement stable. Lift the electrode pair.';slot.display(check?'REF OK':'18.4 PTB');d.Signal.visible=false;draw();}
+        }else if(isGas()&&activeSpin()&&s.device){const d=s.device,check=s.st==='gas-checking',duration=check?2450:4100,progress=Math.min(1,(now-s.cycle)/duration);
             const m=smooth(progress);d.GaugeNeedle.rotation.z=check?m*(-1.40):THREE.MathUtils.lerp(-1.40,.435,m);d.RatioCam.rotation.z=check?0:-.47*m;
             for(const key of ['Gas','Air']){d[key+'Wheel'].rotation.z+=dt*11;d[key+'Impulse'].rotation.z=check?-.17:(key==='Gas'?-.32:-.17)*m;}
             for(const [i,part] of d.pulses.entries())part.visible=(Math.floor(now/124)+i)%5<4;

@@ -10,3 +10,6 @@
 .slab-hot span{margin-left:var(--slab-label-offset,0px)}
 
 .slab-stations{display:flex;gap:6px;padding-top:2px}.slab-stations[hidden]{display:none}.slab-stations button{padding:5px 8px;min-height:33px;border:1px solid #668999;border-radius:6px;background:#163646;color:#eaf9f7;font:650 12px system-ui}.slab-stations button[aria-pressed=true]{background:#12504e;border-color:#9de5d2}.slab-stations button:disabled{opacity:.56}
+
+.slab-stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.slab-stations button{padding:4px;line-height:1.06;}
+@media(max-width:350px){.slab-stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.slab-stations button{min-height:27px}}

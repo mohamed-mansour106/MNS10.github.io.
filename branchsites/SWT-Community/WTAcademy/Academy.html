@@ -40,7 +40,9 @@
 .intro-card h2{font-size:17px;margin:0 0 8px;line-height:1.2}
 .intro-card .sub{font-size:13px;color:var(--muted);margin:0 0 10px}
 .intro-card video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
-</style></head>
+</style>
+<link rel="stylesheet" href="academy-search.css?v=1">
+</head>
 <body>
     <!-- Navigation -->
     <nav class="navbar">
@@ -127,6 +129,10 @@
           <div class="badge">Master Well Testing Engineering</div>
           <h1>Well Testing Academy</h1>
           <p>The complete learning ecosystem for pressure transient analysis. Master well testing from fundamentals to professional field applications.</p>
+          <button class="oa-search-launch" id="oa-search-launch" data-index-revision="ea420f5d466f19f8b957f8bdce8a17cb2790564a" type="button" aria-haspopup="dialog" aria-controls="oa-search-dialog" hidden>
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M20.5 11.3a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.2-.6l-4.8 1.3 1.3-4.5a8.5 8.5 0 1 1 15.2-4.7Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 11.6h.1m3.9 0h.1m3.9 0h.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Ask the Academy <span lang="ar" dir="rtl">اسأل الأكاديمية</span></span>
+          </button>
           <div class="intro-card"><h2>Meet Well Testing Academy</h2><video controls playsinline preload="none" poster="academy-intro-poster.jpg" src="academy-intro.mp4"></video></div>
 <div class="hero-actions">
             <button class="btn btn-primary">
@@ -433,5 +439,15 @@
 <script src="../../../pwa.js"></script>
 <script src="../../../mcq-popup.js" defer></script>
     
+<dialog id="oa-search-dialog" class="oa-search-dialog" aria-labelledby="oa-search-title">
+  <div class="oa-search-inner">
+    <header class="oa-search-header"><div><h2 id="oa-search-title">Ask the Academy</h2><p>Search public lessons and resources · <span lang="ar">بحث بالمصادر</span></p></div><button type="button" class="oa-search-close" aria-label="Close Academy search">×</button></header>
+    <div class="oa-search-log" role="log" aria-label="Search conversation" aria-live="polite"><div class="oa-search-answer">Ask about a lesson in English or Arabic. Results include links to the original sources.</div></div>
+    <div class="oa-search-suggestions" aria-label="Example questions"><button type="button">Pressure transmitter</button><button type="button" lang="ar" dir="rtl">ما وظيفة حساس الضغط؟</button></div>
+    <form class="oa-search-form" autocomplete="off"><label for="oa-search-input" class="oa-search-sr">Your search question</label><input id="oa-search-input" maxlength="200" type="search" inputmode="search" dir="auto" placeholder="Ask a question…" spellcheck="false"><button type="submit">Search</button></form>
+    <p class="oa-search-caption" role="status">Search runs on this device. Questions aren't sent or saved.</p>
+  </div>
+</dialog>
+<script type="module" src="academy-search.js?v=1"></script>
 </body>
 </html>

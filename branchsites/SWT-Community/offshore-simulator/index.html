@@ -105,12 +105,13 @@
 .choke-gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .choke-gates button[aria-pressed="true"]{background:#184328;border-color:#78bb89}
 .choke-step{display:grid;grid-template-columns:minmax(32px,1fr) auto minmax(32px,1fr);gap:4px;align-items:center;white-space:nowrap}
+.choke-well-state{margin:0;padding:6px 4px;border:1px solid #57738a;border-radius:6px;background:#132438;color:#e8f5ff;text-align:center;font-size:12px;font-weight:bold}.choke-well-state[data-open="true"]{background:#184328;border-color:#78bb89}
 .choke-panel output{font-weight:bold;color:#ffe365}
 .choke-panel input[type=range]{width:100%;margin:0}
 .choke-hint{color:#b7c4d0;font-size:10px;margin:0;text-align:center;direction:ltr}
 #choke-part-status{color:#deebf5;font-size:11px;min-height:2.4em;line-height:1.2}
 .dash-section:has(.choke-panel){justify-content:flex-start;overflow:auto}
-@media (max-width:600px){.choke-panel button{min-height:34px!important}.choke-panel button.well-control,.choke-step button{min-height:44px!important}.dash-section:has(.choke-panel){overflow:visible}.choke-step{gap:3px}}
+@media (max-width:600px){.choke-panel button{min-height:34px!important}.choke-step button{min-height:44px!important}.dash-section:has(.choke-panel){overflow:visible}.choke-step{gap:3px}}
 
 #choke-reset-view{min-height:44px;touch-action:manipulation}
 .well-panel{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:100%}.well-panel button{min-height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#173951;color:#fff;border:1px solid #3f6a85;border-radius:6px;font-size:10px;touch-action:manipulation}.well-panel button[aria-pressed=true]{background:#17634f;border-color:#52b59a}.well-panel b{font-weight:700}.well-panel p{grid-column:1/-1;margin:2px 0 0;font-size:10px;color:#9fb6c4;text-align:center}
@@ -1086,7 +1087,7 @@ body.shr-screen #compact-nav,body.shr-screen #mini-header{opacity:.24;pointer-ev
         let offshoreOperatorAnimation = null, lastOperatorFrame = null;
         let craneControls=null, deckCrane=null, craneJobPanel=null;
         let isWorkerView = false;
-        const sim = { choke: 0, press: 120, isOpen: false, tankLevel: 0 };
+        const sim = { choke: 0, press: 120, tankLevel: 0 };
         const moveState = { f: false, b: false, l: false, r: false };
         let fireParticlesGas = [], fireParticlesOil = [];
         const id = name => document.getElementById(name);
@@ -1596,7 +1597,7 @@ return fitSeparatorInterior;})();
         const formatSep=v=>v.toFixed(1);
         function separatorValues(){
             const {gas,oil,water}=inventory, c=separatorSettings;
-            const sourceFeed=separatorMode==='choke'?(sim.isOpen&&berthHosesConnected()?Math.round(sim.choke/64*100):0):c.feed;
+            const sourceFeed=separatorMode==='choke'?(simulatedWellOpen()&&berthHosesConnected()?Math.round(sim.choke/64*100):0):c.feed;
             const feed=c.inlet&&!c.bypass?sourceFeed:0,bypassFeed=c.bypass?sourceFeed:0;
             const total=oil+water, pressure=100*gas/Math.max(10,100-total);
             const oilCommand=shOilCommand(),waterCommand=shWaterCommand(pressure),gasOut=Math.min(gas/separatorStep,.83*c.pcv/100*Math.sqrt(pressure));
@@ -1749,6 +1750,19 @@ return fitSeparatorInterior;})();
             syncChokeWheel();
             refreshChokePanel();
         }
+        // Training-simulator state only; the adjustable choke is a separate flow control.
+        function simulatedWellOpen() {
+            const states = wellActiveStates();
+            return !voyage.sailing && states[3] === true && states[1] === true
+                && chokeWheels[0]?.open === true && chokeWheels[1]?.open === true
+                && chokeWheels[2]?.open === true && chokeWheels[3]?.open === true;
+        }
+        function setChokeGateState(w, open) {
+            w.open = open;
+            w.goal = open ? 1.65 : 0;
+            w.wanted = open ? .068 : 0;
+            w.tag.classList.toggle('on',open);
+        }
         function activateGateOrChoke(id) {
             if (!manifoldMesh) return;
             if (id === 5) {
@@ -1756,10 +1770,7 @@ return fitSeparatorInterior;})();
                 latestChokeHint = `Adjustable Choke: ${sim.choke}/64″`;
             } else {
                 const w = chokeWheels[id - 1];
-                w.open = !w.open;
-                w.goal = w.open ? 1.65 : 0;
-                w.wanted = w.open ? .068 : 0;
-                w.tag.classList.toggle('on',w.open);
+                setChokeGateState(w,!w.open);
                 latestChokeHint = `Gate Valve ${id}: ${w.open ? 'Open' : 'Closed'}`;
             }
             if (selectedMachine !== 'ChokeManifold') handleSelection('ChokeManifold');
@@ -1773,9 +1784,11 @@ return fitSeparatorInterior;})();
         function refreshChokePanel() {
             const panel = document.querySelector('.choke-panel');
             if (!panel) return;
-            const well = panel.querySelector('.well-control');
-            well.classList.toggle('active-btn',sim.isOpen);
-            well.textContent = sim.isOpen ? 'Close well' : 'Open well';
+            const well = panel.querySelector('.choke-well-state');
+            const open = simulatedWellOpen();
+            well.dataset.open = String(open);
+            const status = open ? 'Simulated well: Open' : 'Simulated well: Closed';
+            if (well.textContent !== status) well.textContent = status;
             panel.querySelector('input').value = String(sim.choke);
             panel.querySelector('output').value = `${sim.choke}/64″`;
             const minus = panel.querySelector('#choke-minus'), plus = panel.querySelector('#choke-plus');
@@ -1792,11 +1805,10 @@ return fitSeparatorInterior;})();
         }
         function buildChokePanel(ui) {
             const detailed = manifoldLoad === 'ready';
-            ui.innerHTML = `<div class="choke-panel"><button type="button" class="well-control"></button>
+            ui.innerHTML = `<div class="choke-panel"><p class="choke-well-state" role="status"></p>
                 ${detailed ? `<div class="choke-gates">${[1,2,3,4].map(id=>`<button type="button" data-gate="${id}"></button>`).join('')}</div><div class="choke-step"><button type="button" id="choke-minus" aria-label="Close adjustable choke by 2/64 inch">−2</button><output aria-label="Adjustable choke opening"></output><button type="button" id="choke-plus" aria-label="Open adjustable choke by 2/64 inch">+2</button></div>` : `<output aria-label="Choke opening"></output>`}
                 <input type="range" min="0" max="64" step="${detailed ? 2 : 1}" aria-label="Simulated choke opening">
-                ${detailed ? '<p class="choke-hint">Gate valves are visual only. The gauges and the separator feed follow the well state and choke opening.</p><div id="choke-part-status" role="status"></div>' : '<p class="choke-hint">The interactive choke model could not load.</p>'}</div>`;
-            ui.querySelector('.well-control').addEventListener('click',()=>{sim.isOpen=!sim.isOpen;refreshChokePanel();});
+                ${detailed ? '<p class="choke-hint">The simulated well opens when Master, Wing and all four gate valves are open.</p><div id="choke-part-status" role="status"></div>' : '<p class="choke-hint">The interactive choke model could not load.</p>'}</div>`;
             ui.querySelector('input').addEventListener('input',e=>setChokeValue(Number(e.target.value)));
             for (const b of ui.querySelectorAll('[data-gate]')) b.addEventListener('click', () => {const gate=Number(b.dataset.gate);if(isWorkerView){if(canTouchChokeGate(gate))startChokeAction(gate);}else activateGateOrChoke(gate);});
             ui.querySelector('#choke-minus')?.addEventListener('click',()=>{latestChokeHint='';setChokeValue(sim.choke-2);});
@@ -2244,7 +2256,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             rpm.oninput=()=>{pumpState.rpm=Number(rpm.value);ui.querySelector('#pump-rpm-out').textContent=rpm.value+' RPM';};
         }
         function buildWellPanel(ui){
-            ui.innerHTML='<div class="well-panel">'+wellNames.map((n,i)=>'<button type="button" data-well="'+i+'" aria-pressed="'+treeValveStates[voyage.at][i]+'"><b dir="ltr">'+n+'</b><span dir="ltr">'+(treeValveStates[voyage.at][i]?'Open':'Closed')+'</span></button>').join('')+'<p>Visual controls only. Open the well from the choke panel.</p></div>';
+            ui.innerHTML='<div class="well-panel">'+wellNames.map((n,i)=>'<button type="button" data-well="'+i+'" aria-pressed="'+treeValveStates[voyage.at][i]+'"><b dir="ltr">'+n+'</b><span dir="ltr">'+(treeValveStates[voyage.at][i]?'Open':'Closed')+'</span></button>').join('')+'<p>In this simulator, Master and Wing must both be open for the well to open.</p></div>';
             ui.querySelectorAll('[data-well]').forEach(btn=>{btn.onclick=()=>{toggleWell(Number(btn.dataset.well));buildWellPanel(ui);};});
         }
         // ---- Vessel, voyage, lineup, and scene assembly ----
@@ -2293,7 +2305,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         }
         function updateStreams(t){
             const on={
-                fl:sim.isOpen&&sim.choke>0,
+                fl:simulatedWellOpen()&&sim.choke>0,
                 gas:gasAvailable()>0.05,
                 gasPort:gasDelivered()>0.05,
                 oil:!!(latestSep&&latestSep.running&&latestSep.oilOut>0.05),
@@ -3618,7 +3630,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             for(const button of ui.querySelectorAll('[data-boom]'))button.onclick=()=>{const key=side+button.dataset.boom;if(!boomDeckguard(key))boomDeckapply(key);};paintBoomTraining();
         }
         function boomOilRouteOpen(){return oilBoomCase.saved||tankCase.saved||transferCase.saved||boomTraining.oilRoute;}
-        function boomHasWellFeed(){return separatorMode==='choke'&&sim.isOpen&&berthHosesConnected()&&latestSep?.feed>0;}
+        function boomHasWellFeed(){return separatorMode==='choke'&&simulatedWellOpen()&&berthHosesConnected()&&latestSep?.feed>0;}
         function tickBoomTraining(now){
             const source=latestSep,route=gasManifold.inlet&&gasManifold.port&&boomTraining.gasRoute;
             const fault=!!(source?.running&&boomTraining.gas&&boomHasWellFeed()&&inventory.oil>15&&source.total>=78&&route&&gasAvailable()>.01&&!voyage.sailing&&!boomCase.saved);
@@ -3654,7 +3666,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
         const EQUIP_NAMES={Wellhead:'Wellhead / Flowhead',ChokeManifold:'Choke Manifold',Separator:'Separator',SurgeTank:'Oil Surge Tank',BurnerBoomGas:'Gas Burner Boom (port)',BurnerBoomOil:'Oil Burner Boom (starboard)',Pump:'Transfer Pump'};
         const mpfm={on:true,held:null,total:[0,0,0],last:0,nextPaint:0,screen:null,tex:null,screenKey:''};
         function mpfmSample(){
-            const feed=sim.isOpen&&berthHosesConnected()?Math.round(sim.choke/64*100):0,wc=separatorSettings.waterCut/100;
+            const feed=simulatedWellOpen()&&berthHosesConnected()?Math.round(sim.choke/64*100):0,wc=separatorSettings.waterCut/100;
             return {feed,wc,rates:[feed*.044*(1-wc),feed*.044*wc,feed*.058]};
         }
         function mountMPFMDisplay(pack){
@@ -4825,7 +4837,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             if(!shr.view&&!sandAction&&!tankSight.active&&!sepHardware.active&&!acDeck.active&&!stDeck.active&&!meterDeck.active&&!omDeck.active&&!gmDeck.active&&!boomDeck.active&&!sepHardware.fisherView)paintWalkOffer(now);trackOperatorSelect(now);
 
             // well pressure follows the choke (training index, not PSI)
-            if (sim.isOpen && sim.choke > 0) {
+            if (simulatedWellOpen() && sim.choke > 0) {
                 if (sim.press < 800) sim.press += 0.1;
             } else if (sim.press > 120) sim.press -= 0.05;
 
@@ -4839,7 +4851,7 @@ run([.42,1.15,0],[1.45,1.15,0],.21);body([1.10,1.15,0],.48,.43,.51);flange([.76,
             paintOilBoomStatus();
             updateStreams(now);
 
-            let oil = sim.isOpen ? sim.choke * 15.5 : 0;
+            let oil = simulatedWellOpen() ? sim.choke * 15.5 : 0;
             document.getElementById('n-oil').style.transform = `rotate(${(oil/1000)*180-90}deg)`;
             document.getElementById('v-oil').innerText = Math.floor(oil);
             document.getElementById('n-press').style.transform = `rotate(${(sim.press/1000)*180-90}deg)`;
@@ -5169,7 +5181,7 @@ const chokeCase={saved:null,phase:0,score:0};
 const chokeResult=id('ofu-choke-result');
 const CHOKE_TARGET=24;
 const chokePrompts=[
- ['Open the well','Use the choke controls to open the well.'],
+ ['Open the simulated well','Use Wellhead controls for Master and Wing, and Choke controls for gates 1–4.'],
  ['Set the adjustable choke',`Set the adjustable choke to exactly ${CHOKE_TARGET}/64 inch.`],
  ['Explain the choke','Answer one question about what the choke controls.'],
  ['Run complete','Your score and feedback are in the debrief.']
@@ -5180,34 +5192,55 @@ function chokeCaseHost(){
 }
 function drawChokeCase(note){
  const host=id('ofu-choke-host');if(!host)return;
- if(!id('ofu-choke-step')){host.replaceChildren(id('ofu-choke-card-template').content.cloneNode(true));id('ofu-choke-exit').onclick=()=>{stopChokeCase();id('ofu-start').focus();};id('ofu-choke-reopen').onclick=showChokeResult;}
- const p=chokeCase.phase,[title,task]=chokePrompts[p];
+ if(!id('ofu-choke-step')){
+  host.replaceChildren(id('ofu-choke-card-template').content.cloneNode(true));
+  const exit=id('ofu-choke-exit');exit.onclick=()=>{stopChokeCase();id('ofu-start').focus();};
+  id('ofu-choke-reopen').onclick=showChokeResult;
+  const swap=document.createElement('button');swap.type='button';swap.id='ofu-choke-swap';exit.before(swap);
+  swap.onclick=()=>{
+   if(selectedMachine==='Wellhead')focusManifold();
+   else {if(chokeView)restoreManifoldView();focusLineupUnit('Wellhead');}
+   drawChokeCase(id('ofu-choke-progress').textContent);
+  };
+ }
+ const p=chokeCase.phase;
+ const swap=id('ofu-choke-swap');swap.hidden=p>=2;
+ const swapLabel=selectedMachine==='Wellhead'?'Choke controls':'Wellhead controls';
+ if(swap.textContent!==swapLabel)swap.textContent=swapLabel;
+ const [title,task]=chokePrompts[p];
  ofuWrite('ofu-choke-step',p===3?'SCENARIO COMPLETE':`CHOKE MANIFOLD · TASK ${p+1} OF 3`);
  ofuWrite('ofu-choke-title',title);ofuWrite('ofu-choke-task',task);ofuWrite('ofu-choke-score',`${chokeCase.score} / 100`);ofuWrite('ofu-choke-progress',note);id('ofu-choke-reopen').hidden=p<2;
 }
 function startChokeCase(){
  if(ofu.saved)ofuExit();if(tankCase.saved)stopTankCase();if(wellCase.saved)stopWellCase();
- if(!chokeCase.saved)chokeCase.saved={choke:sim.choke,isOpen:sim.isOpen};
+ if(!chokeCase.saved){
+  const states=wellActiveStates();
+  chokeCase.saved={choke:sim.choke,states,master:states[3],wing:states[1],gates:chokeWheels.slice(0,4).map(w=>w.open)};
+ }
+ const states=chokeCase.saved.states;states[3]=false;states[1]=false;
+ chokeWheels.slice(0,4).forEach(w=>setChokeGateState(w,false));
  if(chokeResult.open)chokeResult.close();
  Object.assign(chokeCase,{phase:0,score:0});
- setChokeValue(0);sim.isOpen=false;
+ setChokeValue(0);
  handleSelection('ChokeManifold');if(!chokeView)focusManifold();
  chokeCaseHost();drawChokeCase('');
 }
 function stopChokeCase(){
  if(!chokeCase.saved)return;
  const prev=chokeCase.saved;chokeCase.saved=null;
- setChokeValue(prev.choke);sim.isOpen=prev.isOpen;
+ prev.states[3]=prev.master;prev.states[1]=prev.wing;
+ prev.gates.forEach((open,i)=>setChokeGateState(chokeWheels[i],open));
+ setChokeValue(prev.choke);
  if(chokeResult.open)chokeResult.close();id('ofu-choke-host')?.remove();
- if(selectedMachine==='ChokeManifold')handleSelection('ChokeManifold');
+ if(selectedMachine==='ChokeManifold'||selectedMachine==='Wellhead')handleSelection(selectedMachine);
 }
 function tickChokeCase(){
  if(!chokeCase.saved)return;
- if(selectedMachine!=='ChokeManifold'){stopChokeCase();return;}
- if(chokeCase.phase===0){if(sim.isOpen){chokeCase.phase=1;chokeCase.score=25;drawChokeCase('Well open.');}return;}
+ if(voyage.sailing || (selectedMachine!=='ChokeManifold'&&selectedMachine!=='Wellhead')){stopChokeCase();return;}
+ if(chokeCase.phase===0){if(simulatedWellOpen()){chokeCase.phase=1;chokeCase.score=25;drawChokeCase('Well open.');}return;}
  if(chokeCase.phase!==1)return;
- if(!sim.isOpen){drawChokeCase('Keep the well open.');return;}
- if(sim.choke===CHOKE_TARGET){chokeCase.phase=2;chokeCase.score=75;drawChokeCase('Choke set to the target opening.');showChokeResult();return;}
+ if(!simulatedWellOpen()){drawChokeCase('Keep the well open.');return;}
+ if(sim.choke===CHOKE_TARGET&&selectedMachine==='ChokeManifold'){chokeCase.phase=2;chokeCase.score=75;drawChokeCase('Choke set to the target opening.');showChokeResult();return;}
  drawChokeCase(sim.choke===0?'':`Now at ${sim.choke}/64 inch. Target is ${CHOKE_TARGET}/64 inch.`);
 }
 function showChokeResult(){
@@ -5231,7 +5264,7 @@ chokeResult.querySelectorAll('[data-choke-answer]').forEach(button=>button.oncli
 const boomCase={saved:null,phase:0,score:0};
 const boomResult=id('ofu-boom-result');
 const BOOM_OFFSHORE=typeof voyage!=='undefined';
-const boomLit=()=>BOOM_OFFSHORE?gasIntensity>0.02:(sim.isOpen&&sim.choke>0);
+const boomLit=()=>BOOM_OFFSHORE?gasIntensity>0.02:(simulatedWellOpen()&&sim.choke>0);
 const boomPrompts=BOOM_OFFSHORE?[
  ['Read the gas burner','Select the Gas Burner Boom (port) and read its status.'],
  ['Light the gas burner','In this exercise the gas route starts open. Run the Practice inlet, then return to the port boom to verify the flame.'],
@@ -5271,7 +5304,7 @@ function startBoomCase(){
  gasManifold.inlet=true;gasManifold.port=true;syncGasManifold();
  if(boomResult.open)boomResult.close();
  Object.assign(boomCase,{phase:0,score:0});
- setChokeValue(0);sim.isOpen=false;separatorRunning=false;syncSeparatorControls();
+ setChokeValue(0);separatorRunning=false;syncSeparatorControls();
  handleSelection(BOOM_OFFSHORE?'Separator':'ChokeManifold');
  boomCaseHost();drawBoomCase('');
 }

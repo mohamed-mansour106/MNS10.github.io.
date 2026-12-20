@@ -585,6 +585,13 @@ function openPanel(id){
     + '<div><h2>'+e.name+'</h2><div class="role">'+e.role+' - '+e.office+'</div></div>'
     + '<div class="badge '+e.status+'">'+stAr(e)+'</div></div>'
     + '<div class="sect"><h3>بيشتغل على</h3><div class="nowtask">'+e.currentTask+'</div></div>'
+    + (e.id === 'cc' ? '<div class="sect" id="adam-sales-platforms"><h3>المواقع ومنصات البيع</h3>'
+      + '<div class="rule"><a href="#portfolio" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700">موقع CopyCode</a><br><span style="opacity:.8">نماذج أعمالنا وخدماتنا</span></div>'
+      + '<div class="rule"><a href="https://mostaql.com/projects/skill/excel" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700">مستقل</a><br><span style="opacity:.8">طلبات مشاريع Excel</span></div>'
+      + '<div class="rule"><a href="https://contra.com/copy_code_web_fhkn7pgj" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700">Contra</a><br><span style="opacity:.8">معرض أعمال CopyCode</span></div>'
+      + '<div class="rule"><a href="https://www.freelancer.com/job-search/excel/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700">Freelancer</a><br><span style="opacity:.8">طلبات Excel، لو التقديم متاح من غير إيداع</span></div>'
+      + '<div class="rule"><a href="https://www.facebook.com/61597171288875/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-weight:700">Facebook</a><br><span style="opacity:.8">صفحة CopyCode للعرض والبحث عن عملاء</span></div>'
+      + '</div>' : '')
     + goalHtml(e)
     + coursesHtml(e)
     + sampleHtml(e)

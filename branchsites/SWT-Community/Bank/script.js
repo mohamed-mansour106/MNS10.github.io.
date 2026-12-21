@@ -1151,31 +1151,31 @@ const questions =  [
     explanation: ' True Produced Gas = Measured Gas Rate - Gas Lift Injection = 3,874,512 - 1,468,937 = 2,405,575 SCFD  '
   },
   {
-    question: ' Oil Specific Gravity = 0.8721 How much API Gravity? ',
+    question: ' The oil’s specific gravity is 0.8721. What is its API gravity? ',
     options: ["19.2 API", "25.0 API", "30.7 API", "41.5 API"],
     correctIndex: 2,
     explanation: ' API = (141.5 / SG) - 131.5 = 30.7 '
   },
   {
-    question: ' Separator pressure 180 psi, Well Heead pressure = 900 psi ',
+    question: ' Separator pressure 180 psi, wellhead pressure = 900 psi ',
     options: ["Sub-Critical", "Critical", "Neither", "Well shut-in"],
     correctIndex: 1,
     explanation: ' Critical Flow means Ratio = downstream/upstream =< 0.5 or 0.55 , for that example the ratio is 180/900 = 0.2 < 0.5 so flow is critical (0.5 is the Sonic Velocity السرعة الحرجة) '
   },
   {
-    question: ' Shut in well after test and monitored pressure increasing, What is name of this test? ',
+    question: ' After the test, the well is shut in and the pressure rise is monitored. What is this test called? ',
     options: ["Drawdown test", "Production Test", "Multirate Test", "Buildup Test"],
     correctIndex: 3,
     explanation: ' Build up test is a monitoring the WHSIP building up after test '
   },
   {
-    question: ' A Well water cut is 0%, and the BS&W is 10%, is this possible or impossible? ',
+    question: ' A well has a water cut of 0% and a BS&W of 10%. Is this possible or impossible? ',
     options: ["Impossible", "Possible"],
     correctIndex: 1,
     explanation: 'Water cut counts only the water produced. BS&W also includes sediment and other solids, so it can be 10% even when water cut is 0%.'
   },
   {
-    question: ' Total Liquid (Gross) = 1200 bbl/day, BS&W = 25% How much Net Oil Rate ? ',
+    question: ' Total Liquid (Gross) = 1200 bbl/day, BS&W = 25%. What is the net oil rate? ',
     options: ["300 bbl", "900 bbl", "1200 bbl", "1500 bbl"],
     correctIndex: 1,
     explanation: ' Net Oil Rate = Gross - (Gross * 0.25 ) = Gross * 0.75 =  '
@@ -1262,7 +1262,7 @@ const questions =  [
     question: ' If you had to connect a gas supply, when do we use Gas instead of Air for Instruments ? ',
     options: [ " Dry Gas & Sour ", " Wet Gas & Sweet Gas ", " Dry Gas & Sweet Gas  ", " Wet Gas & Sour Gas " ],
     correctIndex: 2,
-    explanation: ' Shoud be Dry Gas without any liquid in the Gas line, and Sour Gas has H2S, while Sweet Gas has no H2s '
+    explanation: ' Should be Dry Gas without any liquid in the Gas line, and Sour Gas has H2S, while Sweet Gas has no H2s '
   },
   {
     question: ' What is Wet Gas ? ',
@@ -3602,10 +3602,10 @@ const questions =  [
       explanation: 'Surge Tank can be working pressure more than 100 Psi.'
   },
   {
-      question: 'True GOR calculated at which conditions?',
+      question: 'Under which conditions is true GOR calculated?',
       options: ["Diretly at wellhead ", "At standard conditions 14.7 Psi & 60F", "At Separtor conditions only", "At 0 Psi"],
       correctIndex: 1,
-      explanation: 'API should calculated at standard conditions 14.7 Psi for pressure and 60 F for Temperature.'
+      explanation: 'API should be calculated at standard conditions 14.7 Psi for pressure and 60 F for Temperature.'
   },
   {
       question: 'What is the First step when you suspect NORM inside the separator?',
@@ -3632,7 +3632,7 @@ const questions =  [
       explanation: ' Burner Boom or Flare Pit is the line coming from  .'
   },
   {
-      question: ' What does ESD mean in oil facilitate ?',
+      question: ' What does ESD mean in an oil facility?',
       options: [" Safety system for facility shutdown During emergencies ", " System to accelerate production operation ", " System to measue oil quality ", " Device for discarging produced water "],
       correctIndex: 0,
       explanation: ' Burner Boom or Flare Pit is the line coming from  .'
@@ -6962,7 +6962,7 @@ const questions =  [
   },
   {
     category: "New Courses: Pressure Buildup Test Basics",
-    question: "What can a build up test tell?",
+    question: "What can a buildup test tell you?",
     options: ["Rig color", "Crew size", "Truck type", "Reservoir pressure, permeability and damage near the well"],
     correctIndex: 3,
     explanation: "The damage is called skin."
@@ -12317,7 +12317,7 @@ const questions =  [
   },
   {
     category: "New Courses: Rigless Well Testing Basics",
-    question: "What should be written for the new set up?",
+    question: "What should be written for the new setup?",
     options: ["A poem", "An emergency plan", "A joke", "A menu"],
     correctIndex: 1,
     explanation: "Everyone must know it."

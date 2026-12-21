@@ -14,7 +14,7 @@ const questions = [
     "explanation": "The rise tells about the reservoir."
   },
   {
-    "question": "What can a build up test tell?",
+    "question": "What can a buildup test tell you?",
     "options": [
       "Rig color",
       "Crew size",

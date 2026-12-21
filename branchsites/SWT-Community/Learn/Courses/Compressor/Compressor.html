@@ -754,6 +754,26 @@ main.main-content{min-width:0;max-width:100%}
 @media(max-width:620px){.tab-content:not(#tab0) .explain-modern{padding-inline:clamp(12px,3.5vw,20px);}}
 
 </style>
+<style id="air-summary-cards-style">
+#tab5 .air-sum-section{padding:13px 12px;border-bottom:1px solid #344e69}
+#tab5 .air-sum-section h4{font-weight:720;font-size:clamp(19px,3vw,27px);line-height:1.18;color:#f0f7ff;margin:4px 0 7px;scroll-margin-top:103px}
+#tab5 .air-sum-steps{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+#tab5 .air-sum-step{min-width:0;background:#162840;border:1px solid #365474;border-radius:10px;padding:8px 10px}
+#tab5 .air-sum-stephead{display:grid;grid-template-columns:21px 26px minmax(0,1fr);align-items:center;gap:6px}
+#tab5 .air-sum-num{font-size:11px;font-weight:750;letter-spacing:.06em;color:#a6cbec}
+#tab5 .air-sum-stephead svg{box-sizing:border-box;width:26px;height:26px;padding:4px;border:1px solid #375979;border-radius:7px;fill:none;stroke:#98d7f0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#tab5 .air-sum-stephead h5{font:700 14px/1.32 system-ui;color:#f0f7ff;margin:0}
+#tab5 .air-sum-step p{font:450 13px/1.48 system-ui;color:#d9e7f5;margin:5px 0 0;overflow-wrap:break-word}
+#tab5 .air-sum-value{font-weight:700;color:#ffe8aa;background:#493b23;border-radius:3px;padding:0 2px;box-decoration-break:clone}
+#tab5 .air-sum-section {background:#101b2c; border:1px solid #2d4662;border-radius:15px; margin-block:0 13px; list-style:none;}
+#tab5 .air-sum-section .air-sum-intro{margin:0;color:#cce0f2;font:450 13px/1.45 system-ui,sans-serif}
+#tab5 .air-sum-section .air-sum-steps{padding:0;list-style:none;}
+#tab5 .air-sum-section .air-sum-step{margin:0;padding:8px 10px;list-style:none;}
+#tab5 .air-sum-section .air-sum-step::marker{content:''}
+#air-course.aw-text .air-sum-stephead svg{display:none}
+#air-course.aw-text .air-sum-stephead{grid-template-columns:21px minmax(0,1fr)}
+@media(min-width:680px){#tab5 .air-sum-section{padding-inline:22px}#tab5 .air-sum-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#tab5 .air-sum-section .air-sum-step{padding:11px 13px}}
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -1246,32 +1266,21 @@ main.main-content{min-width:0;max-width:100%}
 <ol class="aw-topic-list">
 <p>This course provides a comprehensive guide to the <b>Startup, Operation, and Shutdown</b> procedures for industrial air compressors, specifically focusing on <b>Ingersoll Rand</b> and <b>Atlas Copco</b> models used in well-testing environments.</p>
 <p>The training is divided into four primary modules:</p>
-<li>
-<hr/>
-<h4>Pre-Operational Checks &amp; Safety</h4>
-<p>Before starting any machinery, operators must perform a "walk-around" inspection to ensure safety and equipment integrity.</p>
-<ul>
-<li>
-<b>Fluid Levels:</b>
-                                        Check engine oil, compressor oil (via sight glass), and fuel levels (maintain at 90% to prevent condensation).
-                                    </li>
-<li>
-<b>Cooling System:</b>
-                                        Verify coolant density/specific gravity ($1.07$ or $66.8\text{ PCF}$) and ensure the radiator is 100% full.
-                                    </li>
-<li>
-<b>Mechanical Integrity: </b>
-                                         Inspect for loose fittings, worn belts, and leaks.
-                                    </li>
-<li>
-<b>Safety Gear:</b>
-                                        Ensure "whip checks" or safety clips are installed on all air rubber hoses to prevent injury in case of a hose disconnect.
-                                    </li>
-<li>
-<b>Battery: </b>
-                                        Check connections and turn the battery isolation switch to "ON."
-                                    </li>
-</ul>
+<li aria-labelledby="air-sum-checks" class="air-sum-section">
+<h4 id="air-sum-checks">Pre-Operational Checks &amp; Safety</h4>
+<p class="air-sum-intro">Before starting any machinery, operators must perform a &quot;walk-around&quot; inspection to ensure safety and equipment integrity.</p>
+<ol aria-labelledby="air-sum-checks" class="air-sum-steps">
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">01</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3C10 7 6 11 6 15a6 6 0 0 0 12 0c0-4-4-8-6-12Zm-3 13a3 3 0 0 0 3 3"></path></svg><h5>Fluid Levels</h5></div>
+<p>Check engine oil, compressor oil (via sight glass), and fuel levels (maintain at <strong class="air-sum-value">90%</strong> to prevent condensation).</p></li>
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">02</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v9a4 4 0 1 0 6 0V5a3 3 0 0 0-6 0Zm3 6v7m5-10h4m-4 4h3"></path></svg><h5>Cooling System</h5></div>
+<p>Verify coolant density/specific gravity (<strong class="air-sum-value">1.07 or 66.8 PCF</strong>) and ensure the radiator is <strong class="air-sum-value">100%</strong> full.</p></li>
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">03</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m20 20-5-5M10 4a6 6 0 1 0 0 12 6 6 0 1 0 0-12Zm-3 6 2 2 4-4"></path></svg><h5>Mechanical Integrity</h5></div>
+<p>Inspect for loose fittings, worn belts, and leaks.</p></li>
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">04</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 4 3 7 8 10 5-3 8-6 8-10V6l-8-3Zm-3 9 2 2 4-4"></path></svg><h5>Safety Gear</h5></div>
+<p>Ensure &quot;whip checks&quot; or safety clips are installed on all air rubber hoses to prevent injury in case of a hose disconnect.</p></li>
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">05</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v11H3zm3-3v3m12-3v3M7 13h4m-2-2v4m5-2h3"></path></svg><h5>Battery</h5></div>
+<p>Check connections and turn the battery isolation switch to <strong class="air-sum-value">&quot;ON.&quot;</strong></p></li>
+</ol>
 </li>
 <hr/>
 <li>
@@ -1293,26 +1302,21 @@ main.main-content{min-width:0;max-width:100%}
 </ul>
 </li>
 <hr/>
-<li>
-<h4>Operating the Atlas Copco Compressor</h4>
-<p>This unit features a digital control panel with specific function buttons (F1, F2) and an automated start sequence.</p>
-<ul>
-<li>
-<b>Initial Start/Priming:</b> If the unit is new or ran out of fuel, you must manually operate the <b>hand pump</b> until the system is under pressure before starting.
-                                    </li>
-<li>
-<b>Control Panel Logic:</b>
-<ul>
-<li><b>Power On:</b> Displays "READY TO START."</li>
-<li><b>Starting</b>: Press the "I" button. The system automatically attempts to crank up to 5 times.</li>
-<li><b>Loading</b>: Once warmed up (reaching 40 ° or 104°F), press F1 to load the compressor.</li>
-</ul>
-</li>
-<li>
-<b>Shutdown: </b>
-                                        Press the "0" button. The display will show a "COOLING DOWN" countdown before the engine stops completely.
-                                    </li>
-</ul>
+<li aria-labelledby="air-sum-atlas" class="air-sum-section">
+<h4 id="air-sum-atlas">Operating the Atlas Copco Compressor</h4>
+<p class="air-sum-intro">This unit features a digital control panel with specific function buttons (F1, F2) and an automated start sequence.</p>
+<ol aria-labelledby="air-sum-atlas" class="air-sum-steps">
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">01</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V8h6v12zM9 8V4h7m-2 6h4v10m-7-6h3"></path></svg><h5>Initial Start/Priming</h5></div>
+<p>If the unit is new or ran out of fuel, you must manually operate the <strong class="air-sum-value">hand pump</strong> until the system is under pressure before starting.</p></li>
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">02</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"></path></svg><h5>Power On</h5></div>
+<p>Displays &quot;<strong class="air-sum-value">READY TO START.</strong>&quot;</p></li>
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">03</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 3-8 11h6l-2 7 8-11h-6l2-7Z"></path></svg><h5>Starting</h5></div>
+<p>Press the <strong class="air-sum-value">&quot;I&quot;</strong> button. The system automatically attempts to crank <strong class="air-sum-value">up to 5 times</strong>.</p></li>
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">04</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0H4Zm8 0 4-5M7 15h2m6 0h2"></path></svg><h5>Loading</h5></div>
+<p>Once warmed up (reaching <strong class="air-sum-value">40 ° or 104°F</strong>), press <strong class="air-sum-value">F1</strong> to load the compressor.</p></li>
+<li class="air-sum-step"><div class="air-sum-stephead"><span aria-hidden="true" class="air-sum-num">05</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9z"></path></svg><h5>Shutdown</h5></div>
+<p>Press the <strong class="air-sum-value">&quot;0&quot;</strong> button. The display will show a &quot;<strong class="air-sum-value">COOLING DOWN</strong>&quot; countdown before the engine stops completely.</p></li>
+</ol>
 </li>
 <hr/>
 <li>

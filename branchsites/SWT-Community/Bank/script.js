@@ -5425,12 +5425,6 @@ const questions =  [
     explanation: "Observed temperature is used to adjust gas gravity to standard reference conditions."
   },
   {
-    question: "What is the purpose of the parameter F1?",
-    options: ["Estimate reservoir permeability", "Relate separator pressure and corrected gas gravity", "Calculate water production", "Determine oil density"],
-    correctIndex: 1,
-    explanation: "F1 is an intermediate parameter derived from separator pressure and corrected gas gravity."
-  },
-  {
     question: "In the oil shrinkage model, what does the correction term F_API account for?",
     options: ["How easily the gas compresses", "The temperature of the separator", "The effect of oil gravity on the estimated shrinkage", "The drop in reservoir pressure during production"],
     correctIndex: 2,
@@ -15807,7 +15801,13 @@ function loadProgress() {
   const saved = JSON.parse(localStorage.getItem("quizState"));
   if (!saved) return null;
 
-  if (saved.questionsVersion !== questions.length) {
+  // Preserve complete saved attempts from before the F1 removal. Those attempts have
+  // their own question copies and must finish with the same answers and scoring.
+  const compatibleBeforeF1Removal = saved.questionsVersion === 2395 &&
+    questions.length === 2394 && Array.isArray(saved.shuffled) &&
+    saved.shuffled.length > 0 && Array.isArray(saved.answers) &&
+    saved.shuffled.length === saved.answers.length;
+  if (saved.questionsVersion !== questions.length && !compatibleBeforeF1Removal) {
     localStorage.removeItem("quizState");
     return null;
   }

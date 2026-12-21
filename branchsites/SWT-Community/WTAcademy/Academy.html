@@ -42,6 +42,19 @@
 .intro-card video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
 </style>
 <link rel="stylesheet" href="academy-search.css?v=1">
+<style>
+  /* Keep the chat launcher above the OFU position badge (12px bottom, up to 45px high). */
+  #oa-search-launch:not([hidden]) {
+    position:fixed; left:max(6px, env(safe-area-inset-left, 0px));
+    bottom:calc(68px + env(safe-area-inset-bottom, 0px)); z-index:901;
+    display:grid; place-items:center; width:52px; height:52px;
+    min-height:0; max-width:none; box-sizing:border-box;
+    margin:0; padding:0; border-radius:50%; text-align:center;
+  }
+  #oa-search-launch svg { display:block; flex:none; }
+  #oa-search-launch:focus-visible { outline:3px solid #91ffe7; outline-offset:3px; }
+  @media print { #oa-search-launch { display:none !important; } }
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -129,10 +142,6 @@
           <div class="badge">Master Well Testing Engineering</div>
           <h1>Well Testing Academy</h1>
           <p>The complete learning ecosystem for pressure transient analysis. Master well testing from fundamentals to professional field applications.</p>
-          <button class="oa-search-launch" id="oa-search-launch" data-index-revision="ea420f5d466f19f8b957f8bdce8a17cb2790564a" type="button" aria-haspopup="dialog" aria-controls="oa-search-dialog" hidden>
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M20.5 11.3a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.2-.6l-4.8 1.3 1.3-4.5a8.5 8.5 0 1 1 15.2-4.7Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 11.6h.1m3.9 0h.1m3.9 0h.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-            <span>Ask the Academy <span lang="ar" dir="rtl">اسأل الأكاديمية</span></span>
-          </button>
           <div class="intro-card"><h2>Meet Well Testing Academy</h2><video controls playsinline preload="none" poster="academy-intro-poster.jpg" src="academy-intro.mp4"></video></div>
 <div class="hero-actions">
             <button class="btn btn-primary">
@@ -439,6 +448,10 @@
 <script src="../../../pwa.js"></script>
 <script src="../../../mcq-popup.js" defer></script>
     
+<button class="oa-search-launch" id="oa-search-launch" data-index-revision="ea420f5d466f19f8b957f8bdce8a17cb2790564a" type="button" aria-label="Ask the Academy / اسأل الأكاديمية" title="Ask the Academy / اسأل الأكاديمية" aria-haspopup="dialog" aria-controls="oa-search-dialog" hidden>
+  <svg viewBox="0 0 24 24" width="27" height="27" fill="none" aria-hidden="true"><path d="M20.5 11.3a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.2-.6l-4.8 1.3 1.3-4.5a8.5 8.5 0 1 1 15.2-4.7Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 11.6h.1m3.9 0h.1m3.9 0h.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+
+</button>
 <dialog id="oa-search-dialog" class="oa-search-dialog" aria-labelledby="oa-search-title">
   <div class="oa-search-inner">
     <header class="oa-search-header"><div><h2 id="oa-search-title">Ask the Academy</h2><p>Search public lessons and resources · <span lang="ar">بحث بالمصادر</span></p></div><button type="button" class="oa-search-close" aria-label="Close Academy search">×</button></header>

@@ -655,3 +655,38 @@ margin: auto;
 
 
 
+
+/* Fit the old course layout to narrow screens without changing desktop or exam pages. */
+@media (max-width: 600px) {
+  body:has(.big-div .tabs-container) > .main {
+    position: relative;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: center;
+    padding: 6px 10px 10px;
+  }
+  body:has(.big-div .tabs-container) > .main > .logo { flex: 0 0 42px; margin: 0; }
+  body:has(.big-div .tabs-container) > .main > .logo img { display: block; width: 100%; height: auto; }
+  body:has(.big-div .tabs-container) > .main > .mmm106 { flex: 1 1 140px; width: auto; margin: 0; }
+  body:has(.big-div .tabs-container) > .main > .mmm106 p { margin: 0; }
+  body:has(.big-div .tabs-container) > .main > .contain { width: 100%; flex-wrap: wrap; gap: 3px 8px; justify-content: flex-start; }
+  body:has(.big-div .tabs-container) > .main > .contain a { padding: 0 4px; margin: 0; font-size: 14px; }
+  body:has(.big-div .tabs-container) > .main > .contain a p { margin: 4px 0; }
+  .big-div .tabs-container { width: 96%; }
+  .big-div .tabs { flex-wrap: wrap; gap: 6px; }
+  .big-div .tab-button { margin: 0; padding: 8px 10px; min-height: 44px; }
+  .big-div .tab-content :is(img,iframe) { max-width: 100%; }
+  .big-div .tab-content img { height: auto; }
+  .big-div .tab-content :is(p,li,td,th) { overflow-wrap: anywhere; }
+  body:has(.big-div .tabs-container) > .big-div > .background-color1 {
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    margin-top: 14px !important;
+  }
+  body:has(.big-div .tabs-container) > .big-div > .background-color1 + h2 {
+    margin-top: 12px !important;
+  }
+}

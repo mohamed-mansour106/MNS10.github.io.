@@ -18,13 +18,30 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>#calendar{--fc-page-bg-color:#1e293b;--fc-neutral-bg-color:#263449;--fc-border-color:#334155}#calendar .fc-col-header-cell{background:#25344b}#calendar .fc-col-header-cell-cushion{color:#e2e8f0}@media(max-width:1024px){#schedule-section{padding-top:44px}}</style>
+<style>
+.mobile-toggle{display:none;background:var(--accent)!important}
+#schedule-section{padding-top:0}
+.finance-transaction{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.6fr) auto;gap:10px;align-items:end}
+.finance-field{display:grid;gap:5px;min-width:0}.finance-field label{color:var(--text-dim);font-size:.85rem}
+.finance-transaction :is(input,select){width:100%;min-width:0;min-height:44px;font-size:16px}
+.finance-controls{flex-wrap:wrap;gap:10px}
+.finance-controls>div{flex-wrap:wrap}
+@media(max-width:768px){
+ .mobile-toggle{display:inline-flex;align-items:center;gap:7px;top:8px;left:10px;min-height:44px}
+ #sidebar{visibility:hidden}#sidebar.open{visibility:visible}
+ .content-area{padding-top:65px}
+ .finance-transaction{grid-template-columns:minmax(0,1fr)}
+ .finance-transaction button{justify-self:start}
+ #financial #filter-category{max-width:43%}
+}
+</style>
 </head>
 <body>
 
     <!-- ═══════════════════════════════════════════════════ -->
     <!-- MOBILE TOGGLE                                       -->
     <!-- ═══════════════════════════════════════════════════ -->
-    <button class="mobile-toggle" onclick="toggleSidebar()">
+    <button class="mobile-toggle" type="button" aria-label="LifeOS menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">
         <i class="fa-solid fa-bars"></i> LifeOS
     </button>
 
@@ -1575,7 +1592,7 @@
             <h1>💰 Financial Dashboard</h1>
 
             <!-- Header Controls -->
-            <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:15px; margin-bottom:20px;">
+            <div class="card finance-controls" style="display:flex; justify-content:space-between; align-items:center; padding:15px; margin-bottom:20px;">
                 <div style="display:flex; gap:10px;">
                     <select id="fin-year" onchange="Finance.render()" style="padding:8px; background:#0f172a; color:white; border:1px solid #334155; border-radius:4px;"></select>
                     <select id="fin-month" onchange="Finance.render()" style="padding:8px; background:#0f172a; color:white; border:1px solid #334155; border-radius:4px;"></select>
@@ -1629,19 +1646,23 @@
             <!-- Add Transaction -->
             <div class="card" style="margin-top:20px; border:1px solid #334155;">
                 <h4 style="margin-bottom:15px;"><i class="fa-solid fa-plus-circle"></i> Add Transaction</h4>
-                <div style="display:grid; grid-template-columns:2fr 1fr 1.5fr 1fr; gap:10px;">
+                <form class="finance-transaction" onsubmit="event.preventDefault();Finance.addExpense()">
+                    <div class="finance-field"><label for="exp-name">Item</label>
                     <input type="text" id="exp-name" placeholder="Item Name" style="padding:10px; background:#0f172a; color:white; border:1px solid #334155; border-radius:6px;">
-                    <input type="number" id="exp-amount" placeholder="Amount" style="padding:10px; background:#0f172a; color:white; border:1px solid #334155; border-radius:6px;">
-                    <select id="exp-category" style="padding:10px; background:#0f172a; color:white; border:1px solid #334155; border-radius:6px;"></select>
-                    <button onclick="Finance.addExpense()" style="background:var(--accent); font-weight:bold;">Spend</button>
-                </div>
+                    </div>
+                    <div class="finance-field"><label for="exp-amount">Amount</label><input type="number" inputmode="decimal" step="any" id="exp-amount" placeholder="Amount" style="padding:10px; background:#0f172a; color:white; border:1px solid #334155; border-radius:6px;">
+                    </div>
+                    <div class="finance-field"><label for="exp-category">Category</label><select id="exp-category" style="padding:10px; background:#0f172a; color:white; border:1px solid #334155; border-radius:6px;"></select>
+                    </div>
+                    <button type="submit" style="background:var(--accent);font-weight:bold;min-height:44px">Spend</button>
+                </form>
             </div>
 
             <!-- Transactions Log -->
             <div class="card" style="margin-top:20px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
                     <h3>📜 Transactions History</h3>
-                    <select id="filter-category" onchange="Finance.renderTransactions()" style="padding:5px; background:#0f172a; color:var(--accent); border:1px solid var(--border); border-radius:4px;">
+                    <select id="filter-category" onchange="Finance.renderTransactionsLog()" style="padding:5px; background:#0f172a; color:var(--accent); border:1px solid var(--border); border-radius:4px;">
                         <option value="All">All Categories</option>
                     </select>
                 </div>
@@ -2438,7 +2459,7 @@
     <script src="analysis-fix.js" defer></script>
     <script src="js/vault.js" defer></script>
     <script src="backup-safe.js" defer></script>
-    <script src="js/planner.js" defer></script>
+    <script src="planner-fix.js" defer></script>
     <script src="js/goal.js" defer></script>
     <script src="js/personality.js" defer></script>
     <script src="js/habits.js" defer></script>
@@ -2460,7 +2481,7 @@
     <script src="dashboard-fix.js" defer></script>
 
     <!-- Core navigation & XP — always last -->
-    <script src="js/main.js" defer></script>
+    <script src="navigation-fix.js" defer></script>
     <script src="js/pwa.js" defer></script>
 
     <!-- PWA Service Worker -->

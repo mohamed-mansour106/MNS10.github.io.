@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.11";
+const CACHE_VERSION = "v1.0.12";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -20,7 +20,7 @@ const CORE_ASSETS = [
   "analysis-fix.js",
   "backup-safe.js",
   "js/vault.js",
-  "js/planner.js",
+  "planner-fix.js",
   "js/goal.js",
   "js/personality.js",
   "js/habits.js",
@@ -36,7 +36,7 @@ const CORE_ASSETS = [
   "js/filemanager.js",
   "js/ai-tools.js",
   "js/timeTrack.js",
-  "js/main.js",
+  "navigation-fix.js",
   "js/chart.umd.js",
   "fullcalendar-6.1.22.min.js",
   "calendar-fix.js"

@@ -206,7 +206,7 @@ function initAskPage() {
     e.preventDefault();
 
     if (typeof isAuthenticated === 'function' && !isAuthenticated()) {
-      alert('Please login to ask a question');
+      alert('Please log in to ask a question');
       window.location.href = 'login.html';
       return;
     }
@@ -286,7 +286,7 @@ function initQuestionPage() {
       e.preventDefault();
 
       if (typeof isAuthenticated === 'function' && !isAuthenticated()) {
-        alert('Please login to post an answer');
+        alert('Please log in to post an answer');
         window.location.href = 'login.html';
         return;
       }

@@ -1,0 +1,32 @@
+'use strict';
+const Reports={generate(){
+ const now=new Date(), {list,finance,time,day,projectProgress}=LifeSummary;
+ const jobs=list('os_jobs'), entries=list('os_journal'), tasks=list('userTasks');
+ const projects=list('userProjects').map(p=>({...p,progress:projectProgress(p)})).sort((a,b)=>b.progress-a.progress);
+ const month=finance(now), period=time(now), rates=period.records.filter(r=>Number.isFinite(r.focus)&&r.focus>=1&&r.focus<=5);
+ const best=rates.reduce((a,b)=>!a||b.focus>a.focus?b:a,null);
+ const recentMoods=entries.slice(0,7).map(e=>e.mood).filter(value=>typeof value==='string'&&value.trim());
+ const frequency=new Map();for(const mood of recentMoods)frequency.set(mood,(frequency.get(mood)||0)+1);
+ const mood=recentMoods.reduce((a,b)=>!a||frequency.get(b)>frequency.get(a)?b:a,null);
+ const expires=new Date(now.getFullYear(),now.getMonth(),now.getDate()+14);
+ const docs=list('userDocs').filter(d=>typeof d.expiryDate==='string'&&d.expiryDate>=day(now)&&d.expiryDate<=day(expires));
+ const threshold=new Date(now.getFullYear(),now.getMonth(),now.getDate()-7);
+ const dueJobs=jobs.filter(j=>{const t=new Date(j.appliedDate);return j.status==='Applied'&&Number.isFinite(+t)&&t<threshold;});
+ const byType=new Map();for(const r of period.records){const cat=({study:'Study',oil:'Oil & Gas',business:'Business',personal:'Personal'})[r.category]||'Other';byType.set(cat,(byType.get(cat)||0)+r.duration);}
+ const el=id=>document.getElementById(id), text=(id,value)=>{const target=el(id);if(target)target.textContent=value;};
+ const draw=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n;};
+ const show=(id,items,empty)=>{const root=el(id);if(root)root.replaceChildren(...(items.length?items:[draw(id==='urgent-docs-list'?'li':'p',empty)]));};
+ el('report-container').style.display='block';
+ text('report-date',`TODAY: ${now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}`);
+ text('rep-finance-status',month.present?`${month.balance.toLocaleString(undefined,{maximumFractionDigits:2})} AED`:'No finance data');
+ text('rep-finance-tip',month.present?(month.balance<0?'Spending exceeds monthly income.':month.balance===0?'Income and spending are equal.':'Monthly income minus recorded expenses.'):'Add income or expenses in Financial.');
+ text('rep-avg-focus',rates.length?`${(rates.reduce((n,r)=>n+r.focus,0)/rates.length).toFixed(1)} / 5`:'No focus ratings');
+ text('rep-ops-count',`${tasks.filter(t=>!t.archived&&['Field Op','Work'].includes(t.tag)).length} operations tasks`);
+ text('rep-top-project',projects.length?`Leading: ${projects[0].title} (${projects[0].progress}%)`:'No projects recorded');
+ text('peak-day',best?best.date:'No rated session');text('peak-insight',best?`Highest session rating this week: ${best.focus}/5.`:'');
+ text('avg-mood',mood||'No journal mood yet');
+ show('urgent-docs-list',docs.map(d=>draw('li',`${d.name||'Document'}: expires ${d.expiryDate}`)),'No upcoming expirations in the next 14 days.');
+ show('job-alerts-list',dueJobs.map(j=>draw('li',`${j.company||'Application'}: applied over 7 days ago.`)),'No pending job follow-ups.');
+ show('project-stats',projects.slice(0,3).map(p=>{const x=draw('div',`${p.title||'Project'}: ${p.progress}%`);x.style.marginBottom='8px';return x;}),'No saved projects.');
+ show('time-stats',[...byType].map(([type,min])=>draw('div',`${type}: ${Math.floor(min/60)}h ${min%60}m`)),'No sessions logged in the last 7 days.');
+}};

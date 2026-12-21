@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.14";
+const CACHE_VERSION = "v1.0.15";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -16,9 +16,11 @@ const CORE_ASSETS = [
   "js/pwa.js",
   "js/storage.js",
   "finance-monthly-budget.js",
-  "js/reports.js",
+  "lifeos-data.js",
+  "job-tracker-safe.js",
+  "report-data.js",
   "analysis-fix.js",
-  "backup-with-budget.js",
+  "backup-expanded.js",
   "document-vault.js",
   "planner-fix.js",
   "js/goal.js",
@@ -29,13 +31,13 @@ const CORE_ASSETS = [
   "js/focus.js",
   "js/idea.js",
   "js/mindmap.js",
-  "dashboard-fix.js",
+  "dashboard-data.js",
   "js/project.js",
   "js/study.js",
   "js/journals.js",
   "js/filemanager.js",
   "js/ai-tools.js",
-  "js/timeTrack.js",
+  "time-tracker.js",
   "navigation-fix.js",
   "js/chart.umd.js",
   "fullcalendar-6.1.22.min.js",

@@ -1619,6 +1619,21 @@
                 <div id="finance-xp-text" style="margin-top:5px; font-size:12px; color:#94a3b8;">0 / 100 XP</div>
             </div>
 
+            <details id="finance-budget-editor" class="card" style="border:1px solid #334155;margin:16px 0;padding:14px;scroll-margin-top:64px;">
+                <summary style="font-weight:700;cursor:pointer;min-height:36px;padding:8px 0">Edit budget percentages</summary>
+                <p id="finance-budget-month" style="margin:0 0 8px;color:#93c5fd;font-weight:600"></p>
+                <p style="margin:0 0 10px;color:var(--text-dim);font-size:13px">Set the split for this month only. Use 0% for categories you don't want to fund. The total must be 100%.</p>
+                <form id="finance-budget-form" novalidate>
+                    <div id="finance-budget-fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:9px"></div>
+                    <p id="finance-budget-total" aria-live="polite" style="margin:10px 0;font-weight:700"></p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button type="submit" style="min-height:44px;background:var(--accent);font-weight:700">Save this month's split</button>
+                        <button type="button" id="finance-budget-defaults" style="min-height:44px;background:#334155">Use default percentages</button>
+                    </div>
+                    <p id="finance-budget-status" role="status" style="margin:10px 0 0;color:#fcd34d;line-height:1.4"></p>
+                </form>
+            </details>
+
             <!-- Budget Table -->
             <div style="background:#1e293b; border-radius:8px; border:1px solid #334155; overflow-x:auto;">
                 <table id="excel-table" style="width:100%; border-collapse:collapse; font-size:13px;">
@@ -2457,11 +2472,11 @@
     <script src="js/storage.js" defer></script>
 
     <!-- Modules -->
-    <script src="js/finance.js" defer></script>
+    <script src="finance-monthly-budget.js" defer></script>
     <script src="js/reports.js" defer></script>
     <script src="analysis-fix.js" defer></script>
     <script src="document-vault.js" defer></script>
-    <script src="backup-with-vault.js" defer></script>
+    <script src="backup-with-budget.js" defer></script>
     <script src="planner-fix.js" defer></script>
     <script src="js/goal.js" defer></script>
     <script src="js/personality.js" defer></script>

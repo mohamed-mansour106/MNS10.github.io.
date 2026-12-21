@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.13";
+const CACHE_VERSION = "v1.0.14";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -15,10 +15,10 @@ const CORE_ASSETS = [
   "assets/icons/apple-touch-icon.png",
   "js/pwa.js",
   "js/storage.js",
-  "js/finance.js",
+  "finance-monthly-budget.js",
   "js/reports.js",
   "analysis-fix.js",
-  "backup-with-vault.js",
+  "backup-with-budget.js",
   "document-vault.js",
   "planner-fix.js",
   "js/goal.js",

@@ -1,0 +1,266 @@
+/* LifeOS local backups. This reads only the data types listed below. */
+(() => {
+  'use strict';
+  const format = 'LifeOS local data backup';
+  const limit = 64 * 1024 * 1024;
+  const attachmentCapacity = 42 * 1024 * 1024;
+  const storageLimitMessage = 'The combined backup is too large for this browser. No backup was created; your data remains here. Download important attachments separately.';
+  const exporting = document.getElementById('lifeos-backup-export');
+  let restoring=false;
+  const obj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const small = v => typeof v === 'string' && v.length <= 50000 && !/[<>\u0000]/.test(v);
+  const idText = v => typeof v === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(v);
+  const idNum = v => Number.isSafeInteger(v) && v >= 0;
+  const money = v => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= 1e15;
+  const has = (v,k) => Object.hasOwn(v,k);
+  const optional = (v,k,fn) => !has(v,k) || fn(v[k]);
+  const fields = (v,names) => obj(v) && Object.keys(v).every(k => names.includes(k));
+  const list = (v,rule) => Array.isArray(v) && v.length <= 20000 && v.every(rule) && new Set(v.map(x=>String(x.id))).size === v.length;
+  const tx = v => fields(v,['id','name','amount','category','date']) && idNum(v.id) && small(v.name) && money(v.amount) && small(v.category) && small(v.date);
+  const shares = v => Array.isArray(v) && v.length===6 && v.every(n=>Number.isInteger(n)&&n>=0&&n<=10000) && v.reduce((a,b)=>a+b,0)===10000;
+  const finance = v => fields(v,['years']) && obj(v.years) && Object.keys(v.years).length <= 100 && Object.entries(v.years).every(([y,yv])=>
+    /^\d{4}$/.test(y) && fields(yv,['months']) && obj(yv.months) && Object.entries(yv.months).every(([m,mv])=>
+      /^(?:[0-9]|1[01])$/.test(m) && fields(mv,['salary','transactions','budgetShares']) && money(mv.salary) && list(mv.transactions,tx) && optional(mv,'budgetShares',shares)));
+  const rules = {
+    userTasks: ['Daily planner', v => list(v,x=>fields(x,['id','title','status','tag','priority','archived','completedAt','source']) &&
+      (idText(x.id)||idNum(x.id)) && small(x.title) && ['todo','doing','done'].includes(x.status) && optional(x,'tag',small) && optional(x,'priority',small) &&
+      optional(x,'archived',v=>typeof v==='boolean') && optional(x,'completedAt',small) && optional(x,'source',small))],
+    userHabits: ['Habits', v => list(v,x=>fields(x,['id','name','completed','history']) && (idText(x.id)||idNum(x.id)) && small(x.name) &&
+      typeof x.completed==='boolean' && Array.isArray(x.history) && x.history.length<=20000 && x.history.every(d=>typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))],
+    os_finance_v3: ['Finances', finance],
+    os_goals_v1: ['Goals', v => list(v,x=>fields(x,['id','title','type','cat','desc','date','rawDate','progress']) && idNum(x.id) && small(x.title) &&
+      ['type','cat','desc','date','rawDate'].every(k=>optional(x,k,small)) && Number.isInteger(x.progress) && x.progress>=0 && x.progress<=100)],
+    os_journal: ['Journal', v => list(v,x=>fields(x,['id','date','time','mood','tag','text']) && idNum(x.id) && small(x.text) &&
+      ['date','time','mood','tag'].every(k=>optional(x,k,small)))],
+  };
+  const status = document.getElementById('lifeos-backup-status');
+  const dialog = document.getElementById('lifeos-restore');
+  const preview = document.getElementById('lifeos-restore-preview');
+  const apply = document.getElementById('lifeos-restore-apply');
+  const input = document.getElementById('lifeos-backup-file');
+  let pending;
+  let reportTimer; const report = line => {clearTimeout(reportTimer);status.hidden=false;status.textContent=line;reportTimer=setTimeout(()=>{status.hidden=true;},12000);};
+  const mergeList = (current,incoming) => {
+    const ids = new Set(current.map(x=>String(x.id)));
+    const add = incoming.filter(x=>!ids.has(String(x.id)));
+    return {data:[...current,...add],added:add.length,kept:incoming.length-add.length};
+  };
+  function mergeFinance(current,incoming) {
+    const data=structuredClone(current); let added=0,kept=0;
+    for (const [y, v] of Object.entries(incoming.years)) {
+      data.years[y] ??= {months:{}};
+      for (const [m,source] of Object.entries(v.months)) {
+        const existing=data.years[y].months[m];
+        if (!existing) { data.years[y].months[m]=source; added+=1+source.transactions.length; continue; }
+        const result=mergeList(existing.transactions,source.transactions);
+        existing.transactions=result.data;
+        added+=result.added; kept+=1+result.kept;
+        if (has(source,'budgetShares')) {
+          if (has(existing,'budgetShares')) kept++;
+          else {existing.budgetShares=source.budgetShares;added++;}
+        }
+      }
+    }
+    return {data,added,kept};
+  }
+  function snapshot() {
+    const data={}, skipped=[];
+    for (const [key,[label,check]] of Object.entries(rules)) {
+      const raw=localStorage.getItem(key);
+      if (raw===null) continue;
+      try { const value=JSON.parse(raw); if (!check(value)) throw Error(); data[key]=value; }
+      catch { skipped.push(label); }
+    }
+    return {format,version:1,createdAt:new Date().toISOString(),data,skipped};
+  }
+  const docText = (v,max) => typeof v==='string' && v.length<=max && !v.includes('\u0000');
+  const fileMime = v => typeof v==='string' && v.length<=150 && /^[a-z0-9!#$%&'*+.^_`|~\/-]*$/i.test(v);
+  const fileName = v => docText(v,500) && !/[\u0000-\u001f\u007f/\\]/.test(v);
+  const dateText = v => typeof v==='string' && v.length===24 && Number.isFinite(Date.parse(v)) && new Date(v).toISOString()===v;
+  const recordValid = v => fields(v,['id','name','expiryDate','category','notes','type','updatedAt','attachment']) && idNum(v.id) && docText(v.name,1000) && docText(v.category,1000) && docText(v.notes,50000) && docText(v.expiryDate,64) && fileMime(v.type) && (v.updatedAt===null||dateText(v.updatedAt)) && has(v,'attachment');
+  const blobAsBase64 = blob => new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onload=()=>{const text=reader.result;const i=text.indexOf(',');if(i===-1) reject(Error());else resolve(text.slice(i+1));};
+    reader.onerror=reader.onabort=()=>reject(Error()); reader.readAsDataURL(blob);
+  });
+  async function snapshotVault() {
+    const docs=await Vault.getAllDocs();
+    if(docs.length>3000 || docs.reduce((n,d)=>n+(d.file instanceof Blob?d.file.size:0),0)>attachmentCapacity) throw Error(storageLimitMessage);
+    const out=[];
+    for(const d of docs){
+      if(d.file!=null && !(d.file instanceof Blob))throw Error('A Document Vault attachment could not be read. No backup was created; the original is unchanged.');
+      const f=d.file; const last=d.updatedAt?new Date(d.updatedAt):null;
+      const doc={id:d.id,name:d.name,category:d.category,expiryDate:d.expiryDate,notes:d.notes??'',type:d.type||f?.type||'',updatedAt:last&&Number.isFinite(+last)?last.toISOString():null,attachment:null};
+      if(!recordValid(doc))throw Error('A Document Vault record could not be read. No backup was created; the original is unchanged.');
+      if(f){
+        const type=f.type||doc.type;
+        if(!fileMime(type)) throw Error('A Document Vault attachment has an unsupported file type. No backup was created; the original is unchanged.');
+        const original=f.name||d.name||'Attachment';
+        const name=original.replace(/[\u0000-\u001f\u007f/\\]/g,'_').slice(0,500)||'Attachment';
+        doc.attachment={name,type,size:f.size,lastModified:Number.isSafeInteger(f.lastModified)&&f.lastModified>=0?f.lastModified:0,base64:await blobAsBase64(f)};
+      }
+      out.push(doc);
+    }
+    return out;
+  }
+  function readVault(data){
+    const invalid='Document Vault in this backup is invalid. No data was changed.';
+    if(!Array.isArray(data)||data.length>3000||!data.every(recordValid)||new Set(data.map(d=>d.id)).size!==data.length)throw Error(invalid);
+    let total=0;
+    return data.map(d=>{
+      const a=d.attachment; let file=null;
+      if(a!==null){
+        if(!fields(a,['name','type','size','lastModified','base64'])||!fileName(a.name)||!a.name||!fileMime(a.type)||!idNum(a.size)||!idNum(a.lastModified)||typeof a.base64!=='string'||a.base64.length!==4*Math.ceil(a.size/3)||(total+=a.size)>attachmentCapacity)throw Error(invalid);
+        const parts=[];let bytes=0;
+        for(let i=0;i<a.base64.length;i+=65536){
+          const part=a.base64.slice(i,i+65536);let raw;
+          try {raw=atob(part);if(btoa(raw)!==part||(i+65536<a.base64.length&&part.endsWith('=')))throw Error();} catch{throw Error(invalid);}
+          const buf=new Uint8Array(raw.length);for(let j=0;j<raw.length;j++)buf[j]=raw.charCodeAt(j);bytes+=buf.length;parts.push(buf);
+        }
+        if(bytes!==a.size)throw Error(invalid);
+        file=new File(parts,a.name,{type:a.type,lastModified:a.lastModified});
+      }
+      return {id:d.id,name:d.name,expiryDate:d.expiryDate,category:d.category,notes:d.notes,type:d.type,updatedAt:d.updatedAt===null?null:new Date(d.updatedAt),file};
+    });
+  }
+  async function download() {
+    if(exporting.disabled)return;
+    exporting.disabled=true;report('Preparing your local backup…');
+    try {
+      const saved=snapshot();saved.version=2;saved.vault=await snapshotVault();
+      const blob=new Blob([JSON.stringify(saved)],{type:'application/json'});
+      if (blob.size>limit) {report(storageLimitMessage);return;}
+      if (!Object.keys(saved.data).length && !saved.vault.length) {report('No supported data is ready to back up. Nothing was changed.');return;}
+      const href=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=href;a.download=`LifeOS_Backup_${saved.createdAt.slice(0,10)}.json`;document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(href),60000);
+      report(saved.skipped.length ? `Backup download started. Could not include: ${saved.skipped.join(', ')}. The original data remains on this device.` : 'Backup download started. This file is not encrypted. Keep it private.');
+    } catch (error) {
+      const message = error?.message;
+      report(message===storageLimitMessage || (typeof message==='string' && message.startsWith('A Document Vault ')) ? message : 'Could not export the complete backup from this browser. No data was changed.');
+    } finally {exporting.disabled=false;}
+  }
+  function prepare(doc) {
+    if (!obj(doc)||doc.format!==format||![1,2].includes(doc.version)||!obj(doc.data)) throw Error('Choose a LifeOS local backup. No data was changed.');
+    const writes=[], notes=[];
+    for (const key of Object.keys(doc.data)) {
+      if (!has(rules,key)) { notes.push('An unsupported section was ignored.'); continue; }
+      const [label,check]=rules[key]; const incoming=doc.data[key];
+      if (!check(incoming)) throw Error(`${label} in this backup is invalid. No data was changed.`);
+      const prior=localStorage.getItem(key); let existing;
+      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:[]):JSON.parse(prior); } catch { existing=null; }
+      if (!check(existing)) { notes.push(`${label}: existing data was left untouched.`); continue; }
+      const merged=(key==='os_finance_v3'?mergeFinance:mergeList)(existing,incoming);
+      if (merged.added) writes.push({key,prior,value:JSON.stringify(merged.data)});
+      notes.push(`${label}: ${merged.added} to add, ${merged.kept} already present and unchanged.`);
+    }
+    return {writes,notes,vault:doc.version===2?readVault(doc.vault):null};
+  }
+  input.addEventListener('change',async () => {
+    if(restoring)return;pending=null; const file=input.files?.[0]; input.value=''; if(!file)return;
+    if(file.size>limit){report('This file is too large. No data was changed.');return;}
+    try {
+      let doc; try { doc=JSON.parse(await file.text()); } catch { throw Error('This is not a valid JSON file. No data was changed.'); }
+      const candidate=prepare(doc);preview.textContent='';
+      if(candidate.vault?.length){
+        try {await Vault.initDB();}catch{throw Error('Document Vault could not open. No data was changed.');}
+        const ids=new Set(await new Promise((resolve,reject)=>{
+          const req=Vault.db.transaction(Vault.storeName).objectStore(Vault.storeName).getAllKeys();
+          req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(Error('Could not read Document Vault. No data was changed.'));
+        }));
+        const all=candidate.vault;
+        candidate.vault=all.filter(d=>!ids.has(d.id));
+        candidate.notes.push(`Document Vault: ${candidate.vault.length} to add (${candidate.vault.filter(d=>d.file).length} with attachments), ${all.length-candidate.vault.length} already present and unchanged.`);
+      }
+      pending=candidate;
+      for (const line of pending.notes) { const li=document.createElement('li');li.textContent=line;preview.append(li); }
+      if(!pending.notes.length){const li=document.createElement('li');li.textContent='The file has no supported records.';preview.append(li);}
+      apply.disabled=!pending.writes.length&&!pending.vault?.length;dialog.showModal();
+    } catch(e) { report(e instanceof Error ? e.message : 'Could not read this backup. No data was changed.'); }
+  });
+  const stale='Data changed while the preview was open. Open the file again to review the updated preview.';
+  apply.addEventListener('click',async () => {
+    if(restoring||!pending||(!pending.writes.length&&!pending.vault?.length))return;
+    const {writes,vault}=pending;pending=null;restoring=true;apply.disabled=true;
+    const applied=[];
+    let failure='Could not restore from this browser. Earlier changes were undone.';
+    const applyLocal=()=>{
+      if(writes.some(x=>localStorage.getItem(x.key)!==x.prior)){failure=stale;throw Error();}
+      for(const x of writes){localStorage.setItem(x.key,x.value);applied.push(x);}
+    };
+    dialog.addEventListener('cancel',blockCancel);
+    const cancel=dialog.querySelector('form button');cancel.disabled=true;
+    try {
+      if(vault?.length){
+        await Vault.initDB();
+        await new Promise((resolve,reject)=>{
+          const transaction=Vault.db.transaction(Vault.storeName,'readwrite');
+          transaction.oncomplete=resolve;transaction.onabort=()=>reject(Error());
+          const store=transaction.objectStore(Vault.storeName), keys=store.getAllKeys();
+          keys.onsuccess=()=>{
+            try{
+              const ids=new Set(keys.result);
+              if(vault.some(d=>ids.has(d.id))){failure=stale;throw Error();}
+              for(const d of vault)store.add(d);
+              applyLocal();
+            }catch{transaction.abort();}
+          };
+        });
+      } else applyLocal();
+    }catch{
+      let rollbackFailed=false;
+      for(const x of applied.reverse())try{
+        if(localStorage.getItem(x.key)!==x.value){rollbackFailed=true;continue;}
+        if(x.prior===null)localStorage.removeItem(x.key);else localStorage.setItem(x.key,x.prior);
+      }catch{rollbackFailed=true;}
+      report(rollbackFailed?'Could not finish or fully roll back. Keep your backup and do not clear browser data.':failure);
+      dialog.close();return;
+    }finally{restoring=false;cancel.disabled=false;dialog.removeEventListener('cancel',blockCancel);}
+    dialog.close();report('Restore complete. Reloading LifeOS…');setTimeout(()=>location.reload(),650);
+  });
+  function blockCancel(event){event.preventDefault();}
+  dialog.addEventListener('close',()=>{pending=null;});
+  document.getElementById('lifeos-backup-export').addEventListener('click',download);
+  document.getElementById('lifeos-backup-import').addEventListener('click',()=>input.click());
+  // Disable new credential writes, without changing or reading any stored user values.
+  if(typeof CredentialVault==='object') {
+    let revealing=false;
+    const el=(type,text,cls)=>{const node=document.createElement(type);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
+    CredentialVault.loadAccounts=function(){
+      if(!revealing)return;
+      const grid=this.accountsGrid;
+      grid.replaceChildren();
+      let accounts;
+      try {accounts=this.getAccounts();if(!Array.isArray(accounts))throw Error();} catch {grid.append(el('p','Existing data could not be read. It was not changed.'));return;}
+      const query=this.searchInput?.value.trim().toLowerCase()||'';
+      const val=v=>typeof v==='string'?v:'';
+      for(const account of accounts){
+        if(!account||typeof account!=='object')continue;
+        const site=val(account.site), user=val(account.user), email=val(account.email), url=val(account.url);
+        if(query&&![site,user,email,url].some(s=>s.toLowerCase().includes(query)))continue;
+        const card=el('div','','account-card');card.append(el('h4',site||'Saved account'));
+        if(url)card.append(el('p',url));
+        const status=el('p');status.setAttribute('role','status');
+        for(const [label,value] of [['Username',user],['Email',email],['Password',val(account.password)]]){
+          if(!value)continue;
+          const row=el('div','','detail-row');
+          row.append(el('span',label==='Password'?'Password: ••••••••':`${label}: ${value}`));
+          const copy=el('button',`Copy ${label.toLowerCase()}`);copy.type='button';
+          copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(value);status.textContent=`${label} copied.`;}catch{status.textContent='This browser did not allow copying.';}});
+          row.append(copy);card.append(row);
+        }
+        const remove=el('button','Remove this entry');remove.type='button';
+        remove.addEventListener('click',()=>this.deleteAccount(account.id));card.append(remove,status);grid.append(card);
+      }
+      if(!grid.children.length)grid.append(el('p',query?'No matching entries.':'No accounts saved in this browser.'));
+    };
+    CredentialVault.unlockVault=function(){
+      revealing=!revealing;
+      this.secureArea.classList.toggle('hidden',!revealing);
+      this.secureArea.style.display=revealing?'block':'none';
+      this.unlockButton.setAttribute('aria-expanded',String(revealing));
+      this.unlockButton.textContent=revealing?'Hide existing entries':'Show existing entries on this device';
+      if(revealing) this.loadAccounts(); else this.accountsGrid.replaceChildren();
+    };
+    CredentialVault.saveAccount=()=>{ alert('New passwords cannot be saved here. Use a trusted password manager.'); };
+  }
+})();

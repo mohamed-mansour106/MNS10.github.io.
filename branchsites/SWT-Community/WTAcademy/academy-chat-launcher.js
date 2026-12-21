@@ -14,3 +14,53 @@ if (!document.getElementById('oa-search-launch') && typeof HTMLDialogElement.pro
     await import('./academy-search.js?v=1');
   }
 }
+
+/* Keep the launcher usable in the interactive simulator frame without covering its controls. */
+const simPath = location.pathname.replace(/^\/MNS10\.github\.io\.\//, '/');
+const simKind = /^\/branchsites\/SWT-Community\/simulator\/(?:index\.html)?$/.test(simPath) ? 'land'
+  : /^\/branchsites\/SWT-Community\/offshore-simulator\/(?:index\.html)?$/.test(simPath) ? 'offshore'
+  : simPath === '/branchsites/SWT-Community/daq.html' ? 'daq' : '';
+if (simKind) {
+  const trigger = document.getElementById('oa-search-launch');
+  if (trigger && !trigger.hidden) {
+    const blockers = simKind === 'land' ? '#dashboard,#cam-overlay,#separator-panel,#separator-hud,#ofuBadge'
+      : simKind === 'offshore' ? '#operator-movement,#walk-interaction,#arrival-rigup,#rigup-legend,#compact-nav .nav-inner,#daq-inside,#daq-dock,#ofu-choke-assembly-screen header,#separator-panel,#separator-hud,#ofuBadge'
+      : '.tabs,.pg.on button,.pg.on input,.pg.on select,.pg.on a';
+    const controls = [...document.querySelectorAll(blockers)];
+    const visible = el => el.getClientRects().length !== 0 && !el.closest('[hidden]') && getComputedStyle(el).visibility === 'visible';
+    let frame = 0;
+    trigger.style.zIndex = '100110';
+    const draw = () => {
+      frame = 0;
+      const body = document.body;
+      const rect = trigger.getBoundingClientRect();
+      const height = document.documentElement.clientHeight;
+      const horizontal = {left: rect.left-5, right: rect.right+5};
+      const launchCss = getComputedStyle(trigger);
+      const baseline = 68 + (Number.parseFloat(launchCss.getPropertyValue('--oa-sim-safe-bottom')) || 0);
+      const candidates = [...new Set([...controls, ...document.querySelectorAll(blockers)])];
+      const spans = candidates.filter(visible).map(el => el.getBoundingClientRect())
+        .filter(r => r.width && r.height && r.right > horizontal.left && r.left < horizontal.right)
+        .map(r => [r.top-6,r.bottom+6]);
+      const y0 = height - baseline - 52;
+      const options = [y0,...spans.map(([top])=>top-52)].filter(y=>y>=6 && y<=y0).sort((a,b)=>b-a);
+      const minimum = Math.min(y0, Math.max(6, Math.round(height*.31)));
+      let y = options.find(top=>spans.every(([a,b])=>top+52<=a || top>=b));
+      // In crowded short viewports keep it in the lower half rather than covering the top toolbar.
+      if (y === undefined || y < minimum) y = Math.max(minimum,y0);
+      trigger.style.bottom = `${Math.max(baseline,height-y-52)}px`;
+    };
+    const update = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    if ('ResizeObserver' in window) { const rs=new ResizeObserver(update);controls.forEach(el=>rs.observe(el)); }
+    const mo = new MutationObserver(update);
+    mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+    [...controls, ...(simKind === 'daq' ? document.querySelectorAll('.pg') : [])].forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['hidden','class','style']}));
+    window.addEventListener('resize',update,{passive:true});
+    window.addEventListener('orientationchange',update,{passive:true});
+    if (simKind === 'daq') window.addEventListener('scroll',update,{passive:true});
+    const measure=document.createElement('style');
+    measure.textContent='#oa-search-launch { --oa-sim-safe-bottom:env(safe-area-inset-bottom, 0px); }';
+    document.head.append(measure);
+    update();
+  }
+}

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.18";
+const CACHE_VERSION = "v1.0.19";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -7,13 +7,16 @@ const CORE_ASSETS = [
   "index.html",
   "css/style.css",
   "lifeos-mobile.css",
-  "manifest.json",
-  "assets/logo/favicon.ico",
-  "assets/icons/icon-192.png",
-  "assets/icons/icon-512.png",
-  "assets/icons/icon-32.png",
-  "assets/icons/icon-16.png",
-  "assets/icons/apple-touch-icon.png",
+  "manifest.json?v=lng-1",
+  "lng-favicon.ico",
+  "lng-icon.svg",
+  "lng-icon-192.png",
+  "lng-icon-512.png",
+  "lng-maskable-192.png",
+  "lng-maskable-512.png",
+  "lng-icon-32.png",
+  "lng-icon-16.png",
+  "lng-icon-180.png",
   "js/pwa.js",
   "js/storage.js",
   "finance-monthly-budget.js",

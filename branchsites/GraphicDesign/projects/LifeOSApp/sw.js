@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.10";
+const CACHE_VERSION = "v1.0.11";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -17,7 +17,7 @@ const CORE_ASSETS = [
   "js/storage.js",
   "js/finance.js",
   "js/reports.js",
-  "js/analysis.js",
+  "analysis-fix.js",
   "backup-safe.js",
   "js/vault.js",
   "js/planner.js",
@@ -29,7 +29,7 @@ const CORE_ASSETS = [
   "js/focus.js",
   "js/idea.js",
   "js/mindmap.js",
-  "js/dashboard.js",
+  "dashboard-fix.js",
   "js/project.js",
   "js/study.js",
   "js/journals.js",

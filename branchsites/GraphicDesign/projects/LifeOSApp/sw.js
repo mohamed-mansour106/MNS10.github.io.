@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.8";
+const CACHE_VERSION = "v1.0.9";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -18,7 +18,7 @@ const CORE_ASSETS = [
   "js/finance.js",
   "js/reports.js",
   "js/analysis.js",
-  "js/backup.js",
+  "backup-safe.js",
   "js/vault.js",
   "js/planner.js",
   "js/goal.js",
@@ -41,63 +41,44 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(CORE_ASSETS))
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(STATIC_CACHE);
+    await cache.addAll(CORE_ASSETS);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => ![STATIC_CACHE, RUNTIME_CACHE].includes(key))
-          .map((key) => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => /^(lifeos-static-|lifeos-runtime-)/.test(key)
+      && ![STATIC_CACHE, RUNTIME_CACHE].includes(key)).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || !url.href.startsWith(self.registration.scope)) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      caches.match("index.html").then((cached) => cached || fetch(request))
-    );
+    event.respondWith((async () => {
+      try { return await fetch(request); }
+      catch { return (await caches.open(STATIC_CACHE)).match("index.html"); }
+    })());
     return;
   }
 
-  if (request.method !== "GET") {
-    return;
-  }
-
-  const url = new URL(request.url);
-  const isSameOrigin = url.origin === self.location.origin;
-
-  if (isSameOrigin) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) return cached;
-        return fetch(request).then((response) => {
-          const copy = response.clone();
-          caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
-          return response;
-        });
-      })
-    );
-    return;
-  }
-
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        const copy = response.clone();
-        caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
-        return response;
-      })
-      .catch(() => caches.match(request))
-  );
+  event.respondWith((async () => {
+    const assets = await caches.open(STATIC_CACHE);
+    const cached = await assets.match(request);
+    if (cached) return cached;
+    const runtime = await caches.open(RUNTIME_CACHE);
+    const existing = await runtime.match(request);
+    if (existing) return existing;
+    const response = await fetch(request);
+    if (response.ok) await runtime.put(request, response.clone());
+    return response;
+  })());
 });

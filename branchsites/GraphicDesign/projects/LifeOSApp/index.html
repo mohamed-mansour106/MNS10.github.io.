@@ -125,15 +125,11 @@
             <!-- SYSTEM -->
             <div class="menu-group" style="margin-top: auto;">SYSTEM</div>
             <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px; padding-bottom: 20px;">
-                <button onclick="Backup.exportData()"
-                    style="font-size: 12px; padding: 8px; background: var(--card-bg); border: 1px solid var(--border); color: var(--text-dim); border-radius: 6px; cursor: pointer;">
-                    <i class="fa-solid fa-download"></i> Export JSON
-                </button>
-                <input type="file" id="importInput" style="display:none" accept=".json" onchange="Backup.importData(event)">
-                <button onclick="document.getElementById('importInput').click()"
-                    style="font-size: 12px; padding: 8px; background: var(--card-bg); border: 1px solid var(--border); color: var(--text-dim); border-radius: 6px; cursor: pointer;">
-                    <i class="fa-solid fa-upload"></i> Import JSON
-                </button>
+                <button type="button" id="lifeos-backup-export" style="min-height:44px">Export local backup</button>
+                <input type="file" id="lifeos-backup-file" hidden accept=".json,application/json">
+                <button type="button" id="lifeos-backup-import" style="min-height:44px">Review a backup to restore</button>
+                <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances, goals and journal. Keep the JSON file private. Passwords, Vault files and other sections aren't included.</p>
+                <p id="lifeos-backup-status" role="status" style="font-size:12px;line-height:1.5;color:var(--text-main,white);margin:0"></p>
             </div>
         </nav>
     </aside>
@@ -142,6 +138,16 @@
     <!-- ═══════════════════════════════════════════════════ -->
     <!-- MAIN CONTENT                                        -->
     <!-- ═══════════════════════════════════════════════════ -->
+    <dialog id="lifeos-restore" aria-labelledby="lifeos-restore-title" style="width:min(520px,calc(100% - 30px));max-height:80vh;overflow:auto;background:#161b2a;color:#f1f5f9;border:1px solid #64748b;border-radius:14px;padding:22px;margin:auto">
+        <h2 id="lifeos-restore-title" style="margin:0 0 8px">Review restore</h2>
+        <p>Only missing items will be added. Items already on this device won't be replaced.</p>
+        <ul id="lifeos-restore-preview" style="padding-inline-start:23px;margin:14px 0;line-height:1.6"></ul>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button id="lifeos-restore-apply" type="button" style="min-height:44px">Restore missing items</button>
+            <form method="dialog"><button type="submit" autofocus style="min-height:44px">Cancel</button></form>
+        </div>
+    </dialog>
+
     <main class="content-area">
         <script src="js/chart.umd.js"></script>
 
@@ -874,7 +880,7 @@
                     <div id="storage-bar" style="width: 0%; background: var(--accent); height: 100%; transition: width 0.5s;"></div>
                 </div>
                 <p style="font-size: 10px; color: #64748b; margin-top: 8px;">
-                    <i class="fa-solid fa-circle-info"></i> Your files are stored locally using IndexedDB for offline access.
+                    <i class="fa-solid fa-circle-info"></i> Files are stored in this browser for offline access, without encryption. Don't use this section for sensitive documents. Keep separate copies of important files; local backups don't include them.
                 </p>
             </div>
 
@@ -2228,54 +2234,16 @@
         <div class="vault-header">
             <div class="header-title">
             <span class="icon">🗄️</span>
-            <h2>Credentials Vault</h2>
+            <h2>Previously saved accounts</h2>
             </div>
             
+            <p style="margin:0 0 12px;color:#fcd34d">This list is not encrypted or password-protected. New passwords cannot be saved here. Existing entries stay in this browser so you can move them to a trusted password manager. They are not included in backups.</p>
             <div class="security-lock" id="lock-container">
-            <input type="password" id="vault-master-key" placeholder="Enter Master Key" autocomplete="on">
-            <button id="btn-unlock-vault" class="btn-unlock">
-                <span class="lock-icon">🔒</span> Unlock
-            </button>
+            <button id="btn-unlock-vault" class="btn-unlock" type="button" aria-controls="vault-secure-area" aria-expanded="false">Show existing entries on this device</button>
             </div>
         </div>
 
         <div id="vault-secure-area" class="secure-area hidden">
-            <!-- Add New Account Form -->
-            <form id="cred-form" class="vault-form">
-            <h3 class="section-title">Add New Credential</h3>
-            <div class="form-grid">
-                <div class="input-group">
-                <label>Platform Name</label>
-                <input type="text" id="cred-site" placeholder="e.g., GitHub" required>
-                </div>
-                <div class="input-group">
-                <label>Website URL</label>
-                <input type="url" id="cred-url" placeholder="https://...">
-                </div>
-                <div class="input-group">
-                <label>Username</label>
-                <input type="text" id="cred-user" placeholder="johndoe">
-                </div>
-                <div class="input-group">
-                <label>Email Address</label>
-                <input type="email" id="cred-email" placeholder="john@example.com">
-                </div>
-                
-                <div class="input-group span-2">
-                <label>Password</label>
-                <div class="password-wrapper">
-                    <input type="password" id="cred-pass" placeholder="••••••••••••" required>
-                    <div class="pass-actions">
-                    <button type="button" id="btn-toggle-pass" class="btn-icon" title="Toggle Visibility">👁️</button>
-                    <button type="button" id="btn-generate-pass" class="btn-icon" title="Generate Strong Password">🎲</button>
-                    </div>
-                </div>
-                </div>
-                
-                <button type="submit" id="btn-save-account" class="btn-submit span-2">Secure & Save</button>
-            </div>
-            </form>
-
             <!-- Search and Filter -->
             <div class="vault-toolbar">
             <div class="search-box">
@@ -2463,8 +2431,8 @@
     <script src="js/finance.js" defer></script>
     <script src="js/reports.js" defer></script>
     <script src="js/analysis.js" defer></script>
-    <script src="js/backup.js" defer></script>
     <script src="js/vault.js" defer></script>
+    <script src="backup-safe.js" defer></script>
     <script src="js/planner.js" defer></script>
     <script src="js/goal.js" defer></script>
     <script src="js/personality.js" defer></script>

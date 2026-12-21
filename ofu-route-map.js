@@ -25,9 +25,33 @@
     "#ofuRM .lock{opacity:.6;pointer-events:none}" +
     "#ofuRM .nm{font-size:.9rem;line-height:1.25;max-width:calc(50vw - 40px);min-width:90px;max-width:150px}" +
     "#ofuRM .cur .nm{font-weight:700}#ofuRM .tag{display:block;font-size:.72rem;color:var(--o);font-weight:700;margin-top:2px}" +
+    "#ofuRM .practice-branch{margin:0 0 16px;padding:12px;border:1px solid var(--m);border-radius:10px;background:rgba(32,198,165,.07)}" +
+    "#ofuRM .practice-title{margin:0;font-size:.95rem;font-weight:700;line-height:1.35}#ofuRM .practice-note{margin:4px 0 10px;font-size:.84rem;line-height:1.4}" +
+    "#ofuRM .practice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:6px;list-style:none;margin:0;padding:0}" +
+    "#ofuRM .practice-link{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:44px;padding:7px 9px;border:1px solid var(--m);border-radius:8px;color:inherit;text-decoration:none;font-size:.88rem;line-height:1.35;overflow-wrap:anywhere}" +
+    "#ofuRM .practice-link:hover{background:rgba(32,198,165,.11)}#ofuRM .practice-link:focus-visible{outline:2px solid var(--primary-color,#20c6a5);outline-offset:2px}" +
+    "#ofuRM .practice-name{font-weight:700;text-decoration:underline;text-underline-offset:3px}#ofuRM .practice-detail{font-size:.79rem;margin-top:3px}" +
     "@keyframes ofuRMp{0%,100%{box-shadow:0 0 0 0 rgba(255,210,90,.55)}50%{box-shadow:0 0 0 10px rgba(255,210,90,0)}}" +
     "@media (prefers-reduced-motion:reduce){#ofuRM *{animation:none!important;transition:none!important}#ofuRM a.n{opacity:1;transform:none}}";
   function mk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  // Suggested practice only. Keep these links outside course, XP and promotion bookkeeping.
+  function addPractice(card, base, position) {
+    var section = mk("section", "practice-branch"); section.setAttribute("aria-labelledby", "ofuRMPracticeTitle");
+    var title = mk("h3", "practice-title", "Practice alongside your courses"); title.id = "ofuRMPracticeTitle";
+    section.appendChild(title);
+    section.appendChild(mk("p", "practice-note", "Optional study links. They don't change course progress, XP or promotion requirements."));
+    var list = mk("ul", "practice-list"), prefix = base + "branchsites/SWT-Community/";
+    var bank = position <= 3 ? "After the Mixed Exam, look for Separator fundamentals in Where to review if it appears." : "After the Mixed Exam, use Where to review to revisit missed topics.";
+    var land = position <= 2 ? "Open the scenario picker and try Wellhead \u00b7 Open the well path." : "Open the scenario picker and try Test Separator \u00b7 Recover from an inlet surge.";
+    var sea = position <= 2 ? "Open the scenario picker and try Test Separator \u00b7 Recover from an inlet surge." : position === 3 ? "Repeat the same Test Separator scenario offshore and compare the debriefs." : "Open the scenario picker and try Malfunction \u00b7 Separator pressure mismatch.";
+    [["Questions Bank", "Bank/Bank.html", bank], ["Land simulator", "simulator/", land], ["Offshore simulator", "offshore-simulator/", sea]].forEach(function (item) {
+      var li = mk("li"), link = mk("a", "practice-link"); link.href = prefix + item[1];
+      link.appendChild(mk("span", "practice-name", item[0]));
+      link.appendChild(mk("span", "practice-detail", item[2]));
+      li.appendChild(link); list.appendChild(li);
+    });
+    section.appendChild(list); card.appendChild(section);
+  }
   function nice(s) { return s.replace(/_/g, " ").replace(/-/g, " "); }
   function render(host, cfg, st, opts) {
     opts = opts || {};
@@ -43,6 +67,7 @@
     card.appendChild(mk("div", "s", "Level " + pos.id + ": " + pos.name + (mine.length ? ", " + (mine.length - left.length) + " of " + mine.length + " courses passed" : "")));
     var lv = mk("div", "lv"); P.forEach(function (p) { lv.appendChild(mk("i", p.id < pos.id ? "p" : p.id === pos.id ? "c" : "", p.id < pos.id ? "\u2713" : String(p.id))); });
     card.appendChild(lv);
+    addPractice(card, base, pos.id);
     if (!mine.length) { card.appendChild(mk("div", "s", "There are no courses set for this level yet.")); host.parentNode.insertBefore(card, host.nextSibling); return card; }
     var wrap = mk("div", "map"), svgNS = "http://www.w3.org/2000/svg", svg = document.createElementNS(svgNS, "svg");
     wrap.appendChild(svg);

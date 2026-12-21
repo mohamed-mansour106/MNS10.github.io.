@@ -720,6 +720,9 @@ main.main-content{min-width:0;max-width:100%}
 .compressor-callout img{height:auto;}
 @media(max-width:620px){.compressor-recap,.compressor-visuals{grid-template-columns:1fr;}.compressor-visuals img{height:130px;}.compressor-callout{padding:14px;}}
 
+/* Match the Startup box to the video edge on narrow screens. */
+@media(max-width:620px){#tab1 .compressor-startup-callout{margin-left:-25px;}}
+
 /* Air Compressor module explainers */
 .compressor-module-video{margin:12px 0 20px;padding:clamp(10px,2vw,18px);border:1px solid #365777;background:#111e32;border-radius:14px;min-width:0;}
 .compressor-module-video>figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;color:#e8f4ff;font-size:1rem;font-weight:700;margin:0 0 10px;}
@@ -837,7 +840,7 @@ main.main-content{min-width:0;max-width:100%}
 <p><button type="button" class="back-to-index" aria-controls="tab0" onclick="openTab('tab0')">Training notice (Course Index)</button></p>
 <ul class="compressor-procedure-list">
 <li>
-<div class="compressor-callout">
+<div class="compressor-callout compressor-startup-callout">
 <h4>Startup procedure</h4>
 <ol>
 <li>Walk around the compressor to make sure everything is safe</li>

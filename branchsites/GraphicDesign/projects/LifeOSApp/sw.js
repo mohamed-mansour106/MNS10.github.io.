@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.16";
+const CACHE_VERSION = "v1.0.17";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   "./",
   "index.html",
   "css/style.css",
+  "lifeos-mobile.css",
   "manifest.json",
   "assets/logo/favicon.ico",
   "assets/icons/icon-192.png",

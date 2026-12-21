@@ -1,0 +1,129 @@
+/* LifeOS: mobile viewport, forms, and section layouts. */
+.lifeos-mobile-bar { display: none; }
+
+@media (max-width: 768px) {
+  body { flex-direction: column; height: 100vh; height: 100dvh; }
+  .lifeos-mobile-bar {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 60px;
+    padding: 8px 12px;
+    background: var(--bg-dark);
+    border-bottom: 1px solid var(--border);
+  }
+  .lifeos-mobile-bar .mobile-toggle { position: static; z-index: auto; }
+  main.content-area { min-width: 0; min-height: 0; padding-top: 15px; }
+  .sidebar { height: 100%; height: 100dvh; }
+  .sidebar nav { height: auto; min-height: 0; flex: 1; }
+
+  /* Keep dialogs above the app bars and let long forms scroll within the viewport. */
+  section :is(.modal-overlay, #personality-modal, #profile-modal, #experience-modal, #course-modal, #delete-confirm-modal),
+  #lifeos-backup-preview {
+    z-index: 11000 !important;
+  }
+  #personality :is(#personality-modal, #profile-modal, #experience-modal, #course-modal, #delete-confirm-modal) > div,
+  #planning #history-modal > div,
+  .tab-content .modal-overlay > .modal-content {
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: clamp(16px, 5vw, 25px) !important;
+  }
+  :is(#personality, #planning, #job-tracker) :is(input:not([type=hidden]), select, textarea) { min-width: 0; max-width: 100%; }
+  .lifeos-profile-dates { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lifeos-profile-dates input { min-width: 0; box-sizing: border-box; }
+  .lifeos-profile-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  .lifeos-profile-grid > .stat-card { grid-column: auto !important; min-width: 0; overflow-wrap: anywhere; }
+  .lifeos-wellbeing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #courses-list { grid-template-columns: minmax(0,1fr) !important; }
+  .lifeos-wrap-header { flex-wrap: wrap; gap: 8px; }
+  .lifeos-wrap-header > * { min-width: 0; }
+
+  .lifeos-planner-header { display: grid !important; align-items: start !important; gap: 10px; }
+  .lifeos-planner-actions { flex-wrap: wrap; }
+  .lifeos-planner-actions button { min-height: 44px; padding: 8px 12px; }
+  #planning .kanban-board { grid-template-columns: minmax(0, 1fr); height: auto; }
+  #planning .kanban-column { min-height: 96px; min-width: 0; }
+  #planning .task-list { min-height: 50px; }
+  #planning :is(.task-list, .task-card) { overflow-wrap: anywhere; }
+
+  #journal .grid-layout { grid-template-columns: minmax(0,1fr) !important; }
+  #journal .grid-layout > .card { min-width: 0; padding: 16px; }
+  #journal .lifeos-journal-fields > * { min-width: 0; }
+  #journal .lifeos-journal-fields :is(input,select) { min-width: 0; width: 100%; max-width: 100%; }
+  #journal #journal-archive { overflow-wrap: anywhere; }
+
+  .lifeos-finance-totals, .lifeos-finance-charts,
+  .lifeos-job-charts, .lifeos-job-source-details { grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+  :is(.lifeos-finance-totals, .lifeos-finance-charts, .lifeos-job-charts, .lifeos-job-source-details, .lifeos-job-source, .lifeos-job-summary) > * { min-width: 0; overflow-wrap: anywhere; }
+  .lifeos-finance-totals .stat-card > div { flex-wrap: wrap; }
+  .lifeos-transaction-table { max-height: none !important; }
+
+  .lifeos-ai-actions { display: grid !important; grid-template-columns: minmax(0,1fr); width: 100%; }
+  .lifeos-ai-actions input { width: 100% !important; min-width: 0; }
+  .lifeos-ai-actions button { min-height: 44px; justify-self: start; }
+  #ai-tools :is(#folders-container,#tools-list) { grid-template-columns: minmax(0,1fr) !important; }
+
+  .lifeos-job-source { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  .lifeos-job-summary { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  .lifeos-job-table { padding: 0 !important; }
+  #job-list-body td:first-child > div:first-child { flex-wrap: wrap; }
+  #job-list-body td:last-child { flex-wrap: wrap; text-align: start !important; }
+  #job-list-body td :is(button,select) { min-height: 44px; }
+
+  #vault-module { padding: 16px; }
+  #vault-module .vault-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+  #vault-module .vault-header p { max-width: 100%; margin: 0 !important; line-height: 1.55; }
+  #vault-module .security-lock { max-width: 100%; text-align: start; }
+  #vault-module #btn-unlock-vault { white-space: normal; min-height: 44px; }
+
+  /* Turn row data into labeled blocks so no core data requires sideways panning. */
+  :is(.lifeos-budget-table, .lifeos-transaction-table, .lifeos-job-table) table,
+  :is(.lifeos-budget-table, .lifeos-transaction-table, .lifeos-job-table) :is(tbody,tfoot) { display: block; width: 100%; }
+  :is(.lifeos-budget-table, .lifeos-transaction-table, .lifeos-job-table) thead {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  :is(.lifeos-budget-table, .lifeos-transaction-table, .lifeos-job-table) :is(tbody,tfoot) tr {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 12px;
+    margin: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 8px;
+  }
+  :is(.lifeos-budget-table, .lifeos-transaction-table, .lifeos-job-table) :is(tbody,tfoot) td {
+    display: block; min-width: 0; overflow-wrap: anywhere;
+    padding: 3px 0 !important; border: 0 !important;
+    text-align: start !important;
+  }
+  :is(.lifeos-budget-table, .lifeos-job-table) tbody td:first-child,
+  :is(.lifeos-budget-table, .lifeos-transaction-table, .lifeos-job-table) :is(tbody,tfoot) [colspan] { grid-column: 1 / -1; }
+  :is(.lifeos-budget-table, .lifeos-transaction-table, .lifeos-job-table) td::before { display: block; color: var(--text-dim); font-size: .77rem; font-weight: 600; }
+  .lifeos-budget-table tbody td:nth-child(2)::before { content: 'Weight'; }
+  .lifeos-budget-table tbody td:nth-child(3)::before { content: 'Budget'; }
+  .lifeos-budget-table tbody td:nth-child(4)::before { content: 'Spent'; }
+  .lifeos-budget-table tbody td:nth-child(5)::before { content: 'Remaining'; }
+  .lifeos-budget-table tbody td:nth-child(6)::before { content: 'Status'; }
+  .lifeos-budget-table tfoot td:first-child { grid-column: 1 / -1; }
+  .lifeos-budget-table tfoot td:nth-child(2)::before { content: 'Total weight'; }
+  .lifeos-budget-table tfoot td:nth-child(3)::before { content: 'Total budget'; }
+  .lifeos-budget-table tfoot td:nth-child(4)::before { content: 'Total spent'; }
+  .lifeos-budget-table tfoot td:nth-child(5)::before { content: 'Total remaining'; }
+  .lifeos-budget-table tfoot td:nth-child(6)::before { content: 'Status'; }
+  .lifeos-transaction-table tbody td:not([colspan]):nth-child(1)::before { content: 'Date'; }
+  .lifeos-transaction-table tbody td:not([colspan]):nth-child(2)::before { content: 'Item'; }
+  .lifeos-transaction-table tbody td:not([colspan]):nth-child(3)::before { content: 'Category'; }
+  .lifeos-transaction-table tbody td:not([colspan]):nth-child(4)::before { content: 'Amount'; }
+  .lifeos-transaction-table tbody td:not([colspan]):nth-child(5)::before { content: 'Action'; }
+  .lifeos-job-table tbody td:nth-child(3)::before { content: 'Applied'; }
+  .lifeos-job-table tbody td:nth-child(4)::before { content: 'Status'; }
+  .lifeos-job-table tbody td:nth-child(5)::before { content: 'Actions'; }
+}
+
+@media (max-width: 390px) {
+  .lifeos-profile-dates { grid-template-columns: minmax(0,1fr); }
+  .lifeos-planner-actions button { padding-inline: 10px; }
+}

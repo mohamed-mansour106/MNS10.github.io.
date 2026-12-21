@@ -199,12 +199,13 @@ const Finance = {
         if(document.getElementById('total-bank-balance')) {
             document.getElementById('total-bank-balance').innerText = currentBalance.toLocaleString();
             document.getElementById('total-yearly-spent').innerText = yearlyTotalSpent.toLocaleString();
-            document.getElementById('savings-rate').innerText = savingsPercent + "%";
-            
+            document.getElementById('savings-rate').innerText = totalIncomeSoFar > 0 ? savingsPercent + '%' : 'N/A';
             const tip = document.getElementById('savings-tip');
-            if (savingsPercent > 20) tip.innerText = "Excellent saving!";
+            if (currentBalance < 0) tip.innerText = "Warning: Deficit detected.";
+            else if (totalIncomeSoFar === 0 && yearlyTotalSpent === 0) tip.innerText = "No income or expenses recorded yet.";
+            else if (savingsPercent > 20) tip.innerText = "Excellent saving!";
             else if (savingsPercent > 0) tip.innerText = "Good, try to hit 20%.";
-            else tip.innerText = "Warning: Deficit detected.";
+            else tip.innerText = "Income and expenses are balanced.";
         }
 
         // 7. استدعاء سجل العمليات والرسوم البيانية

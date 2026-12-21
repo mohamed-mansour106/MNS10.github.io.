@@ -12,11 +12,11 @@
       href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Cairo:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=compressor-mix-1" />
     <title>How to Operate Air Compressor</title>
   <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-  <body>
+  <body class="air-mixed-exam">
     <div class="app">
       <header class="topbar">
         <div class="brand">
@@ -33,7 +33,13 @@
         </div>
       </header>
 
-      <main class="card">
+      <main class="card air-exam" id="airExam" hidden>
+        <header class="air-heading" id="airHeading" hidden>
+          <div class="air-heading-line"><h1 id="airTitle">Mixed Exam</h1><span id="airTimed">Timed &amp; graded</span></div>
+          <div class="air-mix-labels" id="airMixLabels" hidden><span><strong>35%</strong> Practice · 7</span><span><strong>65%</strong> Exam · 13</span></div>
+          <div class="air-mix-bar" id="airMixBar" aria-hidden="true" hidden></div>
+          <p class="air-resume-note" id="airLegacy" hidden>Resumed in the original question set. Start Over to use the new mix.</p>
+        </header>
         <section class="meta">
           <div class="meta-left">
             <div class="progress-wrap">
@@ -62,8 +68,16 @@
         </section>
 
         <section id="quizSection" class="quiz">
+          <div class="air-exam-tools">
+            <button type="button" id="airMapBtn" class="btn ghost" aria-expanded="false" aria-controls="airMap">Question map</button>
+            <button type="button" id="airFlag" class="btn ghost" aria-pressed="false">Flag</button>
+            <button type="button" id="airFinish" class="btn ghost">Finish</button>
+            <span id="airAnswered" class="air-count" aria-live="polite"></span>
+          </div>
+          <div class="air-question-map" id="airMap" aria-label="Jump to question" hidden></div>
           <div class="question-box">
-            <div id="questionText" class="question-text">Question text appears here...</div>
+            <div class="air-instructor"><span>OFU INSTRUCTOR</span><h2 id="questionText" class="question-text" tabindex="-1"></h2></div>
+            <p class="air-field" id="airField" hidden>Field case · simulated scenario</p>
             <div id="optionsList" class="options"></div>
           </div>
 
@@ -142,6 +156,15 @@
       </main>
     </div>
 
+    <dialog id="airFinishDialog" class="air-finish-dialog" aria-labelledby="airFinishTitle">
+      <h2 id="airFinishTitle">Finish this attempt?</h2>
+      <p id="airFinishNote"></p>
+      <div class="air-dialog-actions">
+        <button type="button" id="airKeepGoing" class="btn ghost" autofocus>Keep going</button>
+        <button type="button" id="airSubmit" class="btn primary">Show result</button>
+      </div>
+    </dialog>
+
     <div id="resumeModal" class="modal hidden">
       <div class="modal-content">
         <h3>Resume Quiz?</h3>
@@ -169,7 +192,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script src="../../../../js/auth.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=compressor-mix-1"></script>
   <script>
 document.getElementById("linkedinBtn").addEventListener("click", function (e) {
   e.preventDefault();

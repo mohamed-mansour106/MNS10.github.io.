@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.17";
+const CACHE_VERSION = "v1.0.18";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -48,7 +48,7 @@ const CORE_ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(STATIC_CACHE);
-    await cache.addAll(CORE_ASSETS);
+    await cache.addAll(CORE_ASSETS.map(asset => new Request(new URL(asset, self.registration.scope), { cache: "reload" })));
     await self.skipWaiting();
   })());
 });
@@ -69,8 +69,22 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith((async () => {
-      try { return await fetch(request); }
-      catch { return (await caches.open(STATIC_CACHE)).match("index.html"); }
+      const indexUrl = new URL("index.html", self.registration.scope);
+      const isAppEntry = url.pathname === new URL(self.registration.scope).pathname || url.pathname === indexUrl.pathname;
+      try {
+        const response = await fetch(request);
+        if (response.ok && isAppEntry && response.headers.get("content-type")?.includes("text/html")) {
+          try {
+            const assets = await caches.open(STATIC_CACHE);
+            await assets.put(indexUrl, response.clone());
+          } catch (error) {
+            console.warn("LifeOS could not refresh the offline page", error);
+          }
+        }
+        return response;
+      } catch {
+        return (await caches.open(STATIC_CACHE)).match(indexUrl);
+      }
     })());
     return;
   }

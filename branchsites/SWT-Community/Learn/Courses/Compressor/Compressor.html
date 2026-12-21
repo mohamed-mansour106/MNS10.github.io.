@@ -726,6 +726,9 @@ main.main-content{min-width:0;max-width:100%}
 /* Match the hose safety card to the video edge on narrow screens. */
 @media(max-width:620px){#tab2 .compressor-hose-callout{margin-inline-start:-25px;}}
 
+/* Use the lesson width for the two nested compressor procedure groups on narrow phones. */
+@media(max-width:360px){:is(#tab3,#tab4) .explain-modern>ul>li>.compressor-callout{margin-inline-start:calc(-25px - 1.15rem);}}
+
 /* Air Compressor module explainers */
 .compressor-module-video{margin:12px 0 20px;padding:clamp(10px,2vw,18px);border:1px solid #365777;background:#111e32;border-radius:14px;min-width:0;}
 .compressor-module-video>figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;color:#e8f4ff;font-size:1rem;font-weight:700;margin:0 0 10px;}

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add("wt-catalog-js");</script>
     <title>Free Well Testing Courses and Certifications | OilField University</title>
     <meta name="description" content="Free structured well testing courses and certification paths from OilField University and Well Testing Academy, plus community-added courses.">
     <link rel="stylesheet" href="../css/style.css">
@@ -95,8 +96,14 @@
 .wt-art-note {color:#b4c9e7;font-size:11px;margin:0;}
 #wt-results-heading {scroll-margin-top:100px;}
 #mobileMenuOverlay .mobile-menu-item[aria-current="page"] {color:#b9d7ff;background:#233957;}
-main.container:has(.wt-catalog-enhanced) {padding-inline:0;}
-.section.library.wt-catalog-enhanced {padding:0;margin-top:12px;background:transparent;border:0;box-shadow:none;}
+html.wt-catalog-js main.container:has(.wt-catalog-shell:not([data-view="fallback"])) {padding-inline:0;}
+html.wt-catalog-js .section.library.wt-catalog-shell:not([data-view="fallback"]) {padding:0;margin-top:12px;background:transparent;border:0;box-shadow:none;}
+html:not(.wt-catalog-js) #wt-catalog,
+.wt-catalog-shell[data-view="fallback"] #wt-catalog,
+html.wt-catalog-js .wt-catalog-shell:not([data-view="fallback"]) #wt-legacy-catalog {display:none!important;}
+.wt-catalog-loading {padding:12px 14px;margin:0 0 4px;border:1px solid #2d4868;border-radius:9px;background:#142740;color:#d8e7fd;font-size:13px;}
+.wt-catalog-loading p {margin:0;}
+.wt-catalog-loading .wt-back {margin:10px 0 0;}
 .wt-topic strong {overflow-wrap:normal;}
 
 </style>
@@ -164,12 +171,17 @@ main.container:has(.wt-catalog-enhanced) {padding-inline:0;}
     <main class="container main-content" style="width: 95%;">
       
       
-      <section class="section library">
-        <div class="wt-preview" id="wt-catalog" hidden>
+      <section class="section library wt-catalog-shell" data-view="loading">
+        <div class="wt-preview" id="wt-catalog">
           <div class="wt-hero">
             <header><h1>Well Testing Courses</h1><p>Pick a section or search by title or author.</p></header>
             <div class="wt-illustration" aria-hidden="true"></div>
           </div>
+          <div class="wt-catalog-loading" id="wt-catalog-loading">
+            <p id="wt-catalog-status" role="status">Loading courses…</p>
+            <button type="button" class="wt-back" id="wt-catalog-fallback" hidden>Open the basic course list</button>
+          </div>
+          <div id="wt-catalog-controls" hidden>
           <div class="wt-search" role="search" aria-label="Well Testing Courses">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16l5 5M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg>
             <input type="search" id="wt-title-search" aria-label="Search by title or author" placeholder="Search by title or author…">
@@ -197,9 +209,10 @@ main.container:has(.wt-catalog-enhanced) {padding-inline:0;}
           </section>
           <aside class="wt-resources" aria-label="Other Academy resources"><a href="../WTAcademy/Library/library.html">Digital Library</a><a href="community-courses.html">Community Courses</a></aside>
           <p class="wt-art-note">Card artwork is illustrative.</p>
+          </div>
         </div>
         <div id="wt-legacy-catalog">
-        <h2 class="section-title">Certifications</h2>
+        <h2 class="section-title" tabindex="-1">Certifications</h2>
         <p class="section-subtitle">Curated collection of well testing engineering Courses.</p>
         <p style="margin:10px 0 16px;"><a href="community-courses.html" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#3b82f6;color:#fff;text-decoration:none;">Structured Courses: browse or add a course &rarr;</a></p>
         <div class="search">
@@ -3128,6 +3141,23 @@ main.container:has(.wt-catalog-enhanced) {padding-inline:0;}
         </div>
     </footer>
 
+    <script>
+      (() => {
+        const shell = document.querySelector('.wt-catalog-shell');
+        const status = document.getElementById('wt-catalog-status');
+        const fallback = document.getElementById('wt-catalog-fallback');
+        fallback.addEventListener('click', () => {
+          shell.dataset.view = 'fallback';
+          document.querySelector('#wt-legacy-catalog h2').focus();
+        });
+        setTimeout(() => {
+          if (shell.dataset.view !== 'loading' || !fallback.hidden) return;
+          status.textContent = 'Courses are taking longer than usual to load.';
+          fallback.hidden = false;
+        }, 8000);
+      })();
+    </script>
+
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -3369,12 +3399,21 @@ document.querySelectorAll(".library-card").forEach(function(c){var a=c.querySele
 <script>
 (() => {
   'use strict';
-  const ready = () => setTimeout(init, 0); // Let existing DAQ/Software insertion and sharing finish first.
+  const shell = document.querySelector('.wt-catalog-shell');
+  const ready = () => setTimeout(() => {
+    if (shell.dataset.view !== 'loading') return;
+    try {
+      init();
+    } catch (error) {
+      document.getElementById('wt-catalog-status').textContent = 'The new course list could not load.';
+      document.getElementById('wt-catalog-fallback').hidden = false;
+      console.error('Learn catalog could not start:', error);
+    }
+  }, 0); // Let existing DAQ/Software insertion and sharing finish first.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });
   else ready();
 
   function init() {
-    const area = document.getElementById('wt-catalog');
     const source = document.getElementById('library-list');
     const picker = document.getElementById('wt-topics');
     const search = document.getElementById('wt-title-search');
@@ -3418,7 +3457,7 @@ document.querySelectorAll(".library-card").forEach(function(c){var a=c.querySele
         displayedSearch: `${title} ${author}`.toLowerCase(),
         share: details.querySelector('.ofu-share-btn') };
     }).filter(row => row.anchor && row.title);
-    if (!rows.length) return; // Leave the existing catalog visible if it cannot be enhanced.
+    if (!rows.length) throw new Error('No courses found in the basic course list.');
     for (const row of rows) {
       if (sizes.has(row.kind)) sizes.set(row.kind, sizes.get(row.kind) + 1);
     }
@@ -3537,9 +3576,9 @@ document.querySelectorAll(".library-card").forEach(function(c){var a=c.querySele
       } catch { /* Keep this tab usable if storage is unavailable. */ }
     }
     render();
-    area.closest('.section.library').classList.add('wt-catalog-enhanced');
-    area.hidden = false;
-    document.getElementById('wt-legacy-catalog').hidden = true;
+    document.getElementById('wt-catalog-loading').hidden = true;
+    document.getElementById('wt-catalog-controls').hidden = false;
+    shell.dataset.view = 'ready';
     window.addEventListener('hashchange', deepLink);
     window.addEventListener('storage', syncPins);
     if (location.hash) requestAnimationFrame(deepLink);

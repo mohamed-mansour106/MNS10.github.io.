@@ -17,6 +17,7 @@
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>#calendar{--fc-page-bg-color:#1e293b;--fc-neutral-bg-color:#263449;--fc-border-color:#334155}#calendar .fc-col-header-cell{background:#25344b}#calendar .fc-col-header-cell-cushion{color:#e2e8f0}@media(max-width:1024px){#schedule-section{padding-top:44px}}</style>
 </head>
 <body>
 
@@ -669,8 +670,10 @@
         <section id="schedule-section" class="tab-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
                 <h1>📅 Weekly & Monthly Schedule</h1>
+                <button type="button" id="lifeos-add-event" style="min-height:44px;flex:none" disabled>Add event</button>
             </div>
             
+            <p id="lifeos-calendar-status" role="status" style="margin-bottom:8px">Loading calendar…</p>
             <div id="calendar"></div>
 
 
@@ -702,7 +705,7 @@
 
                     <div style="margin-top: 15px; display: flex; align-items: center; gap: 10px;">
                         <input type="checkbox" id="event-reminder" style="width: 18px; height: 18px; cursor: pointer;">
-                        <label for="event-reminder" style="margin: 0; cursor: pointer; font-size: 13px;">Add Reminder 10 min before</label>
+                        <label for="event-reminder" style="margin: 0; cursor: pointer; font-size: 13px;">Remind me 10 min before (when LifeOS is open)</label>
                     </div>
 
 
@@ -715,7 +718,7 @@
 
         </section>
 
-        <script src="calendar/dist/index.global.min.js"></script>
+        <script src="fullcalendar-6.1.22.min.js" defer></script>
 
         
         
@@ -2449,7 +2452,7 @@
     <script src="js/ai-tools.js" defer></script>
     <script src="js/timeTrack.js" defer></script>
     <script src="js/jobtracker.js" defer></script>
-    <script src="js/calendar.js" defer></script>
+    <script src="calendar-fix.js" defer></script>
 
     <!-- Dashboard last (depends on all modules above) -->
     <script src="js/dashboard.js" defer></script>

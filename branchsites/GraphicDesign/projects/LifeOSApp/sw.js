@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.9";
+const CACHE_VERSION = "v1.0.10";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -37,7 +37,9 @@ const CORE_ASSETS = [
   "js/ai-tools.js",
   "js/timeTrack.js",
   "js/main.js",
-  "js/chart.umd.js"
+  "js/chart.umd.js",
+  "fullcalendar-6.1.22.min.js",
+  "calendar-fix.js"
 ];
 
 self.addEventListener("install", (event) => {

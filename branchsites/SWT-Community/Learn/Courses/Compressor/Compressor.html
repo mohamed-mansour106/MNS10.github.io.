@@ -728,6 +728,16 @@ main.main-content{min-width:0;max-width:100%}
 
 /* Use the lesson width for the two nested compressor procedure groups on narrow phones. */
 @media(max-width:360px){:is(#tab3,#tab4) .explain-modern>ul>li>.compressor-callout{margin-inline-start:calc(-25px - 1.15rem);}}
+#atlas-control-panel .compressor-ref-short{display:none;}
+@media(max-width:620px){
+    #tab4 #atlas-control-panel{margin-inline-start:calc(-25px - 1.15rem);}
+    #tab4 #atlas-control-panel>.compressor-callout{margin-inline-start:0;}
+    #atlas-control-panel .table-responsive-wrapper>table{min-width:0;width:100%;table-layout:fixed;}
+    #atlas-control-panel .table-responsive-wrapper>table :is(th,td){padding:.72rem .5rem;white-space:normal;overflow-wrap:anywhere;}
+    #atlas-control-panel .table-responsive-wrapper>table :is(th,td):first-child{width:5rem;box-sizing:border-box;white-space:nowrap;overflow-wrap:normal;}
+    #atlas-control-panel .compressor-ref-full{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+    #atlas-control-panel .compressor-ref-short{display:inline;}
+}
 
 /* Air Compressor module explainers */
 .compressor-module-video{margin:12px 0 20px;padding:clamp(10px,2vw,18px);border:1px solid #365777;background:#111e32;border-radius:14px;min-width:0;}
@@ -1045,15 +1055,15 @@ main.main-content{min-width:0;max-width:100%}
 <div class="video-container-modern"><img loading="lazy" decoding="async" src="img/AltasCopcoCompressor.jpeg" alt="Atlas Copco air compressor" style="width:100%;height:100%;object-fit:contain;"></div>
 
 <ul>
-<li>
+<li id="atlas-control-panel">
 <b><u>Control Panel</u></b>
 <div class="compressor-callout">
 <img loading="lazy" decoding="async" alt="Atlas Copco air compressor" src="img/AltasCopcoPanel.jpeg" style="width: 100%;"/>
 <div class="table-responsive-wrapper"><table>
 <thead>
-<th>References
-<th>Name
-</th></th></thead>
+<th scope="col"><span class="compressor-ref-full">References</span><span class="compressor-ref-short" aria-hidden="true">Ref.</span></th>
+<th scope="col">Name</th>
+</thead>
 <tbody>
 <tr>
 <td>1</td>

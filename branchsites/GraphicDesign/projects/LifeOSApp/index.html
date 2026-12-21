@@ -172,9 +172,13 @@
             <div class="menu-group" style="margin-top: auto;">SYSTEM</div>
             <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px; padding-bottom: 20px;">
                 <button type="button" id="lifeos-backup-export" style="min-height:44px">Export local backup</button>
+                <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Backups aren't encrypted. Keep them private.</p>
                 <input type="file" id="lifeos-backup-file" hidden accept=".json,application/json">
                 <button type="button" id="lifeos-backup-import" style="min-height:44px">Review a backup to restore</button>
-                <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances, goals, journal, Document Vault attachments, calendar, job applications, time logs, projects, courses and study notes. This file is not encrypted. Keep it private. Password Tracker and other sections aren't included.</p>
+                <details>
+                    <summary style="cursor:pointer;padding:12px 0;min-height:44px;font-size:14px;font-weight:600;color:var(--text-main)">Backup details</summary>
+                    <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances, goals, journal, Document Vault attachments, calendar, job applications, time logs, projects, courses and study notes. Password Tracker and other sections aren't included.</p>
+                </details>
                 
             </div>
         </nav>

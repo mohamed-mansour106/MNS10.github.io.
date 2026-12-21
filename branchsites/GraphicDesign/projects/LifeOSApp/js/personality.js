@@ -176,8 +176,8 @@ const Personality = {
         if (!data || Array.isArray(data)) return; 
         document.getElementById('display-name').innerText = data.name || "Mohamed Mansour";
         document.getElementById('display-title').innerText = data.title || "Well Testing Field Operator";
-        document.getElementById('display-Mail').innerText = data.Mail || "MohamedMansour10060@gmail.com";
-        document.getElementById('display-phone').innerText = data.phone || "+971503537994";
+        document.getElementById('display-Mail').innerText = data.Mail || "";
+        document.getElementById('display-phone').innerText = data.phone || "";
         document.getElementById('display-archetype').innerText = data.archetype || "The Strategist";
         
         const initial = data.name ? data.name.charAt(0).toUpperCase() : "M";

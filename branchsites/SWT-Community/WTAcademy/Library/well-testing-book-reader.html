@@ -43,5 +43,24 @@
     <div id="book-stage" role="region" aria-label="PDF viewing area" tabindex="0"></div>
     <noscript>Use the Download PDF link to read the guide without JavaScript.</noscript>
   </main>
+
+<script>
+/* Shared Ask the Academy entry point; no effect outside the Academy allowlist. */
+(() => {
+  'use strict';
+  const base = location.pathname.startsWith('/MNS10.github.io./') ? '/MNS10.github.io./' : '/';
+  const prefix = base + 'branchsites/SWT-Community/';
+  if (!location.pathname.startsWith(prefix) || window.top !== window) return;
+  let path;
+  try { path=decodeURIComponent(location.pathname.slice(prefix.length)); } catch { return; }
+  if (!/^(?:WTAcademy|Learn)\//i.test(path) && !/^(?:Simulators\.html|daq\.html|simulator\/(?:index\.html)?|offshore-simulator\/(?:index\.html|choke-manifold-assembly\.html)?|simulator-guide\/(?:index\.html)?)$/i.test(path)) return;
+  if (/(?:^|\/)(?:quiz\d*|exam\d*|final[-_]exam|assessment)(?:[\/. _-]|$)/i.test(path)) return;
+  if (document.getElementById('ofu-academy-chat-entry')) return;
+  const s = document.createElement('script');
+  s.id='ofu-academy-chat-entry'; s.type='module';
+  s.src=prefix+'WTAcademy/academy-chat-launcher.js?v=1';
+  document.head.append(s);
+})();
+</script>
 </body>
 </html>

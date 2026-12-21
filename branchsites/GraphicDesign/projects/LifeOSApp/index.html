@@ -146,8 +146,8 @@
                 <button type="button" id="lifeos-backup-export" style="min-height:44px">Export local backup</button>
                 <input type="file" id="lifeos-backup-file" hidden accept=".json,application/json">
                 <button type="button" id="lifeos-backup-import" style="min-height:44px">Review a backup to restore</button>
-                <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances, goals and journal. Keep the JSON file private. Passwords, Vault files and other sections aren't included.</p>
-                <p id="lifeos-backup-status" role="status" style="font-size:12px;line-height:1.5;color:var(--text-main,white);margin:0"></p>
+                <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances, goals, journal and Document Vault, including attachments. This file is not encrypted. Keep it private. Password Tracker and other sections aren't included.</p>
+                
             </div>
         </nav>
     </aside>
@@ -158,7 +158,7 @@
     <!-- ═══════════════════════════════════════════════════ -->
     <dialog id="lifeos-restore" aria-labelledby="lifeos-restore-title" style="width:min(520px,calc(100% - 30px));max-height:80vh;overflow:auto;background:#161b2a;color:#f1f5f9;border:1px solid #64748b;border-radius:14px;padding:22px;margin:auto">
         <h2 id="lifeos-restore-title" style="margin:0 0 8px">Review restore</h2>
-        <p>Only missing items will be added. Items already on this device won't be replaced.</p>
+        <p>Only missing items will be added. Items already on this device won't be replaced. Restore only a backup you created or trust.</p>
         <ul id="lifeos-restore-preview" style="padding-inline-start:23px;margin:14px 0;line-height:1.6"></ul>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
             <button id="lifeos-restore-apply" type="button" style="min-height:44px">Restore missing items</button>
@@ -166,6 +166,7 @@
         </div>
     </dialog>
 
+    <p id="lifeos-backup-status" role="status" aria-live="polite" style="position:fixed;z-index:950;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);background:#161b2a;color:#f1f5f9;border:1px solid #64748b;border-radius:8px;padding:10px 13px;font-size:13px;line-height:1.45;margin:0" hidden></p>
     <main class="content-area">
         <script src="js/chart.umd.js"></script>
 
@@ -881,7 +882,7 @@
                 </select>
             </div>
 
-            <div id="preview-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; justify-content:center; align-items:center;">
+            <div id="preview-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:10001; justify-content:center; align-items:center;">
                 <div style="position:relative; width:80%; height:80%; background:var(--sidebar-bg); border-radius:12px; padding:20px; display:flex; flex-direction:column;">
                     <button onclick="Vault.closePreview()" style="position:absolute; top:-15px; right:-15px; background:var(--danger); color:white; border:none; border-radius:50%; width:35px; height:35px; cursor:pointer; font-weight:bold;">X</button>
                     <h2 id="preview-title" style="color:white; margin-bottom:15px; font-size:18px;"></h2>
@@ -900,12 +901,12 @@
                     <div id="storage-bar" style="width: 0%; background: var(--accent); height: 100%; transition: width 0.5s;"></div>
                 </div>
                 <p style="font-size: 10px; color: #64748b; margin-top: 8px;">
-                    <i class="fa-solid fa-circle-info"></i> Files are stored in this browser for offline access, without encryption. Don't use this section for sensitive documents. Keep separate copies of important files; local backups don't include them.
+                    <i class="fa-solid fa-circle-info"></i> Files stay in this browser without encryption. Local backups include these files and are not encrypted either. Keep the backup private and keep a separate copy of important documents.
                 </p>
             </div>
 
-            <div id="vault-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; justify-content:center; align-items:center;">
-                <div style="background: var(--sidebar-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border); width: 400px;">
+            <div id="vault-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:10001; justify-content:center; align-items:center;">
+                <div style="background: var(--sidebar-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border); width: min(400px, calc(100% - 24px)); max-height: calc(100% - 30px); overflow:auto;">
                     <h2 style="color: white; margin-bottom: 20px;">Document Details</h2>
                     <form id="vault-form">
                         <input type="hidden" id="doc-id">
@@ -922,7 +923,9 @@
                         </select>
                         <textarea id="doc-notes" placeholder="Notes (Optional)..."
                             style="width:100%; margin-bottom:15px; padding:10px; background:#1e293b; border:1px solid var(--border); color:white; border-radius:5px; height: 80px; resize: none;"></textarea>
-                        <input type="file" id="doc-file" style="width:100%; margin-bottom:20px; color:var(--text-dim);">
+                        <label for="doc-file" style="display:block;margin-bottom:7px">Attach an image or PDF (optional)</label>
+                        <input type="file" id="doc-file" accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.bmp,.heic,.heif,.avif,.tif,.tiff" style="width:100%; margin-bottom:10px; color:var(--text-dim);">
+                        <p id="doc-file-status" role="status" style="font-size:12px;line-height:1.5;color:#fcd34d;margin:0 0 10px"></p>
                         <div style="display:flex; gap:10px;">
                             <button type="submit" style="flex:1; background:var(--accent); color:white; border:none; padding:10px; border-radius:6px; cursor:pointer;">Save</button>
                             <button type="button" onclick="Vault.closeModal()" style="flex:1; background:transparent; border:1px solid var(--border); color:white; border-radius:6px; cursor:pointer;">Cancel</button>
@@ -2457,8 +2460,8 @@
     <script src="js/finance.js" defer></script>
     <script src="js/reports.js" defer></script>
     <script src="analysis-fix.js" defer></script>
-    <script src="js/vault.js" defer></script>
-    <script src="backup-safe.js" defer></script>
+    <script src="document-vault.js" defer></script>
+    <script src="backup-with-vault.js" defer></script>
     <script src="planner-fix.js" defer></script>
     <script src="js/goal.js" defer></script>
     <script src="js/personality.js" defer></script>

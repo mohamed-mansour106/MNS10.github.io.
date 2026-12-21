@@ -113,7 +113,7 @@ const questions = [
     "explanation": "The controls need them."
   },
   {
-    "question": "What should be written for the new set up?",
+    "question": "What should be written for the new setup?",
     "options": [
       "A poem",
       "An emergency plan",

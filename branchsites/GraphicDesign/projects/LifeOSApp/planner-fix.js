@@ -222,6 +222,7 @@ const Planner = {
                 const newTask = {
                     id: 'task-cal-' + event.id,
                     calendarId: event.id, // مرجع للـ ID الأصلي في الكالندر
+                    ...(event.projectLink ? {projectLink:event.projectLink} : {}),
                     title: event.title,
                     status: 'todo',
                     tag: category,
@@ -411,78 +412,45 @@ const Planner = {
         }
 
         this.saveAndRender();
+        if (newStatus === 'done' && !wasDone) {
+            try {
+                const result = ProjectCompletion.sync([task]);
+                this.reportProjectSync(result.updated ? 'Linked project progress updated.' : result.missing ? 'Done in Planner. The linked project subtask could not be located.' : '');
+            } catch {this.reportProjectSync('Done in Planner. Project progress could not be updated.');}
+        }
     },
 
-    // ميزة الأرشفة: تخفي المهام المنتهية من البورد لكن تتركها في الـ LocalStorage
+    reportProjectSync(message) {
+        const status = document.getElementById('project-sync-status');
+        status.textContent=message; status.hidden=!message;
+    },
+
     archiveDone() {
-        if (confirm("Move completed tasks to history and sync with projects?")) {
-            // 1. جلب المهمات التي ستتم أرشفتها الآن (التي حالتها done وليست مؤرشفة بعد)
-            const tasksToArchive = this.tasks.filter(task => task.status === 'done' && !task.archived);
-
-            // 2. تحديث حالة هذه المهمات في المشاريع الهندسية
-            tasksToArchive.forEach(task => {
-                this.syncTaskCompletionToProject(task.title);
-            });
-
-            // 3. تنفيذ عملية الأرشفة المعتادة في الـ Planner
-            this.tasks = this.tasks.map(task => {
-                if (task.status === 'done') {
-                    return { ...task, archived: true };
-                }
-                return task;
-            });
-
-            this.saveAndRender();
-            alert("Tasks archived and project progress updated!");
-        }
+        const tasks = this.tasks.filter(task => task.status === 'done' && !task.archived);
+        if (!tasks.length) {alert('No new completed tasks to archive.');return;}
+        if (!confirm('Move completed tasks to history and check linked project progress?')) return;
+        let summary;
+        try {
+            const check=ProjectCompletion.sync(tasks);
+            summary=check.updated ? ` Updated ${check.updated} project subtask(s).` : check.linked ? ' Matched project subtasks were already complete.' : '';
+            if (check.missing) summary+=` ${check.missing} project link(s) could not be matched.`;
+        } catch {summary=' Project progress could not be checked.';}
+        for (const task of tasks) task.archived=true;
+        this.saveAndRender();
+        alert(`Archived ${tasks.length} task(s).${summary}`);
     },
 
-    // دالة وسيطة للبحث عن المهمة في المشاريع وتحديثها
-    syncTaskCompletionToProject(fullTitle) {
-        // Expected Format: "Category: Project Name | Main Task: Subtask"
-        if (!fullTitle.includes('|') || !fullTitle.includes(':')) return;
-
+    repairLinkedHistory() {
+        const tasks = this.tasks.filter(task => task.status === 'done' && task.archived);
         try {
-            const parts = fullTitle.split('|');
-            let projectName = parts[0].trim();
-
-            // FIX: If the project name part contains a colon (the Category Tag), 
-            // we take only the part after the colon.
-            if (projectName.includes(':')) {
-                projectName = projectName.split(':')[1].trim();
+            const preview=ProjectCompletion.sync(tasks,{preview:true});
+            if (!preview.updated) {
+                alert(preview.missing ? `No changes. ${preview.missing} archived project link(s) could not be matched safely.` : 'No archived project progress needs repair.');return;
             }
-
-            const rest = parts[1].trim();
-            const [mainTaskName, subtaskName] = rest.split(':').map(s => s.trim());
-
-            const projects = Projects.getProjects();
-
-            const project = projects.find(p => p.title === projectName);
-            
-            if (!project) {
-                console.log("Project not found:", projectName);
-                return;
-            }
-
-            const mainTask = project.tasks.find(t => t.text === mainTaskName);
-            if (!mainTask) return;
-
-            const subtask = mainTask.subtasks.find(s => s.text === subtaskName);
-            if (subtask) {
-                subtask.done = true;
-                Projects.save(projects); // This saves and updates your charts
-                
-                // UI Refresh if you're currently looking at the project
-                if (Projects.currentProjectId === project.id) {
-                    renderMainTasksUI();
-                    if (Projects.currentTaskId === mainTask.id) {
-                        renderSubtasksUI();
-                    }
-                }
-            }
-        } catch (err) {
-            console.error("Sync Error:", err);
-        }
+            if (!confirm(`Mark ${preview.updated} matched project subtask(s) complete from Work History? No tasks will be unarchived or deleted.`)) return;
+            const result=ProjectCompletion.sync(tasks);
+            alert(`Updated ${result.updated} project subtask(s).${result.missing ? ` ${result.missing} link(s) could not be matched safely.` : ''}`);
+        } catch {alert('Archived tasks were not changed. Could not check linked project progress.');}
     },
 
     // NEW FUNCTION TO CLEAR ARCHIVE

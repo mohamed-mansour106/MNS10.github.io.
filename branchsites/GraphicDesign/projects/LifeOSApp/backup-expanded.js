@@ -27,11 +27,12 @@
   const timeText = x => typeof x==='string' && x.length<=60 && /^\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d{1,3})?)?(?:Z|[+-]\d\d:\d\d)?)?$/.test(x) && Number.isFinite(Date.parse(x));
   const emptyDay = x => x===''||dayText(x);
   const color = x => typeof x==='string'&&/^(?:#[A-Fa-f0-9]{3,8}|[a-zA-Z]{1,20})$/.test(x);
-  const calendarRule = e => fields(e,['id','title','start','end','allDay','backgroundColor','borderColor','reminder','notified','color']) && (idText(e.id)||idNum(e.id)) && small(e.title) && timeText(e.start) && optional(e,'end',v=>v===null||timeText(v)) && ['allDay','reminder','notified'].every(k=>optional(e,k,bool)) && ['backgroundColor','borderColor','color'].every(k=>optional(e,k,color));
+  const projectLink = l => fields(l,['projectId','mainTaskId','subtaskId']) && idNum(l.projectId) && idNum(l.mainTaskId) && idText(l.subtaskId);
+  const calendarRule = e => fields(e,['id','title','start','end','allDay','backgroundColor','borderColor','reminder','notified','color','projectLink']) && (idText(e.id)||idNum(e.id)) && small(e.title) && timeText(e.start) && optional(e,'end',v=>v===null||timeText(v)) && ['allDay','reminder','notified'].every(k=>optional(e,k,bool)) && ['backgroundColor','borderColor','color'].every(k=>optional(e,k,color)) && optional(e,'projectLink',projectLink);
   const jobRule = j => fields(j,['id','company','role','cvLink','source','sourceDetail','appliedDate','status','salary','notes','lastFollowUp']) && idNum(j.id) && short(j.company)&&short(j.role)&&timeText(j.appliedDate) && ['Applied','Interview','Rejected','Offer'].includes(j.status) && ['cvLink','source','sourceDetail','notes'].every(k=>optional(j,k,short)) && optional(j,'salary',money) && optional(j,'lastFollowUp',v=>v===null||v===''||timeText(v));
   const rating = v => v===null||Number.isInteger(v)&&v>=1&&v<=5;
   const timeRule = r => fields(r,['id','category','type','date','duration','mood','focus','timestamp','workType','outcome']) && idNum(r.id) && ['oil','study','business','personal'].includes(r.category)&&short(r.type)&&dayText(r.date)&&Number.isSafeInteger(r.duration)&&Math.abs(r.duration)<=525600 && ['mood','focus'].every(k=>optional(r,k,rating)) && ['workType','outcome'].every(k=>optional(r,k,short)) && optional(r,'timestamp',timeText);
-  const subRule = t => fields(t,['text','done'])&&small(t.text)&&bool(t.done);
+  const subRule = t => fields(t,['text','done','id'])&&small(t.text)&&bool(t.done)&&optional(t,'id',idText);
   const projectTask = t => fields(t,['id','text','subtasks'])&&idNum(t.id)&&small(t.text)&&Array.isArray(t.subtasks)&&t.subtasks.length<=5000&&t.subtasks.every(subRule);
   const projectRule = p => fields(p,['id','title','tag','description','tasks','progress','completed','status'])&&idNum(p.id)&&small(p.title)&&list(p.tasks,projectTask)&&['tag','description','status'].every(k=>optional(p,k,small))&&optional(p,'progress',money)&&optional(p,'completed',bool);
   const courseRule = c => fields(c,['id','name','instructor','date','expiry'])&&idNum(c.id)&&small(c.name)&&optional(c,'instructor',small)&&['date','expiry'].every(k=>optional(c,k,emptyDay));
@@ -51,9 +52,9 @@
     userProjects:['Projects',v=>list(v,projectRule)],
     userCourses:['Courses',v=>list(v,courseRule)],
     userStudies:['Study notes',v=>list(v,studyRule)],
-    userTasks: ['Daily planner', v => list(v,x=>fields(x,['id','title','status','tag','priority','archived','completedAt','source','calendarId']) &&
+    userTasks: ['Daily planner', v => list(v,x=>fields(x,['id','title','status','tag','priority','archived','completedAt','source','calendarId','projectLink']) &&
       (idText(x.id)||idNum(x.id)) && small(x.title) && ['todo','doing','done'].includes(x.status) && optional(x,'tag',small) && optional(x,'priority',small) &&
-      optional(x,'archived',v=>typeof v==='boolean') && optional(x,'completedAt',v=>v===null||small(v)) && optional(x,'source',small) && optional(x,'calendarId',v=>idText(v)||idNum(v)))],
+      optional(x,'archived',v=>typeof v==='boolean') && optional(x,'completedAt',v=>v===null||small(v)) && optional(x,'source',small) && optional(x,'calendarId',v=>idText(v)||idNum(v)) && optional(x,'projectLink',projectLink))],
     userHabits: ['Habits', v => list(v,x=>fields(x,['id','name','completed','history']) && (idText(x.id)||idNum(x.id)) && small(x.name) &&
       typeof x.completed==='boolean' && Array.isArray(x.history) && x.history.length<=20000 && x.history.every(d=>typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))],
     os_finance_v3: ['Finances', finance],

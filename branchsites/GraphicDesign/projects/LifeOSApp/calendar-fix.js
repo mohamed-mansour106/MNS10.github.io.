@@ -137,6 +137,12 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!title || !selectedDate || !startTimeManual || endTimeManual < startTimeManual) {
             alert('Enter an event name, a date and a start time. End time must not be before start time.');return;
         }
+        let link;
+        if (window.tempSubtaskLink) {
+            try { link = ProjectCompletion.saveCalendarLink(window.tempSubtaskLink); }
+            catch { alert('Could not save the project link. No event was added.');return; }
+            if (!link) { alert('This project subtask changed. Close this form and open it again from Projects.');return; }
+        }
         if (hasReminder && supportsNotifications && Notification.permission === 'default') {
             Notification.requestPermission().catch(()=>{});
         }
@@ -154,7 +160,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 backgroundColor: selectedColor,
                 borderColor: selectedColor,
                 reminder: hasReminder,
-                notified: false
+                notified: false,
+                ...(link ? {projectLink:link} : {})
             };
 
             calendar.addEvent(newEvent);

@@ -883,6 +883,7 @@
         <!-- ─────────────────────────────────────────────── -->
         <section id="planning" class="tab-content">
 
+            <p id="project-sync-status" role="status" hidden style="margin:0 0 14px;color:#bfdbfe"></p>
             <div id="xp-toast" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;"></div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;" class="lifeos-planner-header">
@@ -917,6 +918,7 @@
                                 style="background:none; border:none; color:white; font-size:20px; cursor:pointer;">&times;</button>
                         </div>
                     </div>
+                    <button type="button" onclick="Planner.repairLinkedHistory()" style="min-height:44px;margin-bottom:10px">Repair linked project progress</button>
                     <div id="history-content"></div>
                 </div>
             </div>
@@ -2694,6 +2696,7 @@
     <script src="analysis-fix.js" defer></script>
     <script src="document-vault.js" defer></script>
     <script src="backup-expanded.js" defer></script>
+    <script src="los-project-completion.js" defer></script>
     <script src="planner-fix.js" defer></script>
     <script src="js/goal.js" defer></script>
     <script src="js/personality.js" defer></script>

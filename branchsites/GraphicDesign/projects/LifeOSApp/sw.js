@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.29-los-dashboard-fixes-1";
+const CACHE_VERSION = "v1.0.30-los-project-sync-1";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -29,6 +29,7 @@ const CORE_ASSETS = [
   "backup-expanded.js",
   "document-vault.js",
   "planner-fix.js",
+  "los-project-completion.js",
   "js/goal.js",
   "js/personality.js",
   "js/habits.js",

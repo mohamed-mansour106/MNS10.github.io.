@@ -672,7 +672,10 @@ function openCalendarForSubtask(subIndex) {
     const metadata = {
         projectId: project.id,
         mainTaskId: task.id,
-        subtaskIndex: subIndex
+        subtaskIndex: subIndex,
+        subtaskId: subtask.id,
+        originalName: subtask.text,
+        snapshot: JSON.stringify(task.subtasks)
     };
 
     document.getElementById('event-title-input').value = combinedTitle;

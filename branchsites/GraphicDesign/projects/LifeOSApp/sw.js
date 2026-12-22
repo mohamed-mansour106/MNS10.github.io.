@@ -69,6 +69,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || !url.href.startsWith(self.registration.scope)) return;
+  if (url.pathname.startsWith(new URL("online-account/", self.registration.scope).pathname)) return;
 
   if (request.mode === "navigate") {
     event.respondWith((async () => {

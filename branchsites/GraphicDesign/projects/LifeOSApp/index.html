@@ -156,6 +156,10 @@
 #habit-schedule-dialog{color:#e2e8f0;background:#192439;border:1px solid #4c6484;border-radius:14px;width:min(450px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 24px);padding:15px;overflow:auto;margin:auto;box-shadow:0 20px 48px #0009}#habit-schedule-dialog::backdrop{background:#050913bd}#habit-schedule-dialog h3{margin:0 0 10px}#habit-schedule-dialog form{display:grid;gap:10px}#habit-schedule-dialog form label{display:grid;gap:4px;font-size:13px}#habit-schedule-dialog input:not([type=checkbox]),#habit-schedule-dialog select{color:#f1f5f9;background:#0f182c;border:1px solid #4a6080;border-radius:7px;padding:8px;width:100%;min-width:0;min-height:40px}#habit-schedule-dialog #habit-reminder-row{display:flex;gap:8px;align-items:center}#habit-schedule-dialog #habit-weekdays{display:flex;gap:4px;flex-wrap:wrap;border:0;padding:0}#habit-schedule-dialog #habit-weekdays[hidden]{display:none}#habit-schedule-dialog #habit-weekdays label{padding:5px;min-width:34px;text-align:center;justify-items:center;background:#263852;border-radius:6px}#habit-schedule-dialog .habit-dates,#habit-schedule-dialog .habit-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}#habit-schedule-dialog .habit-actions button{min-height:44px;padding:7px 8px;border-radius:7px;background:#2c435f;color:white}#habit-schedule-dialog .habit-actions [type=submit]{background:#2563eb}#habit-schedule-dialog small,#habit-schedule-status{font-size:12px;color:#becce3}#habit-schedule-status:empty,#habit-reminder-banner:empty{display:none}
 #habit-list .habit-scheduled-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;padding:9px;background:#0f172a;border-radius:8px;border-left:3px solid #3b82f6;margin-bottom:7px;overflow-wrap:anywhere}#habit-list .habit-scheduled-row.habit-checked{border-left-color:#10b981}#habit-list .habit-scheduled-row time,#habit-list .habit-scheduled-row small{display:block;color:#aac5e9;font-size:12px}#habit-list .habit-name-button{display:block;background:none;padding:3px 0;color:#f1f5f9;font-weight:650;text-align:start;overflow-wrap:anywhere}#habit-list .habit-controls{display:flex;align-items:center;gap:2px}#habit-list .habit-controls button,#habit-list .habit-controls label{display:grid;place-items:center;width:36px;min-height:44px;border-radius:6px;padding:0;background:none;color:#fcd34d;font-size:17px}#habit-list .habit-controls button:last-child{color:#fca5a5}#habit-list .habit-controls input{width:17px;height:17px}#habit-reminder-banner{background:#2b3047;color:#fff0ad;border:1px solid #8b7744;margin:0 0 8px;padding:8px;border-radius:7px;font-size:13px}#habit-list .habit-group-label{margin:8px 0;color:#adc4e7;font-size:12px}#habit-global-reminder{position:fixed;z-index:950;bottom:20px;left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 30px));padding:10px 13px;border-radius:8px;border:1px solid #8b7744;background:#262c41;color:#fff0ad;font-size:14px}#habit-global-reminder:empty{display:none}
 </style>
+<style>
+#projects .projects-heading,#projects .project-board-heading{gap:10px;min-width:0}#projects :is(h1,h2,h3,.project-item-name){min-width:0;overflow-wrap:anywhere}#projects .project-line-action{background:#172a43;border:1px solid #4a7197;border-radius:7px;color:#bfdbfe;font:inherit;font-size:12px;font-weight:700;padding:0 9px;min-height:44px;white-space:nowrap;flex:none}#projects .project-row-controls{display:flex;align-items:center;gap:8px;flex:none}#projects .project-subtask-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px!important}#projects .project-subtask-name{min-width:0;align-items:start!important}#projects .project-subtask-name input{flex:none;margin-top:4px}#projects .project-subtask-row .project-row-controls{gap:7px!important}#projects .project-board-input input{box-sizing:border-box;min-width:0;flex:1 1 0;width:0}#projects .project-board-input button{flex:0 0 44px;padding:0;min-height:44px;font-size:18px}#projects #main-tasks-grid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))!important}#projects .projects-heading button{flex:none;min-height:44px}#projects .project-icon-action{border:0;background:transparent;padding:0;display:grid;place-items:center;width:34px;min-height:44px;flex:none}#projects .project-calendar-action{color:#38bdf8}#projects .project-delete-action{color:#ef4444}#project-edit-dialog{width:min(415px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 22px);overflow:auto;background:#1e293b;color:#f1f5f9;border:1px solid #526984;border-radius:12px;padding:16px;margin:auto}#project-edit-dialog::backdrop{background:#020617b8}#project-edit-dialog h2{margin:0 0 12px}#project-edit-dialog input{width:100%;box-sizing:border-box;border:1px solid #536884;background:#0f172a;color:#fff;padding:9px;border-radius:6px;min-height:44px;margin:4px 0 10px}#project-edit-error{font-size:13px;color:#fde68a}#project-edit-error:empty{display:none}#project-edit-dialog .project-edit-buttons{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}#project-edit-dialog .project-edit-buttons button{min-height:44px;padding:8px 15px;border-radius:7px;color:white;background:#304763}#project-edit-dialog .project-edit-buttons [type=submit]{background:#2563eb}
+@media(max-width:768px){#projects .projects-heading{flex-wrap:wrap}#projects .project-board-heading{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:start!important}#projects .project-board-input{width:100%}#projects :is(#tasks-selection-area,#subtasks-selection-area){padding:clamp(11px,4vw,18px)!important}#projects #projects-grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))!important}}
+</style>
 </head>
 <body>
 
@@ -1996,7 +2000,7 @@
         <!-- ENGINEERING PROJECTS                            -->
         <!-- ─────────────────────────────────────────────── -->
         <section id="projects" class="tab-content">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <div class="projects-heading" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
                 <h1>🚀 Engineering Projects</h1>
                 <button onclick="openProjectModal()">
                     <i class="fa-solid fa-plus"></i> New Project
@@ -2019,11 +2023,11 @@
 
             <!-- Task Area -->
             <div id="tasks-selection-area" style="margin-top:30px; display:none; background:#1e293b; padding:20px; border-radius:12px; border:1px solid #334155;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <div class="project-board-heading" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
                     <h2 style="color:#38bdf8; margin:0;">📋 Tasks: <span id="selected-project-name" style="color:white;"></span></h2>
-                    <div style="display:flex; gap:8px;">
-                        <input type="text" id="quick-task-input" placeholder="New Task..." style="padding:6px 12px; background:#0f172a; border:1px solid #334155; color:white; border-radius:6px; font-size:13px;">
-                        <button onclick="addQuickTask()" style="background:#38bdf8; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">+</button>
+                    <div class="project-board-input" style="display:flex; gap:8px;">
+                        <input type="text" id="quick-task-input" aria-label="New task name" placeholder="New Task..." style="padding:6px 12px; background:#0f172a; border:1px solid #334155; color:white; border-radius:6px; font-size:13px;">
+                        <button type="button" aria-label="Add task" onclick="addQuickTask()" style="background:#38bdf8; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">+</button>
                     </div>
                 </div>
                 <div id="main-tasks-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:15px;"></div>
@@ -2031,17 +2035,26 @@
 
             <!-- Subtask Area -->
             <div id="subtasks-selection-area" style="margin-top:20px; display:none; background:#0f172a; padding:20px; border-radius:12px; border:1px solid #334155;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #334155; padding-bottom:10px;">
+                <div class="project-board-heading" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #334155; padding-bottom:10px;">
                     <h2 style="color:#22c55e; font-size:18px; margin:0;">🛠 Subtasks: <span id="selected-task-name" style="color:white;"></span></h2>
-                    <div style="display:flex; gap:8px;">
-                        <input type="text" id="quick-subtask-input" placeholder="New Subtask..." style="padding:6px 12px; background:#1e293b; border:1px solid #334155; color:white; border-radius:6px; font-size:13px;">
-                        <button onclick="addQuickSubtask()" style="background:#22c55e; border:none; border-radius:6px; cursor:pointer; color:white; font-weight:bold;">+</button>
+                    <div class="project-board-input" style="display:flex; gap:8px;">
+                        <input type="text" id="quick-subtask-input" aria-label="New subtask name" placeholder="New Subtask..." style="padding:6px 12px; background:#1e293b; border:1px solid #334155; color:white; border-radius:6px; font-size:13px;">
+                        <button type="button" aria-label="Add subtask" onclick="addQuickSubtask()" style="background:#22c55e; border:none; border-radius:6px; cursor:pointer; color:white; font-weight:bold;">+</button>
                     </div>
                 </div>
                 <div id="subtasks-display-list"></div>
             </div>
         </section>
 
+        <dialog id="project-edit-dialog" aria-labelledby="project-edit-heading">
+            <form id="project-edit-form">
+                <h2 id="project-edit-heading">Edit</h2>
+                <label for="project-edit-name" id="project-edit-name-label">Name</label><input id="project-edit-name" required dir="auto" autofocus>
+                <div id="project-edit-tag-wrap" hidden><label for="project-edit-tag">Tag</label><input id="project-edit-tag" dir="auto"></div>
+                <p id="project-edit-error" role="status"></p>
+                <div class="project-edit-buttons"><button type="button" id="project-edit-cancel">Cancel</button><button type="submit">Save</button></div>
+            </form>
+        </dialog>
         <!-- Project Modal -->
         <div id="projectModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; justify-content:center; align-items:center;">
             <div style="background:#1e293b; padding:25px; border-radius:12px; width:90%; max-width:400px; border:1px solid #334155;">
@@ -2686,7 +2699,7 @@
     <script src="js/focus.js" defer></script>
     <script src="ideas-stacked.js" defer></script>
     <script src="js/mindmap.js" defer></script>
-    <script src="js/project.js" defer></script>
+    <script src="los-project-edit.js" defer></script>
     <script src="js/study.js" defer></script>
     <script src="js/journals.js" defer></script>
     <script src="js/filemanager.js" defer></script>

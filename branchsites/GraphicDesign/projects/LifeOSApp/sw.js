@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.27-los-daily-habits-1";
+const CACHE_VERSION = "v1.0.28-los-project-edit-1";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -43,7 +43,7 @@ const CORE_ASSETS = [
   "ideas-stacked.js",
   "js/mindmap.js",
   "dashboard-data.js",
-  "js/project.js",
+  "los-project-edit.js",
   "js/study.js",
   "js/journals.js",
   "js/filemanager.js",

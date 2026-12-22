@@ -63,6 +63,37 @@
 </style>
 <link rel="stylesheet" href="weekly-review.css">
 <script src="weekly-review.js" defer></script>
+<style>
+.finance-period-box,.finance-period-sheet:not([open]){display:none}
+@media(max-width:768px){
+ #financial.finance-period-ready .finance-period-native{display:none!important}
+ #financial.finance-period-ready .finance-period-box{display:grid;width:100%;gap:5px;min-width:0}
+ .finance-period-caption{font-size:13px;color:var(--text-dim);font-weight:650}
+ .finance-period-trigger{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:0 11px;min-height:48px;font-size:16px}
+ .finance-period-trigger svg{width:18px;height:18px;color:#bcd7ff;flex:none}
+ .finance-period-trigger .finance-period-caret{margin-inline-start:auto}
+ .finance-period-trigger,.finance-period-sheet button{border:1px solid #34445b;border-radius:8px;background:#111a2a;color:#f1f6ff;font:inherit;font-weight:650;cursor:pointer;min-height:44px;box-shadow:none;line-height:1.3}
+ .finance-period-trigger{min-height:48px;font-size:16px}
+ .finance-period-trigger:focus-visible,.finance-period-sheet button:focus-visible{outline:2px solid #a7cbff;outline-offset:2px}
+ .finance-period-sheet{width:min(100%,480px);max-width:100%;max-height:100dvh;position:fixed;inset:auto 0 0;margin:0 auto;padding:0;border:1px solid #435674;border-bottom:0;border-radius:20px 20px 0 0;background:#1a2536;color:#f1f6ff;overscroll-behavior:contain;overflow:auto}
+ .finance-period-sheet::backdrop{background:#060b15ba}
+ .finance-period-body{padding:12px 16px max(14px,env(safe-area-inset-bottom))}
+ .finance-period-grab{width:34px;height:4px;background:#627995;border-radius:8px;margin:0 auto 7px}
+ .finance-period-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .finance-period-head h2{font-size:21px;letter-spacing:-.02em;margin:0}
+ .finance-period-head button{min-width:44px;padding:0;font-size:19px}
+ .finance-period-hint{color:#b0bed0;font-size:12px;margin:1px 0 9px}
+ .finance-period-sheet fieldset{margin:0 0 9px;padding:0;border:0;min-width:0}
+ .finance-period-sheet legend{font-size:12px;font-weight:700;color:#b0bed0;padding:0;margin:0 0 5px}
+ .finance-period-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .finance-period-choices button{padding:0 3px}
+ .finance-period-choices button[aria-pressed=true]{color:#e9f3ff;background:#244777;border-color:#80b4ff}
+ .finance-period-choices button[aria-pressed=true]::before{content:'✓ ';color:#bcddff}
+ .finance-period-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7px;padding-top:4px}
+ .finance-period-actions button{padding:0 6px;color:#bcd7ff}
+ .finance-period-actions .finance-period-apply{background:#2b68cf;border-color:#70a5f8;color:#f1f6ff}
+}
+</style>
 </head>
 <body>
 
@@ -1631,9 +1662,26 @@
 
             <!-- Header Controls -->
             <div class="card finance-controls" style="display:flex; justify-content:space-between; align-items:center; padding:15px; margin-bottom:20px;">
-                <div style="display:flex; gap:10px;">
+                <div class="finance-period-native" style="display:flex; gap:10px;">
                     <select id="fin-year" onchange="Finance.render()" style="padding:8px; background:#0f172a; color:white; border:1px solid #334155; border-radius:4px;"></select>
                     <select id="fin-month" onchange="Finance.render()" style="padding:8px; background:#0f172a; color:white; border:1px solid #334155; border-radius:4px;"></select>
+                </div>
+                <div class="finance-period-box">
+                    <span class="finance-period-caption" id="finance-period-label">Month and year</span>
+                    <button class="finance-period-trigger" type="button" id="finance-period-open" aria-haspopup="dialog" aria-labelledby="finance-period-label finance-period-value">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg>
+                        <span id="finance-period-value"></span><span class="finance-period-caret" aria-hidden="true">⌄</span>
+                    </button>
+                    <dialog class="finance-period-sheet" id="finance-period-sheet" aria-labelledby="finance-period-title">
+                        <div class="finance-period-body">
+                            <div class="finance-period-grab" aria-hidden="true"></div>
+                            <div class="finance-period-head"><h2 id="finance-period-title">Choose a period</h2><button type="button" id="finance-period-close" aria-label="Cancel period selection" autofocus>×</button></div>
+                            <p class="finance-period-hint">Choose a year and month, then tap Apply.</p>
+                            <fieldset><legend>Year</legend><div class="finance-period-choices" id="finance-period-years"></div></fieldset>
+                            <fieldset><legend>Month</legend><div class="finance-period-choices" id="finance-period-months"></div></fieldset>
+                            <div class="finance-period-actions"><button type="button" id="finance-period-current">This month</button><button type="button" class="finance-period-apply" id="finance-period-apply">Apply</button></div>
+                        </div>
+                    </dialog>
                 </div>
                 <div style="display:flex; align-items:center; gap:10px;">
                     <span style="font-size:14px; color:var(--text-dim);">Monthly Salary:</span>
@@ -2541,5 +2589,53 @@
     <script src="js/pwa.js" defer></script>
 
 <script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
+  const $ = id => document.getElementById(id);
+  const financial=$('financial'), year=$('fin-year'), month=$('fin-month'), box=$('finance-period-open');
+  const sheet=$('finance-period-sheet'), caption=$('finance-period-value');
+  if(!financial || !year?.options.length || !month?.options.length || !box || typeof sheet?.showModal!=='function')return;
+  const mobile=matchMedia('(max-width: 768px)');
+  let draft;
+  const sync=()=>{caption.textContent=`${month.selectedOptions[0]?.textContent||''} ${year.value}`.trim()};
+  const setChoice=(parent,button,key,value)=>{
+    draft[key]=value;
+    for(const sibling of parent.children)sibling.setAttribute('aria-pressed',String(sibling===button));
+  };
+  function choices(parent,select,key){
+    parent.replaceChildren(...[...select.options].map(opt=>{
+      const b=document.createElement('button');b.type='button';
+      b.textContent=key==='month'?opt.textContent.slice(0,3):opt.textContent;
+      b.setAttribute('aria-label',opt.textContent);b.setAttribute('aria-pressed',String(opt.value===draft[key]));
+      b.addEventListener('click',()=>setChoice(parent,b,key,opt.value));return b;
+    }));
+  }
+  const draw=()=>{choices($('finance-period-years'),year,'year');choices($('finance-period-months'),month,'month')};
+  box.addEventListener('click',()=>{
+    if(!mobile.matches||sheet.open)return;
+    draft={year:year.value,month:month.value};draw();sheet.showModal();
+  });
+  $('finance-period-close').addEventListener('click',()=>sheet.close());
+  sheet.addEventListener('click',ev=>{if(ev.target===sheet)sheet.close()});
+  $('finance-period-current').addEventListener('click',()=>{
+    const now=new Date(), currentYear=String(now.getFullYear()),currentMonth=String(now.getMonth());
+    if([...year.options].some(opt=>opt.value===currentYear)&&[...month.options].some(opt=>opt.value===currentMonth)){
+      draft={year:currentYear,month:currentMonth};draw();
+    }
+  });
+  $('finance-period-apply').addEventListener('click',()=>{
+    if(!draft || ![...year.options].some(opt=>opt.value===draft.year) || ![...month.options].some(opt=>opt.value===draft.month)){sheet.close();return}
+    if(year.value!==draft.year || month.value!==draft.month){
+      year.value=draft.year;month.value=draft.month;
+      month.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    sync();sheet.close();
+  });
+  sheet.addEventListener('close',()=>{draft=undefined;if(mobile.matches&&financial.classList.contains('active'))box.focus({preventScroll:true})});
+  mobile.addEventListener('change',()=>{if(!mobile.matches&&sheet.open)sheet.close();sync()});
+  year.addEventListener('change',sync);month.addEventListener('change',sync);
+  sync();financial.classList.add('finance-period-ready');
+}, 0));
+</script>
 </body>
 </html>

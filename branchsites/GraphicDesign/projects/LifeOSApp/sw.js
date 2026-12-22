@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.19-los-weekly-review-1";
+const CACHE_VERSION = "v1.0.20-los-finance-period-1";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 

@@ -126,6 +126,28 @@
 #ai-tools .ai-save-dismiss{width:44px;height:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:#b5ccc6}
 #ai-tools .ai-save-dismiss:focus-visible{outline:2px solid #6ee7b7;outline-offset:1px;border-radius:6px}
 </style>
+<style>
+#financial .finance-weight-open{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 5px;min-height:44px;min-width:46px;border-radius:7px;border:1px solid #365a83;font-family:inherit;font-size:13px;line-height:1;color:#bfdbfe;background:#152944;font-weight:700;white-space:nowrap;cursor:pointer}
+#financial .finance-weight-open svg{flex:none;color:#9fc3fb}
+#financial .finance-weight-open:hover{background:#1a3557}
+#financial .finance-weight-open:focus-visible,#finance-budget-fields input:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+#financial #finance-weight-notice{margin:8px 0 0;color:#82dfb6;font-size:13px;line-height:1.4}
+#financial #finance-weight-notice:empty{margin:0}
+</style>
+<style>
+#finance-weight-dialog{color:var(--text);background:#182235;border:1px solid #465c79;border-radius:14px;width:min(560px,calc(100% - 22px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 54px #0009}
+#finance-weight-dialog::backdrop{background:#050913bd}
+#finance-weight-dialog .finance-popup-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px;border-bottom:1px solid #334155}
+#finance-weight-dialog h3{color:#f1f5f9;margin:0;font-size:18px;outline:0}
+#finance-weight-dialog #finance-popup-close{color:#e2e8f0;background:#283951;border:1px solid #465c79;border-radius:8px;min-height:44px;min-width:44px;padding:0;line-height:1;font-size:22px}
+#finance-weight-dialog #finance-budget-editor-content{padding:13px 15px 15px}
+#finance-weight-dialog #finance-budget-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#finance-weight-dialog #finance-budget-fields label{line-height:1.3;align-content:end;overflow-wrap:anywhere}
+#finance-weight-dialog #finance-budget-fields label[data-selected]{color:#bfdbfe;font-weight:700}
+#finance-weight-dialog #finance-budget-fields label[data-selected] input{border-color:#7eb0ff!important;box-shadow:0 0 0 1px #7eb0ff}
+#finance-weight-dialog #finance-budget-form button{padding:7px 12px;border-radius:7px;color:#fff;line-height:1.25}
+#finance-weight-dialog #finance-budget-status:empty{margin:0!important}
+</style>
 <style>@media(max-width:768px){#idea{isolation:isolate}}</style>
 </head>
 <body>
@@ -1762,8 +1784,10 @@
                 </table>
             </div>
 
+            <p id="finance-weight-notice" role="status"></p>
             <details id="finance-budget-editor" class="card" style="border:1px solid #334155;margin:16px 0;padding:14px;scroll-margin-top:64px;">
                 <summary style="font-weight:700;cursor:pointer;min-height:36px;padding:8px 0">Edit budget percentages</summary>
+                <div id="finance-budget-editor-content">
                 <p id="finance-budget-month" style="margin:0 0 8px;color:#93c5fd;font-weight:600"></p>
                 <p style="margin:0 0 10px;color:var(--text-dim);font-size:13px">Set the split for this month only. Use 0% for categories you don't want to fund. The total must be 100%.</p>
                 <form id="finance-budget-form" novalidate>
@@ -1775,7 +1799,12 @@
                     </div>
                     <p id="finance-budget-status" role="status" style="margin:10px 0 0;color:#fcd34d;line-height:1.4"></p>
                 </form>
+                </div>
             </details>
+            <dialog id="finance-weight-dialog" aria-labelledby="finance-popup-title">
+                <div class="finance-popup-head"><h3 id="finance-popup-title" tabindex="-1" autofocus>Edit budget weights</h3><button type="button" id="finance-popup-close" aria-label="Close without saving">×</button></div>
+                <div id="finance-popup-mount"></div>
+            </dialog>
 
             <!-- Add Transaction -->
             <div class="card" style="margin-top:20px; border:1px solid #334155;">

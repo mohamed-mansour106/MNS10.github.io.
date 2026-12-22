@@ -154,7 +154,7 @@ const Finance = {
             html += `
                 <tr>
                     <td style="padding: 10px; border: 1px solid #334155;">${cat.name}</td>
-                    <td style="padding: 10px; border: 1px solid #334155; text-align:center;">${percent}%</td>
+                    <td style="padding: 3px 7px; border: 1px solid #334155; text-align:center;"><button type="button" class="finance-weight-open" data-finance-weight="${i}" aria-label="Edit weight for ${cat.name}, currently ${percent}%" aria-haspopup="dialog" aria-controls="finance-weight-dialog">${percent}% <svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4-.7L20 7l-3-3L4.7 16zM14 7l3 3"/></svg></button></td>
                     <td style="padding: 10px; border: 1px solid #334155;">${budget.toLocaleString()}</td>
                     <td style="padding: 10px; border: 1px solid #334155; font-weight:bold;">${spent.toLocaleString()}</td>
                     <td style="padding: 10px; border: 1px solid #334155; color: ${remain < 0 ? '#ef4444' : '#10b981'}; font-weight:bold;">${remain.toLocaleString()}</td>
@@ -325,7 +325,30 @@ const Finance = {
 };
 
 const FinanceBudget = {
-    key:null, last:null, dirty:false, fields:[],
+    key:null, last:null, dirty:false, fields:[], shortcutIndex:null,
+    openWeightEditor(index){
+        const dialog=document.getElementById('finance-weight-dialog'), input=this.fields[index];
+        if(!dialog||!input||dialog.open)return;
+        this.shortcutIndex=index;
+        document.getElementById('finance-weight-notice').textContent='';
+        document.getElementById('finance-popup-mount').append(document.getElementById('finance-budget-editor-content'));
+        input.parentElement.dataset.selected='';
+        dialog.showModal();
+        document.getElementById('finance-popup-title').focus({preventScroll:true});
+    },
+    closeWeightEditor(saved){
+        const dialog=document.getElementById('finance-weight-dialog');
+        if(!dialog.open)return;
+        const idx=this.shortcutIndex;this.shortcutIndex=null;
+        if(idx!==null)delete this.fields[idx].parentElement.dataset.selected;
+        dialog.close();
+        document.getElementById('finance-budget-editor').append(document.getElementById('finance-budget-editor-content'));
+        if(!saved){
+            const year=document.getElementById('fin-year').value, month=document.getElementById('fin-month').value;
+            const row=Finance.db.years[year]?.months?.[month]??{};this.dirty=false;this.fill(this.weights(row));this.status('');
+        }
+        document.querySelector(`[data-finance-weight="${idx}"]`)?.focus({preventScroll:true});
+    },
     valid(value){return Array.isArray(value)&&value.length===Finance.categories.length&&value.every(n=>Number.isInteger(n)&&n>=0&&n<=10000)&&value.reduce((a,b)=>a+b,0)===10000;},
     defaults(){return Finance.categories.map(c=>c.percent*100);},
     weights(month){return this.valid(month.budgetShares)?month.budgetShares:this.defaults();},
@@ -334,6 +357,13 @@ const FinanceBudget = {
     status(text){document.getElementById('finance-budget-status').textContent=text;},
     init(){
         const grid=document.getElementById('finance-budget-fields');
+        document.getElementById('finance-grid-body').addEventListener('click',e=>{
+            const button=e.target.closest('[data-finance-weight]');
+            if(button)this.openWeightEditor(Number(button.dataset.financeWeight));
+        });
+        const dialog=document.getElementById('finance-weight-dialog');
+        document.getElementById('finance-popup-close').addEventListener('click',()=>this.closeWeightEditor(false));
+        dialog.addEventListener('cancel',e=>{e.preventDefault();this.closeWeightEditor(false);});
         this.fields=Finance.categories.map((c,i)=>{
             const label=document.createElement('label'), field=document.createElement('input');
             label.style.cssText='display:grid;gap:4px;font-size:13px;min-width:0';label.textContent=`${c.name} (%)`;
@@ -351,6 +381,7 @@ const FinanceBudget = {
         document.getElementById('finance-budget-month').textContent=`${monthName} ${year} · ${this.valid(data.budgetShares)?'Custom split':'Default split'}`;
         if(changed||!this.dirty){
             const dropped=changed&&this.key!==null&&this.dirty;
+            if(changed)document.getElementById('finance-weight-notice').textContent='';
             this.key=key;this.last=JSON.stringify(data.budgetShares??null);this.dirty=false;this.fill(weights);
             if(changed)this.status(dropped?'Month changed. The previous month’s unsaved edits were not applied.':'');
         }
@@ -370,7 +401,15 @@ const FinanceBudget = {
             saved.budgetShares=values;localStorage.setItem('os_finance_v3',JSON.stringify(latest));
             Finance.db=latest;this.dirty=false;
         }catch{this.status('Could not save this split here. Existing finances were not replaced.');return;}
+        const idx=this.shortcutIndex;
         Finance.render();this.status('Saved for this month only.');
+        if(idx!==null){
+            this.closeWeightEditor(true);
+            const notice=document.getElementById('finance-weight-notice');
+            notice.textContent='Weights saved for '+document.getElementById('fin-month').selectedOptions[0].textContent+' '+year+' only.';
+            notice.scrollIntoView({block:'nearest'});
+            document.querySelector(`[data-finance-weight="${idx}"]`)?.focus({preventScroll:true});
+        }
     }
 };
 

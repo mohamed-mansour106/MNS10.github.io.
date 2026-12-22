@@ -409,7 +409,7 @@ const JobTracker = {
 
         // Template احترافي متفصل على شغلك
         const emailBody = `
-            Subject: Follow-up: ${job.role} Application - Mohamed Mansour
+            Subject: Follow-up: ${job.role} Application
 
             Dear Hiring Team at ${job.company},
 
@@ -417,14 +417,14 @@ const JobTracker = {
 
             I am writing to briefly follow up on my application for the ${job.role} position which I submitted on ${new Date(job.appliedDate).toLocaleDateString()}. 
 
-            I am still very interested in this opportunity and believe my technical background in Well Testing operations and my current work on industrial-grade software projects would bring great value to your team.
+            I am still interested in this opportunity.
 
             Could you please provide an update on the status of my application or let me know if any further information is required?
 
             Thank you for your time and consideration.
 
             Best Regards,
-            Mohamed Mansour
+            [Your name]
             `.trim();
 
             // عرض الإيميل في الـ Console أو عمل Copy تلقائي

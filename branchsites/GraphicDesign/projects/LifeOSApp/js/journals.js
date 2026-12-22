@@ -14,18 +14,18 @@ const Journal = {
     },
 
     prompts: [
-        "What was the biggest technical challenge you faced in your code today, and how did you debug it?",
-        "If you could optimize one piece of equipment or process at the well site, what would it be?",
-        "What is a new Full Stack concept or syntax you started mastering this week?",
-        "Describe a moment today where you felt proud of your engineering precision.",
-        "What did today teach you about time management or handling high-pressure situations?",
-        "How did your 'Well Testing Toolbox' or Life OS help you organize your thoughts today?",
-        "What is one specific coding goal you want to achieve before the weekend ends?",
-        "If you could restart today, what would you do differently to be more productive?",
-        "Which 'Bug' or technical error took most of your time today? What was the root cause?",
-        "How are you balancing the physical demands of field operations with your software learning today?",
-        "What progress did you make on the 'Well Testing Academy' content today?",
-        "Write down one piece of feedback you received today and how you plan to act on it."
+        "What was your biggest challenge today, and how did you handle it?",
+        "What is one task or routine you could make easier?",
+        "What is one thing you learned this week?",
+        "Describe a moment today when you felt proud of your work.",
+        "What did today teach you about managing your time?",
+        "What helped you organize your thoughts today?",
+        "What is one goal you want to reach before the weekend?",
+        "If you could restart today, what would you do differently?",
+        "What took longer than expected, and why?",
+        "How have you been balancing work, rest and learning?",
+        "What progress did you make on something that matters to you today?",
+        "Write down one piece of feedback and how you plan to act on it."
     ],
 
     

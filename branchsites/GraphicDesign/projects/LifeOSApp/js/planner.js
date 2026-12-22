@@ -345,7 +345,7 @@ const Planner = {
         
         const progressText = document.getElementById('progress-text');
         if(progressText) {
-            progressText.innerHTML = `✅ <strong>${completedToday}</strong> tasks completed today. Keep going, Mohamed!`;
+            progressText.innerHTML = `✅ <strong>${completedToday}</strong> tasks completed today. Keep going!`;
         }
     },
 
@@ -465,8 +465,7 @@ const Planner = {
             const [mainTaskName, subtaskName] = rest.split(':').map(s => s.trim());
 
             const projects = Projects.getProjects();
-            
-            // Now this will correctly match "Well Testing Academy"
+
             const project = projects.find(p => p.title === projectName);
             
             if (!project) {

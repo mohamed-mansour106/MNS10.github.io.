@@ -150,11 +150,13 @@ const Personality = {
 
     // 4. Profile Management
     openProfileModal() {
-        document.getElementById('edit-name').value = document.getElementById('display-name').innerText;
-        document.getElementById('edit-title').value = document.getElementById('display-title').innerText;
-        document.getElementById('edit-Mail').value = document.getElementById('display-Mail').innerText;
-        document.getElementById('edit-phone').value = document.getElementById('display-phone').innerText;
-        document.getElementById('edit-archetype').value = document.getElementById('display-archetype').innerText;
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem('userProfileInfo')) || {}; } catch {}
+        document.getElementById('edit-name').value = saved.name || '';
+        document.getElementById('edit-title').value = saved.title || '';
+        document.getElementById('edit-Mail').value = saved.Mail || '';
+        document.getElementById('edit-phone').value = saved.phone || '';
+        document.getElementById('edit-archetype').value = saved.archetype || '';
         document.getElementById('profile-modal').style.display = 'flex';
     },
 
@@ -174,13 +176,13 @@ const Personality = {
 
     updateProfileUI(data) {
         if (!data || Array.isArray(data)) return; 
-        document.getElementById('display-name').innerText = data.name || "Mohamed Mansour";
-        document.getElementById('display-title').innerText = data.title || "Well Testing Field Operator";
+        document.getElementById('display-name').innerText = data.name || "Your profile";
+        document.getElementById('display-title').innerText = data.title || "";
         document.getElementById('display-Mail').innerText = data.Mail || "";
         document.getElementById('display-phone').innerText = data.phone || "";
-        document.getElementById('display-archetype').innerText = data.archetype || "The Strategist";
+        document.getElementById('display-archetype').innerText = data.archetype || "Not set";
         
-        const initial = data.name ? data.name.charAt(0).toUpperCase() : "M";
+        const initial = data.name ? data.name.charAt(0).toUpperCase() : "?";
         document.getElementById('profile-initial').innerText = initial;
     }
 };

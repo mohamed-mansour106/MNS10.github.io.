@@ -3,22 +3,6 @@ const Projects = {
     currentTaskId: null,
 
     // البيانات الافتراضية في حال عدم وجود بيانات مخزنة
-    defaultProjects: [
-        {
-            id: 1648214400000,
-            title: "Well Testing Academy",
-            tag: "Education",
-            description: "Educational platform for oil & gas community.",
-            tasks: [
-                { 
-                    id: 1, 
-                    text: "Record Videos", 
-                    subtasks: [{ text: "Intro", done: true }, { text: "Chapter 1", done: false }] 
-                }
-            ]
-        }
-    ],
-
     init() {
         this.renderProjects();
     },
@@ -26,7 +10,7 @@ const Projects = {
     getProjects() {
         // تأكد من أن كائن Storage معرف لديك، أو استخدم localStorage مباشرة
         const saved = JSON.parse(localStorage.getItem('userProjects')) || [];
-        return saved.length > 0 ? saved : this.defaultProjects;
+        return saved;
     },
 
     save(projects) {

@@ -164,6 +164,7 @@
 #dashboard .dash-header-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#dashboard #dash-add-task{min-height:44px;background:#2563eb;color:#fff;font-weight:700;white-space:nowrap}#dashboard .dash-stat-note{display:block;color:#a6b7cc;font-size:11px;line-height:1.4;margin:3px 0;overflow-wrap:anywhere}#dashboard #dash-task-backlog{margin-top:12px;padding-top:10px;border-top:1px solid #334155}#dashboard #dash-task-backlog summary{cursor:pointer;min-height:32px;color:#93c5fd;line-height:1.65}#dashboard .dash-task-row span{overflow-wrap:anywhere}
 @media(max-width:768px){#dashboard .dash-header-tools{width:100%;justify-content:space-between}}
 </style>
+<link rel="stylesheet" href="los-money-studio.css">
 </head>
 <body>
 
@@ -281,7 +282,7 @@
                 <button type="button" id="lifeos-backup-import" style="min-height:44px">Review a backup to restore</button>
                 <details>
                     <summary style="cursor:pointer;padding:12px 0;min-height:44px;font-size:14px;font-weight:600;color:var(--text-main)">Backup details</summary>
-                    <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances, goals, journal, Document Vault attachments, calendar, job applications, time logs, projects, courses and study notes. Password Tracker and other sections aren't included.</p>
+                    <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances (including the four manual finance trackers), goals, journal, Document Vault attachments, calendar, job applications, time logs, projects, courses and study notes. Password Tracker and other sections aren't included.</p>
                 </details>
                 
             </div>
@@ -1925,6 +1926,63 @@
                     </div>
                 </div>
             </div>
+            <section id="money-studio" aria-labelledby="money-studio-title">
+                <header class="ms-heading">
+                    <div><p class="ms-eyebrow">LOS FINANCE</p><h2 id="money-studio-title">Money overview</h2><p class="ms-muted">Recorded cash flow and manually tracked balances. AED only.</p></div>
+                </header>
+                <div class="ms-metrics" aria-label="Finance totals">
+                    <div class="ms-stat ms-stat-net"><span>Tracked net worth</span><strong id="ms-net">No data</strong><small>Assets minus liabilities</small></div>
+                    <div class="ms-stat"><span>Monthly income</span><strong id="ms-income">No data</strong><small>Recorded salary</small></div>
+                    <div class="ms-stat"><span>Monthly expenses</span><strong id="ms-expenses">No data</strong><small>Recorded transactions</small></div>
+                    <div class="ms-stat"><span>Monthly cash flow</span><strong id="ms-flow">No data</strong><small id="ms-flow-note">Income minus expenses</small></div>
+                </div>
+                <div class="ms-nav" role="group" aria-label="Finance areas">
+                    <button type="button" data-ms-tab="cash" aria-controls="ms-cash" aria-pressed="true">Monthly Cash Flow</button>
+                    <button type="button" data-ms-tab="goals" aria-controls="ms-goals" aria-pressed="false">Savings Goals</button>
+                    <button type="button" data-ms-tab="balance" aria-controls="ms-balance" aria-pressed="false">Assets &amp; Liabilities</button>
+                    <button type="button" data-ms-tab="investments" aria-controls="ms-investments" aria-pressed="false">Investments Portfolio</button>
+                    <button type="button" data-ms-tab="debts" aria-controls="ms-debts" aria-pressed="false">Debt Tracker</button>
+                </div>
+                <section id="ms-cash" class="ms-panel" aria-labelledby="ms-cash-title">
+                    <div class="ms-panel-head"><div><h3 id="ms-cash-title">Monthly Cash Flow</h3><p id="ms-cash-period" class="ms-muted"></p></div><span class="ms-chip">Recorded in LOS</span></div>
+                    <div class="ms-legend"><span class="ms-key-in">Income</span><span class="ms-key-out">Expenses</span></div>
+                    <div id="ms-trend" class="ms-trend" role="list" aria-label="Six-month cash flow"></div>
+                    <details class="ms-data-details"><summary>Show exact monthly amounts</summary><div id="ms-trend-data"></div></details>
+                    <p class="ms-muted ms-foot">Uses the salary and expenses already entered in LOS. A dot marks a recorded zero. Missing figures have no bar. Manual balances do not create transactions.</p>
+                </section>
+                <section id="ms-goals" class="ms-panel" aria-labelledby="ms-goals-title" hidden>
+                    <div class="ms-panel-head"><div><h3 id="ms-goals-title">Savings Goals</h3><p class="ms-muted">Track what you've set aside toward each goal.</p></div><button type="button" class="ms-primary" data-ms-add="goals">+ Add goal</button></div>
+                    <div id="ms-goal-list" class="ms-records"></div>
+                    <p class="ms-muted ms-foot">Goals track allocations. They are not counted again as assets.</p>
+                </section>
+                <section id="ms-balance" class="ms-panel" aria-labelledby="ms-balance-title" hidden>
+                    <div class="ms-panel-head"><div><h3 id="ms-balance-title">Assets &amp; Liabilities</h3><p class="ms-muted">What you own and owe, from manual entries.</p></div><button type="button" class="ms-primary" data-ms-add="balance">+ Add item</button></div>
+                    <div class="ms-total-pair"><div>Tracked assets<strong id="ms-assets-total">No data</strong></div><div>Tracked liabilities<strong id="ms-liabilities-total">No data</strong></div></div>
+                    <div id="ms-balance-list" class="ms-records"></div>
+                    <p class="ms-muted ms-foot">Portfolio values and Debt Tracker balances are included once. Don't enter the same holdings or loans here again.</p>
+                </section>
+                <section id="ms-investments" class="ms-panel" aria-labelledby="ms-investments-title" hidden>
+                    <div class="ms-panel-head"><div><h3 id="ms-investments-title">Investments Portfolio</h3><p class="ms-muted">Manual values, no market-price feed.</p></div><button type="button" class="ms-primary" data-ms-add="investments">+ Add holding</button></div>
+                    <div class="ms-total-pair"><div>Current value<strong id="ms-portfolio-total">No data</strong></div><div>Gain / loss vs. cost<strong id="ms-portfolio-gain">No data</strong></div></div>
+                    <div id="ms-investment-list" class="ms-records"></div>
+                    <p class="ms-muted ms-foot">Gain / loss compares current value with the cost you enter. It is not a total return including dividends.</p>
+                </section>
+                <section id="ms-debts" class="ms-panel" aria-labelledby="ms-debts-title" hidden>
+                    <div class="ms-panel-head"><div><h3 id="ms-debts-title">Debt Tracker</h3><p class="ms-muted">Balances, minimum payments and due dates.</p></div><button type="button" class="ms-primary" data-ms-add="debts">+ Add debt</button></div>
+                    <div class="ms-total-pair"><div>Outstanding<strong id="ms-debt-total">No data</strong></div><div>Known active minimums<strong id="ms-debt-minimums">No data</strong></div></div>
+                    <div id="ms-debt-list" class="ms-records"></div>
+                    <p class="ms-muted ms-foot">Edit the balance after a payment; LOS does not make payments or add them to Expenses.</p>
+                </section>
+                <dialog id="ms-editor" aria-labelledby="ms-editor-title">
+                    <form id="ms-editor-form">
+                        <h3 id="ms-editor-title">Edit record</h3>
+                        <p class="ms-muted">Manual entry · AED · On this device</p>
+                        <div id="ms-editor-fields"></div>
+                        <p id="ms-editor-error" role="status"></p>
+                        <div class="ms-editor-buttons"><button type="button" id="ms-remove" class="ms-remove" hidden>Delete</button><button type="button" id="ms-cancel">Cancel</button><button type="submit" class="ms-primary">Save</button></div>
+                    </form>
+                </dialog>
+            </section>
         </section>
 
 
@@ -2691,6 +2749,7 @@
 
     <!-- Modules -->
     <script src="finance-monthly-budget.js" defer></script>
+    <script src="los-money-studio.js" defer></script>
     <script src="lifeos-data.js" defer></script>
     <script src="report-data.js" defer></script>
     <script src="analysis-fix.js" defer></script>

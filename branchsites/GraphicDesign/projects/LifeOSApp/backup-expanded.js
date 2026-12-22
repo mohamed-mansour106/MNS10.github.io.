@@ -45,6 +45,32 @@
   };
   const lessons = l => Array.isArray(l)&&l.length<=5000&&l.every(v=>fields(v,['text','done','note','pages'])&&small(v.text)&&bool(v.done)&&optional(v,'note',note)&&optional(v,'pages',a=>Array.isArray(a)&&a.length<=5000&&a.every(note)));
   const studyRule = s => fields(s,['id','title','instructor','lessons'])&&idNum(s.id)&&small(s.title)&&optional(s,'instructor',small)&&lessons(s.lessons);
+  const manualMoneyKey = 'los_money_studio_v1';
+  const manualMoneyLabels = {goals:'Savings Goals',balance:'Assets & Liabilities',investments:'Investments Portfolio',debts:'Debt Tracker'};
+  const emptyMoney = () => ({goals:[],balance:[],investments:[],debts:[]});
+  const manualCents = v => idNum(v) && v <= 99999999999999;
+  const manualNameKey = (row,key) => (key==='balance'?row.side+':':'')+row.name.trim().normalize('NFC').toLowerCase();
+  const manualFields = {
+    goals: {target: x=>manualCents(x)&&x>0,saved:manualCents,due:dayText},
+    balance: {side: x=>x==='asset'||x==='liability',value:manualCents},
+    investments: {cost:manualCents,value:manualCents},
+    debts: {remaining:manualCents,minimum:manualCents,apr:manualCents,due:dayText},
+  };
+  const manualOptional = new Set(['due','minimum','apr']);
+  const manualRules = value => fields(value,Object.keys(manualMoneyLabels)) && Object.keys(manualMoneyLabels).every(k=>{
+    const checks=manualFields[k],rs=value[k];
+    return list(rs,r=>fields(r,['id','name',...Object.keys(checks)]) && idText(r.id) && short(r.name) && r.name.length<=80 && !!r.name.trim() && Object.entries(checks).every(([f,valid])=>manualOptional.has(f)?optional(r,f,valid):valid(r[f]))) && new Set(rs.map(r=>manualNameKey(r,k))).size===rs.length;
+  });
+  function mergeManualMoney(current,incoming) {
+    const data=emptyMoney(), notes=[];let added=0,kept=0;
+    for(const [k,label] of Object.entries(manualMoneyLabels)){
+      const ids=new Set(current[k].map(r=>r.id)),names=new Set(current[k].map(r=>manualNameKey(r,k)));
+      const missing=incoming[k].filter(r=>!ids.has(r.id)&&!names.has(manualNameKey(r,k)));
+      data[k]=[...current[k],...missing];added+=missing.length;kept+=incoming[k].length-missing.length;
+      notes.push(`${label}: ${missing.length} to add · ${incoming[k].length-missing.length} kept`);
+    }
+    return {data,added,kept,notes};
+  }
   const rules = {
     os_calendar_events:['Calendar',v=>list(v,calendarRule)],
     os_jobs:['Job applications',v=>list(v,jobRule)],
@@ -58,6 +84,7 @@
     userHabits: ['Habits', v => list(v,x=>fields(x,['id','name','completed','history']) && (idText(x.id)||idNum(x.id)) && small(x.name) &&
       typeof x.completed==='boolean' && Array.isArray(x.history) && x.history.length<=20000 && x.history.every(d=>typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))],
     os_finance_v3: ['Finances', finance],
+    [manualMoneyKey]: ['Manual finance trackers', manualRules],
     os_goals_v1: ['Goals', v => list(v,x=>fields(x,['id','title','type','cat','desc','date','rawDate','progress']) && idNum(x.id) && small(x.title) &&
       ['type','cat','desc','date','rawDate'].every(k=>optional(x,k,small)) && Number.isInteger(x.progress) && x.progress>=0 && x.progress<=100)],
     os_journal: ['Journal', v => list(v,x=>fields(x,['id','date','time','mood','tag','text']) && idNum(x.id) && small(x.text) &&
@@ -177,11 +204,12 @@
       const [label,check]=rules[key]; const incoming=doc.data[key];
       if (!check(incoming)) throw Error(`${label} in this backup is invalid. No data was changed.`);
       const prior=localStorage.getItem(key); let existing;
-      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:[]):JSON.parse(prior); } catch { existing=null; }
+      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:key===manualMoneyKey?emptyMoney():[]):JSON.parse(prior); } catch { existing=null; }
       if (!check(existing)) { notes.push(`${label}: existing data was left untouched.`); continue; }
-      const merged=(key==='os_finance_v3'?mergeFinance:mergeList)(existing,incoming);
+      const merged=(key==='os_finance_v3'?mergeFinance:key===manualMoneyKey?mergeManualMoney:mergeList)(existing,incoming);
       if (merged.added) writes.push({key,prior,value:JSON.stringify(merged.data)});
-      notes.push(`${label}: ${merged.added} to add, ${merged.kept} already present and unchanged.`);
+      if(merged.notes) notes.push(...merged.notes);
+      else notes.push(`${label}: ${merged.added} to add, ${merged.kept} already present and unchanged.`);
     }
     return {writes,notes,vault:doc.version===2?readVault(doc.vault):null};
   }

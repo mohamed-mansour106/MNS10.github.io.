@@ -211,6 +211,7 @@ const Finance = {
         // 7. استدعاء سجل العمليات والرسوم البيانية
         this.renderTransactionsLog();
         this.updateCharts(monthData.salary, stats, year);
+        document.dispatchEvent(new Event("los:finance-rendered"));
     },
 
 

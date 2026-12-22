@@ -1,10 +1,12 @@
-const CACHE_VERSION = "v1.0.30-los-project-sync-1";
+const CACHE_VERSION = "v1.0.30-los-money-preview-2";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
   "./",
   "index.html",
+  "los-money-studio.js",
+  "los-money-studio.css",
   "css/style.css",
   "lifeos-mobile.css",
   "weekly-review.css",

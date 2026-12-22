@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.22-los-finance-layout-1";
+const CACHE_VERSION = "v1.0.23-los-ai-confirmation-1";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -44,6 +44,7 @@ const CORE_ASSETS = [
   "js/journals.js",
   "js/filemanager.js",
   "js/ai-tools.js",
+  "ai-directory-confirmation.js",
   "time-tracker.js",
   "navigation-fix.js",
   "js/chart.umd.js",

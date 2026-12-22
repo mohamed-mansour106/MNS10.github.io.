@@ -117,6 +117,15 @@
   #financial .finance-restore-totals .stat-card > div {flex-wrap:wrap;row-gap:0!important}
 }
 </style>
+<style>
+#ai-tools .ai-save-notice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 18px;padding:12px 12px 12px 14px;border:1px solid #2c705c;border-radius:12px;background:#152a2b;color:#ecfdf5;box-shadow:0 3px 10px #06140e26}
+#ai-tools .ai-save-notice[hidden]{display:none}
+#ai-tools .ai-save-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1b443e;color:#6ee7b7}
+#ai-tools .ai-save-title{font-weight:750;font-size:15px;line-height:1.3}
+#ai-tools .ai-save-copy{display:block;color:#b5ccc6;font-size:12px;line-height:1.45;margin-top:2px}
+#ai-tools .ai-save-dismiss{width:44px;height:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;color:#b5ccc6}
+#ai-tools .ai-save-dismiss:focus-visible{outline:2px solid #6ee7b7;outline-offset:1px;border-radius:6px}
+</style>
 </head>
 <body>
 
@@ -2095,11 +2104,18 @@
                         <input type="text" id="ai-search" placeholder="Search tools..." onkeyup="AITools.filter(this.value)"
                             style="padding:8px 10px 8px 35px; background:#0f172a; border:1px solid #334155; border-radius:6px; color:white; width:250px;">
                     </div>
-                    <button onclick="AITools.openAddModal()" class="btn-primary">
+                    <button id="ai-add-tool" onclick="AITools.openAddModal()" class="btn-primary">
                         <i class="fa-solid fa-plus"></i> Add Tool
                     </button>
                 </div>
             </div>
+
+            <div id="ai-save-notice" class="ai-save-notice" hidden>
+                <span class="ai-save-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+                <div><strong class="ai-save-title">Tool saved successfully</strong><span class="ai-save-copy">Added to your AI Resources Directory.</span></div>
+                <button id="ai-save-dismiss" class="ai-save-dismiss" type="button" aria-label="Dismiss save confirmation"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+            </div>
+            <div id="ai-save-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);"></div>
 
             <div id="folders-container" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:15px; margin-bottom:30px;"></div>
 
@@ -2612,7 +2628,7 @@
     <script src="js/study.js" defer></script>
     <script src="js/journals.js" defer></script>
     <script src="js/filemanager.js" defer></script>
-    <script src="js/ai-tools.js" defer></script>
+    <script src="ai-directory-confirmation.js" defer></script>
     <script src="time-tracker.js" defer></script>
     <script src="job-tracker-safe.js" defer></script>
     <script src="calendar-fix.js" defer></script>

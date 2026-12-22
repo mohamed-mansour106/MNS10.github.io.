@@ -4275,7 +4275,7 @@ THREE.OrbitControls = function ( object, domElement ) {
 
 		rotateEnd.set( event.touches[ 0 ].pageX, event.touches[ 0 ].pageY );
 
-		rotateDelta.subVectors( rotateEnd, rotateStart ).multiplyScalar( scope.rotateSpeed );
+		rotateDelta.subVectors( rotateEnd, rotateStart ).multiplyScalar( scope.rotateSpeed * 0.55 );
 
 		var element = scope.domElement === document ? scope.domElement.body : scope.domElement;
 
@@ -4285,7 +4285,10 @@ THREE.OrbitControls = function ( object, domElement ) {
 
 		rotateStart.copy( rotateEnd );
 
-		scope.update();
+		// Touch tracks the finger without accumulating the desktop inertia.
+		var savedDamping = scope.enableDamping;
+		scope.enableDamping = false;
+		try { scope.update(); } finally { scope.enableDamping = savedDamping; }
 
 	}
 
@@ -4759,7 +4762,19 @@ function point(name){return atlasTargets[name]?.getWorldPosition(V());}
 function initModels(a,o){atlas=a.scene;scene.add(atlas);atlas.traverse(n=>{if(n.name.startsWith('target_'))atlasTargets[n.name.slice(7)]=n;if(n.name.startsWith('button_'))meshButtons[n.name.slice(7)]=n;});worker=o.scene;workerRoot=new THREE.Group();workerRoot.name='Original OFU r03 operator';scene.add(workerRoot);workerRoot.add(worker);worker.traverse(n=>{if(n.isBone)rigger[norm(n.name)]=n;if(n.isSkinnedMesh)n.frustumCulled=false;});if(!['upperarmr','forearmr','handr','upperarml','forearml','handl','head'].every(k=>rigger[k]))throw Error('Original rig not found');const b=new THREE.Box3().setFromObject(worker),s=1.78/(b.max.y-b.min.y);worker.scale.setScalar(s);worker.position.y=-b.min.y*s;mixer=new THREE.AnimationMixer(worker);const clips=o.animations;operatorName=clips.map(c=>c.name).join(', ');idle=mixer.clipAction(THREE.AnimationClip.findByName(clips,'Idle'));walk=mixer.clipAction(THREE.AnimationClip.findByName(clips,'Walk'));idle.play();action=idle;
  screenCanvas=document.createElement('canvas');screenCanvas.width=512;screenCanvas.height=116;screenTexture=new THREE.CanvasTexture(screenCanvas);screenTexture.encoding=THREE.sRGBEncoding;const screen=new THREE.Mesh(new THREE.PlaneGeometry(.469,.102),new THREE.MeshBasicMaterial({map:screenTexture,toneMapped:false}));screen.position.copy(point('displaymesh')).add(V(0,0,.003));scene.add(screen);
  for(const k of ['outlet','door','power','screen','start','load','stop','estop']){const r=k==='outlet'||k==='door'?.09:k==='screen'?.105:.029;const h=new THREE.Mesh(k==='screen'?new THREE.BoxGeometry(.47,.093,.028):new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({visible:false}));h.position.copy(point(k));h.userData.action=k;hot.add(h);}
- let tap=null;renderer.domElement.addEventListener('pointerdown',e=>tap=[e.clientX,e.clientY,e.isPrimary]);renderer.domElement.addEventListener('pointerup',e=>{if(!tap||!tap[2]||!e.isPrimary||Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>9)return;const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),camera);const hit=ray.intersectObjects(hot.children)[0];if(hit&&ray.ray.direction.z<-.08){const blocker=ray.intersectObject(atlas,true)[0];if(!blocker||hit.distance<=blocker.distance+.045)attempt(hit.object.userData.action);}});
+ const canvas=renderer.domElement;
+ let tap=null;
+ canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary){if(tap)tap.moved=true;return;}
+  tap=e.button===0?{id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}:null;
+ });
+ canvas.addEventListener('pointermove',e=>{if(tap?.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>9)tap.moved=true;});
+ canvas.addEventListener('pointercancel',e=>{if(tap?.id===e.pointerId)tap=null;});
+ canvas.addEventListener('pointerup',e=>{
+  if(tap?.id!==e.pointerId)return;
+  const press=tap;tap=null;
+  if(press.moved||Math.hypot(e.clientX-press.x,e.clientY-press.y)>9)return;
+  const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),camera);const hit=ray.intersectObjects(hot.children)[0];if(hit&&ray.ray.direction.z<-.08){const blocker=ray.intersectObject(atlas,true)[0];if(!blocker||hit.distance<=blocker.distance+.045)attempt(hit.object.userData.action);}});
  prepared=true;$('loading').hidden=true;reset('normal');}
 function aim(bone,child,wanted){bone.updateWorldMatrix(true,true);const a=bone.getWorldPosition(V()),from=child.getWorldPosition(V()).sub(a).normalize(),to=wanted.clone().sub(a).normalize(),q=bone.parent.getWorldQuaternion(Q()),r=Q().setFromUnitVectors(from,to);bone.quaternion.premultiply(q.clone().invert().multiply(r).multiply(q));bone.updateWorldMatrix(true,true);}
 function solve(a,b,c,t,pole){const A=a.getWorldPosition(V()),B=b.getWorldPosition(V()),C=c.getWorldPosition(V()),u=A.distanceTo(B),v=B.distanceTo(C),dir=t.clone().sub(A),d=clamp(dir.length(),Math.abs(u-v)+.003,u+v-.003);dir.normalize();const side=pole.clone().addScaledVector(dir,-pole.dot(dir)).normalize();const x=(u*u+d*d-v*v)/(2*d),y=Math.sqrt(Math.max(0,u*u-x*x));aim(a,b,A.clone().addScaledVector(dir,x).addScaledVector(side,y));aim(b,c,A.clone().addScaledVector(dir,d));}

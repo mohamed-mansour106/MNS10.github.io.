@@ -1398,7 +1398,7 @@ main.main-content{min-width:0;max-width:100%}
 </div>
 <nav aria-label="Course module navigation" class="aw-nav">
 <button class="nav-btn-modern" onclick="openTab('tab5')">← Previous</button>
-<button class="nav-btn-modern next" onclick="openTab('tab7')">Next →</button>
+<a class="nav-btn-modern next" data-aw-practice-next href="Practical-Practice-Service.html">Next: Service Practice →</a>
 </nav>
 </div>
 <div aria-labelledby="aw-heading-tab7" class="big-div tab-content aw-content" data-module="tab7" id="tab7">
@@ -1502,6 +1502,8 @@ main.main-content{min-width:0;max-width:100%}
 #air-course .aw-module-head h2{color:#f2f8ff;text-align:left;outline:none}
 #air-course .aw-module-picker,#air-course #ChecksPrior{scroll-margin-top:86px}
 #air-course .aw-nav{padding:10px 0 0}
+#air-course .aw-nav [data-aw-practice-next]{flex:1 1 auto;display:grid;place-items:center;min-height:44px;padding:7px 9px;border:1px solid #5c7f9d;border-radius:8px;color:#f0f7ff;font:650 13px/1.3 system-ui,sans-serif;text-decoration:none;text-align:center}
+@media(min-width:680px){#air-course .aw-nav [data-aw-practice-next]{flex:none}}
 #air-course .aw-source figure.compressor-module-video{width:100%;box-sizing:border-box}
 #air-course .aw-source figure.compressor-module-video video{max-height:460px}
 #air-course .aw-source .compressor-related-video .video-container-modern{max-width:960px}
@@ -1537,11 +1539,18 @@ function openTab(tabId, anchor){
   if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   b.querySelector('.aw-card-end').textContent=current?'✓':'›';
  });
+ if(location.hash==='#tab6'||location.hash==='#tab7'){
+  const nextHash=(tabId==='tab6'||tabId==='tab7')?'#'+tabId:anchor?.id==='ChecksPrior'?'#ChecksPrior':'';
+  if(nextHash!==location.hash)history.replaceState(history.state,'',location.pathname+location.search+nextHash);
+ }
  const heading=panel.querySelector('h2');
  (anchor || (tabId==='tab0'?airCourse:airPicker)).scrollIntoView({block:'start'});
  heading.focus({preventScroll:true});
 }
 airCourse.addEventListener('click',e=>{
+ if(e.target.closest('[data-aw-practice-next]')&&!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&location.hash!=='#tab6'){
+  history.replaceState(history.state,'','#tab6');
+ }
  const button=e.target.closest('[data-aw-panel],[data-aw-style],#aw-module-toggle,a[href="#ChecksPrior"]');
  if(!button)return;
  if(button===airToggle){showAirChoices(airChoices.hidden);return;}
@@ -1558,6 +1567,8 @@ airPicker.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!airChoices.hidden){e.stopPropagation();showAirChoices(false);airToggle.focus();}
 });
 if(location.hash==='#ChecksPrior') openTab('tab2',document.getElementById('ChecksPrior'));
+else if(location.hash==='#tab6') openTab('tab6');
+else if(location.hash==='#tab7') openTab('tab7');
 </script>
     </main>
 

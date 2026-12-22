@@ -43,7 +43,7 @@
     const tree=el.content.querySelectorAll('*');if(tree.length>5000)return false;
     return [...tree].every(n=>n.namespaceURI==='http://www.w3.org/1999/xhtml'&&formatting.has(n.tagName)&&[...n.attributes].every(a=>a.name==='style'&&/^(?:\s*(?:background-color|color)\s*:\s*(?:#[0-9a-fA-F]{3,8}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|[a-zA-Z]{1,20})\s*;?\s*)+$/.test(a.value)));
   };
-  const lessons = l => Array.isArray(l)&&l.length<=5000&&l.every(v=>fields(v,['text','done','note','pages'])&&small(v.text)&&bool(v.done)&&optional(v,'note',note)&&optional(v,'pages',a=>Array.isArray(a)&&a.length<=5000&&a.every(note)));
+  const lessons = l => Array.isArray(l)&&l.length<=5000&&l.every(v=>fields(v,['id','text','done','note','pages'])&&small(v.text)&&bool(v.done)&&optional(v,'id',idText)&&optional(v,'note',note)&&optional(v,'pages',a=>Array.isArray(a)&&a.length<=5000&&a.every(note)));
   const studyRule = s => fields(s,['id','title','instructor','lessons'])&&idNum(s.id)&&small(s.title)&&optional(s,'instructor',small)&&lessons(s.lessons);
   const manualMoneyKey = 'los_money_studio_v1';
   const manualMoneyLabels = {goals:'Savings Goals',balance:'Assets & Liabilities',investments:'Investments Portfolio',debts:'Debt Tracker'};
@@ -71,6 +71,20 @@
     }
     return {data,added,kept,notes};
   }
+  const studiesMetaKey='los_second_brain_v1';
+  const emptyStudiesMeta=()=>({books:[],tags:{},links:[]});
+  const sourceRef=x=>typeof x==='string'&&x.length<=500&&/^(?:book|lesson|idea|course|study|project):(?:id|legacy):/.test(x)&&!x.includes('\u0000');
+  const booksRule=b=>fields(b,['id','title','author','notes'])&&idText(b.id)&&short(b.title)&&!!b.title.trim()&&short(b.author)&&short(b.notes);
+  const studyMetaRule=v=>fields(v,['books','tags','links'])&&list(v.books,booksRule)&&obj(v.tags)&&Object.keys(v.tags).length<=20000&&Object.entries(v.tags).every(([k,a])=>sourceRef(k)&&Array.isArray(a)&&a.length<=100&&a.every(x=>short(x)&&x.length<=1000))&&Array.isArray(v.links)&&v.links.length<=20000&&v.links.every(p=>Array.isArray(p)&&p.length===2&&p[0]!==p[1]&&p.every(sourceRef));
+  const ideaRule=v=>fields(v,['id','title','content','category','board','x','y','zIndex','rotation','date'])&&idText(v.id)&&short(v.title)&&short(v.content)&&['category','date'].every(k=>optional(v,k,short))&&['x','y','zIndex','rotation'].every(k=>optional(v,k,money))&&optional(v,'board',b=>b===1||b===2);
+  function mergeStudiesMeta(current,incoming){
+    const b=mergeList(current.books,incoming.books),tags={...current.tags},links=[...current.links];
+    let added=b.added,kept=b.kept;
+    for(const [k,a] of Object.entries(incoming.tags)){if(has(tags,k))kept++;else{tags[k]=a;added++;}}
+    const pair=p=>JSON.stringify([...p].sort());const recorded=new Set(links.map(pair));
+    for(const p of incoming.links){const id=pair(p);if(recorded.has(id))kept++;else{recorded.add(id);links.push(p);added++;}}
+    return {data:{books:b.data,tags,links},added,kept};
+  }
   const rules = {
     os_calendar_events:['Calendar',v=>list(v,calendarRule)],
     os_jobs:['Job applications',v=>list(v,jobRule)],
@@ -78,6 +92,8 @@
     userProjects:['Projects',v=>list(v,projectRule)],
     userCourses:['Courses',v=>list(v,courseRule)],
     userStudies:['Study notes',v=>list(v,studyRule)],
+    userIdeas:['Brainstorming',v=>list(v,ideaRule)],
+    [studiesMetaKey]:['Study books, tags and links',studyMetaRule],
     userTasks: ['Daily planner', v => list(v,x=>fields(x,['id','title','status','tag','priority','archived','completedAt','source','calendarId','projectLink']) &&
       (idText(x.id)||idNum(x.id)) && small(x.title) && ['todo','doing','done'].includes(x.status) && optional(x,'tag',small) && optional(x,'priority',small) &&
       optional(x,'archived',v=>typeof v==='boolean') && optional(x,'completedAt',v=>v===null||small(v)) && optional(x,'source',small) && optional(x,'calendarId',v=>idText(v)||idNum(v)) && optional(x,'projectLink',projectLink))],
@@ -204,9 +220,9 @@
       const [label,check]=rules[key]; const incoming=doc.data[key];
       if (!check(incoming)) throw Error(`${label} in this backup is invalid. No data was changed.`);
       const prior=localStorage.getItem(key); let existing;
-      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:key===manualMoneyKey?emptyMoney():[]):JSON.parse(prior); } catch { existing=null; }
+      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:key===manualMoneyKey?emptyMoney():key===studiesMetaKey?emptyStudiesMeta():[]):JSON.parse(prior); } catch { existing=null; }
       if (!check(existing)) { notes.push(`${label}: existing data was left untouched.`); continue; }
-      const merged=(key==='os_finance_v3'?mergeFinance:key===manualMoneyKey?mergeManualMoney:mergeList)(existing,incoming);
+      const merged=(key==='os_finance_v3'?mergeFinance:key===manualMoneyKey?mergeManualMoney:key===studiesMetaKey?mergeStudiesMeta:mergeList)(existing,incoming);
       if (merged.added) writes.push({key,prior,value:JSON.stringify(merged.data)});
       if(merged.notes) notes.push(...merged.notes);
       else notes.push(`${label}: ${merged.added} to add, ${merged.kept} already present and unchanged.`);

@@ -165,6 +165,7 @@
 @media(max-width:768px){#dashboard .dash-header-tools{width:100%;justify-content:space-between}}
 </style>
 <link rel="stylesheet" href="los-money-studio.css">
+<link rel="stylesheet" href="los-second-brain.css">
 </head>
 <body>
 
@@ -282,7 +283,7 @@
                 <button type="button" id="lifeos-backup-import" style="min-height:44px">Review a backup to restore</button>
                 <details>
                     <summary style="cursor:pointer;padding:12px 0;min-height:44px;font-size:14px;font-weight:600;color:var(--text-main)">Backup details</summary>
-                    <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances (including the four manual finance trackers), goals, journal, Document Vault attachments, calendar, job applications, time logs, projects, courses and study notes. Password Tracker and other sections aren't included.</p>
+                    <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances (including the four manual finance trackers), goals, journal, Document Vault attachments, calendar, job applications, time logs, projects, courses study notes, Study links/books/tags and Brainstorming. Password Tracker and other sections aren't included.</p>
                 </details>
                 
             </div>
@@ -2164,11 +2165,19 @@
         <!-- STUDYING COURSES                                -->
         <!-- ─────────────────────────────────────────────── -->
         <section id="study-tab" class="tab-content">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <div class="study-heading" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
                 <h1>📚 Academic Studies</h1>
-                <button onclick="openStudyModal()" style="background:#22c55e; color:white; border:none; border-radius:6px; font-weight:bold;">
-                    <i class="fa-solid fa-plus"></i> Add Study
-                </button>
+                <div class="study-actions">
+                    <button type="button" id="study-search-toggle" aria-label="Search Academic Studies" aria-expanded="false" aria-controls="study-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg></button>
+                    <button onclick="openStudyModal()" style="background:#22c55e; color:white; border:none; border-radius:6px; font-weight:bold;">
+                        <i class="fa-solid fa-plus"></i> Add Study
+                    </button>
+                </div>
+            </div>
+            <div id="study-search" hidden>
+                <input type="search" id="sb-query" aria-label="Search titles, notes or tags" placeholder="Search titles, notes or tags" autocomplete="off" enterkeyhint="search">
+                <div class="study-search-controls"><label>Type <select id="study-search-type"><option value="all">All records</option><option value="note">Notes</option><option value="book">Books</option><option value="course">Courses</option><option value="idea">Ideas</option><option value="project">Projects</option></select></label><button type="button" id="sb-add-book" class="study-quiet" hidden>+ Add book</button></div>
+                <div id="sb-results" aria-label="Search results"></div>
             </div>
 
             <div id="study-grid" class="stats-grid"></div>
@@ -2206,6 +2215,12 @@
                             <span id="page-number" style="font-size:12px; font-weight:bold; color:#64748b; background:#f1f5f9; padding:2px 8px; border-radius:10px;">Page 1</span>
                             <button onclick="saveCurrentPage()" id="save-btn" style="background:#22c55e; color:white; border:none; padding:5px 12px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:11px;">Save</button>
                         </div>
+                        <p id="study-note-name"></p>
+                        <div class="study-note-meta">
+                            <div id="study-note-chips" aria-label="Note tags and linked records"></div>
+                            <button type="button" id="study-note-links" aria-controls="study-note-relations" aria-expanded="false">Links</button>
+                        </div>
+                        <div id="study-note-relations" hidden></div>
                         <div id="note-text" class="note-editor-paper" contenteditable="true" oninput="autoSave()" placeholder="Write your notes here..."></div>
                         <div class="book-controls" style="padding-top:10px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between;">
                             <button onclick="changePage(-1)" id="prev-btn" style="background:none; border:none; color:#64748b; cursor:pointer; font-weight:bold; font-size:12px;"><i class="fa-solid fa-chevron-left"></i> Previous</button>
@@ -2215,6 +2230,8 @@
                     </div>
                 </div>
             </div>
+            <dialog id="study-source" aria-labelledby="study-source-title"></dialog>
+            <dialog id="sb-modal" aria-labelledby="sb-modal-title"><form id="sb-modal-form"><h2 id="sb-modal-title"></h2><div id="sb-fields"></div><p id="sb-modal-error" role="status"></p><div class="study-dialog-actions"><button type="button" class="study-quiet" id="sb-close">Cancel</button><button type="submit" class="study-green">Save</button></div></form></dialog>
         </section>
 
         <!-- Study Modal -->
@@ -2768,7 +2785,8 @@
     <script src="ideas-stacked.js" defer></script>
     <script src="js/mindmap.js" defer></script>
     <script src="los-project-edit.js" defer></script>
-    <script src="js/study.js" defer></script>
+    <script src="los-study-notebook.js" defer></script>
+    <script src="los-second-brain.js" defer></script>
     <script src="js/journals.js" defer></script>
     <script src="js/filemanager.js" defer></script>
     <script src="ai-directory-confirmation.js" defer></script>

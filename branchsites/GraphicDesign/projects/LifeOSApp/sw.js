@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.30-los-money-preview-2";
+const CACHE_VERSION = "v1.0.31-los-academic-studies";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -47,7 +47,9 @@ const CORE_ASSETS = [
   "js/mindmap.js",
   "dashboard-data.js",
   "los-project-edit.js",
-  "js/study.js",
+  "los-study-notebook.js",
+  "los-second-brain.js",
+  "los-second-brain.css",
   "js/journals.js",
   "js/filemanager.js",
   "js/ai-tools.js",

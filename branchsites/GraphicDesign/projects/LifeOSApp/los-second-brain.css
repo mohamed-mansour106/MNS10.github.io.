@@ -1,0 +1,67 @@
+#study-tab [hidden]{display:none!important}
+#study-tab .study-heading{gap:8px;flex-wrap:wrap}
+#study-tab .study-actions,#study-tab .study-search-controls,#study-tab .study-dialog-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#study-search-toggle,#study-tab .study-quiet,#study-tab .study-green{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 10px;border-radius:7px;border:1px solid #3b4b62;background:#1e293b;color:#f1f5f9;font-weight:650;font-size:12px;line-height:1.25}
+#study-search-toggle{min-width:42px}
+#study-search-toggle[aria-expanded=true],#study-tab .study-green{background:#166534;border-color:#238849;color:white}
+#study-search{display:grid;gap:10px;max-width:720px}
+#study-tab :is(#sb-query,select,#sb-modal input,#sb-modal textarea){width:100%;box-sizing:border-box;min-width:0;min-height:42px;background:#0f172a;border:1px solid #334155;border-radius:7px;color:#f8fafc;padding:7px 10px;font-size:16px}
+#study-tab .study-search-controls{justify-content:space-between}
+#study-tab .study-search-controls label{display:flex;align-items:center;gap:8px;font-size:13px;color:#cbd5e1;max-width:100%}
+#study-tab :is(.study-muted,p#sb-modal-error){margin:0;font-size:13px;line-height:1.4;color:#cbd5e1}
+#sb-results>p{padding-bottom:5px}
+.study-result-group,#study-tab .study-source-links{display:grid;gap:6px;min-width:0;margin:8px 0 12px}
+#study-tab :is(.study-result-group h3,#study-source h3){font-size:13px;margin:0;color:#86efac}
+#study-tab .study-record{box-sizing:border-box;width:100%;min-width:0;min-height:42px;display:grid;gap:3px;color:#f8fafc;background:#1e293b;border:1px solid #334155;border-radius:8px;line-height:1.25;text-align:start;padding:7px 10px;overflow-wrap:anywhere}
+#study-tab .study-record strong{font-size:13px}
+#study-tab .study-record small{color:#cbd5e1;font-size:11px;font-weight:450}
+#study-tab :is(#study-source,#sb-modal){width:min(430px,calc(100% - 22px));max-height:calc(100dvh - 24px);box-sizing:border-box;margin:auto;padding:15px;color:#f1f5f9;background:#1e293b;border:1px solid #334155;border-radius:12px;overflow:auto;overflow-wrap:anywhere}
+#study-tab dialog::backdrop{background:#050916bd}
+#study-tab dialog h2{margin:4px 0 10px;font-size:21px;line-height:1.2}
+#study-tab .study-source-text{margin:0 0 10px;line-height:1.5;white-space:pre-line;color:#e2e8f0}
+#study-tab dialog .study-dialog-actions{margin-block:8px;justify-content:flex-start}
+#sb-fields,#sb-fields label{display:grid;gap:6px;color:#dce5f0;font-size:13px}
+#sb-fields{margin-block:10px}
+#study-note-name{font-weight:750;color:#28523a;margin:0 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.study-note-meta{display:flex;align-items:center;gap:5px;min-width:0;border-bottom:1px solid #dcddc8;padding-bottom:3px;margin-bottom:5px;flex:none}
+#study-note-chips{display:flex;align-items:center;overflow-x:auto;scrollbar-width:thin;gap:4px;min-width:0;flex:1;font-size:11px;color:#4b594c;overscroll-behavior-inline:contain}
+#study-note-chips button,#study-note-links{flex:none;min-height:35px;background:none;border:0;color:#245a3c;font-weight:720;padding:3px 5px;font-size:11px;text-align:start}
+#study-note-chips .study-note-tag{color:#23643c}
+#study-note-chips .study-note-chip{max-width:144px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#43546a}
+#study-note-links{border:1px solid #abbfa6;background:#edf1dd;border-radius:6px;min-height:38px;min-width:42px;text-align:center}
+#study-note-relations{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px 3px 5px 0}
+#study-note-relations .study-note-title{margin:0 0 5px;font-size:13px;color:#28523a}
+#study-note-relations .study-note-head{display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:#334155;font-size:12px}
+#study-note-relations .study-note-head strong{flex:1}
+#study-note-relations :is(.study-quiet,.study-green){min-height:34px;padding:4px 6px;color:#255239;background:#eeeedd;border-color:#bfc9af}
+#study-note-relations :is(.study-green,button[aria-pressed=true]){background:#dcebd2;border-color:#8aaf86}
+#study-note-relations .study-muted{color:#43554a}
+#study-note-relations .study-dialog-actions{gap:4px;margin:6px 0}
+#study-tab .study-note-list{display:grid;gap:5px}
+#study-note-relations .study-record{color:#244735;background:#f4f0db;border-color:#c7ccb5;min-height:38px;padding:5px 6px}
+#study-note-relations .study-record small{color:#526355;font-size:10px}
+#study-note-relations .study-record strong{font-size:11px}
+.study-note-graph{display:grid;padding:4px;min-width:0;justify-items:stretch}
+.study-note-focus{justify-self:center;max-width:100%;background:#dcebd2;border:1px solid #94b693;border-radius:6px;padding:5px 6px;font-size:12px;color:#28523a;font-weight:750;text-align:center;overflow-wrap:anywhere}
+.study-note-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;position:relative}
+.study-note-branches .study-record{height:100%}
+.study-note-continue:before{content:"";position:absolute;left:50%;top:-9px;bottom:0;border-left:1px solid #628568;pointer-events:none}
+#study-note-relations .sb-connector{width:100%;height:18px;display:block;overflow:visible}
+#study-note-relations .sb-connector path{fill:none;stroke:#628568;stroke-width:1.3;vector-effect:non-scaling-stroke}
+#study-tab #note-text{min-height:0}
+#study-tab #book-section{scroll-margin-top:68px}
+@media(max-width:560px){
+  #study-tab #book-section{min-height:0;padding:12px;margin-top:20px}
+  #study-tab #active-book{width:100%;height:470px}
+  #study-tab #active-book.open{transform:none}
+  #study-tab #active-book.open .book-cover{pointer-events:none;visibility:hidden}
+  #study-tab #main-page{padding:12px}
+  #study-tab #lessons-area{padding:12px!important}
+  #study-tab #lessons-area>div:first-child{flex-wrap:wrap;gap:8px}
+  #study-tab #quick-lesson-input{width:100%;min-width:0}
+}
+#study-note-chips{display:grid;overflow:visible;gap:0}
+.study-note-strip{display:flex;align-items:center;overflow-x:auto;scrollbar-width:thin;min-width:0;gap:3px;overscroll-behavior-inline:contain}
+#study-note-chips .study-note-chip{max-width:190px}
+#study-note-relations .study-note-head + .study-dialog-actions{margin-block:4px}
+#study-tab .study-note-meta:has(#study-note-chips[hidden]){justify-content:flex-end}

@@ -77,7 +77,7 @@ window.saveIdea = function() {
 
     const ideas = Ideas.getIdeas();
     ideas.unshift({
-        title, content, category, ...(ideaAddBoard===2 ? {board:2} : {}),
+        id: crypto.randomUUID(), title, content, category, ...(ideaAddBoard===2 ? {board:2} : {}),
         x: 50, y: 150, zIndex: 100,
         date: new Date().toLocaleDateString()
     });

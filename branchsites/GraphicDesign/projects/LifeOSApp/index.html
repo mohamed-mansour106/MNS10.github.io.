@@ -160,6 +160,10 @@
 #projects .projects-heading,#projects .project-board-heading{gap:10px;min-width:0}#projects :is(h1,h2,h3,.project-item-name){min-width:0;overflow-wrap:anywhere}#projects .project-line-action{background:#172a43;border:1px solid #4a7197;border-radius:7px;color:#bfdbfe;font:inherit;font-size:12px;font-weight:700;padding:0 9px;min-height:44px;white-space:nowrap;flex:none}#projects .project-row-controls{display:flex;align-items:center;gap:8px;flex:none}#projects .project-subtask-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px!important}#projects .project-subtask-name{min-width:0;align-items:start!important}#projects .project-subtask-name input{flex:none;margin-top:4px}#projects .project-subtask-row .project-row-controls{gap:7px!important}#projects .project-board-input input{box-sizing:border-box;min-width:0;flex:1 1 0;width:0}#projects .project-board-input button{flex:0 0 44px;padding:0;min-height:44px;font-size:18px}#projects #main-tasks-grid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))!important}#projects .projects-heading button{flex:none;min-height:44px}#projects .project-icon-action{border:0;background:transparent;padding:0;display:grid;place-items:center;width:34px;min-height:44px;flex:none}#projects .project-calendar-action{color:#38bdf8}#projects .project-delete-action{color:#ef4444}#project-edit-dialog{width:min(415px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 22px);overflow:auto;background:#1e293b;color:#f1f5f9;border:1px solid #526984;border-radius:12px;padding:16px;margin:auto}#project-edit-dialog::backdrop{background:#020617b8}#project-edit-dialog h2{margin:0 0 12px}#project-edit-dialog input{width:100%;box-sizing:border-box;border:1px solid #536884;background:#0f172a;color:#fff;padding:9px;border-radius:6px;min-height:44px;margin:4px 0 10px}#project-edit-error{font-size:13px;color:#fde68a}#project-edit-error:empty{display:none}#project-edit-dialog .project-edit-buttons{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}#project-edit-dialog .project-edit-buttons button{min-height:44px;padding:8px 15px;border-radius:7px;color:white;background:#304763}#project-edit-dialog .project-edit-buttons [type=submit]{background:#2563eb}
 @media(max-width:768px){#projects .projects-heading{flex-wrap:wrap}#projects .project-board-heading{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:start!important}#projects .project-board-input{width:100%}#projects :is(#tasks-selection-area,#subtasks-selection-area){padding:clamp(11px,4vw,18px)!important}#projects #projects-grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))!important}}
 </style>
+<style>
+#dashboard .dash-header-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#dashboard #dash-add-task{min-height:44px;background:#2563eb;color:#fff;font-weight:700;white-space:nowrap}#dashboard .dash-stat-note{display:block;color:#a6b7cc;font-size:11px;line-height:1.4;margin:3px 0;overflow-wrap:anywhere}#dashboard #dash-task-backlog{margin-top:12px;padding-top:10px;border-top:1px solid #334155}#dashboard #dash-task-backlog summary{cursor:pointer;min-height:32px;color:#93c5fd;line-height:1.65}#dashboard .dash-task-row span{overflow-wrap:anywhere}
+@media(max-width:768px){#dashboard .dash-header-tools{width:100%;justify-content:space-between}}
+</style>
 </head>
 <body>
 
@@ -317,7 +321,8 @@
                         You're on a <strong id="streak-header" style="color:var(--accent-orange);">0-day</strong> streak 🔥
                     </p>
                 </div>
-                <div class="dash-header__meta" id="dash-clock"></div>
+                <div class="dash-header-tools"><div class="dash-header__meta" id="dash-clock"></div>
+                    <button id="dash-add-task" type="button" onclick="openDashboardTaskForm()"><span aria-hidden="true">+</span> Add Task</button></div>
             </header>
 
             <!-- ── XP Bar ──────────────────────────────────── -->
@@ -345,15 +350,16 @@
                 <div class="stat-card dash-stat" style="border-left:4px solid #10b981;">
                     <div class="dash-stat__icon"><i class="fa-solid fa-wallet" style="color:#10b981;"></i></div>
                     <div>
-                        <h3>Bank Balance</h3>
-                        <span id="dash-balance" style="color:#10b981;">0 AED</span>
+                        <h3>Net This Year</h3>
+                        <small class="dash-stat-note">Recorded salary minus expenses</small>
+                        <span id="dash-balance" style="color:#10b981;">No data</span>
                     </div>
                 </div>
                 <div class="stat-card dash-stat" style="border-left:4px solid #ef4444;">
                     <div class="dash-stat__icon"><i class="fa-solid fa-receipt" style="color:#ef4444;"></i></div>
                     <div>
                         <h3>Yearly Spent</h3>
-                        <span id="dash-spent" style="color:#ef4444;">0 AED</span>
+                        <span id="dash-spent" style="color:#ef4444;">No data</span>
                     </div>
                 </div>
                 <div class="stat-card dash-stat" style="border-left:4px solid #f59e0b;">
@@ -416,7 +422,9 @@
                             <a href="#" data-tab="planning" class="nav-link"
                                style="color:var(--accent); font-size:12px; padding:0;">View all →</a>
                         </div>
+                        <p id="dash-today-task-summary" class="dash-stat-note"></p>
                         <div id="dash-task-list"></div>
+                        <details id="dash-task-backlog" hidden><summary></summary><div id="dash-backlog-list"></div></details>
                     </div>
 
                     <!-- ══════════════════════════════════════ -->
@@ -511,9 +519,7 @@
                     <!-- Quick Actions -->
                     <h3 style="margin-bottom:12px;">Quick Actions</h3>
                     <div class="quick-grid">
-                        <div class="action-btn" onclick="document.querySelector('[data-tab=planning]').click()">
-                            <i class="fa-solid fa-plus"></i><span>Add Task</span>
-                        </div>
+
                         <div class="action-btn" onclick="document.querySelector('[data-tab=time-tracking]').click()">
                             <i class="fa-solid fa-clock"></i><span>Log Time</span>
                         </div>

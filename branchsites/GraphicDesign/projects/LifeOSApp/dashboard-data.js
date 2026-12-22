@@ -6,6 +6,28 @@
 
 let _dashChart = null; // singleton chart instance
 
+function openDashboardTaskForm() {
+    openTab('planning');
+    Planner.addTask();
+}
+
+// The planner's manual tasks have no due date. Dated calendar tasks and actual
+// completions contribute to a date window; open undated tasks stay in backlog.
+function dashboardTaskWindow(tasks, events, dates) {
+    const dateKeys = new Map(dates.map(d => [LifeSummary.day(d), d]));
+    const legacyDates = new Map(dates.map(d => [d.toLocaleDateString(), LifeSummary.day(d)]));
+    const scheduled = new Map(events.filter(e => e?.id != null && typeof e.start === 'string')
+        .map(e => [String(e.id), e.start.slice(0,10)]));
+    const schedule = t => t.calendarId == null ? undefined : scheduled.get(String(t.calendarId));
+    const completed = t => t.status === 'done' && (dateKeys.has(t.completedAt) || legacyDates.has(t.completedAt) || (!t.archived && dateKeys.has(schedule(t))));
+    const done = tasks.filter(completed);
+    const pending = tasks.filter(t => !t.archived && t.status !== 'done' && dateKeys.has(schedule(t)));
+    const backlog = tasks.filter(t => !t.archived && t.status !== 'done' && !schedule(t));
+    const total = done.length + pending.length;
+    return {done, pending, backlog, total, progress: total ? Math.round(100 * done.length / total) : 0};
+}
+
+
 // ─────────────────────────────────────────────────────────────
 // MAIN ENTRY POINT
 // ─────────────────────────────────────────────────────────────
@@ -27,29 +49,33 @@ async function renderDashboard() {
     const healthData   = Storage.get('userHealth', { weight: 0, water: 0, sleep: 0 });
 
     /* ── 2. Finance calculations ── */
-    const currentYear  = new Date().getFullYear();
+    const now = new Date();
+    const currentYear = now.getFullYear();
     const yearData     = finDB.years?.[currentYear] || { months: {} };
     let yearlySpent    = 0;
     let totalIncome    = 0;
+    let hasIncome = false, hasExpenses = false;
     const monthData = LifeSummary.finance();
     const monthlyBudget = Object.fromEntries(monthData.categories.map(c=>[c.name,{budget:c.budget,spent:c.spent}]));
     Object.values(yearData.months || {}).forEach(m => {
-        (Array.isArray(m?.transactions)?m.transactions:[]).forEach(t => { if(Number.isFinite(t?.amount)) yearlySpent += t.amount; });
-        if(Number.isFinite(m?.salary)) totalIncome += m.salary;
+        (Array.isArray(m?.transactions)?m.transactions:[]).forEach(t => { if(Number.isFinite(t?.amount)) { yearlySpent += t.amount; hasExpenses = true; } });
+        if(Number.isFinite(m?.salary) && m.salary !== 0) { totalIncome += m.salary; hasIncome = true; }
     });
 
-    const balance     = totalIncome - yearlySpent;
+    const financePresent = hasIncome || hasExpenses;
+    const balance = financePresent ? totalIncome - yearlySpent : null;
     const savingsRate = totalIncome > 0
         ? Math.max(0, Math.round(((totalIncome - yearlySpent) / totalIncome) * 100))
-        : 0;
+        : null;
 
     /* ── 3. Tasks ── */
-    const todayLocalStr = new Date().toLocaleDateString();
-    const activeTasks   = plannerTasks.filter(t => !t.archived);
-    const doneTasks     = plannerTasks.filter(t => t.status === 'done' && t.completedAt === todayLocalStr);
-    const taskProgress  = activeTasks.length > 0
-        ? Math.round((doneTasks.length / activeTasks.length) * 100)
-        : 0;
+    const calendarTasks = LifeSummary.list('os_calendar_events');
+    const validTasks = Array.isArray(plannerTasks) ? plannerTasks.filter(t => t && typeof t === 'object') : [];
+    const weekDates = LifeSummary.days(now);
+    const dayTasks = dashboardTaskWindow(validTasks, calendarTasks, [now]);
+    const weekTasks = dashboardTaskWindow(validTasks, calendarTasks, weekDates);
+    const taskProgress = dayTasks.progress;
+    const doneTasks = dayTasks.done;
 
     /* ── 4. Habits ── */
     const doneHabits  = habits.filter(h => h.completed).length;
@@ -63,7 +89,7 @@ async function renderDashboard() {
         : 0;
 
     /* ── 6. Focus / Time ── */
-    const weeklyTime = LifeSummary.time();
+    const weeklyTime = LifeSummary.time(now);
     const weeklyHours = weeklyTime.hours;
     const streak          = rpgData.streak || focusData.length;
 
@@ -87,7 +113,6 @@ async function renderDashboard() {
     const xpPercent = Math.min((totalXP / xpNeeded) * 100, 100);
 
     /* ── 8. Docs ── */
-    const now      = new Date();
     const expired  = docs.filter(d => d.expiryDate && new Date(d.expiryDate) < now);
     const soonDocs = docs.filter(d => {
         if (!d.expiryDate) return false;
@@ -97,34 +122,34 @@ async function renderDashboard() {
 
     /* ── 9. Weekly performance scores (0-100) ── */
     const scores = {
-        tasks:   taskProgress,
+        tasks:   weekTasks.progress,
         habits:  habitRate,
         goals:   avgGoalProg,
-        finance: Math.min(100, savingsRate * 2),
+        finance: savingsRate === null ? null : Math.min(100, savingsRate * 2),
         focus:   Math.min(100, Math.round((weeklyHours / 20) * 100))
     };
-    const overallScore = Math.round(
+    const overallScore = Math.round((
         (scores.tasks   * 0.25) +
         (scores.habits  * 0.20) +
         (scores.goals   * 0.20) +
-        (scores.finance * 0.15) +
+        ((scores.finance ?? 0) * 0.15) +
         (scores.focus   * 0.20)
-    );
+    ) / (scores.finance === null ? 0.85 : 1));
 
     /* ════ RENDER ════ */
     _renderHeader(streak);
     _renderXPBar(xpLevel, totalXP, xpNeeded, xpPercent);
     _renderAlerts(expired, soonDocs);
-    _renderTopStats(streak, balance, yearlySpent, projects.filter(p => !p.completed).length);
-    _renderMiniCards(taskProgress, doneTasks.length, activeTasks.length, weeklyHours, activeGoals.length);
+    _renderTopStats(streak, balance, financePresent ? yearlySpent : null, projects.filter(p => !p.completed).length);
+    _renderMiniCards(taskProgress, doneTasks.length, dayTasks.total, weeklyHours, activeGoals.length);
     _renderOverviewCircle(taskProgress);
     _renderOverviewList({ goals: activeGoals.length, habits: `${doneHabits}/${totalHabits}`, courses: studies.length, journal: journal.length, avgGoalProg });
-    _renderTaskList(activeTasks);
+    _renderTaskList(dayTasks);
     _renderHabits(habits, habitRate);
     _renderBudgetSummary(monthlyBudget, monthData.present);
-    _renderWeeklyPerformance(scores, overallScore, weeklyHours);
+    _renderWeeklyPerformance(scores, overallScore, weeklyHours, weekDates, weekTasks.total);
     _renderFocusChart(weeklyTime.rows);
-    _renderAICoaching({ taskProgress, habitRate, avgGoalProg, savingsRate, weeklyHours, streak, overallScore, balance, doneTasks: doneTasks.length, activeTasks: activeTasks.length, expired, soonDocs, activeGoals, goals, healthData, plannerTasks, studies, totalHabits });
+    _renderAICoaching({ taskProgress, habitRate, avgGoalProg, savingsRate, weeklyHours, streak, overallScore, balance, hasIncome, doneTasks: doneTasks.length, activeTasks: dayTasks.total, expired, soonDocs, activeGoals, goals, healthData, plannerTasks, studies, totalHabits });
 }
 
 
@@ -192,8 +217,8 @@ function _renderAlerts(expired, soon) {
 // ─────────────────────────────────────────────────────────────
 function _renderTopStats(streak, balance, spent, activeProjects) {
     _setText('streak',        `${streak} Days`);
-    _setText('dash-balance',  `${balance.toLocaleString()} AED`);
-    _setText('dash-spent',    `${spent.toLocaleString()} AED`);
+    _setText('dash-balance',  balance === null ? 'No data' : `${balance.toLocaleString()} AED`);
+    _setText('dash-spent',    spent === null ? 'No data' : `${spent.toLocaleString()} AED`);
     _setText('dash-projects', activeProjects);
 }
 
@@ -244,11 +269,19 @@ function _renderOverviewList({ goals, habits, courses, journal, avgGoalProg }) {
 // ─────────────────────────────────────────────────────────────
 // TASK LIST
 // ─────────────────────────────────────────────────────────────
-function _renderTaskList(tasks) {
-    const el = document.getElementById('dash-task-list');
+function _renderTaskList(day) {
+    _setText('dash-today-task-summary', `${day.done.length} of ${day.total} complete · ${day.progress}%`);
+    const details = document.getElementById('dash-task-backlog');
+    details.hidden = !day.backlog.length;
+    details.querySelector('summary').textContent = `Open backlog (${day.backlog.length}, no date)`;
+    _renderDashboardTaskRows(document.getElementById('dash-task-list'), [...day.pending, ...day.done], 'No scheduled tasks or completions today.');
+    _renderDashboardTaskRows(document.getElementById('dash-backlog-list'), day.backlog, '');
+}
+
+function _renderDashboardTaskRows(el, tasks, empty) {
     if (!el) return;
     if (!tasks.length) {
-        el.innerHTML = `<p style="color:#94a3b8; text-align:center; padding:20px 0;">No active tasks. Add some in Daily Planning!</p>`;
+        el.innerHTML = `<p style="color:#94a3b8; text-align:center; padding:20px 0;">${empty}</p>`;
         return;
     }
     const pColor = { High: '#ef4444', Medium: '#f59e0b', Low: '#64748b' };
@@ -256,8 +289,8 @@ function _renderTaskList(tasks) {
         <div class="dash-task-row">
             <i class="fa-solid ${t.status === 'done' ? 'fa-square-check' : 'fa-square'}"
                style="color:${t.status === 'done' ? '#10b981' : '#4b5563'}; font-size:14px; flex-shrink:0;"></i>
-            <span style="${t.status === 'done' ? 'text-decoration:line-through; color:#64748b;' : 'color:white;'} font-size:13px; flex:1;">${t.title}</span>
-            ${t.priority ? `<span class="dash-task-tag" style="background:${pColor[t.priority] || '#334155'}22; color:${pColor[t.priority] || '#94a3b8'};">${t.priority}</span>` : ''}
+            <span style="${t.status === 'done' ? 'text-decoration:line-through; color:#64748b;' : 'color:white;'} font-size:13px; flex:1;">${String(t.title ?? '').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>
+            ${t.priority ? `<span class="dash-task-tag" style="background:${pColor[t.priority] || '#334155'}22; color:${pColor[t.priority] || '#94a3b8'};">${Object.hasOwn(pColor,t.priority) ? t.priority : 'Other'}</span>` : ''}
         </div>`).join('');
     if (tasks.length > 6)
         el.innerHTML += `<p style="text-align:center; color:#94a3b8; font-size:11px; margin-top:8px;">+${tasks.length - 6} more in Daily Planning</p>`;
@@ -317,20 +350,16 @@ function _renderBudgetSummary(monthlyBudget, hasData) {
 // ─────────────────────────────────────────────────────────────
 // WEEKLY PERFORMANCE
 // ─────────────────────────────────────────────────────────────
-function _renderWeeklyPerformance(scores, overallScore, weeklyHours) {
+function _renderWeeklyPerformance(scores, overallScore, weeklyHours, dates, weeklyTaskTotal) {
     const weekEl = document.getElementById('week-label');
-    if (weekEl) {
-        const now = new Date();
-        const mon = new Date(now); mon.setDate(now.getDate() - now.getDay() + 1);
-        const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
-        weekEl.textContent = `${mon.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} – ${sun.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
-    }
+    const fmt = date => date.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+    if (weekEl) weekEl.textContent = `${fmt(dates[0])} to ${fmt(dates[dates.length-1])}`;
 
     const bars = [
-        { id: 'pw-tasks',   barId: 'pw-tasks-bar',   val: `${scores.tasks}%`,          pct: scores.tasks },
+        { id: 'pw-tasks',   barId: 'pw-tasks-bar',   val: weeklyTaskTotal ? `${scores.tasks}%` : 'No tasks',          pct: scores.tasks },
         { id: 'pw-habits',  barId: 'pw-habits-bar',  val: `${scores.habits}%`,         pct: scores.habits },
         { id: 'pw-goals',   barId: 'pw-goals-bar',   val: `${scores.goals}%`,          pct: scores.goals },
-        { id: 'pw-finance', barId: 'pw-finance-bar', val: `${scores.finance}%`,        pct: scores.finance },
+        { id: 'pw-finance', barId: 'pw-finance-bar', val: scores.finance === null ? 'No data' : `${scores.finance}%`, pct: scores.finance ?? 0 },
         { id: 'pw-focus',   barId: 'pw-focus-bar',   val: `${weeklyHours.toFixed(1)}h`, pct: scores.focus }
     ];
 
@@ -404,7 +433,7 @@ function _renderAICoaching(d) {
 
     // Tasks
     if (d.activeTasks === 0)
-        msgs.push({ t: 'info',    i: '📋', m: "Task board is empty. Start the day by adding at least 3 tasks." });
+        msgs.push({ t: 'info',    i: '📋', m: "No dated tasks or completions today. Check the open backlog or add a task." });
     else if (d.taskProgress === 100)
         msgs.push({ t: 'success', i: '🏆', m: `All ${d.doneTasks} tasks done! Exceptional execution. Plan tomorrow now.` });
     else if (d.taskProgress >= 70)
@@ -437,11 +466,11 @@ function _renderAICoaching(d) {
         msgs.push({ t: 'warning', i: '🎯', m: `Goals only at ${d.avgGoalProg}% avg. Do one action on your most important goal today.` });
 
     // Finance
-    if (d.balance < 0)
+    if (d.hasIncome && d.balance < 0)
         msgs.push({ t: 'danger',  i: '💸', m: `Spending exceeds income by ${Math.abs(d.balance).toLocaleString()} AED. Review budget categories immediately.` });
     else if (d.savingsRate >= 30)
         msgs.push({ t: 'success', i: '💰', m: `${d.savingsRate}% savings rate — excellent. Consider allocating surplus to investments.` });
-    else if (d.savingsRate < 10 && d.savingsRate >= 0)
+    else if (d.savingsRate !== null && d.savingsRate < 10 && d.savingsRate >= 0)
         msgs.push({ t: 'warning', i: '💰', m: `Savings rate at ${d.savingsRate}%. Target 20%+ by cutting non-essential spending.` });
 
     // Focus

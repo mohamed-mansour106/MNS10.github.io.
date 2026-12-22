@@ -85,6 +85,10 @@
     for(const p of incoming.links){const id=pair(p);if(recorded.has(id))kept++;else{recorded.add(id);links.push(p);added++;}}
     return {data:{books:b.data,tags,links},added,kept};
   }
+  const consistencyKey='los_consistency_v1';
+  const consistencyCommit=x=>fields(x,['id','kind','title','done'])&&short(x.id)&&x.id.length<=400&&['habit','task'].includes(x.kind)&&short(x.title)&&x.title.length<=240&&(x.done===null||bool(x.done));
+  const consistencyRule=v=>fields(v,['activated','days'])&&dayText(v.activated)&&obj(v.days)&&Object.keys(v.days).length<=181&&Object.entries(v.days).every(([k,x])=>dayText(k)&&k>=v.activated&&fields(x,['date','plan','known','rest'])&&x.date===k&&bool(x.known)&&bool(x.rest)&&list(x.plan,consistencyCommit));
+  function mergeConsistency(current,incoming){const days={...current.days};let added=0,kept=0;for(const [k,x] of Object.entries(incoming.days)){if(has(days,k))kept++;else{days[k]=x;added++;}}const cut=Object.keys(days).sort().slice(-181);return {data:{activated:[current.activated,incoming.activated].sort()[0],days:Object.fromEntries(cut.map(k=>[k,days[k]]))},added,kept};}
   const rules = {
     os_calendar_events:['Calendar',v=>list(v,calendarRule)],
     os_jobs:['Job applications',v=>list(v,jobRule)],
@@ -94,6 +98,7 @@
     userStudies:['Study notes',v=>list(v,studyRule)],
     userIdeas:['Brainstorming',v=>list(v,ideaRule)],
     [studiesMetaKey]:['Study books, tags and links',studyMetaRule],
+    [consistencyKey]:['Life Consistency history',consistencyRule],
     userTasks: ['Daily planner', v => list(v,x=>fields(x,['id','title','status','tag','priority','archived','completedAt','source','calendarId','projectLink']) &&
       (idText(x.id)||idNum(x.id)) && small(x.title) && ['todo','doing','done'].includes(x.status) && optional(x,'tag',small) && optional(x,'priority',small) &&
       optional(x,'archived',v=>typeof v==='boolean') && optional(x,'completedAt',v=>v===null||small(v)) && optional(x,'source',small) && optional(x,'calendarId',v=>idText(v)||idNum(v)) && optional(x,'projectLink',projectLink))],
@@ -220,9 +225,9 @@
       const [label,check]=rules[key]; const incoming=doc.data[key];
       if (!check(incoming)) throw Error(`${label} in this backup is invalid. No data was changed.`);
       const prior=localStorage.getItem(key); let existing;
-      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:key===manualMoneyKey?emptyMoney():key===studiesMetaKey?emptyStudiesMeta():[]):JSON.parse(prior); } catch { existing=null; }
+      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:key===manualMoneyKey?emptyMoney():key===studiesMetaKey?emptyStudiesMeta():key===consistencyKey?{activated:incoming.activated,days:{}}:[]):JSON.parse(prior); } catch { existing=null; }
       if (!check(existing)) { notes.push(`${label}: existing data was left untouched.`); continue; }
-      const merged=(key==='os_finance_v3'?mergeFinance:key===manualMoneyKey?mergeManualMoney:key===studiesMetaKey?mergeStudiesMeta:mergeList)(existing,incoming);
+      const merged=(key==='os_finance_v3'?mergeFinance:key===manualMoneyKey?mergeManualMoney:key===studiesMetaKey?mergeStudiesMeta:key===consistencyKey?mergeConsistency:mergeList)(existing,incoming);
       if (merged.added) writes.push({key,prior,value:JSON.stringify(merged.data)});
       if(merged.notes) notes.push(...merged.notes);
       else notes.push(`${label}: ${merged.added} to add, ${merged.kept} already present and unchanged.`);

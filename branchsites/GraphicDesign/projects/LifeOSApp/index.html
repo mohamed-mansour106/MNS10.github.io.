@@ -165,6 +165,7 @@
 @media(max-width:768px){#dashboard .dash-header-tools{width:100%;justify-content:space-between}}
 </style>
 <link rel="stylesheet" href="los-money-studio.css">
+<link rel="stylesheet" href="los-consistency.css">
 <link rel="stylesheet" href="los-second-brain.css">
 </head>
 <body>
@@ -283,7 +284,7 @@
                 <button type="button" id="lifeos-backup-import" style="min-height:44px">Review a backup to restore</button>
                 <details>
                     <summary style="cursor:pointer;padding:12px 0;min-height:44px;font-size:14px;font-weight:600;color:var(--text-main)">Backup details</summary>
-                    <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, finances (including the four manual finance trackers), goals, journal, Document Vault attachments, calendar, job applications, time logs, projects, courses study notes, Study links/books/tags and Brainstorming. Password Tracker and other sections aren't included.</p>
+                    <p style="font-size:12px;line-height:1.5;color:var(--text-dim);margin:0">Covers the planner, habits, Life Consistency history, finances (including the four manual finance trackers), goals, journal, Document Vault attachments, calendar, job applications, time logs, projects, courses study notes, Study links/books/tags and Brainstorming. Password Tracker and other sections aren't included.</p>
                 </details>
                 
             </div>
@@ -428,6 +429,18 @@
                         <div id="dash-task-list"></div>
                         <details id="dash-task-backlog" hidden><summary></summary><div id="dash-backlog-list"></div></details>
                     </div>
+
+                    <section class="section-card" id="los-consistency" aria-labelledby="lc-title">
+                        <header class="lc-heading"><div><h3 id="lc-title">Life Consistency Score</h3><p>How often you kept your plan.</p></div><span class="lc-demo">On this device</span></header>
+                        <div class="lc-metrics">
+                            <div class="lc-metric"><p>Today</p><strong id="lc-today">No plan</strong><p id="lc-today-detail"></p></div>
+                            <div class="lc-metric"><p>Last 7 closed days</p><strong id="lc-week">No score</strong><p id="lc-coverage"></p></div>
+                        </div>
+                        <div class="lc-range"><span id="lc-date-range"></span><span>Tap a day</span></div>
+                        <div id="lc-days" class="lc-days" aria-label="Last seven closed days"></div>
+                        <p id="lc-day-info" class="lc-day-info" role="status"></p>
+                        <p id="lc-next" class="lc-next"></p>
+                    </section>
 
                     <!-- ══════════════════════════════════════ -->
                     <!-- WEEKLY PERFORMANCE — new              -->
@@ -2796,6 +2809,7 @@
 
     <!-- Dashboard last (depends on all modules above) -->
     <script src="dashboard-data.js" defer></script>
+    <script src="los-consistency.js" defer></script>
 
     <!-- Core navigation & XP — always last -->
     <script src="navigation-fix.js" defer></script>

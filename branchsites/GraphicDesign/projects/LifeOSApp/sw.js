@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.31-los-academic-studies";
+const CACHE_VERSION = "v1.0.32-los-life-consistency";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -46,6 +46,8 @@ const CORE_ASSETS = [
   "ideas-stacked.js",
   "js/mindmap.js",
   "dashboard-data.js",
+  "los-consistency.js",
+  "los-consistency.css",
   "los-project-edit.js",
   "los-study-notebook.js",
   "los-second-brain.js",

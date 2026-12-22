@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.26-los-food-search-1";
+const CACHE_VERSION = "v1.0.27-los-daily-habits-1";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -32,6 +32,7 @@ const CORE_ASSETS = [
   "js/goal.js",
   "js/personality.js",
   "js/habits.js",
+  "los-habit-schedule.js",
   "los-food-search.js",
   "los-food-data.json",
   "los-food-credits.html",

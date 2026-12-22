@@ -152,6 +152,10 @@
 <style>
 #food-match-area{grid-column:1/-1;min-width:0}#food-match-list{display:grid;gap:6px;max-height:275px;overflow:auto;overscroll-behavior:contain;margin:6px 0 0}#food-match-list:empty{display:none}#food-match-list button{color:#e2e8f0;text-align:start;background:#14233a;border:1px solid #426080;border-radius:8px;min-height:44px;padding:8px;overflow-wrap:anywhere}#food-match-list button[aria-pressed=true]{border-color:#8abaff;background:#1b3557}#food-match-list strong,#food-match-list small{display:block;font-weight:500}#food-match-list strong{font-weight:700;font-size:14px;text-align:start}#food-match-list small{text-align:start}#food-match-list small,#food-search-status,#food-selection{font-size:12px;color:#bdcde3;line-height:1.35}#food-selection:empty,#food-search-status:empty{display:none}#food-manual-summary,#food-credits-link{color:#a8ceff;font-size:13px}#food-match-area details{margin-top:8px}#food-manual-summary{min-height:30px;cursor:pointer}#food-log-entry[hidden]{display:none!important}
 </style>
+<style>
+#habit-schedule-dialog{color:#e2e8f0;background:#192439;border:1px solid #4c6484;border-radius:14px;width:min(450px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 24px);padding:15px;overflow:auto;margin:auto;box-shadow:0 20px 48px #0009}#habit-schedule-dialog::backdrop{background:#050913bd}#habit-schedule-dialog h3{margin:0 0 10px}#habit-schedule-dialog form{display:grid;gap:10px}#habit-schedule-dialog form label{display:grid;gap:4px;font-size:13px}#habit-schedule-dialog input:not([type=checkbox]),#habit-schedule-dialog select{color:#f1f5f9;background:#0f182c;border:1px solid #4a6080;border-radius:7px;padding:8px;width:100%;min-width:0;min-height:40px}#habit-schedule-dialog #habit-reminder-row{display:flex;gap:8px;align-items:center}#habit-schedule-dialog #habit-weekdays{display:flex;gap:4px;flex-wrap:wrap;border:0;padding:0}#habit-schedule-dialog #habit-weekdays[hidden]{display:none}#habit-schedule-dialog #habit-weekdays label{padding:5px;min-width:34px;text-align:center;justify-items:center;background:#263852;border-radius:6px}#habit-schedule-dialog .habit-dates,#habit-schedule-dialog .habit-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}#habit-schedule-dialog .habit-actions button{min-height:44px;padding:7px 8px;border-radius:7px;background:#2c435f;color:white}#habit-schedule-dialog .habit-actions [type=submit]{background:#2563eb}#habit-schedule-dialog small,#habit-schedule-status{font-size:12px;color:#becce3}#habit-schedule-status:empty,#habit-reminder-banner:empty{display:none}
+#habit-list .habit-scheduled-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;padding:9px;background:#0f172a;border-radius:8px;border-left:3px solid #3b82f6;margin-bottom:7px;overflow-wrap:anywhere}#habit-list .habit-scheduled-row.habit-checked{border-left-color:#10b981}#habit-list .habit-scheduled-row time,#habit-list .habit-scheduled-row small{display:block;color:#aac5e9;font-size:12px}#habit-list .habit-name-button{display:block;background:none;padding:3px 0;color:#f1f5f9;font-weight:650;text-align:start;overflow-wrap:anywhere}#habit-list .habit-controls{display:flex;align-items:center;gap:2px}#habit-list .habit-controls button,#habit-list .habit-controls label{display:grid;place-items:center;width:36px;min-height:44px;border-radius:6px;padding:0;background:none;color:#fcd34d;font-size:17px}#habit-list .habit-controls button:last-child{color:#fca5a5}#habit-list .habit-controls input{width:17px;height:17px}#habit-reminder-banner{background:#2b3047;color:#fff0ad;border:1px solid #8b7744;margin:0 0 8px;padding:8px;border-radius:7px;font-size:13px}#habit-list .habit-group-label{margin:8px 0;color:#adc4e7;font-size:12px}#habit-global-reminder{position:fixed;z-index:950;bottom:20px;left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 30px));padding:10px 13px;border-radius:8px;border:1px solid #8b7744;background:#262c41;color:#fff0ad;font-size:14px}#habit-global-reminder:empty{display:none}
+</style>
 </head>
 <body>
 
@@ -165,6 +169,7 @@
     <span class="lng-brand"><img src="lng-icon.svg" alt="" width="32" height="32"><span>LO<span class="lng-brand-accent">S</span></span></span>
     </div>
 
+    <div id="habit-global-reminder" role="status"></div>
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
 
@@ -1255,6 +1260,7 @@
                         <h3>🔁 Daily Habits</h3>
                         <div id="habits-header" class="habits-xp-badge"></div>
                     </div>
+                    <div id="habit-reminder-banner" role="status"></div>
                     <div id="habit-list" class="habit-list"></div>
                     <button class="habits-btn habits-btn--primary" onclick="Habits.openModal()">
                         <i class="fa-solid fa-plus"></i> Add New Habit
@@ -1447,6 +1453,19 @@
                 </div>
             </div>
 
+            <dialog id="habit-schedule-dialog" aria-labelledby="habit-schedule-title">
+                <h3 id="habit-schedule-title" tabindex="-1" autofocus>New habit</h3>
+                <form id="habit-schedule-form">
+                    <label>Habit name<input id="habit-schedule-name" maxlength="120" dir="auto" required placeholder="e.g. Read 10 minutes"></label>
+                    <div class="habit-dates"><label>Starts on<input id="habit-schedule-date" type="date" required></label><label>Time<input id="habit-schedule-time" type="time" required></label></div>
+                    <label>Repeat<select id="habit-schedule-repeat"><option value="once">Once</option><option value="daily">Every day</option><option value="weekly">Selected weekdays</option></select></label>
+                    <fieldset id="habit-weekdays" hidden><legend>Repeat on</legend></fieldset>
+                    <label id="habit-reminder-row"><input type="checkbox" id="habit-schedule-reminder">Show an in-app reminder</label>
+                    <small>Reminders in this preview appear while LOS is open and active. Nothing is sent when LOS is closed.</small>
+                    <p id="habit-schedule-status" role="status"></p>
+                    <div class="habit-actions"><button id="habit-schedule-cancel" type="button">Cancel</button><button type="submit">Save habit</button></div>
+                </form>
+            </dialog>
             <!-- Add Habit Modal -->
             <div id="add-habit-modal" class="habits-modal">
                 <div class="habits-modal__card">
@@ -2660,6 +2679,7 @@
     <script src="js/goal.js" defer></script>
     <script src="js/personality.js" defer></script>
     <script src="js/habits.js" defer></script>
+    <script src="los-habit-schedule.js" defer></script>
     <script src="los-food-search.js" defer></script>
     <script src="js/Experience.js" defer></script>
     <script src="js/courses.js" defer></script>

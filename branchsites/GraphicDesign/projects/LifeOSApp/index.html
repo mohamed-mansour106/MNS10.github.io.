@@ -94,6 +94,11 @@
  .finance-period-actions .finance-period-apply{background:#2b68cf;border-color:#70a5f8;color:#f1f6ff}
 }
 </style>
+<style>
+#idea .sticky-note{touch-action:none}
+#idea .idea-drop-target{outline:2px solid #fef08a;outline-offset:-2px}
+.idea-drag-ghost{position:fixed!important;pointer-events:none!important;z-index:998!important;cursor:grabbing!important;opacity:.94;transition:none!important;margin:0!important}
+</style>
 </head>
 <body>
 
@@ -1825,7 +1830,8 @@
         <!-- ─────────────────────────────────────────────── -->
         <!-- IDEAS & BRAIN DUMP                              -->
         <!-- ─────────────────────────────────────────────── -->
-        <section id="idea" class="tab-content" style="position:relative; min-height:80vh; background:#0f172a; overflow:hidden; border:1px dashed #334155; border-radius:15px;">
+        <section id="idea" class="tab-content">
+            <div class="idea-workspace" style="position:relative; min-height:80vh; background:#0f172a; overflow:hidden; border:1px dashed #334155; border-radius:15px;">
             <div style="padding:20px; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:100;">
                 <h1 style="margin:0;">💡 Brainstorming Board</h1>
                 <button onclick="window.openIdeaModal()" style="padding:10px 20px; background:#fbbf24; border:none; border-radius:8px; font-weight:bold; color:#0f172a; cursor:pointer;">
@@ -1833,6 +1839,16 @@
                 </button>
             </div>
             <div id="ideas-board" style="position:absolute; top:0; left:0; width:100%; height:100%;"></div>
+            </div>
+            <div class="idea-workspace" style="position:relative; min-height:80vh; background:#0f172a; overflow:hidden; border:1px dashed #334155; border-radius:15px;margin-top:16px">
+            <div style="padding:20px; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:100;">
+                <h1 style="margin:0;">💡 Brainstorming Board 2</h1>
+                <button onclick="window.openIdeaModal(2)" style="padding:10px 20px; background:#fbbf24; border:none; border-radius:8px; font-weight:bold; color:#0f172a; cursor:pointer;">
+                    <i class="fa-solid fa-plus"></i> Add Note
+                </button>
+            </div>
+            <div id="ideas-board-2" style="position:absolute; top:0; left:0; width:100%; height:100%;"></div>
+            </div>
         </section>
 
         <!-- Idea Modal -->
@@ -2570,7 +2586,7 @@
     <script src="js/Experience.js" defer></script>
     <script src="js/courses.js" defer></script>
     <script src="js/focus.js" defer></script>
-    <script src="js/idea.js" defer></script>
+    <script src="ideas-stacked.js" defer></script>
     <script src="js/mindmap.js" defer></script>
     <script src="js/project.js" defer></script>
     <script src="js/study.js" defer></script>

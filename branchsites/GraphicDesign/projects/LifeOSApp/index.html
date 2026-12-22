@@ -149,6 +149,9 @@
 #finance-weight-dialog #finance-budget-status:empty{margin:0!important}
 </style>
 <style>@media(max-width:768px){#idea{isolation:isolate}}</style>
+<style>
+#food-match-area{grid-column:1/-1;min-width:0}#food-match-list{display:grid;gap:6px;max-height:275px;overflow:auto;overscroll-behavior:contain;margin:6px 0 0}#food-match-list:empty{display:none}#food-match-list button{color:#e2e8f0;text-align:start;background:#14233a;border:1px solid #426080;border-radius:8px;min-height:44px;padding:8px;overflow-wrap:anywhere}#food-match-list button[aria-pressed=true]{border-color:#8abaff;background:#1b3557}#food-match-list strong,#food-match-list small{display:block;font-weight:500}#food-match-list strong{font-weight:700;font-size:14px;text-align:start}#food-match-list small{text-align:start}#food-match-list small,#food-search-status,#food-selection{font-size:12px;color:#bdcde3;line-height:1.35}#food-selection:empty,#food-search-status:empty{display:none}#food-manual-summary,#food-credits-link{color:#a8ceff;font-size:13px}#food-match-area details{margin-top:8px}#food-manual-summary{min-height:30px;cursor:pointer}#food-log-entry[hidden]{display:none!important}
+</style>
 </head>
 <body>
 
@@ -1353,15 +1356,21 @@
 
                     <div class="habits-form-grid">
                         <div class="habits-field" style="grid-column: span 2;">
-                            <label>Food Name</label>
-                            <input type="text" id="food-name" placeholder="e.g. Rice, Chicken">
+                            <label for="food-name">Food Name · اسم الأكل</label>
+                            <input type="text" id="food-name" dir="auto" maxlength="120" autocomplete="off" aria-controls="food-match-list" placeholder="e.g. Rice / رز">
+                        </div>
+                        <div id="food-match-area">
+                            <p id="food-search-status" role="status">Choose a match before calculating.</p>
+                            <div id="food-match-list" aria-label="Food matches"></div>
+                            <p id="food-selection" aria-live="polite"></p>
+                            <details id="food-manual"><summary id="food-manual-summary">Use a package label instead</summary><label for="food-manual-energy">Label energy (kcal per 100 g)</label><input id="food-manual-energy" inputmode="decimal" type="number" min="0" max="900" step="any" placeholder="Enter the label value"></details>
                         </div>
                         <div class="habits-field">
-                            <label>Quantity (grams)</label>
-                            <input type="number" id="food-qty" placeholder="e.g. 100">
+                            <label for="food-qty">Quantity (grams)</label>
+                            <input type="number" id="food-qty" inputmode="decimal" min="0.01" step="any" placeholder="e.g. 150">
                         </div>
                         <div class="habits-field" style="display: flex; align-items: flex-end;">
-                            <button class="habits-btn habits-btn--orange" style="width:100%;" onclick="Calories.calculate()">
+                            <button class="habits-btn habits-btn--orange" style="width:100%;" type="button" id="food-calculate">
                                 <i class="fa-solid fa-fire"></i> Calculate
                             </button>
                         </div>
@@ -1376,6 +1385,8 @@
                         </div>
                     </div>
 
+                    <button type="button" class="habits-btn habits-btn--accent" id="food-log-entry" hidden>Log this entry</button>
+                    <a href="los-food-credits.html" id="food-credits-link" target="_blank" rel="noopener">Food data sources</a>
                     <h4 style="margin: 12px 0 8px; font-size: 13px; color: var(--text-dim);">Today's Food Log</h4>
                     <div id="food-list" class="food-log"></div>
 
@@ -2649,6 +2660,7 @@
     <script src="js/goal.js" defer></script>
     <script src="js/personality.js" defer></script>
     <script src="js/habits.js" defer></script>
+    <script src="los-food-search.js" defer></script>
     <script src="js/Experience.js" defer></script>
     <script src="js/courses.js" defer></script>
     <script src="js/focus.js" defer></script>

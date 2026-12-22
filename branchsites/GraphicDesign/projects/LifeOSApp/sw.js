@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.25-los-finance-weight-popup-1";
+const CACHE_VERSION = "v1.0.26-los-food-search-1";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -32,6 +32,9 @@ const CORE_ASSETS = [
   "js/goal.js",
   "js/personality.js",
   "js/habits.js",
+  "los-food-search.js",
+  "los-food-data.json",
+  "los-food-credits.html",
   "js/Experience.js",
   "js/courses.js",
   "js/focus.js",
@@ -91,7 +94,8 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       } catch {
-        return (await caches.open(STATIC_CACHE)).match(indexUrl);
+        const fallback = url.pathname === new URL("los-food-credits.html", self.registration.scope).pathname ? new URL("los-food-credits.html", self.registration.scope) : indexUrl;
+        return (await caches.open(STATIC_CACHE)).match(fallback);
       }
     })());
     return;

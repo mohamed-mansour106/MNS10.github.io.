@@ -322,12 +322,12 @@ const JobTracker = {
                     <td style="padding:15px;">
                         <div style="display:flex; align-items:center; gap:8px;">
                             <i class="fa-solid ${getSourceIcon(job.source)}" style="font-size:12px; color:var(--accent);"></i>
-                            <strong>${JobText(job.company)}</strong>
+                            <button class="job-open-application" type="button" data-job-details="${Number(job.id)}">${JobText(job.company)}</button>
                             ${isGhosted ? '<span style="font-size:10px; background:#475569; padding:2px 6px; border-radius:4px;">GHOSTED 👻</span>' : ''}
                             ${needsFollowUp ? '⚠️' : ''}
                         </div>
                         <div style="color:var(--text-dim); font-size:12px; margin-top:4px;">
-                            ${JobText(job.role)} ${job.notes ? `<span title="${JobText(job.notes)}" style="cursor:help; color:var(--accent); margin-left:5px;">💡</span>` : ''}
+                            ${JobText(job.role)} ${job.notes ? `<span title="${JobText(job.notes)}" style="cursor:help; color:var(--accent); margin-left:5px;">· Notes</span>` : ''}
                         </div>
                     </td>
                     <td style="padding:15px;">
@@ -349,32 +349,18 @@ const JobTracker = {
                         </select>
                     </td>
                     <td style="padding:15px; text-align:right;">
-                        ${job.source === 'Email' ? `
-                            <button onclick="JobTracker.getTemplate(${job.id})" title="Copy Follow-up" style="background:none; border:none; color:var(--accent); cursor:pointer;">
-                                <i class="fa-solid fa-paper-plane"></i>
-                            </button>
-                        ` : `
-                            <a href="${JobLink(job.sourceDetail)||'#'}" target="_blank" rel="noopener noreferrer" title="Open Job Link" style="color:var(--accent); margin-right:10px;">
-                                <i class="fa-solid fa-external-link"></i>
-                            </a>
-                        `}
-
-                        ${JobLink(job.cvLink) ? `
-                            <a href="${JobLink(job.cvLink)}" target="_blank" rel="noopener noreferrer" title="View CV Sent" style="color:var(--text-dim); margin-right:10px;">
-                                <i class="fa-solid fa-file-pdf">🗃️</i>
-                            </a>
-                        ` : ''}
-                        <button onclick="JobTracker.getTemplate(${job.id})" title="Copy Email" style="background:none; border:none; color:var(--accent); cursor:pointer; margin-right:10px;">
-                            <i class="fa-solid fa-paper-plane">🚀</i>
-                        </button>
-                        <button onclick="JobTracker.deleteJob(${job.id})" style="background:none; border:none; color:#ef4444; cursor:pointer;">
-                            <i class="fa-solid fa-trash">🗑️</i>
-                        </button>
+                        <div class="job-row-tools">
+                            ${JobLink(job.sourceDetail) ? `<a href="${JobLink(job.sourceDetail)}" target="_blank" rel="noopener noreferrer" title="Open job link">Job link</a>` : ''}
+                            ${JobLink(job.cvLink) ? `<a href="${JobLink(job.cvLink)}" target="_blank" rel="noopener noreferrer" title="View CV sent">CV</a>` : ''}
+                            <button type="button" onclick="JobTracker.getTemplate(${job.id})" title="Copy follow-up draft">Copy draft</button>
+                            <button type="button" class="job-delete" onclick="JobTracker.deleteJob(${job.id})" aria-label="Delete application">Delete</button>
+                        </div>
                     </td>
                     
                 </tr>
             `;
         }).join('');
+        if (!jobs.length) {const empty=body.insertRow().insertCell();empty.colSpan=5;empty.textContent='No applications yet. Use New Application to add one.';}
 
         // تحديث الـ Stats فوق
         document.getElementById('total-applied').textContent = jobs.length;

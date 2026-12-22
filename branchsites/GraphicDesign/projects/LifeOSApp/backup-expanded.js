@@ -89,9 +89,29 @@
   const consistencyCommit=x=>fields(x,['id','kind','title','done'])&&short(x.id)&&x.id.length<=400&&['habit','task'].includes(x.kind)&&short(x.title)&&x.title.length<=240&&(x.done===null||bool(x.done));
   const consistencyRule=v=>fields(v,['activated','days'])&&dayText(v.activated)&&obj(v.days)&&Object.keys(v.days).length<=181&&Object.entries(v.days).every(([k,x])=>dayText(k)&&k>=v.activated&&fields(x,['date','plan','known','rest'])&&x.date===k&&bool(x.known)&&bool(x.rest)&&list(x.plan,consistencyCommit));
   function mergeConsistency(current,incoming){const days={...current.days};let added=0,kept=0;for(const [k,x] of Object.entries(incoming.days)){if(has(days,k))kept++;else{days[k]=x;added++;}}const cut=Object.keys(days).sort().slice(-181);return {data:{activated:[current.activated,incoming.activated].sort()[0],days:Object.fromEntries(cut.map(k=>[k,days[k]]))},added,kept};}
+  const careerKey='los_career_center_v1';
+  const emptyCareer=()=>({plans:{},skills:[]});
+  const careerText=(v,n)=>short(v)&&v.length<=n;
+  const safeHttps=v=>{if(v==='')return true;if(!careerText(v,8192))return false;try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}};
+  const careerCv=v=>fields(v,['version','docId','url'])&&careerText(v.version,140)&&!!v.version.trim()&&optional(v,'docId',id=>id===null||idNum(id))&&optional(v,'url',safeHttps);
+  const careerRound=r=>fields(r,['id','title','when','stage','prep','outcome'])&&idText(r.id)&&careerText(r.title,140)&&!!r.title.trim()&&timeText(r.when)&&r.when.includes('T')&&['scheduled','completed','canceled'].includes(r.stage)&&['prep','outcome'].every(k=>optional(r,k,v=>careerText(v,2200)));
+  const careerFollow=f=>fields(f,['due','done','note'])&&dayText(f.due)&&optional(f,'done',v=>v===null||dayText(v))&&optional(f,'note',v=>careerText(v,2200));
+  const careerPlan=p=>fields(p,['cv','next','rounds','follow'])&&list(p.rounds,careerRound)&&optional(p,'cv',careerCv)&&optional(p,'next',v=>careerText(v,2200))&&optional(p,'follow',careerFollow);
+  const careerSkill=x=>fields(x,['id','name','source','next'])&&idText(x.id)&&careerText(x.name,140)&&!!x.name.trim()&&typeof x.source==='string'&&/^(?:[pc]:[0-9]{1,16}|l:[0-9]{1,16}:[a-zA-Z0-9_-]{1,100})$/.test(x.source)&&optional(x,'next',v=>careerText(v,2200));
+  const careerRule=v=>fields(v,['plans','skills'])&&obj(v.plans)&&Object.keys(v.plans).length<=20000&&Object.entries(v.plans).every(([id,p])=>/^\d{1,16}$/.test(id)&&Number.isSafeInteger(Number(id))&&careerPlan(p))&&list(v.skills,careerSkill);
+  function mergeCareer(current,incoming){const plans={...current.plans},skill=mergeList(current.skills,incoming.skills);let added=skill.added,kept=skill.kept;
+    for(const [id,next] of Object.entries(incoming.plans)){
+      if(!has(plans,id)){plans[id]=next;added++;continue;}
+      const before=plans[id],rounds=mergeList(before.rounds,next.rounds);const v={...before,rounds:rounds.data};added+=rounds.added;kept+=rounds.kept;
+      for(const p of ['cv','next','follow'])if(has(next,p)){if(has(before,p))kept++;else{v[p]=next[p];added++;}}
+      plans[id]=v;
+    }
+    return {data:{plans,skills:skill.data},added,kept};
+  }
   const rules = {
     os_calendar_events:['Calendar',v=>list(v,calendarRule)],
     os_jobs:['Job applications',v=>list(v,jobRule)],
+    [careerKey]:['Job Tracker CV, interviews, follow-ups and skills',careerRule],
     timeLogs:['Time Tracker',v=>list(v,timeRule)],
     userProjects:['Projects',v=>list(v,projectRule)],
     userCourses:['Courses',v=>list(v,courseRule)],
@@ -225,9 +245,9 @@
       const [label,check]=rules[key]; const incoming=doc.data[key];
       if (!check(incoming)) throw Error(`${label} in this backup is invalid. No data was changed.`);
       const prior=localStorage.getItem(key); let existing;
-      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:key===manualMoneyKey?emptyMoney():key===studiesMetaKey?emptyStudiesMeta():key===consistencyKey?{activated:incoming.activated,days:{}}:[]):JSON.parse(prior); } catch { existing=null; }
+      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:key===manualMoneyKey?emptyMoney():key===studiesMetaKey?emptyStudiesMeta():key===consistencyKey?{activated:incoming.activated,days:{}}:key===careerKey?emptyCareer():[]):JSON.parse(prior); } catch { existing=null; }
       if (!check(existing)) { notes.push(`${label}: existing data was left untouched.`); continue; }
-      const merged=(key==='os_finance_v3'?mergeFinance:key===manualMoneyKey?mergeManualMoney:key===studiesMetaKey?mergeStudiesMeta:key===consistencyKey?mergeConsistency:mergeList)(existing,incoming);
+      const merged=(key==='os_finance_v3'?mergeFinance:key===manualMoneyKey?mergeManualMoney:key===studiesMetaKey?mergeStudiesMeta:key===consistencyKey?mergeConsistency:key===careerKey?mergeCareer:mergeList)(existing,incoming);
       if (merged.added) writes.push({key,prior,value:JSON.stringify(merged.data)});
       if(merged.notes) notes.push(...merged.notes);
       else notes.push(`${label}: ${merged.added} to add, ${merged.kept} already present and unchanged.`);

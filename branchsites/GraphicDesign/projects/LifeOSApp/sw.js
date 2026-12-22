@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.32-los-life-consistency";
+const CACHE_VERSION = "v1.0.33-los-job-tracker-applications";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -26,6 +26,8 @@ const CORE_ASSETS = [
   "finance-monthly-budget.js",
   "lifeos-data.js",
   "job-tracker-safe.js",
+  "los-career-center.js",
+  "los-career-center.css",
   "report-data.js",
   "analysis-fix.js",
   "backup-expanded.js",

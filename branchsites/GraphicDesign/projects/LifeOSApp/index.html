@@ -55,6 +55,7 @@
 }
 </style>
     <link rel="stylesheet" href="lifeos-mobile.css">
+    <link rel="stylesheet" href="los-water-settings.css">
 <style>
 .lng-brand{display:inline-flex;align-items:center;gap:8px;color:#f0f6ff;font-size:1.25rem;font-weight:800;letter-spacing:.025em;line-height:1;white-space:nowrap}
 .lng-brand img{display:block;flex:none}
@@ -1319,6 +1320,39 @@
                             <div id="water-bar" class="progress-bar"></div>
                         </div>
                         <small id="water-last" class="vital-item__date">Last updated: --</small>
+<div id="water-trial" aria-label="Water Intake trial">
+  <button class="habits-btn habits-btn--primary" id="w-open" type="button" aria-haspopup="dialog" aria-controls="w-dialog">Water target &amp; reminders</button>
+  <div id="w-tools" hidden>
+    <div class="w-actions"><button class="habits-btn habits-btn--primary" id="w-log" type="button"></button><button class="habits-btn habits-btn--primary" id="w-undo" type="button">Undo last log</button></div>
+    <p id="w-state" role="status"></p>
+    <p id="w-schedule"></p><button class="habits-btn habits-btn--primary" id="w-preview" type="button" hidden>Preview reminder</button>
+    <p id="w-alert" role="status" hidden><strong lang="ar" dir="rtl">أشرب مياه</strong> <small id="w-alert-note"></small></p>
+  </div>
+  <dialog id="w-dialog" aria-labelledby="w-dialog-title">
+    <div class="w-dialog-head"><h3 id="w-dialog-title">Water target &amp; reminders</h3><button id="w-cancel" type="button" aria-label="Close water settings">×</button></div>
+    <form id="w-form">
+    <p class="w-muted">Your plan stays in this browser. Reminders appear only while LOS is open.</p>
+    <div class="habits-field"><label for="w-mode">Daily plain-water target</label><select id="w-mode"><option value="manual">Enter my own target</option><option value="estimate">Estimate from adult guidance</option></select></div>
+    <div class="habits-field" id="w-manual"><label for="w-goal">Target (mL)</label><input id="w-goal" type="number" min="0" max="5000" step="1" inputmode="numeric" placeholder="Enter a target; 0 means no target"></div>
+    <div id="w-estimate" hidden>
+      <label class="w-check"><input id="w-health" type="checkbox"> Under 18, pregnant/breastfeeding, or following medical fluid advice</label>
+      <div id="w-reference-inputs" class="habits-form-grid">
+        <div class="habits-field"><label for="w-reference">Adult total-water reference</label><select id="w-reference"><option value="">Select a reference</option><option value="2000">Women · 2,000 mL</option><option value="2500">Men · 2,500 mL</option></select></div>
+        <div class="habits-field"><label for="w-food">Water from food (mL)</label><input id="w-food" type="number" min="0" max="5000" step="1" inputmode="numeric"></div>
+        <div class="habits-field"><label for="w-drinks">Other drinks (mL)</label><input id="w-drinks" type="number" min="0" max="5000" step="1" inputmode="numeric"></div>
+      </div>
+      <p class="w-muted" id="w-explainer">EFSA's reference includes water from all food and drinks. This is an estimate, not medical advice. Heat and activity can change your needs.</p>
+    </div>
+    <div class="habits-field"><label for="w-size">Quick-log size</label><select id="w-size"><option value="200">Glass · 200 mL</option><option value="250" selected>Glass · 250 mL</option><option value="500">Bottle · 500 mL</option></select></div>
+    <div class="habits-field"><label for="w-count">Reminders each day</label><select id="w-count"><option value="0">Off</option><option value="2">2 times</option><option value="3">3 times</option><option value="4">4 times</option><option value="6">6 times</option></select></div>
+    <div class="habits-form-grid" id="w-window" hidden><div class="habits-field"><label for="w-start">From</label><input type="time" id="w-start" value="08:00"></div><div class="habits-field"><label for="w-end">Until</label><input type="time" id="w-end" value="21:00"></div></div>
+    <label class="w-check"><input id="w-link" type="checkbox"> Show the same progress in Daily Habits</label>
+    <div class="w-actions"><button class="habits-btn habits-btn--success" type="submit">Save plan</button><button class="habits-btn habits-btn--primary" id="w-reset" type="button">Clear plan</button></div>
+    <p id="w-error" role="status"></p>
+    </form>
+  </dialog>
+</div>
+
                     </div>
 
                     <div class="vital-item">
@@ -1456,7 +1490,7 @@
                         <input type="number" id="input-weight" min="1" max="500" placeholder="kg">
                     </div>
                     <div class="habits-field">
-                        <label>Water Intake</label>
+                        <label>Water Intake <small id="legacy-water-note" hidden>(original glasses counter)</small></label>
                         <input type="number" id="input-water" min="0" max="20" placeholder="glasses">
                     </div>
                     <div class="habits-field">
@@ -2800,6 +2834,7 @@
     <script src="js/goal.js" defer></script>
     <script src="js/personality.js" defer></script>
     <script src="js/habits.js" defer></script>
+    <script src="los-water-settings.js" defer></script>
     <script src="los-habit-schedule.js" defer></script>
     <script src="los-food-search.js" defer></script>
     <script src="js/Experience.js" defer></script>

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.33-los-job-tracker-applications";
+const CACHE_VERSION = "v1.0.34-los-water-settings-popup";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -37,6 +37,8 @@ const CORE_ASSETS = [
   "js/goal.js",
   "js/personality.js",
   "js/habits.js",
+  "los-water-settings.js",
+  "los-water-settings.css",
   "los-habit-schedule.js",
   "los-food-search.js",
   "los-food-data.json",

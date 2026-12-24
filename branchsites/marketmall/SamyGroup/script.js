@@ -12,7 +12,7 @@ const productsByCategory = {
             },
             2: {
                 title: "ايفون xs ",
-                price: "15000 ج.م",
+                price: "اسأل عن السعر",
                 image: "img/product/iphonexls1.png",
                 description: "ايفون xs مساحة 256 بطارية 73    .",
                 specs: ["مساحة 256 . ", "بطارية 73 ", " نموذج M ", "شريحة 👆", "وتر بروف   ", "كسر كسر زيرو عليه ضريبه", "الموبايل وارد من الخارج", "لا يوجد شاحن نهائي"]
@@ -88,7 +88,7 @@ const productsByCategory = {
                 price: "عرض ج.م",
                 image: "img/product/FRIDE4.jpg",
                 description: "تلاجة اليكتروستار فرز تاني.",
-                specs: ["340 لتر", "12 قدم مكعب", "ضمان 5 سنين", "فرز تاني", "عرض"]
+                specs: ["340 لتر", "12 قدم مكعب", "فرز تاني", "عرض"]
             },
             12: {
                 title: "فريزر",
@@ -167,6 +167,18 @@ navLinks.forEach(link => {
 });
 
 // Function to load products by category
+// Keep the existing catalog values. Only substitute missing, placeholder, zero, or conflicting prices.
+function displayCatalogPrice(product) {
+    const fallback = 'اسأل عن السعر';
+    const label = String(product.title ?? '').toLowerCase().replace(/[أإآ]/g, 'ا');
+    if (/(?:ايفون|iphone)\s*xs\b/i.test(label)) return fallback;
+    const value = String(product.price ?? '').trim();
+    const normalized = value.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15));
+    const amount = normalized.match(/^(\d+(?:[٬, ]\d{3})*(?:[.٫]\d{1,2})?)\s*(ج\s*\.?\s*م\.?|جنيه(?: مصري)?|EGP)?$/i);
+    if (!amount || Number(amount[1].replace(/[٬, ]/g, '').replace('٫', '.')) <= 0) return fallback;
+    return amount[2] ? value : value + ' ج.م';
+}
+
 function loadProducts(category) {
     const categoryData = productsByCategory[category];
     
@@ -186,14 +198,14 @@ function loadProducts(category) {
         productCard.setAttribute('data-category', category);
         
         productCard.innerHTML = `
-            <div class="product-badge">${product.price}</div>
+            <div class="product-badge">${displayCatalogPrice(product)}</div>
             <div class="product-image">
                 <img src="${product.image}" alt="${product.title}">
             </div>
             <div class="product-info">
                 <h3 class="product-title">${product.title}</h3>
                 <p class="product-desc">${product.description}</p>
-                <button class="btn-buy">شراء الآن</button>
+                <button class="btn-buy" type="button">شوف التفاصيل</button>
             </div>
         `;
         
@@ -218,14 +230,14 @@ function loadProducts(category) {
                 productCard.setAttribute('data-firestore', 'true');
                 
                 productCard.innerHTML = `
-                    <div class="product-badge">${product.price}</div>
+                    <div class="product-badge">${displayCatalogPrice(product)}</div>
                     <div class="product-image">
                         <img src="${product.image}" alt="${product.title}">
                     </div>
                     <div class="product-info">
                         <h3 class="product-title">${product.title}</h3>
                         <p class="product-desc">${product.description}</p>
-                        <button class="btn-buy">شراء الآن</button>
+                        <button class="btn-buy" type="button">شوف التفاصيل</button>
                     </div>
                 `;
                 
@@ -242,16 +254,6 @@ function loadProducts(category) {
     console.log(`📦 Loaded ${productsGrid.querySelectorAll('.product-card').length} products for category: ${category}`);
 }
 
-// Function to send WhatsApp message with product name
-function sendWhatsAppMessage() {
-    const productTitle = document.getElementById('modalTitle').textContent;
-    const phoneNumber = '201062929804';
-    const message = `عايز اشتري ${productTitle}`;
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
-}
-
 // Function to show product details in modal
 function showProductDetails(productId, category) {
     const product = productsByCategory[category].products[productId];
@@ -259,7 +261,7 @@ function showProductDetails(productId, category) {
     if (product) {
         // Set modal content
         document.getElementById('modalTitle').textContent = product.title;
-        document.getElementById('modalPrice').textContent = product.price;
+        document.getElementById('modalPrice').textContent = displayCatalogPrice(product);
         document.getElementById('modalImage').src = product.image;
         document.getElementById('modalDescription').textContent = product.description;
 
@@ -285,7 +287,7 @@ function showFirestoreProductDetails(docId) {
     if (product) {
         // Set modal content
         document.getElementById('modalTitle').textContent = product.title;
-        document.getElementById('modalPrice').textContent = product.price;
+        document.getElementById('modalPrice').textContent = displayCatalogPrice(product);
         document.getElementById('modalImage').src = product.image;
         document.getElementById('modalDescription').textContent = product.description;
 
@@ -332,20 +334,17 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// Handle Add to Cart button
-document.querySelector('.btn-add-cart').addEventListener('click', function(e) {
-    e.stopPropagation();
-    alert('تم إضافة المنتج إلى السلة! 🛒');
-});
-
-// Handle Buy Now button
-document.querySelector('.btn-buy-now').addEventListener('click', function(e) {
-    e.stopPropagation();
-    alert('جاري تحويلك إلى صفحة الدفع... 💳');
+// Show the store's existing contact details without opening an unverified destination.
+document.getElementById('storeContactButton').addEventListener('click', function() {
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    const contact = document.getElementById('storeContact');
+    contact.focus({ preventScroll: true });
+    contact.scrollIntoView({ block: 'start' });
 });
 
 // Add smooth scrolling
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
@@ -648,7 +647,7 @@ function getAllProducts() {
                 id: productId,
                 category: category,
                 title: product.title,
-                price: product.price,
+                price: displayCatalogPrice(product),
                 image: product.image,
                 description: product.description,
                 fromFirestore: false
@@ -664,7 +663,7 @@ function getAllProducts() {
                 id: docId,
                 category: product.category,
                 title: product.title,
-                price: product.price,
+                price: displayCatalogPrice(product),
                 image: product.image,
                 description: product.description,
                 fromFirestore: true
@@ -710,7 +709,7 @@ function displaySearchResults(results) {
                 <img src="${product.image}" alt="${product.title}" onerror="this.src='https://via.placeholder.com/50'">
                 <div class="result-info">
                     <div class="result-title">${product.title}</div>
-                    <div class="result-price">${product.price}</div>
+                    <div class="result-price">${displayCatalogPrice(product)}</div>
                 </div>
             </div>
         `).join('');

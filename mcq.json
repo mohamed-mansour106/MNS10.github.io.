@@ -1,16 +1,11 @@
 {
  "active": true,
- "id": "aof-two-point-test-2026-12-24",
- "publishedAt": "2026-12-24T14:55:00Z",
+ "id": "transmitter-range-scaling-2026-12-25",
+ "publishedAt": "2026-12-25T14:55:00Z",
  "hours": 24,
- "question": "A gas well is tested at two stabilized rates. Average reservoir pressure is 3,600 psia. At 5.0 MMscf/d the flowing bottomhole pressure was 3,000 psia; at 8.0 MMscf/d it was 2,400 psia. Using q = C(pr² − pwf²)^n, what is the absolute open flow potential (extrapolated to zero flowing pressure)?",
- "options": [
-  "12.7 MMscf/d",
-  "14.4 MMscf/d",
-  "16.4 MMscf/d",
-  "20.0 MMscf/d"
- ],
- "answer": 0,
- "explanation": "Find the exponent first: n = log(8.0 ÷ 5.0) ÷ log(7,200,000 ÷ 3,960,000) = 0.786. Then extrapolate to zero flowing pressure: q = 5.0 × (12,960,000 ÷ 3,960,000)^0.786 ≈ 12.7 MMscf/d. Assuming n = 1 gives 16.4 from the low-rate point or 14.4 from the high-rate point, and a straight line through the two rates against pressure gives 20.0; all three ignore the curvature of the rate against pressure-squared plot.",
- "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-aof-two-point-test-2026-12-24/OFU-QOD-2026-12-24-AOF-Hint.mp4"
+ "question": "On a bench check, two pressure transmitters see the same pressure and both have linear 4–20 mA outputs. Transmitter A reads 12.8 mA and is ranged from 100 to 900 psig. Transmitter B reads 9.4 mA and its lower range point (4 mA) is 0 psig. What upper range pressure corresponds to 20 mA on transmitter B?",
+ "options": ["About 1,300 psig", "1,600 psig", "800 psig", "About 1,150 psig"],
+ "answer": 1,
+ "explanation": "For A, (12.8 − 4) ÷ 16 = 0.55 of its 800 psig span. Add A’s 100 psig lower range point: 100 + 0.55 × 800 = 540 psig. For B, (9.4 − 4) ÷ 16 = 0.3375, so its span is 540 ÷ 0.3375 = 1,600 psig. Because B starts at 0 psig, its upper range point is also 1,600 psig. About 1,300 drops A’s lower-range offset; 800 copies A’s span; about 1,150 uses 9.4 ÷ 20 instead of removing the 4 mA offset.",
+ "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-transmitter-range-scaling-2026-12-25/OFU-QOD-2026-12-25-Current-Hint.mp4"
 }

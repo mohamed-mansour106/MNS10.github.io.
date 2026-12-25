@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="OilField University training simulation: inspect a 3D choke manifold with an operator, compare fictional readings and work through fault evidence.">
+<title>Choke Manifold 3D Training Lab | OilField University</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1623;--panel:#142438;--line:#38536b;--muted:#b9cbd9;--ink:#eff6fb;--mint:#a9ecdb;--green:#16483f;font-family:system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}main{width:min(100%,960px);margin:0 auto;padding:22px 16px 42px}header{margin-bottom:20px}header p{max-width:64ch}.eyebrow{font-size:.8rem;color:var(--mint);font-weight:700;letter-spacing:.045em;text-transform:uppercase;margin:.2rem 0}h1,h2,p{margin:0 0 .6rem}h1{line-height:1.1;font-size:clamp(1.9rem,5vw,2.7rem)}h2{line-height:1.2;font-size:1.26rem}.note{color:var(--muted);font-size:.91rem}a{color:var(--mint)}.back{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:.18em;margin-bottom:12px;font-weight:650}.notice,.feedback{border:1px solid #61725f;background:#233631;border-radius:9px;padding:10px 12px;margin:12px 0;color:#e2f3e7;font-size:.89rem}.feedback p{margin:4px 0 0}section{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:12px 0;padding:clamp(12px,3vw,20px)}.buttons{display:flex;gap:7px;flex-wrap:wrap;margin:.55rem 0}button{font:650 .89rem/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#203a51;border:1px solid #4b6c86;border-radius:8px;min-height:44px;padding:9px 12px;text-align:left;cursor:pointer}button:hover{background:#2c4b65}button[aria-pressed=true],button.primary{background:var(--green);color:#ccfff0;border-color:#73bfae}button.ghost{background:transparent}button:disabled{opacity:.57;cursor:not-allowed}button:focus-visible,a:focus-visible,#scene:focus-visible{outline:3px solid #a9ecdb;outline-offset:2px}[hidden]{display:none!important}#scene{position:relative;width:100%;aspect-ratio:2.15;min-height:205px;overflow:hidden;isolation:isolate;touch-action:none;border:1px solid #44617a;border-radius:10px 10px 0 0;background:radial-gradient(ellipse at 50% 20%,#314e64 0%,#142b3c 70%);cursor:grab}#scene:active{cursor:grabbing}#scene canvas{position:absolute;inset:0;width:100%;height:100%}.scene-tag{position:absolute;left:9px;top:9px;line-height:1.35;color:#eefdf8;background:#102536;border:1px solid #466778;border-radius:5px;padding:5px 8px;font-size:.72rem;pointer-events:none}#renderer-error{position:absolute;inset:39% 10% auto;text-align:center;pointer-events:none}.actor{padding:8px 10px;background:#1b354a;border:1px solid #44617a;border-top:0;border-radius:0 0 10px 10px;margin:0 0 8px}.camera button{min-width:44px;text-align:center}.state{font-weight:680}.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:.7rem 0 .3rem}.reading{padding:6px 4px;background:#203b4c;border:1px solid #385e70;border-radius:8px;text-align:center}.reading span{display:block;font-size:.71rem;color:#d7ebf1}.reading strong{display:block;font-size:clamp(.94rem,4.5vw,1.25rem);color:#e1fff6;white-space:nowrap}.choices{display:grid;justify-items:start;gap:6px;margin:.7rem 0}.choices button{max-width:100%;overflow-wrap:anywhere}footer{color:var(--muted);margin-top:18px;font-size:.86rem}@media(max-width:450px){#scene{aspect-ratio:1.48}.buttons{gap:5px}button{padding:8px 10px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="back" href="chokemanifold.html">← Choke Manifold course</a>
+<p class="eyebrow">OilField University · Well Testing</p>
+<h1>Choke Manifold 3D Training Lab</h1>
+<p>Orbit the 3D choke manifold, guide the operator and decide what the simulated evidence supports.</p>
+<div class="notice"><strong>Training simulation only.</strong> This illustrative 3D rig is not a field procedure, operating limit or maintenance guide. It does not connect to equipment or collect student records.</div>
+</header>
+<noscript><div class="notice">Enable JavaScript to use the 3D lab.</div></noscript>
+<section aria-labelledby="modes-title">
+<p class="eyebrow">01 / Choose a mode</p><h2 id="modes-title">Work with the operator</h2>
+<div class="buttons" aria-label="Training modes"><button id="mode0" type="button" aria-pressed="true">Practical practice</button><button id="mode1" type="button" aria-pressed="false">Fault lab</button><button id="mode2" type="button" aria-pressed="false">Service practice</button></div>
+</section>
+<section aria-labelledby="gear-title">
+<p class="eyebrow">02 / Equipment</p><h2 id="gear-title">Look before deciding</h2>
+<div id="scene" tabindex="0" aria-label="Rotatable 3D training manifold and operator. Arrow keys orbit and plus or minus zoom. Use the evidence buttons below to inspect components." aria-describedby="scene-help"><canvas id="gpu" aria-hidden="true" hidden></canvas><canvas id="software" aria-hidden="true" hidden></canvas><div class="scene-tag">3D practice rig</div><div id="renderer-error" hidden>This browser could not render the 3D model. Open the lab in a current browser, or use the evidence buttons below.</div></div>
+<p class="actor" aria-live="polite"><strong>Operator:</strong> <span id="actor"></span></p>
+<div class="buttons camera" aria-label="3D camera controls"><button id="orbit-left" aria-label="Orbit left" title="Orbit left">↶</button><button id="orbit-right" aria-label="Orbit right" title="Orbit right">↷</button><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-view">Reset view</button></div>
+<p class="note" id="scene-help">Drag to orbit. Tap a gauge or the gold handwheel to inspect simulated evidence.</p>
+<div id="case" hidden><p id="case-name" class="state" tabindex="-1"></p><p id="case-brief"></p></div>
+<p id="service-intro" hidden>Review a mock inspection handover. Open all three observations before deciding whether to mark the record complete. No servicing or opening equipment is simulated.</p>
+<div class="buttons" aria-label="Inspection points"><button id="area0" aria-pressed="false">Upstream</button><button id="area1" aria-pressed="false">Choke</button><button id="area2" aria-pressed="false">Downstream</button></div>
+<p class="note" id="evidence" aria-live="polite"></p><p class="state" id="seen" aria-live="polite" hidden></p>
+</section>
+<section aria-labelledby="decision-title">
+<p class="eyebrow">03 / Decision</p><h2 id="decision-title">Compare two snapshots</h2>
+<div id="practical"><p id="phase" class="state" tabindex="-1"></p><p id="phase-tip"></p>
+<div class="buttons" aria-label="Training setting" id="settings" hidden><button id="setting0">Lower</button><button id="setting1">Baseline</button><button id="setting2">Higher</button></div>
+<div class="readings" aria-label="Simulated indicators" aria-live="polite"><div class="reading"><span>Upstream</span><strong id="signal0"></strong></div><div class="reading"><span>Downstream</span><strong id="signal1"></strong></div><div class="reading"><span>Flow index</span><strong id="signal2"></strong></div></div>
+<p class="note">Fictional indicators · no pressure or flow units.</p><button class="primary" id="capture">Capture baseline</button><button class="primary" id="compare" hidden>Compare snapshots</button></div>
+<div id="fault" hidden><p id="fault-locked">Check all three evidence points to unlock the decision.</p><div id="choices" class="choices" hidden><button id="choice0"></button><button id="choice1"></button><button id="choice2"></button></div></div>
+<div id="service" hidden><p id="service-locked">Check all three observations to unlock the handover.</p><button id="flag" class="primary" hidden>Flag the unresolved records</button></div>
+<div aria-live="polite"><div class="feedback" id="feedback" hidden><strong id="feedback-title"></strong><p id="feedback-body"></p></div></div>
+<div class="buttons"><button class="primary" id="next-case" hidden></button><button class="ghost" id="reset-mode">Reset this mode</button></div>
+</section>
+<footer>OilField University · Choke Manifold course · Mohamed Mansour</footer>
+</main>
+<script>
+"use strict";
+const zones = ['Upstream', 'Choke', 'Downstream'];
+const view0 = { yaw: .28, pitch: .28, zoom: 11.7 };
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const times = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const unit = (a) => times(a, 1 / (Math.hypot(...a) || 1));
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const colors = { deck: '#1f3950', edge: '#45667e', rail: '#4d7390', pipe: '#507e99', rear: '#3e576b', flange: '#96b4c4', cast: '#285772', bolt: '#d6e6ec', dark: '#172936', black: '#1a2432', gold: '#efbd60', jacket: '#f6a754', reflect: '#f5dfa5', skin: '#c98961', jeans: '#283c53', glass: '#e6f5f2', teal: '#6ee5ba', grid: '#2c4254', base: '#172b3b', light: '#ffeded', warm: '#ff905b' };
+function rgb(s) { return [1, 3, 5].map(k => parseInt(s.slice(k, k + 2), 16) / 255); }
+function build(setting, selected, practice) {
+    const list = [];
+    function quad(a, b, c, d, col) { face(a, b, c, col); face(a, c, d, col); }
+    function face(a, b, c, col) { list.push({ p: [a, b, c], n: unit(cross(sub(b, a), sub(c, a))), c: rgb(col) }); }
+    function box(o, s, col) { const [x, y, z] = o, [w, h, d] = times(s, .5), p = [[x - w, y - h, z - d], [x + w, y - h, z - d], [x + w, y + h, z - d], [x - w, y + h, z - d], [x - w, y - h, z + d], [x + w, y - h, z + d], [x + w, y + h, z + d], [x - w, y + h, z + d]]; [[0, 3, 2, 1], [4, 5, 6, 7], [0, 4, 7, 3], [1, 2, 6, 5], [3, 7, 6, 2], [0, 1, 5, 4]].forEach(([a, b, c, d]) => quad(p[a], p[b], p[c], p[d], col)); }
+    function cyl(a, b, r, col, n = 16, r2 = r) {
+        const dir = unit(sub(b, a)), u = unit(cross(dir, Math.abs(dir[1]) < .90 ? [0, 1, 0] : [0, 0, 1])), v = cross(dir, u);
+        for (let i = 0; i < n; i++) {
+            const th = i * Math.PI * 2 / n, tt = (i + 1) * Math.PI * 2 / n;
+            const rad = (t) => add(times(u, Math.cos(t)), times(v, Math.sin(t)));
+            const n1 = rad(th), n2 = rad(tt), a1 = add(a, times(n1, r)), a2 = add(a, times(n2, r)), b1 = add(b, times(n1, r2)), b2 = add(b, times(n2, r2));
+            quad(a1, a2, b2, b1, col);
+            face(a, a2, a1, col);
+            face(b, b1, b2, col);
+        }
+    }
+    function wheel(o, r, t, col) {
+        const point = (f) => add(o, [Math.cos(f) * r, 0, Math.sin(f) * r]);
+        for (let j = 0; j < 20; j++)
+            cyl(point(j * Math.PI / 10), point((j + 1) * Math.PI / 10), .036, col, 5);
+        for (let j = 0; j < 3; j++)
+            cyl(o, point(t + j * 2 * Math.PI / 3), .027, col, 7);
+        cyl(add(o, [0, -.05, 0]), add(o, [0, .07, 0]), .09, col, 12);
+        const tip = point(t);
+        cyl(add(tip, [0, -.07, 0]), add(tip, [0, .09, 0]), .050, colors.glass, 8);
+    }
+    function flange(x, y, z, active) {
+        cyl([x - .075, y, z], [x + .075, y, z], .30, active ? colors.teal : colors.flange, 14);
+        for (let j = 0; j < 6; j++) {
+            const t = j * Math.PI / 3, yy = y + Math.cos(t) * .245, zz = z + Math.sin(t) * .245;
+            cyl([x - .102, yy, zz], [x + .108, yy, zz], .032, colors.bolt, 6);
+        }
+    }
+    function gauge(x, n, active) {
+        cyl([x, 1.03, .90], [x, 2.03, .90], .052, colors.flange, 10);
+        cyl([x, 1.98, .87], [x, 1.98, 1.08], .24, active ? colors.teal : colors.cast, 20);
+        cyl([x, 1.98, 1.08], [x, 1.98, 1.097], .199, colors.glass, 20);
+        for (let i = 0; i < 7; i++) {
+            {
+                const u = (i - 3) * Math.PI / 5;
+                const p = (r) => [x + Math.sin(u) * r, 1.98 + Math.cos(u) * r, 1.104];
+                cyl(p(.147), p(.178), .007, colors.dark, 4);
+            }
+        }
+        const a = (n - 50) / 50 * 1.8;
+        cyl([x, 1.98, 1.11], [x + Math.sin(a) * .147, 1.98 + Math.cos(a) * .147, 1.11], .012, colors.warm, 7);
+        cyl([x, 1.98, 1.102], [x, 1.98, 1.12], .024, colors.dark, 8);
+    }
+    function valve(x, z, big) {
+        const active = big && selected === 'Choke';
+        flange(x - .44, 1.02, z, active);
+        flange(x + .44, 1.02, z, active);
+        cyl([x - .44, 1.02, z], [x + .44, 1.02, z], .24, active ? '#337d74' : colors.cast, 20);
+        box([x, 1.03, z], [big ? .56 : .40, .46, .54], active ? '#3b817a' : colors.cast);
+        cyl([x, 1.18, z], [x, 1.6, z], big ? .235 : .16, active ? colors.teal : colors.flange, 16, .13);
+        if (big) {
+            cyl([x, 1.58, z], [x, 1.95, z], .08, colors.flange, 15);
+            wheel([x, 2.00, z], .325, practice ? { Lower: -.8, Baseline: .1, Higher: 1.2 }[setting] : .1, active ? colors.teal : colors.gold);
+        }
+        else
+            cyl([x, 1.55, z], [x, 1.70, z], .15, colors.flange, 8);
+    }
+    function support(x, z) { box([x, .25, z], [.54, .16, .50], colors.edge); box([x, .56, z], [.26, .58, .27], colors.cast); box([x, .85, z], [.40, .12, .39], colors.rail); }
+    function operator() {
+        const at = selected === 'Upstream' ? -.17 : selected === 'Choke' ? .28 : selected === 'Downstream' ? .12 : 0;
+        const w = (p) => add([p[0] * 1.09, p[1] * 1.13, p[2] * 1.09], [-3.07 + at, .09, 1.87]);
+        const cb = (a, b, r, col, n = 10, r2 = r) => cyl(w(a), w(b), r, col, n, r2);
+        const bx = (a, s, col) => box(w(a), s, col);
+        bx([-.13, .06, .09], [.20, .14, .31], colors.black);
+        bx([.14, .06, .02], [.20, .14, .28], colors.black);
+        cb([-.13, .13, .01], [-.13, .72, -.03], .080, colors.jeans, 10, .10);
+        cb([.14, .13, -.05], [.11, .72, 0], .080, colors.jeans, 10, .10);
+        cb([0, .69, 0], [0, 1.04, 0], .21, colors.jacket, 12, .22);
+        cb([0, 1.04, 0], [0, 1.26, -.01], .22, colors.jacket, 12, .19);
+        cb([0, .87, 0], [0, .927, 0], .215, colors.reflect, 12);
+        bx([-.085, 1.11, .208], [.045, .23, .02], colors.reflect);
+        bx([.085, 1.11, .208], [.045, .23, .02], colors.reflect);
+        cb([0, 1.23, 0], [0, 1.34, 0], .065, colors.skin);
+        cb([0, 1.32, 0], [.015, 1.55, 0], .125, colors.skin, 14, .114);
+        cb([.014, 1.52, 0], [.014, 1.57, 0], .161, colors.gold, 20, .155);
+        cb([.014, 1.57, 0], [.014, 1.67, 0], .148, colors.gold, 20, .105);
+        cb([.014, 1.67, 0], [.014, 1.695, 0], .105, colors.gold, 16, .046);
+        bx([.088, 1.46, .10], [.105, .035, .064], colors.dark);
+        cb([-.18, 1.19, .01], [-.26, .98, .07], .074, colors.jacket);
+        cb([-.26, .98, .07], [-.27, .78, .12], .066, colors.jacket);
+        cb([-.27, .79, .12], [-.26, .70, .13], .048, colors.skin);
+        const gesture = selected !== null || (practice && setting !== 'Baseline');
+        const elbow = [.36, gesture ? 1.105 : .93, .11], hand = [gesture ? .66 : .47, gesture ? 1.25 : 1.01, .17];
+        cb([.18, 1.18, .015], elbow, .078, colors.jacket);
+        cb(elbow, hand, .058, colors.jacket, 10, .044);
+        cb(hand, add(hand, [.08, .022, .012]), .041, colors.skin);
+        if (!gesture) {
+            bx([.47, 1.075, .20], [.20, .15, .04], colors.dark);
+            bx([.47, 1.075, .226], [.166, .109, .014], colors.teal);
+        }
+    }
+    box([0, -.23, 0], [30, .10, 30], colors.base);
+    for (let x = -11; x <= 11; x++) {
+        box([x, -.171, 0], [.016, .006, 22], colors.grid);
+        box([0, -.171, x], [22, .006, .016], colors.grid);
+    }
+    box([.24, -.015, -.05], [7.6, .22, 3.18], colors.deck);
+    for (const z of [-1.55, 1.49])
+        box([.24, .075, z], [7.63, .10, .125], colors.edge);
+    for (const x of [-3.60, 4.05])
+        box([x, .075, -.025], [.125, .10, 3.12], colors.edge);
+    for (const x of [-2.65, 2.72])
+        for (const z of [-.90, .90])
+            support(x, z);
+    const py = 1.02;
+    cyl([-3.54, py, .90], [3.57, py, .90], .196, colors.pipe, 20);
+    cyl([-2.72, py, -.90], [2.76, py, -.90], .182, colors.rear, 18);
+    for (const x of [-2.72, 2.76]) {
+        cyl([x, py, -.90], [x, py, .90], .183, colors.rear, 18);
+        cyl([x, py - .018, -.90], [x, py + .016, -.90], .196, colors.cast, 18);
+    }
+    for (const x of [-3.5, 3.53])
+        flange(x, py, .90, (x < 0 && selected === 'Upstream') || (x > 0 && selected === 'Downstream'));
+    valve(-1.30, .90, false);
+    valve(.18, .90, true);
+    valve(1.65, .90, false);
+    valve(.18, -.90, false);
+    const readings = practice ? { Lower: [74, 36], Baseline: [66, 44], Higher: [59, 51] }[setting] : [62, 44];
+    gauge(-2.37, readings[0], selected === 'Upstream');
+    gauge(2.47, readings[1], selected === 'Downstream');
+    operator();
+    return list;
+}
+const anchors = { Upstream: [-2.37, 1.98, 1.10], Choke: [.18, 2, .90], Downstream: [2.47, 1.98, 1.10] };
+function camera(view, w, h) {
+    const center = [.14, .89, .26], c = Math.cos(view.pitch), pos = add(center, [Math.sin(view.yaw) * c * view.zoom, Math.sin(view.pitch) * view.zoom, Math.cos(view.yaw) * c * view.zoom]);
+    const f = unit(sub(center, pos)), r = unit(cross(f, [0, 1, 0])), up = unit(cross(r, f)), aspect = w / h;
+    const fy = aspect > 1.65 ? 3.36 : 3.36 * (aspect / 1.65), fx = fy / aspect;
+    const project = (p) => { const d = sub(p, pos), z = dot(d, f); return [(dot(d, r) * fx / z + 1) * w / 2, (1 - dot(d, up) * fy / z) * h / 2, z]; };
+    return { pos, f, r, up, fx, fy, project };
+}
+const vert = `attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;uniform vec3 uPos;uniform vec3 uR;uniform vec3 uUp;uniform vec3 uF;uniform vec2 uScale;varying vec3 vColor;void main(){vec3 d=aP-uPos;float z=dot(d,uF);gl_Position=vec4(dot(d,uR)*uScale.x,dot(d,uUp)*uScale.y,1.0134*z-.8054,z);vec3 n=normalize(aN);float key=max(0.0,dot(n,normalize(vec3(-.48,.85,.49))));float fill=max(0.0,dot(n,vec3(.35,.28,-.71)));vColor=aC*(.59+.40*key+.12*fill)+vec3(.018,.034,.047)*(1.-key);}`;
+const frag = `precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.);}`;
+function makeRenderer(el) {
+    const gl = el.getContext('webgl', { alpha: true, antialias: true, preserveDrawingBuffer: true });
+    if (!gl)
+        return null;
+    function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+        throw Error('Unable to initialize 3D renderer'); return s; }
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, vert));
+    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, frag));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS))
+        throw Error('Unable to link 3D renderer');
+    gl.useProgram(p);
+    gl.enable(gl.DEPTH_TEST);
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    const setV = (name, v) => gl.uniform3fv(gl.getUniformLocation(p, name), v);
+    ['aP', 'aN', 'aC'].forEach((n, i) => { const a = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12); });
+    return { render(cam, data, count) { gl.viewport(0, 0, el.width, el.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (data)
+            gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); setV('uPos', cam.pos); setV('uR', cam.r); setV('uUp', cam.up); setV('uF', cam.f); gl.uniform2f(gl.getUniformLocation(p, 'uScale'), cam.fx, cam.fy); gl.drawArrays(gl.TRIANGLES, 0, count); }, dispose() { gl.deleteBuffer(b); gl.deleteProgram(p); } };
+}
+function software(ctx, cam, faces, w, h) {
+    ctx.clearRect(0, 0, w, h);
+    const light = unit([-.48, .85, .49]);
+    const pts = faces.map(t => ({ t, p: t.p.map(cam.project) })).filter(({ p }) => p.every(x => x[2] > .50)).sort((a, b) => b.p.reduce((x, v) => x + v[2], 0) - a.p.reduce((x, v) => x + v[2], 0));
+    for (const { t, p } of pts) {
+        const l = .59 + .40 * Math.max(0, dot(t.n, light));
+        ctx.fillStyle = `rgb(${Math.round(t.c[0] * 255 * l + 3)},${Math.round(t.c[1] * 255 * l + 6)},${Math.round(t.c[2] * 255 * l + 8)})`;
+        ctx.strokeStyle = ctx.fillStyle;
+        ctx.lineWidth = .55;
+        ctx.beginPath();
+        ctx.moveTo(p[0][0], p[0][1]);
+        ctx.lineTo(p[1][0], p[1][1]);
+        ctx.lineTo(p[2][0], p[2][1]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+    }
+}
+const modes = ['Practical practice', 'Fault lab', 'Service practice'];
+const areas = ['Upstream', 'Choke', 'Downstream'];
+const steps = ['Baseline', 'Change', 'Compare'];
+const faultCases = [
+    { title: 'The frozen gauge', brief: 'The upstream display stays flat while its independent record changes. You have one simulated snapshot to compare.', notes: ['Local display 62; independent record moves 61 → 68.', 'No fresh observation for the choke itself.', 'No simultaneous change in the downstream display.'], choices: ['Flag the upstream reading', 'Assume pressure is stable', 'Assume a blocked choke'], answer: 0, why: 'Two records disagree. Flag the reading as unreliable and ask for an independent check; the evidence does not establish what caused the disagreement.' },
+    { title: 'The two responding gauges', brief: 'Both simulated gauges move at the same time. Compare what changed before deciding whether the choke is at fault.', notes: ['The independent upstream record and display both rise.', 'The training panel shows no change to the choke setting.', 'The downstream record also rises at the same timestamp.'], choices: ['Declare a failed display', 'Assume the choke moved', 'Report the pattern without naming a cause'], answer: 2, why: 'The two records agree upstream and the downstream signal also moved. Report the common change and the unchanged indicated setting. These observations do not isolate a cause.' }
+];
+const serviceNotes = ['The gauge ID in the photo and the handover sheet do not match.', 'An inspection tag cannot be read in the image. The rig is a training drawing.', 'The downstream label agrees with the training drawing.'];
+const controls = ['Lower', 'Baseline', 'Higher'];
+const signals = { Lower: [74, 36, 35], Baseline: [66, 44, 52], Higher: [59, 51, 68] };
+const $ = (id) => document.getElementById(id);
+const holder = $('scene'), can = $('gpu'), fb = $('software');
+let gpu = null;
+try {
+    gpu = makeRenderer(can);
+}
+catch { }
+let hasGPU = !!gpu, ctx = hasGPU ? null : fb.getContext('2d'), frame = 0, lastMesh = null, cam = null;
+let view = { ...view0 }, mesh;
+let mode = 0, stage = 0, control = 'Baseline', area = null, seen = new Set(), caseNum = 0, answer = -1, serviceReply = false;
+let drag = null;
+const modeHashes = ['#practice', '#fault', '#service'];
+const baseObservation = ['This training gauge represents the pressure indication upstream of the choke.', 'An adjustable choke changes the restriction. The fixed branch in the drawing is for recognition, not a switching exercise.', 'This training gauge represents the pressure indication downstream of the choke.'];
+function modeFromHash() { const i = modeHashes.indexOf(location.hash); return Math.max(0, i); }
+function showRenderer() {
+    can.hidden = !hasGPU;
+    fb.hidden = hasGPU || !ctx;
+    holder.dataset.renderer = hasGPU ? 'WebGL' : ctx ? 'Software 3D' : 'Unavailable';
+    $('renderer-error').hidden = hasGPU || !!ctx;
+}
+function draw() {
+    frame = 0;
+    if (!mesh)
+        return;
+    const el = hasGPU ? can : fb;
+    const w = Math.min(window.devicePixelRatio || 1, hasGPU ? 2 : 1.25), R = holder.getBoundingClientRect(), width = Math.round(R.width * w), height = Math.round(R.height * w);
+    if (!width || !height)
+        return;
+    if (el.width !== width)
+        el.width = width;
+    if (el.height !== height)
+        el.height = height;
+    cam = camera(view, width, height);
+    if (hasGPU && gpu) {
+        gpu.render(cam, mesh.data !== lastMesh ? mesh.data : null, mesh.faces.length * 3);
+        lastMesh = mesh.data;
+    }
+    else if (ctx)
+        software(ctx, cam, mesh.faces, width, height);
+}
+function queueDraw() { if (!frame)
+    frame = requestAnimationFrame(draw); }
+function setMesh() { const faces = build(control, area, mode === 0), data = new Float32Array(faces.length * 27); let offset = 0; for (const t of faces)
+    for (const p of t.p) {
+        data.set(p, offset);
+        data.set(t.n, offset + 3);
+        data.set(t.c, offset + 6);
+        offset += 9;
+    } mesh = { faces, data }; queueDraw(); }
+function steer(yaw, pitch = 0, zoom = 0) { view = { yaw: view.yaw + yaw, pitch: clamp(view.pitch + pitch, .03, 1.09), zoom: clamp(view.zoom + zoom, 9.6, 18) }; queueDraw(); }
+function resetView() { view = { ...view0 }; queueDraw(); }
+function reset() { stage = 0; control = 'Baseline'; area = null; seen.clear(); answer = -1; serviceReply = false; resetView(); render(); }
+function observe(p) { area = p; seen.add(p); render(); }
+function pick(clientX, clientY) {
+    const r = holder.getBoundingClientRect(), el = hasGPU ? can : fb;
+    if (!cam)
+        return;
+    let best = null, min = 34;
+    for (const z of areas) {
+        const [x, y] = cam.project(anchors[z]);
+        const d = Math.hypot(x * r.width / el.width - (clientX - r.left), y * r.height / el.height - (clientY - r.top));
+        if (d < min) {
+            best = z;
+            min = d;
+        }
+    }
+    if (best)
+        observe(best);
+}
+function set(id, text) { $(id).textContent = text; }
+function shown(id, yes) { $(id).hidden = !yes; }
+function press(id, yes) { $(id).setAttribute('aria-pressed', String(yes)); }
+function feedback(title, body) { set('feedback-title', title); set('feedback-body', body); shown('feedback', !!title); }
+function render() {
+    const m = faultCases[caseNum];
+    modes.forEach((_, i) => press('mode' + i, mode === i));
+    areas.forEach((a, i) => press('area' + i, a === area));
+    controls.forEach((c, i) => press('setting' + i, c === control));
+    set('actor', area ? `I checked the ${area.toLowerCase()} training evidence.` : mode === 0 && stage === 2 ? 'I compared the two snapshots.' : mode === 0 && stage === 1 ? 'I’m observing the simulated panel response.' : 'I’m waiting for your next instruction.');
+    shown('case', mode === 1);
+    set('case-name', `${m.title} · Case ${caseNum + 1} of ${faultCases.length}`);
+    set('case-brief', m.brief);
+    shown('service-intro', mode === 2);
+    set('evidence', area ? (mode === 0 ? baseObservation : mode === 1 ? m.notes : serviceNotes)[areas.indexOf(area)] : 'Choose a point on the training panel to read its evidence.');
+    shown('seen', mode !== 0);
+    set('seen', `${seen.size} of ${areas.length} evidence points checked.`);
+    set('decision-title', ['Compare two snapshots', 'Summarize the fault evidence', 'Record an inspection decision'][mode]);
+    shown('practical', mode === 0);
+    shown('fault', mode === 1);
+    shown('service', mode === 2);
+    const [u, d, f] = signals[control];
+    set('phase', `${stage + 1} of 3 · ${steps[stage]}`);
+    set('phase-tip', ['Read and capture the baseline before changing the training setting.', 'Choose a different training setting and watch all three indicators respond.', 'Review what changed. These are invented, unitless readings, not a predictive flow model.'][stage]);
+    shown('settings', stage === 1);
+    [u, d, f].forEach((val, i) => set('signal' + i, stage === 2 ? `${signals.Baseline[i]} → ${val}` : String(val)));
+    shown('capture', stage === 0);
+    shown('compare', stage === 1);
+    $('compare').disabled = control === 'Baseline';
+    const ready = seen.size === areas.length;
+    shown('fault-locked', !ready);
+    shown('choices', ready);
+    m.choices.forEach((label, i) => { set('choice' + i, label); press('choice' + i, answer === i); });
+    shown('next-case', mode === 1 && answer === m.answer);
+    set('next-case', caseNum === 0 ? 'Try next case' : 'Return to case 1');
+    shown('service-locked', !ready);
+    shown('flag', ready);
+    if (mode === 0 && stage === 2)
+        feedback('Training takeaway', 'The three indicators responded together in this fictional case. A choke changes restriction; do not infer the cause of a real reading or use these values in the field.');
+    else if (mode === 1 && answer >= 0)
+        feedback(answer === m.answer ? 'Supported by the evidence' : 'The evidence does not support that yet', m.why);
+    else if (mode === 2 && serviceReply)
+        feedback('Keep these items open', "Record the identifier mismatch and the unreadable tag. One matching label doesn't resolve those observations. Use the site's approved documentation and qualified support for real equipment.");
+    else
+        feedback('', '');
+    setMesh();
+}
+function handleMode() { const chosen = modeFromHash(); if (chosen !== mode) {
+    mode = chosen;
+    caseNum = 0;
+    reset();
+} }
+window.addEventListener('hashchange', handleMode);
+function goMode(i) { if (i !== mode) {
+    history.pushState(null, '', modeHashes[i]);
+    handleMode();
+} }
+window.addEventListener('popstate', handleMode);
+modes.forEach((_, i) => { $('mode' + i).addEventListener('click', () => goMode(i)); });
+areas.forEach((a, i) => { $('area' + i).addEventListener('click', () => observe(a)); });
+controls.forEach((c, i) => { $('setting' + i).addEventListener('click', () => { control = c; area = null; render(); }); });
+for (let i = 0; i < 3; i++)
+    $('choice' + i).addEventListener('click', () => { answer = i; render(); });
+$('capture').addEventListener('click', () => { stage = 1; area = null; render(); $('phase').focus(); });
+$('compare').addEventListener('click', () => { if (control === 'Baseline')
+    return; stage = 2; area = null; render(); $('phase').focus(); });
+$('next-case').addEventListener('click', () => { caseNum = (caseNum + 1) % faultCases.length; reset(); $('case-name').focus(); });
+$('flag').addEventListener('click', () => { serviceReply = true; render(); });
+$('reset-mode').addEventListener('click', reset);
+$('orbit-left').addEventListener('click', () => steer(-.31));
+$('orbit-right').addEventListener('click', () => steer(.31));
+$('zoom-in').addEventListener('click', () => steer(0, 0, -1.1));
+$('zoom-out').addEventListener('click', () => steer(0, 0, 1.1));
+$('reset-view').addEventListener('click', resetView);
+holder.addEventListener('keydown', e => {
+    const a = { ArrowLeft: [-.18, 0, 0], ArrowRight: [.18, 0, 0], ArrowUp: [0, .13, 0], ArrowDown: [0, -.13, 0], '+': [0, 0, -.8], '=': [0, 0, -.8], '-': [0, 0, .8] };
+    if (a[e.key]) {
+        e.preventDefault();
+        steer(...a[e.key]);
+    }
+    if (e.key === 'Home') {
+        e.preventDefault();
+        resetView();
+    }
+});
+holder.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button !== 0)
+    return; drag = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false, id: e.pointerId }; holder.setPointerCapture(e.pointerId); });
+holder.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId)
+    return; const d = drag; if (d.moved || Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 6) {
+    d.moved = true;
+    steer((d.x - e.clientX) * .009, (e.clientY - d.y) * .007);
+} d.x = e.clientX; d.y = e.clientY; });
+holder.addEventListener('pointerup', e => { if (!drag || drag.id !== e.pointerId)
+    return; const d = drag; drag = null; if (!d.moved)
+    pick(e.clientX, e.clientY); });
+holder.addEventListener('pointercancel', () => { drag = null; });
+can.addEventListener('webglcontextlost', e => { e.preventDefault(); hasGPU = false; ctx = fb.getContext('2d'); showRenderer(); queueDraw(); });
+new ResizeObserver(queueDraw).observe(holder);
+mode = modeFromHash();
+showRenderer();
+render();
+
+</script>
+</body>
+</html>

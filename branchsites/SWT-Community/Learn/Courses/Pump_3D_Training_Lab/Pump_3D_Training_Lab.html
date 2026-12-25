@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore a centrifugal transfer pump in 3D, compare suction conditions, and diagnose two faults using simulated readings."><title>Pump 3D Training Lab | OilField University</title>
+<style>
+:root{color-scheme:dark;--ground:#0c111b;--card:#131d2a;--ink:#eef7fb;--sub:#bed0dc;--border:#365367;--mint:#a6f5e0;--selected:#173e3e}*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 system-ui,sans-serif}[hidden]{display:none!important}a{color:var(--mint);text-underline-offset:3px}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #f2c565;outline-offset:3px}a,button{-webkit-tap-highlight-color:transparent}header{background:#192432;border-bottom:1px solid var(--border)}.pump-header{max-width:1080px;margin:auto;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:8px 20px}.pump-header a{display:inline-flex;align-items:center;min-height:44px}main{max-width:1080px;margin:auto;padding:22px clamp(14px,4vw,30px) 28px}.pump-eyebrow{margin:0;color:var(--mint);font-size:13px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}h1{font-size:clamp(29px,5vw,44px);line-height:1.11;margin:7px 0 12px}h2{font-size:clamp(19px,4vw,24px);line-height:1.25;margin:0 0 10px}p{margin:0 0 10px}.pump-intro{max-width:68ch;color:var(--sub);margin-bottom:16px}.pump-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:clamp(11px,3vw,20px);margin:12px 0}.pump-inset{border-left:3px solid #75cdb8;background:#153031;border-radius:4px;padding:12px 14px;margin-top:10px}.pump-inset p{margin:4px 0 0}.pump-flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:9px 0}.pump-mode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:510px}.pump-mode button{padding-inline:4px}.pump-camera button{min-width:44px}.pump-font-small,.pump-note,footer{font-size:14px;color:var(--sub)}.pump-viewport{position:relative;overflow:hidden;border:1px solid #426076;border-radius:10px;height:clamp(230px,53vw,464px);background:#192b38;touch-action:pan-y}.pump-viewport canvas{position:absolute;inset:0;width:100%;height:100%}.pump-tag{position:absolute;top:10px;left:10px;color:#f3f8fa;background:#253d4e;border:1px solid #557383;padding:3px 9px;border-radius:6px;pointer-events:none;font-size:13px}.pump-render-error{position:absolute;bottom:14px;left:14px;right:14px}.pump-operator{margin:11px 0}.pump-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}.pump-reading{min-width:0;padding:8px 9px;border:1px solid var(--border);border-radius:6px}.pump-reading dt{font-size:13px;color:var(--sub)}.pump-reading dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere}.pump-answers{display:grid;gap:7px;margin:10px 0}.pump-answers button{text-align:left}.pump-warning{background:#202735;border:1px solid #546277;color:var(--ink)}button{color:var(--ink);background:#1a2939;border:1px solid #4b677d;border-radius:7px;font:inherit;font-size:14px;font-weight:650;line-height:1.3;min-height:44px;padding:8px 12px;cursor:pointer}button:hover{border-color:#8fc7d5}button[aria-pressed=true]{background:var(--selected);border-color:#78cab8;color:#e0fff6}button:disabled{color:#a5b4c0;border-color:#44505d;background:#202834;cursor:not-allowed}footer{margin:15px 0 0}.pump-footer-source{display:inline-flex;min-height:44px;align-items:center}@media(min-width:700px){.pump-readings{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:359px){.pump-mode{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="pump-header"><strong>OilField University</strong><a href="../../learn.html">Back to Learn</a></div></header>
+<main><p class="pump-eyebrow">Well Testing · Training Simulation</p><h1>Pump 3D Training Lab</h1><p class="pump-intro">Explore a centrifugal transfer pump in 3D, compare suction conditions, and diagnose two faults using simulated readings.</p>
+<div class="pump-flex pump-mode" role="group" aria-label="Lab modes"><button type="button" data-mode="Explore" aria-pressed="true">Explore</button><button type="button" data-mode="Compare" aria-pressed="false">Compare</button><button type="button" data-mode="Diagnose" aria-pressed="false">Diagnose</button><button type="button" data-mode="Service" aria-pressed="false">Service</button></div>
+<section class="pump-box" data-panel="Compare" aria-labelledby="pump-compare-h" hidden><h2 id="pump-compare-h">Compare suction conditions</h2><div class="pump-flex"><button type="button" data-practice="0">Reference</button><button type="button" data-practice="1">Reduced margin</button></div><p>Compare the readings and the virtual impeller. In the reduced-margin model, vapor bubbles appear near the eye. The bubbles can collapse as pressure rises, causing cavitation damage over time.</p></section>
+<section class="pump-box" data-panel="Diagnose" aria-labelledby="pump-case-h" hidden><h2 id="pump-case-h">Pick a fault case</h2><div class="pump-flex"><button type="button" data-case="0">Case A</button><button type="button" data-case="1">Case B</button></div><p id="pump-case-brief"></p></section>
+<section class="pump-box" aria-labelledby="pump-model-h"><h2 id="pump-model-h">Centrifugal transfer pump</h2>
+<div id="pump-viewport" class="pump-viewport" tabindex="0" aria-label="Rotatable 3D pump with operator. Arrow keys orbit. Plus and minus zoom. Use the inspection buttons to select components." aria-describedby="pump-help"><canvas id="pump-webgl" aria-hidden="true" hidden></canvas><canvas id="pump-software" aria-hidden="true" hidden></canvas><span class="pump-tag" id="pump-render-tag">Loading 3D model</span><p class="pump-render-error" id="pump-render-error" hidden>This browser could not render the 3D model. Use the inspection buttons or open the lab in a current browser.</p><noscript><p class="pump-render-error">Turn on JavaScript to use the 3D simulation.</p></noscript></div>
+<p class="pump-operator" aria-live="polite"><strong>Operator:</strong> <span id="pump-operator">Trace the path from suction to discharge.</span></p>
+<div class="pump-flex pump-camera" role="group" aria-label="3D camera controls"><button type="button" data-view="left" aria-label="Orbit left">↶</button><button type="button" data-view="right" aria-label="Orbit right">↷</button><button type="button" data-view="in" aria-label="Zoom in">+</button><button type="button" data-view="out" aria-label="Zoom out">−</button><button type="button" data-view="reset">Reset view</button></div>
+<p id="pump-help" class="pump-note">Drag to orbit. Tap a gold marker or use an inspection button to inspect the rig.</p>
+<div class="pump-flex"><button type="button" id="pump-cut" aria-pressed="false">Open cutaway</button><button type="button" id="pump-turn" hidden>Turn impeller</button><span class="pump-font-small">Gold dots mark inspection points.</span></div>
+<div class="pump-flex" role="group" aria-label="Inspect a part"><button type="button" data-part="Intake">Intake</button><button type="button" data-part="Impeller">Impeller</button><button type="button" data-part="Discharge">Discharge</button><button type="button" data-part="Drive">Drive</button></div>
+<div class="pump-inset" id="pump-part-info" aria-live="polite" hidden><strong id="pump-part-title"></strong><p id="pump-part-copy"></p></div></section>
+<section class="pump-box" data-panel="Explore" aria-labelledby="pump-transfer-h"><h2 id="pump-transfer-h">Two ways to transfer liquid</h2><p>This rig is centrifugal: vanes turn inside a casing and transfer energy to the liquid. A positive-displacement pump moves pockets of liquid with each cycle. It is a different mechanism and is not modeled here.</p><p>Open the cutaway to see the impeller eye and vanes. The arrows indicate the flow direction. With the cutaway open, turn the impeller to see the vanes from another position.</p></section>
+<section class="pump-box" data-panel="Compare Diagnose" aria-labelledby="pump-readings-h" hidden><h2 id="pump-readings-h">Simulated readings</h2><p class="pump-note">Flow and discharge head use a baseline index of 100. NPSH figures are fictional, not operating limits.</p>
+<dl class="pump-readings" aria-live="polite"><div class="pump-reading"><dt>Flow index</dt><dd id="pump-flow"></dd></div><div class="pump-reading"><dt>Discharge head index</dt><dd id="pump-head"></dd></div><div class="pump-reading"><dt>NPSH available</dt><dd id="pump-available"></dd></div><div class="pump-reading"><dt>NPSH required</dt><dd id="pump-required"></dd></div><div class="pump-reading"><dt>NPSH margin</dt><dd id="pump-margin"></dd></div><div class="pump-reading"><dt>Strainer differential</dt><dd id="pump-strainer"></dd></div><div class="pump-reading"><dt>Recorded source level</dt><dd id="pump-level"></dd></div><div class="pump-reading"><dt>Sound and vibration</dt><dd id="pump-sound"></dd></div></dl>
+<p data-panel="Compare" hidden>Available head comes from the system. Required head is a pump value at the duty point. The difference is the margin. A positive difference alone does not establish reliable operation.</p></section>
+<section class="pump-box" data-panel="Diagnose" aria-labelledby="pump-diagnosis-h" hidden><h2 id="pump-diagnosis-h">Make the diagnosis</h2><p class="pump-note" aria-live="polite">Inspect the Intake, Impeller and Discharge to unlock the diagnosis. <span id="pump-checked"></span></p><div class="pump-answers" role="group" aria-label="Diagnosis options"><button type="button" data-option="0" disabled></button><button type="button" data-option="1" disabled></button><button type="button" data-option="2" disabled></button></div><button type="button" id="pump-check" disabled>Check diagnosis</button><div class="pump-inset" id="pump-feedback" role="status" hidden><strong id="pump-feedback-title"></strong><p id="pump-feedback-copy"></p></div></section>
+<section class="pump-box" data-panel="Service" aria-labelledby="pump-service-h" hidden><h2 id="pump-service-h">Review the work record</h2><p>Inspect all four parts in 3D. Decide which observations you would record and pass on. This is a visual review only.</p><div class="pump-inset" role="status"><strong id="pump-service-title"></strong><p id="pump-service-copy"></p></div><div class="pump-flex"><button type="button" id="pump-reset">Reset review</button></div></section>
+<aside class="pump-box pump-warning"><strong>Training only</strong><p>A fictional rig and sample readings, not an operating or maintenance procedure. Use your site procedures and the pump manufacturer’s guidance for real equipment.</p></aside>
+<footer>For Transfer Pump, Centrifugal Pump, and NPSH and Cavitation.<br><a class="pump-footer-source" href="https://www.pumps.org/2025/03/18/understanding-the-2024-updates-to-ansi-hi-9-6-1-rotodynamic-pumps-guideline-for-npsh-margin/" target="_blank" rel="noopener noreferrer">Hydraulic Institute: NPSH margin</a></footer></main>
+<script>
+"use strict";
+const zones = ['Intake', 'Impeller', 'Discharge', 'Drive'];
+const view0 = { yaw: -.67, pitch: .32, zoom: 10.2 };
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const times = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const unit = (a) => times(a, 1 / (Math.hypot(...a) || 1));
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+function rgb(s) { return [1, 3, 5].map(k => parseInt(s.slice(k, k + 2), 16) / 255); }
+function build(reading, selected, cut, phase) {
+    const list = [];
+    function quad(a, b, c, d, col) { face(a, b, c, col); face(a, c, d, col); }
+    function face(a, b, c, col) { list.push({ p: [a, b, c], n: unit(cross(sub(b, a), sub(c, a))), c: rgb(col) }); }
+    function box(o, s, col) { const [x, y, z] = o, [w, h, d] = times(s, .5), p = [[x - w, y - h, z - d], [x + w, y - h, z - d], [x + w, y + h, z - d], [x - w, y + h, z - d], [x - w, y - h, z + d], [x + w, y - h, z + d], [x + w, y + h, z + d], [x - w, y + h, z + d]]; [[0, 3, 2, 1], [4, 5, 6, 7], [0, 4, 7, 3], [1, 2, 6, 5], [3, 7, 6, 2], [0, 1, 5, 4]].forEach(([a, b, c, d]) => quad(p[a], p[b], p[c], p[d], col)); }
+    function cyl(a, b, r, col, n = 16, r2 = r) {
+        const dir = unit(sub(b, a)), u = unit(cross(dir, Math.abs(dir[1]) < .90 ? [0, 1, 0] : [0, 0, 1])), v = cross(dir, u);
+        for (let i = 0; i < n; i++) {
+            const th = i * Math.PI * 2 / n, tt = (i + 1) * Math.PI * 2 / n;
+            const rad = (t) => add(times(u, Math.cos(t)), times(v, Math.sin(t)));
+            const n1 = rad(th), n2 = rad(tt), a1 = add(a, times(n1, r)), a2 = add(a, times(n2, r)), b1 = add(b, times(n1, r2)), b2 = add(b, times(n2, r2));
+            quad(a1, a2, b2, b1, col);
+            face(a, a2, a1, col);
+            face(b, b1, b2, col);
+        }
+    }
+    const deck = '#223c50', edge = '#466d87', pipe = '#688ba3', flange = '#b0c4cd', metal = '#d1e2eb', navy = '#172a3b', teal = '#5ae0bf', gold = '#efbb60', flow = '#42bbed';
+    const part = (z, col) => selected === z ? teal : col;
+    function path(points, r, col, n = 15) { for (let i = 1; i < points.length; i++)
+        cyl(points[i - 1], points[i], r, col, n); }
+    function tag(p) { cyl(add(p, [0, .015, 0]), add(p, [0, .06, 0]), .071, gold, 12); }
+    function flangeX(x, y, z) { cyl([x - .065, y, z], [x + .065, y, z], .31, flange, 18); for (let j = 0; j < 8; j++) {
+        const a = j * Math.PI / 4;
+        const yy = y + .252 * Math.cos(a), zz = z + .252 * Math.sin(a);
+        cyl([x - .105, yy, zz], [x + .105, yy, zz], .032, metal, 6);
+    } }
+    function flangeY(x, y, z) { cyl([x, y - .065, z], [x, y + .065, z], .29, flange, 18); for (let j = 0; j < 8; j++) {
+        const a = j * Math.PI / 4;
+        const xx = x + .236 * Math.cos(a), zz = z + .236 * Math.sin(a);
+        cyl([xx, y - .105, zz], [xx, y + .105, zz], .028, metal, 6);
+    } }
+    const y = 1.02, z = -.22;
+    box([0, -.235, 0], [32, .11, 32], '#192b38');
+    for (let i = -10; i <= 10; i++) {
+        box([i, -.177, 0], [.013, .008, 20], '#293e51');
+        box([0, -.177, i], [20, .008, .013], '#293e51');
+    }
+    for (const t of list)
+        t.background = true;
+    box([.1, -.017, -.09], [7.02, .25, 3.55], deck);
+    for (const zz of [-1.85, 1.67])
+        box([.1, .09, zz], [7.06, .13, .10], edge);
+    for (const x of [-1.04, 1.92]) {
+        box([x, .27, z], [.95, .38, 1.25], deck);
+        box([x, .46, z], [1.02, .10, 1.27], edge);
+    }
+    const intake = [[-3.25, y, 1.23], [-3.25, y, .14], [-3.13, y, -.10], [-2.89, y, z], [-1.76, y, z]];
+    path(intake, .206, part('Intake', pipe));
+    flangeX(-2.56, y, z);
+    if (!cut) {
+        path([[-1.82, y, z], [-1.42, y, z]], .206, part('Intake', pipe));
+        flangeX(-1.58, y, z);
+    }
+    const shell = part('Impeller', '#257c85');
+    cyl([-.92, y, z], [-.64, y, z], .695, shell, 36);
+    if (!cut) {
+        cyl([-1.36, y, z], [-.91, y, z], .686, shell, 36, .695);
+        cyl([-1.427, y, z], [-1.36, y, z], .715, flange, 36);
+        for (let j = 0; j < 10; j++) {
+            const a = j * Math.PI / 5;
+            const yy = y + .625 * Math.cos(a), zz = z + .625 * Math.sin(a);
+            cyl([-1.47, yy, zz], [-1.414, yy, zz], .034, metal, 6);
+        }
+    }
+    else {
+        function wheel(r, a, x = -.965) { return [x, y + r * Math.sin(a), z + r * Math.cos(a)]; }
+        for (let j = 0; j <= 22; j++) {
+            const a = .09 + j * .227, b = a + .23;
+            quad(wheel(.698, a, -1.26), wheel(.698, b, -1.26), wheel(.698, b, -.915), wheel(.698, a, -.915), shell);
+            quad(wheel(.698, b, -1.26), wheel(.632, b, -1.26), wheel(.632, a, -1.26), wheel(.698, a, -1.26), flange);
+        }
+        cyl([-1.03, y, z], [-.977, y, z], .555, '#203946', 28);
+        cyl([-1.235, y, z], [-1.028, y, z], .145, gold, 24);
+        for (let j = 0; j < 7; j++) {
+            const a = j * 2 * Math.PI / 7 + phase;
+            path([wheel(.135, a, -1.15), wheel(.265, a + .10, -1.15), wheel(.39, a + .27, -1.15), wheel(.525, a + .55, -1.15)], .042, '#f6bc55', 8);
+        }
+        if (reading.rough) {
+            for (let j = 0; j < 8; j++) {
+                const a = j * Math.PI / 4 + phase;
+                const p = wheel(.21 + (j % 3) * .023, a, -1.28);
+                cyl(p, add(p, [-.05, 0, 0]), .036, j % 2 ? '#c5f1ff' : '#f4feff', 8);
+            }
+        }
+    }
+    const discharge = [[-.77, 1.51, -.54], [-.77, 2.13, -.54], [-.73, 2.34, -.55], [-.54, 2.45, -.55], [1.10, 2.45, -.55]];
+    cyl([-.77, 1.47, -.54], [-.77, 1.80, -.54], .287, shell, 20, .228);
+    path(discharge, .183, part('Discharge', pipe));
+    flangeY(-.77, 1.96, -.54);
+    cyl([1.10, 2.45, -.55], [1.164, 2.45, -.55], .226, part('Discharge', flange), 18);
+    path([[-.62, y, z], [1.13, y, z]], .13, metal);
+    const guard = part('Drive', gold);
+    cyl([-.40, y, z], [.82, y, z], .335, guard, 20);
+    for (let x = -.28; x <= .70; x += .17)
+        box([x, 1.33, z], [.066, .078, .275], '#776237');
+    const motor = part('Drive', '#329794');
+    cyl([.78, y, z], [2.62, y, z], .54, motor, 28);
+    cyl([2.60, y, z], [2.85, y, z], .56, '#295266', 22, .43);
+    for (let j = 0; j < 14; j++) {
+        const a = 2 * Math.PI * j / 14, yy = y + .552 * Math.cos(a), zz = z + .552 * Math.sin(a);
+        cyl([.94, yy, zz], [2.55, yy, zz], .026, '#4ab8b0', 6);
+    }
+    box([1.89, 1.59, z], [.47, .24, .46], motor);
+    box([1.88, 1.73, z], [.50, .069, .49], edge);
+    const op = [2.76, .12, 1.04];
+    const w = (p) => add(op, p);
+    function opC(a, b, r, col, r2 = r) { cyl(w(a), w(b), r, col, 10, r2); }
+    for (const x of [-.105, .105]) {
+        box(w([x, .045, .05]), [.17, .10, .30], navy);
+        opC([x, .07, 0], [x, .64, 0], .078, '#314b61', .105);
+    }
+    opC([0, .57, 0], [0, 1.14, 0], .19, '#e78441', .218);
+    opC([0, .79, 0], [0, .84, 0], .21, '#f5dd99');
+    opC([0, 1.12, 0], [0, 1.31, 0], .069, '#bb7e54');
+    opC([0, 1.24, 0], [0, 1.47, 0], .121, '#bb7e54');
+    opC([0, 1.43, 0], [0, 1.48, 0], .158, gold);
+    opC([0, 1.48, 0], [0, 1.58, 0], .143, gold, .052);
+    opC([.17, 1.08, 0], [.26, .78, .13], .062, '#e78441');
+    const point = selected !== null;
+    opC([-.178, 1.07, 0], [-.34, point ? 1.09 : .83, .08], .066, '#e78441');
+    opC([-.34, point ? 1.09 : .83, .08], [-.53, point ? 1.23 : .86, .17], .051, '#e78441');
+    opC([-.53, point ? 1.23 : .86, .17], [-.58, point ? 1.24 : .87, .18], .041, '#bb7e54');
+    if (!point) {
+        box(w([-.39, .91, .195]), [.25, .15, .028], navy);
+        box(w([-.39, .91, .214]), [.21, .115, .012], teal);
+    }
+    for (const p of Object.values(anchors))
+        tag(p);
+    // Diagram markers follow the pipes; these are not a fluid-dynamics result.
+    for (const [a, b] of [[[-3.25, 1.247, 1.10], [-3.25, 1.247, .34]], [[-2.83, 1.247, z], [-1.95, 1.247, z]], [[-.47, 2.65, -.55], [1.0, 2.65, -.55]]]) {
+        const dir = unit(sub(b, a)), perp = unit(cross(dir, [0, 1, 0]));
+        for (let f = .25; f < .95; f += reading.flow < 60 ? .56 : .34) {
+            const q = add(a, times(sub(b, a), f));
+            const tail = add(q, times(dir, -.14));
+            path([add(tail, times(perp, .07)), q, add(tail, times(perp, -.07))], .024, reading.rough ? '#f3a86d' : flow, 6);
+        }
+    }
+    return list;
+}
+const anchors = { Intake: [-2.55, 1.34, -.22], Impeller: [-1.25, 1.63, .28], Discharge: [.27, 2.69, -.55], Drive: [1.89, 1.81, -.22] };
+function camera(view, w, h) {
+    const center = [.04, 1.18, .06], c = Math.cos(view.pitch), pos = add(center, [Math.sin(view.yaw) * c * view.zoom, Math.sin(view.pitch) * view.zoom, Math.cos(view.yaw) * c * view.zoom]);
+    const f = unit(sub(center, pos)), r = unit(cross(f, [0, 1, 0])), up = unit(cross(r, f)), aspect = w / h;
+    const fy = aspect > 1.65 ? 3.36 : 3.36 * (aspect / 1.65), fx = fy / aspect;
+    const project = (p) => { const d = sub(p, pos), z = dot(d, f); return [(dot(d, r) * fx / z + 1) * w / 2, (1 - dot(d, up) * fy / z) * h / 2, z]; };
+    return { pos, f, r, up, fx, fy, project };
+}
+const vert = `attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;uniform vec3 uPos;uniform vec3 uR;uniform vec3 uUp;uniform vec3 uF;uniform vec2 uScale;varying vec3 vColor;void main(){vec3 d=aP-uPos;float z=dot(d,uF);gl_Position=vec4(dot(d,uR)*uScale.x,dot(d,uUp)*uScale.y,1.0134*z-.8054,z);vec3 n=normalize(aN);float key=max(0.0,dot(n,normalize(vec3(-.48,.85,.49))));float fill=max(0.0,dot(n,vec3(.35,.28,-.71)));vColor=aC*(.59+.40*key+.12*fill)+vec3(.018,.034,.047)*(1.-key);}`;
+const frag = `precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.);}`;
+function makeRenderer(el) {
+    const gl = el.getContext('webgl', { alpha: true, antialias: true, preserveDrawingBuffer: true });
+    if (!gl)
+        return null;
+    function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+        throw Error('Unable to initialize 3D renderer'); return s; }
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, vert));
+    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, frag));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS))
+        throw Error('Unable to link 3D renderer');
+    gl.useProgram(p);
+    gl.enable(gl.DEPTH_TEST);
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    const setV = (name, v) => gl.uniform3fv(gl.getUniformLocation(p, name), v);
+    ['aP', 'aN', 'aC'].forEach((n, i) => { const a = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12); });
+    return { render(cam, data, count) { gl.viewport(0, 0, el.width, el.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (data)
+            gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); setV('uPos', cam.pos); setV('uR', cam.r); setV('uUp', cam.up); setV('uF', cam.f); gl.uniform2f(gl.getUniformLocation(p, 'uScale'), cam.fx, cam.fy); gl.drawArrays(gl.TRIANGLES, 0, count); }, dispose() { gl.deleteBuffer(b); gl.deleteProgram(p); } };
+}
+function software(ctx, cam, faces, w, h) {
+    ctx.clearRect(0, 0, w, h);
+    const light = unit([-.48, .85, .49]);
+    const pts = faces.map(t => ({ t, p: t.p.map(cam.project) })).filter(({ p }) => p.every(x => x[2] > .50)).sort((a, b) => Number(!!b.t.background) - Number(!!a.t.background) || b.p.reduce((x, v) => x + v[2], 0) - a.p.reduce((x, v) => x + v[2], 0));
+    for (const { t, p } of pts) {
+        const l = .59 + .40 * Math.max(0, dot(t.n, light));
+        ctx.fillStyle = `rgb(${Math.round(t.c[0] * 255 * l + 3)},${Math.round(t.c[1] * 255 * l + 6)},${Math.round(t.c[2] * 255 * l + 8)})`;
+        ctx.strokeStyle = ctx.fillStyle;
+        ctx.lineWidth = .55;
+        ctx.beginPath();
+        ctx.moveTo(p[0][0], p[0][1]);
+        ctx.lineTo(p[1][0], p[1][1]);
+        ctx.lineTo(p[2][0], p[2][1]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+    }
+}
+const parts = {
+    Intake: { title: 'Suction line and strainer', body: 'The suction path brings liquid to the impeller eye. A restriction before the pump can reduce the head available at the inlet.', service: 'Review the recorded source level and strainer differential. A change is a clue; it does not prove the condition of the strainer.' },
+    Impeller: { title: 'Impeller eye and casing', body: 'Liquid enters at the center of the impeller and moves outward through the vanes. The casing collects it and guides it to discharge. The cutaway is virtual.', service: 'Compare the sound and vibration records. A virtual cutaway explains where bubbles form; it cannot establish whether a real impeller is damaged.' },
+    Discharge: { title: 'Discharge line', body: 'Liquid leaves the casing through the discharge. Low flow alone cannot tell you whether a fault is on the suction or discharge side.', service: 'Compare the discharge pressure trend with flow and the reference case. One reading is not enough to assign a cause.' },
+    Drive: { title: 'Motor and coupling guard', body: 'The motor turns the impeller through a shaft and coupling. The guard covers the rotating connection.', service: 'Review the simulated guard observation and work record. This practice never calls for removing a guard or working on energized equipment.' },
+};
+const records = [
+    { flow: 100, head: 100, margin: 2.4, available: 5.4, required: 3, rough: false, strainer: 'At reference', level: 'At reference' },
+    { flow: 56, head: 73, margin: .1, available: 2.8, required: 2.7, rough: true, strainer: 'Above reference', level: 'At reference' },
+    { flow: 55, head: 114, margin: 2.9, available: 5.3, required: 2.4, rough: false, strainer: 'At reference', level: 'At reference' },
+];
+const cases = [{ label: 'Case A', brief: 'Flow has fallen and the operator heard a new rough sound. Compare the suction and discharge evidence.', record: 1, answer: 0, why: 'The increased strainer differential and narrow modeled suction margin support a suction-side problem. Rough sound, vibration and falling flow and head are consistent with cavitation. No single clue confirms it in the field.' }, { label: 'Case B', brief: 'Flow is low here too, but the sound did not change. Compare the readings to decide what fits best.', record: 2, answer: 1, why: 'Flow fell while discharge head rose. Suction evidence remained near its reference, so the simulated pattern fits added discharge-side resistance better than suction-side cavitation.' }];
+const choices = ['Suction-side cavitation is consistent with the evidence', 'Added discharge-side resistance fits best', 'The evidence identifies a damaged coupling'];
+const modes = ['Explore', 'Compare', 'Diagnose', 'Service'];
+function el(id) { return document.getElementById(id); }
+const v = el('pump-viewport'), gpuCanvas = el('pump-webgl'), swCanvas = el('pump-software');
+const all = (s) => Array.from(document.querySelectorAll(s));
+let mode = 'Explore', zone = null, cut = false, practice = 0, scenario = 0, phase = 0, answer = null, feedback = false, inspected = [];
+let view = { ...view0 }, cam = null, drag = null;
+let renderer = null;
+try {
+    renderer = makeRenderer(gpuCanvas);
+}
+catch { }
+let sw = renderer ? null : swCanvas.getContext('2d'), frame = 0, faces = [], mesh = null, uploaded = null;
+const sample = () => records[mode === 'Compare' ? practice : mode === 'Diagnose' ? cases[scenario].record : 0];
+const set = (id, value) => { el(id).textContent = value; };
+const pressed = (button, on) => button.setAttribute('aria-pressed', String(on));
+function announceRender() { v.dataset.renderer = renderer ? 'webgl' : sw ? 'software-3d' : 'unavailable'; gpuCanvas.hidden = !renderer; swCanvas.hidden = !!renderer || !sw; set('pump-render-tag', renderer || sw ? '3D practice rig' : '3D model unavailable'); el('pump-render-error').hidden = !!renderer || !!sw; }
+announceRender();
+function render() { frame = 0; const active = renderer ? gpuCanvas : swCanvas; const b = v.getBoundingClientRect(); if (!b.width || !b.height)
+    return; const scale = Math.min(devicePixelRatio || 1, renderer ? 2 : 1.25), w = Math.round(b.width * scale), h = Math.round(b.height * scale); if (active.width !== w)
+    active.width = w; if (active.height !== h)
+    active.height = h; cam = camera(view, w, h); if (renderer) {
+    renderer.render(cam, mesh !== uploaded ? mesh : null, faces.length * 3);
+    uploaded = mesh;
+}
+else if (sw)
+    software(sw, cam, faces, w, h); }
+function queue() { if (!frame)
+    frame = requestAnimationFrame(render); }
+function remodel() { faces = build(sample(), zone, cut, phase); const buffer = new Float32Array(faces.length * 27); let k = 0; for (const t of faces)
+    for (const p of t.p) {
+        buffer.set(p, k);
+        buffer.set(t.n, k + 3);
+        buffer.set(t.c, k + 6);
+        k += 9;
+    } mesh = buffer; queue(); }
+new ResizeObserver(queue).observe(v);
+gpuCanvas.addEventListener('webglcontextlost', e => { e.preventDefault(); renderer = null; sw = swCanvas.getContext('2d'); announceRender(); queue(); });
+function turn(dx, dy = 0, dz = 0) { view = { yaw: view.yaw + dx, pitch: clamp(view.pitch + dy, .03, 1.09), zoom: clamp(view.zoom + dz, 7.5, 16) }; queue(); }
+function home() { view = { ...view0 }; queue(); }
+function pick(x, y) { if (!cam || !renderer && !sw)
+    return; const c = renderer ? gpuCanvas : swCanvas; const r = v.getBoundingClientRect(); let best = null, min = 34; for (const z of zones) {
+    const p = cam.project(anchors[z]), d = Math.hypot(p[0] * r.width / c.width - x + r.x, p[1] * r.height / c.height - y + r.y);
+    if (d < min) {
+        min = d;
+        best = z;
+    }
+} if (best)
+    select(best); }
+v.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button !== 0)
+    return; drag = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false, id: e.pointerId }; v.setPointerCapture(e.pointerId); });
+v.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId)
+    return; if (drag.moved || Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 6) {
+    drag.moved = true;
+    turn((drag.x - e.clientX) * .009, (e.clientY - drag.y) * .007);
+} drag.x = e.clientX; drag.y = e.clientY; });
+v.addEventListener('pointerup', e => { if (!drag || drag.id !== e.pointerId)
+    return; if (!drag.moved)
+    pick(e.clientX, e.clientY); drag = null; });
+v.addEventListener('pointercancel', () => { drag = null; });
+v.addEventListener('keydown', e => { const key = { ArrowLeft: [-.18, 0, 0], ArrowRight: [.18, 0, 0], ArrowUp: [0, .13, 0], ArrowDown: [0, -.13, 0], '+': [0, 0, -.8], '=': [0, 0, -.8], '-': [0, 0, .8] }; if (key[e.key]) {
+    e.preventDefault();
+    turn(...key[e.key]);
+} if (e.key === 'Home') {
+    e.preventDefault();
+    home();
+} });
+const cameras = { left: () => turn(-.31), right: () => turn(.31), in: () => turn(0, 0, -1.1), out: () => turn(0, 0, 1.1), reset: home };
+all('[data-view]').forEach(b => b.addEventListener('click', cameras[b.dataset.view]));
+function reset() { zone = null; inspected = []; answer = null; feedback = false; }
+function select(z) { zone = z; if (!inspected.includes(z))
+    inspected.push(z); feedback = false; update(); }
+function modeFromHash() { const next = modes.find(m => m.toLowerCase() === location.hash.slice(1)) || 'Explore'; if (next !== mode) {
+    mode = next;
+    reset();
+    cut = false;
+    practice = 0;
+    scenario = 0;
+    phase = 0;
+    home();
+} update(); }
+all('[data-mode]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.mode.toLowerCase(); if (location.hash !== `#${k}`)
+    location.hash = k; }));
+window.addEventListener('hashchange', modeFromHash);
+all('[data-part]').forEach(b => b.addEventListener('click', () => select(b.dataset.part)));
+all('[data-practice]').forEach(b => b.addEventListener('click', () => { practice = Number(b.dataset.practice); cut = true; zone = 'Impeller'; update(); }));
+all('[data-case]').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.case); if (scenario !== i) {
+    scenario = i;
+    cut = false;
+    phase = 0;
+    reset();
+    update();
+} }));
+all('[data-option]').forEach(b => b.addEventListener('click', () => { if (b.disabled)
+    return; answer = Number(b.dataset.option); feedback = false; update(); }));
+el('pump-cut').addEventListener('click', () => { cut = !cut; const hadTurnFocus = document.activeElement === el('pump-turn'); update(); if (!cut && hadTurnFocus)
+    el('pump-cut').focus(); });
+el('pump-turn').addEventListener('click', () => { phase = (phase + .30) % (2 * Math.PI); remodel(); });
+el('pump-check').addEventListener('click', () => { if (answer !== null) {
+    feedback = true;
+    update();
+} });
+el('pump-reset').addEventListener('click', () => { reset(); update(); });
+function update() {
+    const item = sample(), selected = cases[scenario], compare = mode === 'Compare';
+    const showSuction = compare || inspected.includes('Intake'), showDischarge = compare || inspected.includes('Discharge'), showImpeller = compare || inspected.includes('Impeller');
+    all('[data-mode]').forEach(b => pressed(b, b.dataset.mode === mode));
+    all('[data-part]').forEach(b => pressed(b, b.dataset.part === zone));
+    all('[data-practice]').forEach(b => pressed(b, Number(b.dataset.practice) === practice));
+    all('[data-case]').forEach(b => pressed(b, Number(b.dataset.case) === scenario));
+    all('[data-panel]').forEach(e => e.hidden = !e.dataset.panel.split(' ').includes(mode));
+    pressed(el('pump-cut'), cut);
+    set('pump-cut', cut ? 'Close cutaway' : 'Open cutaway');
+    el('pump-turn').hidden = !cut;
+    const actor = zone ? parts[zone].title + ' selected.' : compare ? 'Compare the same model under two simulated suction conditions.' : mode === 'Diagnose' ? selected.brief : mode === 'Service' ? 'Review the outside of the rig and check the work record.' : 'Trace the path from suction to discharge. Then find what drives the impeller.';
+    set('pump-operator', actor);
+    el('pump-part-info').hidden = !zone;
+    if (zone) {
+        set('pump-part-title', parts[zone].title);
+        set('pump-part-copy', mode === 'Service' ? parts[zone].service : parts[zone].body);
+    }
+    set('pump-case-brief', selected.brief);
+    set('pump-flow', String(item.flow));
+    set('pump-head', showDischarge ? String(item.head) : 'Inspect Discharge');
+    set('pump-available', showSuction ? `${item.available.toFixed(1)} m` : 'Inspect Intake');
+    set('pump-required', showSuction ? `${item.required.toFixed(1)} m` : 'Inspect Intake');
+    set('pump-margin', showSuction ? `${item.margin >= 0 ? '+' : ''}${item.margin.toFixed(1)} m` : 'Inspect Intake');
+    set('pump-strainer', showSuction ? item.strainer : 'Inspect Intake');
+    set('pump-level', showSuction ? item.level : 'Inspect Intake');
+    set('pump-sound', showImpeller ? (item.rough ? 'Rough, vibration above reference' : 'At reference') : 'Inspect Impeller');
+    const iCount = ['Intake', 'Impeller', 'Discharge'].filter(z => inspected.includes(z)).length;
+    set('pump-checked', `${iCount} of 3 checked.`);
+    all('[data-option]').forEach((b, i) => { b.textContent = choices[i]; b.disabled = iCount !== 3; pressed(b, i === answer); });
+    el('pump-check').disabled = answer === null;
+    el('pump-feedback').hidden = !feedback;
+    if (feedback) {
+        const correct = answer === selected.answer;
+        set('pump-feedback-title', correct ? 'Matches the evidence' : 'Try again');
+        set('pump-feedback-copy', correct ? selected.why : 'A low flow reading fits both cases. Compare the suction margin, sound and discharge head before choosing.');
+    }
+    set('pump-service-title', inspected.length === zones.length ? 'Visual review complete' : `${inspected.length} of ${zones.length} areas reviewed`);
+    set('pump-service-copy', inspected.length === zones.length ? 'The mock record contains the four observations. This completes the exercise; it does not clear real equipment for service.' : inspected.length ? `Reviewed: ${inspected.join(', ')}.` : 'Select a marked part to start.');
+    remodel();
+}
+modeFromHash();
+</script></body></html>

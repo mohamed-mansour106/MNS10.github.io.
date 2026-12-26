@@ -7,6 +7,7 @@
 <title>Choke Manifold 3D Training Lab | OilField University</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1623;--panel:#142438;--line:#38536b;--muted:#b9cbd9;--ink:#eff6fb;--mint:#a9ecdb;--green:#16483f;font-family:system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}main{width:min(100%,960px);margin:0 auto;padding:22px 16px 42px}header{margin-bottom:20px}header p{max-width:64ch}.eyebrow{font-size:.8rem;color:var(--mint);font-weight:700;letter-spacing:.045em;text-transform:uppercase;margin:.2rem 0}h1,h2,p{margin:0 0 .6rem}h1{line-height:1.1;font-size:clamp(1.9rem,5vw,2.7rem)}h2{line-height:1.2;font-size:1.26rem}.note{color:var(--muted);font-size:.91rem}a{color:var(--mint)}.back{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:.18em;margin-bottom:12px;font-weight:650}.notice,.feedback{border:1px solid #61725f;background:#233631;border-radius:9px;padding:10px 12px;margin:12px 0;color:#e2f3e7;font-size:.89rem}.feedback p{margin:4px 0 0}section{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:12px 0;padding:clamp(12px,3vw,20px)}.buttons{display:flex;gap:7px;flex-wrap:wrap;margin:.55rem 0}button{font:650 .89rem/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#203a51;border:1px solid #4b6c86;border-radius:8px;min-height:44px;padding:9px 12px;text-align:left;cursor:pointer}button:hover{background:#2c4b65}button[aria-pressed=true],button.primary{background:var(--green);color:#ccfff0;border-color:#73bfae}button.ghost{background:transparent}button:disabled{opacity:.57;cursor:not-allowed}button:focus-visible,a:focus-visible,#scene:focus-visible{outline:3px solid #a9ecdb;outline-offset:2px}[hidden]{display:none!important}#scene{position:relative;width:100%;aspect-ratio:2.15;min-height:205px;overflow:hidden;isolation:isolate;touch-action:none;border:1px solid #44617a;border-radius:10px 10px 0 0;background:radial-gradient(ellipse at 50% 20%,#314e64 0%,#142b3c 70%);cursor:grab}#scene:active{cursor:grabbing}#scene canvas{position:absolute;inset:0;width:100%;height:100%}.scene-tag{position:absolute;left:9px;top:9px;line-height:1.35;color:#eefdf8;background:#102536;border:1px solid #466778;border-radius:5px;padding:5px 8px;font-size:.72rem;pointer-events:none}#renderer-error{position:absolute;inset:39% 10% auto;text-align:center;pointer-events:none}.actor{padding:8px 10px;background:#1b354a;border:1px solid #44617a;border-top:0;border-radius:0 0 10px 10px;margin:0 0 8px}.camera button{min-width:44px;text-align:center}.state{font-weight:680}.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:.7rem 0 .3rem}.reading{padding:6px 4px;background:#203b4c;border:1px solid #385e70;border-radius:8px;text-align:center}.reading span{display:block;font-size:.71rem;color:#d7ebf1}.reading strong{display:block;font-size:clamp(.94rem,4.5vw,1.25rem);color:#e1fff6;white-space:nowrap}.choices{display:grid;justify-items:start;gap:6px;margin:.7rem 0}.choices button{max-width:100%;overflow-wrap:anywhere}footer{color:var(--muted);margin-top:18px;font-size:.86rem}@media(max-width:450px){#scene{aspect-ratio:1.48}.buttons{gap:5px}button{padding:8px 10px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+#scene{touch-action:none;overscroll-behavior:contain;user-select:none}
 </style>
 </head>
 <body>
@@ -28,7 +29,7 @@
 <div id="scene" tabindex="0" aria-label="Rotatable 3D training manifold and operator. Arrow keys orbit and plus or minus zoom. Use the evidence buttons below to inspect components." aria-describedby="scene-help"><canvas id="gpu" aria-hidden="true" hidden></canvas><canvas id="software" aria-hidden="true" hidden></canvas><div class="scene-tag">3D practice rig</div><div id="renderer-error" hidden>This browser could not render the 3D model. Open the lab in a current browser, or use the evidence buttons below.</div></div>
 <p class="actor" aria-live="polite"><strong>Operator:</strong> <span id="actor"></span></p>
 <div class="buttons camera" aria-label="3D camera controls"><button id="orbit-left" aria-label="Orbit left" title="Orbit left">↶</button><button id="orbit-right" aria-label="Orbit right" title="Orbit right">↷</button><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="reset-view">Reset view</button></div>
-<p class="note" id="scene-help">Drag to orbit. Tap a gauge or the gold handwheel to inspect simulated evidence.</p>
+<p class="note" id="scene-help">One finger to orbit. Two fingers to pan or pinch to zoom. Scroll outside the scene. Tap a marker or use the evidence buttons.</p><p class="operator-demo" style="margin:10px 0 4px"><button type="button" id="watch-ofu-operator" style="min-height:44px">Watch operator inspect</button> <span id="ofu-operator-stage" role="status"></span></p>
 <div id="case" hidden><p id="case-name" class="state" tabindex="-1"></p><p id="case-brief"></p></div>
 <p id="service-intro" hidden>Review a mock inspection handover. Open all three observations before deciding whether to mark the record complete. No servicing or opening equipment is simulated.</p>
 <div class="buttons" aria-label="Inspection points"><button id="area0" aria-pressed="false">Upstream</button><button id="area1" aria-pressed="false">Choke</button><button id="area2" aria-pressed="false">Downstream</button></div>
@@ -125,7 +126,8 @@ function build(setting, selected, practice) {
     function support(x, z) { box([x, .25, z], [.54, .16, .50], colors.edge); box([x, .56, z], [.26, .58, .27], colors.cast); box([x, .85, z], [.40, .12, .39], colors.rail); }
     function operator() {
         const at = selected === 'Upstream' ? -.17 : selected === 'Choke' ? .28 : selected === 'Downstream' ? .12 : 0;
-        const w = (p) => add([p[0] * 1.09, p[1] * 1.13, p[2] * 1.09], [-3.07 + at, .09, 1.87]);
+        const sway=ofuWork>0&&ofuWork<.56?Math.sin(ofuWork/.56*Math.PI*8)*.21:0;
+        const w=(p)=>add([p[0]*1.09,p[1]*1.13,(p[2]+(p[0]<0?1:-1)*sway*Math.max(0,1-p[1]/.74))*1.09],[-3.07+at+walkProgress(ofuWork)*.6,.09+Math.abs(sway)*.23,1.87]);
         const cb = (a, b, r, col, n = 10, r2 = r) => cyl(w(a), w(b), r, col, n, r2);
         const bx = (a, s, col) => box(w(a), s, col);
         bx([-.13, .06, .09], [.20, .14, .31], colors.black);
@@ -146,7 +148,7 @@ function build(setting, selected, practice) {
         cb([-.18, 1.19, .01], [-.26, .98, .07], .074, colors.jacket);
         cb([-.26, .98, .07], [-.27, .78, .12], .066, colors.jacket);
         cb([-.27, .79, .12], [-.26, .70, .13], .048, colors.skin);
-        const gesture = selected !== null || (practice && setting !== 'Baseline');
+        const gesture = selected !== null || ofuWork>=.56 || (practice && setting !== 'Baseline');
         const elbow = [.36, gesture ? 1.105 : .93, .11], hand = [gesture ? .66 : .47, gesture ? 1.25 : 1.01, .17];
         cb([.18, 1.18, .015], elbow, .078, colors.jacket);
         cb(elbow, hand, .058, colors.jacket, 10, .044);
@@ -190,8 +192,9 @@ function build(setting, selected, practice) {
 }
 const anchors = { Upstream: [-2.37, 1.98, 1.10], Choke: [.18, 2, .90], Downstream: [2.47, 1.98, 1.10] };
 function camera(view, w, h) {
-    const center = [.14, .89, .26], c = Math.cos(view.pitch), pos = add(center, [Math.sin(view.yaw) * c * view.zoom, Math.sin(view.pitch) * view.zoom, Math.cos(view.yaw) * c * view.zoom]);
-    const f = unit(sub(center, pos)), r = unit(cross(f, [0, 1, 0])), up = unit(cross(r, f)), aspect = w / h;
+    const center = [.14, .89, .26], c = Math.cos(view.pitch), eye = add(center, [Math.sin(view.yaw) * c * view.zoom, Math.sin(view.pitch) * view.zoom, Math.cos(view.yaw) * c * view.zoom]);
+    const f = unit(sub(center, eye)), r = unit(cross(f, [0, 1, 0])), up = unit(cross(r, f)), aspect = w / h;
+    const pos=add(eye,add(times(r,view.panX||0),times(up,view.panY||0)));
     const fy = aspect > 1.65 ? 3.36 : 3.36 * (aspect / 1.65), fx = fy / aspect;
     const project = (p) => { const d = sub(p, pos), z = dot(d, f); return [(dot(d, r) * fx / z + 1) * w / 2, (1 - dot(d, up) * fy / z) * h / 2, z]; };
     return { pos, f, r, up, fx, fy, project };
@@ -257,7 +260,24 @@ catch { }
 let hasGPU = !!gpu, ctx = hasGPU ? null : fb.getContext('2d'), frame = 0, lastMesh = null, cam = null;
 let view = { ...view0 }, mesh;
 let mode = 0, stage = 0, control = 'Baseline', area = null, seen = new Set(), caseNum = 0, answer = -1, serviceReply = false;
-let drag = null;
+let ofuWork=0, ofuMotionRun=0;
+const walkProgress=(t)=>{const u=Math.min(1,t/.56);return u*u*(3-2*u);};
+function replayOperator(){
+    const run=++ofuMotionRun, started=performance.now(), status=document.getElementById('ofu-operator-stage');
+    let state=-1,last=0;
+    const step=(now)=>{
+      if(run!==ofuMotionRun)return;
+      if(now-last<30){requestAnimationFrame(step);return;}last=now;
+      ofuWork=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-started)/2800);
+      const next=ofuWork<.56?0:ofuWork<.85?1:2;
+      if(next!==state){state=next;status.textContent=['Walking over to the training rig.','Pointing to the simulated gauge and checking the mock record.','Mock equipment inspection complete.'][state];}
+      setMesh();
+      if(ofuWork<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+document.getElementById('watch-ofu-operator').addEventListener('click',replayOperator);
+
 const modeHashes = ['#practice', '#fault', '#service'];
 const baseObservation = ['This training gauge represents the pressure indication upstream of the choke.', 'An adjustable choke changes the restriction. The fixed branch in the drawing is for recognition, not a switching exercise.', 'This training gauge represents the pressure indication downstream of the choke.'];
 function modeFromHash() { const i = modeHashes.indexOf(location.hash); return Math.max(0, i); }
@@ -296,7 +316,7 @@ function setMesh() { const faces = build(control, area, mode === 0), data = new 
         data.set(t.c, offset + 6);
         offset += 9;
     } mesh = { faces, data }; queueDraw(); }
-function steer(yaw, pitch = 0, zoom = 0) { view = { yaw: view.yaw + yaw, pitch: clamp(view.pitch + pitch, .03, 1.09), zoom: clamp(view.zoom + zoom, 9.6, 18) }; queueDraw(); }
+function steer(yaw, pitch = 0, zoom = 0) { view = { ...view, yaw: view.yaw + yaw, pitch: clamp(view.pitch + pitch, .03, 1.09), zoom: clamp(view.zoom + zoom, 9.6, 18) }; queueDraw(); }
 function resetView() { view = { ...view0 }; queueDraw(); }
 function reset() { stage = 0; control = 'Baseline'; area = null; seen.clear(); answer = -1; serviceReply = false; resetView(); render(); }
 function observe(p) { area = p; seen.add(p); render(); }
@@ -401,17 +421,27 @@ holder.addEventListener('keydown', e => {
         resetView();
     }
 });
-holder.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button !== 0)
-    return; drag = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false, id: e.pointerId }; holder.setPointerCapture(e.pointerId); });
-holder.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId)
-    return; const d = drag; if (d.moved || Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 6) {
-    d.moved = true;
-    steer((d.x - e.clientX) * .009, (e.clientY - d.y) * .007);
-} d.x = e.clientX; d.y = e.clientY; });
-holder.addEventListener('pointerup', e => { if (!drag || drag.id !== e.pointerId)
-    return; const d = drag; drag = null; if (!d.moved)
-    pick(e.clientX, e.clientY); });
-holder.addEventListener('pointercancel', () => { drag = null; });
+const points = new Map();
+let moved = false;
+const fingerPair = () => { const [a,b]=[...points.values()]; return b ? {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y))} : null; };
+holder.addEventListener('pointerdown', e => {
+    if(e.button!==0||points.size>=2)return;
+    moved=points.size>0; points.set(e.pointerId,{x:e.clientX,y:e.clientY}); holder.setPointerCapture(e.pointerId);
+});
+holder.addEventListener('pointermove',e=>{
+    const p=points.get(e.pointerId); if(!p)return;
+    const pair=fingerPair(),dx=e.clientX-p.x,dy=e.clientY-p.y;
+    if(!moved&&Math.hypot(dx,dy)<5)return;
+    moved=true;p.x=e.clientX;p.y=e.clientY;const after=fingerPair();
+    if(pair&&after){const box=holder.getBoundingClientRect(); view={...view,
+        panX:clamp((view.panX||0)-(after.x-pair.x)*view.zoom/(box.width*1.1),-4.5,4.5),
+        panY:clamp((view.panY||0)+(after.y-pair.y)*view.zoom/(box.height*1.6),-3.2,3.2)};
+        steer(0,0,view.zoom*pair.d/after.d-view.zoom);
+    }else steer(-dx*.009,dy*.007);
+});
+holder.addEventListener('pointerup', e=>{if(points.delete(e.pointerId)&&!moved&&!points.size) pick(e.clientX,e.clientY);});
+const cancelGesture=e=>{if(points.delete(e.pointerId))moved=true;};
+holder.addEventListener('pointercancel',cancelGesture);holder.addEventListener('lostpointercapture',cancelGesture);
 can.addEventListener('webglcontextlost', e => { e.preventDefault(); hasGPU = false; ctx = fb.getContext('2d'); showRenderer(); queueDraw(); });
 new ResizeObserver(queueDraw).observe(holder);
 mode = modeFromHash();

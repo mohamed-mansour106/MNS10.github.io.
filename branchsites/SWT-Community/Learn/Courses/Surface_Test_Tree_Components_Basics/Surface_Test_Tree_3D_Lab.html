@@ -4,6 +4,7 @@
 :root{color-scheme:dark;--bg:#0b1623;--panel:#142438;--line:#38536b;--muted:#b9cbd9;--ink:#eff6fb;--mint:#a9ecdb;--green:#16483f;font-family:system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}main{width:min(100%,960px);margin:0 auto;padding:22px 16px 42px}header{margin-bottom:20px}header p{max-width:64ch}.eyebrow{font-size:.8rem;color:var(--mint);font-weight:700;letter-spacing:.045em;text-transform:uppercase;margin:.2rem 0}h1,h2,p{margin:0 0 .6rem}h1{line-height:1.1;font-size:clamp(1.9rem,5vw,2.7rem)}h2{line-height:1.2;font-size:1.26rem}.note{color:var(--muted);font-size:.91rem}a{color:var(--mint)}.back{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:.18em;margin-bottom:12px;font-weight:650}.notice,.feedback{border:1px solid #61725f;background:#233631;border-radius:9px;padding:10px 12px;margin:12px 0;color:#e2f3e7;font-size:.89rem}.feedback p{margin:4px 0 0}section{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:12px 0;padding:clamp(12px,3vw,20px)}.buttons{display:flex;gap:7px;flex-wrap:wrap;margin:.55rem 0}button{font:650 .89rem/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#203a51;border:1px solid #4b6c86;border-radius:8px;min-height:44px;padding:9px 12px;text-align:left;cursor:pointer}button:hover{background:#2c4b65}button[aria-pressed=true],button.primary{background:var(--green);color:#ccfff0;border-color:#73bfae}button.ghost{background:transparent}button:disabled{opacity:.57;cursor:not-allowed}button:focus-visible,a:focus-visible,#scene:focus-visible{outline:3px solid #a9ecdb;outline-offset:2px}[hidden]{display:none!important}#scene{position:relative;width:100%;aspect-ratio:2.15;min-height:205px;overflow:hidden;isolation:isolate;touch-action:none;border:1px solid #44617a;border-radius:10px 10px 0 0;background:radial-gradient(ellipse at 50% 20%,#314e64 0%,#142b3c 70%);cursor:grab}#scene:active{cursor:grabbing}#scene canvas{position:absolute;inset:0;width:100%;height:100%}.scene-tag{position:absolute;left:9px;top:9px;line-height:1.35;color:#eefdf8;background:#102536;border:1px solid #466778;border-radius:5px;padding:5px 8px;font-size:.72rem;pointer-events:none}#renderer-error{position:absolute;inset:39% 10% auto;text-align:center;pointer-events:none}.actor{padding:8px 10px;background:#1b354a;border:1px solid #44617a;border-top:0;border-radius:0 0 10px 10px;margin:0 0 8px}.camera button{min-width:44px;text-align:center}.state{font-weight:680}.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:.7rem 0 .3rem}.reading{padding:6px 4px;background:#203b4c;border:1px solid #385e70;border-radius:8px;text-align:center}.reading span{display:block;font-size:.71rem;color:#d7ebf1}.reading strong{display:block;font-size:clamp(.94rem,4.5vw,1.25rem);color:#e1fff6;white-space:nowrap}.choices{display:grid;justify-items:start;gap:6px;margin:.7rem 0}.choices button{max-width:100%;overflow-wrap:anywhere}footer{color:var(--muted);margin-top:18px;font-size:.86rem}@media(max-width:450px){#scene{aspect-ratio:1.48}.buttons{gap:5px}button{padding:8px 10px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 
 #scene{touch-action:pan-y;max-height:420px}.mode-grid,.evidence-grid{display:flex;flex-wrap:wrap;gap:7px}.readings{grid-template-columns:repeat(3,minmax(0,1fr))}.reading strong{font-size:clamp(.83rem,3.7vw,1.2rem)}.choices button{width:100%}.decision-note{margin-top:.7em}.camera button{min-width:44px}.scene-state{margin:.4rem 0;font-size:.82rem;color:var(--muted)}
+#scene{touch-action:none;overscroll-behavior:contain;user-select:none}
 </style></head>
 <body><main>
 <header><a class="back" href="../../learn.html">← Well Testing courses</a><p class="eyebrow">OilField University · Well Testing</p>
@@ -15,7 +16,7 @@
 <div id="scene" tabindex="0" aria-label="Rotatable training model. Press arrow keys to orbit, plus or minus to zoom, or Home to reset." aria-describedby="scene-help"><canvas id="gpu" hidden aria-hidden="true"></canvas><canvas id="software" hidden aria-hidden="true"></canvas><div class="scene-tag">3D practice rig</div><p id="renderer-error" hidden>This browser could not render the 3D model. The evidence buttons below still work.</p></div>
 <p class="actor" aria-live="polite"><strong>Operator:</strong> <span id="actor"></span></p>
 <div class="buttons camera" aria-label="View controls"><button id="left" aria-label="Orbit left">↶</button><button id="right" aria-label="Orbit right">↷</button><button id="closer" aria-label="Zoom in">+</button><button id="farther" aria-label="Zoom out">−</button><button id="view-reset">Reset view</button></div>
-<p class="note" id="scene-help">Drag sideways to orbit. Tap a valve or the flow-line gauge, or choose an evidence button.</p>
+<p class="note" id="scene-help">One finger to orbit. Two fingers to pan or pinch to zoom. Scroll outside the scene. Tap a marker or use the evidence buttons.</p><p class="operator-demo" style="margin:10px 0 4px"><button type="button" id="watch-ofu-operator" style="min-height:44px">Watch operator inspect</button> <span id="ofu-operator-stage" role="status"></span></p>
 <div class="evidence-grid" id="zones"></div><p class="note decision-note" id="evidence" role="status"></p><p class="scene-state" id="count" role="status" hidden></p></section>
 <section aria-labelledby="decision-title"><p class="eyebrow">03 / Decision</p><h2 id="decision-title"></h2>
 <div id="comparison"><p id="stage" class="state" tabindex="-1"></p><p id="stage-note" class="note"></p><div class="readings" id="readings" aria-label="Simulated indices"></div><div class="buttons" id="records" hidden></div><button class="primary" id="capture">Capture baseline</button><button class="primary" id="compare" hidden>Compare snapshots</button></div>
@@ -190,7 +191,8 @@ function build(snapshot, selected) {
     support(-3.2, 0, 1.9);
     flange([-3.85, 1.98, 0], [1, 0, 0], 0.22, false);
     const at = sel('Flow wing') ? 0.12 : sel('Kill wing') ? -0.12 : 0;
-    const w = (p) => add(times(p, 1.12), [1.95 + at, 0.1, 1.35]);
+    const sway=ofuWork>0&&ofuWork<.56?Math.sin(ofuWork/.56*Math.PI*8)*.205:0;
+    const w=(p)=>add(times([p[0],p[1],p[2]+(p[0]<0?1:-1)*sway*Math.max(0,1-p[1]/.74)],1.12),[1.95+at+walkProgress(ofuWork)*.80,.1+Math.abs(sway)*.23,1.35]);
     const cb = (a, b, r, col, n = 10, r2 = r) => cyl(w(a), w(b), r, col, n, r2);
     const bx = (a, s, col) => box(w(a), s, col);
     bx([-0.13, 0.06, 0.09], [0.2, 0.14, 0.31], colors.black);
@@ -211,7 +213,7 @@ function build(snapshot, selected) {
     cb([-0.18, 1.19, 0.01], [-0.26, 0.98, 0.07], 0.074, colors.jacket);
     cb([-0.26, 0.98, 0.07], [-0.27, 0.78, 0.12], 0.066, colors.jacket);
     cb([-0.27, 0.79, 0.12], [-0.26, 0.7, 0.13], 0.048, colors.skin);
-    const gesture = selected !== null;
+    const gesture = selected !== null || ofuWork>=.56;
     const elbow = [0.34, gesture ? 1.12 : 0.93, 0.11];
     const hand = [gesture ? 0.62 : 0.45, gesture ? 1.28 : 1.01, 0.17];
     cb([0.18, 1.18, 0.015], elbow, 0.078, colors.jacket);
@@ -226,8 +228,9 @@ function build(snapshot, selected) {
 function camera(view, w, h) {
     const center = [0.25, 1.2, 0];
     const c = Math.cos(view.pitch);
-    const pos = add(center, [Math.sin(view.yaw) * c * view.zoom, Math.sin(view.pitch) * view.zoom, Math.cos(view.yaw) * c * view.zoom]);
-    const f = unit(sub(center, pos)), r = unit(cross(f, [0, 1, 0])), up = unit(cross(r, f)), aspect = w / h;
+    const eye = add(center, [Math.sin(view.yaw) * c * view.zoom, Math.sin(view.pitch) * view.zoom, Math.cos(view.yaw) * c * view.zoom]);
+    const f = unit(sub(center, eye)), r = unit(cross(f, [0, 1, 0])), up = unit(cross(r, f)), aspect = w / h;
+    const pos=add(eye,add(times(r,view.panX||0),times(up,view.panY||0)));
     const fy = aspect > 1.65 ? 3.36 : 3.36 * (aspect / 1.65), fx = fy / aspect;
     const project = (p) => {
         const d = sub(p, pos), z = dot(d, f);
@@ -386,7 +389,8 @@ else if (ctx)
     software(ctx, cam, faces, w, h); }
 const drawSoon = () => { if (!frame)
     frame = requestAnimationFrame(draw); };
-function rebuild(snapshot) { faces = build(snapshot, zone); const b = new Float32Array(faces.length * 27); let i = 0; for (const t of faces)
+let ofuCurrentRecord;
+function rebuild(snapshot) { ofuCurrentRecord=snapshot; faces = build(snapshot, zone); const b = new Float32Array(faces.length * 27); let i = 0; for (const t of faces)
     for (const p of t.p) {
         b.set(p, i);
         b.set(t.n, i + 3);
@@ -467,7 +471,7 @@ wire('compare', () => { if (lineup !== lineups[0]) {
 wire('next-case', () => { caseNum = (caseNum + 1) % faultCases.length; reset(); item('case-title').focus(); });
 wire('flag', () => { flagged = true; render(); });
 wire('reset', reset);
-function steer(y, p = 0, z = 0) { view = { yaw: view.yaw + y, pitch: clamp(view.pitch + p, .03, 1.09), zoom: clamp(view.zoom + z, 6.4, 16) }; drawSoon(); }
+function steer(y, p = 0, z = 0) { view = { ...view, yaw: view.yaw + y, pitch: clamp(view.pitch + p, .03, 1.09), zoom: clamp(view.zoom + z, 6.4, 16) }; drawSoon(); }
 wire('left', () => steer(-.31));
 wire('right', () => steer(.31));
 wire('closer', () => steer(0, 0, -1.1));
@@ -481,19 +485,25 @@ $scene.addEventListener('keydown', e => { const keys = { ArrowLeft: [-.18, 0, 0]
     view = { ...view0 };
     drawSoon();
 } });
-let drag = null;
-$scene.addEventListener('pointerdown', e => { if (e.isPrimary && e.button === 0) {
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false };
-    $scene.setPointerCapture(e.pointerId);
-} });
-$scene.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId)
-    return; if (drag.moved || Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) {
-    drag.moved = true;
-    steer((drag.x - e.clientX) * .009, (e.clientY - drag.y) * .007);
-} drag.x = e.clientX; drag.y = e.clientY; });
-$scene.addEventListener('pointerup', e => { if (!drag || drag.id !== e.pointerId)
-    return; const moved = drag.moved; drag = null; if (moved || !cam)
-    return; const r = $scene.getBoundingClientRect(), c = gpu ? gpuCanvas : swCanvas; let best = null, min = 35; for (const k of zones) {
+let ofuWork=0, ofuMotionRun=0;
+const walkProgress=(t)=>{const u=Math.min(1,t/.56);return u*u*(3-2*u);};
+function replayOperator(){
+    const run=++ofuMotionRun, started=performance.now(), status=document.getElementById('ofu-operator-stage');
+    let state=-1,last=0;
+    const step=(now)=>{
+      if(run!==ofuMotionRun)return;
+      if(now-last<30){requestAnimationFrame(step);return;}last=now;
+      ofuWork=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-started)/2800);
+      const next=ofuWork<.56?0:ofuWork<.85?1:2;
+      if(next!==state){state=next;status.textContent=['Walking over to the training rig.','Pointing to the flow-line indication and checking the mock record.','Mock equipment inspection complete.'][state];}
+      if(ofuCurrentRecord)rebuild(ofuCurrentRecord);
+      if(ofuWork<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+document.getElementById('watch-ofu-operator').addEventListener('click',replayOperator);
+
+function tapRig(e){if(!cam)return;const r = $scene.getBoundingClientRect(), c = gpu ? gpuCanvas : swCanvas; let best = null, min = 35; for (const k of zones) {
     const [x, y] = cam.project(anchors[k]);
     const d = Math.hypot(x * r.width / c.width - e.clientX + r.left, y * r.height / c.height - e.clientY + r.top);
     if (d < min) {
@@ -501,8 +511,28 @@ $scene.addEventListener('pointerup', e => { if (!drag || drag.id !== e.pointerId
         best = k;
     }
 } if (best)
-    observe(best); });
-$scene.addEventListener('pointercancel', () => { drag = null; });
+    observe(best);}
+const points = new Map();
+let moved = false;
+const fingerPair = () => { const [a,b]=[...points.values()]; return b ? {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y))} : null; };
+$scene.addEventListener('pointerdown', e => {
+    if(e.button!==0||points.size>=2)return;
+    moved=points.size>0; points.set(e.pointerId,{x:e.clientX,y:e.clientY}); $scene.setPointerCapture(e.pointerId);
+});
+$scene.addEventListener('pointermove',e=>{
+    const p=points.get(e.pointerId); if(!p)return;
+    const pair=fingerPair(),dx=e.clientX-p.x,dy=e.clientY-p.y;
+    if(!moved&&Math.hypot(dx,dy)<5)return;
+    moved=true;p.x=e.clientX;p.y=e.clientY;const after=fingerPair();
+    if(pair&&after){const box=$scene.getBoundingClientRect(); view={...view,
+        panX:clamp((view.panX||0)-(after.x-pair.x)*view.zoom/(box.width*1.1),-4.5,4.5),
+        panY:clamp((view.panY||0)+(after.y-pair.y)*view.zoom/(box.height*1.6),-3.2,3.2)};
+        steer(0,0,view.zoom*pair.d/after.d-view.zoom);
+    }else steer(-dx*.009,dy*.007);
+});
+$scene.addEventListener('pointerup', e=>{if(points.delete(e.pointerId)&&!moved&&!points.size) tapRig(e);});
+const cancelGesture=e=>{if(points.delete(e.pointerId))moved=true;};
+$scene.addEventListener('pointercancel',cancelGesture);$scene.addEventListener('lostpointercapture',cancelGesture);
 gpuCanvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gpu = null; ctx = swCanvas.getContext('2d'); rendererState(); drawSoon(); });
 new ResizeObserver(drawSoon).observe($scene);
 window.addEventListener('hashchange', syncMode);

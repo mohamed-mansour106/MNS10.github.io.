@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore a centrifugal transfer pump in 3D, compare suction conditions, and diagnose two faults using simulated readings."><title>Pump 3D Training Lab | OilField University</title>
 <style>
 :root{color-scheme:dark;--ground:#0c111b;--card:#131d2a;--ink:#eef7fb;--sub:#bed0dc;--border:#365367;--mint:#a6f5e0;--selected:#173e3e}*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 system-ui,sans-serif}[hidden]{display:none!important}a{color:var(--mint);text-underline-offset:3px}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #f2c565;outline-offset:3px}a,button{-webkit-tap-highlight-color:transparent}header{background:#192432;border-bottom:1px solid var(--border)}.pump-header{max-width:1080px;margin:auto;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:8px 20px}.pump-header a{display:inline-flex;align-items:center;min-height:44px}main{max-width:1080px;margin:auto;padding:22px clamp(14px,4vw,30px) 28px}.pump-eyebrow{margin:0;color:var(--mint);font-size:13px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}h1{font-size:clamp(29px,5vw,44px);line-height:1.11;margin:7px 0 12px}h2{font-size:clamp(19px,4vw,24px);line-height:1.25;margin:0 0 10px}p{margin:0 0 10px}.pump-intro{max-width:68ch;color:var(--sub);margin-bottom:16px}.pump-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:clamp(11px,3vw,20px);margin:12px 0}.pump-inset{border-left:3px solid #75cdb8;background:#153031;border-radius:4px;padding:12px 14px;margin-top:10px}.pump-inset p{margin:4px 0 0}.pump-flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:9px 0}.pump-mode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:510px}.pump-mode button{padding-inline:4px}.pump-camera button{min-width:44px}.pump-font-small,.pump-note,footer{font-size:14px;color:var(--sub)}.pump-viewport{position:relative;overflow:hidden;border:1px solid #426076;border-radius:10px;height:clamp(230px,53vw,464px);background:#192b38;touch-action:pan-y}.pump-viewport canvas{position:absolute;inset:0;width:100%;height:100%}.pump-tag{position:absolute;top:10px;left:10px;color:#f3f8fa;background:#253d4e;border:1px solid #557383;padding:3px 9px;border-radius:6px;pointer-events:none;font-size:13px}.pump-render-error{position:absolute;bottom:14px;left:14px;right:14px}.pump-operator{margin:11px 0}.pump-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}.pump-reading{min-width:0;padding:8px 9px;border:1px solid var(--border);border-radius:6px}.pump-reading dt{font-size:13px;color:var(--sub)}.pump-reading dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere}.pump-answers{display:grid;gap:7px;margin:10px 0}.pump-answers button{text-align:left}.pump-warning{background:#202735;border:1px solid #546277;color:var(--ink)}button{color:var(--ink);background:#1a2939;border:1px solid #4b677d;border-radius:7px;font:inherit;font-size:14px;font-weight:650;line-height:1.3;min-height:44px;padding:8px 12px;cursor:pointer}button:hover{border-color:#8fc7d5}button[aria-pressed=true]{background:var(--selected);border-color:#78cab8;color:#e0fff6}button:disabled{color:#a5b4c0;border-color:#44505d;background:#202834;cursor:not-allowed}footer{margin:15px 0 0}.pump-footer-source{display:inline-flex;min-height:44px;align-items:center}@media(min-width:700px){.pump-readings{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:359px){.pump-mode{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#pump-viewport{touch-action:none;overscroll-behavior:contain;user-select:none}
 </style></head><body>
 <header><div class="pump-header"><strong>OilField University</strong><a href="../../learn.html">Back to Learn</a></div></header>
 <main><p class="pump-eyebrow">Well Testing · Training Simulation</p><h1>Pump 3D Training Lab</h1><p class="pump-intro">Explore a centrifugal transfer pump in 3D, compare suction conditions, and diagnose two faults using simulated readings.</p>
@@ -12,7 +13,7 @@
 <div id="pump-viewport" class="pump-viewport" tabindex="0" aria-label="Rotatable 3D pump with operator. Arrow keys orbit. Plus and minus zoom. Use the inspection buttons to select components." aria-describedby="pump-help"><canvas id="pump-webgl" aria-hidden="true" hidden></canvas><canvas id="pump-software" aria-hidden="true" hidden></canvas><span class="pump-tag" id="pump-render-tag">Loading 3D model</span><p class="pump-render-error" id="pump-render-error" hidden>This browser could not render the 3D model. Use the inspection buttons or open the lab in a current browser.</p><noscript><p class="pump-render-error">Turn on JavaScript to use the 3D simulation.</p></noscript></div>
 <p class="pump-operator" aria-live="polite"><strong>Operator:</strong> <span id="pump-operator">Trace the path from suction to discharge.</span></p>
 <div class="pump-flex pump-camera" role="group" aria-label="3D camera controls"><button type="button" data-view="left" aria-label="Orbit left">↶</button><button type="button" data-view="right" aria-label="Orbit right">↷</button><button type="button" data-view="in" aria-label="Zoom in">+</button><button type="button" data-view="out" aria-label="Zoom out">−</button><button type="button" data-view="reset">Reset view</button></div>
-<p id="pump-help" class="pump-note">Drag to orbit. Tap a gold marker or use an inspection button to inspect the rig.</p>
+<p id="pump-help" class="pump-note">One finger to orbit. Two fingers to pan or pinch to zoom. Scroll outside the scene. Tap a marker or use the evidence buttons.</p><p class="operator-demo" style="margin:10px 0 4px"><button type="button" id="watch-ofu-operator" style="min-height:44px">Watch operator inspect</button> <span id="ofu-operator-stage" role="status"></span></p>
 <div class="pump-flex"><button type="button" id="pump-cut" aria-pressed="false">Open cutaway</button><button type="button" id="pump-turn" hidden>Turn impeller</button><span class="pump-font-small">Gold dots mark inspection points.</span></div>
 <div class="pump-flex" role="group" aria-label="Inspect a part"><button type="button" data-part="Intake">Intake</button><button type="button" data-part="Impeller">Impeller</button><button type="button" data-part="Discharge">Discharge</button><button type="button" data-part="Drive">Drive</button></div>
 <div class="pump-inset" id="pump-part-info" aria-live="polite" hidden><strong id="pump-part-title"></strong><p id="pump-part-copy"></p></div></section>
@@ -140,8 +141,9 @@ function build(reading, selected, cut, phase) {
     }
     box([1.89, 1.59, z], [.47, .24, .46], motor);
     box([1.88, 1.73, z], [.50, .069, .49], edge);
-    const op = [2.76, .12, 1.04];
-    const w = (p) => add(op, p);
+    const sway=ofuWork>0&&ofuWork<.56?Math.sin(ofuWork/.56*Math.PI*8)*.21:0;
+    const op=[2.76-walkProgress(ofuWork)*.68,.12+Math.abs(sway)*.23,1.04];
+    const w=(p)=>add(op,[p[0],p[1],p[2]+(p[0]<0?1:-1)*sway*Math.max(0,1-p[1]/.7)]);
     function opC(a, b, r, col, r2 = r) { cyl(w(a), w(b), r, col, 10, r2); }
     for (const x of [-.105, .105]) {
         box(w([x, .045, .05]), [.17, .10, .30], navy);
@@ -154,7 +156,7 @@ function build(reading, selected, cut, phase) {
     opC([0, 1.43, 0], [0, 1.48, 0], .158, gold);
     opC([0, 1.48, 0], [0, 1.58, 0], .143, gold, .052);
     opC([.17, 1.08, 0], [.26, .78, .13], .062, '#e78441');
-    const point = selected !== null;
+    const point = selected !== null || ofuWork>=.56;
     opC([-.178, 1.07, 0], [-.34, point ? 1.09 : .83, .08], .066, '#e78441');
     opC([-.34, point ? 1.09 : .83, .08], [-.53, point ? 1.23 : .86, .17], .051, '#e78441');
     opC([-.53, point ? 1.23 : .86, .17], [-.58, point ? 1.24 : .87, .18], .041, '#bb7e54');
@@ -177,8 +179,9 @@ function build(reading, selected, cut, phase) {
 }
 const anchors = { Intake: [-2.55, 1.34, -.22], Impeller: [-1.25, 1.63, .28], Discharge: [.27, 2.69, -.55], Drive: [1.89, 1.81, -.22] };
 function camera(view, w, h) {
-    const center = [.04, 1.18, .06], c = Math.cos(view.pitch), pos = add(center, [Math.sin(view.yaw) * c * view.zoom, Math.sin(view.pitch) * view.zoom, Math.cos(view.yaw) * c * view.zoom]);
-    const f = unit(sub(center, pos)), r = unit(cross(f, [0, 1, 0])), up = unit(cross(r, f)), aspect = w / h;
+    const center = [.04, 1.18, .06], c = Math.cos(view.pitch), eye = add(center, [Math.sin(view.yaw) * c * view.zoom, Math.sin(view.pitch) * view.zoom, Math.cos(view.yaw) * c * view.zoom]);
+    const f = unit(sub(center, eye)), r = unit(cross(f, [0, 1, 0])), up = unit(cross(r, f)), aspect = w / h;
+    const pos=add(eye,add(times(r,view.panX||0),times(up,view.panY||0)));
     const fy = aspect > 1.65 ? 3.36 : 3.36 * (aspect / 1.65), fx = fy / aspect;
     const project = (p) => { const d = sub(p, pos), z = dot(d, f); return [(dot(d, r) * fx / z + 1) * w / 2, (1 - dot(d, up) * fy / z) * h / 2, z]; };
     return { pos, f, r, up, fx, fy, project };
@@ -242,7 +245,25 @@ function el(id) { return document.getElementById(id); }
 const v = el('pump-viewport'), gpuCanvas = el('pump-webgl'), swCanvas = el('pump-software');
 const all = (s) => Array.from(document.querySelectorAll(s));
 let mode = 'Explore', zone = null, cut = false, practice = 0, scenario = 0, phase = 0, answer = null, feedback = false, inspected = [];
-let view = { ...view0 }, cam = null, drag = null;
+let view = { ...view0 }, cam = null;
+let ofuWork=0, ofuMotionRun=0;
+const walkProgress=(t)=>{const u=Math.min(1,t/.56);return u*u*(3-2*u);};
+function replayOperator(){
+    const run=++ofuMotionRun, started=performance.now(), status=document.getElementById('ofu-operator-stage');
+    let state=-1,last=0;
+    const step=(now)=>{
+      if(run!==ofuMotionRun)return;
+      if(now-last<30){requestAnimationFrame(step);return;}last=now;
+      ofuWork=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-started)/2800);
+      const next=ofuWork<.56?0:ofuWork<.85?1:2;
+      if(next!==state){state=next;status.textContent=['Walking over to the training rig.','Pointing to the pump housing and checking the mock record.','Mock equipment inspection complete.'][state];}
+      remodel();
+      if(ofuWork<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+document.getElementById('watch-ofu-operator').addEventListener('click',replayOperator);
+
 let renderer = null;
 try {
     renderer = makeRenderer(gpuCanvas);
@@ -274,7 +295,7 @@ function remodel() { faces = build(sample(), zone, cut, phase); const buffer = n
     } mesh = buffer; queue(); }
 new ResizeObserver(queue).observe(v);
 gpuCanvas.addEventListener('webglcontextlost', e => { e.preventDefault(); renderer = null; sw = swCanvas.getContext('2d'); announceRender(); queue(); });
-function turn(dx, dy = 0, dz = 0) { view = { yaw: view.yaw + dx, pitch: clamp(view.pitch + dy, .03, 1.09), zoom: clamp(view.zoom + dz, 7.5, 16) }; queue(); }
+function turn(dx, dy = 0, dz = 0) { view = { ...view, yaw: view.yaw + dx, pitch: clamp(view.pitch + dy, .03, 1.09), zoom: clamp(view.zoom + dz, 7.5, 16) }; queue(); }
 function home() { view = { ...view0 }; queue(); }
 function pick(x, y) { if (!cam || !renderer && !sw)
     return; const c = renderer ? gpuCanvas : swCanvas; const r = v.getBoundingClientRect(); let best = null, min = 34; for (const z of zones) {
@@ -285,17 +306,27 @@ function pick(x, y) { if (!cam || !renderer && !sw)
     }
 } if (best)
     select(best); }
-v.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button !== 0)
-    return; drag = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false, id: e.pointerId }; v.setPointerCapture(e.pointerId); });
-v.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId)
-    return; if (drag.moved || Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 6) {
-    drag.moved = true;
-    turn((drag.x - e.clientX) * .009, (e.clientY - drag.y) * .007);
-} drag.x = e.clientX; drag.y = e.clientY; });
-v.addEventListener('pointerup', e => { if (!drag || drag.id !== e.pointerId)
-    return; if (!drag.moved)
-    pick(e.clientX, e.clientY); drag = null; });
-v.addEventListener('pointercancel', () => { drag = null; });
+const points = new Map();
+let moved = false;
+const fingerPair = () => { const [a,b]=[...points.values()]; return b ? {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y))} : null; };
+v.addEventListener('pointerdown', e => {
+    if(e.button!==0||points.size>=2)return;
+    moved=points.size>0; points.set(e.pointerId,{x:e.clientX,y:e.clientY}); v.setPointerCapture(e.pointerId);
+});
+v.addEventListener('pointermove',e=>{
+    const p=points.get(e.pointerId); if(!p)return;
+    const pair=fingerPair(),dx=e.clientX-p.x,dy=e.clientY-p.y;
+    if(!moved&&Math.hypot(dx,dy)<5)return;
+    moved=true;p.x=e.clientX;p.y=e.clientY;const after=fingerPair();
+    if(pair&&after){const box=v.getBoundingClientRect(); view={...view,
+        panX:clamp((view.panX||0)-(after.x-pair.x)*view.zoom/(box.width*1.1),-4.5,4.5),
+        panY:clamp((view.panY||0)+(after.y-pair.y)*view.zoom/(box.height*1.6),-3.2,3.2)};
+        turn(0,0,view.zoom*pair.d/after.d-view.zoom);
+    }else turn(-dx*.009,dy*.007);
+});
+v.addEventListener('pointerup', e=>{if(points.delete(e.pointerId)&&!moved&&!points.size) pick(e.clientX,e.clientY);});
+const cancelGesture=e=>{if(points.delete(e.pointerId))moved=true;};
+v.addEventListener('pointercancel',cancelGesture);v.addEventListener('lostpointercapture',cancelGesture);
 v.addEventListener('keydown', e => { const key = { ArrowLeft: [-.18, 0, 0], ArrowRight: [.18, 0, 0], ArrowUp: [0, .13, 0], ArrowDown: [0, -.13, 0], '+': [0, 0, -.8], '=': [0, 0, -.8], '-': [0, 0, .8] }; if (key[e.key]) {
     e.preventDefault();
     turn(...key[e.key]);

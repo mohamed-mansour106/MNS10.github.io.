@@ -1,3 +1,4 @@
+import {addAssemblyTouch,addAssemblyOperator} from './repair-interaction-upgrade.js';
 import * as T from './OTIS_Panel/libs/three.module.js';
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const paint=new T.MeshStandardMaterial({color:0xc3312d,metalness:.28,roughness:.38});
@@ -97,15 +98,17 @@ export function makeScene({host,pinHost,state,parts,place,choose,onLost}){
 
   const centers={handle:V(-4.4,0,.28),hook:V(1.3,1.24,.27),heel:V(.05,.22,.36),nut:V(0,0,.48),flat:V(-.07,.12,.2),coil:V(0,0,.19),pin:V(0,0,.55)};
   const mono=matchMedia('(prefers-reduced-motion: reduce)');
-  let w=0,h=0, ax=.15,ay=-.30, ticker=0, stopped=false, drag=null;
+  let w=0,h=0, ax=.15,ay=-.30, ticker=0, stopped=false, panX=0,panY=0,zoom=1;
   const center=V(-2.25,.19,0);const projected=new T.Vector3();
   function update(){if(!ticker&&!stopped)ticker=requestAnimationFrame(draw);}
+  const focusPart=parts.find(p=>p.id==='hook')||parts[0];
+  const operator=addAssemblyOperator(host,scene,update,()=>({part:focusPart.name.toLowerCase(),action:'surface',note:'The part is identified without moving puzzle pieces.'}));
   function draw(){
     ticker=0; if(!w||!h||stopped)return;
     const playing=state.phase==='exploded', aspect=w/h;
     const halfWidth=playing?6.44:5.95;
     const halfH=Math.max(playing?3.82:2.57,halfWidth/aspect),halfW=halfH*aspect;
-    camera.left=-halfW;camera.right=halfW;camera.top=halfH;camera.bottom=-halfH;camera.updateProjectionMatrix();
+    camera.left=-halfW+panX;camera.right=halfW+panX;camera.top=halfH+panY;camera.bottom=-halfH+panY;camera.zoom=zoom;camera.updateProjectionMatrix();
     rig.rotation.set(ax,ay,-.1,'YXZ');
     const mid=playing?V(-1.79,.22,0):center;
     rig.position.copy(mid.clone().applyEuler(rig.rotation).multiplyScalar(-1));
@@ -118,6 +121,9 @@ export function makeScene({host,pinHost,state,parts,place,choose,onLost}){
       for(const m of g.children)m.material=state.held===id?highlight.get(m.userData.baseMaterial):m.userData.baseMaterial;
       g.rotation.set(exploded&&(id==='nut'||id==='coil')?.27:0,exploded&&id==='pin'?.48:0,exploded&&id==='handle'?.05:0);
     }
+    const part=focusPart.id;
+    const focus=locations[part].home.clone().add(centers[part]);rig.localToWorld(focus);
+    const showOperator=operator.render(focus,halfW,halfH,!playing,camera);if(showOperator)moving=true;
     renderer.render(scene,camera);
     const selected=playing&&state.selected;
     marker.hidden=!selected;
@@ -144,11 +150,11 @@ export function makeScene({host,pinHost,state,parts,place,choose,onLost}){
   }
   const ro=new ResizeObserver(()=>{w=host.clientWidth;h=host.clientHeight;if(w&&h){renderer.setSize(w,h,false);update();}});ro.observe(host);
   canvas.addEventListener('webglcontextlost',(e)=>{e.preventDefault();stopped=true;ro.disconnect();onLost();},{once:true});
-  canvas.addEventListener('pointerdown',(e)=>{if(drag||e.button!==0)return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,ax,ay};});
-  canvas.addEventListener('pointermove',(e)=>{if(drag?.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5||drag.moved){drag.moved=true;ax=Math.max(-1.1,Math.min(1.1,drag.ax+dy*.009));ay=drag.ay+dx*.009;update();}});
-  canvas.addEventListener('pointerup',(e)=>{
-    if(drag?.id!==e.pointerId)return;
-    if(!drag.moved&&state.phase==='exploded'){
+  addAssemblyTouch(canvas,{
+     rot(dx,dy){ax=Math.max(-1.1,Math.min(1.1,ax+dy*.009));ay+=dx*.009;update();},
+     move(dx,dy,f){const span=(camera.right-camera.left)/Math.max(w,1)/camera.zoom;panX=Math.max(-5,Math.min(5,panX-dx*span));panY=Math.max(-5,Math.min(5,panY+dy*span));zoom=Math.max(.68,Math.min(2.5,zoom*f));update();},
+     tap(e){
+    if(state.phase==='exploded'){
       const r=canvas.getBoundingClientRect(), ray=new T.Raycaster();
       const loose=Object.entries(groups).filter(([id])=>!state.placed.has(id)).map(([,g])=>g);
       const offsets=e.pointerType==='touch'?[[0,0],[7,0],[-7,0],[0,7],[0,-7],[11,0],[-11,0],[0,11],[0,-11]]:[[0,0]];
@@ -159,8 +165,7 @@ export function makeScene({host,pinHost,state,parts,place,choose,onLost}){
         if(obj?.userData.part){place(obj.userData.part);break;}
       }
     }
-    drag=null;
+     }
   });
-  canvas.addEventListener('pointercancel',()=>{drag=null;});
-  return {update,reset(){ax=.15;ay=-.30;update();},rotate(dir){ay+=dir*.32;update();}};
+  return {update,reset(){ax=.15;ay=-.30;panX=0;panY=0;zoom=1;update();},rotate(dir){ay+=dir*.32;update();}};
 }

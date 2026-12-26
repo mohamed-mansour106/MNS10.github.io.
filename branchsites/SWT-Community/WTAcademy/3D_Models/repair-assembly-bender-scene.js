@@ -1,3 +1,4 @@
+import {addAssemblyTouch,addAssemblyOperator} from './repair-interaction-upgrade.js';
 import * as T from './OTIS_Panel/libs/three.module.js';
 import {benderGeometry} from './repair-assembly-bender-geometry.js';
 const V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -34,15 +35,17 @@ export function makeScene({host,pinHost,state,station,all,place,choose,onLost}){
   for(const g of Object.values(groups)) for(const m of g.children)m.userData.baseMaterial=m.material;
 
   const mono=matchMedia('(prefers-reduced-motion: reduce)');
-  let w=0,h=0, ax=.15,ay=-.30, ticker=0, stopped=false, drag=null;
+  let w=0,h=0, ax=.15,ay=-.30, ticker=0, stopped=false, panX=0,panY=0,zoom=1;
   const center=V(0,.52,0);const projected=new T.Vector3();
   function update(){if(!ticker&&!stopped)ticker=requestAnimationFrame(draw);}
+  const focusPart=parts.find(p=>p.id==='die')||parts[0];
+  const operator=addAssemblyOperator(host,scene,update,()=>({part:focusPart.name.toLowerCase(),action:'trace',note:'The part is identified without moving puzzle pieces.'}));
   function draw(){
     ticker=0; if(!w||!h||stopped)return;
     const playing=state.phase==='exploded', aspect=w/h;
     const halfWidth=playing?4.15:4.35;
     const halfH=Math.max(playing?2.52:3.23,halfWidth/aspect),halfW=halfH*aspect;
-    camera.left=-halfW;camera.right=halfW;camera.top=halfH;camera.bottom=-halfH;camera.updateProjectionMatrix();
+    camera.left=-halfW+panX;camera.right=halfW+panX;camera.top=halfH+panY;camera.bottom=-halfH+panY;camera.zoom=zoom;camera.updateProjectionMatrix();
     rig.rotation.set(ax,ay,0,'YXZ');
     const mid=playing?V(0,.55,0):center;
     rig.position.copy(mid.clone().applyEuler(rig.rotation).multiplyScalar(-1));
@@ -57,6 +60,9 @@ export function makeScene({host,pinHost,state,station,all,place,choose,onLost}){
       else{g.position.lerp(target,.24);moving=true;}
       for(const m of g.children)m.material=state.held===id?highlight.get(m.userData.baseMaterial):m.userData.baseMaterial;
     }
+    const part=focusPart.id;
+    const focus=locations[part].home.clone().add(locations[part].focus);rig.localToWorld(focus);
+    const showOperator=operator.render(focus,halfW,halfH,!playing,camera);if(showOperator)moving=true;
     renderer.render(scene,camera);
     const selected=playing&&state.selected;
     marker.hidden=!selected;
@@ -83,11 +89,11 @@ export function makeScene({host,pinHost,state,station,all,place,choose,onLost}){
   }
   const ro=new ResizeObserver(()=>{w=host.clientWidth;h=host.clientHeight;if(w&&h){renderer.setSize(w,h,false);update();}});ro.observe(host);
   canvas.addEventListener('webglcontextlost',(e)=>{e.preventDefault();stopped=true;ro.disconnect();onLost();},{once:true});
-  canvas.addEventListener('pointerdown',(e)=>{if(drag||e.button!==0)return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,ax,ay};});
-  canvas.addEventListener('pointermove',(e)=>{if(drag?.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5||drag.moved){drag.moved=true;ax=Math.max(-1.1,Math.min(1.1,drag.ax+dy*.009));ay=drag.ay+dx*.009;update();}});
-  canvas.addEventListener('pointerup',(e)=>{
-    if(drag?.id!==e.pointerId)return;
-    if(!drag.moved&&state.phase==='exploded'){
+  addAssemblyTouch(canvas,{
+     rot(dx,dy){ax=Math.max(-1.1,Math.min(1.1,ax+dy*.009));ay+=dx*.009;update();},
+     move(dx,dy,f){const span=(camera.right-camera.left)/Math.max(w,1)/camera.zoom;panX=Math.max(-5,Math.min(5,panX-dx*span));panY=Math.max(-5,Math.min(5,panY+dy*span));zoom=Math.max(.68,Math.min(2.5,zoom*f));update();},
+     tap(e){
+    if(state.phase==='exploded'){
       const r=canvas.getBoundingClientRect(), ray=new T.Raycaster();
       const loose=Object.entries(groups).filter(([id])=>!state.used.has(id)).map(([,g])=>g);
       const offsets=e.pointerType==='touch'?[[0,0],[7,0],[-7,0],[0,7],[0,-7],[11,0],[-11,0],[0,11],[0,-11]]:[[0,0]];
@@ -98,13 +104,12 @@ export function makeScene({host,pinHost,state,station,all,place,choose,onLost}){
         if(obj?.userData.part){place(obj.userData.part);break;}
       }
     }
-    drag=null;
+     }
   });
-  canvas.addEventListener('pointercancel',()=>{drag=null;});
-  function destroy(){stopped=true;if(ticker)cancelAnimationFrame(ticker);ro.disconnect();
+  function destroy(){operator.destroy();stopped=true;if(ticker)cancelAnimationFrame(ticker);ro.disconnect();
     const cleanup=new Set();rig.traverse(o=>{if(o.geometry)cleanup.add(o.geometry);if(o.material)cleanup.add(o.material);});
     highlight.forEach(x=>cleanup.add(x));context.forEach(([,o,d])=>{cleanup.add(o);cleanup.add(d);});
     cleanup.forEach(x=>x.dispose());renderer.dispose();canvas.remove();pinHost.replaceChildren();
   }
-  return {destroy,update,reset(){ax=.15;ay=-.30;update();},rotate(dir){ay+=dir*.32;update();}};
+  return {destroy,update,reset(){ax=.15;ay=-.30;panX=0;panY=0;zoom=1;update();},rotate(dir){ay+=dir*.32;update();}};
 }

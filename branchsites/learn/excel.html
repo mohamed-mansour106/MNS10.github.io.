@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Course · كورس الإكسل</title>
+<style>
+  :root{--bg:#0b1120;--card:#151d2e;--line:#26324a;--text:#e8eefc;--dim:#93a4c3;--accent:#10b981;--ok:#10b981}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  h1{font-size:26px;margin:0}
+  .sub{color:var(--dim);font-size:14px;margin:4px 0 0}
+  .back{color:#3b82f6;text-decoration:none;font-size:14px}
+  .bar{height:10px;background:#1c2740;border-radius:99px;overflow:hidden;margin:18px 0 6px}
+  .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#3b82f6);transition:width .3s}
+  .meta{display:flex;justify-content:space-between;color:var(--dim);font-size:13px}
+  .part{margin:26px 0 6px;font-size:14px;color:#8fb7a9;letter-spacing:.04em}
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+  .lesson h2{font-size:17px;margin:0 0 4px}
+  .lesson .ch{color:var(--dim);font-size:13px;margin:0 0 10px}
+  .lesson p.task{margin:10px 0 0;font-size:14px;color:#c7d3ea}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button{background:var(--accent);color:#04231a;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .frame{position:relative;padding-top:56.25%;margin-top:12px;border-radius:12px;overflow:hidden;background:#000}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  label.done{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--dim);cursor:pointer}
+  label.done input{width:18px;height:18px;accent-color:var(--ok)}
+  .lesson.is-done{border-color:#1f6f52}
+  .lesson.is-done h2{color:var(--ok)}
+  .note{background:#12203a;border:1px solid #1e3a63;border-radius:12px;padding:12px 14px;font-size:14px;color:#bcd0ee;margin:16px 0}
+  footer{margin-top:34px;color:var(--dim);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Excel Course</h1>
+      <p class="sub">من الصفر لحد Pivot Tables والرسوم. ١٠ دروس، كل درس فيديو + تمرين على شغل حقيقي.</p>
+    </div>
+    <a class="back" href="../GraphicDesign/projects/LifeOSApp/index.html">رجوع لـ LOS ←</a>
+  </header>
+
+  <div class="bar"><span id="fill"></span></div>
+  <div class="meta"><span id="count">٠ / ١٠ دروس</span><span id="pct">0%</span></div>
+
+  <div class="note">التمرين في كل درس اعمله في ملف Excel واحد اسمه <b>Excel_Practice.xlsx</b>، وكل درس بيبني على اللي قبله. علّم «خلصت» لما التمرين يشتغل معاك.</div>
+
+  <div id="lessons"></div>
+
+  <footer>اتعمل لـ Mohamed · التقدم محفوظ على جهازك بس</footer>
+</div>
+
+<script>
+const PARTS = [
+  ["الجزء الأول · الأساسيات", [
+    {id:"LgXzzu68j7M", t:"Excel من الأول: الواجهة والملفات", ch:"Kevin Stratvert",
+     task:"اعمل ملف Excel_Practice.xlsx، واكتب فيه ٥ صفوف بيانات شغل (تاريخ، بند، قيمة)."},
+    {id:"ZwiQ0W5lTEg", t:"المعادلات والدوال: SUM و AVERAGE و IF", ch:"Kevin Stratvert",
+     task:"احسب مجموع ومتوسط عمود القيم، وضيف عمود IF يقول «غالي» لو القيمة أكبر من ١٠٠٠."}
+  ]],
+  ["الجزء الثاني · الدوال", [
+    {id:"Y8xhrUa3KH4", t:"دوال Excel كاملة (مرجع ترجعله)", ch:"Kevin Stratvert",
+     task:"اختار ٥ دوال من الفيديو وطبقها على ملفك، واكتب جنب كل واحدة بتعمل إيه."},
+    {id:"Jl0Qk63z2ZY", t:"دوال نصوص وتواريخ", ch:"Kevin Stratvert",
+     task:"اعمل عمود تاريخ بصيغة موحدة، وعمود اسم مركب بدالة CONCAT أو TEXTJOIN."}
+  ]],
+  ["الجزء الثالث · البحث", [
+    {id:"TDphx23AtqM", t:"VLOOKUP من غير أخطاء", ch:"Leila Gharani",
+     task:"اعمل جدول أسعار صغير، واسحب السعر لجدولك بدالة VLOOKUP."},
+    {id:"4c0CLUER6nw", t:"XLOOKUP بأمثلة عملية", ch:"Leila Gharani",
+     task:"كرر نفس الشغل بـ XLOOKUP، ولاحظ الفرق."}
+  ]],
+  ["الجزء الرابع · التحليل", [
+    {id:"UsdedFoTA68", t:"Pivot Table في ١٠ دقايق", ch:"Leila Gharani",
+     task:"اعمل Pivot على بياناتك: الإجمالي لكل بند ولكل شهر."},
+    {id:"m0wI61ahfLc", t:"Pivot Table بالتفصيل", ch:"Kevin Stratvert",
+     task:"ضيف Slicer واعمل تقرير صغير يبان فيه أعلى ٣ بنود."}
+  ]],
+  ["الجزء الخامس · العرض", [
+    {id:"TfkNkrKMF5c", t:"الرسوم البيانية بسرعة", ch:"Technology for Teachers and Students",
+     task:"اعمل رسم عمودي ورسم خطي من نفس البيانات، وظبط العناوين."},
+    {id:"SSlpI4ZCVU8", t:"التنسيق الشرطي (Conditional Formatting)", ch:"AuditExcel",
+     task:"لوّن القيم الأعلى من ١٠٠٠ أحمر، والأقل من ١٠٠ أخضر، وجرب Data Bars."}
+  ]]
+];
+
+const KEY = "course:excel:v1";
+const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const box = document.getElementById("lessons");
+let n = 0;
+
+PARTS.forEach(([title, list]) => {
+  const h = document.createElement("p");
+  h.className = "part"; h.textContent = title;
+  box.appendChild(h);
+  list.forEach(l => {
+    const i = n++;
+    const el = document.createElement("section");
+    el.className = "lesson" + (done.has(i) ? " is-done" : "");
+    el.innerHTML = `
+      <h2>${i+1}. ${l.t}</h2>
+      <p class="ch">${l.ch}</p>
+      <div class="row">
+        <button type="button" data-play="${i}">شوف الدرس</button>
+        <label class="done"><input type="checkbox" data-done="${i}" ${done.has(i)?"checked":""}> خلصت</label>
+      </div>
+      <div data-frame="${i}"></div>
+      <p class="task"><b>التمرين:</b> ${l.task}</p>`;
+    el.dataset.video = l.id;
+    box.appendChild(el);
+  });
+});
+
+function update(){
+  const p = Math.round(done.size / n * 100);
+  document.getElementById("fill").style.width = p + "%";
+  document.getElementById("pct").textContent = p + "%";
+  document.getElementById("count").textContent = `${done.size} / ${n} دروس`;
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+}
+box.addEventListener("click", e => {
+  const b = e.target.closest("[data-play]");
+  if (!b) return;
+  const i = b.dataset.play;
+  const el = box.querySelector(`[data-frame="${i}"]`);
+  const id = el.closest(".lesson").dataset.video;
+  el.innerHTML = `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0"
+     title="Excel lesson" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+     allowfullscreen></iframe></div>`;
+  b.disabled = true; b.textContent = "شغال…";
+});
+box.addEventListener("change", e => {
+  const c = e.target.closest("[data-done]");
+  if (!c) return;
+  const i = Number(c.dataset.done);
+  c.checked ? done.add(i) : done.delete(i);
+  c.closest(".lesson").classList.toggle("is-done", c.checked);
+  update();
+});
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Course · كورس الإنجليزي</title>
+<style>
+  :root{--bg:#0b1120;--card:#151d2e;--line:#26324a;--text:#e8eefc;--dim:#93a4c3;--accent:#3b82f6;--ok:#10b981}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  h1{font-size:26px;margin:0}
+  .sub{color:var(--dim);font-size:14px;margin:4px 0 0}
+  .back{color:var(--accent);text-decoration:none;font-size:14px}
+  .bar{height:10px;background:#1c2740;border-radius:99px;overflow:hidden;margin:18px 0 6px}
+  .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#10b981);transition:width .3s}
+  .meta{display:flex;justify-content:space-between;color:var(--dim);font-size:13px}
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .lesson h2{font-size:17px;margin:0 0 4px}
+  .lesson .ch{color:var(--dim);font-size:13px;margin:0 0 10px}
+  .lesson p.task{margin:10px 0 0;font-size:14px;color:#c7d3ea}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button,.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;cursor:pointer}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .frame{position:relative;padding-top:56.25%;margin-top:12px;border-radius:12px;overflow:hidden;background:#000}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  label.done{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--dim);cursor:pointer}
+  label.done input{width:18px;height:18px;accent-color:var(--ok)}
+  .lesson.is-done{border-color:#1f6f52}
+  .lesson.is-done h2{color:var(--ok)}
+  .note{background:#12203a;border:1px solid #1e3a63;border-radius:12px;padding:12px 14px;font-size:14px;color:#bcd0ee;margin:16px 0}
+  footer{margin-top:34px;color:var(--dim);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>English Course</h1>
+      <p class="sub">كورس إنجليزي متدرّج: قواعد، سماع، كلام، وإيميلات شغل. ١٠ دروس بفيديوهات من يوتيوب.</p>
+    </div>
+    <a class="back" href="../GraphicDesign/projects/LifeOSApp/index.html">رجوع لـ LOS ←</a>
+  </header>
+
+  <div class="bar"><span id="fill"></span></div>
+  <div class="meta"><span id="count">٠ / ١٠ دروس</span><span id="pct">0%</span></div>
+
+  <div class="note">كل درس: اتفرج على الفيديو، وبعدها اكتب ٣ جمل بنفسك باللي اتعلمته، وبعدين علّم عليه «خلصت». التقدم بيتحفظ على الجهاز.</div>
+
+  <div id="lessons"></div>
+
+  <footer>اتعمل لـ Mohamed · البيانات والتقدم محفوظين على جهازك بس</footer>
+</div>
+
+<script>
+const LESSONS = [
+  {id:"Z19NAX_gWxI", t:"Present Simple: المضارع البسيط", ch:"Learn English with Rebecca · engVid",
+   task:"اكتب ٥ جمل عن يومك في الشغل بالمضارع البسيط (I start… / He checks…)."},
+  {id:"7dvV6oPbRxE", t:"Present Simple vs Continuous", ch:"Oxford Online English",
+   task:"اكتب ٤ جمل: اتنين روتين واتنين بيحصلوا دلوقتي، وفرّق بينهم."},
+  {id:"J5E9SWg6_fw", t:"Past Simple: الماضي البسيط", ch:"English with Jennifer",
+   task:"احكي آخر يوم شغل ليك في ٥ جمل بالماضي."},
+  {id:"jIZi5dwXbCY", t:"Past Simple: أفعال شاذة و was/were", ch:"Englishing",
+   task:"اكتب ١٠ أفعال شاذة استخدمتها في الحكاية، وتأكد من تصريفها."},
+  {id:"8Oi7FSUvSb0", t:"Listening للمبتدئين", ch:"Daily English Conversation",
+   task:"اسمع مرتين: مرة من غير ترجمة ومرة معاها، واكتب ٥ كلمات جديدة سمعتها."},
+  {id:"qYb0LCqqJbU", t:"Listening comprehension", ch:"Daily English Conversation",
+   task:"اسمع واقفل الشاشة، واكتب ملخص اللي سمعته في ٣ جمل."},
+  {id:"8K0mZ3xzUyw", t:"Speaking: أسئلة وأجوبة يومية", ch:"English Daily Conversations",
+   task:"سجل نفسك بتجاوب على ٥ أسئلة من الفيديو بصوتك، واسمعلها."},
+  {id:"vkyUojDJmWM", t:"Speaking: ١٠ محادثات للحياة اليومية", ch:"Speak English With Vanessa",
+   task:"اختار محادثتين وكررهما بصوت عالي (shadowing) ٣ مرات."},
+  {id:"amJZXjxnhTI", t:"Business email: كتابة إيميل شغل", ch:"LearnFree",
+   task:"اكتب إيميل قصير باللغة دي لطلب مقابلة أو متابعة تقديم."},
+  {id:"q3N2BA67WOU", t:"Business email: أخطاء شائعة", ch:"English with LinguaTrip!",
+   task:"راجع الإيميل اللي كتبته وصلّح الأخطاء اللي الفيديو حذّر منها."}
+];
+
+const KEY = "course:english:v1";
+const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const box = document.getElementById("lessons");
+
+function render(){
+  box.innerHTML = "";
+  LESSONS.forEach((l, i) => {
+    const el = document.createElement("section");
+    el.className = "lesson" + (done.has(i) ? " is-done" : "");
+    el.innerHTML = `
+      <h2>${i+1}. ${l.t}</h2>
+      <p class="ch">${l.ch}</p>
+      <div class="row">
+        <button type="button" data-play="${i}">شوف الدرس</button>
+        <label class="done"><input type="checkbox" data-done="${i}" ${done.has(i)?"checked":""}> خلصت</label>
+      </div>
+      <div data-frame="${i}"></div>
+      <p class="task"><b>المطلوب:</b> ${l.task}</p>`;
+    box.appendChild(el);
+  });
+  update();
+}
+function update(){
+  const n = done.size, p = Math.round(n / LESSONS.length * 100);
+  document.getElementById("fill").style.width = p + "%";
+  document.getElementById("pct").textContent = p + "%";
+  document.getElementById("count").textContent = `${n} / ${LESSONS.length} دروس`;
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+}
+box.addEventListener("click", e => {
+  const b = e.target.closest("[data-play]");
+  if (!b) return;
+  const i = b.dataset.play, l = LESSONS[i];
+  const slot = box.querySelector(`[data-frame="${i}"]`);
+  slot.innerHTML = `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${l.id}?autoplay=1&rel=0"
+      title="${l.t}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe></div>`;
+  b.disabled = true; b.textContent = "شغال…";
+});
+box.addEventListener("change", e => {
+  const c = e.target.closest("[data-done]");
+  if (!c) return;
+  const i = Number(c.dataset.done);
+  c.checked ? done.add(i) : done.delete(i);
+  c.closest(".lesson").classList.toggle("is-done", c.checked);
+  update();
+});
+render();
+</script>
+</body>
+</html>

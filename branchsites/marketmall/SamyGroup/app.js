@@ -422,6 +422,22 @@ function openProduct(key, push) {
         thumbs.innerHTML = '';
     }
 
+    const spinBox = el('modalSpin');
+    if (spinBox) {
+        const isWasher = /غسالة/.test(p.title) && /فريش/.test(p.title);
+        if (isWasher) {
+            const frame = el('modalSpinFrame');
+            const want = 'preview/spin-washer.html?embed=1';
+            if (frame.getAttribute('src') !== want) frame.src = want;
+            spinBox.hidden = false;
+            img.style.display = 'none';
+            thumbs.hidden = true;
+        } else {
+            spinBox.hidden = true;
+            img.style.display = '';
+        }
+    }
+
     el('favBtn').setAttribute('aria-pressed', String(favourites().includes(p.key)));
     el('favBtn').textContent = favourites().includes(p.key) ? 'شيل من المفضلة' : 'أضف للمفضلة';
 

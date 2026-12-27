@@ -36,6 +36,22 @@
     .shot button { position: absolute; top: 2px; left: 2px; background: rgba(0,0,0,.7); color: #fff; border: none; border-radius: 6px; width: 22px; height: 22px; padding: 0; font-size: 13px; cursor: pointer; }
     .file-btn { display: inline-block; background: #1c1c1c; border: 1px dashed #444; color: #ddd; border-radius: 10px; padding: 14px; text-align: center; width: 100%; box-sizing: border-box; cursor: pointer; font-size: 14px; }
     .file-btn input { display: none; }
+    td { word-break: break-word; }
+    .actions { white-space: nowrap; }
+    .actions button + button { margin-inline-start: 6px; }
+    @media (max-width: 700px) {
+      .wrap { padding: 12px; }
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr { background: #0f0f0f; border: 1px solid #262626; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+      tbody td { border: 0; padding: 3px 0; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+      tbody td::before { content: attr(data-label); color: #888; font-size: 12px; flex: 0 0 auto; }
+      tbody td:first-child { font-size: 14px; font-weight: 700; padding-bottom: 6px; }
+      tbody td:first-child::before, tbody td.actions::before { content: none; }
+      tbody td.actions { display: flex; gap: 8px; padding-top: 10px; margin-top: 8px; border-top: 1px solid #242424; white-space: normal; }
+      tbody td.actions button { flex: 1 1 0; margin: 0 !important; padding: 9px 8px; font-size: 12px; }
+      tbody td[colspan] { display: block; text-align: center; }
+    }
     [hidden] { display: none !important; }
 </style>
 </head>
@@ -174,11 +190,11 @@ function render() {
         const sold = stockOverrides[r.key] === 'sold';
         const price = priceNumber(r.price) ? r.price : 'اسأل عن السعر';
         return `<tr>
-            <td>${r.title}</td>
-            <td>${r.catTitle}</td>
-            <td>${price}</td>
-            <td><span class="pill ${sold ? 'sold' : 'ok'}">${sold ? 'تم البيع' : 'متوفر'}</span></td>
-            <td style="white-space:nowrap">
+            <td data-label="المنتج">${r.title}</td>
+            <td data-label="القسم">${r.catTitle}</td>
+            <td data-label="السعر">${price}</td>
+            <td data-label="الحالة"><span class="pill ${sold ? 'sold' : 'ok'}">${sold ? 'تم البيع' : 'متوفر'}</span></td>
+            <td class="actions">
                 <button class="ghost small" data-toggle="${r.key}" data-sold="${sold}">${sold ? 'رجّعه متوفر' : 'علّمه تم البيع'}</button>
                 ${r.cloud ? `<button class="ghost small" data-del="${r.docId}">حذف</button>` : ''}
             </td>

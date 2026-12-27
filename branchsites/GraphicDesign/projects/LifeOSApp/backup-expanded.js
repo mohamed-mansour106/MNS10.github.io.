@@ -141,6 +141,21 @@
   const fillEmpty = empty => (current,incoming) => empty(current) && !empty(incoming) ? {data:incoming,added:1,kept:0} : {data:current,added:0,kept:1};
   const mergeRows = (current,incoming) => { const seen=new Set(current.map(x=>JSON.stringify(x))); const add=incoming.filter(x=>!seen.has(JSON.stringify(x))); return {data:[...current,...add],added:add.length,kept:incoming.length-add.length}; };
   const noList = v => !v.length, noKeys = v => !Object.keys(v).length, noFiles = v => !v.folders?.length && !v.files?.length;
+  // File Manager: add the incoming folders and links to what is already there, matched by id
+  const countLinks = n => (n.folders || []).reduce((s, f) => s + 1 + countLinks(f), 0) + (n.files || []).length;
+  const mergeFolder = (a, b) => {
+    const out = {id: a.id, name: a.name, folders: [...(a.folders || [])], files: [...(a.files || [])]};
+    for (const f of (b.folders || [])) {
+      const i = out.folders.findIndex(x => String(x.id) === String(f.id));
+      if (i === -1) out.folders.push(f); else out.folders[i] = mergeFolder(out.folders[i], f);
+    }
+    for (const f of (b.files || [])) if (!out.files.some(x => String(x.id) === String(f.id))) out.files.push(f);
+    return out;
+  };
+  const mergeLinks = (current, incoming) => {
+    const before = countLinks(current), data = mergeFolder(current, incoming);
+    return {data, added: countLinks(data) - before, kept: before};
+  };
   // records that carry an id are matched on it, so a newer copy of the same record never doubles up
   const rowKey = x => (x.id === undefined || x.id === null) ? 'c:' + JSON.stringify(x) : 'id:' + String(x.id);
   const mergeRowsById = (current,incoming) => { const seen=new Set(current.map(rowKey)); const add=incoming.filter(x=>!seen.has(rowKey(x))); return {data:[...current,...add],added:add.length,kept:incoming.length-add.length}; };
@@ -152,7 +167,7 @@
     userHealth: ['Health numbers', record(['weight','water','sleep']), fillEmpty(noKeys), {}],
     mindmapNodes: ['Mind map ideas', rows(['id','text','x','y']), fillEmpty(noList), []],
     mindmapLinks: ['Mind map links', rows(['from','to']), fillEmpty(noList), []],
-    myFileData: ['File Manager links', v=>folder(v), fillEmpty(noFiles), {id:'root',name:'Home',folders:[],files:[]}],
+    myFileData: ['File Manager links', v=>folder(v), mergeLinks, {id:'root',name:'Home',folders:[],files:[]}],
   };
   for (const [key,[label,check]] of Object.entries(extras)) rules[key]=[label,check];
   const status = document.getElementById('lifeos-backup-status');

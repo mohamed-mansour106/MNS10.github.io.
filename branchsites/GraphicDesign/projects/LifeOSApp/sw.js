@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.37-los-backup-merge";
+const CACHE_VERSION = "v1.0.38-los-file-merge";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 

@@ -1426,3 +1426,141 @@ body {
         height: 40px;
     }
 }
+
+/* Compact mobile opening and product inquiry facts — approved preview, 2026-12-27 */
+.hero {
+    padding: 24px 0 16px;
+}
+
+.hero-title {
+    font-size: clamp(24px, 5vw, 40px);
+    margin-bottom: 8px;
+}
+
+.hero-subtitle {
+    font-size: 15px;
+}
+
+.searchBar {
+    padding: 20px 0;
+}
+
+.products {
+    padding: 28px 0 50px;
+}
+
+.modal-facts {
+    display: grid;
+    gap: 6px;
+    margin: 10px 0 14px;
+}
+
+.modal-facts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.modal-facts span:first-child {
+    color: #999;
+}
+
+.inquiry-note {
+    font-size: 12px;
+    color: #999;
+    margin-top: 8px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 8px 0;
+    }
+
+    .nav-wrapper {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+    }
+
+    .nav-menu {
+        flex-wrap: nowrap;
+        gap: 4px;
+        overflow-x: auto;
+    }
+
+    .nav-link {
+        padding: 8px 10px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .logo {
+        flex-shrink: 0;
+    }
+
+    .hero {
+        padding: 14px 0 12px;
+    }
+
+    .hero-title {
+        font-size: 24px;
+        margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+        font-size: 13px;
+    }
+
+    .searchBar {
+        padding: 12px 0;
+    }
+
+    .products {
+        padding: 18px 0 40px;
+    }
+}
+
+.card-facts {
+    display: grid;
+    gap: 3px;
+    margin: 8px 0 10px;
+}
+
+.card-facts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.card-facts dt {
+    color: #888;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.modal-actions .btn-buy-now {
+    flex: none;
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    line-height: 1.4;
+    white-space: normal;
+}
+
+.inquiry-note {
+    text-align: right;
+}

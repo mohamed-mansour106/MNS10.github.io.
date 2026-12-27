@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Prep · تحضير بيزنس</title>
+<style>
+  :root{--bg:#0b1120;--card:#151d2e;--line:#26324a;--text:#e8eefc;--dim:#93a4c3;--accent:#f59e0b;--ok:#10b981}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  h1{font-size:26px;margin:0}
+  .sub{color:var(--dim);font-size:14px;margin:4px 0 0}
+  .back{color:var(--accent);text-decoration:none;font-size:14px}
+  .bar{height:10px;background:#1c2740;border-radius:99px;overflow:hidden;margin:18px 0 6px}
+  .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#10b981);transition:width .3s}
+  .meta{display:flex;justify-content:space-between;color:var(--dim);font-size:13px}
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .lesson h2{font-size:17px;margin:0 0 4px}
+  .lesson .ch{color:var(--dim);font-size:13px;margin:0 0 10px}
+  .lesson p.task{margin:10px 0 0;font-size:14px;color:#c7d3ea}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button,.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;cursor:pointer}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .frame{position:relative;padding-top:56.25%;margin-top:12px;border-radius:12px;overflow:hidden;background:#000}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  label.done{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--dim);cursor:pointer}
+  label.done input{width:18px;height:18px;accent-color:var(--ok)}
+  .lesson.is-done{border-color:#1f6f52}
+  .lesson.is-done h2{color:var(--ok)}
+  .note{background:#12203a;border:1px solid #1e3a63;border-radius:12px;padding:12px 14px;font-size:14px;color:#bcd0ee;margin:16px 0}
+  footer{margin-top:34px;color:var(--dim);font-size:13px;text-align:center}
+
+  .track{margin:26px 0 6px;font-size:15px;color:var(--dim);letter-spacing:.3px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  details.tpl{background:#12203a;border:1px solid #1e3a63;border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14px;color:#bcd0ee}
+  details.tpl summary{cursor:pointer;font-weight:600;color:#e8eefc}
+  details.tpl ol{margin:10px 0 0;padding-inline-start:20px}
+  details.tpl li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Business Prep</h1>
+      <p class="sub">عشان تبقى بيزنس مان وتبدأ CopyCode بجد وتفتحله محل: أساسيات، خطة المحل، تسعير، تسويق، بيع وفلوس. ١٥ درس.</p>
+    </div>
+    <a class="back" href="../GraphicDesign/projects/LifeOSApp/index.html">رجوع لـ LOS ←</a>
+  </header>
+
+  <div class="bar"><span id="fill"></span></div>
+  <div class="meta"><span id="count">٠ / 15 دروس</span><span id="pct">0%</span></div>
+
+  <div class="note">الطريق: أساسيات ← خطة المحل ← تسعير ← تسويق ← بيع وفلوس. كل درس: اتفرج، اعمل المطلوب مكتوب، وعلّم «خلصت». التقدم بيتحفظ على جهازك.</div>
+
+  <details class="tpl">
+    <summary>الورقة اللي بتفرق: خطة صفحة واحدة (انسخها)</summary>
+    <ol>
+      <li><b>الاسم والفكرة:</b> CopyCode — إيه بالظبط اللي بيتبيع؟ (تصوير، طباعة، تصميم، خدمات مكتبية؟)</li>
+      <li><b>العميل:</b> مين اللي هيدفع؟ طلبة، محلات، موظفين، شركات صغيرة؟</li>
+      <li><b>السعر والتكلفة:</b> سعر الخدمة، تكلفة الخامة والوقت، الربح في كل عملية.</li>
+      <li><b>رأس المال:</b> إيجار + تجهيز + خامات أول شهر. اكتب الرقم النهائي.</li>
+      <li><b>أول ٣٠ يوم:</b> ١٠ عملاء منين؟ وإيه أول عرض تطلعه؟</li>
+      <li><b>الرقم اللي بيقول نجحت:</b> مبيعات الشهر اللي تغطي المصروف وترجع رأس المال.</li>
+    </ol>
+  </details>
+
+  <div id="lessons"></div>
+
+  <footer>اتعمل لـ Mohamed · البيانات والتقدم محفوظين على جهازك بس</footer>
+</div>
+<script>
+const LESSONS = [{"track": "أساسيات البيزنس", "t": "How to start a small business: step-by-step", "ch": "ADP", "id": "V0LRDrq-tTg", "task": "اكتب في صفحة: فكرة CopyCode في ٣ سطور، ومين العميل، وإيه اللي هتقدمه."}, {"track": "أساسيات البيزنس", "t": "How to Start a Business in 15 Steps", "ch": "Wix", "id": "ZG2Q_fM32Co", "task": "اعمل تشيك ليست الـ١٥ خطوة، وعلّم اللي خلصته فعلاً."}, {"track": "أساسيات البيزنس", "t": "Introduction to Entrepreneurship", "ch": "Simplilearn", "id": "x5hf-1Nj-ck", "task": "اكتب: إيه الفرق بين صاحب شغل بيشتغل بنفسه، وبيزنس بيكبر؟ واختار واحد."}, {"track": "المحل والخطة", "t": "How to Create a Business Plan for a Retail Store", "ch": "ProjectionHub", "id": "6luyTTAng58", "task": "اكتب خطة محل CopyCode: المكان، المساحة، اللي هيتقدم، والدخل المتوقع."}, {"track": "المحل والخطة", "t": "Essential Legal Steps to Open a Retail Store", "ch": "UpCounsel", "id": "Ev6vcryOaJs", "task": "قائمة الورق: الرخصة، الإيجار، التأمين، وأي تصريح محتاجه في الإمارات."}, {"track": "المحل والخطة", "t": "How to Write a Business Plan Step-by-Step", "ch": "BizMove", "id": "0RtFp822CGk", "task": "اكتب خطة صفحة واحدة: المشكلة، الحل، العميل، السعر، التكلفة، الربح."}, {"track": "التسعير", "t": "How to Price Your Products Correctly", "ch": "Be a Profitable Badass", "id": "AQ_mUb1E9MQ", "task": "احسب تكلفة خدمة واحدة عندك، وحدد السعر والربح."}, {"track": "التسعير", "t": "PRICING STRATEGY: finding the ideal price", "ch": "Learn With Shopify", "id": "xQWUm_eHjGk", "task": "اعمل ٣ باكدجات بسعرين مختلفين وقارن."}, {"track": "التسعير", "t": "How To Price Your Product Correctly (guide)", "ch": "Entrepreneurs", "id": "luAYIKxYIsg", "task": "اكتب سعرك النهائي وتكلفة الخامة والوقت، والربح في الساعة."}, {"track": "التسويق", "t": "How To Start Marketing Your Small Business on Social Media", "ch": "HubSpot", "id": "l3_HA0lBPu0", "task": "اختار منصتين بس، واكتب خطة ٤ بوستات."}, {"track": "التسويق", "t": "What is Digital Marketing? Basics for Your Small Business", "ch": "MOBI", "id": "Ysezxl5f0RQ", "task": "اكتب: مين عميلك، وفين بيتجمع أونلاين؟"}, {"track": "التسويق", "t": "Marketing for Small Business: expert tips", "ch": "SiteGround", "id": "i4fWf-GNijc", "task": "اختار ٣ حاجات من الفيديو وهتعملها الشهر ده."}, {"track": "البيع والفلوس", "t": "How to Sell Anything (Full Sales Course)", "ch": "Shelby Sapp", "id": "U2w7SQ7NEUQ", "task": "اكتب سكريبت ٦ سطور لبيع خدمة CopyCode، وجرّبه على حد."}, {"track": "البيع والفلوس", "t": "The BOOKKEEPING BASICS for SMALL Business Owners", "ch": "BizMoney Explained", "id": "6zjR_c8ad5s", "task": "افتح شيت واحد: دخل، مصروف، ربح، وكل عملية تتسجل."}, {"track": "البيع والفلوس", "t": "What Is Bookkeeping? Step-by-Step in Xero", "ch": "Kevin Stratvert", "id": "1AbenphRRiM", "task": "سجّل ٥ عمليات تجريبية في الشيت بنفس الطريقة."}];
+const KEY = "course:business:v1";
+const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const box = document.getElementById("lessons");
+let lastTrack = null;
+
+function render(){
+  box.innerHTML = "";
+  LESSONS.forEach((l, i) => {
+    if (l.track !== lastTrack) {
+      const h = document.createElement("div");
+      h.className = "track"; h.textContent = l.track; box.appendChild(h); lastTrack = l.track;
+    }
+    const el = document.createElement("section");
+    el.className = "lesson" + (done.has(i) ? " is-done" : "");
+    el.innerHTML = `
+      <h2>${i+1}. ${l.t}</h2>
+      <p class="ch">${l.ch}</p>
+      <div class="row">
+        <button type="button" data-play="${i}">شوف الدرس</button>
+        <label class="done"><input type="checkbox" data-done="${i}" ${done.has(i)?"checked":""}> خلصت</label>
+      </div>
+      <div data-frame="${i}"></div>
+      <p class="task"><b>المطلوب:</b> ${l.task}</p>`;
+    box.appendChild(el);
+  });
+  update();
+}
+function update(){
+  const n = done.size, p = Math.round(n / LESSONS.length * 100);
+  document.getElementById("fill").style.width = p + "%";
+  document.getElementById("pct").textContent = p + "%";
+  document.getElementById("count").textContent = `${n} / ${LESSONS.length} دروس`;
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+}
+box.addEventListener("click", e => {
+  const b = e.target.closest("[data-play]");
+  if (!b) return;
+  const i = b.dataset.play, l = LESSONS[i];
+  const slot = box.querySelector(`[data-frame="${i}"]`);
+  slot.innerHTML = `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${l.id}?autoplay=1&rel=0"
+      title="${l.t}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe></div>`;
+  b.disabled = true; b.textContent = "شغال…";
+});
+box.addEventListener("change", e => {
+  const c = e.target.closest("[data-done]");
+  if (!c) return;
+  const i = Number(c.dataset.done);
+  c.checked ? done.add(i) : done.delete(i);
+  c.closest(".lesson").classList.toggle("is-done", c.checked);
+  update();
+});
+render();
+</script>
+</body>
+</html>

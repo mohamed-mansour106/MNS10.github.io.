@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة إدارة سامي جروب</title>
+<link rel="icon" type="image/svg+xml" href="img/Logo/sg-mark.svg">
+<style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: #0a0a0a; color: #eee; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 20px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h1 span { color: #ff9800; }
+    p.sub { color: #999; font-size: 13px; margin: 0 0 20px; }
+    .card { background: #141414; border: 1px solid #262626; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; color: #bbb; margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; box-sizing: border-box; background: #0f0f0f; color: #eee; border: 1px solid #333; border-radius: 8px; padding: 10px; font-family: inherit; font-size: 14px; }
+    button { background: #ff9800; color: #12100e; border: none; border-radius: 8px; padding: 11px 16px; font-weight: 700; font-family: inherit; font-size: 14px; cursor: pointer; }
+    button.ghost { background: #1c1c1c; color: #eee; border: 1px solid #333; font-weight: 400; }
+    button.small { padding: 6px 10px; font-size: 12px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .row > * { flex: 1 1 160px; }
+    .msg { font-size: 13px; margin-top: 10px; }
+    .msg.err { color: #ff6b6b; }
+    .msg.ok { color: #6bd08a; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid #242424; vertical-align: middle; }
+    th { color: #888; font-weight: 400; font-size: 12px; }
+    .pill { font-size: 11px; border-radius: 999px; padding: 3px 8px; border: 1px solid #333; }
+    .pill.sold { border-color: #d32f2f; color: #ff7b7b; }
+    .pill.ok { border-color: #2e7d32; color: #7bd08a; }
+    [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <h1>لوحة إدارة <span>سامي جروب</span></h1>
+    <p class="sub">الصفحة دي مش جزء من المتجر ومش مفهرسة. الدخول بحساب المتجر بس.</p>
+
+    <div class="card" id="loginCard">
+        <div class="row">
+            <div>
+                <label for="email">البريد الإلكتروني</label>
+                <input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
+            </div>
+            <div>
+                <label for="password">كلمة السر</label>
+                <input id="password" type="password" autocomplete="current-password">
+            </div>
+        </div>
+        <div class="row" style="margin-top:14px"><button id="loginBtn" type="button">دخول</button></div>
+        <p class="msg" id="loginMsg"></p>
+    </div>
+
+    <div id="panel" hidden>
+        <div class="card">
+            <div class="row" style="justify-content: space-between">
+                <strong id="whoami" style="font-size:13px;color:#bbb"></strong>
+                <div class="row" style="flex:0 0 auto">
+                    <button class="ghost small" id="exportBtn" type="button">تصدير CSV</button>
+                    <button class="ghost small" id="logoutBtn" type="button">خروج</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <strong>المنتجات</strong>
+            <p class="sub" style="margin:6px 0 12px">«تم البيع» بيحط شارة على المنتج في الموقع فورًا.</p>
+            <table>
+                <thead><tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>الحالة</th><th></th></tr></thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <strong>إضافة منتج</strong>
+            <div class="row">
+                <div><label for="pTitle">اسم المنتج</label><input id="pTitle"></div>
+                <div><label for="pCat">القسم</label>
+                    <select id="pCat">
+                        <option value="electronics">موبايلات</option>
+                        <option value="home">أجهزة منزلية</option>
+                        <option value="sports">أخري</option>
+                        <option value="fashion">أثاث منزلي</option>
+                    </select>
+                </div>
+                <div><label for="pPrice">السعر (أرقام فقط أو سيبها فاضية)</label><input id="pPrice" inputmode="numeric"></div>
+            </div>
+            <label for="pImage">رابط الصورة</label><input id="pImage" placeholder="https://...">
+            <label for="pDesc">الوصف</label><textarea id="pDesc" rows="2"></textarea>
+            <label for="pSpecs">المواصفات (كل مواصفة في سطر)</label><textarea id="pSpecs" rows="3"></textarea>
+            <div class="row" style="margin-top:14px"><button id="addBtn" type="button">أضف المنتج</button></div>
+            <p class="msg" id="addMsg"></p>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBWInOFMkiyis2C2267tZD8_uVRkIo0h0g",
+    authDomain: "samygroupy.firebaseapp.com",
+    projectId: "samygroupy",
+    storageBucket: "samygroupy.firebasestorage.app",
+    messagingSenderId: "906841923235",
+    appId: "1:906841923235:web:de757131a48d9e07f36916"
+};
+
+const app = initializeApp(FIREBASE_CONFIG);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+let cloudProducts = {};
+let stockOverrides = {};
+let builtIn = {};
+const el = (id) => document.getElementById(id);
+
+function priceNumber(price) {
+    const v = String(price || '').replace(/[٠-٩۰-۹]/g, d => String(d.charCodeAt(0) & 15));
+    const m = v.match(/(\d+(?:[٬, ]\d{3})*(?:[.٫]\d{1,2})?)/);
+    if (!m) return null;
+    const n = Number(m[1].replace(/[٬, ]/g, '').replace('٫', '.'));
+    return n > 0 ? n : null;
+}
+
+async function loadBuiltIn() {
+    const res = await fetch('catalog-data.js');
+    const text = await res.text();
+    builtIn = new Function(text + '; return productsByCategory;')();
+}
+
+function allRows() {
+    const rows = [];
+    Object.entries(builtIn).forEach(([cat, group]) => {
+        Object.entries(group.products).forEach(([id, p]) => {
+            rows.push({ key: cat + ':' + id, cat, catTitle: group.title, title: p.title, price: p.price, cloud: false });
+        });
+    });
+    Object.entries(cloudProducts).forEach(([docId, p]) => {
+        rows.push({ key: 'cloud:' + docId, docId, cat: p.category, catTitle: (builtIn[p.category] || {}).title || p.category, title: p.title, price: p.price, cloud: true });
+    });
+    return rows;
+}
+
+function render() {
+    const tbody = el('rows');
+    const rows = allRows();
+    tbody.innerHTML = rows.map(r => {
+        const sold = stockOverrides[r.key] === 'sold';
+        const price = priceNumber(r.price) ? r.price : 'اسأل عن السعر';
+        return `<tr>
+            <td>${r.title}</td>
+            <td>${r.catTitle}</td>
+            <td>${price}</td>
+            <td><span class="pill ${sold ? 'sold' : 'ok'}">${sold ? 'تم البيع' : 'متوفر'}</span></td>
+            <td style="white-space:nowrap">
+                <button class="ghost small" data-toggle="${r.key}" data-sold="${sold}">${sold ? 'رجّعه متوفر' : 'علّمه تم البيع'}</button>
+                ${r.cloud ? `<button class="ghost small" data-del="${r.docId}">حذف</button>` : ''}
+            </td>
+        </tr>`;
+    }).join('') || '<tr><td colspan="5" style="color:#888">لا يوجد منتجات</td></tr>';
+}
+
+function csv() {
+    const rows = [['القسم', 'المنتج', 'السعر', 'الحالة']];
+    allRows().forEach(r => rows.push([r.catTitle, r.title, priceNumber(r.price) ? r.price : '', stockOverrides[r.key] === 'sold' ? 'تم البيع' : 'متوفر']));
+    return '\ufeff' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+}
+
+onAuthStateChanged(auth, (user) => {
+    el('loginCard').hidden = !!user;
+    el('panel').hidden = !user;
+    if (user) {
+        el('whoami').textContent = 'مسجل كـ ' + (user.email || user.uid);
+        onSnapshot(collection(db, 'firestore_products'), (snap) => {
+            cloudProducts = {};
+            snap.forEach(d => { cloudProducts[d.id] = d.data(); });
+            render();
+        }, (e) => { el('addMsg').textContent = 'قراءة المنتجات فشلت: ' + e.code; el('addMsg').className = 'msg err'; });
+        onSnapshot(collection(db, 'samygroup_stock'), (snap) => {
+            stockOverrides = {};
+            snap.forEach(d => { stockOverrides[d.id] = d.data().state || 'available'; });
+            render();
+        });
+    }
+});
+
+el('loginBtn').addEventListener('click', async () => {
+    el('loginMsg').textContent = '';
+    try {
+        await signInWithEmailAndPassword(auth, el('email').value.trim(), el('password').value);
+    } catch (e) {
+        el('loginMsg').textContent = 'الدخول فشل: ' + (e.code || e.message);
+        el('loginMsg').className = 'msg err';
+    }
+});
+
+el('logoutBtn').addEventListener('click', () => signOut(auth));
+
+el('rows').addEventListener('click', async (e) => {
+    const t = e.target.closest('[data-toggle]');
+    const d = e.target.closest('[data-del]');
+    if (t) {
+        const key = t.dataset.toggle;
+        const sold = t.dataset.sold === 'true';
+        await setDoc(doc(db, 'samygroup_stock', key), { state: sold ? 'available' : 'sold' }, { merge: true });
+    }
+    if (d && confirm('تحذف المنتج نهائيًا من الكتالوج؟')) {
+        await deleteDoc(doc(db, 'firestore_products', d.dataset.del));
+    }
+});
+
+el('addBtn').addEventListener('click', async () => {
+    const title = el('pTitle').value.trim();
+    const image = el('pImage').value.trim();
+    if (!title || !image) {
+        el('addMsg').textContent = 'الاسم والصورة مطلوبين.';
+        el('addMsg').className = 'msg err';
+        return;
+    }
+    const price = el('pPrice').value.trim();
+    try {
+        await addDoc(collection(db, 'firestore_products'), {
+            title,
+            category: el('pCat').value,
+            price: priceNumber(price) ? price + ' ج.م' : 'اسأل عن السعر',
+            image,
+            description: el('pDesc').value.trim(),
+            specs: el('pSpecs').value.split('\n').map(s => s.trim()).filter(Boolean),
+            createdAt: serverTimestamp()
+        });
+        el('addMsg').textContent = 'تمت الإضافة.';
+        el('addMsg').className = 'msg ok';
+        ['pTitle', 'pPrice', 'pImage', 'pDesc', 'pSpecs'].forEach(id => { el(id).value = ''; });
+    } catch (e) {
+        el('addMsg').textContent = 'الإضافة فشلت: ' + (e.code || e.message);
+        el('addMsg').className = 'msg err';
+    }
+});
+
+el('exportBtn').addEventListener('click', () => {
+    const blob = new Blob([csv()], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'samygroup-catalog.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+});
+
+loadBuiltIn().then(render).catch((e) => { el('loginMsg').textContent = 'تعذر تحميل الكتالوج: ' + e.message; });
+</script>
+</body>
+</html>

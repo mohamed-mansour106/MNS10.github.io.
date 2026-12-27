@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.34-los-water-settings-popup";
+const CACHE_VERSION = "v1.0.35-los-full-restore";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 

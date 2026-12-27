@@ -131,6 +131,27 @@
     os_journal: ['Journal', v => list(v,x=>fields(x,['id','date','time','mood','tag','text']) && idNum(x.id) && small(x.text) &&
       ['date','time','mood','tag'].every(k=>optional(x,k,small)))],
   };
+  // Profile, logs, mind map and file list: added only where this device has none.
+  const scalar = v => small(v) || money(v) || bool(v);
+  const record = names => v => fields(v,names) && Object.values(v).every(scalar);
+  const rows = names => v => Array.isArray(v) && v.length<=20000 && v.every(record(names));
+  // web links, or a Windows file path saved from a laptop; never script or data URLs
+  const link = v => typeof v==='string' && v.length<=8192 && (/^https?:\/\/[^\s"'<>\\]+$/.test(v) || /^[A-Za-z]:\\[^"'<>\u0000-\u001f]*$/.test(v));
+  const folder = (v,depth=0) => depth<20 && fields(v,['id','name','folders','files']) && idText(v.id) && small(v.name) && Array.isArray(v.folders) && v.folders.every(f=>folder(f,depth+1)) && Array.isArray(v.files) && v.files.every(f=>fields(f,['id','name','url'])&&idText(f.id)&&small(f.name)&&link(f.url));
+  const fillEmpty = empty => (current,incoming) => empty(current) && !empty(incoming) ? {data:incoming,added:1,kept:0} : {data:current,added:0,kept:1};
+  const mergeRows = (current,incoming) => { const seen=new Set(current.map(x=>JSON.stringify(x))); const add=incoming.filter(x=>!seen.has(JSON.stringify(x))); return {data:[...current,...add],added:add.length,kept:incoming.length-add.length}; };
+  const noList = v => !v.length, noKeys = v => !Object.keys(v).length, noFiles = v => !v.folders?.length && !v.files?.length;
+  const extras = {
+    lifeData: ['Daily focus log', rows(['date','type','must','growth','future','wake','study','gym','delay','rating']), mergeRows, []],
+    userPersonality: ['Personality traits', rows(['id','name','level','notes']), mergeRows, []],
+    userExperience: ['Experience', rows(['id','role','company','location','start','end','desc']), mergeRows, []],
+    userProfileInfo: ['Profile', record(['name','title','Mail','phone','archetype']), fillEmpty(noKeys), {}],
+    userHealth: ['Health numbers', record(['weight','water','sleep']), fillEmpty(noKeys), {}],
+    mindmapNodes: ['Mind map ideas', rows(['id','text','x','y']), fillEmpty(noList), []],
+    mindmapLinks: ['Mind map links', rows(['from','to']), fillEmpty(noList), []],
+    myFileData: ['File Manager links', v=>folder(v), fillEmpty(noFiles), {id:'root',name:'Home',folders:[],files:[]}],
+  };
+  for (const [key,[label,check]] of Object.entries(extras)) rules[key]=[label,check];
   const status = document.getElementById('lifeos-backup-status');
   const dialog = document.getElementById('lifeos-restore');
   const preview = document.getElementById('lifeos-restore-preview');
@@ -245,9 +266,10 @@
       const [label,check]=rules[key]; const incoming=doc.data[key];
       if (!check(incoming)) throw Error(`${label} in this backup is invalid. No data was changed.`);
       const prior=localStorage.getItem(key); let existing;
-      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:key===manualMoneyKey?emptyMoney():key===studiesMetaKey?emptyStudiesMeta():key===consistencyKey?{activated:incoming.activated,days:{}}:key===careerKey?emptyCareer():[]):JSON.parse(prior); } catch { existing=null; }
+      try { existing=prior===null?(key==='os_finance_v3'?{years:{}}:key===manualMoneyKey?emptyMoney():key===studiesMetaKey?emptyStudiesMeta():key===consistencyKey?{activated:incoming.activated,days:{}}:key===careerKey?emptyCareer():has(extras,key)?structuredClone(extras[key][3]):[]):JSON.parse(prior); } catch { existing=null; }
       if (!check(existing)) { notes.push(`${label}: existing data was left untouched.`); continue; }
-      const merged=(key==='os_finance_v3'?mergeFinance:key===manualMoneyKey?mergeManualMoney:key===studiesMetaKey?mergeStudiesMeta:key===consistencyKey?mergeConsistency:key===careerKey?mergeCareer:mergeList)(existing,incoming);
+      const merged=(key==='os_finance_v3'?mergeFinance:key===manualMoneyKey?mergeManualMoney:key===studiesMetaKey?mergeStudiesMeta:key===consistencyKey?mergeConsistency:key===careerKey?mergeCareer:has(extras,key)?extras[key][2]:mergeList)(existing,incoming);
+      if (key==='mindmapLinks' && localStorage.getItem('mindmapNodes')!==null && JSON.parse(localStorage.getItem('mindmapNodes'))?.length) { notes.push(`${label}: existing mind map was left untouched.`); continue; }
       if (merged.added) writes.push({key,prior,value:JSON.stringify(merged.data)});
       if(merged.notes) notes.push(...merged.notes);
       else notes.push(`${label}: ${merged.added} to add, ${merged.kept} already present and unchanged.`);

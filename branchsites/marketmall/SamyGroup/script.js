@@ -205,6 +205,11 @@ function loadProducts(category) {
             <div class="product-info">
                 <h3 class="product-title">${product.title}</h3>
                 <p class="product-desc">${product.description}</p>
+                <dl class="card-facts">
+                    <div><dt>الحالة</dt><dd>${catalogCondition(product)}</dd></div>
+                    <div><dt>التوفر</dt><dd>اسأل عن التوفر</dd></div>
+                    <div><dt>الضمان</dt><dd>اسأل عن الضمان</dd></div>
+                </dl>
                 <button class="btn-buy" type="button">شوف التفاصيل</button>
             </div>
         `;
@@ -237,6 +242,11 @@ function loadProducts(category) {
                     <div class="product-info">
                         <h3 class="product-title">${product.title}</h3>
                         <p class="product-desc">${product.description}</p>
+                        <dl class="card-facts">
+                            <div><dt>الحالة</dt><dd>${catalogCondition(product)}</dd></div>
+                            <div><dt>التوفر</dt><dd>اسأل عن التوفر</dd></div>
+                            <div><dt>الضمان</dt><dd>اسأل عن الضمان</dd></div>
+                        </dl>
                         <button class="btn-buy" type="button">شوف التفاصيل</button>
                     </div>
                 `;
@@ -264,6 +274,7 @@ function showProductDetails(productId, category) {
         document.getElementById('modalPrice').textContent = displayCatalogPrice(product);
         document.getElementById('modalImage').src = product.image;
         document.getElementById('modalDescription').textContent = product.description;
+        setInquiryProduct(product);
 
         // Set specs
         const specsList = document.getElementById('modalSpecs');
@@ -290,6 +301,7 @@ function showFirestoreProductDetails(docId) {
         document.getElementById('modalPrice').textContent = displayCatalogPrice(product);
         document.getElementById('modalImage').src = product.image;
         document.getElementById('modalDescription').textContent = product.description;
+        setInquiryProduct(product);
 
         // Set specs
         const specsList = document.getElementById('modalSpecs');
@@ -334,13 +346,33 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// Show the store's existing contact details without opening an unverified destination.
+// Ask the store on WhatsApp about the product the shopper is looking at.
+// The button only opens WhatsApp with a ready message; nothing is sent from the site.
+const SHOP_WHATSAPP = '201062929804';
+let currentProductTitle = '';
+
+function inquiryMessage(title) {
+    const clean = String(title || '').replace(/\s+/g, ' ').trim() || 'المنتج اللي في الصفحة';
+    return 'مساء الخير، هل ' + clean + ' متوفر؟ ممكن أعرف السعر وحالة المنتج والضمان وتكلفة الشحن؟';
+}
+
+// Show the shop's own wording when the catalog states a condition; otherwise ask.
+function catalogCondition(product) {
+    const specs = Array.isArray(product.specs) ? product.specs.join(' ') : (product.specs || '');
+    const text = [product.description || '', specs].join(' ');
+    const match = text.match(/كسر\s*زيرو|فرز\s*تاني|مستعمل|جديد|زيرو/);
+    return match ? match[0] : 'اسأل المتجر';
+}
+
+function setInquiryProduct(product) {
+    currentProductTitle = product && product.title ? product.title : '';
+    const condition = document.getElementById('factCondition');
+    if (condition) condition.textContent = product ? catalogCondition(product) : 'اسأل المتجر';
+}
+
 document.getElementById('storeContactButton').addEventListener('click', function() {
-    modal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-    const contact = document.getElementById('storeContact');
-    contact.focus({ preventScroll: true });
-    contact.scrollIntoView({ block: 'start' });
+    const url = 'https://wa.me/' + SHOP_WHATSAPP + '?text=' + encodeURIComponent(inquiryMessage(currentProductTitle));
+    window.open(url, '_blank', 'noopener');
 });
 
 // Add smooth scrolling

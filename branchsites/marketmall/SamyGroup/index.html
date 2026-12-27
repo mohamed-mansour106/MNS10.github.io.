@@ -4,19 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سامي جروب للاجهزه الكهربائيه</title>
-    <meta name="description" content="سامي جروب للأجهزة الكهربائية والموبايلات والأثاث، مستعمل وفرز تاني وكسر زيرو. اسأل المتجر عن السعر والتوفر والشحن.">
+    <meta name="description" content="سامي جروب للأجهزة الكهربائية والموبايلات والأثاث، مستعمل وفرز تاني وكسر زيرو. اسأل المتجر عن السعر والتوفر.">
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/svg+xml" href="img/Logo/sg-mark.svg">
-    
-    <!-- Firebase Scripts -->
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
-<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-
-    <!-- Header -->
     <header class="header">
         <div class="container">
             <div class="nav-wrapper">
@@ -24,17 +18,20 @@
                     <span>SamyGroup</span>
                     <span class="icon"><img src="img/Logo/sg-mark.svg" alt="سامي جروب" style="width: 38px; height: 38px; display: block;"></span>
                 </div>
-                <nav class="nav-menu">
+                <nav class="nav-menu" id="navMenu">
                     <a href="#" class="nav-link active" data-category="electronics">موبايلات</a>
                     <a href="#" class="nav-link" data-category="fashion">أثاث منزلي</a>
                     <a href="#" class="nav-link" data-category="home">أجهزة منزلية</a>
                     <a href="#" class="nav-link" data-category="sports">أخري</a>
                 </nav>
+                <button class="cart-btn" id="cartBtn" type="button" aria-label="سلة الطلب">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h2.5l2.6 12h11.2l2.2-8H6"/></svg>
+                    <span class="cart-count" id="cartCount" hidden>0</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
             <h1 class="hero-title">سامي جروب <span class="highlight">للاجهزه الكهربائيه</span></h1>
@@ -42,139 +39,42 @@
         </div>
     </section>
 
+    <div class="offers-strip" id="offersStrip" hidden></div>
+
     <section class="searchBar">
         <div class="container">
             <div class="search-wrapper">
                 <div class="search-container">
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        class="search-input" 
-                        placeholder="ابحث عن المنتجات..." 
-                        autocomplete="off"
-                    >
-                    <button class="search-btn" onclick="performSearch()">
-                        <span>🔍</span>
-                    </button>
+                    <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن المنتجات..." autocomplete="off">
+                    <button class="search-btn" id="searchBtn" type="button"><span>🔍</span></button>
                 </div>
                 <div class="search-results" id="searchResults" style="display: none;">
-                    <div class="results-header">
-                        <h3>نتائج البحث</h3>
-                        <span class="results-count" id="resultsCount">0</span>
-                    </div>
+                    <div class="results-header"><span id="resultsCount"></span></div>
                     <div class="results-list" id="resultsList"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Who Are Us Section -->
-    <section class="whoAreUsVideo" hidden>
-        <div class="container">
-            <div class="who-are-us-content">
-                <div class="who-are-us-text" >
-                    <div class="section-badge">عن السامي جروب</div>
-                    <h2 class="who-are-us-title">من نحن</h2>
-                    <p class="who-are-us-description">
-                        نحن متجر سامي جروب المتخصص في بيع المنتجات المستعملة والفرز الثاني بأسعار تنافسية. 
-                        نقدم لكم أفضل المنتجات من الإلكترونيات والأثاث والملابس وأدوات البيت بجودة عالية وأسعار مناسبة.
-                    </p>
-                    <div class="who-are-us-features">
-                        <div class="feature-item">
-                            <span class="feature-icon">✓</span>
-                            <span class="feature-text">منتجات أصلية وموثوقة</span>
-                        </div>
-                        <div class="feature-item">
-                            <span class="feature-icon">✓</span>
-                            <span class="feature-text">أسعار منافسة وعروض حصرية</span>
-                        </div>
-                        <div class="feature-item">
-                            <span class="feature-icon">✓</span>
-                            <span class="feature-text">خدمة عملاء متميزة على مدار الساعة</span>
-                        </div>
-                        <div class="feature-item">
-                            <span class="feature-icon">✓</span>
-                            <span class="feature-text">توصيل سريع وآمن</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="who-are-us-video">
-                    <div class="video-wrapper">
-                        <!-- غيّر معرف الفيديو (8q4mUwLrOTY) برابط فيديوك الخاص -->
-                        <iframe 
-                            src="img/product/fridge.mp4" 
-                            title="من نحن - سامي جروب" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen>
-                        </iframe>
-                        <div class="video-overlay"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-    </section>
-    <!--Only video ads-->
-    <div class="video-wrapper" >
-                        <!-- غيّر معرف الفيديو (8q4mUwLrOTY) برابط فيديوك الخاص -->
-                        <div style="position:relative; width:100%; height:0px; padding-bottom:176.667%">
-                            <iframe 
-                                allow="fullscreen;autoplay"
-                                allowfullscreen height="100%" 
-                                src="https://streamable.com/e/b7q9i9?autoplay=1" 
-                                width="100%" 
-                                style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;"></iframe>
-                        </div>
-
-                        
-                    </div>
-
-    <!-- ads Section -->
-    <section class="ads" hidden>
-        <div class="container">
-            <div class="ads-grid">
-                <!-- Ad 1 -->
-                <div class="ad-card ad-card-1">
-                    <div class="ad-badge">عرض حصري</div>
-                    <div class="ad-content">
-                        <h3>تخفيضات الشتاء</h3>
-                        <p>احصل على خصم يصل إلى 50% على المنتجات المختارة</p>
-                        <a href="#sectionTitle" class="ad-link">شوف المنتجات</a>
-                    </div>
-                </div>
-
-                <!-- Ad 2 -->
-                <div class="ad-card ad-card-2">
-                    <div class="ad-badge">عرض حصري</div>
-                    <div class="ad-content">
-                        <h3>منتجات جديدة</h3>
-                        <p>اكتشف أحدث المنتجات الوصولة حديثاً</p>
-                        <a href="#sectionTitle" class="ad-link">شوف المنتجات</a>
-                    </div>
-                </div>
-
-                <!-- Ad 3 -->
-                <div class="ad-card ad-card-3">
-                    <div class="ad-badge">عرض حصري</div>
-                    <div class="ad-content">
-                        <h3>الاستفسار عن الشحن</h3>
-                        <p>اسأل عن تكلفة الشحن قبل تأكيد الطلب.</p>
-                        <a href="#sectionTitle" class="ad-link">شوف المنتجات</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Products Section -->
     <section class="products">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title" id="sectionTitle">موبايلات</h2>
-                <button class="btn-add-product" id="btnAddProduct">+</button>
             </div>
+
+            <div class="filter-bar" id="filterBar">
+                <select id="sortSelect" aria-label="ترتيب المنتجات">
+                    <option value="default">الترتيب الافتراضي</option>
+                    <option value="price-asc">الأرخص أولاً</option>
+                    <option value="price-desc">الأغلى أولاً</option>
+                    <option value="name">الاسم</option>
+                </select>
+                <select id="brandSelect" aria-label="الماركة"><option value="all">كل الماركات</option></select>
+                <select id="capSelect" aria-label="السعة"><option value="all">كل السعات</option></select>
+                <button class="chip" id="favFilter" type="button" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M12 21s-7.5-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg> المفضلة</button>
+                <span class="filter-count" id="filterCount"></span>
+            </div>
+
             <div class="products-grid" id="productsGrid">
                 <p role="status">جاري عرض المنتجات…</p>
                 <noscript>فعّل JavaScript علشان تشوف المنتجات.</noscript>
@@ -182,7 +82,6 @@
         </div>
     </section>
 
-    <!-- Features Section -->
     <section class="features">
         <div class="container">
             <div class="features-grid">
@@ -205,7 +104,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
@@ -214,99 +112,47 @@
                     <ul class="footer-links">
                         <li><a href="../../../index.html">الرئيسية</a></li>
                         <li><a href="#sectionTitle">المنتجات</a></li>
-                        <li><a href="https://www.facebook.com/share/18d5EjHzkx/">فيسبوك </a></li>
-                        <li><a href="https://youtube.com/shorts/uC0EqIccEeI?feature=share">معرضنا علي يوتيوب</a></li>
+                        <li><a href="https://www.facebook.com/share/1FabPB5S2e/" target="_blank" rel="noopener">فيسبوك</a></li>
+                        <li><a href="https://youtube.com/shorts/uC0EqIccEeI?feature=share" target="_blank" rel="noopener">معرضنا علي يوتيوب</a></li>
                         <li><a href="#storeContact">اتصل بنا</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4 id="storeContact" tabindex="-1">تواصل معنا</h4>
                     <ul class="footer-contact">
-                        <li>📞 201062929804+</li>
-                        <li>📧 MohamedMansour10060@gmail.com</li>
-                        <li>📍  الشرقية / الزقازيق / طاروط أمام كوبري يعقوب  </li>
+                        <li>📞 <a href="tel:+201062929804">01062929804</a></li>
+                        <li>💬 <a href="https://wa.me/201062929804" target="_blank" rel="noopener">واتساب</a></li>
+                        <li>📍 <a href="https://maps.google.com/?q=طاروط أمام كوبري يعقوب الزقازيق" target="_blank" rel="noopener">الشرقية / الزقازيق / طاروط أمام كوبري يعقوب</a></li>
+                        <li>🕒 مفتوح يومياً</li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4>تابعنا</h4>
-                    <p>سامي جروب متجرك الأول للتسوق الإلكتروني. نتشرف أفضل المنتجات بأفضل الأسعار مع خدمة ممتازة ودعم</p>
-                    <div class="newsletter">
-                        <input type="email" placeholder="بريدك الإلكتروني">
-                        <button>اشترك</button>
-                    </div>
+                    <p>سامي جروب متجرك الأول للتسوق الإلكتروني. نتشرف بأفضل المنتجات بأفضل الأسعار مع خدمة ممتازة ودعم.</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2024 <img src="../../../MMM.png" alt="MMM106" width="5%"> <span style="color: aliceblue;">MMM106</span>. جميع الحقوق محفوظة</p>
+                <p>© 2026 <img src="../../../MMM.png" alt="MMM106" width="5%"> <span style="color: aliceblue;">MMM106</span>. جميع الحقوق محفوظة</p>
             </div>
         </div>
     </footer>
 
-    <!-- Add Product Modal -->
-    <div id="addProductModal" class="modal">
-        <div class="modal-content modal-form">
-            <span class="close">&times;</span>
-            <h2>إضافة منتج جديد</h2>
-            <form id="addProductForm">
-                <div class="form-group">
-                    <label for="productTitle">اسم المنتج</label>
-                    <input type="text" id="productTitle" required placeholder="أدخل اسم المنتج">
-                </div>
-
-                <div class="form-group">
-                    <label for="productCategory">القسم</label>
-                    <select id="productCategory" required>
-                        <option value="">اختر القسم</option>
-                        <option value="electronics">موبايلات</option>
-                        <option value="fashion">أثاث منزلي</option>
-                        <option value="home">أجهزة منزلية</option>
-                        <option value="sports">أخري</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="productPrice">السعر</label>
-                    <input type="number" id="productPrice" required placeholder="أدخل السعر">
-                </div>
-
-                <div class="form-group">
-                    <label for="productImage">رابط الصورة</label>
-                    <input type="url" id="productImage" required placeholder="أدخل رابط الصورة">
-                </div>
-
-                <div class="form-group">
-                    <label for="productDescription">الوصف</label>
-                    <textarea id="productDescription" rows="4" required placeholder="أدخل وصف المنتج"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="productSpecs">المواصفات (مفصولة بفواصل)</label>
-                    <textarea id="productSpecs" rows="3" required placeholder="أدخل المواصفات مفصولة بفواصل"></textarea>
-                </div>
-
-                <div class="form-actions">
-                    <button type="submit" class="btn-submit">حفظ المنتج</button>
-                    <button type="button" class="btn-cancel">إلغاء</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Product Modal -->
     <div id="productModal" class="modal">
         <div class="modal-content">
-            <span class="close">&times;</span>
+            <span class="close" id="modalClose">&times;</span>
             <div class="modal-body">
                 <div class="modal-image">
                     <img id="modalImage" src="" alt="">
+                    <div class="thumbs" id="modalThumbs" hidden></div>
                 </div>
                 <div class="modal-details">
                     <h2 id="modalTitle"></h2>
                     <div class="modal-price" id="modalPrice"></div>
                     <div class="modal-facts" id="modalFacts">
                         <div><span>الحالة</span><span id="factCondition">اسأل المتجر</span></div>
-                        <div><span>التوفر</span><span>اسأل عن التوفر</span></div>
-                        <div><span>الضمان</span><span>اسأل عن الضمان</span></div>
+                        <div><span>التوفر</span><span id="factStock">اسأل عن التوفر</span></div>
+                        <div><span>الضمان</span><span id="factWarranty">اسأل عن الضمان</span></div>
+                        <div><span>التوصيل</span><span id="factDelivery">اسأل عن التوصيل</span></div>
                     </div>
                     <p id="modalDescription"></p>
                     <div class="modal-specs">
@@ -315,33 +161,38 @@
                     </div>
                     <div class="modal-actions">
                         <button class="btn-buy-now" id="storeContactButton" type="button">اسأل عن التوفر على واتساب</button>
-                        <p class="inquiry-note">هيفتح واتساب برسالة جاهزة فيها اسم المنتج. مفيش رسالة بتتبعت لوحدها.</p>
+                        <div class="modal-actions-row">
+                            <button class="btn-secondary" id="addToCartBtn" type="button">أضف لسلة الطلب</button>
+                            <button class="btn-secondary" id="shareBtn" type="button">شارك المنتج</button>
+                            <button class="btn-secondary" id="favBtn" type="button" aria-pressed="false">أضف للمفضلة</button>
+                        </div>
+                        <p class="inquiry-note">زر واتساب بيفتح رسالة جاهزة فيها اسم المنتج. مفيش رسالة بتتبعت لوحدها.</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <div class="cart-drawer" id="cartDrawer" hidden>
+        <div class="cart-panel" role="dialog" aria-label="سلة الطلب">
+            <div class="cart-head">
+                <strong>سلة الطلب</strong>
+                <button id="cartClose" type="button" aria-label="اقفل السلة">&times;</button>
+            </div>
+            <div class="cart-body" id="cartBody"></div>
+            <div class="cart-foot">
+                <button class="btn-buy-now" id="cartSend" type="button">ابعت الطلب على واتساب</button>
+                <button class="btn-secondary" id="cartClear" type="button">فضّي السلة</button>
+                <p class="inquiry-note">الرسالة بتتفتح في واتساب وفيها المنتجات اللي اخترتها. مفيش طلب بيتم لوحده.</p>
+            </div>
+        </div>
+    </div>
 
-
-    <!-- Firebase -->
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
-    
-    <!-- Firestore Products Handler -->
+    <script src="app.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
-        import { 
-            getFirestore, 
-            collection, 
-            addDoc, 
-            onSnapshot, 
-            query, 
-            orderBy,
-            serverTimestamp 
-        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+        import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
 
-        // Firebase Config
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyBWInOFMkiyis2C2267tZD8_uVRkIo0h0g",
             authDomain: "samygroupy.firebaseapp.com",
@@ -351,112 +202,26 @@
             appId: "1:906841923235:web:de757131a48d9e07f36916"
         };
 
-        // Initialize Firebase
-        const app = initializeApp(FIREBASE_CONFIG);
-        const db = getFirestore(app);
+        try {
+            const app = initializeApp(FIREBASE_CONFIG);
+            const db = getFirestore(app);
 
-        console.log('✅ Firestore Products Handler initialized');
+            onSnapshot(query(collection(db, 'firestore_products'), orderBy('createdAt', 'desc')), (snapshot) => {
+                const products = {};
+                snapshot.forEach(doc => { products[doc.id] = doc.data(); });
+                window.firestoreProducts = products;
+                if (typeof renderAll === 'function') renderAll();
+            }, (err) => console.warn('catalog read failed', err));
 
-        // Add product to Firestore when form submitted
-        const addProductForm = document.getElementById('addProductForm');
-        if (addProductForm) {
-            addProductForm.addEventListener('submit', async (e) => {
-                const event = e || window.event;
-                event.preventDefault();
-
-                try {
-                    const title = document.getElementById('productTitle').value;
-                    const category = document.getElementById('productCategory').value;
-                    const price = document.getElementById('productPrice').value;
-                    const image = document.getElementById('productImage').value;
-                    const description = document.getElementById('productDescription').value;
-                    const specsText = document.getElementById('productSpecs').value;
-
-                    // Save to Firestore
-                    await addDoc(collection(db, 'firestore_products'), {
-                        title: title,
-                        category: category,
-                        price: price + ' ج.م',
-                        image: image,
-                        description: description,
-                        specs: specsText,
-                        createdAt: serverTimestamp(),
-                        likes: 0
-                    });
-
-                    console.log('✅ Product added to Firestore!');
-                    alert('تم إضافة المنتج بنجاح! ✓');
-                    addProductForm.reset();
-
-                    // Close modal
-                    document.getElementById('addProductModal').style.display = 'none';
-                    document.body.style.overflow = 'auto';
-
-                } catch (error) {
-                    console.error('❌ Error adding product:', error);
-                    alert('خطأ في إضافة المنتج: ' + error.message);
-                }
-            });
+            onSnapshot(collection(db, 'samygroup_stock'), (snapshot) => {
+                const stock = {};
+                snapshot.forEach(doc => { stock[doc.id] = doc.data().state || 'available'; });
+                window.stockOverrides = stock;
+                if (typeof renderAll === 'function') renderAll();
+            }, (err) => console.warn('stock read failed', err));
+        } catch (err) {
+            console.warn('Firebase unavailable, showing the built-in catalog only', err);
         }
-
-        // Store Firestore products globally
-        window.firestoreProducts = {};
-
-        // Load products from Firestore and merge with category view
-        function loadFirestoreProducts() {
-            const productsGrid = document.getElementById('productsGrid');
-            
-            if (!productsGrid) {
-                console.warn('⚠️ Products grid not found');
-                return;
-            }
-
-            const q = query(
-                collection(db, 'firestore_products'),
-                orderBy('createdAt', 'desc')
-            );
-
-            onSnapshot(q, (snapshot) => {
-                console.log(`📊 Loading ${snapshot.size} products from Firestore`);
-                
-                window.firestoreProducts = {};
-                snapshot.forEach((doc) => {
-                    const product = doc.data();
-                    window.firestoreProducts[doc.id] = {
-                        id: doc.id,
-                        title: product.title,
-                        price: product.price,
-                        image: product.image,
-                        description: product.description,
-                        specs: product.specs,
-                        category: product.category,
-                        fromFirestore: true
-                    };
-                });
-
-                // Refresh current category view
-                const activeLink = document.querySelector('.nav-link.active');
-                if (activeLink) {
-                    const category = activeLink.dataset.category;
-                    window.loadProducts(category);
-                }
-            });
-        }
-
-        // Load products on page load
-        window.addEventListener('load', () => {
-            console.log('🔄 Loading Firestore products...');
-            setTimeout(() => {
-                loadFirestoreProducts();
-            }, 500);
-        });
-
-        // Make function globally available
-        window.loadFirestoreProducts = loadFirestoreProducts;
-loadFirestoreProducts();
     </script>
-
-    <script src="script.js?v=20261224-catalog"></script>
-<script src="https://mohamed-mansour106.github.io/MNS10.github.io./ofu-badge.js" defer></script>
 </body>
 </html>

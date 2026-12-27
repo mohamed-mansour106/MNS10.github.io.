@@ -354,21 +354,33 @@ function renderFilters() {
     el('favFilter').classList.toggle('active', state.favOnly);
 }
 
+const AI_CARD = {
+    'electronics:1': 'img/ai/honor17mini.jpg',
+    'electronics:2': 'img/ai/honor17mini.jpg',
+    'home:8': 'img/ai/unionair.jpg',
+    'home:9': 'img/ai/deepfreezer.jpg',
+    'home:11': 'img/ai/toshiba43.jpg',
+    'home:12': 'img/ai/screens.jpg',
+    'home:13': 'img/ai/screens.jpg',
+    'home:14': 'img/ai/screens.jpg',
+    'home:15': 'img/ai/washer.jpg',
+    'home:16': 'img/ai/heater.jpg',
+    'sports:21': 'img/ai/kenwood.jpg',
+    'sports:22': 'img/ai/iron.jpg',
+    'sports:23': 'img/ai/blender.jpg'
+};
+const cardImage = (p) => AI_CARD[p.key] || p.image;
+
 function cardHtml(p) {
     const fav = favourites().includes(p.key);
     return `
         <div class="product-card${p.sold ? ' sold' : ''}" data-key="${p.key}" tabindex="0">
-            <div class="product-badge">${priceLabel(p)}</div>
+            <button class="fav-heart${fav ? ' active' : ''}" type="button" data-fav="${p.key}" aria-label="المفضلة" aria-pressed="${fav}"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg></button>
             ${p.sold ? '<div class="sold-badge">تم البيع</div>' : ''}
-            <button class="fav-heart${fav ? ' active' : ''}" type="button" data-fav="${p.key}" aria-label="المفضلة" aria-pressed="${fav}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg></button>
-            <div class="product-image"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>
+            <div class="product-image"><img src="${cardImage(p)}" alt="${String(p.title||'').trim()}" loading="lazy"></div>
             <div class="product-info">
+                <div class="product-price">${priceLabel(p)}</div>
                 <h3 class="product-title">${String(p.title || '').trim()}</h3>
-                <p class="product-desc">${p.description || ''}</p>
-                <dl class="card-facts">
-                    <div><dt>الحالة</dt><dd>${conditionOf(p)}</dd></div>
-                    <div><dt>التوفر</dt><dd>${p.sold ? 'تم البيع' : 'اسأل عن التوفر'}</dd></div>
-                </dl>
                 <button class="btn-buy" type="button">شوف التفاصيل</button>
             </div>
         </div>`;

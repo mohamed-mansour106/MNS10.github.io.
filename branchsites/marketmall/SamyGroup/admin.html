@@ -41,9 +41,9 @@
     .actions button + button { margin-inline-start: 6px; }
     @media (max-width: 700px) {
       .wrap { padding: 12px; }
-      table, thead, tbody, tr, td { display: block; width: 100%; }
+      table, thead, tbody, tr, td { display: block; width: 100%; box-sizing: border-box; }
       thead { display: none; }
-      tbody tr { background: #0f0f0f; border: 1px solid #262626; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+      tbody tr { background: #0f0f0f; border: 1px solid #262626; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; box-sizing: border-box; }
       tbody td { border: 0; padding: 3px 0; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
       tbody td::before { content: attr(data-label); color: #888; font-size: 12px; flex: 0 0 auto; }
       tbody td:first-child { font-size: 14px; font-weight: 700; padding-bottom: 6px; }

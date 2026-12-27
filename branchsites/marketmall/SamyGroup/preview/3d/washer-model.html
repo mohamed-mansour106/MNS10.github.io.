@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>سامي جروب · مجسّم ٣D للغسالة (موديل مبني)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:#f2f4f7;color:#1b2430}
+.top{background:#0b4da2;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.top img{width:34px;height:34px;border-radius:50%;background:#fff;padding:1px}.top b{font-size:15px}.top span{font-size:11.5px;opacity:.85;margin-inline-start:auto}
+.card{background:#fff;margin:12px;border-radius:14px;overflow:hidden;border:1px solid #e6ebf2}
+#stage{position:relative;height:430px;background:radial-gradient(circle at 50% 36%,#ffffff,#e3eaf4 76%);touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}#stage canvas{display:block;width:100%;height:100%}
+.badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:4px 9px;border-radius:999px}
+.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(11,77,162,.9);color:#fff;font-size:11.5px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#667085}
+.info{padding:12px 14px}.info h1{font-size:15px;margin:0 0 6px}.price{color:#d92d20;font-weight:800;font-size:15px}
+.note{margin:0 12px 20px;background:#fff8e6;border:1px solid #ffe0a3;color:#6b4b00;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.7}
+.note b{display:block;margin-bottom:4px;color:#8a5a00}
+</style></head><body>
+<div class="top"><img src="../../img/Logo/sg-fb-180.png" alt=""><b>سامي جروب</b><span>مجسّم ٣D</span></div>
+<div class="card"><div id="stage"><div class="badge">٣D · موديل مبني</div><div class="hint" id="hint">اسحب بإيدك تلف الغسالة</div><div class="load" id="load">بيتحمّل…</div></div>
+<div class="info"><h1>غسالة فريش فوق اتوماتيك 10 كيلو</h1><div class="price">اسأل عن السعر</div></div></div>
+<div class="note"><b>عن المجسّم</b>
+ده مجسّم ٣D مبني بالمقاسات والشكل من صورة المحل: الجسم واللوحة والغطا والفرش. بيلف بنعومة من أي زاوية. الضهر والجوانب اللي مش باينة في الصورة تقديرية، والتفاصيل الصغيرة ممكن تختلف عن المنتج الحقيقي.</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const stage=document.getElementById('stage'), hint=document.getElementById('hint'), loadEl=document.getElementById('load');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,1,0.01,100);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+stage.appendChild(renderer.domElement);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.add(new THREE.HemisphereLight(0xffffff,0xb6c0cc,1.1));
+const key=new THREE.DirectionalLight(0xffffff,2.4); key.position.set(1.4,4.2,2.0); scene.add(key);
+const rim=new THREE.DirectionalLight(0xdfe9ff,1.4); rim.position.set(-2.2,1.4,-1.8); scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffffff,0.7); fill.position.set(0.4,-1.2,1.6); scene.add(fill);
+
+function panelTexture(){
+  const c=document.createElement('canvas'); c.width=1400; c.height=250; const x=c.getContext('2d');
+  x.fillStyle='#0e1013'; x.fillRect(0,0,1400,250);
+  const g=x.createLinearGradient(0,0,0,250); g.addColorStop(0,'rgba(255,255,255,.10)'); g.addColorStop(.5,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,1400,250);
+  x.fillStyle='#fff'; x.font='bold 54px Arial'; x.fillText('FRESH',64,96);
+  x.fillStyle='#ff7a1a'; x.beginPath(); x.arc(48,78,9,0,7); x.fill();
+  x.fillStyle='#dfe6ef'; x.font='500 30px Arial'; x.fillText('10 Kg',64,146);
+  x.fillStyle='#05070a'; x.fillRect(430,58,300,130);
+  x.strokeStyle='#2b3138'; x.lineWidth=4; x.strokeRect(430,58,300,130);
+  x.fillStyle='#dff3ff'; x.font='bold 92px "Courier New",monospace'; x.fillText('88:88',446,158);
+  const labels=['POWER','START','PAUSE','WASH','RINSE','SPIN','WATER','LEVEL'];
+  let bx=790;
+  for(const l of labels){
+    x.fillStyle='#1b1f25'; x.fillRect(bx,84,58,58);
+    x.strokeStyle='#3a424c'; x.lineWidth=2; x.strokeRect(bx,84,58,58);
+    x.fillStyle='#9fb0c4'; x.font='500 16px Arial'; x.textAlign='center'; x.fillText(l,bx+29,168); x.textAlign='left';
+    bx+=74;
+  }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t;
+}
+
+const root=new THREE.Group(); scene.add(root);
+const W=0.60, D=0.60;
+const silver=new THREE.MeshStandardMaterial({color:0xe4e8ec,metalness:0.55,roughness:0.30,envMapIntensity:1.7});
+const darkPlastic=new THREE.MeshStandardMaterial({color:0x14161a,metalness:0.35,roughness:0.35});
+const gloss=new THREE.MeshStandardMaterial({color:0x07080a,metalness:0.55,roughness:0.12});
+const chrome=new THREE.MeshStandardMaterial({color:0xd2d7dd,metalness:1.0,roughness:0.20,envMapIntensity:1.8});
+const glass=new THREE.MeshPhysicalMaterial({color:0x14181d,metalness:0.0,roughness:0.06,transparent:true,opacity:0.72,clearcoat:1,clearcoatRoughness:0.04,envMapIntensity:1.9});
+
+function box(w,h,d,mat,x,y,z){ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); root.add(m); return m; }
+
+// plinth + body
+box(W+0.01,0.035,D+0.01,new THREE.MeshStandardMaterial({color:0xa9aeb5,metalness:0.5,roughness:0.5}),0,0.0175,0);
+const bodyH=0.68;
+box(W,bodyH,D,silver,0,0.035+bodyH/2,0);
+// deck (control band) with the panel face at the front
+const deckY=0.035+bodyH;
+const panelMat=new THREE.MeshStandardMaterial({map:panelTexture(),metalness:0.25,roughness:0.35});
+const deckMats=[darkPlastic,darkPlastic,gloss,darkPlastic,panelMat,gloss];
+const deck=new THREE.Mesh(new THREE.BoxGeometry(W+0.012,0.105,D+0.008),deckMats);
+deck.position.set(0,deckY+0.0525,0); root.add(deck);
+// lid frame + glass
+const lidY=deckY+0.105;
+box(W+0.012,0.012,D+0.008,new THREE.MeshStandardMaterial({color:0x2b3037,metalness:0.6,roughness:0.25,envMapIntensity:1.6}),0,lidY+0.006,0);
+box(W-0.03,0.006,D-0.085,new THREE.MeshStandardMaterial({color:0x0b0d10,metalness:0.3,roughness:0.4}),0,lidY+0.013,-0.02);
+const lidGlass=new THREE.Mesh(new THREE.BoxGeometry(W-0.055,0.012,D-0.11),glass);
+lidGlass.position.set(0,lidY+0.020,-0.02); root.add(lidGlass);
+const lidRing=new THREE.Mesh(new THREE.TorusGeometry(0.20,0.010,10,48),chrome);
+lidRing.rotation.x=Math.PI/2; lidRing.position.set(0,lidY+0.028,-0.02); lidRing.scale.set(1,1.15,1); root.add(lidRing);
+box(W-0.06,0.016,0.030,gloss,0,lidY+0.020,0.235); // lid handle strip at the front
+// tub inside (faintly visible through the glass)
+const tub=new THREE.Mesh(new THREE.CylinderGeometry(0.215,0.195,0.30,40,1,true),new THREE.MeshStandardMaterial({color:0x9aa2ab,metalness:0.85,roughness:0.3,side:THREE.DoubleSide}));
+tub.position.set(0,lidY-0.16,-0.02); root.add(tub);
+const tubFloor=new THREE.Mesh(new THREE.CylinderGeometry(0.195,0.195,0.01,40),new THREE.MeshStandardMaterial({color:0xb6bcc4,metalness:0.7,roughness:0.35}));
+tubFloor.position.set(0,lidY-0.305,-0.02); root.add(tubFloor);
+// feet
+for(const sx of [-1,1]) for(const sz of [-1,1]){
+  const f=new THREE.Mesh(new THREE.CylinderGeometry(0.024,0.026,0.030,20),chrome);
+  f.position.set(sx*(W/2-0.06),0.015,sz*(D/2-0.06)); root.add(f);
+}
+// back: inlet valves + drain hose stub
+box(0.10,0.04,0.05,darkPlastic,-0.14,deckY+0.13,-D/2+0.03);
+box(0.10,0.04,0.05,darkPlastic, 0.14,deckY+0.13,-D/2+0.03);
+
+// soft shadow
+const shadowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  const g=x.createRadialGradient(128,128,10,128,128,124); g.addColorStop(0,'rgba(0,0,0,.34)'); g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g; x.fillRect(0,0,256,256); const t=new THREE.CanvasTexture(c); return t;})();
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2; shadow.position.y=0.002; scene.add(shadow);
+
+// frame the model
+const bbox=new THREE.Box3().setFromObject(root);
+const size=bbox.getSize(new THREE.Vector3()), center=bbox.getCenter(new THREE.Vector3());
+const r=bbox.getBoundingSphere(new THREE.Sphere()).radius;
+const dist=r/Math.sin((cam.fov*Math.PI/180)/2)*1.12;
+cam.position.set(0,center.y+r*1.02,dist*0.96); cam.lookAt(center.x,center.y*0.93,center.z);
+root.rotation.y=-0.62;
+window.__dims=[+size.x.toFixed(2),+size.y.toFixed(2),+size.z.toFixed(2)];
+window.__setYaw=v=>{root.rotation.y=v;};
+loadEl.style.display='none'; window.__ready=true;
+
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+resize(); addEventListener('resize',resize);
+let drag=false,lastX=0,lastY=0,vel=0,tilt=0,idle=0,last=performance.now();
+stage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;idle=0;stage.classList.add('drag');hint.style.display='none';stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;vel=dx*0.01;root.rotation.y+=vel;tilt=Math.max(-0.25,Math.min(0.35,tilt+dy*0.004));root.rotation.x=tilt;});
+const end=()=>{drag=false;stage.classList.remove('drag');};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+function loop(t){const dt=Math.min((t-last)/1000,0.05);last=t;if(!drag){vel*=0.95;root.rotation.y+=vel;idle+=dt;if(idle>2.5)root.rotation.y+=0.0045;}renderer.render(scene,cam);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+</script></body></html>

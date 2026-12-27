@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المنتج | سامي جروب</title>
+<meta name="description" content="تفاصيل المنتج والسعر والتوفر من سامي جروب للأجهزة الكهربائية، الزقازيق. اسأل على واتساب.">
+<link rel="canonical" href="https://mohamed-mansour106.github.io/MNS10.github.io./branchsites/marketmall/SamyGroup/product.html">
+<link rel="icon" type="image/png" href="img/Logo/sg-fb-180.png">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="سامي جروب">
+<meta property="og:title" content="المنتج | سامي جروب">
+<meta property="og:description" content="تفاصيل المنتج والسعر والتوفر من سامي جروب.">
+<meta property="og:image" content="https://mohamed-mansour106.github.io/MNS10.github.io./branchsites/marketmall/SamyGroup/img/Logo/sg-fb-180.png">
+<style>
+:root{--bg:#0a0a0a;--card:#161616;--line:#2a2a2a;--ink:#eee;--mute:#9a9a9a;--acc:#ff9800}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic','Cairo',Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#111;border-bottom:1px solid var(--line)}
+.top .back{color:#cfcfcf;font-size:15px;font-weight:700}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:#fff}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,152,0,.55)}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 96px}
+.shot{background:#101010;border:1px solid var(--line);border-radius:16px;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+h1{font-size:20px;line-height:1.5;margin:14px 0 6px}
+.price{font-size:22px;font-weight:800;color:var(--acc);margin:0 0 12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.fact b{display:block;font-size:11px;color:var(--mute);font-weight:600;margin-bottom:3px}
+.fact span{font-size:13px;color:var(--ink)}
+h2{font-size:15px;margin:18px 0 8px;color:#fff}
+p.desc{font-size:15px;line-height:1.9;color:#d6d6d6;margin:0}
+ul.specs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.specs li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;color:#dcdcdc}
+ul.specs li::before{content:"•";color:var(--acc);margin-inline-end:8px}
+.spin{display:block;text-align:center;background:#1c1c1c;border:1px solid #333;border-radius:12px;padding:12px;margin:16px 0 0;color:var(--acc);font-weight:700}
+.cta{position:fixed;inset-inline:0;bottom:0;padding:10px 14px 14px;background:linear-gradient(to top,#0a0a0a 60%,rgba(10,10,10,0))}
+.cta a{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#12100e;font-weight:800;font-size:16px;border-radius:14px;padding:14px}
+.note{font-size:12px;color:var(--mute);margin-top:16px;line-height:1.8}
+.other{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.other a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;color:#cfcfcf}
+.miss{padding:40px 14px;text-align:center;color:var(--mute)}
+</style>
+<script type="application/ld+json" id="ld"></script>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">→ كل المنتجات</a>
+  <div class="brand"><span>SamyGroup</span><img src="img/Logo/sg-fb-180.png" alt="سامي جروب"></div>
+</div>
+<div class="wrap" id="app"></div>
+<div class="cta" id="cta" hidden><a id="wa" href="#" rel="noopener">اسأل عن المنتج على واتساب</a></div>
+<script src="catalog-data.js"></script>
+<script>
+(function () {
+  var AI_CARD = {
+    'electronics:1':'img/ai/honor17mini.jpg','electronics:2':'img/ai/honor17mini.jpg',
+    'home:8':'img/ai/unionair.jpg','home:9':'img/ai/deepfreezer.jpg','home:11':'img/ai/toshiba43.jpg',
+    'home:12':'img/ai/screens.jpg','home:13':'img/ai/screens.jpg','home:14':'img/ai/screens.jpg',
+    'home:15':'img/ai/washer.jpg','home:16':'img/ai/heater.jpg',
+    'sports:21':'img/ai/kenwood.jpg','sports:22':'img/ai/iron.jpg','sports:23':'img/ai/blender.jpg'
+  };
+  var SHOP_WA = '201062929804';
+  var UNCONFIRMED = ['غسالة فريش'];
+  var norm = function (t) { return String(t || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); };
+  var priceNumber = function (v) { var m = String(v || '').match(/(\d[\d,٬ ]*(?:[.٫]\d{1,2})?)/); return m ? Number(m[1].replace(/[,٬ ]/g, '').replace('٫', '.')) : null; };
+  var unconfirmed = function (p) { var t = norm(p.title); return UNCONFIRMED.some(function (x) { return t.indexOf(norm(x)) > -1; }); };
+  var priceLabel = function (p) { if (unconfirmed(p)) return 'اسأل عن السعر'; var v = String(p.price || '').trim(); return priceNumber(v) ? (/(ج\s*\.?\s*م|جنيه)/.test(v) ? v : v + ' ج.م') : 'اسأل عن السعر'; };
+  var textOf = function (p) { return [p.description || '', Array.isArray(p.specs) ? p.specs.join(' ') : (p.specs || '')].join(' '); };
+  var conditionOf = function (p) { var m = textOf(p).match(/كسر\s*زيرو|فرز\s*تاني|فرز\s*تالت|فرز\s*اول|مستعمل|جديد|زيرو/); return m ? m[0] : 'اسأل المتجر'; };
+  var warrantyOf = function (p) { var m = textOf(p).match(/ضمان\s*[^،.|]{0,22}/); return m ? m[0].trim() : 'اسأل عن الضمان'; };
+  var deliveryOf = function (p) { var m = textOf(p).match(/(توصيل|شحن)[^،.|]{0,25}/); return m ? m[0].trim() : 'اسأل عن التوصيل'; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+
+  var key = new URL(location.href).searchParams.get('p') || '';
+  var cat = key.split(':')[0], id = key.split(':')[1];
+  var group = (typeof productsByCategory !== 'undefined') && productsByCategory[cat];
+  var p = group && group.products ? group.products[id] : null;
+  var app = document.getElementById('app');
+
+  if (!p) {
+    app.innerHTML = '<div class="miss"><p>المنتج ده مش موجود أو اللينك قديم.</p><p><a href="index.html">شوف كل المنتجات</a></p></div>';
+    return;
+  }
+
+  var img = AI_CARD[key] || p.image;
+  var title = String(p.title || '').trim();
+  var price = priceLabel(p);
+  var specs = Array.isArray(p.specs) ? p.specs : String(p.specs || '').split('\n');
+  specs = specs.filter(function (s) { return String(s).trim(); });
+
+  document.title = title + ' — ' + price + ' | سامي جروب';
+  var desc = document.querySelector('meta[name=description]');
+  if (desc) desc.setAttribute('content', title + ' من سامي جروب. ' + (p.description || '') + ' السعر: ' + price + '. اسأل على واتساب عن التوفر والتوصيل.');
+  var ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute('content', title + ' | سامي جروب');
+  var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', (p.description || title) + ' — ' + price);
+  var ogi = document.querySelector('meta[property="og:image"]'); if (ogi) ogi.setAttribute('content', new URL(img, location.href).href);
+  var can = document.querySelector('link[rel=canonical]'); if (can) can.setAttribute('href', location.origin + location.pathname + '?p=' + encodeURIComponent(key));
+
+  var facts = ''
+    + '<div class="fact"><b>الحالة</b><span>' + esc(conditionOf(p)) + '</span></div>'
+    + '<div class="fact"><b>التوفر</b><span>اسأل عن التوفر</span></div>'
+    + '<div class="fact"><b>الضمان</b><span>' + esc(warrantyOf(p)) + '</span></div>';
+
+  var spin = /غسالة/.test(title) && /فريش/.test(title)
+    ? '<a class="spin" href="preview/spin-washer.html">شوف الغسالة مجسم 3D تدور 360°</a>' : '';
+
+  app.innerHTML = ''
+    + '<div class="shot"><img src="' + esc(img) + '" alt="' + esc(title) + '"></div>'
+    + '<h1>' + esc(title) + '</h1>'
+    + '<div class="price">' + esc(price) + '</div>'
+    + '<div class="facts">' + facts + '</div>'
+    + (p.description ? '<h2>الوصف</h2><p class="desc">' + esc(p.description) + '</p>' : '')
+    + (specs.length ? '<h2>المواصفات</h2><ul class="specs">' + specs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '')
+    + spin
+    + '<p class="note">السعر والتوفر بيتأكدوا على واتساب قبل الحجز. التوصيل داخل الزقازيق ومحيطها بحسب المتجر.</p>'
+    + '<div class="other"><a href="index.html">كل المنتجات</a><a href="index.html?p=' + encodeURIComponent(key) + '">افتح في المتجر</a></div>';
+
+  var msg = 'مساء الخير، هل ' + title + ' متوفر؟ ممكن أعرف السعر وحالة المنتج والضمان وتكلفة الشحن؟';
+  var wa = document.getElementById('wa');
+  wa.href = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(msg);
+  document.getElementById('cta').hidden = false;
+
+  var ld = document.getElementById('ld');
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Product', name: title,
+    description: p.description || title, image: [new URL(img, location.href).href],
+    brand: { '@type': 'Brand', name: 'سامي جروب' },
+    offers: { '@type': 'Offer', priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url: location.href, seller: { '@type': 'Organization', name: 'سامي جروب' } }
+  });
+})();
+</script>
+</body>
+</html>

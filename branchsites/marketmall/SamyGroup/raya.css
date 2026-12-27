@@ -64,3 +64,18 @@ body{background:var(--ry-bg)!important;color:var(--ry-ink)!important}
 .result-price{color:var(--ry-navy)!important}
 .empty{color:var(--ry-mute)!important}
 @media(max-width:480px){ .product-card .product-image{height:118px!important} }
+
+/* ---------- phone header: logo row + scrollable category row ---------- */
+.search-container{border:0!important}
+.search-input{outline:none!important}
+@media(max-width:640px){
+  .header .container{padding:0 10px}
+  .header .nav-wrapper{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding:8px 0 6px!important}
+  .header .logo{order:1;font-size:15px!important}
+  .header .cart-btn{order:2;margin-inline-start:auto!important}
+  .header .nav-menu{order:3;flex:0 0 100%!important;display:flex!important;gap:8px!important;overflow-x:auto!important;background:transparent!important;padding:2px 0 2px!important;margin:0!important;border:0!important}
+  .header .nav-link{white-space:nowrap!important;font-size:12.5px!important;padding:6px 11px!important;background:rgba(255,255,255,.14)!important;border-radius:999px!important}
+  .header .nav-link.active{background:#fff!important;color:#0b4da2!important}
+  .hero{padding:16px 0!important}
+  .hero-title{font-size:19px!important}
+}

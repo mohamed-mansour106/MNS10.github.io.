@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Prep · تحضير IT</title>
+<style>
+  :root{--bg:#0b1120;--card:#151d2e;--line:#26324a;--text:#e8eefc;--dim:#93a4c3;--accent:#0ea5e9;--ok:#10b981}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  h1{font-size:26px;margin:0}
+  .sub{color:var(--dim);font-size:14px;margin:4px 0 0}
+  .back{color:var(--accent);text-decoration:none;font-size:14px}
+  .bar{height:10px;background:#1c2740;border-radius:99px;overflow:hidden;margin:18px 0 6px}
+  .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#10b981);transition:width .3s}
+  .meta{display:flex;justify-content:space-between;color:var(--dim);font-size:13px}
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .lesson h2{font-size:17px;margin:0 0 4px}
+  .lesson .ch{color:var(--dim);font-size:13px;margin:0 0 10px}
+  .lesson p.task{margin:10px 0 0;font-size:14px;color:#c7d3ea}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button,.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;cursor:pointer}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .frame{position:relative;padding-top:56.25%;margin-top:12px;border-radius:12px;overflow:hidden;background:#000}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  label.done{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--dim);cursor:pointer}
+  label.done input{width:18px;height:18px;accent-color:var(--ok)}
+  .lesson.is-done{border-color:#1f6f52}
+  .lesson.is-done h2{color:var(--ok)}
+  .note{background:#12203a;border:1px solid #1e3a63;border-radius:12px;padding:12px 14px;font-size:14px;color:#bcd0ee;margin:16px 0}
+  footer{margin-top:34px;color:var(--dim);font-size:13px;text-align:center}
+
+  .track{margin:26px 0 6px;font-size:15px;color:var(--dim);letter-spacing:.3px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  details.tpl{background:#12203a;border:1px solid #1e3a63;border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14px;color:#bcd0ee}
+  details.tpl summary{cursor:pointer;font-weight:600;color:#e8eefc}
+  details.tpl ol{margin:10px 0 0;padding-inline-start:20px}
+  details.tpl li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>IT Prep</h1>
+      <p class="sub">تحضيرك لشغل IT: الانترفيو، أساسيات الدعم، الشبكات، Windows و Active Directory، والشهادة. ١٥ درس بفيديوهات من يوتيوب.</p>
+    </div>
+    <a class="back" href="../GraphicDesign/projects/LifeOSApp/index.html">رجوع لـ LOS ←</a>
+  </header>
+
+  <div class="bar"><span id="fill"></span></div>
+  <div class="meta"><span id="count">٠ / 15 دروس</span><span id="pct">0%</span></div>
+
+  <div class="note">الطريق: أساسيات الدعم ← الشبكات ← Windows و AD ← الشهادة، والانترفيو في نفس الوقت. خبرتك في الشغل الميداني والأجهزة بتنفعك هنا. كل درس: اتفرج، اعمل المطلوب، وعلّم «خلصت».</div>
+
+  <details class="tpl">
+    <summary>خطة ٦ أسابيع (انسخها في البروجيكت)</summary>
+    <ol>
+      <li><b>أسبوع ١:</b> أساسيات الدعم + قالب التذكرة. اكتب ٣ تذاكر حقيقية من مشاكل عندك.</li>
+      <li><b>أسبوع ٢:</b> الشبكات: IP، DNS، DHCP. ارسم شبكة البيت كاملة بأسمائها.</li>
+      <li><b>أسبوع ٣:</b> لاب: VirtualBox + Windows. ثبّت، واعمل مستخدمين.</li>
+      <li><b>أسبوع ٤:</b> Active Directory: OU ومجموعات وصلاحيات.</li>
+      <li><b>أسبوع ٥:</b> أسئلة الانترفيو: ١٠ إجابات مكتوبة + سجل صوتك.</li>
+      <li><b>أسبوع ٦:</b> قرار الشهادة: A+ (تكلفة/وقت) + خطة مذاكرة ٣٠ يوم.</li>
+    </ol>
+  </details>
+
+  <div id="lessons"></div>
+
+  <footer>اتعمل لـ Mohamed · البيانات والتقدم محفوظين على جهازك بس</footer>
+</div>
+<script>
+const LESSONS = [{"track": "الانترفيو", "t": "Help Desk Technician Interview Questions and Answers", "ch": "How2Become", "id": "EW7IMfWnB08", "task": "اكتب إجاباتك على ٥ أسئلة من الفيديو، كل إجابة ٤ سطور بمثال."}, {"track": "الانترفيو", "t": "Helpdesk Engineer Daily Work + Top 15 IT Support Questions", "ch": "Tech's World", "id": "QKfxbXG4wbk", "task": "اكتب يوم شغل Helpdesk كامل من الفيديو في ٦ خطوات، عشان تعرف إيه متوقع منك."}, {"track": "الانترفيو", "t": "7 Real IT Help Desk Questions a Hiring Manager Asks", "ch": "IT Edge Network", "id": "oDW5D2S_xog", "task": "جاوب على السؤالين اللي بتحس إنهم أصعب عليك، وسجّل إجابتك بصوتك."}, {"track": "أساسيات الدعم", "t": "Practical Help Desk: IT Fundamentals in 9 Hours", "ch": "The Cyber Mentors", "id": "2MvT63eZfp0", "task": "اتفرج على أول ساعتين، واكتب ١٠ مصطلحات IT بمعناها بالعربي."}, {"track": "أساسيات الدعم", "t": "Troubleshooting Basics", "ch": "ITFreeTraining", "id": "tKrkoxrY2wc", "task": "طبّق خطوات التشخيص على مشكلة عندك فعلاً (لابتوب/راوتر) واكتب الخطوات."}, {"track": "أساسيات الدعم", "t": "Troubleshooting Methodology", "ch": "Eli the Computer Guy", "id": "PeOC16IxKwg", "task": "اكتب قالب تذكرة (ticket): المشكلة، اللي جربته، النتيجة، الخطوة الجاية."}, {"track": "الشبكات", "t": "Computer Networking Course (Network+ prep)", "ch": "freeCodeCamp", "id": "qiQR5rTSshw", "task": "ارسم شبكة صغيرة على ورقة: راوتر، سويتش، ٣ أجهزة، وعنوان IP لكل واحد."}, {"track": "الشبكات", "t": "OSI Model Deep Dive", "ch": "Kunal Kushwaha", "id": "IPvYjXCsTg8", "task": "اكتب الطبقات السبع بترتيبها، ومثال واحد من شغلك على كل طبقة."}, {"track": "الشبكات", "t": "FREE CCNA 200-301 Course", "ch": "David Bombal", "id": "ywB7FH2MI9k", "task": "اتفرج على أول درسين، واكتب أوامر الـ basic config في ملف."}, {"track": "Windows و AD", "t": "Active Directory Tutorial for Beginners (30 min)", "ch": "Server Academy", "id": "nKcrVtvZvpk", "task": "اعمل جهاز وهمي (VirtualBox) وثبّت عليه Windows، واكتب الخطوات."}, {"track": "Windows و AD", "t": "Active Directory Live Lab: users, OUs, groups", "ch": "Server Academy", "id": "h0QLtup0CWQ", "task": "اعمل ٣ مستخدمين و OU واحد في اللاب بتاعك، وصوّر الشاشة."}, {"track": "Windows و AD", "t": "IT System Administrator Training for Beginners", "ch": "KELVGLOBAL", "id": "YqgX5WGwzKo", "task": "اكتب ١٠ مهام يومية لـ System Admin من الفيديو."}, {"track": "الشهادة", "t": "CompTIA A+ Full Course (31+ hours)", "ch": "howtonetwork", "id": "1CZXXNKAY5o", "task": "خطّط: مدة الفيديو ÷ ٣٠ يوم = دقايق المذاكرة اليومية."}, {"track": "الشهادة", "t": "CompTIA A+ Core 1: 50 questions with explanations", "ch": "BurningIceTech", "id": "19-m5j-rWA0", "task": "حل ٢٥ سؤال، وسجّل نسبتك، وذاكر اللي غلطت فيه بس."}, {"track": "الشهادة", "t": "CompTIA Tech+ Full Course", "ch": "Technical Institute of America", "id": "uk7uhpyNmhE", "task": "قرار: A+ ولا Tech+ الأول؟ واكتب السبب والتكلفة والوقت."}];
+const KEY = "course:it:v1";
+const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const box = document.getElementById("lessons");
+let lastTrack = null;
+
+function render(){
+  box.innerHTML = "";
+  LESSONS.forEach((l, i) => {
+    if (l.track !== lastTrack) {
+      const h = document.createElement("div");
+      h.className = "track"; h.textContent = l.track; box.appendChild(h); lastTrack = l.track;
+    }
+    const el = document.createElement("section");
+    el.className = "lesson" + (done.has(i) ? " is-done" : "");
+    el.innerHTML = `
+      <h2>${i+1}. ${l.t}</h2>
+      <p class="ch">${l.ch}</p>
+      <div class="row">
+        <button type="button" data-play="${i}">شوف الدرس</button>
+        <label class="done"><input type="checkbox" data-done="${i}" ${done.has(i)?"checked":""}> خلصت</label>
+      </div>
+      <div data-frame="${i}"></div>
+      <p class="task"><b>المطلوب:</b> ${l.task}</p>`;
+    box.appendChild(el);
+  });
+  update();
+}
+function update(){
+  const n = done.size, p = Math.round(n / LESSONS.length * 100);
+  document.getElementById("fill").style.width = p + "%";
+  document.getElementById("pct").textContent = p + "%";
+  document.getElementById("count").textContent = `${n} / ${LESSONS.length} دروس`;
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+}
+box.addEventListener("click", e => {
+  const b = e.target.closest("[data-play]");
+  if (!b) return;
+  const i = b.dataset.play, l = LESSONS[i];
+  const slot = box.querySelector(`[data-frame="${i}"]`);
+  slot.innerHTML = `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${l.id}?autoplay=1&rel=0"
+      title="${l.t}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe></div>`;
+  b.disabled = true; b.textContent = "شغال…";
+});
+box.addEventListener("change", e => {
+  const c = e.target.closest("[data-done]");
+  if (!c) return;
+  const i = Number(c.dataset.done);
+  c.checked ? done.add(i) : done.delete(i);
+  c.closest(".lesson").classList.toggle("is-done", c.checked);
+  update();
+});
+render();
+</script>
+</body>
+</html>

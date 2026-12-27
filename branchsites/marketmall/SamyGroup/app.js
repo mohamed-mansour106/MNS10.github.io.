@@ -639,5 +639,11 @@ document.addEventListener('DOMContentLoaded', () => {
     wire();
     renderAll();
     const key = new URL(location.href).searchParams.get('p');
-    if (key) openProduct(key, false);
+    if (key) openProductWhenReady(key, 0);
+
+function openProductWhenReady(key, tries) {
+    if (allProducts().some(x => x.key === key)) { openProduct(key, false); return; }
+    if (tries > 15) return;
+    setTimeout(() => openProductWhenReady(key, tries + 1), 400);
+}
 });

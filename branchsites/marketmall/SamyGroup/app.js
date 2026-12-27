@@ -321,6 +321,12 @@ function saveCart(items) {
 }
 
 /* ---------- rendering ---------- */
+const IMG_PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#161616"/><rect x="150" y="215" width="300" height="170" rx="16" fill="none" stroke="#4a4a4a" stroke-width="6"/><circle cx="300" cy="300" r="42" fill="none" stroke="#4a4a4a" stroke-width="6"/><text x="300" y="450" fill="#8a8a8a" font-size="30" text-anchor="middle" font-family="Tahoma,sans-serif">الصورة مش متاحة</text></svg>');
+document.addEventListener('error', (e) => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && !t.dataset.fb) { t.dataset.fb = '1'; t.classList.add('img-missing'); t.src = IMG_PLACEHOLDER; }
+}, true);
+
 const el = (id) => document.getElementById(id);
 
 function visibleProducts() {
@@ -357,7 +363,7 @@ function cardHtml(p) {
             <button class="fav-heart${fav ? ' active' : ''}" type="button" data-fav="${p.key}" aria-label="المفضلة" aria-pressed="${fav}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg></button>
             <div class="product-image"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>
             <div class="product-info">
-                <h3 class="product-title">${p.title}</h3>
+                <h3 class="product-title">${String(p.title || '').trim()}</h3>
                 <p class="product-desc">${p.description || ''}</p>
                 <dl class="card-facts">
                     <div><dt>الحالة</dt><dd>${conditionOf(p)}</dd></div>
@@ -399,7 +405,7 @@ function openProduct(key, push) {
     const p = allProducts().find(x => x.key === key);
     if (!p) return;
     state.current = p;
-    el('modalTitle').textContent = p.title;
+    el('modalTitle').textContent = String(p.title || '').trim();
     el('modalPrice').textContent = priceLabel(p);
     el('modalDescription').textContent = p.description || '';
     el('factCondition').textContent = conditionOf(p);

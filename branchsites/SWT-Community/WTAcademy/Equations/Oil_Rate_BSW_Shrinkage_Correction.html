@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oil Rate Calculator (BS&amp;W and Shrinkage Correction) | OilField University</title>
-    <meta name="description" content="Calculate corrected oil production rate from meter readings using either BS&amp;W correction or oil shrinkage correction. Free well testing calculator from OilField University.">
+    <meta name="description" content="Calculate corrected oil production rate from meter readings using BS&amp;W correction, oil shrinkage correction, or the full equation with meter factor, shrinkage, time interval and temperature correction K. Free well testing calculator from OilField University.">
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../AcademyStyle.css">
     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
@@ -113,8 +113,9 @@ padding:20px;
 </h2>
 
 <p style="color:var(--muted);margin-bottom:20px;">
-    Calculate corrected oil production rate using BS&W
-    or oil shrinkage correction methods.
+    Calculate corrected oil production rate using BS&W,
+    oil shrinkage, or the full equation
+    (MF &times; SF &times; V &times; 1440/t &times; (1 &minus; BS&W) &times; K).
 </p>
 
 <!-- METHOD SELECTION -->
@@ -127,6 +128,7 @@ padding:20px;
 
         <option value="bsw">Method 1 - BS&W Correction</option>
         <option value="shrinkage">Method 2 - Oil Shrinkage</option>
+        <option value="full">Method 3 - Full Equation (MF, SF, time &amp; K)</option>
 
     </select>
 </div>
@@ -244,6 +246,80 @@ padding:20px;
 
 
 <!-- ======================================
+     METHOD 3 : FULL EQUATION
+======================================= -->
+
+<div id="oil-full-section" style="display:none;">
+
+    <div style="color:#f39c12;font-size:0.9em;margin-bottom:15px;">
+        <strong>Method 3: Full Equation (Oil Rate at 60 &deg;F)</strong>
+    </div>
+
+    <div style="background:#0d1624;padding:15px;border-radius:8px;
+                margin-bottom:20px;text-align:center;overflow-x:auto;">
+
+        <div style="color:#aaa;">
+            $$Q_{Oil}=MF \times SF \times V \times \frac{1440}{t}$$
+        </div>
+
+        <div style="color:#aaa;">
+            $$\times\left(1-\frac{BS\&W}{100}\right) \times K$$
+        </div>
+
+        <div style="color:#888;font-size:0.8em;margin-top:10px;">
+            V = oil interval (bbl) &nbsp;&middot;&nbsp; t = time interval (min)
+            &nbsp;&middot;&nbsp; K = CTL, correction to 60 &deg;F
+        </div>
+
+    </div>
+
+    <div class="converter-grid">
+
+        <div class="conv-field">
+            <label>V (Oil Interval, bbl)</label>
+            <input type="number" id="full-v" value="0" step="any">
+        </div>
+
+        <div class="conv-field">
+            <label>t (Time Interval, min)</label>
+            <input type="number" id="full-t" value="15" step="any">
+        </div>
+
+        <div class="conv-field">
+            <label>MF (Meter Factor)</label>
+            <input type="number" id="full-mf" value="1" step="any">
+        </div>
+
+        <div class="conv-field">
+            <label>SF (Shrinkage Factor)</label>
+            <input type="number" id="full-sf" value="1" step="any">
+        </div>
+
+        <div class="conv-field">
+            <label>BS&W (%)</label>
+            <input type="number" id="full-bsw" value="0"
+                   min="0" max="100" step="any">
+        </div>
+
+        <div class="conv-field">
+            <label>K (CTL to 60 &deg;F)</label>
+            <input type="number" id="full-k" value="1" step="any">
+        </div>
+
+    </div>
+
+    <div style="color:#888;font-size:0.8em;margin-top:12px;line-height:1.7;">
+        Example: 10 bbl in 15 min, MF 0.98, SF 0.94, BS&amp;W 5%, K 0.985
+        &rarr; 827.53 bbl/d at 60 &deg;F.
+        <br>
+        1440 &divide; t turns the interval into a daily rate
+        (15 min = 96). BS&amp;W is typed as a percentage here (5, not 0.05).
+    </div>
+
+</div>
+
+
+<!-- ======================================
      RESULT
 ======================================= -->
 
@@ -267,6 +343,10 @@ padding:20px;
     <div id="oil-result-label"
          style="color:#aaa;font-size:0.85em;margin-top:8px;">
         Oil Rate
+    </div>
+
+    <div id="oil-result-detail"
+         style="color:#888;font-size:0.78em;margin-top:6px;line-height:1.6;">
     </div>
 
     <div id="oil-error"
@@ -299,6 +379,11 @@ padding:20px;
         <li><strong>MK:</strong> Meter constant or multiplier.</li>
         <li><strong>Oil Shrinkage:</strong> Shrinkage correction factor.</li>
         <li><strong>Meter Int Oil:</strong> Oil meter increment.</li>
+        <li><strong>V:</strong> Oil interval, the volume metered in the interval (bbl).</li>
+        <li><strong>t:</strong> Time interval (min); 1440 &divide; t converts it to a daily rate.</li>
+        <li><strong>SF:</strong> Shrinkage factor.</li>
+        <li><strong>K:</strong> Volume correction factor to 60 &deg;F (CTL). Left at 1 the result is at meter conditions, not at 60 &deg;F.</li>
+        <li><strong>BS&amp;W:</strong> Typed as a percentage in all three methods (5 = 5%).</li>
     </ul>
 
 </div>
@@ -318,9 +403,11 @@ padding:20px;
 
                             const bswSection = document.getElementById("oil-bsw-section");
                             const shrinkSection = document.getElementById("oil-shrinkage-section");
+                            const fullSection = document.getElementById("oil-full-section");
 
                             const result = document.getElementById("oil-result");
                             const resultLabel = document.getElementById("oil-result-label");
+                            const detail = document.getElementById("oil-result-detail");
                             const error = document.getElementById("oil-error");
 
 
@@ -329,9 +416,18 @@ padding:20px;
                             }
 
 
+                            function fmt(n) {
+                                return n.toLocaleString("en-US", {
+                                    minimumFractionDigits: 3,
+                                    maximumFractionDigits: 3
+                                });
+                            }
+
+
                             function calculateOilRate() {
 
                                 error.textContent = "";
+                                detail.textContent = "";
 
                                 let rate = 0;
 
@@ -363,7 +459,7 @@ padding:20px;
 
                                 }
 
-                                else {
+                                else if (method.value === "shrinkage") {
 
                                     const IntT = getValue("sh-int-t");
                                     const MK = getValue("sh-mk");
@@ -385,6 +481,49 @@ padding:20px;
 
                                 }
 
+                                else {
+
+                                    const V = getValue("full-v");
+                                    const t = getValue("full-t");
+                                    const MF = getValue("full-mf");
+                                    const SF = getValue("full-sf");
+                                    const BSW = getValue("full-bsw");
+                                    const K = getValue("full-k");
+
+                                    const values = [V, t, MF, SF, BSW, K];
+
+                                    if (values.some(v => !Number.isFinite(v))) {
+                                        error.textContent = "Please enter valid numbers in all fields.";
+                                        result.textContent = "--";
+                                        return;
+                                    }
+
+                                    if (t <= 0) {
+                                        error.textContent = "Time interval must be greater than 0 minutes.";
+                                        result.textContent = "--";
+                                        return;
+                                    }
+
+                                    if (BSW < 0 || BSW > 100) {
+                                        error.textContent = "BS&W must be between 0 and 100%.";
+                                        result.textContent = "--";
+                                        return;
+                                    }
+
+                                    const gross = V * (1440 / t);
+
+                                    rate = gross * MF * SF * (1 - BSW / 100) * K;
+
+                                    resultLabel.textContent = "Oil Rate at 60 \u00b0F (bbl/d)";
+
+                                    detail.textContent =
+                                        "Gross " + fmt(gross) + " bbl/d \u00d7 MF " + MF +
+                                        " \u00d7 SF " + SF +
+                                        " \u00d7 (1 \u2212 " + BSW + "%) \u00d7 K " + K +
+                                        " = " + fmt(rate) + " bbl/d";
+
+                                }
+
 
                                 if (!Number.isFinite(rate)) {
                                     error.textContent = "Calculation error.";
@@ -392,10 +531,7 @@ padding:20px;
                                     return;
                                 }
 
-                                result.textContent = rate.toLocaleString("en-US", {
-                                    minimumFractionDigits: 3,
-                                    maximumFractionDigits: 3
-                                });
+                                result.textContent = fmt(rate);
 
                             }
 
@@ -404,10 +540,9 @@ padding:20px;
 
                             method.addEventListener("change", function() {
 
-                                const isBSW = method.value === "bsw";
-
-                                bswSection.style.display = isBSW ? "block" : "none";
-                                shrinkSection.style.display = isBSW ? "none" : "block";
+                                bswSection.style.display = method.value === "bsw" ? "block" : "none";
+                                shrinkSection.style.display = method.value === "shrinkage" ? "block" : "none";
+                                fullSection.style.display = method.value === "full" ? "block" : "none";
 
                                 calculateOilRate();
 
@@ -417,7 +552,7 @@ padding:20px;
                             // Automatic calculation on input changes
 
                             document.querySelectorAll(
-                                "#oil-bsw-section input, #oil-shrinkage-section input"
+                                "#oil-bsw-section input, #oil-shrinkage-section input, #oil-full-section input"
                             ).forEach(input => {
 
                                 input.addEventListener("input", calculateOilRate);

@@ -241,18 +241,62 @@
       return {id:d.id,name:d.name,expiryDate:d.expiryDate,category:d.category,notes:d.notes,type:d.type,updatedAt:d.updatedAt===null?null:new Date(d.updatedAt),file};
     });
   }
+  const isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  let savePanel;
+  // On a phone the download has to come from a tap: a scripted click on a JSON blob is handed to
+  // whatever app claims the type ("Open with WPS Office") instead of being saved to Downloads.
+  function showSave(name,href,blob) {
+    if (savePanel) savePanel.remove();
+    const panel=document.createElement('div');
+    panel.id='lifeos-backup-save';
+    panel.setAttribute('role','dialog');
+    panel.setAttribute('aria-label','Save backup');
+    panel.style.cssText='position:fixed;z-index:1002;left:50%;transform:translateX(-50%);bottom:64px;width:min(420px,calc(100% - 24px));background:#161b2a;color:#f1f5f9;border:1px solid #64748b;border-radius:12px;padding:14px;font-size:13px;line-height:1.5;box-shadow:0 12px 30px rgba(0,0,0,.45)';
+    const text=document.createElement('p');
+    text.style.cssText='margin:0 0 10px';
+    text.textContent=`Backup ready: ${name}. Tap Save the file and it goes to your Downloads folder.`;
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+    const save=document.createElement('a');
+    save.href=href;save.download=name;save.textContent='Save the file';
+    save.style.cssText='flex:1 1 140px;text-align:center;text-decoration:none;background:#3b82f6;color:#fff;padding:11px;border-radius:8px;font-weight:600';
+    row.append(save);
+    const file=new File([blob],name,{type:'application/json'});
+    if (navigator.canShare?.({files:[file]})) {
+      const share=document.createElement('button');
+      share.type='button';share.textContent='Send to another app';
+      share.style.cssText='flex:1 1 140px;background:transparent;color:#f1f5f9;border:1px solid #64748b;padding:11px;border-radius:8px;font-size:13px';
+      share.addEventListener('click',()=>{navigator.share({files:[file],title:name}).catch(()=>{});});
+      row.append(share);
+    }
+    const done=document.createElement('button');
+    done.type='button';done.textContent='Done';
+    done.style.cssText='flex:0 0 70px;background:transparent;color:#94a3b8;border:1px solid #334155;padding:11px;border-radius:8px;font-size:13px';
+    done.addEventListener('click',()=>{panel.remove();savePanel=null;URL.revokeObjectURL(href);});
+    row.append(done);
+    panel.append(text,row);
+    document.body.append(panel);
+    savePanel=panel;
+  }
   async function download() {
     if(exporting.disabled)return;
     exporting.disabled=true;report('Preparing your local backup…');
     try {
       const saved=snapshot();saved.version=2;saved.vault=await snapshotVault();
-      const blob=new Blob([JSON.stringify(saved)],{type:'application/json'});
+      const blob=new Blob([JSON.stringify(saved)],{type:'application/octet-stream'});
       if (blob.size>limit) {report(storageLimitMessage);return;}
       if (!Object.keys(saved.data).length && !saved.vault.length) {report('No supported data is ready to back up. Nothing was changed.');return;}
-      const href=URL.createObjectURL(blob), a=document.createElement('a');
-      a.href=href;a.download=`LifeOS_Backup_${saved.createdAt.slice(0,10)}.json`;document.body.append(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(href),60000);
-      report(saved.skipped.length ? `Backup download started. Could not include: ${saved.skipped.join(', ')}. The original data remains on this device.` : 'Backup download started. This file is not encrypted. Keep it private.');
+      const name=`LifeOS_Backup_${saved.createdAt.slice(0,10)}.json`;
+      const href=URL.createObjectURL(blob);
+      if (isPhone) showSave(name,href,blob);
+      else {
+        const a=document.createElement('a');
+        a.href=href;a.download=name;a.rel='noopener';a.style.display='none';
+        document.body.append(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(href),60000);
+      }
+      const skipped=saved.skipped.length?` Could not include: ${saved.skipped.join(', ')}. The original data remains on this device.`:'';
+      report(isPhone ? `Backup ready.${skipped} Tap Save the file, then keep the file private.` : `Backup download started.${skipped} This file is not encrypted. Keep it private.`);
     } catch (error) {
       const message = error?.message;
       report(message===storageLimitMessage || (typeof message==='string' && message.startsWith('A Document Vault ')) ? message : 'Could not export the complete backup from this browser. No data was changed.');

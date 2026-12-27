@@ -1564,3 +1564,19 @@ body {
 .inquiry-note {
     text-align: right;
 }
+
+
+/* ---------- product detail: robust on narrow phones (2026-12-27) ---------- */
+.modal-facts > div { flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; }
+.modal-facts span { min-width: 0; word-break: break-word; }
+.modal-facts span:first-child { flex: 0 0 auto; }
+.modal-facts span:last-child { flex: 1 1 auto; text-align: left; }
+@media (max-width: 480px) {
+    .modal-facts > div { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .modal-actions .btn-buy-now { width: 100%; order: 0; }
+    .modal-actions-row { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
+    .modal-actions-row .btn-secondary { flex: none; width: 100%; }
+    .inquiry-note { display: block; width: 100%; text-align: center; order: 2; }
+    #modalSpin { height: 260px; }
+}

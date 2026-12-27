@@ -141,10 +141,13 @@
   const fillEmpty = empty => (current,incoming) => empty(current) && !empty(incoming) ? {data:incoming,added:1,kept:0} : {data:current,added:0,kept:1};
   const mergeRows = (current,incoming) => { const seen=new Set(current.map(x=>JSON.stringify(x))); const add=incoming.filter(x=>!seen.has(JSON.stringify(x))); return {data:[...current,...add],added:add.length,kept:incoming.length-add.length}; };
   const noList = v => !v.length, noKeys = v => !Object.keys(v).length, noFiles = v => !v.folders?.length && !v.files?.length;
+  // records that carry an id are matched on it, so a newer copy of the same record never doubles up
+  const rowKey = x => (x.id === undefined || x.id === null) ? 'c:' + JSON.stringify(x) : 'id:' + String(x.id);
+  const mergeRowsById = (current,incoming) => { const seen=new Set(current.map(rowKey)); const add=incoming.filter(x=>!seen.has(rowKey(x))); return {data:[...current,...add],added:add.length,kept:incoming.length-add.length}; };
   const extras = {
     lifeData: ['Daily focus log', rows(['date','type','must','growth','future','wake','study','gym','delay','rating']), mergeRows, []],
-    userPersonality: ['Personality traits', rows(['id','name','level','notes']), mergeRows, []],
-    userExperience: ['Experience', rows(['id','role','company','location','start','end','desc']), mergeRows, []],
+    userPersonality: ['Personality traits', rows(['id','name','level','notes']), mergeRowsById, []],
+    userExperience: ['Experience', rows(['id','role','company','location','start','end','desc']), mergeRowsById, []],
     userProfileInfo: ['Profile', record(['name','title','Mail','phone','archetype']), fillEmpty(noKeys), {}],
     userHealth: ['Health numbers', record(['weight','water','sleep']), fillEmpty(noKeys), {}],
     mindmapNodes: ['Mind map ideas', rows(['id','text','x','y']), fillEmpty(noList), []],

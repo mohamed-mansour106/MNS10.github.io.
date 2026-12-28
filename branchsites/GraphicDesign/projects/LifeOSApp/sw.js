@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.38-los-file-merge";
+const CACHE_VERSION = "v1.0.39-offline-first";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -64,13 +64,19 @@ const CORE_ASSETS = [
   "navigation-fix.js",
   "js/chart.umd.js",
   "fullcalendar-6.1.22.min.js",
-  "calendar-fix.js"
+  "calendar-fix.js",
+  "los-icons.css",
+  "vendor/fontawesome/webfonts/fa-solid-900.woff2",
+  "vendor/ofu-badge.js"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(STATIC_CACHE);
-    await cache.addAll(CORE_ASSETS.map(asset => new Request(new URL(asset, self.registration.scope), { cache: "reload" })));
+    const results = await Promise.allSettled(CORE_ASSETS.map(asset =>
+      cache.add(new Request(new URL(asset, self.registration.scope), { cache: "reload" }))));
+    const skipped = CORE_ASSETS.filter((asset, index) => results[index].status === "rejected");
+    if (skipped.length) console.warn("LifeOS offline cache skipped:", skipped);
     await self.skipWaiting();
   })());
 });

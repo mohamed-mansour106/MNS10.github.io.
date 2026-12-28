@@ -442,10 +442,22 @@ const CredentialVault = {
     },
 
     getIconUrl(url) {
-        if (!url || !url.includes('.')) return 'assets/icons/default-key.png';
+        if (!url || !url.includes('.')) return this.letterIcon('key');
         const cleanUrl = url.replace(/^(https?:\/\/)?(www\.)?/, '');
         const domain = cleanUrl.split('/')[0];
-        return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+        return this.letterIcon(domain);
+    },
+
+    /* Local letter tile: no network request, so the vault works offline. */
+    letterIcon(seed) {
+        const text = String(seed || '?').trim().charAt(0).toUpperCase() || '?';
+        let hash = 0;
+        for (const ch of String(seed || '')) hash = (hash * 31 + ch.charCodeAt(0)) % 360;
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
+            + '<rect width="64" height="64" rx="14" fill="hsl(' + hash + ',52%,40%)"/>'
+            + '<text x="32" y="44" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">' + text + '</text>'
+            + '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     },
 
     togglePassword() {

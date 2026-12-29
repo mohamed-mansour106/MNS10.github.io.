@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.40-offline-launch";
+const CACHE_VERSION = "v1.0.41-ai-directory-import";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 

@@ -159,6 +159,24 @@
   // records that carry an id are matched on it, so a newer copy of the same record never doubles up
   const rowKey = x => (x.id === undefined || x.id === null) ? 'c:' + JSON.stringify(x) : 'id:' + String(x.id);
   const mergeRowsById = (current,incoming) => { const seen=new Set(current.map(rowKey)); const add=incoming.filter(x=>!seen.has(rowKey(x))); return {data:[...current,...add],added:add.length,kept:incoming.length-add.length}; };
+  // AI Resources Directory: folders of tools. Additive only, matched by folder name and link.
+  const aiTool = t => fields(t,['name','desc','link']) && short(t.name) && !!t.name.trim() && t.name.length<=200 &&
+    optional(t,'desc',short) && typeof t.link==='string' && /^https:\/\/[^\s"'<>\\]+$/.test(t.link) && t.link.length<=8192;
+  const aiDirectory = v => obj(v) && Object.keys(v).length<=200 && Object.entries(v).every(([folderName,list]) =>
+    short(folderName) && !!folderName.trim() && folderName.length<=80 && Array.isArray(list) && list.length<=500 && list.every(aiTool));
+  function mergeAiDirectory(current, incoming) {
+    const data = {};
+    let added = 0, kept = 0;
+    for (const [name, list] of Object.entries(current)) data[name] = [...list];
+    for (const [name, list] of Object.entries(incoming)) {
+      if (!data[name]) data[name] = [];
+      for (const tool of list) {
+        if (data[name].some(t => t.link === tool.link)) { kept++; continue; }
+        data[name].push(tool); added++;
+      }
+    }
+    return {data, added, kept};
+  }
   const extras = {
     lifeData: ['Daily focus log', rows(['date','type','must','growth','future','wake','study','gym','delay','rating']), mergeRows, []],
     userPersonality: ['Personality traits', rows(['id','name','level','notes']), mergeRowsById, []],
@@ -168,6 +186,7 @@
     mindmapNodes: ['Mind map ideas', rows(['id','text','x','y']), fillEmpty(noList), []],
     mindmapLinks: ['Mind map links', rows(['from','to']), fillEmpty(noList), []],
     myFileData: ['File Manager links', v=>folder(v), mergeLinks, {id:'root',name:'Home',folders:[],files:[]}],
+    os_ai_directory: ['AI Resources Directory', aiDirectory, mergeAiDirectory, {}],
   };
   for (const [key,[label,check]] of Object.entries(extras)) rules[key]=[label,check];
   const status = document.getElementById('lifeos-backup-status');

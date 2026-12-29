@@ -23,11 +23,20 @@
   }
 
   if ("serviceWorker" in navigator) {
+    var pingWorker = function () {
+      /* Ask the worker to rebuild the offline copy if the phone lost it. */
+      if (!navigator.onLine) return;
+      navigator.serviceWorker.ready.then(function (ready) {
+        if (ready.active) ready.active.postMessage({ type: "ensure-offline" });
+      }).catch(function () { });
+    };
     window.addEventListener("load", function () {
       navigator.serviceWorker
         .register("sw.js")
         .then(function (registration) {
           console.log("Service worker registered:", registration.scope);
+          pingWorker();
+          window.addEventListener("online", function () { pingWorker(); });
         })
         .catch(function (error) {
           console.warn("Service worker registration failed:", error);

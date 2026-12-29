@@ -1,10 +1,11 @@
 {
-  "active": false,
-  "id": "example-1",
-  "publishedAt": "2026-01-01T00:00:00Z",
+  "active": true,
+  "id": "gas-standard-condition-rate-2026-12-29",
+  "publishedAt": "2026-12-29T14:55:00Z",
   "hours": 24,
-  "question": "Write the question here",
-  "options": ["Option A", "Option B", "Option C", "Option D"],
-  "answer": 0,
-  "explanation": "Optional short explanation shown after the visitor answers"
+  "question": "An old test separator's gas meter has its pressure and temperature correction out of service, so it records actual volume only. Over a 24-hour test it totals 240 Mcf at 300 psig and 100 °F, and the gas is dry enough to treat as ideal. What gas rate do you report at 14.7 psia and 60 °F?",
+  "options": ["5.14 MMscf/d", "4.55 MMscf/d", "4.77 MMscf/d", "5.53 MMscf/d"],
+  "answer": 2,
+  "explanation": "Convert to absolute first: 300 psig = 314.7 psia and 100 °F = 560 °R, against 14.7 psia and 520 °R at standard conditions. Standard volume = 240 × (314.7 ÷ 14.7) × (520 ÷ 560) ≈ 4,770 Mcf, so the reported rate is 4.77 MMscf/d. 5.14 skips the temperature correction, 4.55 uses 300 psia instead of 314.7, and 5.53 inverts the temperature ratio.",
+  "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-gas-standard-condition-rate-2026-12-29/OFU-QOD-2026-12-29-Gas-Hint.mp4"
 }

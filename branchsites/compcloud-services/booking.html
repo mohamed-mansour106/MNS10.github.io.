@@ -130,6 +130,8 @@
     border:1px dashed #ddd8d5; border-radius:14px; padding:14px; color:var(--ink2); font-size:13.5px; background:#fcfbfa;
   }
   .note{margin-top:12px; font-size:12.5px; color:var(--ink2)}
+  .remind{margin-top:16px; padding:14px; border-radius:16px; background:var(--sand); border:1px solid var(--hair); animation:rise .45s ease both}
+  .remind h3{margin:0 0 4px; font-size:14px; font-weight:800}
   .pulse{animation:pulse 1.6s ease-in-out infinite}
   /* Footer */
   footer{margin-top:22px; color:var(--ink2); font-size:12.5px; text-align:center; line-height:1.9}
@@ -214,7 +216,11 @@ const BIZ = {
     mode: "offers",
     openDays: [6,0,1,2,3,4],
     startHour: 7, endHour: 21, slotMinutes: 90,
-    sessions: ["كامب نجمات الصباح ٧:٣٠ ص","كامب نجمات الضحى ١٠:٣٠ ص","بعد العصر ٥:٣٠ م"],
+    sessions: [
+      { label:"كامب نجمات الصباح ٧:٣٠ ص", h:7,  m:30 },
+      { label:"كامب نجمات الضحى ١٠:٣٠ ص", h:10, m:30 },
+      { label:"بعد العصر ٥:٣٠ م",          h:17, m:30 }
+    ],
     services: [
       { id:"morning-camp", name:"عرض الصباح — كامب مرتين أسبوعيًا", detail:"١٠ أماكن فقط", price:"٥٩٠ جنيه" },
       { id:"kids",         name:"كلاسات الأطفال",                   detail:"١٠ أماكن · من ٤ لـ٧ سنوات", price:"٦٥٠ جنيه" },
@@ -265,6 +271,66 @@ function messageFor(biz){
   ].join("\n");
 }
 
+const pad2 = n => String(n).padStart(2,"0");
+const stamp = d => `${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+
+function slotTime(biz, label){
+  if(biz.sessions){ const s=biz.sessions.find(x=>x.label===label); return s?{h:s.h,m:s.m}:null; }
+  const s=slotsFor(biz).find(x=>x.label===label); return s?{h:s.h,m:s.m}:null;
+}
+function startDate(biz){
+  const day = daysFor(biz).find(d=>iso(d)===state.day);
+  const t = slotTime(biz, state.slot);
+  if(!day || !t) return null;
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate(), t.h, t.m, 0);
+}
+function eventText(biz){
+  const service = biz.services.find(s=>s.id===state.service);
+  return [
+    biz.mode==="offers" ? "حجز عرض" : "حجز موعد",
+    biz.name,
+    service ? service.name + " (" + service.price + ")" : "",
+    state.name.trim(),
+    cleanPhone(state.phone)
+  ].filter(Boolean).join(" — ");
+}
+const icsEsc = v => String(v).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+
+function icsFor(biz){
+  const start = startDate(biz);
+  if(!start) return "";
+  const end = new Date(start.getTime() + (biz.slotMinutes || 60) * 60000);
+  const lines = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CopyCode//Booking//AR","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:" + Date.now() + "@copycode.booking",
+    "DTSTAMP:" + stamp(new Date()),
+    "DTSTART;TZID=Africa/Cairo:" + stamp(start),
+    "DTEND;TZID=Africa/Cairo:" + stamp(end),
+    "SUMMARY:" + icsEsc(eventText(biz)),
+    "DESCRIPTION:" + icsEsc(messageFor(biz)),
+    "LOCATION:" + icsEsc(biz.name),
+    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:" + icsEsc("تذكير: حجزك بكرة"),"END:VALARM",
+    "BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:" + icsEsc("تذكير: حجزك بعد ساعة"),"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"
+  ];
+  return lines.join("\r\n");
+}
+
+function gcalUrl(biz){
+  const start = startDate(biz);
+  if(!start) return "#";
+  const end = new Date(start.getTime() + (biz.slotMinutes || 60) * 60000);
+  const q = new URLSearchParams({
+    action:"TEMPLATE",
+    text:eventText(biz),
+    dates: stamp(start) + "/" + stamp(end),
+    ctz:"Africa/Cairo",
+    details: messageFor(biz)
+  });
+  return "https://calendar.google.com/calendar/render?" + q.toString();
+}
+
 function render(){
   const biz = BIZ[state.biz];
   document.getElementById("hero").style.background = biz.accent;
@@ -292,7 +358,7 @@ function render(){
     <button class="chip" data-day="${iso(d)}" aria-pressed="${state.day===iso(d)}">${dayLabel(d)}</button>`).join("");
 
   const slotChips = biz.sessions
-    ? biz.sessions.map(s=>`<button class="chip" data-slot="${s}" aria-pressed="${state.slot===s}">${s}</button>`).join("")
+    ? biz.sessions.map(x=>`<button class="chip" data-slot="${x.label}" aria-pressed="${state.slot===x.label}">${x.label}</button>`).join("")
     : slots.map(s=>`<button class="chip slot" data-slot="${s.label}" ${passed(s.h,s.m)?"disabled":""} aria-pressed="${state.slot===s.label}">${s.label}</button>`).join("");
 
   const phoneInvalid = state.phone.length>0 && !phoneOk(state.phone);
@@ -341,6 +407,16 @@ function render(){
           <button class="btn btn-ghost" id="copy" type="button">انسخ الرسالة</button>
         </div>
         <p class="note">الصفحة مش بتحتفظ ببياناتك، والرسالة بتوصل على رقم النشاط مباشرة.</p>
+
+        <div class="remind">
+          <h3>فكّر نفسك قبل الميعاد</h3>
+          <p class="hint">التذكير بيتحط في تقويم الموبايل بتاعك، قبل الميعاد بيوم وقبلها بساعة.</p>
+          <div class="actions">
+            <button class="btn btn-ghost" id="ics" type="button">نزّل التذكير على التقويم</button>
+            <a class="btn btn-ghost" id="gcal" href="${gcalUrl(biz)}" target="_blank" rel="noopener">أضف على Google Calendar</a>
+          </div>
+          <p class="note">رسالة واتساب تلقائية قبل الميعاد محتاجة API مدفوع، فدي الطريقة المجانية اللي بتشتغل من غير سيرفر.</p>
+        </div>
       ` : `
         <div class="empty">كمّل ${biz.mode==="offers"?"العرض واليوم والجلسة":"الخدمة واليوم والميعاد"} والاسم ورقم موبايل صحيح (١١ رقم يبدأ بـ٠١) عشان يظهر الحجز جاهز للإرسال.</div>
       `}
@@ -354,6 +430,15 @@ function render(){
   const phoneInput=document.getElementById("phone");
   nameInput.oninput=e=>{ state.name=e.target.value; softUpdate(biz); };
   phoneInput.oninput=e=>{ state.phone=e.target.value; softUpdate(biz); };
+  const icsBtn=document.getElementById("ics");
+  if(icsBtn) icsBtn.onclick=()=>{
+    const data="data:text/calendar;charset=utf-8,"+encodeURIComponent(icsFor(biz));
+    const a=document.createElement("a");
+    a.href=data; a.download="booking-reminder.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    icsBtn.textContent="تم تنزيل التذكير ✓";
+    setTimeout(()=>{ icsBtn.textContent="نزّل التذكير على التقويم"; }, 2200);
+  };
   const copyBtn=document.getElementById("copy");
   if(copyBtn) copyBtn.onclick=async()=>{
     const text=messageFor(biz);

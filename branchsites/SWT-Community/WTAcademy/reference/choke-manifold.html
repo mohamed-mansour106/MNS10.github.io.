@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choke Manifold - Reference Page | Well Testing Dictionary</title>
+<meta name="description" content="Choke manifold in surface well testing: definition, purpose, main components, working principle, specifications, applications, operating considerations, common problems, safety, technical diagram and interview questions.">
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0b1422;--panel:#101b2e;--card:#0f1a2b;--pill:#1b2739;
+  --line:rgba(255,255,255,.10);--text:#e8eef7;--muted:#9aa9bf;
+  --accent:#f5a000;--blue:#7cc0ff;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Urbanist","Poppins","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{background:var(--panel);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:12px;padding-bottom:12px}
+header.site .brand{font-weight:800;letter-spacing:.02em;color:var(--text)}
+header.site .brand span{color:var(--accent)}
+header.site nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+header.site nav a{color:var(--muted)}
+header.site nav a:hover{color:var(--text)}
+.crumbs{font-size:13px;color:var(--muted);margin:18px 0 6px}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:6px 0 10px}
+.kicker{display:inline-block;background:rgba(245,160,0,.14);color:var(--accent);
+  border:1px solid rgba(245,160,0,.35);border-radius:999px;padding:2px 12px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lede{color:var(--muted);font-size:17px;margin:0 0 20px;max-width:70ch}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;margin:0 0 22px}
+.glance h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.glance dl{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px}
+.glance dt{color:var(--muted);font-size:14px}
+.glance dd{margin:0;font-size:14px}
+nav.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 0 8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+nav.chips a{flex:0 0 auto;background:var(--pill);border:1px solid var(--line);
+  border-radius:999px;padding:6px 13px;font-size:13px;color:var(--text);white-space:nowrap}
+nav.chips a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-size:clamp(20px,3.4vw,25px);line-height:1.25;margin:0 0 4px;scroll-margin-top:16px}
+h2 .num{color:var(--accent);font-weight:800;margin-right:10px}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:78ch}
+li{margin:0 0 8px}
+li b,.b{color:#fff}
+table{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere}
+th{color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--card)}
+tr:last-child td{border-bottom:0}
+.tablewrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:6px 0 16px}
+.tablewrap table{margin:0}
+.note{background:rgba(124,192,255,.07);border-left:3px solid var(--blue);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px;color:#d6e4f5}
+.warn{background:rgba(245,160,0,.08);border-left:3px solid var(--accent);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+figure{margin:16px 0 8px}
+figure svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;
+  background:#fff;border-radius:10px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:70ch}
+details.qa{border:1px solid var(--line);border-radius:10px;background:var(--card);
+  padding:0 14px;margin:0 0 10px}
+details.qa summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary:before{content:"Q";display:inline-block;color:var(--accent);
+  font-weight:800;margin-right:10px}
+details.qa[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.qa p{margin:0 0 12px;color:#d6e4f5}
+.srcs{font-size:14px;color:var(--muted)}
+.srcs li{margin-bottom:6px}
+footer.site{border-top:1px solid var(--line);margin-top:26px;padding:20px 0 34px;
+  font-size:14px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:underline}
+@media (max-width:640px){
+  .glance dl{grid-template-columns:1fr;gap:2px}
+  .glance dt{margin-top:8px}
+  table.resp thead{position:absolute;left:-9999px}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:6px 12px;background:var(--card)}
+  table.resp td{border:0;padding:5px 0}
+  table.resp td:before{content:attr(data-label);display:block;font-size:11px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  section{padding:18px 0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../Academy.html">OilField <span>University</span></a>
+    <nav>
+      <a href="../Dictionary.html">Well Testing Dictionary</a>
+      <a href="../Academy.html">Well Testing Academy</a>
+      <a href="../../../College/OFU.html">OFU Home</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../Academy.html">Well Testing Academy</a> &rsaquo;
+     <a href="../Dictionary.html">Well Testing Dictionary</a> &rsaquo; Choke Manifold</p>
+  <span class="kicker">Equipment reference</span>
+  <h1>Choke Manifold</h1>
+  <p class="lede">The assembly that restricts well flow and drops its pressure to something the rest of the spread can take.</p>
+  <div class="glance">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>What it is</dt><dd>An assembly for routing well flow through one or more chokes, with isolation valves and measurement points.</dd>
+      <dt>What it does</dt><dd>Creates the pressure drop between the well and the downstream equipment, and sets the flow rate the test runs at.</dd>
+      <dt>Two kinds of choke</dt><dd>A fixed choke (a selected bean) for repeatable rates, and an adjustable choke for changing the rate while flowing.</dd>
+      <dt>What it does not do</dt><dd>It does not separate phases, and it does not guarantee that solids will not be produced.</dd>
+    </dl>
+  </div>
+  <nav class="chips" aria-label="Sections">
+    <a href="#definition">1. Definition</a>
+    <a href="#purpose">2. Purpose and function</a>
+    <a href="#components">3. Main components</a>
+    <a href="#principle">4. Working principle</a>
+    <a href="#specifications">5. Specifications</a>
+    <a href="#applications">6. Applications</a>
+    <a href="#operations">7. Operational considerations</a>
+    <a href="#problems">8. Common problems</a>
+    <a href="#safety">9. Safety precautions</a>
+    <a href="#diagrams">10. Technical diagrams</a>
+    <a href="#interview">11. Interview questions</a>
+  </nav>
+  <section id="definition">
+    <h2><span class="num">1.</span>Definition</h2>
+<p>A <b>choke manifold</b> is an assembly that routes well flow through one or more chokes. A fixed choke uses a
+selected opening; an adjustable choke varies its opening. Isolation valves and measurement connections depend on the
+assembly design.</p>
+<p>It sits between the flowhead or tree and the rest of the surface spread, and it is the point where well pressure is
+brought down to a pressure the downstream equipment is designed for.</p>
+  </section>
+  <section id="purpose">
+    <h2><span class="num">2.</span>Purpose and function</h2>
+<ul>
+<li><b>Control the rate.</b> The choke is what the test is run on: a small change of opening changes rate and
+pressure across the whole spread.</li>
+<li><b>Drop the pressure safely.</b> The well may be at thousands of psi; the separator, meters and tanks are not.
+The choke is where that drop happens, deliberately.</li>
+<li><b>Protect downstream equipment</b> from pressure above its rating, together with the shutdown trips and relief
+devices on the spread.</li>
+<li><b>Give a repeatable restriction.</b> A fixed bean of a known size gives the same restriction on every run, which
+is why fixed chokes are used when a rate has to be repeated.</li>
+<li><b>Provide measurement points</b> upstream and downstream, which is how the pressure drop is read.</li>
+</ul>
+  </section>
+  <section id="components">
+    <h2><span class="num">3.</span>Main components</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Component</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-label="Component"><b>Adjustable choke</b></td><td data-label="What it does">A variable restriction, changed by a stem or a hydraulic actuator. Used to change the rate while the well is flowing.</td></tr>
+<tr><td data-label="Component"><b>Fixed choke (positive choke) and bean</b></td><td data-label="What it does">A restriction of a selected size. The bean is the replaceable part; changing the bean changes the rate in a known step.</td></tr>
+<tr><td data-label="Component"><b>Isolation valves</b></td><td data-label="What it does">Gate or plug valves that select the flow path and isolate a choke for a change.</td></tr>
+<tr><td data-label="Component"><b>Upstream and downstream gauges</b></td><td data-label="What it does">Show the pressure either side of the restriction, which is what the pressure drop is calculated from.</td></tr>
+<tr><td data-label="Component"><b>Buffer or tee and flow cross</b></td><td data-label="What it does">Takes the impact of the flow and turns it, so the choke body is not taking the erosion directly.</td></tr>
+<tr><td data-label="Component"><b>Connections</b></td><td data-label="What it does">Hammer unions, flanges or clamp hubs rated for the service. They have to match the iron on the spread.</td></tr>
+<tr><td data-label="Component"><b>Bleed and vent points</b></td><td data-label="What it does">Let pressure be released before a choke is changed or a connection broken.</td></tr>
+<tr><td data-label="Component"><b>Skid and lifting points</b></td><td data-label="What it does">Carry the assembly and let it be lifted and secured.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="principle">
+    <h2><span class="num">4.</span>Working principle</h2>
+<p>Fluid arrives at well pressure and leaves at a pressure the spread can take. The choke is a deliberate restriction
+in that path, and two things follow from it.</p>
+<h3>The pressure drop is the control</h3>
+<p>Flow rate and downstream pressure are set by how much the choke restricts the flow. Opening the choke passes more
+fluid and raises the downstream pressure; closing it does the opposite. The pressure drop is the difference between
+upstream and downstream pressure <b>on the same basis</b> &mdash; and it is not a substitute for a measured flow
+rate.</p>
+<h3>Critical flow</h3>
+<p>For gas, once the downstream pressure falls far enough below the upstream pressure (broadly around half the
+upstream absolute pressure, depending on the gas), the flow through the choke becomes <b>critical</b>: the gas
+velocity at the throat reaches sonic speed and further reductions in downstream pressure do not increase the rate.
+Under those conditions the rate depends on the upstream pressure and the choke size, which is exactly why fixed
+chokes are used to hold a rate steady while the well is cleaned up or a buildup is taken.</p>
+<div class="note">A choke restricts flow. It does not separate the phases, and it does not stop solids from being
+produced &mdash; sand and debris pass through it and erode it.</div>
+  </section>
+  <section id="specifications">
+    <h2><span class="num">5.</span>Specifications</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Item</th><th>Usually stated as</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td data-label="Item">Working pressure</td><td data-label="Usually stated as">a pressure class per the applicable standard</td><td data-label="Why it matters">The upstream side sees well pressure; the manifold has to be rated for the worst case, not the flowing pressure.</td></tr>
+<tr><td data-label="Item">Choke size</td><td data-label="Usually stated as">bean size in 64ths of an inch (and mm)</td><td data-label="Why it matters">The size is the record of the test condition; a mis-recorded bean size makes the whole test uninterpretable.</td></tr>
+<tr><td data-label="Item">Choke type</td><td data-label="Usually stated as">fixed (positive) or adjustable; manual or actuated</td><td data-label="Why it matters">Fixed for repeatable rates, adjustable for changing them while flowing.</td></tr>
+<tr><td data-label="Item">Valve types</td><td data-label="Usually stated as">gate or plug, with their rating</td><td data-label="Why it matters">Valves are for isolation and line-up, not for throttling.</td></tr>
+<tr><td data-label="Item">Connections</td><td data-label="Usually stated as">hammer union or flange size and service rating</td><td data-label="Why it matters">Mixed ratings on a spread are a hazard; the connection has to match the iron.</td></tr>
+<tr><td data-label="Item">Material and service</td><td data-label="Usually stated as">standard or sour service per NACE MR0175 / ISO 15156</td><td data-label="Why it matters">H&#8322;S service changes the material requirement, and sand changes how fast it wears.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="applications">
+    <h2><span class="num">6.</span>Applications</h2>
+<ul>
+<li><b>Well testing</b> &mdash; setting and holding the rate for flow periods, buildups and cleanup.</li>
+<li><b>Cleanup and flowback</b> &mdash; controlling the rate while solids and treatment fluids come back.</li>
+<li><b>Production</b> &mdash; a production choke does the same duty on a permanent facility.</li>
+<li><b>Well control</b> &mdash; a rig choke manifold is used to circulate the well under pressure.</li>
+<li><b>Bean-up and bean-down programmes</b> &mdash; changing the choke in steps to bring a well on or take it off
+gradually.</li>
+</ul>
+  </section>
+  <section id="operations">
+    <h2><span class="num">7.</span>Operational considerations</h2>
+<ul>
+<li><b>Change the choke in steps.</b> Big steps shock the formation, the separator and the instruments, and can bring
+sand.</li>
+<li><b>Confirm the flow path before opening.</b> Know which choke is lined up, where the flow goes, and that the
+downstream route is open.</li>
+<li><b>Read both gauges.</b> Upstream and downstream pressure together tell you what the choke is doing; one gauge
+alone does not.</li>
+<li><b>Record the bean size and the time of every change.</b> The test's interpretation depends on it.</li>
+<li><b>Watch for erosion.</b> Sand-laden flow wears the bean and the seat, so a rate that drifts with the same bean
+size is information.</li>
+<li><b>Bleed before changing a bean.</b> Isolate, bleed and confirm zero before opening the choke housing.</li>
+<li><b>Do not use isolation valves to throttle.</b> They are not designed for it and will not isolate afterwards.</li>
+</ul>
+  </section>
+  <section id="problems">
+    <h2><span class="num">8.</span>Common problems</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Symptom</th><th>Usual cause</th><th>Where to look</th></tr></thead>
+<tbody>
+<tr><td data-label="Symptom">Rate falls with the same bean size</td><td data-label="Usual cause">Bean washout or erosion, or the well itself changing.</td><td data-label="Where to look">Bean condition; upstream pressure and the well's behaviour.</td></tr>
+<tr><td data-label="Symptom">Rate will not increase when opened</td><td data-label="Usual cause">Choke already in critical flow, or a restriction downstream.</td><td data-label="Where to look">Downstream pressure; whether the downstream equipment is the limit.</td></tr>
+<tr><td data-label="Symptom">Plugged choke</td><td data-label="Usual cause">Sand, scale, hydrate or debris at the throat.</td><td data-label="Where to look">What came out when it was opened; upstream strainer and rock catcher.</td></tr>
+<tr><td data-label="Symptom">Leak at a hammer union</td><td data-label="Usual cause">Worn seal ring, not made up properly, or a mismatched union.</td><td data-label="Where to look">Union size and type; make-up condition.</td></tr>
+<tr><td data-label="Symptom">Gauge reads erratically</td><td data-label="Usual cause">Pulsation, a blocked gauge line, or a damaged gauge.</td><td data-label="Where to look">Gauge line; compare with a second point.</td></tr>
+<tr><td data-label="Symptom">Shutdown trip operates</td><td data-label="Usual cause">A pressure limit was actually reached, or a trip point is set wrong.</td><td data-label="Where to look">Which trip, at what pressure, and whether the pressure was real.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="safety">
+    <h2><span class="num">9.</span>Safety precautions</h2>
+<ul>
+<li><b>High-velocity flow.</b> The choke throat is the most eroded point in the spread; a worn body or bean is a
+pressure-boundary problem, not just a rate problem.</li>
+<li><b>Verify the line-up</b> before the well is opened, and confirm the downstream route is open and going where it
+should.</li>
+<li><b>Never break a connection under pressure.</b> Isolate, bleed and confirm zero at the gauge.</li>
+<li><b>Secure hammer unions</b> and stand clear when pressure is applied; a union that lets go is a missile.</li>
+<li><b>Sour service and sand</b> &mdash; gas detection and materials per NACE MR0175 / ISO 15156 where H&#8322;S is
+possible.</li>
+<li><b>Know the trips.</b> High and low pressure trips respond to configured conditions, and their sensing points and
+thresholds belong to the spread's own documentation.</li>
+<li><b>Hot work and ignition</b> near the manifold need permits and gas testing.</li>
+</ul>
+  </section>
+  <section id="diagrams">
+    <h2><span class="num">10.</span>Technical diagrams</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" role="img" aria-label="Educational choke manifold diagram" viewBox="0 0 720 760"><rect x="0" y="0" width="720" height="760" rx="0" fill="white" stroke="none" stroke-width="1.5"/><rect x="16" y="16" width="688" height="728" rx="0" fill="none" stroke="#18242a" stroke-width="1"/><text x="36" y="50" font-family="DejaVu Sans" font-size="29" font-weight="700" fill="#18242a" text-anchor="start">CHOKE MANIFOLD</text><text x="37" y="74" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#4e6269" text-anchor="start">An illustrative inlet manifold serves two alternative choke branches</text><text x="684" y="49" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#4e6269" text-anchor="end">OFU / DICTIONARY</text><text x="684" y="72" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#18242a" text-anchor="end">TAB–15</text><path d="M36 89 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 296H183V196H277 M183 296V391H277" fill="none" stroke="#18242a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 296H183V196H277 M183 296V391H277" fill="none" stroke="#49c4de" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M441 196H530V296H652 M441 391H530V296" fill="none" stroke="#18242a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M441 196H530V296H652 M441 391H530V296" fill="none" stroke="#247bba" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="183" cy="296" r="3.7" fill="#18242a" stroke="none" stroke-width="1.6"/><circle cx="530" cy="296" r="3.7" fill="#18242a" stroke="none" stroke-width="1.6"/><circle cx="70" cy="296" r="6" fill="#49c4de" stroke="#18242a" stroke-width="1.7"/><circle cx="652" cy="296" r="6" fill="#247bba" stroke="#18242a" stroke-width="1.7"/><text x="56" y="265" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">Common inlet</text><text x="542" y="265" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">Common outlet</text><rect x="277" y="164" width="164" height="64" rx="9" fill="#e6f1f5" stroke="#18242a" stroke-width="2"/><path d="M277 183H329L357 192H370L397 183H441V209H397L370 200H357L329 209H277Z" fill="#a0cfe1" stroke="#18242a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="359" y="257" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="middle">Fixed choke branch</text><rect x="277" y="359" width="164" height="64" rx="9" fill="#e6f1f5" stroke="#18242a" stroke-width="2"/><path d="M277 378H329L357 387H370L397 378H441V404H397L370 395H357L329 404H277Z" fill="#a0cfe1" stroke="#18242a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><text x="359" y="452" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="middle">Adjustable choke branch</text><path d="M363 350V387M352 350H374" fill="none" stroke="#18242a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="361" y="129" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#4e6269" text-anchor="middle">ONE EXAMPLE OF TWO ALTERNATIVE PATHS</text><text x="36" y="517" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#4e6269" text-anchor="start">Isolation valves, valve positions, choke settings and field hookups are omitted.</text><path d="M36 550 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="575" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">DRAWING KEY</text><path d="M36 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 600 h24" fill="none" stroke="#49c4de" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="71" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Inlet-side passages</text><path d="M266 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M266 600 h24" fill="none" stroke="#247bba" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="301" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Outlet-side passages</text><path d="M36 716 H684" fill="none" stroke="#a6b4b9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="735" font-family="DejaVu Sans" font-size="11.6" font-weight="700" fill="#4e6269" text-anchor="start">EDUCATIONAL PLATE. NOT FOR FIELD INSTALLATION OR OPERATION.</text></svg>
+<figcaption><b>Educational choke manifold diagram</b> from the Well Testing Dictionary. It shows the arrangement of
+chokes, isolation valves and the upstream and downstream paths. It is a training illustration, not an approved
+piping and instrumentation diagram and not a valve lineup. Technical source: SLB floor choke manifold product
+sheet.</figcaption>
+</figure>
+<h3>How to read it</h3>
+<ul>
+<li>Follow the flow from the inlet: which valves must be open, and which choke the path passes through.</li>
+<li>Identify the <b>two paths</b> &mdash; adjustable and fixed &mdash; and which one is lined up on a given job.</li>
+<li>Find the <b>gauges</b>: one upstream and one downstream of the restriction is what makes the pressure drop
+readable.</li>
+<li>Note what the diagram does not give you: bean size, trip settings, ratings and the approved lineup.</li>
+</ul>
+  </section>
+  <section id="interview">
+    <h2><span class="num">11.</span>Interview questions</h2>
+<details class="qa"><summary>What is the difference between a fixed and an adjustable choke?</summary>
+<p>A fixed choke has a set opening (a bean of a chosen size) and gives a repeatable restriction. An adjustable choke
+lets the opening be changed while the well is flowing.</p></details>
+<details class="qa"><summary>Why is the choke manifold important on a well test?</summary>
+<p>It is where the well's pressure is reduced to what the surface equipment can take, and it is the control that sets
+the rate the test is run at.</p></details>
+<details class="qa"><summary>What is critical flow through a choke?</summary>
+<p>For gas, when the downstream pressure is far enough below the upstream pressure, the velocity at the throat
+reaches sonic speed and the rate stops responding to further drops in downstream pressure. The rate then depends on
+upstream pressure and choke size.</p></details>
+<details class="qa"><summary>Why use a fixed choke for a buildup?</summary>
+<p>Because the restriction stays the same for the whole period, so the rate is as stable as the well allows and the
+pressure response can be interpreted.</p></details>
+<details class="qa"><summary>Does a choke separate the phases?</summary>
+<p>No. It restricts flow and creates a pressure drop; separation is the separator's job.</p></details>
+<details class="qa"><summary>What does pressure drop across a choke tell you?</summary>
+<p>The difference between upstream and downstream pressure on the same basis. It describes the restriction, but it is
+not a flow measurement.</p></details>
+<details class="qa"><summary>Why not use an isolation valve to control the rate?</summary>
+<p>It erodes the seat and trim and may not isolate when needed. Valves are for isolation and line-up.</p></details>
+<details class="qa"><summary>What happens to the choke if the well makes sand?</summary>
+<p>The bean and seat erode, the restriction changes for the same indicated size, and the rate drifts. That is why
+sand control and the upstream strainer and rock catcher matter.</p></details>
+<details class="qa"><summary>What are high and low pressure trips on a test spread?</summary>
+<p>Shutdown devices that respond to configured pressure conditions, sensed at defined points, and take a defined
+action. Their thresholds and sensing locations are specific to the spread.</p></details>
+<details class="qa"><summary>What do you record every time you change the choke?</summary>
+<p>The bean size or opening, the time, and the upstream and downstream pressure. Without that record the test cannot
+be interpreted later.</p></details>
+  </section>
+  <section id="sources">
+    <h2><span class="num">12.</span>Sources</h2>
+    <ul class="srcs">
+      <li><a href="https://www.slb.com/-/media/files/testing-services/product-sheet/floor-choke-manifold-ps.ashx" target="_blank" rel="noopener noreferrer">SLB &mdash; Floor choke manifold product sheet</a>.</li>
+      <li><a href="../Dictionary.html">Well Testing Dictionary</a> &mdash; choke manifold and pressure drop topic cards.</li>
+      <li>NACE MR0175 / ISO 15156 for materials in H&#8322;S-containing service.</li>
+    </ul>
+    <div class="warn"><b>Training content.</b> This page explains how the equipment works and what to look at.
+    It is not an operating procedure, a valve lineup or a substitute for the manufacturer's manual and the
+    approved test program. Ratings, set pressures and limits always come from the equipment datasheet and
+    the job's approved documentation.</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../Dictionary.html">Well Testing Dictionary</a> &middot;
+       <a href="../Academy.html">Well Testing Academy</a> &middot;
+       <a href="../../../College/OFU.html">OilField University</a></p>
+    <p>OilField University &mdash; free well testing training. Written for learning; verify every figure against
+       the equipment documentation before you use it on a job.</p>
+  </div>
+</footer>
+</body>
+</html>

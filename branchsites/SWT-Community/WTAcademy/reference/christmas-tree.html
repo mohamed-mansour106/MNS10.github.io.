@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Tree (Production Tree) - Reference Page | Well Testing Dictionary</title>
+<meta name="description" content="Christmas tree / production tree: definition, purpose, main components, working principle, specifications, applications, operating considerations, common problems, safety, technical diagram and interview questions.">
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0b1422;--panel:#101b2e;--card:#0f1a2b;--pill:#1b2739;
+  --line:rgba(255,255,255,.10);--text:#e8eef7;--muted:#9aa9bf;
+  --accent:#f5a000;--blue:#7cc0ff;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Urbanist","Poppins","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{background:var(--panel);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:12px;padding-bottom:12px}
+header.site .brand{font-weight:800;letter-spacing:.02em;color:var(--text)}
+header.site .brand span{color:var(--accent)}
+header.site nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+header.site nav a{color:var(--muted)}
+header.site nav a:hover{color:var(--text)}
+.crumbs{font-size:13px;color:var(--muted);margin:18px 0 6px}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:6px 0 10px}
+.kicker{display:inline-block;background:rgba(245,160,0,.14);color:var(--accent);
+  border:1px solid rgba(245,160,0,.35);border-radius:999px;padding:2px 12px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lede{color:var(--muted);font-size:17px;margin:0 0 20px;max-width:70ch}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;margin:0 0 22px}
+.glance h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.glance dl{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px}
+.glance dt{color:var(--muted);font-size:14px}
+.glance dd{margin:0;font-size:14px}
+nav.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 0 8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+nav.chips a{flex:0 0 auto;background:var(--pill);border:1px solid var(--line);
+  border-radius:999px;padding:6px 13px;font-size:13px;color:var(--text);white-space:nowrap}
+nav.chips a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-size:clamp(20px,3.4vw,25px);line-height:1.25;margin:0 0 4px;scroll-margin-top:16px}
+h2 .num{color:var(--accent);font-weight:800;margin-right:10px}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:78ch}
+li{margin:0 0 8px}
+li b,.b{color:#fff}
+table{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere}
+th{color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--card)}
+tr:last-child td{border-bottom:0}
+.tablewrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:6px 0 16px}
+.tablewrap table{margin:0}
+.note{background:rgba(124,192,255,.07);border-left:3px solid var(--blue);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px;color:#d6e4f5}
+.warn{background:rgba(245,160,0,.08);border-left:3px solid var(--accent);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+figure{margin:16px 0 8px}
+figure svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;
+  background:#fff;border-radius:10px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:70ch}
+details.qa{border:1px solid var(--line);border-radius:10px;background:var(--card);
+  padding:0 14px;margin:0 0 10px}
+details.qa summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary:before{content:"Q";display:inline-block;color:var(--accent);
+  font-weight:800;margin-right:10px}
+details.qa[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.qa p{margin:0 0 12px;color:#d6e4f5}
+.srcs{font-size:14px;color:var(--muted)}
+.srcs li{margin-bottom:6px}
+footer.site{border-top:1px solid var(--line);margin-top:26px;padding:20px 0 34px;
+  font-size:14px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:underline}
+@media (max-width:640px){
+  .glance dl{grid-template-columns:1fr;gap:2px}
+  .glance dt{margin-top:8px}
+  table.resp thead{position:absolute;left:-9999px}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:6px 12px;background:var(--card)}
+  table.resp td{border:0;padding:5px 0}
+  table.resp td:before{content:attr(data-label);display:block;font-size:11px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  section{padding:18px 0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../Academy.html">OilField <span>University</span></a>
+    <nav>
+      <a href="../Dictionary.html">Well Testing Dictionary</a>
+      <a href="../Academy.html">Well Testing Academy</a>
+      <a href="../../../College/OFU.html">OFU Home</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../Academy.html">Well Testing Academy</a> &rsaquo;
+     <a href="../Dictionary.html">Well Testing Dictionary</a> &rsaquo; Christmas Tree (Production Tree)</p>
+  <span class="kicker">Equipment reference</span>
+  <h1>Christmas Tree (Production Tree)</h1>
+  <p class="lede">The valve assembly on top of the wellhead that controls flow into or out of the well.</p>
+  <div class="glance">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>What it is</dt><dd>An assembly of valves and fittings mounted on a wellhead to control flow from or into the well. Also called a production tree.</dd>
+      <dt>Two paths</dt><dd>A vertical access bore for entry into the well, and a side (wing) flow path for production or injection.</dd>
+      <dt>Key valves</dt><dd>Master valves isolate the well, the wing valve controls the flow path, and the swab valve sits at the top of the vertical bore.</dd>
+      <dt>Not the wellhead</dt><dd>The wellhead holds the casing strings; the tree is fitted on top of it and can be changed.</dd>
+    </dl>
+  </div>
+  <nav class="chips" aria-label="Sections">
+    <a href="#definition">1. Definition</a>
+    <a href="#purpose">2. Purpose and function</a>
+    <a href="#components">3. Main components</a>
+    <a href="#principle">4. Working principle</a>
+    <a href="#specifications">5. Specifications</a>
+    <a href="#applications">6. Applications</a>
+    <a href="#operations">7. Operational considerations</a>
+    <a href="#problems">8. Common problems</a>
+    <a href="#safety">9. Safety precautions</a>
+    <a href="#diagrams">10. Technical diagrams</a>
+    <a href="#interview">11. Interview questions</a>
+  </nav>
+  <section id="definition">
+    <h2><span class="num">1.</span>Definition</h2>
+<p>A <b>Christmas tree</b> is the assembly of valves and fittings mounted on a wellhead to control flow from or into
+the well. It is also called a <b>production tree</b>.</p>
+<p>Its layout depends on the installation. A surface tree stands on the wellhead with its valves arranged around a
+vertical bore; a subsea horizontal tree arranges the main flow-control valves to the side of the vertical access
+bore. The name describes the equipment, not the direction of the well.</p>
+  </section>
+  <section id="purpose">
+    <h2><span class="num">2.</span>Purpose and function</h2>
+<ul>
+<li><b>Control flow.</b> Open, shut in or regulate the well from surface, through valves that are rated for the
+well's pressure.</li>
+<li><b>Isolate the well.</b> The master valves are the primary means of shutting the well in at surface.</li>
+<li><b>Provide access.</b> The vertical bore gives access into the well for intervention, and the wing gives the flow
+path to the flowline, the test spread or the export line.</li>
+<li><b>Give monitoring points.</b> Pressure and temperature at the tree are how the well's condition is read.</li>
+<li><b>Carry the flow-control device</b> where the design puts a choke on the tree rather than in a separate
+manifold.</li>
+</ul>
+  </section>
+  <section id="components">
+    <h2><span class="num">3.</span>Main components</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Component</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-label="Component"><b>Master valves</b><br>(lower and upper)</td><td data-label="What it does">Isolate the well at the tree. Two of them give a barrier between the well and the flow path.</td></tr>
+<tr><td data-label="Component"><b>Swab valve</b></td><td data-label="What it does">The valve at the top of the vertical access bore. Its role differs from a wing valve: it controls access from above, not the side flow path.</td></tr>
+<tr><td data-label="Component"><b>Wing valve</b></td><td data-label="What it does">Controls flow to the side outlet &mdash; the flowline, the test spread or the export route.</td></tr>
+<tr><td data-label="Component"><b>Kill wing valve</b></td><td data-label="What it does">Gives a second, separate route on the side of the tree for killing or pumping into the well.</td></tr>
+<tr><td data-label="Component"><b>Flow cross or tee</b></td><td data-label="What it does">The body that joins the vertical bore and the side outlets.</td></tr>
+<tr><td data-label="Component"><b>Gauges and monitoring points</b></td><td data-label="What it does">Read tubing or casing pressure at the tree, and give points for sampling or for a pressure recorder.</td></tr>
+<tr><td data-label="Component"><b>Tree cap</b></td><td data-label="What it does">Protects and seals the top of the vertical bore when it is not in use.</td></tr>
+<tr><td data-label="Component"><b>Actuators</b></td><td data-label="What it does">Where valves are actuated rather than manual: hydraulic or pneumatic operation, with a fail-safe position.</td></tr>
+<tr><td data-label="Component"><b>Connections</b></td><td data-label="What it does">Flanges, studded outlets, clamp hubs and ring gaskets &mdash; the joints that have to match the equipment being connected.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="principle">
+    <h2><span class="num">4.</span>Working principle</h2>
+<ol>
+<li>The tree sits on the wellhead's top connection, sealed by a ring gasket, so the wellbore is inside it.</li>
+<li>Flow leaves the tubing, passes the master valves, and turns into the side outlet at the flow cross.</li>
+<li>The <b>wing valve</b> opens the flow path to the downstream equipment; the <b>kill wing</b> provides the second
+route used for pumping into the well.</li>
+<li>The <b>vertical bore</b> above the master valves, closed by the <b>swab valve</b>, is the way in from above for
+intervention.</li>
+<li>Shutting in means closing the flow path at the tree, so pressure is held by the tree and the well is isolated
+from everything downstream.</li>
+</ol>
+<div class="note">A tree is a barrier, not a regulator. Where a choke is available, flow is controlled with the
+choke, not by part-closing a master or wing valve, which erodes the seat and leaves the valve unable to isolate
+properly.</div>
+  </section>
+  <section id="specifications">
+    <h2><span class="num">5.</span>Specifications</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Item</th><th>Usually stated as</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td data-label="Item">Working pressure</td><td data-label="Usually stated as">API 6A pressure class</td><td data-label="Why it matters">The pressure the tree can hold in service. It must cover the well's worst case, not the expected flowing pressure.</td></tr>
+<tr><td data-label="Item">Nominal size</td><td data-label="Usually stated as">bore size of the vertical and side paths</td><td data-label="Why it matters">Has to pass the tools and the flow, and match the wellhead and flowline.</td></tr>
+<tr><td data-label="Item">Temperature class</td><td data-label="Usually stated as">API 6A class letter</td><td data-label="Why it matters">Seals and materials are qualified for a range; outside it the equipment is not qualified.</td></tr>
+<tr><td data-label="Item">Material class</td><td data-label="Usually stated as">standard material class, with sour service to NACE MR0175 / ISO 15156</td><td data-label="Why it matters">H&#8322;S and CO&#8322; change what is acceptable.</td></tr>
+<tr><td data-label="Item">Product specification level</td><td data-label="Usually stated as">PSL rating</td><td data-label="Why it matters">Sets the testing and traceability behind the equipment.</td></tr>
+<tr><td data-label="Item">Valve types and actuation</td><td data-label="Usually stated as">gate or plug, manual or actuated, fail-safe position</td><td data-label="Why it matters">Determines how the tree is operated and what happens on loss of actuation supply.</td></tr>
+<tr><td data-label="Item">Outlets</td><td data-label="Usually stated as">size, type and class of each side outlet</td><td data-label="Why it matters">Connections must match the flowline, the test iron and the gauges.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="applications">
+    <h2><span class="num">6.</span>Applications</h2>
+<ul>
+<li><b>Production wells</b> &mdash; the tree is the surface control point for the life of the well.</li>
+<li><b>Injection wells</b> &mdash; the same assembly controls flow into the well.</li>
+<li><b>Well testing</b> &mdash; a test tree or flowhead does the same job for the duration of the test.</li>
+<li><b>Subsea completions</b> &mdash; a subsea tree, with its valves arranged differently, does the same duty on the
+seabed.</li>
+<li><b>Workover and intervention</b> &mdash; the vertical bore is the access route.</li>
+</ul>
+  </section>
+  <section id="operations">
+    <h2><span class="num">7.</span>Operational considerations</h2>
+<ul>
+<li><b>Equalise before opening.</b> A valve with high pressure on one side and low on the other is hard to open and
+damaging to open; equalise across it first, within the approved procedure.</li>
+<li><b>Control flow with the choke</b>, not with the tree valves.</li>
+<li><b>Know the fail-safe position</b> of every actuated valve, and what happens if the supply is lost.</li>
+<li><b>Keep the tree cap on</b> and the vertical bore closed when it is not in use.</li>
+<li><b>Monitor for leaks</b> at the connections and at the valve stems; a small weep at pressure is a finding, not a
+nuisance.</li>
+<li><b>Record valve positions</b> at the start and end of each shift, so the next crew knows the line-up.</li>
+<li><b>Protect the seats.</b> Sand-laden flow through a part-open valve cuts the seat; use the choke for control and
+the valve fully open or fully closed.</li>
+</ul>
+  </section>
+  <section id="problems">
+    <h2><span class="num">8.</span>Common problems</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Symptom</th><th>Usual cause</th><th>Where to look</th></tr></thead>
+<tbody>
+<tr><td data-label="Symptom">Valve passing when closed</td><td data-label="Usual cause">Eroded or damaged seat, debris, or a valve used for throttling.</td><td data-label="Where to look">Downstream pressure with the valve closed; service history.</td></tr>
+<tr><td data-label="Symptom">Leak at a flange or outlet</td><td data-label="Usual cause">Ring gasket wrong or damaged, torque not to specification.</td><td data-label="Where to look">Gasket type and condition; torque record.</td></tr>
+<tr><td data-label="Symptom">Stem leak</td><td data-label="Usual cause">Worn stem seals, or a packing that is not rated for the service.</td><td data-label="Where to look">Stem area with the valve operated; service and temperature.</td></tr>
+<tr><td data-label="Symptom">Handwheel will not move</td><td data-label="Usual cause">Pressure locked across the valve, corrosion, or a damaged actuator.</td><td data-label="Where to look">Pressure either side; whether equalising helps; actuator supply.</td></tr>
+<tr><td data-label="Symptom">Hydrate or wax at the tree</td><td data-label="Usual cause">Pressure drop and cooling at a restriction, with wet gas or waxy crude.</td><td data-label="Where to look">Where the restriction is, and the fluid's water and wax content.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="safety">
+    <h2><span class="num">9.</span>Safety precautions</h2>
+<ul>
+<li><b>The tree is a barrier.</b> Treat valve positions as barrier status, not as a convenience, and never leave the
+well in a state where nobody knows which barrier is in place.</li>
+<li><b>Pressure ratings and connections</b> must match the equipment being connected before flow starts.</li>
+<li><b>Sour service</b> &mdash; materials and hardness limits per NACE MR0175 / ISO 15156, plus gas detection and
+breathing protection where H&#8322;S is possible.</li>
+<li><b>Working at height</b> on a surface tree, with dropped-object controls and the right access.</li>
+<li><b>Do not open a connection under pressure.</b> Isolate, bleed and confirm.</li>
+<li><b>Ignition sources</b> near the tree and the flow path need the site's permits and gas testing.</li>
+</ul>
+  </section>
+  <section id="diagrams">
+    <h2><span class="num">10.</span>Technical diagrams</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" role="img" aria-label="Educational Christmas tree diagram" viewBox="0 0 720 760"><rect x="0" y="0" width="720" height="760" rx="0" fill="white" stroke="none" stroke-width="1.5"/><rect x="16" y="16" width="688" height="728" rx="0" fill="none" stroke="#18242a" stroke-width="1"/><text x="36" y="50" font-family="DejaVu Sans" font-size="29" font-weight="700" fill="#18242a" text-anchor="start">XMAS TREE</text><text x="37" y="74" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#4e6269" text-anchor="start">Surface tree: vertical access bore and side flow path</text><text x="684" y="49" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#4e6269" text-anchor="end">OFU / DICTIONARY</text><text x="684" y="72" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#18242a" text-anchor="end">TAB–01</text><path d="M36 89 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M314 183H404V255H511V325H404V434H314Z" fill="#dae3e7" stroke="#18242a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M358 183V433" fill="none" stroke="#18242a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M358 183V433" fill="none" stroke="#49c4de" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M358 290H511" fill="none" stroke="#18242a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M358 290H511" fill="none" stroke="#247bba" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M346 215L370 233V215L346 233Z" fill="white" stroke="#18242a" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M434 281L458 299V281L434 299Z" fill="white" stroke="#18242a" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M172 194H247L344 224" fill="none" stroke="#18242a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><text x="71" y="198" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">Swab valve</text><path d="M490 227H464L449 280" fill="none" stroke="#18242a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><text x="471" y="216" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">Production wing valve</text><path d="M292 456H317L349 429" fill="none" stroke="#18242a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><text x="115" y="462" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">Vertical access bore</text><text x="36" y="517" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#4e6269" text-anchor="start">Illustrative tree body; it does not identify the valve lineup on a particular well.</text><path d="M36 550 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="575" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">DRAWING KEY</text><path d="M36 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 600 h24" fill="none" stroke="#49c4de" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="71" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Vertical bore</text><path d="M262 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M262 600 h24" fill="none" stroke="#247bba" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="297" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Side flow passage</text><path d="M36 716 H684" fill="none" stroke="#a6b4b9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="735" font-family="DejaVu Sans" font-size="11.6" font-weight="700" fill="#4e6269" text-anchor="start">EDUCATIONAL PLATE. NOT FOR FIELD INSTALLATION OR OPERATION.</text></svg>
+<figcaption><b>Educational tree diagram</b> from the Well Testing Dictionary's surface-tree topic. It shows the
+vertical access bore and the side flow path with the valve positions. It is a training illustration, not an approved
+piping and instrumentation diagram and not a valve lineup. Technical source: SLB Energy Glossary, swab valve.</figcaption>
+</figure>
+<h3>How to read it</h3>
+<ul>
+<li>Find the <b>vertical bore</b> first: it runs from the wellhead up through the master valves to the swab valve.</li>
+<li>Then find the <b>side outlet</b>: the flow leaves through the wing valve, and the kill wing is the second route.</li>
+<li>Notice which valves are <b>in series</b> between the well and the flow path &mdash; those are the barriers, and
+their order is what a shut-in depends on.</li>
+<li>Remember what the diagram leaves out: sizes, ratings, actuation and the actual valve lineup for a job.</li>
+</ul>
+  </section>
+  <section id="interview">
+    <h2><span class="num">11.</span>Interview questions</h2>
+<details class="qa"><summary>What is the difference between a swab valve and a wing valve?</summary>
+<p>The swab valve is at the top of the vertical access bore and controls access from above. The wing valve controls
+the side flow path to the flowline or test spread. They do different jobs and are not interchangeable.</p></details>
+<details class="qa"><summary>Why are there two master valves?</summary>
+<p>So there are two barriers between the well and the downstream flow path. If one passes, the other still isolates
+the well.</p></details>
+<details class="qa"><summary>Why shouldn't you control flow with a tree valve?</summary>
+<p>Throttling erodes the seat and the trim, and a valve that has been used that way may not isolate when you need it.
+Flow is controlled with the choke.</p></details>
+<details class="qa"><summary>What is a horizontal subsea tree?</summary>
+<p>A subsea tree whose main flow-control valves are arranged to the side of the vertical access bore. The name
+describes the valve arrangement, not the direction of the wellbore.</p></details>
+<details class="qa"><summary>What is the kill wing valve for?</summary>
+<p>It gives a separate route on the side of the tree for pumping into the well, for example to kill it, independent
+of the production wing path.</p></details>
+<details class="qa"><summary>Why equalise across a valve before opening it?</summary>
+<p>Because the pressure difference loads the gate and the seat, makes the valve hard to operate, and can damage it as
+it opens.</p></details>
+<details class="qa"><summary>What does a tree cap do?</summary>
+<p>It seals and protects the top of the vertical bore when the tree is not being used for access.</p></details>
+<details class="qa"><summary>What pressure class means on a tree?</summary>
+<p>The maximum working pressure the equipment is rated for, per API 6A classes. The lowest-rated item in the pressure
+path governs the assembly.</p></details>
+<details class="qa"><summary>On a well test, what plays the tree's role?</summary>
+<p>A flowhead or test tree, made up to the wellhead or test string, providing flow control and isolation for the
+duration of the test.</p></details>
+<details class="qa"><summary>What would you check on a tree before opening the well?</summary>
+<p>That the connections and ratings match, the ring gaskets are correct, the valve lineup is known and recorded, the
+gauges work, the downstream path is open to where it should go, and the barriers are in place.</p></details>
+  </section>
+  <section id="sources">
+    <h2><span class="num">12.</span>Sources</h2>
+    <ul class="srcs">
+      <li><a href="https://glossary.slb.com/terms/s/swab_valve" target="_blank" rel="noopener noreferrer">SLB Energy Glossary &mdash; swab valve</a> (the vertical access bore and its valve).</li>
+      <li><a href="https://www.api.org/products-and-services/standards" target="_blank" rel="noopener noreferrer">API 6A</a> &mdash; wellhead and tree equipment: pressure, temperature and material classes, PSL.</li>
+      <li>NACE MR0175 / ISO 15156 for materials in H&#8322;S-containing service.</li>
+      <li><a href="../Dictionary.html">Well Testing Dictionary</a> &mdash; production tree topic cards.</li>
+    </ul>
+    <div class="warn"><b>Training content.</b> This page explains how the equipment works and what to look at.
+    It is not an operating procedure, a valve lineup or a substitute for the manufacturer's manual and the
+    approved test program. Ratings, set pressures and limits always come from the equipment datasheet and
+    the job's approved documentation.</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../Dictionary.html">Well Testing Dictionary</a> &middot;
+       <a href="../Academy.html">Well Testing Academy</a> &middot;
+       <a href="../../../College/OFU.html">OilField University</a></p>
+    <p>OilField University &mdash; free well testing training. Written for learning; verify every figure against
+       the equipment documentation before you use it on a job.</p>
+  </div>
+</footer>
+</body>
+</html>

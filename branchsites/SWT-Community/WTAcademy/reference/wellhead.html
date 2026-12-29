@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellhead - Reference Page | Well Testing Dictionary</title>
+<meta name="description" content="The wellhead in well testing and production: definition, purpose, main components, working principle, specifications, applications, operating considerations, common problems, safety and interview questions.">
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0b1422;--panel:#101b2e;--card:#0f1a2b;--pill:#1b2739;
+  --line:rgba(255,255,255,.10);--text:#e8eef7;--muted:#9aa9bf;
+  --accent:#f5a000;--blue:#7cc0ff;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Urbanist","Poppins","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{background:var(--panel);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:12px;padding-bottom:12px}
+header.site .brand{font-weight:800;letter-spacing:.02em;color:var(--text)}
+header.site .brand span{color:var(--accent)}
+header.site nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+header.site nav a{color:var(--muted)}
+header.site nav a:hover{color:var(--text)}
+.crumbs{font-size:13px;color:var(--muted);margin:18px 0 6px}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:6px 0 10px}
+.kicker{display:inline-block;background:rgba(245,160,0,.14);color:var(--accent);
+  border:1px solid rgba(245,160,0,.35);border-radius:999px;padding:2px 12px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lede{color:var(--muted);font-size:17px;margin:0 0 20px;max-width:70ch}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;margin:0 0 22px}
+.glance h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.glance dl{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px}
+.glance dt{color:var(--muted);font-size:14px}
+.glance dd{margin:0;font-size:14px}
+nav.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 0 8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+nav.chips a{flex:0 0 auto;background:var(--pill);border:1px solid var(--line);
+  border-radius:999px;padding:6px 13px;font-size:13px;color:var(--text);white-space:nowrap}
+nav.chips a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-size:clamp(20px,3.4vw,25px);line-height:1.25;margin:0 0 4px;scroll-margin-top:16px}
+h2 .num{color:var(--accent);font-weight:800;margin-right:10px}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:78ch}
+li{margin:0 0 8px}
+li b,.b{color:#fff}
+table{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere}
+th{color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--card)}
+tr:last-child td{border-bottom:0}
+.tablewrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:6px 0 16px}
+.tablewrap table{margin:0}
+.note{background:rgba(124,192,255,.07);border-left:3px solid var(--blue);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px;color:#d6e4f5}
+.warn{background:rgba(245,160,0,.08);border-left:3px solid var(--accent);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+figure{margin:16px 0 8px}
+figure svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;
+  background:#fff;border-radius:10px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:70ch}
+details.qa{border:1px solid var(--line);border-radius:10px;background:var(--card);
+  padding:0 14px;margin:0 0 10px}
+details.qa summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary:before{content:"Q";display:inline-block;color:var(--accent);
+  font-weight:800;margin-right:10px}
+details.qa[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.qa p{margin:0 0 12px;color:#d6e4f5}
+.srcs{font-size:14px;color:var(--muted)}
+.srcs li{margin-bottom:6px}
+footer.site{border-top:1px solid var(--line);margin-top:26px;padding:20px 0 34px;
+  font-size:14px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:underline}
+@media (max-width:640px){
+  .glance dl{grid-template-columns:1fr;gap:2px}
+  .glance dt{margin-top:8px}
+  table.resp thead{position:absolute;left:-9999px}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:6px 12px;background:var(--card)}
+  table.resp td{border:0;padding:5px 0}
+  table.resp td:before{content:attr(data-label);display:block;font-size:11px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  section{padding:18px 0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../Academy.html">OilField <span>University</span></a>
+    <nav>
+      <a href="../Dictionary.html">Well Testing Dictionary</a>
+      <a href="../Academy.html">Well Testing Academy</a>
+      <a href="../../../College/OFU.html">OFU Home</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../Academy.html">Well Testing Academy</a> &rsaquo;
+     <a href="../Dictionary.html">Well Testing Dictionary</a> &rsaquo; Wellhead</p>
+  <span class="kicker">Equipment reference</span>
+  <h1>Wellhead</h1>
+  <p class="lede">The assembly at the top of the well that holds the casing strings, seals the annuli and carries whatever sits on top of it.</p>
+  <div class="glance">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>What it is</dt><dd>The pressure-containing assembly at the top of a well. It supports and seals the casing strings and, as configured, supports the tubing hanger.</dd>
+      <dt>What it carries</dt><dd>The blowout preventer during drilling or completion; the production tree, a flowhead or test equipment during the operation that follows.</dd>
+      <dt>What it gives you</dt><dd>Access to each annulus, a seal between strings, a load path for casing weight, and the connection the tree or flowhead is made up to.</dd>
+      <dt>Below the tree</dt><dd>The wellhead stays in place for the life of the well; the tree is what is fitted on top of it.</dd>
+    </dl>
+  </div>
+  <nav class="chips" aria-label="Sections">
+    <a href="#definition">1. Definition</a>
+    <a href="#purpose">2. Purpose and function</a>
+    <a href="#components">3. Main components</a>
+    <a href="#principle">4. Working principle</a>
+    <a href="#specifications">5. Specifications</a>
+    <a href="#applications">6. Applications</a>
+    <a href="#operations">7. Operational considerations</a>
+    <a href="#problems">8. Common problems</a>
+    <a href="#safety">9. Safety precautions</a>
+    <a href="#diagrams">10. Technical diagrams</a>
+    <a href="#interview">11. Interview questions</a>
+  </nav>
+  <section id="definition">
+    <h2><span class="num">1.</span>Definition</h2>
+<p>The <b>wellhead</b> is the pressure-containing assembly at the top of a well. It supports and seals the casing
+strings and, as configured, supports the tubing hanger. It provides the interface for the blowout preventer during
+drilling or completion, and for the production tree or other equipment during the operation that follows.</p>
+<p>It is not one item but a stack: a casing head, one or more casing spools with hangers, a tubing spool with its
+hanger, seals, outlets and the top connection. What is on the stack depends on the well's casing programme.</p>
+  </section>
+  <section id="purpose">
+    <h2><span class="num">2.</span>Purpose and function</h2>
+<ul>
+<li><b>Suspend the casing and tubing.</b> Each string hangs from a hanger inside the wellhead; the load is carried
+by the stack and transferred to the conductor and the ground.</li>
+<li><b>Seal between strings.</b> Seals between hangers and housings isolate each annulus from the next, which is what
+keeps well pressure inside the right space.</li>
+<li><b>Give access to the annuli.</b> Outlets with valves and gauges let the annulus pressure be read and bled, and
+let fluid be circulated or injected.</li>
+<li><b>Provide the top connection.</b> The stack presents a flange, a studded connection or a clamp hub for the BOP,
+the tree, a flowhead or test equipment.</li>
+<li><b>Contain pressure.</b> Every part of the stack is a pressure boundary, rated for the pressures the well can
+present at that point.</li>
+</ul>
+  </section>
+  <section id="components">
+    <h2><span class="num">3.</span>Main components</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Component</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-label="Component"><b>Casing head</b></td><td data-label="What it does">The base of the stack. It is made up to the surface casing or conductor and carries the first hanger.</td></tr>
+<tr><td data-label="Component"><b>Casing spools and hangers</b></td><td data-label="What it does">One spool per casing string. The hanger suspends the string, and seals between the hanger and the spool isolate the annulus.</td></tr>
+<tr><td data-label="Component"><b>Tubing spool and tubing hanger</b></td><td data-label="What it does">Suspends the tubing and seals the tubing annulus. On a completed well it also carries the top of the completion.</td></tr>
+<tr><td data-label="Component"><b>Seals and seal assemblies</b></td><td data-label="What it does">Elastomer or metal seals that make each annulus tight. They are the parts most often at the centre of a leak.</td></tr>
+<tr><td data-label="Component"><b>Lockdown screws</b></td><td data-label="What it does">Hold the hangers mechanically so they cannot move with pressure or temperature changes.</td></tr>
+<tr><td data-label="Component"><b>Annulus outlets</b></td><td data-label="What it does">Valved connections on each spool, with a gauge or a monitoring point, for reading and managing annulus pressure.</td></tr>
+<tr><td data-label="Component"><b>Top connection</b></td><td data-label="What it does">Flange, studded or clamp-hub connection to the BOP, tree or flowhead. Its type, size and pressure class have to match what is being fitted.</td></tr>
+<tr><td data-label="Component"><b>Ring gaskets and studs</b></td><td data-label="What it does">The sealing and clamping elements of every flanged joint. The gasket type has to suit the flange and the service.</td></tr>
+<tr><td data-label="Component"><b>Wear bushing</b></td><td data-label="What it does">Protects the top of the stack from tool wear while drilling or working through it.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="principle">
+    <h2><span class="num">4.</span>Working principle</h2>
+<ol>
+<li>Each casing string is run and landed in its hanger; the hanger sits in the spool and the string's weight is
+transferred to the stack.</li>
+<li>Seals between the hanger and the spool close the annulus around the string, so each annulus is isolated from the
+one inside it and from the outside.</li>
+<li>Annulus outlets give a route to read that trapped pressure and, if the plan allows, to bleed or circulate it.</li>
+<li>The stack steps up in bore and down in rating according to the well's design, and the top connection presents the
+interface the next operation needs.</li>
+<li>Whatever is fitted on top &mdash; BOP, tree, flowhead &mdash; depends on the wellhead for its pressure seal and
+for its mechanical support.</li>
+</ol>
+<div class="note">Two ideas worth keeping separate: the wellhead is the <b>permanent</b> structure in the ground, and
+the tree is the <b>valve assembly</b> fitted on it to control flow. On a test job the flowhead plays that same
+top-of-well role for the duration of the test.</div>
+  </section>
+  <section id="specifications">
+    <h2><span class="num">5.</span>Specifications</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Item</th><th>Usually stated as</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td data-label="Item">Working pressure</td><td data-label="Usually stated as">API 6A pressure class &mdash; commonly 2,000 to 15,000 psi</td>
+<td data-label="Why it matters">Sets the pressure the stack can hold at each point. The rating has to cover the worst case the well can present, not the expected test pressure.</td></tr>
+<tr><td data-label="Item">Size</td><td data-label="Usually stated as">nominal bore of each spool</td>
+<td data-label="Why it matters">Has to pass the largest tool that must go through it, and has to match the hangers and the tree.</td></tr>
+<tr><td data-label="Item">Temperature class</td><td data-label="Usually stated as">API 6A class letter</td>
+<td data-label="Why it matters">Seals and materials are qualified for a temperature range; a hot or cold service outside it is a materials question.</td></tr>
+<tr><td data-label="Item">Material class</td><td data-label="Usually stated as">per the standard's material requirements, with sour service to NACE MR0175 / ISO 15156</td>
+<td data-label="Why it matters">H&#8322;S changes which steels and hardnesses are acceptable.</td></tr>
+<tr><td data-label="Item">Product specification level</td><td data-label="Usually stated as">PSL rating</td>
+<td data-label="Why it matters">Sets how much testing and traceability the equipment has been through.</td></tr>
+<tr><td data-label="Item">Outlets and top connection</td><td data-label="Usually stated as">size, type and pressure class of each</td>
+<td data-label="Why it matters">Mismatched connections are a rig-floor problem, and a wrong ring gasket is a leak.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warn">Never take a rating from another well or another stack. Use the wellhead drawing and the
+manufacturer's data for the actual equipment on the well.</div>
+  </section>
+  <section id="applications">
+    <h2><span class="num">6.</span>Applications</h2>
+<ul>
+<li><b>Drilling</b> &mdash; carries the BOP stack and provides the annulus access used for well control.</li>
+<li><b>Completion</b> &mdash; suspends the tubing and seals the tubing annulus.</li>
+<li><b>Production</b> &mdash; carries the production tree for the life of the well.</li>
+<li><b>Well testing</b> &mdash; the top connection carries a flowhead or test tree instead of a production tree.</li>
+<li><b>Workover and intervention</b> &mdash; the same connection points are used again for the next operation.</li>
+</ul>
+  </section>
+  <section id="operations">
+    <h2><span class="num">7.</span>Operational considerations</h2>
+<ul>
+<li><b>Know the rating at each point in the stack.</b> The top of the wellhead and the equipment fitted to it must
+match, and the lowest rating in the path governs.</li>
+<li><b>Use the right ring gasket.</b> The gasket has to suit the flange type, the pressure class and the service; a
+wrong gasket can look made up and still leak.</li>
+<li><b>Torque to the specification</b> with the specified pattern, and record it. Studs that are under-torqued leak
+and studs that are over-torqued fail.</li>
+<li><b>Watch the annulus pressures.</b> A rising annulus pressure is information: it can be thermal expansion,
+a seal passing, or communication from the formation.</li>
+<li><b>Do not break a connection under pressure.</b> Isolate, bleed and confirm before any joint is opened.</li>
+<li><b>Keep the stack clean and protected</b> when equipment is off it, and cap or cover open connections.</li>
+<li><b>Confirm hangers are landed and locked</b> before the next string or the tree goes on.</li>
+</ul>
+  </section>
+  <section id="problems">
+    <h2><span class="num">8.</span>Common problems</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Symptom</th><th>Usual cause</th><th>Where to look</th></tr></thead>
+<tbody>
+<tr><td data-label="Symptom">Leak at a flange</td><td data-label="Usual cause">Wrong or damaged ring gasket, insufficient or uneven torque, damaged flange face.</td><td data-label="Where to look">Gasket type against the flange; stud torque record; the flange face.</td></tr>
+<tr><td data-label="Symptom">Rising annulus pressure</td><td data-label="Usual cause">Thermal expansion, a passing seal, or communication behind casing.</td><td data-label="Where to look">Which annulus, how fast it rises, and whether it stabilises when bled.</td></tr>
+<tr><td data-label="Symptom">Seal leak at a hanger</td><td data-label="Usual cause">Seal damaged on installation, or not energised.</td><td data-label="Where to look">Installation record; whether the leak appeared at make-up or later.</td></tr>
+<tr><td data-label="Symptom">Corroded or seized studs</td><td data-label="Usual cause">Long service without maintenance, and weather.</td><td data-label="Where to look">Stud condition before make-up; do not force a seized stud.</td></tr>
+<tr><td data-label="Symptom">Outlet valve passing</td><td data-label="Usual cause">Seat damage, debris, or a valve not rated for the service.</td><td data-label="Where to look">Valve type and rating; whether the downstream side is building pressure.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="safety">
+    <h2><span class="num">9.</span>Safety precautions</h2>
+<ul>
+<li><b>Pressure containment is the whole point.</b> Every joint on the stack is a pressure boundary; a connection
+that is not made up properly is a hazard to everyone on the floor.</li>
+<li><b>Verify ratings before the operation</b>, including the equipment fitted on top of the wellhead.</li>
+<li><b>Sour service.</b> Where H&#8322;S is expected, materials follow NACE MR0175 / ISO 15156 and the site's gas
+detection rules apply.</li>
+<li><b>Dropped objects and working at height.</b> The stack is worked on from a rig floor and from above; tools and
+studs fall.</li>
+<li><b>Do not stand in line with an open connection</b> while pressure is being bled or a joint is being broken.</li>
+<li><b>Hot work and ignition sources</b> near an open wellbore need the site's permit and gas testing.</li>
+</ul>
+  </section>
+  <section id="diagrams">
+    <h2><span class="num">10.</span>Technical diagrams</h2>
+<p>There is no separate diagram for the wellhead on this page, because the diagram that matters is the one of the
+whole top-of-well arrangement: casing strings and hangers inside the stack, with the tree on top. The Dictionary's
+<b>Christmas tree</b> diagram shows the assembly that is fitted to the wellhead, and the
+<a href="christmas-tree.html">Christmas tree reference page</a> explains how the two fit together.</p>
+<h3>What to look for in a wellhead drawing</h3>
+<ul>
+<li>The <b>order of the spools</b> and which casing string hangs in each one.</li>
+<li>The <b>rating of each section</b> &mdash; the stack is not one pressure class from top to bottom.</li>
+<li>The <b>annulus outlets</b>: which annulus each one reaches, and what is fitted on it.</li>
+<li>The <b>top connection</b> and what it is being made up to on this job.</li>
+</ul>
+  </section>
+  <section id="interview">
+    <h2><span class="num">11.</span>Interview questions</h2>
+<details class="qa"><summary>What is the difference between a wellhead and a Christmas tree?</summary>
+<p>The wellhead is the permanent assembly at the top of the well that supports and seals the casing strings and
+carries the tubing hanger. The Christmas tree is the valve assembly fitted on top of the wellhead to control flow
+into or out of the well.</p></details>
+<details class="qa"><summary>What does the wellhead support?</summary>
+<p>The casing strings, through their hangers, and the tubing hanger as configured. The weight is transferred through
+the stack to the conductor and the ground.</p></details>
+<details class="qa"><summary>Why does a wellhead have annulus outlets?</summary>
+<p>To read and manage the pressure in each annulus, and to give a route for bleeding, circulating or injecting.
+Without them you cannot tell what is happening between the strings.</p></details>
+<details class="qa"><summary>What does a rising annulus pressure tell you?</summary>
+<p>It is a symptom, not a diagnosis: thermal expansion of trapped fluid, a seal passing, or communication from the
+formation. How fast it rises and whether it rebuilds after being bled is what points to the cause.</p></details>
+<details class="qa"><summary>Why does the ring gasket type matter?</summary>
+<p>Because the seal depends on the gasket matching the flange profile, the pressure class and the service. A gasket
+of the wrong type can be made up and still not seal.</p></details>
+<details class="qa"><summary>What is the lowest rating that governs a stack?</summary>
+<p>The lowest pressure rating anywhere in the pressure path, including the equipment fitted on top. A high-rated
+tree on a lower-rated top connection does not raise the limit.</p></details>
+<details class="qa"><summary>What is a wear bushing for?</summary>
+<p>To protect the inside of the wellhead from wear while tools and pipe are run through it during drilling or
+workover.</p></details>
+<details class="qa"><summary>What is sour service and why does it change the equipment?</summary>
+<p>Service containing H&#8322;S. It can crack susceptible steels, so material selection and hardness limits follow
+NACE MR0175 / ISO 15156 rather than ordinary carbon steel practice.</p></details>
+<details class="qa"><summary>On a well test, what takes the place of the production tree?</summary>
+<p>A flowhead or a test tree, made up to the wellhead or test string. It provides the same top-of-well flow and
+isolation functions for the duration of the test.</p></details>
+<details class="qa"><summary>What do you check before making up a connection on the wellhead?</summary>
+<p>That the connection is isolated and bled, that the ring gasket is the correct type and undamaged, that the studs
+and nuts are clean and correct, and that the torque values and pattern are known.</p></details>
+  </section>
+  <section id="sources">
+    <h2><span class="num">12.</span>Sources</h2>
+    <ul class="srcs">
+      <li><a href="https://www.api.org/products-and-services/standards" target="_blank" rel="noopener noreferrer">API standards</a> &mdash; API 6A for wellhead and tree equipment (pressure classes, temperature and material classes, PSL).</li>
+      <li>NACE MR0175 / ISO 15156 for materials in H&#8322;S-containing service.</li>
+      <li><a href="../Dictionary.html">Well Testing Dictionary</a> &mdash; wellhead and casing topic cards.</li>
+      <li><a href="christmas-tree.html">Christmas tree reference page</a> &mdash; the assembly fitted on the wellhead.</li>
+    </ul>
+    <div class="warn"><b>Training content.</b> This page explains how the equipment works and what to look at.
+    It is not an operating procedure, a valve lineup or a substitute for the manufacturer's manual and the
+    approved test program. Ratings, set pressures and limits always come from the equipment datasheet and
+    the job's approved documentation.</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../Dictionary.html">Well Testing Dictionary</a> &middot;
+       <a href="../Academy.html">Well Testing Academy</a> &middot;
+       <a href="../../../College/OFU.html">OilField University</a></p>
+    <p>OilField University &mdash; free well testing training. Written for learning; verify every figure against
+       the equipment documentation before you use it on a job.</p>
+  </div>
+</footer>
+</body>
+</html>

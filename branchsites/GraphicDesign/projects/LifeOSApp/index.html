@@ -2104,9 +2104,52 @@
         <!-- ─────────────────────────────────────────────── -->
         <section id="focus" class="tab-content">
             <h1>🎯 Focus Mode</h1>
+
+            <!-- Today, this week and the streak -->
+            <div class="focus-stats" id="focus-stats">
+                <div class="focus-stat"><span class="focus-stat__label">Today</span><strong class="focus-stat__value" id="focus-today">0m</strong></div>
+                <div class="focus-stat"><span class="focus-stat__label">This week</span><strong class="focus-stat__value" id="focus-week">0m</strong></div>
+                <div class="focus-stat"><span class="focus-stat__label">Streak</span><strong class="focus-stat__value" id="focus-streak">0 days</strong></div>
+            </div>
+
+            <div class="focus-goal-card">
+                <div class="focus-goal-head">
+                    <span id="focus-goal-text">Daily goal · 50m</span>
+                    <button type="button" class="focus-mini" id="focus-goal-edit">Change</button>
+                </div>
+                <div class="focus-goal-track"><div class="focus-goal-fill" id="focus-goal-fill"></div></div>
+                <div class="focus-goal-note" id="focus-goal-note"></div>
+                <div class="focus-inline" id="focus-goal-edit-box" hidden>
+                    <input type="number" id="focus-goal-input" min="5" max="720" step="5" inputmode="numeric" aria-label="Daily goal in minutes">
+                    <button type="button" class="focus-mini" id="focus-goal-save">Save</button>
+                </div>
+            </div>
+
             <div class="pomodoro-container">
+                <div class="focus-phase" id="focus-phase">Focus</div>
                 <div id="timer-display">25:00</div>
+
+                <div class="focus-chips" id="focus-chips" role="group" aria-label="Session length in minutes">
+                    <button type="button" class="focus-chip" data-minutes="25">25</button>
+                    <button type="button" class="focus-chip" data-minutes="50">50</button>
+                    <button type="button" class="focus-chip" id="focus-chip-custom">Custom</button>
+                </div>
+                <div class="focus-inline" id="focus-custom" hidden>
+                    <input type="number" id="focus-custom-minutes" min="1" max="180" inputmode="numeric" aria-label="Session length in minutes" placeholder="Minutes">
+                    <button type="button" class="focus-mini" id="focus-custom-save">OK</button>
+                </div>
+
+                <label class="focus-target-label" for="focus-target">Working on</label>
+                <select id="focus-target" class="focus-target"><option value="">Nothing selected</option></select>
+
                 <button id="start-btn">Start Session</button>
+                <button type="button" class="focus-reset" id="focus-reset-btn">Reset</button>
+                <p class="focus-cycle" id="focus-cycle">Session 1 of 4 · long break after 4</p>
+            </div>
+
+            <div class="focus-week-targets" id="focus-week-targets" hidden>
+                <h3>Time recorded this week</h3>
+                <ul id="focus-target-list"></ul>
             </div>
         </section>
 

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1.0.41-ai-directory-import";
+const CACHE_VERSION = "v1.0.42-focus-mode";
 const STATIC_CACHE = `lifeos-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `lifeos-runtime-${CACHE_VERSION}`;
 
@@ -119,6 +119,27 @@ const fillCache = async () => {
   const skipped = rest.filter((asset, index) => results[index].status === "rejected");
   if (skipped.length) console.warn("LifeOS offline cache skipped:", skipped);
 };
+
+// The phone can lose this cache (Chrome clears site data when storage runs low).
+// The app asks the worker to check on every online open, so the offline copy
+// rebuilds itself instead of leaving the app with a network error page.
+const ensureOffline = async () => {
+  const cache = await caches.open(STATIC_CACHE);
+  const shell = await cache.match(new URL("index.html", self.registration.scope), { ignoreSearch: true });
+  if (shell) return false;
+  for (const asset of ["./", "index.html"]) {
+    try { await cache.add(new Request(new URL(asset, self.registration.scope), { cache: "reload" })); }
+    catch (error) { console.warn("LifeOS offline repair skipped:", asset, error); }
+  }
+  await fillCache();
+  return true;
+};
+
+self.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || data.type !== "ensure-offline") return;
+  event.waitUntil(ensureOffline());
+});
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {

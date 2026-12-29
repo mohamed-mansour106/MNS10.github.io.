@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Filter Unit - Reference Page | Well Testing Dictionary</title>
+<meta name="description" content="The water filter unit in well testing: definition, purpose, main components, working principle, specifications, applications, operating considerations, common problems, safety and interview questions.">
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0b1422;--panel:#101b2e;--card:#0f1a2b;--pill:#1b2739;
+  --line:rgba(255,255,255,.10);--text:#e8eef7;--muted:#9aa9bf;
+  --accent:#f5a000;--blue:#7cc0ff;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Urbanist","Poppins","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{background:var(--panel);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:12px;padding-bottom:12px}
+header.site .brand{font-weight:800;letter-spacing:.02em;color:var(--text)}
+header.site .brand span{color:var(--accent)}
+header.site nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+header.site nav a{color:var(--muted)}
+header.site nav a:hover{color:var(--text)}
+.crumbs{font-size:13px;color:var(--muted);margin:18px 0 6px}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:6px 0 10px}
+.kicker{display:inline-block;background:rgba(245,160,0,.14);color:var(--accent);
+  border:1px solid rgba(245,160,0,.35);border-radius:999px;padding:2px 12px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lede{color:var(--muted);font-size:17px;margin:0 0 20px;max-width:70ch}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;margin:0 0 22px}
+.glance h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.glance dl{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px}
+.glance dt{color:var(--muted);font-size:14px}
+.glance dd{margin:0;font-size:14px}
+nav.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 0 8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+nav.chips a{flex:0 0 auto;background:var(--pill);border:1px solid var(--line);
+  border-radius:999px;padding:6px 13px;font-size:13px;color:var(--text);white-space:nowrap}
+nav.chips a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-size:clamp(20px,3.4vw,25px);line-height:1.25;margin:0 0 4px;scroll-margin-top:16px}
+h2 .num{color:var(--accent);font-weight:800;margin-right:10px}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:78ch}
+li{margin:0 0 8px}
+li b,.b{color:#fff}
+table{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere}
+th{color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--card)}
+tr:last-child td{border-bottom:0}
+.tablewrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:6px 0 16px}
+.tablewrap table{margin:0}
+.note{background:rgba(124,192,255,.07);border-left:3px solid var(--blue);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px;color:#d6e4f5}
+.warn{background:rgba(245,160,0,.08);border-left:3px solid var(--accent);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+figure{margin:16px 0 8px}
+figure svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;
+  background:#fff;border-radius:10px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:70ch}
+details.qa{border:1px solid var(--line);border-radius:10px;background:var(--card);
+  padding:0 14px;margin:0 0 10px}
+details.qa summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary:before{content:"Q";display:inline-block;color:var(--accent);
+  font-weight:800;margin-right:10px}
+details.qa[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.qa p{margin:0 0 12px;color:#d6e4f5}
+.srcs{font-size:14px;color:var(--muted)}
+.srcs li{margin-bottom:6px}
+footer.site{border-top:1px solid var(--line);margin-top:26px;padding:20px 0 34px;
+  font-size:14px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:underline}
+@media (max-width:640px){
+  .glance dl{grid-template-columns:1fr;gap:2px}
+  .glance dt{margin-top:8px}
+  table.resp thead{position:absolute;left:-9999px}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:6px 12px;background:var(--card)}
+  table.resp td{border:0;padding:5px 0}
+  table.resp td:before{content:attr(data-label);display:block;font-size:11px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  section{padding:18px 0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../Academy.html">OilField <span>University</span></a>
+    <nav>
+      <a href="../Dictionary.html">Well Testing Dictionary</a>
+      <a href="../Academy.html">Well Testing Academy</a>
+      <a href="../../../College/OFU.html">OFU Home</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../Academy.html">Well Testing Academy</a> &rsaquo;
+     <a href="../Dictionary.html">Well Testing Dictionary</a> &rsaquo; Water Filter Unit</p>
+  <span class="kicker">Equipment reference</span>
+  <h1>Water Filter Unit</h1>
+  <p class="lede">Filtration is a specification, not a gesture: the water has to reach the quality the equipment downstream needs.</p>
+  <div class="glance">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>What it is</dt><dd>A filtration package, usually skid-mounted, that removes particles from water used on the test: for pumps, flushing, cooling or washdown.</dd>
+      <dt>Why it matters</dt><dd>Particles wear pump seals, plug small passages and instruments, and spoil anything the water is meant to clean.</dd>
+      <dt>What sets the duty</dt><dd>The required water quality, the flow, the particle size and load, and the compatibility of the elements with the fluid.</dd>
+      <dt>The number that gets misread</dt><dd>A micron rating alone says nothing about how much of that size is removed. Efficiency and test basis belong with it.</dd>
+    </dl>
+  </div>
+  <nav class="chips" aria-label="Sections">
+    <a href="#definition">1. Definition</a>
+    <a href="#purpose">2. Purpose and function</a>
+    <a href="#components">3. Main components</a>
+    <a href="#principle">4. Working principle</a>
+    <a href="#specifications">5. Specifications</a>
+    <a href="#applications">6. Applications</a>
+    <a href="#operations">7. Operational considerations</a>
+    <a href="#problems">8. Common problems</a>
+    <a href="#safety">9. Safety precautions</a>
+    <a href="#diagrams">10. Technical diagrams</a>
+    <a href="#interview">11. Interview questions</a>
+  </nav>
+  <section id="definition">
+    <h2><span class="num">1.</span>Definition</h2>
+<p>A <b>water filter unit</b> is a filtration assembly that brings water to the quality required by its downstream use.
+On a well test that water may be used for testing and flushing lines, for cooling, for washdown, or as a supply to
+equipment that will not tolerate solids. The unit is usually a skid or a frame carrying one or more housings, their
+elements, a manifold with isolation and drain valves, and pressure gauges or transmitters across the elements.</p>
+<p>It is a different item from the process-side strainer or rock catcher. Those protect equipment from what the well
+produces. A water filter unit treats a utility stream to a stated quality, and its performance is judged against that
+quality, not against what it catches.</p>
+  </section>
+  <section id="purpose">
+    <h2><span class="num">2.</span>Purpose and function</h2>
+<ul>
+<li><b>Protect pumps and seals.</b> Abrasive particles shorten the life of pump internals, mechanical seals and
+injectors.</li>
+<li><b>Protect small passages and instruments.</b> Orifice plates, gauges, valves and sample points are easily plugged
+by material that a coarse screen passes.</li>
+<li><b>Deliver usable water.</b> Flushing and washdown only work if the water is cleaner than what it is meant to
+remove.</li>
+<li><b>Protect the job.</b> Contaminated water introduced into a clean system undoes cleaning that has already been
+done.</li>
+</ul>
+  </section>
+  <section id="components">
+    <h2><span class="num">3.</span>Main components</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Component</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-label="Component">Filter housings</td><td data-label="Function">Hold the elements and contain the pressure. Rated for the unit's design pressure.</td></tr>
+<tr><td data-label="Component">Elements</td><td data-label="Function">Cartridges, bags or media that remove the particles. The rating is stated with its efficiency and test basis.</td></tr>
+<tr><td data-label="Component">Manifold and valves</td><td data-label="Function">Route water to and from the housings and allow one to be isolated for a change-out.</td></tr>
+<tr><td data-label="Component">Differential pressure indication</td><td data-label="Function">Shows element loading, and tells you when the change-out point is reached.</td></tr>
+<tr><td data-label="Component">Drain and vent</td><td data-label="Function">Empty and relieve the housings before they are opened.</td></tr>
+<tr><td data-label="Component">Skid or frame</td><td data-label="Function">Carries the assembly and its piping; keeps the unit movable and its connections in one place.</td></tr>
+<tr><td data-label="Component">Supply pump (where fitted)</td><td data-label="Function">Provides the flow and pressure the duty needs, sized with the filters' pressure drop in mind.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="principle">
+    <h2><span class="num">4.</span>Working principle</h2>
+<p>Water passes through the element and particles are held on its surface, inside its depth, or both. <b>Surface
+filtration</b> collects on the upstream face and the pressure drop climbs steadily; <b>depth filtration</b> traps
+particles within the medium and can hold more before the drop rises. Either way, the open area falls as the element
+loads and the differential pressure rises at constant flow.</p>
+<p>Two ratings are used, and they are not interchangeable. A <b>nominal</b> rating describes a particle size the
+element is expected to retain in some proportion; an <b>absolute</b> rating describes a size above which essentially
+all particles are retained on a defined test. A number on its own, without its basis and the removal efficiency, does
+not tell you what the element will do.</p>
+<div class="note"><b>Staged filtration.</b> A coarse stage ahead of a fine one keeps the fine element from carrying the
+whole solids load, which extends its life and protects it from being blinded early. How many stages and which sizes
+come from the required quality and the incoming water, not from habit.</div>
+  </section>
+  <section id="specifications">
+    <h2><span class="num">5.</span>Specifications</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Parameter</th><th>What to establish</th></tr></thead>
+<tbody>
+<tr><td data-label="Parameter">Micron rating and basis</td><td data-label="Detail">Nominal or absolute, with the removal efficiency and the test method stated.</td></tr>
+<tr><td data-label="Parameter">Flow rate</td><td data-label="Detail">Rated flow against clean pressure drop, and the flow at the change-out limit.</td></tr>
+<tr><td data-label="Parameter">Dirt-holding capacity</td><td data-label="Detail">How much solids the element takes before the allowed drop is reached.</td></tr>
+<tr><td data-label="Parameter">Maximum differential pressure</td><td data-label="Detail">The change-out point and the collapse limit of the element; they are not the same figure.</td></tr>
+<tr><td data-label="Parameter">Housing pressure rating</td><td data-label="Detail">Design pressure of housings and manifold, with the connections that match the site.</td></tr>
+<tr><td data-label="Parameter">Material compatibility</td><td data-label="Detail">Housing, seals and element media against the water: salinity, chlorides, temperature, any treatment chemicals.</td></tr>
+<tr><td data-label="Parameter">Temperature rating</td><td data-label="Detail">Of element and housing at the temperature the water actually reaches.</td></tr>
+<tr><td data-label="Parameter">Number of stages</td><td data-label="Detail">Coarse and fine arrangement, and whether the stages are in one housing or separate ones.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="applications">
+    <h2><span class="num">6.</span>Applications</h2>
+<ul>
+<li><b>Supply to test pumps.</b> Protecting seals and internals from abrasive solids in the supply water.</li>
+<li><b>Flushing and cleaning.</b> Where the water has to be cleaner than the contamination it is removing.</li>
+<li><b>Cooling water.</b> Keeping passages and small-bore lines clear.</li>
+<li><b>Washdown and utility points.</b> Improving water that will be used on equipment or surfaces.</li>
+<li><b>Water for instrumentation and sampling.</b> Where a plugged line would lose a reading.</li>
+<li><b>Ahead of small-bore orifices and valves.</b> The places a particle does the most damage per gram.</li>
+</ul>
+  </section>
+  <section id="operations">
+    <h2><span class="num">7.</span>Operational considerations</h2>
+<ul>
+<li><b>Know the change-out differential pressure</b> and read it at known flow. Change elements on that figure, not on
+appearance or convenience.</li>
+<li><b>Isolate, vent and drain before opening a housing.</b> Confirm it is depressurised; a housing holds pressure on
+both sides of the element.</li>
+<li><b>Fit the correct element.</b> Same rating, same basis, right size, seals in place, correctly seated. A
+mis-seated cartridge lets water past and looks like a filter that is working.</li>
+<li><b>Flush after a change-out</b> before the water goes to the equipment, and check for element material or debris
+being carried forward.</li>
+<li><b>Record the drop, the flow and the interval.</b> A shortening interval is telling you something about the supply
+water.</li>
+<li><b>Do not run with the bypass open.</b> If the unit has one, an open bypass means unfiltered water downstream while
+everything looks normal.</li>
+</ul>
+  </section>
+  <section id="problems">
+    <h2><span class="num">8.</span>Common problems</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Symptom</th><th>Possible cause and what to check</th></tr></thead>
+<tbody>
+<tr><td data-label="Symptom">Rising differential pressure</td><td data-label="Check">Element loading, or a flow increase. Compare at the same rate.</td></tr>
+<tr><td data-label="Symptom">Particles downstream of the unit</td><td data-label="Check">Element rating too coarse, damaged or mis-seated element, bypass open, or seals passing.</td></tr>
+<tr><td data-label="Symptom">Element collapses or ruptures</td><td data-label="Check">Differential pressure allowed past the element's limit, or a surge in flow.</td></tr>
+<tr><td data-label="Symptom">Change-outs far too frequent</td><td data-label="Check">Supply water dirtier than assumed, no coarse pre-stage, or a housing too small for the flow.</td></tr>
+<tr><td data-label="Symptom">Water quality fine then suddenly poor</td><td data-label="Check">A change-out done wrong, a bypass left open, or a stage put back with the wrong element.</td></tr>
+<tr><td data-label="Symptom">Odour or slime in the unit</td><td data-label="Check">Stagnant water in housings and dead legs; drain and dry units that stand idle.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="safety">
+    <h2><span class="num">9.</span>Safety precautions</h2>
+<ul>
+<li><b>Pressure and trapped water.</b> Isolate, vent and drain before opening a housing, and open closures slowly.</li>
+<li><b>Do not exceed the element's differential limit.</b> A collapsed element sends its load downstream and can
+release material into the line.</li>
+<li><b>Handle elements as contaminated.</b> They concentrate what was in the water; use gloves and eye protection and
+dispose of them per the site rules.</li>
+<li><b>Do not bypass without approval.</b> The bypass exists for maintenance, not for keeping a rate up.</li>
+<li><b>Check the water's other hazards.</b> Temperature, treatment chemicals and any hydrocarbons present are part of
+the risk, not only the solids.</li>
+<li><b>Keep the skid and its walkway clear.</b> Housings and wet floors around a filter skid are a slip and handling
+risk.</li>
+</ul>
+  </section>
+  <section id="diagrams">
+    <h2><span class="num">10.</span>Technical diagrams</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" role="img" aria-label="Educational water filter unit diagram" viewBox="0 0 720 760"><rect x="0" y="0" width="720" height="760" rx="0" fill="white" stroke="none" stroke-width="1.5"/><rect x="16" y="16" width="688" height="728" rx="0" fill="none" stroke="#18242a" stroke-width="1"/><text x="36" y="50" font-family="DejaVu Sans" font-size="29" font-weight="700" fill="#18242a" text-anchor="start">FILTER UNIT</text><text x="37" y="74" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#4e6269" text-anchor="start">Coarse-to-fine particle removal context</text><text x="684" y="49" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#4e6269" text-anchor="end">OFU / DICTIONARY</text><text x="684" y="72" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#18242a" text-anchor="end">TAB–13</text><path d="M36 89 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M55 300H655" fill="none" stroke="#18242a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M55 300H655" fill="none" stroke="#49c4de" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="55" cy="300" r="6" fill="#49c4de" stroke="#18242a" stroke-width="1.7"/><circle cx="657" cy="300" r="6" fill="#49c4de" stroke="#18242a" stroke-width="1.7"/><path d="M 119,295 L 129,300 L 119,305 Z" fill="#18242a" stroke="#18242a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M 595,295 L 605,300 L 595,305 Z" fill="#18242a" stroke="#18242a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><rect x="201" y="245" width="102" height="107" rx="14" fill="#e7f5fa" stroke="#18242a" stroke-width="2"/><path d="M212 300H291" fill="none" stroke="#247bba" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M252 262V336" fill="none" stroke="#18242a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="252" cy="265" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="252" cy="276" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="252" cy="287" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="252" cy="298" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="252" cy="309" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="252" cy="320" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="252" cy="331" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><text x="252" y="229" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#18242a" text-anchor="middle">COARSE</text><rect x="450" y="245" width="102" height="107" rx="14" fill="#e7f5fa" stroke="#18242a" stroke-width="2"/><path d="M461 300H540" fill="none" stroke="#247bba" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M501 262V336" fill="none" stroke="#18242a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="501" cy="265" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="271" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="277" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="283" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="289" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="295" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="301" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="307" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="313" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="319" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="325" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><circle cx="501" cy="331" r="1.4" fill="white" stroke="#18242a" stroke-width="0.65"/><text x="501" y="229" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#18242a" text-anchor="middle">FINE</text><circle cx="215" cy="272" r="4" fill="#9b815d" stroke="#18242a" stroke-width="0.8"/><circle cx="227" cy="288" r="3" fill="#9b815d" stroke="#18242a" stroke-width="0.8"/><circle cx="234" cy="314" r="4" fill="#9b815d" stroke="#18242a" stroke-width="0.8"/><circle cx="220" cy="325" r="4" fill="#9b815d" stroke="#18242a" stroke-width="0.8"/><circle cx="460" cy="291" r="2" fill="#9b815d" stroke="#18242a" stroke-width="0.8"/><circle cx="469" cy="315" r="2" fill="#9b815d" stroke="#18242a" stroke-width="0.8"/><path d="M503 243V177H581" fill="none" stroke="#18242a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><text x="584" y="181" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#18242a" text-anchor="start">Filter media</text><text x="36" y="526" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#4e6269" text-anchor="start">Two stages are shown as one example, not a universal process train.</text><path d="M36 550 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="575" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">DRAWING KEY</text><path d="M36 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 600 h24" fill="none" stroke="#49c4de" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="71" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Water stream</text><path d="M265 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M265 600 h24" fill="none" stroke="#247bba" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="300" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Flow through media</text><text x="36" y="633" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start"></text><text x="84" y="633" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start"></text><text x="36" y="656" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start"></text><text x="84" y="656" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start"></text><text x="36" y="679" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start"></text><text x="84" y="679" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start"></text><text x="36" y="702" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start"></text><text x="84" y="702" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start"></text><path d="M36 716 H684" fill="none" stroke="#a6b4b9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="735" font-family="DejaVu Sans" font-size="11.6" font-weight="700" fill="#4e6269" text-anchor="start">EDUCATIONAL SCHEMATIC. NOT FOR FIELD INSTALLATION OR OPERATION.</text></svg>
+<figcaption><b>Educational filter unit diagram</b> from the Well Testing Dictionary's filtration topic. It shows the
+housing arrangement with the elements in the flow path. It is a training illustration, not an approved piping and
+instrumentation diagram and not a valve lineup. Technical source: SLB Energy Glossary, filtration.</figcaption>
+</figure>
+<h3>How to read it</h3>
+<ul>
+<li>Follow the water from <b>supply to use</b> and confirm it passes through every stage you think it does.</li>
+<li>Find the <b>differential pressure</b> points for each stage; without them the change-out point cannot be read.</li>
+<li>Identify the <b>isolation and drain</b> for each housing, since that is how a change-out is done safely.</li>
+<li>Look for a <b>bypass</b>. If there is one, note that it has to be closed for the unit to do anything.</li>
+</ul>
+  </section>
+  <section id="interview">
+    <h2><span class="num">11.</span>Interview questions</h2>
+<details class="qa"><summary>What does a micron rating tell you, and what does it not?</summary>
+<p>It describes a particle size associated with the element's retention. It does not, on its own, say what proportion
+of that size is removed. That needs the efficiency figure and the test method, and whether the rating is nominal or
+absolute.</p></details>
+<details class="qa"><summary>When do you change an element?</summary>
+<p>At the change-out differential pressure stated for the unit, read at known flow, or on the approved interval if one
+is specified. Waiting until flow drops means running the element past its limit.</p></details>
+<details class="qa"><summary>Why stage filtration coarse to fine?</summary>
+<p>So the fine element is not carrying the whole solids load. The coarse stage takes the bulk and the fine stage
+delivers the quality, which extends element life and avoids early blinding.</p></details>
+<details class="qa"><summary>What would make water look filtered but not be?</summary>
+<p>A bypass left open, a mis-seated or wrong-size element, a damaged element, or seals passing. All of them leave the
+downstream water unfiltered while the unit appears to be in service.</p></details>
+<details class="qa"><summary>How is a water filter unit different from a process strainer?</summary>
+<p>The strainer protects equipment from what the well produces and is judged by what it catches. The filter unit treats
+a utility stream to a required quality and is judged against that quality, with a defined rating and efficiency.</p></details>
+<details class="qa"><summary>What would you record to show the unit is being managed?</summary>
+<p>Differential pressure and flow at each check, change-out dates and intervals, the element rating fitted, and any
+bypass or abnormal condition. That record is what shows whether the unit is protecting anything.</p></details>
+  </section>
+  <section id="sources">
+    <h2><span class="num">12.</span>Sources</h2>
+    <ul class="srcs">
+      <li><a href="https://glossary.slb.com/en/terms/f/filtration" target="_blank" rel="noopener">SLB Energy Glossary: filtration</a></li>
+      <li><a href="https://glossary.slb.com/en/terms/f/filter_cake" target="_blank" rel="noopener">SLB Energy Glossary: filter cake</a></li>
+      <li><a href="https://glossary.slb.com/en/terms/d/differential_pressure" target="_blank" rel="noopener">SLB Energy Glossary: differential pressure</a></li>
+      <li><a href="https://www.swagelok.com/en/product/filters" target="_blank" rel="noopener">Swagelok: filters and strainers product range</a></li>
+    </ul>
+    <div class="warn"><b>Training content.</b> This page explains how the equipment works and what to look at.
+    It is not an operating procedure, a valve lineup or a substitute for the manufacturer's manual and the
+    approved test program. Ratings, set pressures and limits always come from the equipment datasheet and
+    the job's approved documentation.</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../Dictionary.html">Well Testing Dictionary</a> &middot;
+       <a href="../Academy.html">Well Testing Academy</a> &middot;
+       <a href="../../../College/OFU.html">OilField University</a></p>
+    <p>OilField University &mdash; free well testing training. Written for learning; verify every figure against
+       the equipment documentation before you use it on a job.</p>
+  </div>
+</footer>
+</body>
+</html>

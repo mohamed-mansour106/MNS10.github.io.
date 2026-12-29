@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock Catcher - Reference Page | Well Testing Dictionary</title>
+<meta name="description" content="The rock catcher (debris catcher) in well testing: definition, purpose, main components, working principle, specifications, applications, operating considerations, common problems, safety and interview questions.">
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0b1422;--panel:#101b2e;--card:#0f1a2b;--pill:#1b2739;
+  --line:rgba(255,255,255,.10);--text:#e8eef7;--muted:#9aa9bf;
+  --accent:#f5a000;--blue:#7cc0ff;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Urbanist","Poppins","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{background:var(--panel);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:12px;padding-bottom:12px}
+header.site .brand{font-weight:800;letter-spacing:.02em;color:var(--text)}
+header.site .brand span{color:var(--accent)}
+header.site nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+header.site nav a{color:var(--muted)}
+header.site nav a:hover{color:var(--text)}
+.crumbs{font-size:13px;color:var(--muted);margin:18px 0 6px}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:6px 0 10px}
+.kicker{display:inline-block;background:rgba(245,160,0,.14);color:var(--accent);
+  border:1px solid rgba(245,160,0,.35);border-radius:999px;padding:2px 12px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lede{color:var(--muted);font-size:17px;margin:0 0 20px;max-width:70ch}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;margin:0 0 22px}
+.glance h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.glance dl{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px}
+.glance dt{color:var(--muted);font-size:14px}
+.glance dd{margin:0;font-size:14px}
+nav.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 0 8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+nav.chips a{flex:0 0 auto;background:var(--pill);border:1px solid var(--line);
+  border-radius:999px;padding:6px 13px;font-size:13px;color:var(--text);white-space:nowrap}
+nav.chips a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-size:clamp(20px,3.4vw,25px);line-height:1.25;margin:0 0 4px;scroll-margin-top:16px}
+h2 .num{color:var(--accent);font-weight:800;margin-right:10px}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:78ch}
+li{margin:0 0 8px}
+li b,.b{color:#fff}
+table{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere}
+th{color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--card)}
+tr:last-child td{border-bottom:0}
+.tablewrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:6px 0 16px}
+.tablewrap table{margin:0}
+.note{background:rgba(124,192,255,.07);border-left:3px solid var(--blue);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px;color:#d6e4f5}
+.warn{background:rgba(245,160,0,.08);border-left:3px solid var(--accent);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+figure{margin:16px 0 8px}
+figure svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;
+  background:#fff;border-radius:10px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:70ch}
+details.qa{border:1px solid var(--line);border-radius:10px;background:var(--card);
+  padding:0 14px;margin:0 0 10px}
+details.qa summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary:before{content:"Q";display:inline-block;color:var(--accent);
+  font-weight:800;margin-right:10px}
+details.qa[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.qa p{margin:0 0 12px;color:#d6e4f5}
+.srcs{font-size:14px;color:var(--muted)}
+.srcs li{margin-bottom:6px}
+footer.site{border-top:1px solid var(--line);margin-top:26px;padding:20px 0 34px;
+  font-size:14px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:underline}
+@media (max-width:640px){
+  .glance dl{grid-template-columns:1fr;gap:2px}
+  .glance dt{margin-top:8px}
+  table.resp thead{position:absolute;left:-9999px}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:6px 12px;background:var(--card)}
+  table.resp td{border:0;padding:5px 0}
+  table.resp td:before{content:attr(data-label);display:block;font-size:11px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  section{padding:18px 0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../Academy.html">OilField <span>University</span></a>
+    <nav>
+      <a href="../Dictionary.html">Well Testing Dictionary</a>
+      <a href="../Academy.html">Well Testing Academy</a>
+      <a href="../../../College/OFU.html">OFU Home</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../Academy.html">Well Testing Academy</a> &rsaquo;
+     <a href="../Dictionary.html">Well Testing Dictionary</a> &rsaquo; Rock Catcher</p>
+  <span class="kicker">Equipment reference</span>
+  <h1>Rock Catcher</h1>
+  <p class="lede">The coarse end of solids control: a body built to stop rock, cement and mill scale before they reach a choke.</p>
+  <div class="glance">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>What it is</dt><dd>A coarse solids interceptor in the flow path, built to retain large debris rather than fine sand. Also called a debris catcher.</dd>
+      <dt>How it differs from a strainer</dt><dd>It is aimed at coarse material: the capture size, the internal volume and the wear protection are chosen for that duty.</dd>
+      <dt>Where it sits</dt><dd>In the flow path ahead of the equipment it protects, commonly upstream of a choke or a manifold. Position comes from the spread design.</dd>
+      <dt>What it gives you</dt><dd>Impact and plugging protection downstream, plus a look at what came out of the well during clean-up.</dd>
+    </dl>
+  </div>
+  <nav class="chips" aria-label="Sections">
+    <a href="#definition">1. Definition</a>
+    <a href="#purpose">2. Purpose and function</a>
+    <a href="#components">3. Main components</a>
+    <a href="#principle">4. Working principle</a>
+    <a href="#specifications">5. Specifications</a>
+    <a href="#applications">6. Applications</a>
+    <a href="#operations">7. Operational considerations</a>
+    <a href="#problems">8. Common problems</a>
+    <a href="#safety">9. Safety precautions</a>
+    <a href="#diagrams">10. Technical diagrams</a>
+    <a href="#interview">11. Interview questions</a>
+  </nav>
+  <section id="definition">
+    <h2><span class="num">1.</span>Definition</h2>
+<p>A <b>rock catcher</b>, often called a <b>debris catcher</b>, is a pressure-containing component placed in the
+produced-fluid path to intercept relatively coarse solids: formation rock, cement, mill scale, gravel-pack material
+and similar debris. It is a coarse-duty device, and its capture size, internal volume and wear protection are chosen
+for that, not for fine filtration.</p>
+<p>Its internals are usually a basket, a perforated or slotted liner, a deflector, or a drop-out chamber where the
+velocity falls and heavy material settles. The exact arrangement is specific to the unit; what the units have in
+common is that the debris has somewhere to go and stays there while flow continues.</p>
+  </section>
+  <section id="purpose">
+    <h2><span class="num">2.</span>Purpose and function</h2>
+<ul>
+<li><b>Stop coarse debris at the choke.</b> A piece of rock or cement arriving at a choke seat can damage it or block
+it. Catching it upstream is cheaper than dressing the seat.</li>
+<li><b>Reduce impact damage.</b> Coarse solids at speed act like shot. A catcher with a sacrificial internal surface
+takes that damage instead of the downstream trim.</li>
+<li><b>Protect measurement.</b> Debris that reaches a separator or a meter can disturb the test result.</li>
+<li><b>Give a look at the well.</b> What a catcher retains during clean-up is direct evidence of what the well is
+producing, and of whether the clean-up is progressing.</li>
+</ul>
+  </section>
+  <section id="components">
+    <h2><span class="num">3.</span>Main components</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Component</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-label="Component">Pressure body</td><td data-label="Function">Contains the pressure, carries the connections, rated for the line class it sits in.</td></tr>
+<tr><td data-label="Component">Basket or slotted liner</td><td data-label="Function">Retains coarse material while letting the stream through. Opening size sets what it catches.</td></tr>
+<tr><td data-label="Component">Deflector or drop-out chamber</td><td data-label="Function">Changes the flow direction or velocity so heavy material separates out rather than travelling on.</td></tr>
+<tr><td data-label="Component">Wear protection</td><td data-label="Function">Liner or hardened surfaces where the debris strikes. This is the part that wears out first.</td></tr>
+<tr><td data-label="Component">Access cover</td><td data-label="Function">Allows the retained debris to be removed. A pressure boundary, closed to the stated torque.</td></tr>
+<tr><td data-label="Component">Drain</td><td data-label="Function">Empties the body before the cover is opened.</td></tr>
+<tr><td data-label="Component">Differential pressure points</td><td data-label="Function">Where fitted, show loading or blockage across the unit.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="principle">
+    <h2><span class="num">4.</span>Working principle</h2>
+<p>Two mechanisms do the work, in various combinations. <b>Interception</b>: the stream passes through openings that
+are too small for the coarse material, which is held on the upstream surface. <b>Separation by velocity change</b>:
+the body is larger than the line, the flow slows or turns, and heavy particles drop out of the stream into a collection
+space instead of being carried through.</p>
+<p>Either way, the debris has to be held where the flow will not pick it up again. That is why the internal geometry
+and the collection volume matter as much as the opening size, and why a catcher that is nearly full stops protecting
+anything.</p>
+<div class="note"><b>Coarse and fine are duties, not numbers.</b> There is no universal particle size that separates a
+rock catcher from a sand filter or a strainer. Compare what each manufacturer states for retention and application
+rather than assuming a cutoff from the name.</div>
+  </section>
+  <section id="specifications">
+    <h2><span class="num">5.</span>Specifications</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Parameter</th><th>What to establish</th></tr></thead>
+<tbody>
+<tr><td data-label="Parameter">Pressure rating</td><td data-label="Detail">Body, cover and connections rated for the maximum pressure at that location.</td></tr>
+<tr><td data-label="Parameter">Connection size and type</td><td data-label="Detail">Must match the flowline and the make-up method used on the spread.</td></tr>
+<tr><td data-label="Parameter">Capture size</td><td data-label="Detail">The opening or slot size of the retaining element, on a stated basis.</td></tr>
+<tr><td data-label="Parameter">Collection volume</td><td data-label="Detail">How much debris it holds before performance drops. The limiting figure on a heavy clean-up.</td></tr>
+<tr><td data-label="Parameter">Wear resistance</td><td data-label="Detail">Material and hardness of the surfaces the debris strikes, and whether they are replaceable.</td></tr>
+<tr><td data-label="Parameter">Flow capacity</td><td data-label="Detail">Rated rate against pressure drop, and the maximum allowed drop.</td></tr>
+<tr><td data-label="Parameter">Service suitability</td><td data-label="Detail">Material specification for sour service and the produced fluids, including any CO2 and chlorides.</td></tr>
+<tr><td data-label="Parameter">Orientation</td><td data-label="Detail">Whether the unit is designed for a particular flow direction or mounting; a reversed body may not retain anything.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="applications">
+    <h2><span class="num">6.</span>Applications</h2>
+<ul>
+<li><b>Clean-up after perforating or cementing.</b> The heaviest debris load a test spread sees, and the reason the
+catcher is often in the lineup for the first flow.</li>
+<li><b>Upstream of a choke manifold.</b> Protecting seats and downstream trim during flowback.</li>
+<li><b>Ahead of the separator on exploration wells.</b> Where the well's behaviour is unknown and coarse material is
+possible.</li>
+<li><b>After a workover or a milling job.</b> Mill scale and metal debris are exactly what a coarse catcher is for.</li>
+<li><b>On gravel-pack or screen failures.</b> Where formation material is being produced and has to be intercepted.</li>
+</ul>
+  </section>
+  <section id="operations">
+    <h2><span class="num">7.</span>Operational considerations</h2>
+<ul>
+<li><b>Confirm the orientation and flow direction.</b> A catcher installed the wrong way round may retain nothing.</li>
+<li><b>Empty it on the plan.</b> The debris it already holds is not protection; a full body passes material or blocks
+flow. The interval and criteria come from the approved procedure.</li>
+<li><b>Inspect the internals at each access.</b> Look for erosion of the wear surfaces and for damage to the basket or
+liner, not only at what was caught.</li>
+<li><b>Depressurise, drain and confirm before opening.</b> Then open the cover, following the site's handling rules for
+the debris.</li>
+<li><b>Record what came out</b> with time, rate and position in the spread, so the clean-up trend can be read.</li>
+<li><b>Watch differential pressure where it is fitted</b>, at comparable rate, as for any solids-control item.</li>
+</ul>
+  </section>
+  <section id="problems">
+    <h2><span class="num">8.</span>Common problems</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Symptom</th><th>Possible cause and what to check</th></tr></thead>
+<tbody>
+<tr><td data-label="Symptom">Debris reaching the choke anyway</td><td data-label="Check">Element damaged or not seated, collection volume full, or reversed orientation.</td></tr>
+<tr><td data-label="Symptom">Rising pressure drop</td><td data-label="Check">Body full of debris or element blinded. Compare with rate before concluding.</td></tr>
+<tr><td data-label="Symptom">Erosion of the body or internals</td><td data-label="Check">High-velocity abrasive service, worn wear protection, or a rate above the unit's duty.</td></tr>
+<tr><td data-label="Symptom">Debris released back into the stream</td><td data-label="Check">Geometry that lets collected material be re-entrained, or the unit emptied by a rate change or a shutdown.</td></tr>
+<tr><td data-label="Symptom">Leak at the cover</td><td data-label="Check">Seal condition, cleanliness of the sealing face, closure torque.</td></tr>
+<tr><td data-label="Symptom">No debris found when a lot was expected</td><td data-label="Check">Whether the unit was in the flow path at all, whether it was bypassed, and whether it was emptied before inspection.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="safety">
+    <h2><span class="num">9.</span>Safety precautions</h2>
+<ul>
+<li><b>Pressure boundary.</b> Isolate, bleed and confirm zero pressure at the body before opening the cover; the
+collection space holds pressure like the rest of the unit.</li>
+<li><b>Do not open under load.</b> Empty the catcher before rates are raised, and never treat the cover as an
+inspection hatch while the line is live.</li>
+<li><b>Hydrocarbons and H2S.</b> Produced fluids and the debris itself can carry both. Gas-test where the procedure
+requires it and control ignition sources.</li>
+<li><b>Handle debris as contaminated waste.</b> It may carry NORM. Use the site's controls, gloves and eye protection
+at minimum.</li>
+<li><b>Do not bypass without approval.</b> Removing the catcher from the path removes the protection the downstream
+equipment was designed around.</li>
+<li><b>Check the lifting and handling route</b> for a body that is heavier than it looks once it is full.</li>
+</ul>
+  </section>
+  <section id="diagrams">
+    <h2><span class="num">10.</span>Technical diagrams</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" role="img" aria-label="Educational rock catcher diagram" viewBox="0 0 720 760"><rect x="0" y="0" width="720" height="760" rx="0" fill="white" stroke="none" stroke-width="1.5"/><rect x="16" y="16" width="688" height="728" rx="0" fill="none" stroke="#18242a" stroke-width="1"/><text x="36" y="50" font-family="DejaVu Sans" font-size="29" font-weight="700" fill="#18242a" text-anchor="start">ROCK CATCHER</text><text x="37" y="74" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#4e6269" text-anchor="start">Coarse solids retained at a conceptual debris screen</text><text x="684" y="49" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#4e6269" text-anchor="end">OFU / DICTIONARY</text><text x="684" y="72" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#18242a" text-anchor="end">TAB–08</text><path d="M36 89 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M55 309H660" fill="none" stroke="#18242a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M55 309H660" fill="none" stroke="#49c4de" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M 113,304 L 123,309 L 113,314 Z" fill="#18242a" stroke="#18242a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M 591,304 L 601,309 L 591,314 Z" fill="#18242a" stroke="#18242a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M216 309V242H490V375H216Z" fill="#e5f3f8" stroke="#18242a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M215 310H491" fill="none" stroke="#247bba" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M314 257L362 357" fill="none" stroke="#18242a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="244" cy="284" r="7" fill="#9b815d" stroke="#18242a" stroke-width="0.65"/><circle cx="264" cy="301" r="7" fill="#9b815d" stroke="#18242a" stroke-width="0.65"/><circle cx="285" cy="292" r="8" fill="#9b815d" stroke="#18242a" stroke-width="0.65"/><circle cx="295" cy="320" r="9" fill="#9b815d" stroke="#18242a" stroke-width="0.65"/><circle cx="319" cy="314" r="8" fill="#9b815d" stroke="#18242a" stroke-width="0.65"/><circle cx="332" cy="331" r="6" fill="#9b815d" stroke="#18242a" stroke-width="0.65"/><path d="M445 219H342L327 274" fill="none" stroke="#18242a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><text x="441" y="211" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">Coarse screen</text><path d="M303 431H317L323 339" fill="none" stroke="#18242a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><text x="154" y="438" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">Retained debris</text><text x="36" y="517" font-family="DejaVu Sans" font-size="13" font-weight="400" fill="#4e6269" text-anchor="start">Screen design and retained particle size depend on the specific unit.</text><path d="M36 550 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="575" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">DRAWING KEY</text><path d="M36 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 600 h24" fill="none" stroke="#49c4de" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="71" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Process fluid</text><path d="M262 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M262 600 h24" fill="none" stroke="#9b815d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="297" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Coarse debris</text><path d="M36 716 H684" fill="none" stroke="#a6b4b9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="735" font-family="DejaVu Sans" font-size="11.6" font-weight="700" fill="#4e6269" text-anchor="start">EDUCATIONAL PLATE. NOT FOR FIELD INSTALLATION OR OPERATION.</text></svg>
+<figcaption><b>Educational rock catcher diagram</b> from the Well Testing Dictionary's rock catcher topic. It shows
+the body with the retaining element in the flow path. It is a training illustration, not an approved piping and
+instrumentation diagram and not a valve lineup. Technical source: Expro debris catcher data sheet.</figcaption>
+</figure>
+<h3>How to read it</h3>
+<ul>
+<li>Follow the <b>flow direction</b> and confirm it enters on the side the design intends.</li>
+<li>Find where the debris <b>collects</b>, and check that nothing downstream can carry it out again.</li>
+<li>Locate the <b>access cover and drain</b>; those two decide how the unit is emptied.</li>
+<li>Look for the <b>wear surfaces</b>. If the drawing shows none, ask which part is expected to take the abrasion.</li>
+</ul>
+  </section>
+  <section id="interview">
+    <h2><span class="num">11.</span>Interview questions</h2>
+<details class="qa"><summary>What is a rock catcher for?</summary>
+<p>Intercepting coarse solids such as rock, cement and mill scale in the produced stream so they do not damage or plug
+the choke and other equipment downstream, and so what the well is producing can be seen.</p></details>
+<details class="qa"><summary>How does it differ from a strainer or a sand filter?</summary>
+<p>By duty rather than by a fixed particle size. A rock catcher is built for coarse debris, with the collection volume
+and wear protection that duty needs; a strainer is a general screen in the flowline; a filter is aimed at finer
+particles and a required fluid quality. Compare manufacturers' stated retention and application.</p></details>
+<details class="qa"><summary>Why does the collection volume matter?</summary>
+<p>Because a full catcher stops protecting. Once the collection space is filled, the element blinds or material is
+carried through, so the interval between emptyings is part of the unit's fitness for the job.</p></details>
+<details class="qa"><summary>What would you inspect when you open one?</summary>
+<p>The internals, not just the debris: erosion of the wear surfaces, damage to the basket or liner, the condition of
+the sealing face and the cover seal. Then the quantity and appearance of the debris, with the time and rate it was
+collected over.</p></details>
+<details class="qa"><summary>What is the risk of installing one in the wrong orientation?</summary>
+<p>It may retain nothing, or release what it holds. Flow direction and mounting are part of the design, so the
+drawing and the unit's own markings decide how it goes in.</p></details>
+<details class="qa"><summary>When would you not put a rock catcher in the lineup?</summary>
+<p>When the spread design does not call for one, or when its pressure drop and volume are not suited to the expected
+rate. Adding equipment to a flow path is a design decision with its own risks, not a default safety measure.</p></details>
+  </section>
+  <section id="sources">
+    <h2><span class="num">12.</span>Sources</h2>
+    <ul class="srcs">
+      <li><a href="https://exploreexpro.exprogroup.com/Content/Shared/DataSheets/Well_Flow_Management/WFM-WT-Debriscatcher.pdf" target="_blank" rel="noopener">Expro: well test debris catcher data sheet (PDF)</a></li>
+      <li><a href="https://glossary.slb.com/en/terms/c/cleanup" target="_blank" rel="noopener">SLB Energy Glossary: cleanup</a></li>
+      <li><a href="https://glossary.slb.com/en/terms/d/differential_pressure" target="_blank" rel="noopener">SLB Energy Glossary: differential pressure</a></li>
+    </ul>
+    <div class="warn"><b>Training content.</b> This page explains how the equipment works and what to look at.
+    It is not an operating procedure, a valve lineup or a substitute for the manufacturer's manual and the
+    approved test program. Ratings, set pressures and limits always come from the equipment datasheet and
+    the job's approved documentation.</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../Dictionary.html">Well Testing Dictionary</a> &middot;
+       <a href="../Academy.html">Well Testing Academy</a> &middot;
+       <a href="../../../College/OFU.html">OilField University</a></p>
+    <p>OilField University &mdash; free well testing training. Written for learning; verify every figure against
+       the equipment documentation before you use it on a job.</p>
+  </div>
+</footer>
+</body>
+</html>

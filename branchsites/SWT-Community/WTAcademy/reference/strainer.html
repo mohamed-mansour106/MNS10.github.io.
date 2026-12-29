@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well-Test Strainer - Reference Page | Well Testing Dictionary</title>
+<meta name="description" content="The well-test strainer: definition, purpose, main components, working principle, specifications, applications, operating considerations, common problems, safety and interview questions.">
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0b1422;--panel:#101b2e;--card:#0f1a2b;--pill:#1b2739;
+  --line:rgba(255,255,255,.10);--text:#e8eef7;--muted:#9aa9bf;
+  --accent:#f5a000;--blue:#7cc0ff;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Urbanist","Poppins","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{background:var(--panel);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:12px;padding-bottom:12px}
+header.site .brand{font-weight:800;letter-spacing:.02em;color:var(--text)}
+header.site .brand span{color:var(--accent)}
+header.site nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+header.site nav a{color:var(--muted)}
+header.site nav a:hover{color:var(--text)}
+.crumbs{font-size:13px;color:var(--muted);margin:18px 0 6px}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:6px 0 10px}
+.kicker{display:inline-block;background:rgba(245,160,0,.14);color:var(--accent);
+  border:1px solid rgba(245,160,0,.35);border-radius:999px;padding:2px 12px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lede{color:var(--muted);font-size:17px;margin:0 0 20px;max-width:70ch}
+.glance{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;margin:0 0 22px}
+.glance h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.glance dl{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 16px}
+.glance dt{color:var(--muted);font-size:14px}
+.glance dd{margin:0;font-size:14px}
+nav.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 0 8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+nav.chips a{flex:0 0 auto;background:var(--pill);border:1px solid var(--line);
+  border-radius:999px;padding:6px 13px;font-size:13px;color:var(--text);white-space:nowrap}
+nav.chips a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-size:clamp(20px,3.4vw,25px);line-height:1.25;margin:0 0 4px;scroll-margin-top:16px}
+h2 .num{color:var(--accent);font-weight:800;margin-right:10px}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:78ch}
+li{margin:0 0 8px}
+li b,.b{color:#fff}
+table{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere}
+th{color:var(--accent);font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--card)}
+tr:last-child td{border-bottom:0}
+.tablewrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:6px 0 16px}
+.tablewrap table{margin:0}
+.note{background:rgba(124,192,255,.07);border-left:3px solid var(--blue);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px;color:#d6e4f5}
+.warn{background:rgba(245,160,0,.08);border-left:3px solid var(--accent);
+  border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+figure{margin:16px 0 8px}
+figure svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;
+  background:#fff;border-radius:10px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:70ch}
+details.qa{border:1px solid var(--line);border-radius:10px;background:var(--card);
+  padding:0 14px;margin:0 0 10px}
+details.qa summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary:before{content:"Q";display:inline-block;color:var(--accent);
+  font-weight:800;margin-right:10px}
+details.qa[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.qa p{margin:0 0 12px;color:#d6e4f5}
+.srcs{font-size:14px;color:var(--muted)}
+.srcs li{margin-bottom:6px}
+footer.site{border-top:1px solid var(--line);margin-top:26px;padding:20px 0 34px;
+  font-size:14px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:underline}
+@media (max-width:640px){
+  .glance dl{grid-template-columns:1fr;gap:2px}
+  .glance dt{margin-top:8px}
+  table.resp thead{position:absolute;left:-9999px}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:6px 12px;background:var(--card)}
+  table.resp td{border:0;padding:5px 0}
+  table.resp td:before{content:attr(data-label);display:block;font-size:11px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  section{padding:18px 0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../Academy.html">OilField <span>University</span></a>
+    <nav>
+      <a href="../Dictionary.html">Well Testing Dictionary</a>
+      <a href="../Academy.html">Well Testing Academy</a>
+      <a href="../../../College/OFU.html">OFU Home</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../Academy.html">Well Testing Academy</a> &rsaquo;
+     <a href="../Dictionary.html">Well Testing Dictionary</a> &rsaquo; Well-Test Strainer</p>
+  <span class="kicker">Equipment reference</span>
+  <h1>Well-Test Strainer</h1>
+  <p class="lede">A screen in the flow path that takes the solids out before they reach the equipment you cannot afford to lose.</p>
+  <div class="glance">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>What it is</dt><dd>A pressure-containing housing with a screening element (basket, cone or Y-body screen) in the flow path. Particles larger than the screen opening are held back.</dd>
+      <dt>Where it sits</dt><dd>Upstream of whatever it protects: the choke manifold, the separator inlet, a pump suction or a burner. Position is set by the spread design.</dd>
+      <dt>How you know it is loading</dt><dd>Differential pressure across it rises at comparable flow. The trend, not a single reading, is the signal.</dd>
+      <dt>What it does not do</dt><dd>It does not remove solids smaller than its opening, and a screen is not a filter: the two are sized on different bases.</dd>
+    </dl>
+  </div>
+  <nav class="chips" aria-label="Sections">
+    <a href="#definition">1. Definition</a>
+    <a href="#purpose">2. Purpose and function</a>
+    <a href="#components">3. Main components</a>
+    <a href="#principle">4. Working principle</a>
+    <a href="#specifications">5. Specifications</a>
+    <a href="#applications">6. Applications</a>
+    <a href="#operations">7. Operational considerations</a>
+    <a href="#problems">8. Common problems</a>
+    <a href="#safety">9. Safety precautions</a>
+    <a href="#diagrams">10. Technical diagrams</a>
+    <a href="#interview">11. Interview questions</a>
+  </nav>
+  <section id="definition">
+    <h2><span class="num">1.</span>Definition</h2>
+<p>A <b>strainer</b> is a device that removes solid particles from a flowing stream by passing the stream through a
+screening element whose openings are smaller than the particles to be retained. In well testing the term usually
+means a <b>basket or cone strainer</b> made up in the flowline: a pressure-containing housing with a removable screen
+inside, an inlet, an outlet, a drain and a cover for access.</p>
+<p>The distinction from a filter matters. A strainer holds back particles that are large compared with its openings
+and is normally cleaned and reused; a filter element removes smaller particles, often by depth as well as by surface,
+and is usually replaced. A strainer is a protective item, not a treating item: it protects equipment, and what it
+catches tells you about the well.</p>
+  </section>
+  <section id="purpose">
+    <h2><span class="num">2.</span>Purpose and function</h2>
+<ul>
+<li><b>Protect downstream equipment.</b> Sand and scale erode chokes, valve seats, seals and instrument internals, and
+plug small passages. Taking the coarse solids out first extends the life of everything behind it.</li>
+<li><b>Protect the test itself.</b> Solids that reach the separator can settle, bridge or carry over and spoil the
+measurement the test exists to make.</li>
+<li><b>Give evidence.</b> What the screen catches is a sample of what the well is producing. Its quantity, size and
+appearance support decisions on bean-up, clean-up and whether to flow longer.</li>
+<li><b>Reduce erosion damage.</b> A stream carrying sand at high velocity cuts metal. Removing the abrasive load
+upstream is cheaper than replacing the parts downstream.</li>
+</ul>
+  </section>
+  <section id="components">
+    <h2><span class="num">3.</span>Main components</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Component</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-label="Component">Pressure housing</td><td data-label="Function">Contains the pressure and carries the connections. Rated for the line class it is installed in, not for the whole well.</td></tr>
+<tr><td data-label="Component">Screening element</td><td data-label="Function">The perforated plate, mesh basket or wedge-wire screen that does the work. The opening size defines what passes.</td></tr>
+<tr><td data-label="Component">Body and cover</td><td data-label="Function">Give access to the element. The cover is a pressure boundary and its closure is as important as the body.</td></tr>
+<tr><td data-label="Component">Drain or clean-out</td><td data-label="Function">Lets the housing be drained and emptied before the cover is opened.</td></tr>
+<tr><td data-label="Component">Differential pressure tappings</td><td data-label="Function">Upstream and downstream points to read the pressure drop across the element, by gauge or transmitter.</td></tr>
+<tr><td data-label="Component">Bypass (where fitted)</td><td data-label="Function">A separate path that does not pass through the screen. Fitted for a design reason; using it is a decision, not a convenience.</td></tr>
+<tr><td data-label="Component">Seals and gaskets</td><td data-label="Function">Keep the joints tight at rating. Material must suit the service, including any H2S.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="principle">
+    <h2><span class="num">4.</span>Working principle</h2>
+<p>Flow enters the housing, is distributed around or into the element, passes through the openings and leaves by the
+outlet. Particles larger than the openings stay on the upstream face; smaller particles pass with the stream. The
+element's open area is deliberately larger than the pipe bore so that the velocity through the screen is low and the
+clean pressure drop is small.</p>
+<p>As solids accumulate, the open area falls and the pressure drop rises for the same flow. That is the whole
+monitoring method: <b>compare differential pressure at comparable rate</b>. A rise says the element is loading, or
+that something changed in the stream. A drop toward zero at unchanged rate can be just as important, because it may
+mean the screen has failed or flow is going around it.</p>
+<div class="note"><b>Screen opening is a threshold, not a guarantee.</b> A mesh or perforated plate has a nominal
+opening, and particles of that size can still pass if they are elongated, if the screen is damaged, or if the element
+is not seated correctly. Ratings and retention data come from the element manufacturer.</div>
+  </section>
+  <section id="specifications">
+    <h2><span class="num">5.</span>Specifications</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Parameter</th><th>What to establish</th></tr></thead>
+<tbody>
+<tr><td data-label="Parameter">Pressure rating</td><td data-label="Detail">Body, cover and connections rated for the maximum pressure the location can see, in the line class used on the spread.</td></tr>
+<tr><td data-label="Parameter">Connections</td><td data-label="Detail">Size, type and rating of inlet and outlet; the strainer must match the flowline it is made up in.</td></tr>
+<tr><td data-label="Parameter">Screen opening</td><td data-label="Detail">Stated as mesh, wire spacing or a micron figure, and on a defined basis. Ask what the number means before comparing two elements.</td></tr>
+<tr><td data-label="Parameter">Element material</td><td data-label="Detail">Stainless or other alloy chosen for the produced fluid, the sand load and the erosion it will see.</td></tr>
+<tr><td data-label="Parameter">Flow capacity</td><td data-label="Detail">Rated flow against clean pressure drop, and the maximum allowed pressure drop before change-out.</td></tr>
+<tr><td data-label="Parameter">Temperature rating</td><td data-label="Detail">Of housing and seals, at the temperature the stream actually reaches.</td></tr>
+<tr><td data-label="Parameter">Service suitability</td><td data-label="Detail">Sour service, CO2 and chloride exposure; material specification per the applicable standard for the unit.</td></tr>
+<tr><td data-label="Parameter">Basket volume</td><td data-label="Detail">How much solids it can hold before the pressure drop becomes limiting. A small basket on a sandy well fills quickly.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="applications">
+    <h2><span class="num">6.</span>Applications</h2>
+<ul>
+<li><b>Clean-up and flowback.</b> The classic duty: the first flow after perforating, stimulation or a workover carries
+the most solids, and the strainer is there for that period.</li>
+<li><b>Upstream of the choke manifold.</b> Protecting choke seats and downstream valves from abrasive solids.</li>
+<li><b>Separator inlet.</b> Reducing the solids that enter the vessel, where they can settle and disturb the levels.</li>
+<li><b>Pump suction.</b> Protecting transfer or injection pumps from debris that would damage impellers and seals.</li>
+<li><b>Water and utility lines.</b> Screens ahead of burners, flushing points and small-bore instruments.</li>
+<li><b>Upstream of the burner or flare.</b> Where solids could plug the tip or disturb the flame.</li>
+</ul>
+  </section>
+  <section id="operations">
+    <h2><span class="num">7.</span>Operational considerations</h2>
+<ul>
+<li><b>Read the differential pressure, and know the limit.</b> Record it at known rates. The approved procedure states
+the maximum allowed drop and the action when it is reached.</li>
+<li><b>Trend, do not judge on one reading.</b> Differential pressure means nothing without the rate beside it.</li>
+<li><b>Change or clean the element on the plan, not on convenience.</b> The cleaning interval, method and inspection
+criteria are set by the approved maintenance plan.</li>
+<li><b>Depressurise and drain before opening.</b> Bleed, confirm zero pressure at the housing, then open. A strainer
+holds pressure on both sides of its element.</li>
+<li><b>Check the element went in correctly.</b> Right opening size, seated, seals in place, cover closed to the stated
+torque. A wrongly seated basket passes solids straight through.</li>
+<li><b>Watch for erosion.</b> Look at the housing and the element support at each access, especially after a sandy
+clean-up.</li>
+<li><b>Log what came out.</b> Quantity, appearance and where it came from support the clean-up decision.</li>
+</ul>
+  </section>
+  <section id="problems">
+    <h2><span class="num">8.</span>Common problems</h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>Symptom</th><th>Possible cause and what to check</th></tr></thead>
+<tbody>
+<tr><td data-label="Symptom">Rising differential pressure</td><td data-label="Check">Element loading with solids, or a rate increase. Compare with the recorded rate before assuming plugging.</td></tr>
+<tr><td data-label="Symptom">Sudden loss of differential pressure at unchanged rate</td><td data-label="Check">Screen failure, unseated element or flow bypassing the screen. Inspect before returning to service.</td></tr>
+<tr><td data-label="Symptom">Solids found downstream anyway</td><td data-label="Check">Opening too coarse for the duty, damaged mesh, element not seated, or bypass path open.</td></tr>
+<tr><td data-label="Symptom">Erosion of housing or element support</td><td data-label="Check">High velocity with sand, or a screen with too little open area for the rate.</td></tr>
+<tr><td data-label="Symptom">Leak at the cover</td><td data-label="Check">Seal condition, seating, closure torque, and whether the correct gasket was fitted.</td></tr>
+<tr><td data-label="Symptom">Frequent change-outs</td><td data-label="Check">Basket volume too small for the solids load, or a well still producing more sand than expected.</td></tr>
+</tbody>
+</table>
+</div>
+  </section>
+  <section id="safety">
+    <h2><span class="num">9.</span>Safety precautions</h2>
+<ul>
+<li><b>Treat the housing as a pressure boundary.</b> Isolate, bleed and confirm zero pressure before opening any cover,
+and account for trapped pressure on both sides of the element.</li>
+<li><b>Never open a cover to a live line.</b> Know which valves isolate it and confirm the isolation at the housing.</li>
+<li><b>Respect the service.</b> Produced fluids may contain H2S and hydrocarbons. Gas-test before opening where the
+procedure requires it, and control ignition sources.</li>
+<li><b>Do not use a bypass without approval.</b> A bypass shown on a drawing protects nothing while it is open, and the
+decision to use one belongs to the approved procedure and the person in charge.</li>
+<li><b>Handle the element and the solids as contaminated.</b> Sand, scale and NORM-bearing material need the controls
+the site specifies; wear gloves and eye protection at minimum.</li>
+<li><b>Close to the stated torque.</b> An under-torqued cover is a leak waiting for pressure; an over-torqued one
+damages the seal surface.</li>
+</ul>
+  </section>
+  <section id="diagrams">
+    <h2><span class="num">10.</span>Technical diagrams</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" role="img" aria-label="Educational well-test strainer diagram" viewBox="0 0 720 760"><rect x="0" y="0" width="720" height="760" rx="0" fill="white" stroke="none" stroke-width="1.5"/><rect x="16" y="16" width="688" height="728" rx="0" fill="none" stroke="#18242a" stroke-width="1"/><text x="36" y="50" font-family="DejaVu Sans" font-size="29" font-weight="700" fill="#18242a" text-anchor="start">STRAINER</text><text x="37" y="74" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#4e6269" text-anchor="start">Basket cutaway and differential pressure indication</text><text x="684" y="49" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#4e6269" text-anchor="end">OFU / DICTIONARY</text><text x="684" y="72" font-family="DejaVu Sans Mono" font-size="14" font-weight="700" fill="#18242a" text-anchor="end">TAB–06</text><path d="M36 89 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M63 309 H217" fill="none" stroke="#18242a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M63 309 H217" fill="none" stroke="#49c4de" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M502 350 H653" fill="none" stroke="#18242a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M502 350 H653" fill="none" stroke="#49c4de" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M216 260 H298 V217 H425 V260 H500 V404 H425 V459 H298 V404 H216 Z" fill="#dceef3" stroke="#18242a" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/><rect x="287" y="208" width="151" height="17" rx="0" fill="#edf1f3" stroke="#18242a" stroke-width="2"/><path d="M298 247 H423" fill="none" stroke="#18242a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M305 248 V403 Q305 424 324 424 H396 Q415 424 415 403 V248" fill="#f5fbfc" stroke="#18242a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M306 247 H414" fill="none" stroke="#18242a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="309" cy="272" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="272" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="309" cy="286" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="286" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="309" cy="300" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="300" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="309" cy="314" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="314" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="309" cy="328" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="328" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="309" cy="342" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="342" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="309" cy="356" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="356" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="309" cy="370" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="370" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="309" cy="384" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="384" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="309" cy="398" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="411" cy="398" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="329" cy="423" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="341" cy="423" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="353" cy="423" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="365" cy="423" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="377" cy="423" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><circle cx="389" cy="423" r="1.5" fill="white" stroke="#18242a" stroke-width="0.8"/><path d="M219 310 H271 V277 H347 V365" fill="none" stroke="#247bba" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M343 358 L347 366 L351 358" fill="none" stroke="#247bba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M348 377 H454 V349 H499" fill="none" stroke="#247bba" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M 483,344 L 493,349 L 483,354 Z" fill="#247bba" stroke="#247bba" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><circle cx="335" cy="401" r="5" fill="#a98442" stroke="#18242a" stroke-width="1"/><circle cx="354" cy="410" r="5" fill="#a98442" stroke="#18242a" stroke-width="1"/><circle cx="369" cy="403" r="6" fill="#a98442" stroke="#18242a" stroke-width="1"/><circle cx="385" cy="411" r="4" fill="#a98442" stroke="#18242a" stroke-width="1"/><circle cx="344" cy="390" r="4" fill="#a98442" stroke="#18242a" stroke-width="1"/><rect x="264" y="165" width="28" height="22" rx="0" fill="white" stroke="#18242a" stroke-width="1.1"/><text x="278" y="181" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#18242a" text-anchor="middle">CV</text><path d="M278 189 V200 H311 V208" fill="none" stroke="#18242a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><rect x="433" y="177" width="28" height="22" rx="0" fill="white" stroke="#18242a" stroke-width="1.1"/><text x="447" y="193" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#18242a" text-anchor="middle">BS</text><path d="M447 202 V234 H414 V249" fill="none" stroke="#18242a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><rect x="514" y="252" width="28" height="22" rx="0" fill="white" stroke="#18242a" stroke-width="1.1"/><text x="528" y="268" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#18242a" text-anchor="middle">SH</text><path d="M528 276 V289 H501" fill="none" stroke="#18242a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><rect x="268" y="436" width="28" height="22" rx="0" fill="white" stroke="#18242a" stroke-width="1.1"/><text x="282" y="452" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#18242a" text-anchor="middle">DB</text><path d="M298 446 H321 L348 411" fill="none" stroke="#18242a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/><text x="63" y="284" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">INLET</text><text x="652" y="326" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="end">OUTLET</text><circle cx="60" cy="309" r="6" fill="#49c4de" stroke="#18242a" stroke-width="1.7"/><circle cx="655" cy="350" r="6" fill="#49c4de" stroke="#18242a" stroke-width="1.7"/><text x="357" y="493" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#18242a" text-anchor="middle">Conceptual basket section</text><path d="M110 309 V138 H333 M615 350 V138 H371" fill="none" stroke="#18242a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="110" cy="309" r="3.7" fill="#18242a" stroke="none" stroke-width="1.6"/><circle cx="615" cy="350" r="3.7" fill="#18242a" stroke="none" stroke-width="1.6"/><circle cx="352" cy="138" r="19" fill="white" stroke="#18242a" stroke-width="1.6"/><text x="352" y="142.3" font-family="DejaVu Sans Mono" font-size="11" font-weight="700" fill="#18242a" text-anchor="middle">PDI</text><text x="352" y="110" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#13866c" text-anchor="middle">Inlet pressure minus outlet pressure</text><path d="M36 550 H684" fill="none" stroke="#18242a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="575" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">DRAWING KEY</text><path d="M36 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 600 h24" fill="none" stroke="#49c4de" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="71" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Process liquid</text><path d="M251 600 h24" fill="none" stroke="#18242a" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M251 600 h24" fill="none" stroke="#247bba" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="286" y="605" font-family="DejaVu Sans" font-size="14" font-weight="400" fill="#18242a" text-anchor="start">Internal flow</text><text x="36" y="633" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">PDI</text><text x="84" y="633" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start">Differential-pressure indicator</text><text x="36" y="656" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">CV</text><text x="84" y="656" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start">Cover</text><text x="36" y="679" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">BS</text><text x="84" y="679" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start">Perforated basket</text><text x="36" y="702" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">DB</text><text x="84" y="702" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start">Retained debris</text><text x="366" y="633" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start">SH</text><text x="414" y="633" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start">Strainer housing</text><text x="366" y="656" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start"></text><text x="414" y="656" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start"></text><text x="366" y="679" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start"></text><text x="414" y="679" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start"></text><text x="366" y="702" font-family="DejaVu Sans Mono" font-size="15" font-weight="700" fill="#18242a" text-anchor="start"></text><text x="414" y="702" font-family="DejaVu Sans" font-size="15" font-weight="400" fill="#18242a" text-anchor="start"></text><path d="M36 716 H684" fill="none" stroke="#a6b4b9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="735" font-family="DejaVu Sans" font-size="11.6" font-weight="700" fill="#4e6269" text-anchor="start">TRAINING ONLY. INTERNAL FLOW PATHS VARY BY STRAINER DESIGN.</text></svg>
+<figcaption><b>Educational strainer diagram</b> from the Well Testing Dictionary's surface strainer topic. It shows
+the housing with the screening element in the flow path. It is a training illustration, not an approved piping and
+instrumentation diagram and not a valve lineup. Technical source: SLB Energy Glossary, strainer.</figcaption>
+</figure>
+<h3>How to read it</h3>
+<ul>
+<li>Follow the <b>flow path</b> from inlet to outlet and confirm it passes through the element, not around it.</li>
+<li>Find the <b>screen</b> and note which side the solids collect on; that is the side you open.</li>
+<li>Identify the <b>drain</b> and the <b>differential pressure points</b>. If you cannot see both, the drawing is not
+telling you how the strainer will be monitored.</li>
+<li>If a bypass appears, treat it as a separate path that has to be closed for the strainer to do anything.</li>
+</ul>
+  </section>
+  <section id="interview">
+    <h2><span class="num">11.</span>Interview questions</h2>
+<details class="qa"><summary>What is the difference between a strainer and a filter?</summary>
+<p>A strainer retains particles that are large compared with its openings, using a screen, and is normally cleaned and
+reused. A filter removes smaller particles, often through a depth element, and is normally replaced. A strainer is
+there to protect equipment; a filter is there to bring the fluid to a required quality.</p></details>
+<details class="qa"><summary>How do you know a strainer is loading?</summary>
+<p>The differential pressure across it rises at comparable flow. The rate has to be read with it, because the drop
+also changes with flow. The approved procedure gives the maximum allowed drop and the action at that point.</p></details>
+<details class="qa"><summary>What could cause solids to appear downstream of a strainer?</summary>
+<p>An opening coarser than the particles, a damaged or burst screen, an element that is not seated, or flow going
+through a bypass. The check is a physical inspection of the element, not a pressure reading.</p></details>
+<details class="qa"><summary>Why must the housing be bled on both sides before opening?</summary>
+<p>Because the element separates two pressurised spaces. Isolating the line and bleeding only the upstream side leaves
+the downstream side and the housing itself under pressure.</p></details>
+<details class="qa"><summary>What does a simplex or duplex designation tell you?</summary>
+<p>How many screening chambers the assembly has. A simplex has one; a duplex has two in one body. That is a design
+distinction. It does not by itself authorise a bypass or define a cleaning sequence.</p></details>
+<details class="qa"><summary>What would you record about what a strainer caught, and why?</summary>
+<p>Quantity, size range and appearance, the time and rate over which it was collected, and the position in the spread.
+It supports the clean-up decision and shows whether solids are decreasing as the well cleans up.</p></details>
+  </section>
+  <section id="sources">
+    <h2><span class="num">12.</span>Sources</h2>
+    <ul class="srcs">
+      <li><a href="https://glossary.slb.com/en/terms/s/strainer" target="_blank" rel="noopener">SLB Energy Glossary: strainer</a></li>
+      <li><a href="https://glossary.slb.com/en/terms/d/differential_pressure" target="_blank" rel="noopener">SLB Energy Glossary: differential pressure</a></li>
+      <li><a href="https://glossary.slb.com/en/terms/c/cleanup" target="_blank" rel="noopener">SLB Energy Glossary: cleanup</a></li>
+      <li><a href="https://www.swagelok.com/en/product/filters" target="_blank" rel="noopener">Swagelok: filters and strainers product range</a></li>
+    </ul>
+    <div class="warn"><b>Training content.</b> This page explains how the equipment works and what to look at.
+    It is not an operating procedure, a valve lineup or a substitute for the manufacturer's manual and the
+    approved test program. Ratings, set pressures and limits always come from the equipment datasheet and
+    the job's approved documentation.</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../Dictionary.html">Well Testing Dictionary</a> &middot;
+       <a href="../Academy.html">Well Testing Academy</a> &middot;
+       <a href="../../../College/OFU.html">OilField University</a></p>
+    <p>OilField University &mdash; free well testing training. Written for learning; verify every figure against
+       the equipment documentation before you use it on a job.</p>
+  </div>
+</footer>
+</body>
+</html>

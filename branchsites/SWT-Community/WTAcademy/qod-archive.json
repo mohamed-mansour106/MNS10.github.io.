@@ -1,354 +1,367 @@
 {
- "items": [
-  {
-   "id": "kill-mud-weight-icp-2026-12-28",
-   "publishedAt": "2026-12-28T14:55:00Z",
-   "question": "A well is shut in on a kick. Shut-in drill pipe pressure is 480 psi, the slow circulating pressure at 30 spm is 620 psi, the current mud weight is 11.2 ppg, and the true vertical depth is 9,600 ft. What kill mud weight and initial circulating pressure should the driller use?",
-   "options": [
-    "12.2 ppg and 1,100 psi",
-    "11.2 ppg and 1,100 psi",
-    "12.2 ppg and 620 psi",
-    "10.2 ppg and 1,100 psi"
-   ],
-   "answer": 0,
-   "explanation": "Kill mud weight increment = SIDPP \u00f7 (0.052 \u00d7 TVD) = 480 \u00f7 (0.052 \u00d7 9,600) = 480 \u00f7 499.2 \u2248 0.96 ppg, so the kill weight is 11.2 + 0.96 \u2248 12.2 ppg. Initial circulating pressure = SIDPP + slow circulating pressure = 480 + 620 = 1,100 psi. Staying at 11.2 ppg leaves the well underbalanced; dropping SIDPP from the ICP gives 620 psi; subtracting the increment instead of adding it gives 10.2 ppg.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-kill-mud-weight-icp-2026-12-28/OFU-QOD-2026-12-28-Kill-Hint.mp4"
-  },
-  {
-   "id": "turbine-meter-factor-proving-2026-12-27",
-   "publishedAt": "2026-12-27T14:55:00Z",
-   "question": "A turbine meter is proved against a small-volume prover. During the proving run the prover's certified volume is 99.2 barrels while the meter registers 100.0 barrels. On the following run the same meter registers 5,000.0 barrels. Using the meter factor from the proving, what volume should be used for custody transfer?",
-   "options": [
-    "About 4,920 bbl",
-    "4,800 bbl",
-    "4,960 bbl",
-    "About 5,040 bbl"
-   ],
-   "answer": 2,
-   "explanation": "Meter factor is the prover volume divided by the volume the meter indicated: 99.2 \u00f7 100.0 = 0.992. Apply that factor once to the custody volume: 5,000.0 \u00d7 0.992 = 4,960 bbl. About 4,920 applies the factor twice (0.992\u00b2); about 5,040 divides by the factor instead of multiplying; 4,800 treats the 0.8-barrel proving difference as a 4% correction instead of 0.8%.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-turbine-meter-factor-proving-2026-12-27/OFU-QOD-2026-12-27-Meter-Hint.mp4"
-  },
-  {
-   "id": "oil-formation-volume-factor-batches-2026-12-26",
-   "publishedAt": "2026-12-26T14:55:00Z",
-   "question": "A test report lists two non-overlapping batches as oil volumes at reservoir conditions. Batch A is 920 reservoir barrels with an oil formation volume factor of 1.15 rb/STB. Batch B is 420 reservoir barrels with a factor of 1.40 rb/STB. Using the stated factors, what is the combined oil volume at stock-tank conditions?",
-   "options": [
-    "About 1,051 STB",
-    "About 1,165 STB",
-    "1,100 STB",
-    "1,340 STB"
-   ],
-   "answer": 2,
-   "explanation": "An oil formation volume factor in rb/STB is reservoir barrels per stock-tank barrel. Divide each volume by its own factor: 920 \u00f7 1.15 = 800 STB and 420 \u00f7 1.40 = 300 STB. Their sum is 1,100 STB. Dividing the combined reservoir volume by the simple average factor gives about 1,051; using A\u2019s factor for both gives about 1,165. Adding the two raw volumes gives 1,340 reservoir barrels, not stock-tank barrels.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-oil-formation-volume-factor-batches-2026-12-26/OFU-QOD-2026-12-26-Volume-Hint.mp4"
-  },
-  {
-   "id": "transmitter-range-scaling-2026-12-25",
-   "publishedAt": "2026-12-25T14:55:00Z",
-   "question": "On a bench check, two pressure transmitters see the same pressure and both have linear 4\u201320 mA outputs. Transmitter A reads 12.8 mA and is ranged from 100 to 900 psig. Transmitter B reads 9.4 mA and its lower range point (4 mA) is 0 psig. What upper range pressure corresponds to 20 mA on transmitter B?",
-   "options": [
-    "About 1,300 psig",
-    "1,600 psig",
-    "800 psig",
-    "About 1,150 psig"
-   ],
-   "answer": 1,
-   "explanation": "For A, (12.8 \u2212 4) \u00f7 16 = 0.55 of its 800 psig span. Add A\u2019s 100 psig lower range point: 100 + 0.55 \u00d7 800 = 540 psig. For B, (9.4 \u2212 4) \u00f7 16 = 0.3375, so its span is 540 \u00f7 0.3375 = 1,600 psig. Because B starts at 0 psig, its upper range point is also 1,600 psig. About 1,300 drops A\u2019s lower-range offset; 800 copies A\u2019s span; about 1,150 uses 9.4 \u00f7 20 instead of removing the 4 mA offset.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-transmitter-range-scaling-2026-12-25/OFU-QOD-2026-12-25-Current-Hint.mp4"
-  },
-  {
-   "id": "aof-two-point-test-2026-12-24",
-   "publishedAt": "2026-12-24T14:55:00Z",
-   "question": "A gas well is tested at two stabilized rates. Average reservoir pressure is 3,600 psia. At 5.0 MMscf/d the flowing bottomhole pressure was 3,000 psia; at 8.0 MMscf/d it was 2,400 psia. Using q = C(pr\u00b2 \u2212 pwf\u00b2)^n, what is the absolute open flow potential (extrapolated to zero flowing pressure)?",
-   "options": [
-    "12.7 MMscf/d",
-    "14.4 MMscf/d",
-    "16.4 MMscf/d",
-    "20.0 MMscf/d"
-   ],
-   "answer": 0,
-   "explanation": "Find the exponent first: n = log(8.0 \u00f7 5.0) \u00f7 log(7,200,000 \u00f7 3,960,000) = 0.786. Then extrapolate to zero flowing pressure: q = 5.0 \u00d7 (12,960,000 \u00f7 3,960,000)^0.786 \u2248 12.7 MMscf/d. Assuming n = 1 gives 16.4 from the low-rate point or 14.4 from the high-rate point, and a straight line through the two rates against pressure gives 20.0; all three ignore the curvature of the rate against pressure-squared plot.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-aof-two-point-test-2026-12-24/OFU-QOD-2026-12-24-AOF-Hint.mp4"
-  },
-  {
-   "id": "combined-producing-gor-2026-12-23",
-   "publishedAt": "2026-12-23T14:55:00Z",
-   "question": "A separator report lists two production periods on the same standard-volume basis. Period A produced 200,000 scf of gas and 100 stock-tank barrels of oil. Period B produced 300,000 scf of gas and 300 stock-tank barrels of oil. What is the producing gas-oil ratio for the two periods combined?",
-   "options": [
-    "1,000 scf/STB",
-    "1,500 scf/STB",
-    "1,250 scf/STB",
-    "2,000 scf/STB"
-   ],
-   "answer": 2,
-   "explanation": "Add the produced volumes before dividing: (200,000 + 300,000) scf \u00f7 (100 + 300) STB = 1,250 scf/STB. The individual ratios are 2,000 and 1,000 scf/STB, but averaging them equally would give 1,500 scf/STB and ignore that Period B supplied three times as much oil as Period A.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-combined-producing-gor-2026-12-23/OFU-QOD-2026-12-23-GOR-Hint.mp4"
-  },
-  {
-   "id": "orifice-dp-flow-ratio-2026-12-22",
-   "publishedAt": "2026-12-22T14:55:00Z",
-   "question": "A training sheet shows two readings from the same liquid orifice meter. The fluid density and meter factor are unchanged. Differential pressure drops from 100 kPa to 64 kPa. In the square-root model, how does the indicated flow rate change?",
-   "options": [
-    "It drops by 36%.",
-    "It drops by 20%.",
-    "It drops by 40%.",
-    "It drops by 16%."
-   ],
-   "answer": 1,
-   "explanation": "The indicated flow-rate ratio is the square root of 64/100, which is 0.80. The second flow rate is 80% of the first, so it drops by 20%, not by the 36% change in differential pressure. This uses the stated fixed-density and fixed-meter-factor assumptions.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-orifice-dp-flow-ratio-2026-12-22/OFU-QOD-2026-12-22-Orifice-Hint.mp4"
-  },
-  {
-   "id": "buildup-derivative-plateau-2026-12-21",
-   "publishedAt": "2026-12-21T14:55:00Z",
-   "question": "A log-log buildup plot shows pressure change and its derivative rising together with unit slope early. The derivative then dips and stays nearly horizontal for a full time decade before rising again late. Which interval is the best candidate for radial flow?",
-   "options": [
-    "The early interval where both curves rise together.",
-    "The sustained middle interval where the derivative is flat.",
-    "The short dip where the derivative first turns.",
-    "The late interval where the derivative starts rising again."
-   ],
-   "answer": 1,
-   "explanation": "A sustained flat pressure-derivative trend is the best radial-flow candidate here. The early overlapping unit-slope traces are consistent with wellbore storage; the brief dip and late departure are not sustained plateaus. Confirm the interpretation against the test context before using it.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-buildup-derivative-plateau-2026-12-21/OFU-QOD-2026-12-21-Derivative-Hint.mp4"
-  },
-  {
-   "id": "pressure-drawdown-paired-2026-12-20",
-   "publishedAt": "2026-12-20T14:55:00Z",
-   "question": "Two well tests report pressures at the same datum. Test A: average reservoir pressure 3,200 psi, flowing bottomhole pressure 2,960 psi. Test B: average reservoir pressure 3,090 psi, flowing bottomhole pressure 2,900 psi. Which test has the larger pressure drawdown, and by how much?",
-   "options": [
-    "Test B by 60 psi.",
-    "Test B by 50 psi.",
-    "Test A by 110 psi.",
-    "Test A by 50 psi."
-   ],
-   "answer": 3,
-   "explanation": "Drawdown is average reservoir pressure minus flowing bottomhole pressure. Test A: 3,200 \u2212 2,960 = 240 psi. Test B: 3,090 \u2212 2,900 = 190 psi. A has 50 psi more drawdown. Comparing only the flowing readings would suggest the wrong test.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-pressure-drawdown-paired-2026-12-20/OFU-QOD-2026-12-20-Drawdown-Hint.mp4"
-  },
-  {
-   "id": "pressure-common-depth-2026-12-19",
-   "publishedAt": "2026-12-19T14:55:00Z",
-   "question": "Two stabilized shut-in surveys in the same well use the same pressure reference and a static liquid gradient of 0.40 psi/ft. A records 3,000 psi at 6,000 ft TVD; B records 3,030 psi at 6,100 ft TVD. At 6,000 ft TVD, which survey has the higher pressure, and by how much?",
-   "options": [
-    "Survey B by 30 psi.",
-    "Survey A by 10 psi.",
-    "Survey A by 40 psi.",
-    "Survey B by 70 psi."
-   ],
-   "answer": 1,
-   "explanation": "Survey A was already measured at 6,000 ft TVD. To move Survey B up 100 ft to the same depth, subtract the 40 psi liquid head: 3,030 - (100 \u00d7 0.40) = 2,990 psi. Survey A is therefore 10 psi higher at the common depth. Comparing the raw readings gives the opposite ranking.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-pressure-common-depth-2026-12-19/OFU-QOD-2026-12-19-Common-Depth-Hint.mp4"
-  },
-  {
-   "id": "pressure-gauge-zero-2026-12-18",
-   "publishedAt": "2026-12-18T14:55:00Z",
-   "question": "A pressure gauge open to the air reads 0 psig. What is the absolute pressure at the same point?",
-   "options": [
-    "Zero absolute pressure.",
-    "Twice the local atmospheric pressure.",
-    "The local atmospheric pressure.",
-    "Below the local atmospheric pressure."
-   ],
-   "answer": 2,
-   "explanation": "Gauge pressure is measured relative to local atmospheric pressure. So 0 psig means the pressure equals the surrounding air pressure. Absolute pressure is measured from a perfect vacuum, so the absolute reading is the local atmospheric pressure, not zero.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-pressure-gauge-zero-2026-12-18/OFU-QOD-2026-12-18-Pressure-Reference-Hint.mp4"
-  },
-  {
-   "id": "separator-flow-basis-2026-12-17",
-   "publishedAt": "2026-12-17T14:55:00Z",
-   "question": "Two separator reports have the same recorded liquid inventory for a steady sampling interval. Both print the same flow number in bbl/day. Report A labels it as the liquid rate on the same volume basis as the inventory. Report B labels it as the total inlet rate, including gas, and gives no separate liquid rate. Which conclusion is supported?",
-   "options": [
-    "Both reports support the same liquid residence-time estimate because their inventory, flow number and units match.",
-    "Only A provides the matching liquid rate needed for the simple inventory-divided-by-flow estimate.",
-    "Only B supports the estimate because the total inlet rate includes everything entering the separator.",
-    "Neither report supports even a simple estimate because an inventory measured in barrels cannot be divided by a rate measured in barrels per day."
-   ],
-   "answer": 1,
-   "explanation": "The simple estimate divides a liquid inventory by its matching liquid volumetric rate on the same basis. The flow number and units alone cannot show what it represents. B\u2019s total inlet rate includes gas, so it cannot stand in for the separate liquid rate. This is a training estimate, not a design or operating recommendation.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-separator-flow-basis-2026-12-17/OFU-QOD-2026-12-17-Flow-Basis-Hint.mp4"
-  },
-  {
-   "id": "separator-liquid-streams-2026-12-16",
-   "publishedAt": "2026-12-16T14:54:40Z",
-   "question": "Two separator reports cover the same sampling interval. Report A records gas and one combined liquid sample containing both oil and water. Report B records gas, an oil-rich liquid stream and a separate water-rich liquid stream. The liquids in B each contain traces of the other liquid. Which conclusion is supported by these reports?",
-   "options": [
-    "Both reports demonstrate three separate outlet streams because both list gas, oil and water.",
-    "Neither report shows evidence of separate oil and water streams because the liquids in B contain traces of each other.",
-    "Only B documents oil and water collected separately; the traces show the split is not perfectly clean.",
-    "A demonstrates cleaner oil-water separation than B because it does not report cross-contamination."
-   ],
-   "answer": 2,
-   "explanation": "A reports both liquids in one combined stream. B reports distinct oil-rich and water-rich streams, even though neither is perfectly pure. A combined sample does not tell you whether its oil and water were collected separately.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-separator-liquid-streams-2026-12-16/OFU-QOD-2026-12-16-Liquid-Streams-Hint.mp4"
-  },
-  {
-   "id": "separator-outlet-evidence-2026-12-15",
-   "publishedAt": "2026-12-15T14:53:06Z",
-   "question": "A three-phase separator's morning and afternoon reports show the same indicated liquid levels. In the afternoon, the gas outlet sample contains liquid droplets. The oil outlet sample shows no new gas bubbles. Which conclusion is supported by the afternoon samples?",
-   "options": [
-    "Gas carry-under increased because liquid appeared in the gas outlet.",
-    "Liquid carryover into the gas outlet was observed, but the samples do not establish its cause.",
-    "Both liquid carryover and gas carry-under increased because the outlet samples differ.",
-    "Neither form of carryover was observed because the indicated levels stayed the same."
-   ],
-   "answer": 1,
-   "explanation": "Liquid drops were found in the gas outlet, which supports liquid carryover. No new bubbles were reported in the oil outlet. An unchanged level indication does not rule out droplets, and the observations alone do not establish why they appeared.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-separator-carryover-2026-12-15/2-OFU-QOD-2026-12-15-Carryover-Hint.mp4"
-  },
-  {
-   "id": "separator-bsw-vs-water-cut-2026-12-14",
-   "publishedAt": "2026-12-14T14:52:20Z",
-   "question": "A separator report shows two liquid samples. Both are 8% free water by volume. Sample A is 10% BS&W and Sample B is 13% BS&W, all on the same total sample volume basis. What can you conclude about Sample B from these readings alone?",
-   "options": [
-    "Its sediment share is 3 percentage points higher, with no change in emulsion.",
-    "Its combined sediment and emulsion share is 5 percentage points higher.",
-    "Its emulsion share is 3 percentage points higher, with no change in sediment.",
-    "Its combined sediment and emulsion share is 3 percentage points higher."
-   ],
-   "answer": 3,
-   "explanation": "BS&W includes free water, sediment and emulsion. With the same free-water share, the combined sediment and emulsion account for 2% in A and 5% in B. The difference is 3 percentage points, but these numbers do not tell you the individual amounts of sediment or emulsion.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-bsw-2026-12-14/1-OFU-QOD-2026-12-14-BSW-Hint.mp4"
-  },
-  {
-   "id": "separator-water-cut-2026-12-13",
-   "publishedAt": "2026-12-13T14:52:20Z",
-   "question": "On a three-phase separator report, which two volumes do you compare to find water cut?",
-   "options": [
-    "Water volume and gas volume",
-    "Gas volume and oil volume",
-    "Water volume and total liquid volume",
-    "Oil volume and total liquid volume"
-   ],
-   "answer": 2,
-   "explanation": "Water cut is the water share of the produced liquid volume. Gas is reported separately.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-water-cut-2026-12-13/1-OFU-QOD-2026-12-13-Water-Cut-Hint.mp4"
-  },
-  {
-   "id": "separator-residence-time-2026-12-12",
-   "publishedAt": "2026-12-12T14:52:18Z",
-   "question": "In a three-phase separator, what is most likely if the liquids have too little residence time?",
-   "options": [
-    "The vessel wall gets thinner",
-    "More oil and water can leave without separating properly",
-    "The gas outlet automatically gets larger",
-    "The liquids always separate more completely"
-   ],
-   "answer": 1,
-   "explanation": "Gravity separation takes time. If the liquids pass through too fast, droplets have less time to settle and the oil and water can leave without separating properly.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-sep3/1-3-mcq-sep3.mp4"
-  },
-  {
-   "id": "separator-relief-valve-2026-12-11",
-   "publishedAt": "2026-12-11T14:53:27Z",
-   "question": "What does the safety relief valve on a separator protect against?",
-   "options": [
-    "Dirty water at the inlet",
-    "Too much pressure inside the vessel",
-    "A cold gas outlet",
-    "Too little oil in the vessel"
-   ],
-   "answer": 1,
-   "explanation": "A separator is a pressure vessel. If its pressure reaches the relief valve\u2019s set point, the valve opens to let fluid discharge and helps protect the vessel from overpressure.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref8/8-mcq-ref8.mp4"
-  },
-  {
-   "id": "separator-mist-extractor-2026-12-10",
-   "publishedAt": "2026-12-10T14:55:00Z",
-   "question": "Why is a mist extractor fitted near the gas outlet of a separator?",
-   "options": [
-    "To raise the pressure of the gas",
-    "To split the oil from the water",
-    "To catch fine liquid droplets that are still carried in the gas",
-    "To cool the gas before it goes to the flare"
-   ],
-   "answer": 2,
-   "explanation": "Even after the big liquid drops out, the gas can still carry a fine fog of tiny droplets. The mist extractor, a mesh or vane pack, makes them stick together and drain back, so the gas leaves drier.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref7/7-mcq-ref7.mp4"
-  },
-  {
-   "id": "bubble-point-2026-12-09",
-   "publishedAt": "2026-12-09T14:53:00Z",
-   "question": "Inside a reservoir, what starts to happen when the pressure falls below the bubble point?",
-   "options": [
-    "The oil turns into water",
-    "Gas starts to come out of solution",
-    "The rock starts to melt",
-    "The pressure stops changing"
-   ],
-   "answer": 1,
-   "explanation": "Above the bubble point the gas stays dissolved in the oil. Once the pressure drops below it, the oil cannot hold all the gas, so bubbles of free gas start to form.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-bubble/1-mcq-bubble.mp4"
-  },
-  {
-   "id": "separator-three-phase-2026-12-08",
-   "publishedAt": "2026-12-08T14:52:00Z",
-   "question": "What are the three outlets of a three-phase separator?",
-   "options": [
-    "Oil, water, and sand",
-    "Gas, oil, and water",
-    "Gas, water, and air",
-    "Oil, gas, and steam"
-   ],
-   "answer": 1,
-   "explanation": "A three-phase separator splits the well stream into its three parts. Gas leaves from the top, and oil and water leave separately from the liquid section.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-sep/mcq-sep.mp4"
-  },
-  {
-   "id": "refractometer-chloride-2026-12-07",
-   "publishedAt": "2026-12-07T14:58:00Z",
-   "question": "A brine sample reads 10,000 ppm NaCl. About how much of that is chloride?",
-   "options": [
-    "About 6,070 ppm",
-    "About 10,000 ppm",
-    "About 607 ppm",
-    "None, chloride and NaCl are unrelated"
-   ],
-   "answer": 0,
-   "explanation": "Chloride makes up about 0.607 of the weight of NaCl, so 10,000 ppm NaCl contains about 6,070 ppm chloride.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref5/5-mcq-ref5.mp4"
-  },
-  {
-   "id": "refractometer-temp-2026-12-06",
-   "publishedAt": "2026-12-06T14:54:00Z",
-   "question": "Why should the sample and the refractometer be near the temperature the instrument is set for?",
-   "options": [
-    "The reading changes with temperature",
-    "The prism would melt",
-    "The salt would disappear",
-    "The scale would turn off"
-   ],
-   "answer": 0,
-   "explanation": "Temperature changes how much light bends, so a sample at the wrong temperature gives a shifted reading unless the instrument corrects for it.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref4/4-mcq-ref4.mp4"
-  },
-  {
-   "id": "refractometer-index-2026-12-05",
-   "publishedAt": "2026-12-05T14:52:30Z",
-   "question": "As more salt dissolves in water, what happens to the refractive index of the water?",
-   "options": [
-    "It increases",
-    "It decreases",
-    "It stays the same",
-    "It becomes zero"
-   ],
-   "answer": 0,
-   "explanation": "Dissolved salt makes light bend more, so the refractive index goes up and the refractometer shows a higher reading.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref3/3-mcq-ref3.mp4"
-  },
-  {
-   "id": "refractometer-zero-2026-12-04",
-   "publishedAt": "2026-12-04T14:51:57Z",
-   "question": "Before measuring a water sample, what should you put on the prism to set the zero?",
-   "options": [
-    "Distilled water",
-    "The sample itself",
-    "Tap water",
-    "Drilling mud"
-   ],
-   "answer": 0,
-   "explanation": "Zero is set with pure water, so the instrument reads only the extra effect of the dissolved salt.",
-   "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref2/2-mcq-ref2.mp4"
-  }
- ]
+  "items": [
+    {
+      "id": "gas-standard-condition-rate-2026-12-29",
+      "publishedAt": "2026-12-29T14:55:00Z",
+      "question": "An old test separator's gas meter has its pressure and temperature correction out of service, so it records actual volume only. Over a 24-hour test it totals 240 Mcf at 300 psig and 100 °F, and the gas is dry enough to treat as ideal. What gas rate do you report at 14.7 psia and 60 °F?",
+      "options": [
+        "5.14 MMscf/d",
+        "4.55 MMscf/d",
+        "4.77 MMscf/d",
+        "5.53 MMscf/d"
+      ],
+      "answer": 2,
+      "explanation": "Convert to absolute first: 300 psig = 314.7 psia and 100 °F = 560 °R, against 14.7 psia and 520 °R at standard conditions. Standard volume = 240 × (314.7 ÷ 14.7) × (520 ÷ 560) ≈ 4,770 Mcf, so the reported rate is 4.77 MMscf/d. 5.14 skips the temperature correction, 4.55 uses 300 psia instead of 314.7, and 5.53 inverts the temperature ratio."
+    },
+    {
+      "id": "kill-mud-weight-icp-2026-12-28",
+      "publishedAt": "2026-12-28T14:55:00Z",
+      "question": "A well is shut in on a kick. Shut-in drill pipe pressure is 480 psi, the slow circulating pressure at 30 spm is 620 psi, the current mud weight is 11.2 ppg, and the true vertical depth is 9,600 ft. What kill mud weight and initial circulating pressure should the driller use?",
+      "options": [
+        "12.2 ppg and 1,100 psi",
+        "11.2 ppg and 1,100 psi",
+        "12.2 ppg and 620 psi",
+        "10.2 ppg and 1,100 psi"
+      ],
+      "answer": 0,
+      "explanation": "Kill mud weight increment = SIDPP ÷ (0.052 × TVD) = 480 ÷ (0.052 × 9,600) = 480 ÷ 499.2 ≈ 0.96 ppg, so the kill weight is 11.2 + 0.96 ≈ 12.2 ppg. Initial circulating pressure = SIDPP + slow circulating pressure = 480 + 620 = 1,100 psi. Staying at 11.2 ppg leaves the well underbalanced; dropping SIDPP from the ICP gives 620 psi; subtracting the increment instead of adding it gives 10.2 ppg.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-kill-mud-weight-icp-2026-12-28/OFU-QOD-2026-12-28-Kill-Hint.mp4"
+    },
+    {
+      "id": "turbine-meter-factor-proving-2026-12-27",
+      "publishedAt": "2026-12-27T14:55:00Z",
+      "question": "A turbine meter is proved against a small-volume prover. During the proving run the prover's certified volume is 99.2 barrels while the meter registers 100.0 barrels. On the following run the same meter registers 5,000.0 barrels. Using the meter factor from the proving, what volume should be used for custody transfer?",
+      "options": [
+        "About 4,920 bbl",
+        "4,800 bbl",
+        "4,960 bbl",
+        "About 5,040 bbl"
+      ],
+      "answer": 2,
+      "explanation": "Meter factor is the prover volume divided by the volume the meter indicated: 99.2 ÷ 100.0 = 0.992. Apply that factor once to the custody volume: 5,000.0 × 0.992 = 4,960 bbl. About 4,920 applies the factor twice (0.992²); about 5,040 divides by the factor instead of multiplying; 4,800 treats the 0.8-barrel proving difference as a 4% correction instead of 0.8%.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-turbine-meter-factor-proving-2026-12-27/OFU-QOD-2026-12-27-Meter-Hint.mp4"
+    },
+    {
+      "id": "oil-formation-volume-factor-batches-2026-12-26",
+      "publishedAt": "2026-12-26T14:55:00Z",
+      "question": "A test report lists two non-overlapping batches as oil volumes at reservoir conditions. Batch A is 920 reservoir barrels with an oil formation volume factor of 1.15 rb/STB. Batch B is 420 reservoir barrels with a factor of 1.40 rb/STB. Using the stated factors, what is the combined oil volume at stock-tank conditions?",
+      "options": [
+        "About 1,051 STB",
+        "About 1,165 STB",
+        "1,100 STB",
+        "1,340 STB"
+      ],
+      "answer": 2,
+      "explanation": "An oil formation volume factor in rb/STB is reservoir barrels per stock-tank barrel. Divide each volume by its own factor: 920 ÷ 1.15 = 800 STB and 420 ÷ 1.40 = 300 STB. Their sum is 1,100 STB. Dividing the combined reservoir volume by the simple average factor gives about 1,051; using A’s factor for both gives about 1,165. Adding the two raw volumes gives 1,340 reservoir barrels, not stock-tank barrels.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-oil-formation-volume-factor-batches-2026-12-26/OFU-QOD-2026-12-26-Volume-Hint.mp4"
+    },
+    {
+      "id": "transmitter-range-scaling-2026-12-25",
+      "publishedAt": "2026-12-25T14:55:00Z",
+      "question": "On a bench check, two pressure transmitters see the same pressure and both have linear 4–20 mA outputs. Transmitter A reads 12.8 mA and is ranged from 100 to 900 psig. Transmitter B reads 9.4 mA and its lower range point (4 mA) is 0 psig. What upper range pressure corresponds to 20 mA on transmitter B?",
+      "options": [
+        "About 1,300 psig",
+        "1,600 psig",
+        "800 psig",
+        "About 1,150 psig"
+      ],
+      "answer": 1,
+      "explanation": "For A, (12.8 − 4) ÷ 16 = 0.55 of its 800 psig span. Add A’s 100 psig lower range point: 100 + 0.55 × 800 = 540 psig. For B, (9.4 − 4) ÷ 16 = 0.3375, so its span is 540 ÷ 0.3375 = 1,600 psig. Because B starts at 0 psig, its upper range point is also 1,600 psig. About 1,300 drops A’s lower-range offset; 800 copies A’s span; about 1,150 uses 9.4 ÷ 20 instead of removing the 4 mA offset.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-transmitter-range-scaling-2026-12-25/OFU-QOD-2026-12-25-Current-Hint.mp4"
+    },
+    {
+      "id": "aof-two-point-test-2026-12-24",
+      "publishedAt": "2026-12-24T14:55:00Z",
+      "question": "A gas well is tested at two stabilized rates. Average reservoir pressure is 3,600 psia. At 5.0 MMscf/d the flowing bottomhole pressure was 3,000 psia; at 8.0 MMscf/d it was 2,400 psia. Using q = C(pr² − pwf²)^n, what is the absolute open flow potential (extrapolated to zero flowing pressure)?",
+      "options": [
+        "12.7 MMscf/d",
+        "14.4 MMscf/d",
+        "16.4 MMscf/d",
+        "20.0 MMscf/d"
+      ],
+      "answer": 0,
+      "explanation": "Find the exponent first: n = log(8.0 ÷ 5.0) ÷ log(7,200,000 ÷ 3,960,000) = 0.786. Then extrapolate to zero flowing pressure: q = 5.0 × (12,960,000 ÷ 3,960,000)^0.786 ≈ 12.7 MMscf/d. Assuming n = 1 gives 16.4 from the low-rate point or 14.4 from the high-rate point, and a straight line through the two rates against pressure gives 20.0; all three ignore the curvature of the rate against pressure-squared plot.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-aof-two-point-test-2026-12-24/OFU-QOD-2026-12-24-AOF-Hint.mp4"
+    },
+    {
+      "id": "combined-producing-gor-2026-12-23",
+      "publishedAt": "2026-12-23T14:55:00Z",
+      "question": "A separator report lists two production periods on the same standard-volume basis. Period A produced 200,000 scf of gas and 100 stock-tank barrels of oil. Period B produced 300,000 scf of gas and 300 stock-tank barrels of oil. What is the producing gas-oil ratio for the two periods combined?",
+      "options": [
+        "1,000 scf/STB",
+        "1,500 scf/STB",
+        "1,250 scf/STB",
+        "2,000 scf/STB"
+      ],
+      "answer": 2,
+      "explanation": "Add the produced volumes before dividing: (200,000 + 300,000) scf ÷ (100 + 300) STB = 1,250 scf/STB. The individual ratios are 2,000 and 1,000 scf/STB, but averaging them equally would give 1,500 scf/STB and ignore that Period B supplied three times as much oil as Period A.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-combined-producing-gor-2026-12-23/OFU-QOD-2026-12-23-GOR-Hint.mp4"
+    },
+    {
+      "id": "orifice-dp-flow-ratio-2026-12-22",
+      "publishedAt": "2026-12-22T14:55:00Z",
+      "question": "A training sheet shows two readings from the same liquid orifice meter. The fluid density and meter factor are unchanged. Differential pressure drops from 100 kPa to 64 kPa. In the square-root model, how does the indicated flow rate change?",
+      "options": [
+        "It drops by 36%.",
+        "It drops by 20%.",
+        "It drops by 40%.",
+        "It drops by 16%."
+      ],
+      "answer": 1,
+      "explanation": "The indicated flow-rate ratio is the square root of 64/100, which is 0.80. The second flow rate is 80% of the first, so it drops by 20%, not by the 36% change in differential pressure. This uses the stated fixed-density and fixed-meter-factor assumptions.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-orifice-dp-flow-ratio-2026-12-22/OFU-QOD-2026-12-22-Orifice-Hint.mp4"
+    },
+    {
+      "id": "buildup-derivative-plateau-2026-12-21",
+      "publishedAt": "2026-12-21T14:55:00Z",
+      "question": "A log-log buildup plot shows pressure change and its derivative rising together with unit slope early. The derivative then dips and stays nearly horizontal for a full time decade before rising again late. Which interval is the best candidate for radial flow?",
+      "options": [
+        "The early interval where both curves rise together.",
+        "The sustained middle interval where the derivative is flat.",
+        "The short dip where the derivative first turns.",
+        "The late interval where the derivative starts rising again."
+      ],
+      "answer": 1,
+      "explanation": "A sustained flat pressure-derivative trend is the best radial-flow candidate here. The early overlapping unit-slope traces are consistent with wellbore storage; the brief dip and late departure are not sustained plateaus. Confirm the interpretation against the test context before using it.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-buildup-derivative-plateau-2026-12-21/OFU-QOD-2026-12-21-Derivative-Hint.mp4"
+    },
+    {
+      "id": "pressure-drawdown-paired-2026-12-20",
+      "publishedAt": "2026-12-20T14:55:00Z",
+      "question": "Two well tests report pressures at the same datum. Test A: average reservoir pressure 3,200 psi, flowing bottomhole pressure 2,960 psi. Test B: average reservoir pressure 3,090 psi, flowing bottomhole pressure 2,900 psi. Which test has the larger pressure drawdown, and by how much?",
+      "options": [
+        "Test B by 60 psi.",
+        "Test B by 50 psi.",
+        "Test A by 110 psi.",
+        "Test A by 50 psi."
+      ],
+      "answer": 3,
+      "explanation": "Drawdown is average reservoir pressure minus flowing bottomhole pressure. Test A: 3,200 − 2,960 = 240 psi. Test B: 3,090 − 2,900 = 190 psi. A has 50 psi more drawdown. Comparing only the flowing readings would suggest the wrong test.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-pressure-drawdown-paired-2026-12-20/OFU-QOD-2026-12-20-Drawdown-Hint.mp4"
+    },
+    {
+      "id": "pressure-common-depth-2026-12-19",
+      "publishedAt": "2026-12-19T14:55:00Z",
+      "question": "Two stabilized shut-in surveys in the same well use the same pressure reference and a static liquid gradient of 0.40 psi/ft. A records 3,000 psi at 6,000 ft TVD; B records 3,030 psi at 6,100 ft TVD. At 6,000 ft TVD, which survey has the higher pressure, and by how much?",
+      "options": [
+        "Survey B by 30 psi.",
+        "Survey A by 10 psi.",
+        "Survey A by 40 psi.",
+        "Survey B by 70 psi."
+      ],
+      "answer": 1,
+      "explanation": "Survey A was already measured at 6,000 ft TVD. To move Survey B up 100 ft to the same depth, subtract the 40 psi liquid head: 3,030 - (100 × 0.40) = 2,990 psi. Survey A is therefore 10 psi higher at the common depth. Comparing the raw readings gives the opposite ranking.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-pressure-common-depth-2026-12-19/OFU-QOD-2026-12-19-Common-Depth-Hint.mp4"
+    },
+    {
+      "id": "pressure-gauge-zero-2026-12-18",
+      "publishedAt": "2026-12-18T14:55:00Z",
+      "question": "A pressure gauge open to the air reads 0 psig. What is the absolute pressure at the same point?",
+      "options": [
+        "Zero absolute pressure.",
+        "Twice the local atmospheric pressure.",
+        "The local atmospheric pressure.",
+        "Below the local atmospheric pressure."
+      ],
+      "answer": 2,
+      "explanation": "Gauge pressure is measured relative to local atmospheric pressure. So 0 psig means the pressure equals the surrounding air pressure. Absolute pressure is measured from a perfect vacuum, so the absolute reading is the local atmospheric pressure, not zero.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-pressure-gauge-zero-2026-12-18/OFU-QOD-2026-12-18-Pressure-Reference-Hint.mp4"
+    },
+    {
+      "id": "separator-flow-basis-2026-12-17",
+      "publishedAt": "2026-12-17T14:55:00Z",
+      "question": "Two separator reports have the same recorded liquid inventory for a steady sampling interval. Both print the same flow number in bbl/day. Report A labels it as the liquid rate on the same volume basis as the inventory. Report B labels it as the total inlet rate, including gas, and gives no separate liquid rate. Which conclusion is supported?",
+      "options": [
+        "Both reports support the same liquid residence-time estimate because their inventory, flow number and units match.",
+        "Only A provides the matching liquid rate needed for the simple inventory-divided-by-flow estimate.",
+        "Only B supports the estimate because the total inlet rate includes everything entering the separator.",
+        "Neither report supports even a simple estimate because an inventory measured in barrels cannot be divided by a rate measured in barrels per day."
+      ],
+      "answer": 1,
+      "explanation": "The simple estimate divides a liquid inventory by its matching liquid volumetric rate on the same basis. The flow number and units alone cannot show what it represents. B’s total inlet rate includes gas, so it cannot stand in for the separate liquid rate. This is a training estimate, not a design or operating recommendation.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-separator-flow-basis-2026-12-17/OFU-QOD-2026-12-17-Flow-Basis-Hint.mp4"
+    },
+    {
+      "id": "separator-liquid-streams-2026-12-16",
+      "publishedAt": "2026-12-16T14:54:40Z",
+      "question": "Two separator reports cover the same sampling interval. Report A records gas and one combined liquid sample containing both oil and water. Report B records gas, an oil-rich liquid stream and a separate water-rich liquid stream. The liquids in B each contain traces of the other liquid. Which conclusion is supported by these reports?",
+      "options": [
+        "Both reports demonstrate three separate outlet streams because both list gas, oil and water.",
+        "Neither report shows evidence of separate oil and water streams because the liquids in B contain traces of each other.",
+        "Only B documents oil and water collected separately; the traces show the split is not perfectly clean.",
+        "A demonstrates cleaner oil-water separation than B because it does not report cross-contamination."
+      ],
+      "answer": 2,
+      "explanation": "A reports both liquids in one combined stream. B reports distinct oil-rich and water-rich streams, even though neither is perfectly pure. A combined sample does not tell you whether its oil and water were collected separately.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-separator-liquid-streams-2026-12-16/OFU-QOD-2026-12-16-Liquid-Streams-Hint.mp4"
+    },
+    {
+      "id": "separator-outlet-evidence-2026-12-15",
+      "publishedAt": "2026-12-15T14:53:06Z",
+      "question": "A three-phase separator's morning and afternoon reports show the same indicated liquid levels. In the afternoon, the gas outlet sample contains liquid droplets. The oil outlet sample shows no new gas bubbles. Which conclusion is supported by the afternoon samples?",
+      "options": [
+        "Gas carry-under increased because liquid appeared in the gas outlet.",
+        "Liquid carryover into the gas outlet was observed, but the samples do not establish its cause.",
+        "Both liquid carryover and gas carry-under increased because the outlet samples differ.",
+        "Neither form of carryover was observed because the indicated levels stayed the same."
+      ],
+      "answer": 1,
+      "explanation": "Liquid drops were found in the gas outlet, which supports liquid carryover. No new bubbles were reported in the oil outlet. An unchanged level indication does not rule out droplets, and the observations alone do not establish why they appeared.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-separator-carryover-2026-12-15/2-OFU-QOD-2026-12-15-Carryover-Hint.mp4"
+    },
+    {
+      "id": "separator-bsw-vs-water-cut-2026-12-14",
+      "publishedAt": "2026-12-14T14:52:20Z",
+      "question": "A separator report shows two liquid samples. Both are 8% free water by volume. Sample A is 10% BS&W and Sample B is 13% BS&W, all on the same total sample volume basis. What can you conclude about Sample B from these readings alone?",
+      "options": [
+        "Its sediment share is 3 percentage points higher, with no change in emulsion.",
+        "Its combined sediment and emulsion share is 5 percentage points higher.",
+        "Its emulsion share is 3 percentage points higher, with no change in sediment.",
+        "Its combined sediment and emulsion share is 3 percentage points higher."
+      ],
+      "answer": 3,
+      "explanation": "BS&W includes free water, sediment and emulsion. With the same free-water share, the combined sediment and emulsion account for 2% in A and 5% in B. The difference is 3 percentage points, but these numbers do not tell you the individual amounts of sediment or emulsion.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-bsw-2026-12-14/1-OFU-QOD-2026-12-14-BSW-Hint.mp4"
+    },
+    {
+      "id": "separator-water-cut-2026-12-13",
+      "publishedAt": "2026-12-13T14:52:20Z",
+      "question": "On a three-phase separator report, which two volumes do you compare to find water cut?",
+      "options": [
+        "Water volume and gas volume",
+        "Gas volume and oil volume",
+        "Water volume and total liquid volume",
+        "Oil volume and total liquid volume"
+      ],
+      "answer": 2,
+      "explanation": "Water cut is the water share of the produced liquid volume. Gas is reported separately.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-water-cut-2026-12-13/1-OFU-QOD-2026-12-13-Water-Cut-Hint.mp4"
+    },
+    {
+      "id": "separator-residence-time-2026-12-12",
+      "publishedAt": "2026-12-12T14:52:18Z",
+      "question": "In a three-phase separator, what is most likely if the liquids have too little residence time?",
+      "options": [
+        "The vessel wall gets thinner",
+        "More oil and water can leave without separating properly",
+        "The gas outlet automatically gets larger",
+        "The liquids always separate more completely"
+      ],
+      "answer": 1,
+      "explanation": "Gravity separation takes time. If the liquids pass through too fast, droplets have less time to settle and the oil and water can leave without separating properly.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-sep3/1-3-mcq-sep3.mp4"
+    },
+    {
+      "id": "separator-relief-valve-2026-12-11",
+      "publishedAt": "2026-12-11T14:53:27Z",
+      "question": "What does the safety relief valve on a separator protect against?",
+      "options": [
+        "Dirty water at the inlet",
+        "Too much pressure inside the vessel",
+        "A cold gas outlet",
+        "Too little oil in the vessel"
+      ],
+      "answer": 1,
+      "explanation": "A separator is a pressure vessel. If its pressure reaches the relief valve’s set point, the valve opens to let fluid discharge and helps protect the vessel from overpressure.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref8/8-mcq-ref8.mp4"
+    },
+    {
+      "id": "separator-mist-extractor-2026-12-10",
+      "publishedAt": "2026-12-10T14:55:00Z",
+      "question": "Why is a mist extractor fitted near the gas outlet of a separator?",
+      "options": [
+        "To raise the pressure of the gas",
+        "To split the oil from the water",
+        "To catch fine liquid droplets that are still carried in the gas",
+        "To cool the gas before it goes to the flare"
+      ],
+      "answer": 2,
+      "explanation": "Even after the big liquid drops out, the gas can still carry a fine fog of tiny droplets. The mist extractor, a mesh or vane pack, makes them stick together and drain back, so the gas leaves drier.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref7/7-mcq-ref7.mp4"
+    },
+    {
+      "id": "bubble-point-2026-12-09",
+      "publishedAt": "2026-12-09T14:53:00Z",
+      "question": "Inside a reservoir, what starts to happen when the pressure falls below the bubble point?",
+      "options": [
+        "The oil turns into water",
+        "Gas starts to come out of solution",
+        "The rock starts to melt",
+        "The pressure stops changing"
+      ],
+      "answer": 1,
+      "explanation": "Above the bubble point the gas stays dissolved in the oil. Once the pressure drops below it, the oil cannot hold all the gas, so bubbles of free gas start to form.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-bubble/1-mcq-bubble.mp4"
+    },
+    {
+      "id": "separator-three-phase-2026-12-08",
+      "publishedAt": "2026-12-08T14:52:00Z",
+      "question": "What are the three outlets of a three-phase separator?",
+      "options": [
+        "Oil, water, and sand",
+        "Gas, oil, and water",
+        "Gas, water, and air",
+        "Oil, gas, and steam"
+      ],
+      "answer": 1,
+      "explanation": "A three-phase separator splits the well stream into its three parts. Gas leaves from the top, and oil and water leave separately from the liquid section.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-sep/mcq-sep.mp4"
+    },
+    {
+      "id": "refractometer-chloride-2026-12-07",
+      "publishedAt": "2026-12-07T14:58:00Z",
+      "question": "A brine sample reads 10,000 ppm NaCl. About how much of that is chloride?",
+      "options": [
+        "About 6,070 ppm",
+        "About 10,000 ppm",
+        "About 607 ppm",
+        "None, chloride and NaCl are unrelated"
+      ],
+      "answer": 0,
+      "explanation": "Chloride makes up about 0.607 of the weight of NaCl, so 10,000 ppm NaCl contains about 6,070 ppm chloride.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref5/5-mcq-ref5.mp4"
+    },
+    {
+      "id": "refractometer-temp-2026-12-06",
+      "publishedAt": "2026-12-06T14:54:00Z",
+      "question": "Why should the sample and the refractometer be near the temperature the instrument is set for?",
+      "options": [
+        "The reading changes with temperature",
+        "The prism would melt",
+        "The salt would disappear",
+        "The scale would turn off"
+      ],
+      "answer": 0,
+      "explanation": "Temperature changes how much light bends, so a sample at the wrong temperature gives a shifted reading unless the instrument corrects for it.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref4/4-mcq-ref4.mp4"
+    },
+    {
+      "id": "refractometer-index-2026-12-05",
+      "publishedAt": "2026-12-05T14:52:30Z",
+      "question": "As more salt dissolves in water, what happens to the refractive index of the water?",
+      "options": [
+        "It increases",
+        "It decreases",
+        "It stays the same",
+        "It becomes zero"
+      ],
+      "answer": 0,
+      "explanation": "Dissolved salt makes light bend more, so the refractive index goes up and the refractometer shows a higher reading.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref3/3-mcq-ref3.mp4"
+    },
+    {
+      "id": "refractometer-zero-2026-12-04",
+      "publishedAt": "2026-12-04T14:51:57Z",
+      "question": "Before measuring a water sample, what should you put on the prism to set the zero?",
+      "options": [
+        "Distilled water",
+        "The sample itself",
+        "Tap water",
+        "Drilling mud"
+      ],
+      "answer": 0,
+      "explanation": "Zero is set with pure water, so the instrument reads only the extra effect of the dissolved salt.",
+      "video": "https://github.com/mohamed-mansour106/course-videos/releases/download/mcq-ref2/2-mcq-ref2.mp4"
+    }
+  ]
 }

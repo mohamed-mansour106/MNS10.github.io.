@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wellhead and Christmas Tree - Assembly Trainer (pilot)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>Wellhead &amp; Christmas Tree</h1>
+      <p>Assembly trainer · pilot</p>
+    </div>
+  </div>
+  <div class="progress">
+    <span id="step">Step 0 of 5</span>
+    <button id="reset" type="button">Reset</button>
+  </div>
+</header>
+
+<main id="stage-area">
+  <canvas id="scene"></canvas>
+  <div id="msg" class="msg" role="status" aria-live="polite"></div>
+  <button id="fit" class="fit" type="button" hidden>Fit this part</button>
+  <button id="hint" class="hint" type="button">Hint</button>
+</main>
+
+<nav id="tray" class="tray" aria-label="Parts tray"></nav>
+
+<section id="info" class="info" hidden aria-live="polite">
+  <div class="info-head">
+    <h2 id="info-title">Part</h2>
+    <button id="info-close" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="info-body">
+    <p id="info-manual" class="manual"></p>
+    <h3>SOP</h3>
+    <ol id="info-sop"></ol>
+    <p class="draft">Draft text from OFU course material - pending technical review.</p>
+  </div>
+</section>
+
+<script src="../../../simulator/three.min.js"></script>
+<script src="../../../simulator/GLTFLoader.js"></script>
+<script src="../../../simulator/OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

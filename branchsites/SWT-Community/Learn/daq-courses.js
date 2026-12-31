@@ -103,3 +103,71 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!anchor) return;
   anchor.insertAdjacentHTML('afterend', '<div class="library-card" data-author="Mohamed Mansour" data-title="KAPPA Saphir: From Diagnostic to a Defended Result" data-type="Software">\n<div class="text-div"><span>Software</span><h4>KAPPA Saphir: From Diagnostic to a Defended Result</h4><p>Mohamed Mansour</p><p>Read the log-log diagnostic, pick the window, calculate kh and skin, and report the limits. No licence needed.</p><div class="course-badges"><span class="cb cb-v">Video</span></div></div>\n<div class="cat-item position-relative overflow-hidden rounded mb-2"><a class="cat-overlay text-white text-decoration-none" href="Courses/KAPPA_Saphir_Diagnostic_to_Result/KAPPA_Saphir_Diagnostic_to_Result.html"><img alt="KAPPA Saphir: From Diagnostic to a Defended Result" class="img-fluid" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMjc0IiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiPjxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iMjc0IiBmaWxsPSIjMTIyZTQ5Ii8+PHBhdGggZD0iTTAgMjIxSDEwOWwxOC0xOCAxMiAzNCAxOS00OSAyMCAzNGgzMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY4YjFiNiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMzgiIHk9IjYyIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYmNlMmUyIiBsZXR0ZXItc3BhY2luZz0iMiI+T0lMRklFTEQgVU5JVkVSU0lUWTwvdGV4dD48dGV4dCB4PSIzOCIgeT0iMTI1IiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCI+S0FQUEEgU2FwaGlyOjwvdGV4dD48dGV4dCB4PSIzOCIgeT0iMTYwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCI+RGlhZ25vc3RpYyB0byBSZXN1bHQ8L3RleHQ+PC9zdmc+"/></a></div>\n</div>\n<div class="library-card" data-author="Mohamed Mansour" data-title="SLB WellTest: Design the Test and Report the Result" data-type="Software">\n<div class="text-div"><span>Software</span><h4>SLB WellTest: Design the Test and Report the Result</h4><p>Mohamed Mansour</p><p>Design a test that answers a real question, check the data, and report the result with its uncertainty. No licence needed.</p><div class="course-badges"><span class="cb cb-v">Video</span></div></div>\n<div class="cat-item position-relative overflow-hidden rounded mb-2"><a class="cat-overlay text-white text-decoration-none" href="Courses/SLB_WellTest_Design_to_Report/SLB_WellTest_Design_to_Report.html"><img alt="SLB WellTest: Design the Test and Report the Result" class="img-fluid" loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMjc0IiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiPjxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iMjc0IiBmaWxsPSIjMTIyZTQ5Ii8+PHBhdGggZD0iTTAgMjIxSDEwOWwxOC0xOCAxMiAzNCAxOS00OSAyMCAzNGgzMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY4YjFiNiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMzgiIHk9IjYyIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYmNlMmUyIiBsZXR0ZXItc3BhY2luZz0iMiI+T0lMRklFTEQgVU5JVkVSU0lUWTwvdGV4dD48dGV4dCB4PSIzOCIgeT0iMTI1IiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCI+U0xCIFdlbGxUZXN0OjwvdGV4dD48dGV4dCB4PSIzOCIgeT0iMTYwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCI+RGVzaWduIHRvIFJlcG9ydDwvdGV4dD48L3N2Zz4="/></a></div>\n</div>\n');
 });
+
+/* Talk English section: adds the Professional English course card, the
+   "Talk English" filter pill and the matching catalogue topic button.
+   Additive only: no existing card, pill or link is changed. */
+document.addEventListener('DOMContentLoaded', () => {
+  const HREF = 'Courses/Professional_English_Petroleum_Engineers/Professional_English_Petroleum_Engineers.html';
+  const holder = document.querySelector('#library-list');
+  if (!holder) return;
+  if (holder.querySelector('a[href="' + HREF + '"]')) return;
+
+  const poster = 'data:image/svg+xml;base64,' + btoa(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" font-family="system-ui,sans-serif">' +
+    '<rect width="480" height="274" fill="#122e49"/>' +
+    '<path d="M0 221H109l18-18 12 34 19-49 20 34h300" fill="none" stroke="#68b1b6" stroke-width="3"/>' +
+    '<text x="38" y="62" font-size="15" font-weight="700" fill="#bce2e2" letter-spacing="2">OILFIELD UNIVERSITY</text>' +
+    '<text x="38" y="125" fill="white" font-size="26" font-weight="700">Professional English</text>' +
+    '<text x="38" y="160" fill="white" font-size="26" font-weight="700">for Petroleum Engineers</text>' +
+    '</svg>');
+
+  const CARD = '<div class="library-card" data-author="Mohamed Mansour" data-title="Professional English for Petroleum Engineers" data-type="Talk English">\n' +
+    '<div class="text-div"><span>Talk English</span><h4>Professional English for Petroleum Engineers</h4><p>Mohamed Mansour</p>' +
+    '<p>Twelve lessons in two tracks: the English of the wellsite, and the English of the CV, the interview and the meeting. Phrases, drills and a knowledge check.</p>' +
+    '<div class="course-badges"><span class="cb cb-v">Video</span><span class="cb cb-q">Quiz</span></div></div>\n' +
+    '<div class="cat-item position-relative overflow-hidden rounded mb-2"><a class="cat-overlay text-white text-decoration-none" href="' + HREF + '">' +
+    '<img alt="Professional English for Petroleum Engineers" class="img-fluid" loading="lazy" src="' + poster + '"/></a></div>\n' +
+    '</div>\n';
+
+  /* 1. the card, placed at the top of the list so it is easy to find */
+  holder.insertAdjacentHTML('afterbegin', CARD);
+
+  /* 2. the filter pill beside the existing ones */
+  const filters = document.querySelector('#library-filters');
+  if (filters && !filters.querySelector('[data-filter="Talk English"]')) {
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'pill';
+    pill.dataset.filter = 'Talk English';
+    pill.textContent = 'Talk English';
+    filters.append(pill);
+    pill.addEventListener('click', () => {
+      filters.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === pill));
+      document.querySelectorAll('#library-list .library-card').forEach(c => {
+        c.style.display = (c.dataset.type === 'Talk English') ? '' : 'none';
+      });
+      const list = document.querySelector('#library-list');
+      if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    filters.querySelectorAll('.pill:not([data-filter="Talk English"])').forEach(p => p.addEventListener('click', () => {
+      pill.classList.remove('active');
+      document.querySelectorAll('#library-list .library-card').forEach(c => { c.style.display = ''; });
+    }));
+  }
+
+  /* 3. the catalogue topic button, cloned from an existing one */
+  const grid = document.querySelector('#wt-topics .wt-topic-grid');
+  if (grid && !grid.querySelector('[data-wt-section="Talk English"]')) {
+    const src = grid.querySelector('[data-wt-section]');
+    if (src) {
+      const btn = src.cloneNode(true);
+      btn.dataset.wtSection = 'Talk English';
+      const label = btn.querySelector('strong');
+      if (label) label.textContent = 'Talk English';
+      const small = btn.querySelector('small');
+      if (small) small.textContent = '1 course';
+      grid.append(btn);
+    }
+  }
+});

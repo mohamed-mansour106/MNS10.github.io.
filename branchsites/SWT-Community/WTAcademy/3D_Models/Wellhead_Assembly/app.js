@@ -316,7 +316,8 @@
   }
 
   function pickPart(st) {
-    if (state.busy || state.mode !== 'build') return;
+    if (state.busy) return;
+    if (state.mode === 'strip') { stripPart(st); return; }
     if (st.done) { openInfo(st); return; }
     clearActive();
     state.active = st;

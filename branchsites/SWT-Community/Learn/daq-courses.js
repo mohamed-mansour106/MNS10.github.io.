@@ -171,3 +171,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
+
+/* Standing-Katz chart card in Learn, under the Equations section.
+   Additive only: no existing card, pill or link is changed. */
+document.addEventListener('DOMContentLoaded', () => {
+  const HREF = '../WTAcademy/Charts/Standing_Katz/Standing_Katz.html';
+  const holder = document.querySelector('#library-list');
+  if (!holder) return;
+  if (holder.querySelector('a[href="' + HREF + '"]')) return;
+
+  const poster = 'data:image/svg+xml;base64,' + btoa(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" font-family="system-ui,sans-serif">' +
+    '<rect width="480" height="274" fill="#122e49"/>' +
+    '<path d="M40 210C90 120 130 90 170 150S250 210 300 120 380 60 440 90" fill="none" stroke="#68b1b6" stroke-width="3"/>' +
+    '<text x="38" y="62" font-size="15" font-weight="700" fill="#bce2e2" letter-spacing="2">OILFIELD UNIVERSITY</text>' +
+    '<text x="38" y="125" fill="white" font-size="26" font-weight="700">Standing-Katz</text>' +
+    '<text x="38" y="160" fill="white" font-size="26" font-weight="700">z-factor chart</text>' +
+    '</svg>');
+
+  const CARD = '<div class="library-card" data-author="Mohamed Mansour" data-title="Standing-Katz z-factor chart and calculator" data-type="Equations">\n' +
+    '<div class="text-div"><span>Equations</span><h4>Standing-Katz z-factor chart and calculator</h4><p>Mohamed Mansour</p>' +
+    '<p>Read z from the digitized chart, with a sweet gas tab and a sour gas tab that applies the Wichert-Aziz correction for H2S and CO2 first.</p>' +
+    '<div class="course-badges"><span class="cb cb-d">Diagram</span></div></div>\n' +
+    '<div class="cat-item position-relative overflow-hidden rounded mb-2"><a class="cat-overlay text-white text-decoration-none" href="' + HREF + '">' +
+    '<img alt="Standing-Katz z-factor chart" class="img-fluid" loading="lazy" src="' + poster + '"/></a></div>\n' +
+    '</div>\n';
+
+  holder.insertAdjacentHTML('afterbegin', CARD);
+});

@@ -7,15 +7,15 @@ html,body{height:100%}
 body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#132039 0%,#0a1120 60%);color:var(--text);
   font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   display:flex;flex-direction:column;overflow:hidden}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;
   background:linear-gradient(180deg,rgba(10,17,32,.95),rgba(10,17,32,.6));border-bottom:1px solid var(--line);z-index:3}
 .brand{display:flex;align-items:center;gap:10px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-.bar h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.2px}
-.bar p{margin:1px 0 0;font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
-.progress{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.bar h1{font-size:14px;margin:0;font-weight:600;letter-spacing:.1px;white-space:nowrap}
+.bar p{margin:0;font-size:10px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.progress{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
 .progress button,.hint,.fit{background:var(--panel-2);color:var(--text);border:1px solid var(--line);
-  border-radius:9px;padding:7px 12px;font-size:13px;cursor:pointer}
+  border-radius:9px;padding:6px 9px;font-size:12px;cursor:pointer}
 .progress button:hover,.hint:hover{background:#1f2f47}
 #stage-area{position:relative;flex:1;min-height:0}
 canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -52,3 +52,22 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 @media (min-width:820px){
   .info{inset:12px 12px 12px auto;width:360px;max-height:none;border-radius:14px;border:1px solid var(--line)}
 }
+
+/* self-test */
+@media (max-width:560px){
+  .bar{flex-wrap:wrap;row-gap:6px}
+  .brand{flex:1 1 auto;min-width:0;gap:6px}
+  .bar p{display:none}
+  .bar h1{overflow:hidden;text-overflow:ellipsis}
+  .progress{flex:1 1 100%;justify-content:space-between;gap:4px}
+}
+.progress button#mode{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.test .q{margin:12px 0}
+.q-title{margin:0 0 6px;font-weight:600;color:#dce7f6}
+.opt{display:block;margin:4px 0;padding:6px 8px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.opt input{margin-right:8px}
+.primary{margin-top:12px;background:var(--accent);color:#04101f;border:none;border-radius:10px;
+  padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.primary.ghost{background:var(--panel-2);color:var(--text);border:1px solid var(--line);font-weight:600}
+.primary:disabled{opacity:.55;cursor:not-allowed}
+.result{margin:10px 0 0;font-weight:600;color:#d7ffee}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wellhead and Christmas Tree - Assembly Trainer (pilot)</title>
+<title>Wellhead and Christmas Tree - Assembly Trainer</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,11 +14,13 @@
     <span class="dot"></span>
     <div>
       <h1>Wellhead &amp; Christmas Tree</h1>
-      <p>Assembly trainer · pilot</p>
+      <p>Assembly trainer</p>
     </div>
   </div>
   <div class="progress">
-    <span id="step">Step 0 of 5</span>
+    <span id="step">0 of 12 fitted</span>
+    <button id="mode" type="button">Assemble</button>
+    <button id="lang" type="button">EN</button>
     <button id="reset" type="button">Reset</button>
   </div>
 </header>
@@ -45,9 +47,23 @@
   </div>
 </section>
 
-<script src="../../../simulator/three.min.js"></script>
-<script src="../../../simulator/GLTFLoader.js"></script>
-<script src="../../../simulator/OrbitControls.js"></script>
+<section id="test" class="info test" hidden aria-live="polite">
+  <div class="info-head">
+    <h2>Self-test</h2>
+    <button id="test-close" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="info-body">
+    <p class="manual">Five questions on the order and the job of each part.</p>
+    <div id="test-body"></div>
+    <button id="test-submit" class="primary" type="button">Show my score</button>
+    <p id="test-result" class="result"></p>
+    <button id="test-mail" class="primary ghost" type="button" hidden>Email my result</button>
+  </div>
+</section>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="vendor/OrbitControls.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

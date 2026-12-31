@@ -1,0 +1,1338 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Mohamed Mansour"><title>Professional English for Petroleum Engineers | Well Testing Academy</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../style.css"><style>
+        /* Modern Design System Tokens */
+        :root {
+            --primary-glow: #00E6F6;
+            --primary-blue: #007bff;
+            --dark-bg: #0b0f19;
+            --card-glass: rgba(255, 255, 255, 0.06);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --text-main: #f3f4f6;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Fixed Course Progress Bar Container */
+        .course-progress-container {
+            position: fixed;
+            top: 70px; /* Aligned beneath standard navbar height */
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 999;
+        }
+
+        .course-progress-bar {
+            width: 10%; /* Dynamically calculated based on Tab 0 of 10 */
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-glow));
+            box-shadow: 0 0 12px var(--primary-glow);
+            transition: var(--transition-smooth);
+        }
+
+        /* Hardware Accelerated Slide & Fade Animation for active tabs */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: var(--transition-smooth);
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInSlide 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Aspect-Ratio Video & Graphic Wrappers (Eliminates fixed layouts) */
+        .video-container-modern {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 30px auto;
+            aspect-ratio: 16 / 9;
+            background: #01011a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-container-modern iframe, 
+        .video-container-modern img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none;
+        }
+
+        /* Modernized Glassmorphic Lesson Modules */
+        .explain-modern {
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px auto;
+            width: 100%;
+            max-width: 1000px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+        }
+
+        .explain-modern h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            border-left: 4px solid var(--primary-glow);
+            padding-left: 12px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .explain-modern ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Glass Cards Inside Content Modules */
+        .content-card {
+            background: rgba(11, 15, 25, 0.6) !important;
+            border: 1px solid var(--border-glass);
+            color: var(--text-main) !important;
+            width: 100% !important;
+            max-width: 100%;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .content-card ol, .content-card ul {
+            padding-left: 20px;
+            color: #d1d5db;
+        }
+
+        .content-card li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        mark {
+            background: rgba(0, 230, 246, 0.2);
+            color: var(--primary-glow);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Refined Mobile-Responsive Dark Data Tables */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-glass);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(11, 15, 25, 0.8);
+            color: var(--text-main);
+            min-width: 500px;
+        }
+
+        th {
+            background-color: rgba(31, 41, 55, 0.9);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-glass);
+            font-size: 0.95rem;
+            color: #e5e7eb;
+        }
+
+        tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Modernized Interactive Form Buttons */
+        .navigation-control-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 10px;
+            box-sizing: border-box;
+            gap: 15px;
+        }
+
+        .nav-btn-modern {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: #fff;
+            border: 1px solid var(--border-glass);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .nav-btn-modern:hover {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(0, 230, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn-modern.next {
+            background: linear-gradient(135deg, #2a6df3, #1a4bb8);
+            margin-left: auto;
+        }
+
+        .nav-btn-modern.next:hover {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        /* Cyberpunk Glitch Exam Action Link Button */
+        .button-49 {
+            height: 65px;
+            padding: 0 40px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, transparent 5%, #FF013C 5%);
+            border: 0;
+            color: #fff;
+            box-shadow: 4px 0px 0px var(--primary-glow);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .button-49:hover {
+            box-shadow: 0 0 20px rgba(255, 1, 60, 0.6);
+            transform: scale(1.03);
+        }
+
+        /* Layout Utility Fixes */
+        .text-danger-custom { color: #f87171; font-weight: bold; }
+
+        /* ==========================================================================
+           📱 ADVANCED RESPONSIVE MEDIA QUERIES (Small Screens & Mobile Tuning)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 0 15px;
+                margin-top: 25px !important;
+            }
+
+            h1 {
+                font-size: 1.8rem !important;
+                line-height: 1.3;
+            }
+
+            .video-container-modern {
+                margin: 15px auto;
+                border-radius: 10px;
+            }
+
+            .explain-modern {
+                padding: 20px;
+                margin: 20px auto;
+                border-radius: 12px;
+            }
+
+            .explain-modern h3 {
+                font-size: 1.25rem;
+                margin-bottom: 15px;
+            }
+
+            .content-card {
+                padding: 15px;
+                border-radius: 10px;
+                margin-bottom: 15px;
+            }
+
+            .content-card ol, .content-card ul {
+                padding-left: 15px;
+            }
+
+            .navigation-control-panel {
+                margin: 25px auto;
+            }
+            
+            .nav-btn-modern {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .course-progress-container {
+                top: 60px; /* Adapts to narrower top navbars on small phones */
+                height: 4px;
+            }
+
+            h1 {
+                font-size: 1.5rem !important;
+            }
+
+            .explain-modern {
+                padding: 15px;
+            }
+
+            .content-card b {
+                font-size: 1rem !important;
+            }
+
+            /* Stack navigation buttons vertically for thumb ergonomic safety */
+            .navigation-control-panel {
+                flex-direction: column-reverse;
+                align-items: stretch;
+                gap: 12px;
+                padding: 0;
+            }
+
+            .nav-btn-modern {
+                width: 100%;
+                text-align: center;
+                margin-left: 0 !important; /* Resets desktop auto-margin overrides */
+            }
+
+            .button-49 {
+                width: 100%;
+                padding: 0 20px;
+                font-size: 1rem;
+                letter-spacing: 1px;
+                height: 55px;
+            }
+        }
+
+        /*******************************************/
+        /* =====================================
+   MODERN EXPLAIN SECTION
+===================================== */
+
+.explain-modern{
+    background: linear-gradient(180deg,#0f172a,#111827);
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 30px;
+    margin: 25px 0;
+    color: #e2e8f0;
+    line-height: 1.8;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+}
+
+.explain-modern h3{
+    color: #f1c40f;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-left: 5px solid #f1c40f;
+    padding-left: 15px;
+}
+
+.explain-modern h4{
+    color: #38bdf8;
+    margin-top: 30px;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.explain-modern p{
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.explain-modern ul{
+    margin: 15px 0 20px 25px;
+}
+
+.explain-modern li{
+    margin-bottom: 8px;
+}
+
+.explain-modern hr{
+    border: none;
+    height: 1px;
+    background: #334155;
+    margin: 25px 0;
+}
+
+/* =====================================
+   TIP BOX
+===================================== */
+
+.tip-box{
+    background: rgba(14,165,233,0.12);
+    border-left: 5px solid #0ea5e9;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    color: #dbeafe;
+}
+
+/* =====================================
+   WARNING BOX
+===================================== */
+
+.warning-box{
+    background: rgba(239,68,68,0.12);
+    border-left: 5px solid #ef4444;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    color: #fee2e2;
+}
+
+/* =====================================
+   HIGHLIGHT CARD
+===================================== */
+
+.highlight-card{
+    background: linear-gradient(135deg,#1e293b,#0f172a);
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #f8fafc;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+/* =====================================
+   FLOW DIAGRAM
+===================================== */
+
+.flow-diagram{
+    background: #020617;
+    border: 2px dashed #38bdf8;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    font-weight: 700;
+    color: #7dd3fc;
+    line-height: 2;
+    margin: 20px 0;
+    font-size: 1rem;
+}
+
+/* =====================================
+   FORMULA BOX
+===================================== */
+
+.formula-box{
+    background: #020617;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    overflow-x: auto;
+    margin: 20px 0;
+    color: #f8fafc;
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.modern-table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.modern-table thead{
+    background: #f1c40f;
+}
+
+.modern-table thead th{
+    color: #000;
+    padding: 14px;
+    text-align: left;
+    font-weight: 700;
+}
+
+.modern-table tbody tr{
+    background: #111827;
+    border-bottom: 1px solid #334155;
+}
+
+.modern-table tbody tr:nth-child(even){
+    background: #0f172a;
+}
+
+.modern-table td{
+    padding: 14px;
+    color: #e2e8f0;
+}
+
+/* =====================================
+   ENGINEERING NOTE
+===================================== */
+
+.engineering-note{
+    background: rgba(241,196,15,0.12);
+    border-left: 5px solid #f1c40f;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    color: #fef3c7;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width:768px){
+
+    .explain-modern{
+        padding: 20px;
+    }
+
+    .explain-modern h3{
+        font-size: 1.5rem;
+    }
+
+    .explain-modern h4{
+        font-size: 1.1rem;
+    }
+
+    .modern-table{
+        display:block;
+        overflow-x:auto;
+        white-space: nowrap;
+    }
+}
+
+/****************فهرس*******************/
+/* COURSE TAB NAVIGATION */
+.course-tab-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 15px 5px;
+    margin: 20px 0;
+    border-bottom: 1px solid var(--border-glass);
+    scrollbar-width: thin;
+}
+
+.course-tab-btn {
+    flex: 0 0 auto;
+    padding: 12px 18px;
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 14px;
+    transition: var(--transition-smooth);
+}
+
+.course-tab-btn:hover {
+    border-color: var(--primary-glow);
+    color: white;
+}
+
+.course-tab-btn.active {
+    background: linear-gradient(135deg,#007bff,#00bcd4);
+    color: white;
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 15px rgba(0,230,246,0.2);
+}
+
+/* COURSE INDEX */
+.course-index {
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+.index-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.index-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-glow);
+    background: rgba(0,230,246,0.07);
+}
+
+.index-number {
+    min-width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(0,123,255,0.2);
+    color: var(--primary-glow);
+    font-weight: bold;
+}
+
+.index-info h4 {
+    margin: 0 0 6px;
+    color: white;
+}
+
+.index-info p {
+    margin: 0;
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+.index-arrow {
+    margin-left: auto;
+    color: var(--primary-glow);
+    font-size: 22px;
+}
+
+@media(max-width:600px) {
+    .index-card {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .index-info h4 {
+        font-size: 0.95rem;
+    }
+
+    .index-info p {
+        font-size: 0.8rem;
+    }
+
+    .course-tab-btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}
+/***********************************/
+
+/**************Go to index page tab0 button*********************/
+.back-to-index {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    padding: 10px 20px;
+    background: rgba(0, 180, 255, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-to-index:hover {
+    background: #0ea5e9;
+    color: white;
+    transform: translateY(-2px);
+}
+/*********************************/
+    
+/* ofu-table-fit: wide tables scroll inside the card (wrapper from the template) */
+main.main-content{min-width:0;max-width:100%}
+
+.index-card {width:100%;text-align:left;font:inherit;color:inherit}
+.index-card:focus-visible,.back-to-index:focus-visible,.nav-btn-modern:focus-visible{outline:3px solid #00e6f6;outline-offset:4px}
+.index-info {min-width:0;overflow-wrap:anywhere}
+.course-module {overflow-wrap:break-word}
+.course-module article{margin:0 0 18px}
+.course-module .video-container-modern{margin:10px auto 18px}
+.course-module video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.course-module ol,.course-module ul{padding-left:1.6em;line-height:1.7}
+.course-module ul{list-style:disc}
+.course-module :is(a,.btn){color:#7ee9f6}
+.course-module .note {padding:14px;margin:18px 0;border-left:3px solid #00e6f6;background:rgba(0,230,246,.09);border-radius:6px;color:#f3f4f6}
+.course-module .table-scroll{overflow-x:auto;max-width:100%}
+.course-module table{width:100%;border-collapse:collapse}.course-module th,.course-module td{padding:8px;border:1px solid rgba(255,255,255,.2);text-align:left;vertical-align:top}
+.course-module .label,.course-byline {color:#98c8d9}.course-byline{text-align:center;margin:0}
+.course-module h4,.course-module h5{color:#fff}.course-module p{margin:10px 0}
+.course-title{color:#fff;text-align:center;margin:0 0 10px;font-weight:700;overflow-wrap:anywhere}
+.course-index>h4{margin:0 0 16px}
+@media(max-width:480px){.course-title{line-height:1.15;font-size:1.67rem}.index-info h4{margin:0}.course-module th,.course-module td{padding:6px}.course-byline{font-size:.9rem}}
+</style><script id="ofu-display-selection-script" src="/MNS10.github.io./ofu-display-selection.js" defer></script>
+<style>
+.course-module ol{display:block;list-style:decimal;padding-left:1.8em;line-height:1.7}
+.course-module ol>li{display:list-item;font-weight:400;width:auto;margin-bottom:10px}
+.course-module ul>li{display:list-item;font-weight:400;width:auto}
+.course-module .note{font-weight:400}
+.phrase-table{width:100%;max-width:100%;box-sizing:border-box;table-layout:fixed;border-collapse:collapse;margin:18px 0;font-size:0.95rem}
+.phrase-table th{text-align:left;padding:8px 10px;border-bottom:2px solid #38bdf8;color:#bae6fd;font-weight:600}
+.phrase-table td{padding:9px 10px;border-bottom:1px solid #1e293b;vertical-align:top;line-height:1.5;overflow-wrap:anywhere}
+.phrase-table td:first-child{color:#f8fafc;font-weight:500;width:58%}
+.phrase-table td:last-child{color:#94a3b8;font-size:0.9rem}
+.mistake{color:#fca5a5}
+.correct{color:#86efac}
+.track-head{margin:26px 0 10px;padding:6px 0 6px 12px;border-left:4px solid #facc15;font-weight:700}
+@media (max-width:640px){
+.phrase-table{display:block;width:100%!important;min-width:0!important;max-width:100%!important}
+.phrase-table thead{display:none}
+.phrase-table tbody{display:block}
+.phrase-table tr{display:block;padding:10px 0;border-bottom:1px solid #1e293b}
+.phrase-table td{display:block;width:auto!important;border:none;padding:0 2px}
+.phrase-table td:first-child{padding-bottom:3px}
+.phrase-table td:last-child{font-size:0.85rem;color:#94a3b8}
+}
+</style></head><body><nav class="navbar">
+<div class="container nav-container">
+<a class="logo" href="../../../index.html">
+<div class="logo-icon">W</div>
+<span class="logo-text">Well Testing</span>
+</a>
+<button class="mobile-menu-btn" id="mobileMenuBtn">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<div class="nav-links" id="navLinks">
+<a class="nav-link" href="../../../WTAcademy/Academy.html">Home</a>
+<a class="nav-link" href="../../../ask.html" id="askNavLink">Ask Question</a>
+<a class="nav-link" href="../../learn.html">Learn</a>
+<a class="nav-link" href="../../../News/News.html">Posts</a>
+<a class="nav-link" href="../../../profile.html" id="profileNavLink" style="display: none;">Profile</a>
+<a class="nav-link btn-outline" href="../../../login.html" id="loginNavLink">Login</a>
+<button class="nav-link btn-danger" id="logoutNavBtn" style="display: none;">Sign Out</button>
+</div>
+</div>
+</nav><div class="mobile-menu-overlay" id="mobileMenuOverlay">
+<div class="mobile-menu-header">
+<div class="logo-icon">W</div>
+<button class="close-btn" id="closeMobileMenu">×</button>
+</div>
+<div class="mobile-menu-content">
+<a class="mobile-menu-item btn-primary" href="../../../WTAcademy/Academy.html">
+                Home
+            </a>
+<a class="mobile-menu-item" href="../../learn.html">
+                Learn
+            </a>
+<a class="mobile-menu-item" href="../../../News/News.html">
+                Posts
+            </a>
+<a class="mobile-menu-item" href="../../../profile.html" id="mobileProfileLink" style="display: none;">
+                Profile
+            </a>
+<a class="mobile-menu-item" href="../../../login.html" id="mobileLoginLink">
+                Login
+            </a>
+<button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">
+                Sign Out
+            </button>
+</div>
+</div><main class="container main-content"<main class="container main-content" style="margin-top:40px;">
+<h1 class="course-title">Professional English for Petroleum Engineers</h1>
+<p class="course-byline">Mohamed Mansour</p>
+<div class="tabs-container">
+<section class="big-div tab-content active course-panel" id="course-index">
+<div class="explain-modern course-index">
+<h3 tabindex="-1">Professional English for Petroleum Engineers &ndash; Course Index</h3>
+<p class="lede">English for the job you already do, in two tracks. Field and Operations English covers the wellsite: equipment, radio, handover, daily reports, instructions and the language of a well test. Business and Career English covers the CV, the application, the interview, meetings and email, and the safety conversation with the company man. Twelve lessons, each with phrases you can use on your next shift, a drill, the mistakes that give people away, and a short knowledge check.</p>
+<p class="track-head">Track 1 &middot; Field and Operations English</p>
+<button type="button" class="index-card" data-course-target="l01-equipment">
+<span class="index-number" aria-hidden="true">01</span>
+<span class="index-info">
+<h4>Equipment and positions on the wellsite</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l02-radio">
+<span class="index-number" aria-hidden="true">02</span>
+<span class="index-info">
+<h4>Radio and telephone calls</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l03-handover">
+<span class="index-number" aria-hidden="true">03</span>
+<span class="index-info">
+<h4>The shift handover</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l04-report">
+<span class="index-number" aria-hidden="true">04</span>
+<span class="index-info">
+<h4>Writing the daily report</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l05-instructions">
+<span class="index-number" aria-hidden="true">05</span>
+<span class="index-info">
+<h4>Giving instructions and confirming them</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l06-describing-test">
+<span class="index-number" aria-hidden="true">06</span>
+<span class="index-info">
+<h4>Describing a well test and its data</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<p class="track-head">Track 2 &middot; Business and Career English</p>
+<button type="button" class="index-card" data-course-target="l07-experience">
+<span class="index-number" aria-hidden="true">07</span>
+<span class="index-info">
+<h4>Talking about your experience</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l08-cv">
+<span class="index-number" aria-hidden="true">08</span>
+<span class="index-info">
+<h4>Writing your CV in English</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l09-application">
+<span class="index-number" aria-hidden="true">09</span>
+<span class="index-info">
+<h4>The cover letter and the application email</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l10-interview">
+<span class="index-number" aria-hidden="true">10</span>
+<span class="index-info">
+<h4>The job interview</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l11-meetings">
+<span class="index-number" aria-hidden="true">11</span>
+<span class="index-info">
+<h4>Meetings and email</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<button type="button" class="index-card" data-course-target="l12-safety">
+<span class="index-number" aria-hidden="true">12</span>
+<span class="index-info">
+<h4>Safety English and talking to the company man</h4>
+</span>
+<span class="index-arrow" aria-hidden="true">&rarr;</span>
+</button>
+<div class="note"><b>How to use the course.</b> Read the phrases aloud, then change the numbers, the well name and the equipment to match your own job. Each lesson ends with a short knowledge check; the answers are there so you can mark yourself.</div>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="video-field" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Track 1 &middot; Field and Operations English &ndash; video lesson</h3>
+<div class="video-container-modern">
+<video aria-label="Training video" controls playsinline poster="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMjc0IiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNDgwIiBoZWlnaHQ9IjI3NCIgZmlsbD0iIzEyMmU0OSIvPgo8cGF0aCBkPSJNMCAyMjFIMTA5bDE4LTE4IDEyIDM0IDE5LTQ5IDIwIDM0aDMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjhiMWI2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHRleHQgeD0iMzgiIHk9IjYyIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYmNlMmUyIiBsZXR0ZXItc3BhY2luZz0iMiI+T0lMRklFTEQgVU5JVkVSU0lUWTwvdGV4dD4KPHRleHQgeD0iMzgiIHk9IjEyNSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiPkZpZWxkICZhbXA7IE9wZXJhdGlvbnM8L3RleHQ+Cjx0ZXh0IHg9IjM4IiB5PSIxNjAiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIj5FbmdsaXNoPC90ZXh0Pgo8L3N2Zz4=" preload="metadata">
+<source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-english-1/Professional-English-Field-and-Operations.mp4" type="video/mp4"/>
+<track kind="captions" label="English" src="data:text/vtt;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjAwMCAtLT4gMDA6MDA6MTIuNDQ5ClRoaXMgaXMgdGhlIGZpZWxkIGFuZCBvcGVyYXRpb25zIHRyYWNrOiB0aGUgRW5nbGlzaCB5b3UgbmVlZCBvbiB0aGUgd2VsbHNpdGUsIGZyb20gdGhlIGZpcnN0IHJhZGlvIGNhbGwgb2YgdGhlIHNoaWZ0IHRvIHRoZSBkYWlseSByZXBvcnQgYXQgdGhlIGVuZCBvZiBpdC4KCjIKMDA6MDA6MTIuNDQ5IC0tPiAwMDowMDoyNi40ODkKU3RhcnQgd2l0aCBwb3NpdGlvbi4gU2F5IHdoYXQgaXMgd2hlcmUsIGluIG9uZSBzZW50ZW5jZSwgd2l0aG91dCBwb2ludGluZy4gVGhlIGZsb3cgaGVhZCBpcyBtYWRlIHVwIG9uIHRoZSB3ZWxsaGVhZC4gVGhlIHNlcGFyYXRvciBzaXRzIGRvd25zdHJlYW0gb2YgdGhlIGNob2tlLiBUaGUgZ2F1Z2UgaXMgdXBzdHJlYW0gb2YgdGhlIGNob2tlLgoKMwowMDowMDoyNi40ODkgLS0+IDAwOjAwOjM4LjI2NApPbiB0aGUgcmFkaW8geW91IGdldCBvbmUgY2hhbmNlIHRvIGJlIHVuZGVyc3Rvb2QuIFNheSB3aG8geW91IGFyZSBjYWxsaW5nLCB0aGVuIHdobyB5b3UgYXJlLiBBc2sgZm9yIGEgcmVhZC1iYWNrIGJlZm9yZSB5b3UgYWN0IG9uIGFueXRoaW5nIGNyaXRpY2FsLgoKNAowMDowMDozOC4yNjQgLS0+IDAwOjAwOjQ4LjEwMgpVc2Ugc2F5IGFnYWluLCBub3QgcmVwZWF0LiBVc2Ugb3ZlciB3aGVuIHlvdSBoYXZlIGZpbmlzaGVkIHNwZWFraW5nIGFuZCBvdXQgd2hlbiB0aGUgY29udmVyc2F0aW9uIGlzIGZpbmlzaGVkLiBOZXZlciBzYXkgb3ZlciBhbmQgb3V0LgoKNQowMDowMDo0OC4xMDIgLS0+IDAwOjAwOjU2LjQwNgpTcGVsbCB0aGUgd2VsbCBuYW1lIHdpdGggdGhlIGFscGhhYmV0LCBhbmQgc2F5IG51bWJlcnMgZGlnaXQgYnkgZGlnaXQ6IG9uZSwgdHdvLCB6ZXJvLCB6ZXJvIGJhcnJlbHMgcGVyIGRheS4KCjYKMDA6MDA6NTYuNDA2IC0tPiAwMDowMTowNS44NTgKVGhlIGhhbmRvdmVyIGhhcyBmb3VyIHBhcnRzOiB3aGF0IGhhcHBlbmVkLCB3aGVyZSB3ZSBhcmUgbm93LCB3aGF0IHRvIHdhdGNoLCBhbmQgd2hhdCBpcyBvdXRzdGFuZGluZy4gU2l4dHkgc2Vjb25kcywgaW4gdGhhdCBvcmRlci4KCjcKMDA6MDE6MDUuODU4IC0tPiAwMDowMToxNi41ODcKVGhlIGRhaWx5IHJlcG9ydCBpcyBzaG9ydCBhbmQgZmFjdHVhbC4gUGFzdCB0ZW5zZSBmb3IgZXZlbnRzLCBwcmVzZW50IGZvciBzdGF0dXMsIGFuZCBhIG51bWJlciB3aXRoIGEgdW5pdCBpbiBldmVyeSBsaW5lIHRoYXQgbWF0dGVycy4KCjgKMDA6MDE6MTYuNTg3IC0tPiAwMDowMToyNC40NDAKQW5kIGluc3RydWN0aW9uczogdGhlIGFjdGlvbiwgdGhlIGFtb3VudCwgYW5kIHRoZSBjb25maXJtYXRpb24uIFN0b3Agd29yaywgdGhlbiB0aGUgcmVhc29uLiBVbmRlcnN0b29kPyBQbGVhc2UgcmVhZCB0aGF0IGJhY2suCg==" srclang="en"/>
+</video>
+</div>
+<p class="lede">The video covers the same six lessons as Track 1, in order, with the phrases read aloud.</p>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="course-index">&larr; Course Index</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l01-equipment">First lesson &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="video-career" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Track 2 &middot; Business and Career English &ndash; video lesson</h3>
+<div class="video-container-modern">
+<video aria-label="Training video" controls playsinline poster="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMjc0IiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNDgwIiBoZWlnaHQ9IjI3NCIgZmlsbD0iIzEyMmU0OSIvPgo8cGF0aCBkPSJNMCAyMjFIMTA5bDE4LTE4IDEyIDM0IDE5LTQ5IDIwIDM0aDMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjhiMWI2IiBzdHJva2Utd2lkdGg9IjMiLz4KPHRleHQgeD0iMzgiIHk9IjYyIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYmNlMmUyIiBsZXR0ZXItc3BhY2luZz0iMiI+T0lMRklFTEQgVU5JVkVSU0lUWTwvdGV4dD4KPHRleHQgeD0iMzgiIHk9IjEyNSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiPkJ1c2luZXNzICZhbXA7IENhcmVlcjwvdGV4dD4KPHRleHQgeD0iMzgiIHk9IjE2MCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiPkVuZ2xpc2g8L3RleHQ+Cjwvc3ZnPg==" preload="metadata">
+<source src="https://github.com/mohamed-mansour106/course-videos/releases/download/ofu-english-1/Professional-English-Business-and-Career.mp4" type="video/mp4"/>
+<track kind="captions" label="English" src="data:text/vtt;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjAwMCAtLT4gMDA6MDA6MTEuODU0ClRoaXMgaXMgdGhlIGJ1c2luZXNzIGFuZCBjYXJlZXIgdHJhY2s6IHRoZSBFbmdsaXNoIHRoYXQgZ2V0cyB5b3UgdGhlIGpvYiwgYW5kIGtlZXBzIHlvdSBpbiB0aGUgcm9vbSBvbmNlIHlvdSBoYXZlIGl0LgoKMgowMDowMDoxMS44NTQgLS0+IDAwOjAwOjIwLjYwNwpUYWxrIGFib3V0IHlvdXIgZXhwZXJpZW5jZSB3aXRoIG51bWJlcnMuIEZpdmUgeWVhcnMgb2Ygc3VyZmFjZSB3ZWxsIHRlc3RpbmcsIHR3byBvZiB0aGVtIG9mZnNob3JlLCBhIGNyZXcgb2Ygc2l4IG9uIG5pZ2h0IHNoaWZ0LgoKMwowMDowMDoyMC42MDcgLS0+IDAwOjAwOjMyLjQ1NApQcmVzZW50IHBlcmZlY3QgZm9yIGV4cGVyaWVuY2UgdXAgdG8gbm93OiBJIGhhdmUgd29ya2VkIGluIHdlbGwgdGVzdGluZyBmb3IgZml2ZSB5ZWFycy4gUGFzdCBzaW1wbGUgZm9yIGEgZmluaXNoZWQgam9iOiBJIHJhbiB0aGUgZGF0YSBhY3F1aXNpdGlvbiBvbiBhIHRocmVlLXdlbGwgY2FtcGFpZ24uCgo0CjAwOjAwOjMyLjQ1NCAtLT4gMDA6MDA6NDAuNTI2CllvdXIgQ1YgaXMgb25lIHBhZ2UuIEV2ZXJ5IGxpbmUgc3RhcnRzIHdpdGggYSB2ZXJiLCBhbmQgZXZlcnkgbGluZSBjYXJyaWVzIGEgbnVtYmVyLCBhIHBpZWNlIG9mIGVxdWlwbWVudCBvciBhIHBsYWNlLgoKNQowMDowMDo0MC41MjYgLS0+IDAwOjAwOjQ4LjIyMApUaGUgYXBwbGljYXRpb24gZW1haWwgaXMgZm91ciBzZW50ZW5jZXM6IHRoZSByb2xlLCB3aHkgeW91IGZpdCwgb25lIHBpZWNlIG9mIHByb29mLCBhbmQgd2hlbiB5b3UgY2FuIHN0YXJ0LgoKNgowMDowMDo0OC4yMjAgLS0+IDAwOjAwOjU2Ljc0MwpJbiB0aGUgaW50ZXJ2aWV3LCBhbnN3ZXIgd2l0aCBzaXR1YXRpb24sIHRhc2ssIGFjdGlvbiwgcmVzdWx0LCBhbmQgcHV0IGEgbnVtYmVyIGluIHRoZSByZXN1bHQuCgo3CjAwOjAwOjU2Ljc0MyAtLT4gMDA6MDE6MDYuMTYwCkluIG1lZXRpbmdzLCBhc2ssIGNsYXJpZnksIGRpc2FncmVlIHdpdGggYSByZWFzb24sIGFuZCBjbG9zZSB3aXRoIHRoZSBkZWNpc2lvbi4gSW4gZW1haWw6IG9uZSBzdWJqZWN0LCBvbmUgYWN0aW9uLCBvbmUgZGVhZGxpbmUuCgo4CjAwOjAxOjA2LjE2MCAtLT4gMDA6MDE6MTUuOTIwCkFuZCBvbiB0aGUgbG9jYXRpb246IG5hbWUgdGhlIGhhemFyZCwgdGhlIGNvbnRyb2wgYW5kIHRoZSBsaW1pdC4gV2hlbiBzb21ldGhpbmcgZmFsbHMgb3V0c2lkZSB0aGUgcHJvY2VkdXJlLCBzdG9wIGFuZCBhc2sgZm9yIHRoZSBkZWNpc2lvbiBpbiB3cml0aW5nLgo=" srclang="en"/>
+</video>
+</div>
+<p class="lede">The video covers the same six lessons as Track 2, in order, with the phrases read aloud.</p>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="course-index">&larr; Course Index</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l07-experience">First lesson &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l01-equipment" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 1 &middot; Equipment and positions on the wellsite</h3>
+<p class="lede">Name what is where, in one sentence, without pointing. This is the English you use on the radio and in the report when the other person cannot see the site.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>The flow head is made up on the wellhead, and the test line runs to the choke manifold.</td><td>Describing the rig-up to someone who is not standing next to you.</td></tr>
+<tr><td>The separator sits downstream of the choke, and the gas line goes to the flare.</td><td>Explaining the flow path from the well to the flare.</td></tr>
+<tr><td>The gauge is on the upstream side of the choke.</td><td>Saying exactly where a pressure reading is taken.</td></tr>
+<tr><td>The BOP stack is on the port side of the wellhead.</td><td>Giving a position on a rig, where port and starboard are used instead of left and right.</td></tr>
+<tr><td>The data header is connected to the pressure transducer and to the laptop.</td><td>Describing the data acquisition setup at the start of a test.</td></tr>
+<tr><td>Spare two-inch line is stacked behind the workshop.</td><td>Locating material for someone who is looking for it.</td></tr>
+<tr><td>The suction line is in the pit, and the discharge goes to the separator.</td><td>Describing the pump setup.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Describe the flow path of your own unit from the wellhead to the flare in five sentences, aloud, without stopping. Then describe it again in four sentences.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; The pressure is on the choke.</span><br/><span class="correct">&#10003; The gauge is upstream of the choke.</span></li>
+<li><span class="mistake">&#10007; We make the rig up in the morning.</span><br/><span class="correct">&#10003; We rig up in the morning.</span></li>
+<li><span class="mistake">&#10007; The line is under pressure test.</span><br/><span class="correct">&#10003; The line is under test pressure.</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>Which preposition: the gauge is ___ the upstream side of the choke? <b>Answer:</b> on</li>
+<li>Which preposition: the gas line goes ___ the flare? <b>Answer:</b> to</li>
+<li>How do you say that a valve is fully open in a report? <b>Answer:</b> “The valve is fully open” — avoid “the valve is full open”.</li>
+<li>Which two words replace left and right on a rig? <b>Answer:</b> port and starboard</li>
+<li>Rewrite without “make”: “we make the flow head up”. <b>Answer:</b> “We make up the flow head” or “we rig up the flow head”.</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="video-field">&larr; Video lesson</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l02-radio">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l02-radio" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 2 &middot; Radio and telephone calls</h3>
+<p class="lede">On a radio you have one chance to be understood. Short words, fixed phrases, and a confirmation before you act.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>Control, this is the test unit. Radio check, over.</td><td>Opening a call. Say who you are calling, then who you are.</td></tr>
+<tr><td>Say again, please. Over.</td><td>You did not hear the message. Use “say again”, not “repeat”.</td></tr>
+<tr><td>Copy that. We are shutting in the well now.</td><td>You understood the instruction and you are acting on it.</td></tr>
+<tr><td>Stand by.</td><td>You need a moment before you can answer.</td></tr>
+<tr><td>I say again: close the wing valve. I say again: close the wing valve.</td><td>Repeating a safety-critical instruction, word for word.</td></tr>
+<tr><td>Well Alpha-Bravo-Three, that is Alpha-Bravo-Three. Over.</td><td>Spelling a well or a name with the spelling alphabet so it cannot be misheard.</td></tr>
+<tr><td>One-two-zero-zero barrels per day. Over.</td><td>Saying numbers digit by digit on a noisy channel.</td></tr>
+<tr><td>Out.</td><td>Ending the conversation. Never say “over and out”.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Say your own well name, your unit number and a pressure reading over the radio, digit by digit, then ask for a read-back.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; Repeat the message.</span><br/><span class="correct">&#10003; Say again the message.</span></li>
+<li><span class="mistake">&#10007; Over and out.</span><br/><span class="correct">&#10003; “Over” if you are handing back, “out” if the conversation is finished.</span></li>
+<li><span class="mistake">&#10007; Roger that, we will do it.</span><br/><span class="correct">&#10003; “Copy that” or “understood” — roger and copy are not the same word, so pick one and stay with it.</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>What does “over” mean? <b>Answer:</b> I have finished speaking and I am waiting for your reply.</li>
+<li>What does “out” mean? <b>Answer:</b> The conversation is finished; no reply is expected.</li>
+<li>Why not say “repeat”? <b>Answer:</b> On military and marine channels it can mean “fire again”. “Say again” is unambiguous.</li>
+<li>How do you say 1,400 on a noisy channel? <b>Answer:</b> One-four-zero-zero.</li>
+<li>What is the safest way to confirm a critical instruction? <b>Answer:</b> Read it back word for word, and get confirmation that it was correct.</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l01-equipment">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l03-handover">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l03-handover" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 3 &middot; The shift handover</h3>
+<p class="lede">A handover has four parts: what happened, where we are now, what to watch, and what is still outstanding. Say them in that order and nothing important is lost.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>During my shift we rigged up the test line and pressure tested it to 5,000 psi.</td><td>What happened, in the past simple.</td></tr>
+<tr><td>At the moment the well is shut in, and the pressure is stable at 3,200 psi.</td><td>Where we are now, in the present.</td></tr>
+<tr><td>Keep an eye on the separator level; it was rising before I came off.</td><td>What the next operator must watch.</td></tr>
+<tr><td>The outstanding item is the second gauge, which has not been calibrated yet.</td><td>What is still open.</td></tr>
+<tr><td>If the pressure goes above 3,500 psi, stop and call the supervisor.</td><td>A clear instruction with a number in it.</td></tr>
+<tr><td>I have not received the rate data from the company man yet.</td><td>What you are waiting for.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Give a sixty-second handover out loud using the four headings: what happened, where we are now, what to watch, what is outstanding.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; I have done the rig up yesterday.</span><br/><span class="correct">&#10003; I rigged up yesterday.</span></li>
+<li><span class="mistake">&#10007; The well is shut in since two hours.</span><br/><span class="correct">&#10003; The well has been shut in for two hours.</span></li>
+<li><span class="mistake">&#10007; Nothing to say.</span><br/><span class="correct">&#10003; “Nothing to report” — and then say what is stable, so the next operator knows you checked.</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>Which tense describes what happened during your shift? <b>Answer:</b> Past simple: “we pressure tested the line”.</li>
+<li>Which tense describes the current status? <b>Answer:</b> Present simple: “the well is shut in”.</li>
+<li>What are the four parts of a handover? <b>Answer:</b> What happened, current status, what to watch, what is outstanding.</li>
+<li>How do you make an instruction easy to follow? <b>Answer:</b> Give it a number and an action: “above 3,500 psi, stop and call”.</li>
+<li>What do you say when there is nothing to report? <b>Answer:</b> “Nothing to report”, followed by what you checked and found stable.</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l02-radio">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l04-report">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l04-report" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 4 &middot; Writing the daily report</h3>
+<p class="lede">A daily report is short, factual and in the past tense. Numbers with units, one event per sentence, no opinions.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>The well was shut in at 14:30 and the buildup was recorded for six hours.</td><td>An event with a time, in the passive when the action matters more than the person.</td></tr>
+<tr><td>The choke was opened from 16/64 to 24/64 inch.</td><td>A change with the before and after value.</td></tr>
+<tr><td>The separator was drained every two hours.</td><td>A routine task over the shift.</td></tr>
+<tr><td>No incidents and no near misses were reported.</td><td>The standard safety line. Keep the wording.</td></tr>
+<tr><td>The gauge drifted by about 3 psi during the last hour.</td><td>A data quality note, with the size of the problem.</td></tr>
+<tr><td>The test was stopped at 20:15 because the pressure reached the limit.</td><td>A stop, with the time and the reason.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Write five sentences about your last shift: one event with a time, one number that changed, one routine task, one safety line, one data quality note.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; The pressure is increase during the night.</span><br/><span class="correct">&#10003; The pressure increased during the night.</span></li>
+<li><span class="mistake">&#10007; We was shut in at 14:30.</span><br/><span class="correct">&#10003; We shut in at 14:30, or the well was shut in at 14:30.</span></li>
+<li><span class="mistake">&#10007; The buildup was happened for six hours.</span><br/><span class="correct">&#10003; The buildup lasted six hours.</span></li>
+<li><span class="mistake">&#10007; At 14:30 o'clock.</span><br/><span class="correct">&#10003; At 14:30.</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>Which tense do you use for events in a daily report? <b>Answer:</b> Past simple, or past passive when the action matters more than the person.</li>
+<li>How do you write a change in choke size? <b>Answer:</b> From the old value to the new value, with units: “from 16/64 to 24/64 inch”.</li>
+<li>Why give the size of a problem, not just the problem? <b>Answer:</b> “The gauge drifted” is not checkable; “by about 3 psi in the last hour” is.</li>
+<li>Correct: “the well is shut in since 14:30”. <b>Answer:</b> “The well has been shut in since 14:30.”</li>
+<li>What does a reader need beside a stop or a delay? <b>Answer:</b> The time and the reason.</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l03-handover">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l05-instructions">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l05-instructions" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 5 &middot; Giving instructions and confirming them</h3>
+<p class="lede">An instruction has three parts: the action, the amount, and the confirmation. On a live well, an instruction that is not confirmed has not been given.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>Open the choke two sixty-fourths, and confirm when it is done.</td><td>Action, amount, confirmation.</td></tr>
+<tr><td>Do not start until I give the word.</td><td>A hold. Everyone waits for the same signal.</td></tr>
+<tr><td>Close the wing valve, then tell me the pressure.</td><td>Two steps in order, with a report back.</td></tr>
+<tr><td>Stop work. The pressure is above the approved limit.</td><td>Stop-work authority, with the reason in the same breath.</td></tr>
+<tr><td>Understood? Please read that back to me.</td><td>Confirming a critical instruction.</td></tr>
+<tr><td>That is correct.</td><td>Closing the loop so the other person knows the read-back was right.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Give three instructions for a rig-up, one at a time, and have a colleague read each one back before you continue.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; Make the choke open.</span><br/><span class="correct">&#10003; Open the choke.</span></li>
+<li><span class="mistake">&#10007; Are you understand?</span><br/><span class="correct">&#10003; Do you understand?</span></li>
+<li><span class="mistake">&#10007; Wait until I say you.</span><br/><span class="correct">&#10003; Wait until I tell you.</span></li>
+<li><span class="mistake">&#10007; I want that you close the valve.</span><br/><span class="correct">&#10003; I want you to close the valve, or simply: close the valve.</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>What are the three parts of a clear instruction? <b>Answer:</b> The action, the amount, and the confirmation.</li>
+<li>How do you confirm a critical instruction? <b>Answer:</b> Ask for a read-back, then say whether the read-back was correct.</li>
+<li>What is the shortest correct way to stop a job? <b>Answer:</b> “Stop work”, followed by the reason.</li>
+<li>Correct: “open the valve slow”. <b>Answer:</b> “Open the valve slowly.”</li>
+<li>What do you say when you have not understood an instruction? <b>Answer:</b> “Say again, please”, or “could you repeat the amount?”</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l04-report">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l06-describing-test">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l06-describing-test" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 6 &middot; Describing a well test and its data</h3>
+<p class="lede">The vocabulary of the test itself: what was run, what the derivative shows, and what the data can and cannot support.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>We ran a drawdown test followed by a six-hour buildup.</td><td>Naming the sequence.</td></tr>
+<tr><td>The derivative flattens after wellbore storage ends.</td><td>Describing the flow regime, which is what the interpretation depends on.</td></tr>
+<tr><td>The data are good up to about five hours, then the gauge drifts.</td><td>Stating where the data stop being usable, with the time.</td></tr>
+<tr><td>The rate was not constant before shut-in, so we corrected for it.</td><td>Naming a data problem and what you did about it.</td></tr>
+<tr><td>There is no clear radial flow window, so the permeability is not interpretable.</td><td>Reporting a limit instead of a number.</td></tr>
+<tr><td>The radius investigated is about 400 feet, so the answer describes the near-wellbore.</td><td>Saying what the result covers.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Describe your last test in four sentences: the sequence, the flow regimes you saw, one data problem, and the radius the test reached.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; The pressure is build up now.</span><br/><span class="correct">&#10003; The pressure is building up now, or the well is on buildup.</span></li>
+<li><span class="mistake">&#10007; The buildup was happened.</span><br/><span class="correct">&#10003; The buildup lasted six hours.</span></li>
+<li><span class="mistake">&#10007; The data is not good.</span><br/><span class="correct">&#10003; “The data are not usable beyond five hours” — say which part, and why.</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>What is a buildup? <b>Answer:</b> A shut-in period during which the pressure is recorded to interpret the reservoir.</li>
+<li>What does a flat derivative mean? <b>Answer:</b> Radial flow — the interval where the radial flow equations apply.</li>
+<li>How do you report data that are only partly usable? <b>Answer:</b> Say the time range that is good, and what is wrong after it.</li>
+<li>What do you say when no radial flow window exists? <b>Answer:</b> “No interpretable radial flow window”, and the reason.</li>
+<li>Why state the radius investigated? <b>Answer:</b> Because it tells the reader which part of the reservoir the answer describes.</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l05-instructions">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l07-experience">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l07-experience" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 7 &middot; Talking about your experience</h3>
+<p class="lede">Say what you did, where you did it, and for how long, in one sentence. Numbers and equipment names do more work than adjectives.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>I have five years of experience in surface well testing, onshore and offshore.</td><td>Opening answer in an interview or a networking call.</td></tr>
+<tr><td>I operated the test package and ran the data acquisition on a three-well campaign.</td><td>Naming the equipment and the scope.</td></tr>
+<tr><td>I was responsible for the night shift crew of six.</td><td>Stating responsibility with a number.</td></tr>
+<tr><td>In my last role I trained two junior operators on the acquisition software.</td><td>Showing something you added, not only what you were assigned.</td></tr>
+<tr><td>I worked in the Gulf for two years and in North Africa for one.</td><td>Geography, which recruiters use to judge how fast you can mobilise.</td></tr>
+<tr><td>My strongest area is buildup analysis; my weakest is artificial lift.</td><td>An honest answer to “what are your strengths and weaknesses?”</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Answer “tell me about yourself” in four sentences: years and field, equipment you ran, one responsibility with a number, and one thing you are working to improve.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; I am working in well testing since five years.</span><br/><span class="correct">&#10003; I have worked in well testing for five years.</span></li>
+<li><span class="mistake">&#10007; I have 5 years experience.</span><br/><span class="correct">&#10003; I have five years of experience — write numbers up to ten as words in a sentence.</span></li>
+<li><span class="mistake">&#10007; I know everything about well testing.</span><br/><span class="correct">&#10003; “I have run buildup and drawdown tests onshore and offshore” — say what you did, not how good you are.</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>Which tense describes experience up to now? <b>Answer:</b> Present perfect: “I have worked in well testing for five years.”</li>
+<li>Why put a number in a responsibility? <b>Answer:</b> “Crew of six” or “three wells” is checkable and specific.</li>
+<li>What is a good answer to a weakness question? <b>Answer:</b> A real gap plus what you are doing about it.</li>
+<li>Correct: “I am in this company from 2020”. <b>Answer:</b> “I have been with this company since 2020.”</li>
+<li>How do you describe a job you did for only two months? <b>Answer:</b> “I worked on a two-month campaign as…” — short is fine, silence is not.</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="video-career">&larr; Video lesson</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l08-cv">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l08-cv" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 8 &middot; Writing your CV in English</h3>
+<p class="lede">One page, reverse order, action verbs at the start of every line, numbers wherever they exist. No paragraphs about yourself.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>Operated and maintained surface well test equipment on offshore locations.</td><td>An experience line: verb first, then the equipment, then where.</td></tr>
+<tr><td>Ran data acquisition and produced the daily test report for a three-well campaign.</td><td>Showing the output, not only the task.</td></tr>
+<tr><td>Trained two junior operators on the acquisition software.</td><td>A line that shows you added value.</td></tr>
+<tr><td>Reduced rig-up time from six hours to four by reorganising the line layout.</td><td>A result with a number in it, if you have one and can defend it.</td></tr>
+<tr><td>Certifications: H2S Awareness, First Aid, IWCF Level 2.</td><td>A short, checkable section. Do not list a certificate you cannot show.</td></tr>
+<tr><td>Languages: Arabic (native), English (professional working proficiency).</td><td>The standard wording for language level.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Rewrite three lines of your own CV so that each one starts with a verb and contains a number, a piece of equipment, or a place.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; Responsible for doing the data acquisition.</span><br/><span class="correct">&#10003; “Ran the data acquisition” — responsible for is vague; say what you did.</span></li>
+<li><span class="mistake">&#10007; Duties: operating, maintaining, reporting.</span><br/><span class="correct">&#10003; “Operated and maintained the test package and wrote the daily report.”</span></li>
+<li><span class="mistake">&#10007; Hard worker, fast learner, team player.</span><br/><span class="correct">&#10003; Replace with evidence: “covered night shift for six months without a lost-time incident”.</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>What is the first word of a good experience line? <b>Answer:</b> A verb: operated, ran, trained, reduced.</li>
+<li>What goes at the top of a one-page CV? <b>Answer:</b> Your name, the role you are applying for, and your contact details.</li>
+<li>In what order do you list jobs? <b>Answer:</b> Most recent first.</li>
+<li>Should you list a certificate you cannot produce? <b>Answer:</b> No. Everything on a CV must be defensible in the interview.</li>
+<li>How do you describe language level in English? <b>Answer:</b> Native, fluent, professional working proficiency, or basic.</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l07-experience">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l09-application">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l09-application" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 9 &middot; The cover letter and the application email</h3>
+<p class="lede">Four sentences: the role, why you fit, one piece of proof, and when you can start. Long letters are not read.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>I am writing to apply for the Well Test Operator position advertised on your careers page.</td><td>Opening: which role, and where you saw it.</td></tr>
+<tr><td>I have five years of surface well testing experience, including two years offshore.</td><td>One line of fit, with numbers.</td></tr>
+<tr><td>In my current role I run the data acquisition and write the daily report for a three-well campaign.</td><td>One piece of proof that matches the job advert.</td></tr>
+<tr><td>I am available to start within one month and can mobilise offshore immediately.</td><td>Availability, which many recruiters screen on first.</td></tr>
+<tr><td>Please find my CV attached. Thank you for your time.</td><td>Closing. Short, polite, no pressure.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Write a four-sentence application email for a job you would actually apply for, using the four parts above. Then cut every sentence by a third.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; Kindly do the needful.</span><br/><span class="correct">&#10003; “Please let me know if you need anything else.”</span></li>
+<li><span class="mistake">&#10007; I am the best candidate for this position.</span><br/><span class="correct">&#10003; “My experience with X matches what the role asks for.”</span></li>
+<li><span class="mistake">&#10007; Respected Sir,</span><br/><span class="correct">&#10003; “Dear Mr Smith,” or “Dear Hiring Manager,”</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>How long should an application email be? <b>Answer:</b> Four or five sentences, with the CV attached.</li>
+<li>What must the first line contain? <b>Answer:</b> The exact job title and where you saw it.</li>
+<li>How do you address a letter when you do not know the name? <b>Answer:</b> “Dear Hiring Manager,”</li>
+<li>What does a recruiter screen for first? <b>Answer:</b> Whether you are eligible to work and when you can start.</li>
+<li>Correct: “I am writing for applying”. <b>Answer:</b> “I am writing to apply.”</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l08-cv">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l10-interview">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l10-interview" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 10 &middot; The job interview</h3>
+<p class="lede">Answer with a situation, what you had to do, what you did, and the result. Keep each answer under two minutes and put a number in the result.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>In my last role we had a gauge that drifted during a buildup.</td><td>Situation: one sentence of context.</td></tr>
+<tr><td>My job was to decide whether the data were still usable.</td><td>Task: what you were responsible for.</td></tr>
+<tr><td>I compared the gauge against the backup, found a three psi offset, and corrected the record.</td><td>Action: what you actually did.</td></tr>
+<tr><td>As a result the test was accepted without a rerun.</td><td>Result: what changed.</td></tr>
+<tr><td>Could you tell me what a typical rotation looks like?</td><td>A question that shows you are thinking about the job, not only the offer.</td></tr>
+<tr><td>I do not know that, but here is how I would find out.</td><td>An honest answer to a question you cannot answer.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Answer “tell me about a problem you solved on a job” in four sentences, one per part, with a number in the last one.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; I am very hard worker.</span><br/><span class="correct">&#10003; I am a hard worker.</span></li>
+<li><span class="mistake">&#10007; Yes, I have experience.</span><br/><span class="correct">&#10003; “Yes — five years, mostly offshore.” A bare yes wastes the question.</span></li>
+<li><span class="mistake">&#10007; I will do my best.</span><br/><span class="correct">&#10003; Give a concrete answer; “I will do my best” answers nothing.</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>What does STAR stand for? <b>Answer:</b> Situation, Task, Action, Result.</li>
+<li>How long should an interview answer be? <b>Answer:</b> Under two minutes; the interviewer will ask for more if they want it.</li>
+<li>What should the result of a STAR answer contain? <b>Answer:</b> Something measurable: a time, a cost, a number of wells.</li>
+<li>What do you say when you do not know an answer? <b>Answer:</b> Say so, then describe how you would find out.</li>
+<li>Name two good questions to ask the interviewer. <b>Answer:</b> What the rotation is, and which equipment the role works on.</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l09-application">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l11-meetings">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l11-meetings" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 11 &middot; Meetings and email</h3>
+<p class="lede">Ask, clarify, disagree, and close with a summary. In writing, one subject per email and the action in the first line.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>Could you clarify what you mean by stabilised flow?</td><td>Asking for a definition without sounding confrontational.</td></tr>
+<tr><td>Can I come back to that point after the data review?</td><td>Parking a topic without dropping it.</td></tr>
+<tr><td>I see it differently, because the derivative is still rising.</td><td>Disagreeing with a reason, not with an opinion.</td></tr>
+<tr><td>To summarise, we agreed to extend the buildup by four hours.</td><td>Closing a meeting with the decision, in one sentence.</td></tr>
+<tr><td>I will send the updated file by the end of the day.</td><td>Committing with a time.</td></tr>
+<tr><td>Subject: Buildup extension — decision needed by Thursday</td><td>An email subject that says what the email wants.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Write the email you have been putting off in three lines: what you need, why, and by when.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; I am agree with you.</span><br/><span class="correct">&#10003; I agree with you.</span></li>
+<li><span class="mistake">&#10007; Please revert back to me.</span><br/><span class="correct">&#10003; “Please reply” or “please let me know”.</span></li>
+<li><span class="mistake">&#10007; As per my last email, kindly do the needful.</span><br/><span class="correct">&#10003; “Following my email of Tuesday, could you confirm the choke size?”</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>How do you disagree politely in a meeting? <b>Answer:</b> State the point, give the reason: “I see it differently, because…”</li>
+<li>What belongs in the last line of a meeting? <b>Answer:</b> The decision and who does what by when.</li>
+<li>What makes an email subject useful? <b>Answer:</b> It says what the email needs and by when.</li>
+<li>Correct: “I will revert you tomorrow”. <b>Answer:</b> “I will reply tomorrow” or “I will get back to you tomorrow”.</li>
+<li>How do you commit to a deadline in writing? <b>Answer:</b> “I will send it by the end of the day on Thursday.”</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l10-interview">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="l12-safety">Next &rarr;</button>
+</div>
+</section>
+<section class="big-div tab-content course-panel" id="l12-safety" hidden>
+<button type="button" class="back-to-index" data-course-target="course-index">Back to Course Index</button>
+<div class="explain-modern course-module">
+<h3 tabindex="-1">Lesson 12 &middot; Safety English and talking to the company man</h3>
+<p class="lede">Say the hazard, the control and the limit. When something is outside the procedure, say so and ask for a decision in writing.</p>
+<table class="phrase-table"><thead><tr><th>Say this</th><th>When you use it</th></tr></thead><tbody>
+<tr><td>Today's job is to rig up the test line and pressure test it to 5,000 psi.</td><td>Opening a toolbox talk with the task and the number.</td></tr>
+<tr><td>The hazards are high pressure, hydrocarbons and a suspended load.</td><td>Naming the hazards in plain words.</td></tr>
+<tr><td>The controls are a 50-metre exclusion zone, a permit, and a pressure gauge at the pump.</td><td>Naming the control for each hazard.</td></tr>
+<tr><td>Stop-work authority applies to everyone on this location.</td><td>Saying out loud that anyone can stop the job.</td></tr>
+<tr><td>I am stopping the job because the pressure is above the approved limit.</td><td>The stop, with the reason, so nobody has to guess.</td></tr>
+<tr><td>This is outside the procedure. I need your decision in writing before we continue.</td><td>Escalating to the company man without accusing anyone.</td></tr>
+</tbody></table>
+
+<div class="note"><b>Drill.</b> Run a two-minute toolbox talk in English for a job you know: the task, three hazards, one control each, and the stop condition.</div>
+<h3>Common mistakes</h3>
+<ul>
+<li><span class="mistake">&#10007; We will do the job carefully.</span><br/><span class="correct">&#10003; Say the control: “we will keep a 50-metre exclusion zone”.</span></li>
+<li><span class="mistake">&#10007; You must to wear PPE.</span><br/><span class="correct">&#10003; You must wear PPE.</span></li>
+<li><span class="mistake">&#10007; I think maybe it is dangerous.</span><br/><span class="correct">&#10003; “The pressure is above the limit, so I am stopping the job.”</span></li>
+</ul>
+<h3>Knowledge check</h3>
+<ol>
+<li>What three things does a hazard sentence need? <b>Answer:</b> The hazard, the control, and the limit that stops the job.</li>
+<li>How do you stop a job in English without sounding personal? <b>Answer:</b> “I am stopping the job because…”, then the number and the rule.</li>
+<li>What do you ask for when a job falls outside the procedure? <b>Answer:</b> A decision, in writing, before the work continues.</li>
+<li>Correct: “Everyone must to be clear of the line”. <b>Answer:</b> “Everyone must be clear of the line.”</li>
+<li>Why say the number in a toolbox talk? <b>Answer:</b> A number can be checked; “carefully” cannot.</li>
+</ol>
+</div>
+<div class="navigation-control-panel">
+<button type="button" class="nav-btn-modern" data-course-target="l11-meetings">&larr; Previous</button>
+<button type="button" class="nav-btn-modern next" data-course-target="course-index">Course Index &rarr;</button>
+</div>
+</section>
+</div>
+</main></main><footer class="footer">
+<div class="container">
+<p>© 2026 Well Testing Community. All rights reserved.</p>
+</div>
+</footer><script>(()=>{
+const buttons=[...document.querySelectorAll('[data-course-target]')]; const panels=[...document.querySelectorAll('.course-panel')];
+const target=()=>{const h=location.hash.slice(1);return panels.some(p=>p.id===h)?h:'course-index'};
+function show(id,focus){const current=panels.find(p=>p.id===id);if(!current)return;
+for(const p of panels){ p.classList.toggle('active',p===current); p.hidden=p!==current; if(p!==current) p.querySelectorAll('video').forEach(v=>{ if(!v.paused) v.pause() }); }
+if(focus){ const h=current.querySelector('h2,h3'); if(h)h.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'}); }
+}
+for(const a of buttons)a.addEventListener('click',()=>{const id=a.dataset.courseTarget;
+if(location.hash!==`#${id}`)history.pushState(null,'',`#${id}`);show(id,true);});
+window.addEventListener('popstate',()=>show(target(),true)); window.addEventListener('hashchange',()=>show(target(),true));show(target(),false);
+})();(()=>{const o=document.getElementById('mobileMenuOverlay');document.getElementById('mobileMenuBtn').addEventListener('click',()=>o.classList.add('active'));document.getElementById('closeMobileMenu').addEventListener('click',()=>o.classList.remove('active'));})();</script><script defer="" src="../../../js/app.js"></script></body></html>

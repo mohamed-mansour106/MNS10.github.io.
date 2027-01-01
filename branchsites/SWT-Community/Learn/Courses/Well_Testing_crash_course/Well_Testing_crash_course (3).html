@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Well Testing crash Course | Well Testing Academy</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Modern Design System Tokens */
+        :root {
+            --primary-glow: #00E6F6;
+            --primary-blue: #007bff;
+            --dark-bg: #0b0f19;
+            --card-glass: rgba(255, 255, 255, 0.06);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --text-main: #f3f4f6;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Fixed Course Progress Bar Container */
+        .course-progress-container {
+            position: fixed;
+            top: 70px; /* Aligned beneath standard navbar height */
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 999;
+        }
+
+        .course-progress-bar {
+            width: 14.28%; /* Dynamically calculated based on Tab 1 of 7 */
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-glow));
+            box-shadow: 0 0 12px var(--primary-glow);
+            transition: var(--transition-smooth);
+        }
+
+        /* Hardware Accelerated Slide & Fade Animation for active tabs */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: var(--transition-smooth);
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInSlide 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Aspect-Ratio Video & Graphic Wrappers (Eliminates fixed layouts) */
+        .video-container-modern {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 30px auto;
+            aspect-ratio: 16 / 9;
+            background: #01011a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-container-modern iframe, 
+        .video-container-modern img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none;
+        }
+
+        /* Modernized Glassmorphic Lesson Modules */
+        .explain-modern {
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px auto;
+            width: 100%;
+            max-width: 1000px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+        }
+
+        .explain-modern h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            border-left: 4px solid var(--primary-glow);
+            padding-left: 12px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .explain-modern ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Glass Cards Inside Content Modules */
+        .content-card {
+            background: rgba(11, 15, 25, 0.6) !important;
+            border: 1px solid var(--border-glass);
+            color: var(--text-main) !important;
+            width: 100% !important;
+            max-width: 100%;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .content-card ol, .content-card ul {
+            padding-left: 20px;
+            color: #d1d5db;
+        }
+
+        .content-card li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        mark {
+            background: rgba(0, 230, 246, 0.2);
+            color: var(--primary-glow);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Refined Mobile-Responsive Dark Data Tables */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-glass);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(11, 15, 25, 0.8);
+            color: var(--text-main);
+            min-width: 500px;
+        }
+
+        th {
+            background-color: rgba(31, 41, 55, 0.9);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-glass);
+            font-size: 0.95rem;
+            color: #e5e7eb;
+        }
+
+        tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Modernized Interactive Form Buttons */
+        .navigation-control-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 10px;
+            box-sizing: border-box;
+            gap: 15px;
+        }
+
+        .nav-btn-modern {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: #fff;
+            border: 1px solid var(--border-glass);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .nav-btn-modern:hover {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(0, 230, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn-modern.next {
+            background: linear-gradient(135deg, #2a6df3, #1a4bb8);
+            margin-left: auto;
+        }
+
+        .nav-btn-modern.next:hover {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+
+        /* Cyberpunk Glitch Exam Action Link Button */
+        .button-49 {
+            height: 65px;
+            padding: 0 40px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, transparent 5%, #FF013C 5%);
+            border: 0;
+            color: #fff;
+            box-shadow: 4px 0px 0px var(--primary-glow);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .button-49:hover {
+            box-shadow: 0 0 20px rgba(255, 1, 60, 0.6);
+            transform: scale(1.03);
+        }
+
+        /* Layout Utility Fixes */
+        .text-danger-custom { color: #f87171; font-weight: bold; }
+
+        /* ==========================================================================
+           📱 ADVANCED RESPONSIVE MEDIA QUERIES (Small Screens & Mobile Tuning)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 0 15px;
+                margin-top: 25px !important;
+            }
+
+            h1 {
+                font-size: 1.8rem !important;
+                line-height: 1.3;
+            }
+
+            .video-container-modern {
+                margin: 15px auto;
+                border-radius: 10px;
+            }
+
+            .explain-modern {
+                padding: 20px;
+                margin: 20px auto;
+                border-radius: 12px;
+            }
+
+            .explain-modern h3 {
+                font-size: 1.25rem;
+                margin-bottom: 15px;
+            }
+
+            .content-card {
+                padding: 15px;
+                border-radius: 10px;
+                margin-bottom: 15px;
+            }
+
+            .content-card ol, .content-card ul {
+                padding-left: 15px;
+            }
+
+            .navigation-control-panel {
+                margin: 25px auto;
+            }
+            
+            .nav-btn-modern {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .course-progress-container {
+                top: 60px; /* Adapts to narrower top navbars on small phones */
+                height: 4px;
+            }
+
+            h1 {
+                font-size: 1.5rem !important;
+            }
+
+            .explain-modern {
+                padding: 15px;
+            }
+
+            .content-card b {
+                font-size: 1rem !important;
+            }
+
+            /* Stack navigation buttons vertically for thumb ergonomic safety */
+            .navigation-control-panel {
+                flex-direction: column-reverse;
+                align-items: stretch;
+                gap: 12px;
+                padding: 0;
+            }
+
+            .nav-btn-modern {
+                width: 100%;
+                text-align: center;
+                margin-left: 0 !important; /* Resets desktop auto-margin overrides */
+            }
+
+            .button-49 {
+                width: 100%;
+                padding: 0 20px;
+                font-size: 1rem;
+                letter-spacing: 1px;
+                height: 55px;
+            }
+        }
+
+
+        /*******************************************/
+        /* =====================================
+   MODERN EXPLAIN SECTION
+===================================== */
+
+.explain-modern{
+    background: linear-gradient(180deg,#0f172a,#111827);
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 30px;
+    margin: 25px 0;
+    color: #e2e8f0;
+    line-height: 1.8;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+}
+
+.explain-modern h3{
+    color: #f1c40f;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-left: 5px solid #f1c40f;
+    padding-left: 15px;
+}
+
+.explain-modern h4{
+    color: #38bdf8;
+    margin-top: 30px;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.explain-modern p{
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.explain-modern ul{
+    margin: 15px 0 20px 25px;
+}
+
+.explain-modern li{
+    margin-bottom: 8px;
+}
+
+.explain-modern hr{
+    border: none;
+    height: 1px;
+    background: #334155;
+    margin: 25px 0;
+}
+
+/* =====================================
+   TIP BOX
+===================================== */
+
+.tip-box{
+    background: rgba(14,165,233,0.12);
+    border-left: 5px solid #0ea5e9;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    color: #dbeafe;
+}
+
+/* =====================================
+   WARNING BOX
+===================================== */
+
+.warning-box{
+    background: rgba(239,68,68,0.12);
+    border-left: 5px solid #ef4444;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    color: #fee2e2;
+}
+
+/* =====================================
+   HIGHLIGHT CARD
+===================================== */
+
+.highlight-card{
+    background: linear-gradient(135deg,#1e293b,#0f172a);
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #f8fafc;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+/* =====================================
+   FLOW DIAGRAM
+===================================== */
+
+.flow-diagram{
+    background: #020617;
+    border: 2px dashed #38bdf8;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    font-weight: 700;
+    color: #7dd3fc;
+    line-height: 2;
+    margin: 20px 0;
+    font-size: 1rem;
+}
+
+/* =====================================
+   FORMULA BOX
+===================================== */
+
+.formula-box{
+    background: #020617;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    overflow-x: auto;
+    margin: 20px 0;
+    color: #f8fafc;
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.modern-table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.modern-table thead{
+    background: #f1c40f;
+}
+
+.modern-table thead th{
+    color: #000;
+    padding: 14px;
+    text-align: left;
+    font-weight: 700;
+}
+
+.modern-table tbody tr{
+    background: #111827;
+    border-bottom: 1px solid #334155;
+}
+
+.modern-table tbody tr:nth-child(even){
+    background: #0f172a;
+}
+
+.modern-table td{
+    padding: 14px;
+    color: #e2e8f0;
+}
+
+/* =====================================
+   ENGINEERING NOTE
+===================================== */
+
+.engineering-note{
+    background: rgba(241,196,15,0.12);
+    border-left: 5px solid #f1c40f;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+    color: #fef3c7;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width:768px){
+
+    .explain-modern{
+        padding: 20px;
+    }
+
+    .explain-modern h3{
+        font-size: 1.5rem;
+    }
+
+    .explain-modern h4{
+        font-size: 1.1rem;
+    }
+
+    .modern-table{
+        display:block;
+        overflow-x:auto;
+        white-space: nowrap;
+    }
+}
+    
+        /* flow chain */
+        .flow-box{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:18px 0;padding:18px;border:1px solid #2a3a52;border-radius:14px;background:rgba(15,28,46,.72)}
+        .flow-step{display:block;text-align:center;padding:10px 14px;border-radius:10px;background:#16233a;border:1px solid #2c3f5c;color:#f1f5f9;font-weight:600;font-size:.98rem}
+        .flow-arrow{text-align:center;color:#38bdf8;font-weight:700;line-height:1;font-size:1.05rem}
+        .flow-or{display:flex;align-items:center;gap:12px;color:#94a3b8;font-size:.9rem;margin:10px 0;font-style:italic}
+        .flow-or::before,.flow-or::after{content:"";height:1px;flex:1;background:#2c3f5c}
+</style>
+<script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* ofu-mobile-fit: main used auto side margins in a flex column, so wide content widened the whole page on phones; wide tables now scroll inside their card */
+@media (max-width:768px){
+main{width:100%;min-width:0;box-sizing:border-box}
+.tabs-container,.big-div,.explain-modern{min-width:0}
+.explain-modern table,.big-div table{display:block!important;max-width:100%!important;overflow-x:auto!important;min-width:0!important;width:100%!important;box-sizing:border-box}
+.explain-modern pre,.big-div pre{max-width:100%;overflow-x:auto}
+.explain-modern img,.big-div img,.big-div video{max-width:100%;height:auto}
+}
+
+        /* Callout blocks (were used in the markup but never defined) */
+        .info-box {
+            background: rgba(0, 123, 255, 0.10);
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin: 18px 0;
+            color: var(--text-main);
+            line-height: 1.75;
+        }
+        .info-box strong { color: var(--primary-glow); }
+        .note-box {
+            background: rgba(0, 230, 246, 0.07);
+            border: 1px solid rgba(0, 230, 246, 0.28);
+            border-left: 4px solid var(--primary-glow);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin: 18px 0;
+            color: #dbeafe;
+            font-style: italic;
+            line-height: 1.75;
+        }
+</style>
+</head>
+<body>
+
+    <!-- Course Dynamic Completion Progress Tracker -->
+    <div class="course-progress-container">
+        <div class="course-progress-bar" id="courseProgressBar"></div>
+    </div>
+
+    <!-- Navigation Bar Header Layer -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../../../index.html" class="logo">
+                <div class="logo-icon">W</div>
+                <span class="logo-text">Well Testing</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="../../../WTAcademy/Academy.html" class="nav-link">Home</a>
+                <a href="../../../ask.html" class="nav-link" id="askNavLink">Ask Question</a>
+                <a href="../../learn.html" class="nav-link">Learn</a>
+                <a href="../../../News/News.html" class="nav-link">Posts</a>
+                <a href="../../../profile.html" class="nav-link" id="profileNavLink" style="display: none;">Profile</a>
+                <a href="../../../login.html" class="nav-link btn-outline" id="loginNavLink">Login</a>
+                <button class="nav-link btn-danger" id="logoutNavBtn" style="display: none;">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Overlay Menu UI -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-header">
+            <div class="logo-icon">W</div>
+            <button class="close-btn" id="closeMobileMenu">&times;</button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../../../WTAcademy/Academy.html" class="mobile-menu-item btn-primary">Home</a>
+            <a href="../../learn.html" class="mobile-menu-item">Learn</a>
+            <a href="../../../News/News.html" class="mobile-menu-item">Posts</a>
+            <a href="../../../profile.html" class="mobile-menu-item" id="mobileProfileLink" style="display: none;">Profile</a>
+            <a href="../../../login.html" class="mobile-menu-item" id="mobileLoginLink">Login</a>
+            <button class="mobile-menu-item text-danger" id="mobileLogoutBtn" style="display: none;">Sign Out</button>
+        </div>
+    </div>
+
+    <!-- Primary Interface Main Layout Frame Workspace -->
+    <main class="container main-content" style="margin-top: 40px;">
+        <h1 style="color: #fff; text-align: center; margin-bottom: 10px; font-weight: 700;">Well Testing Crash Course</h1>
+        
+        <div class="tabs-container">
+            <div class="big-div tab-content" id="tab0">
+                <div class="explain-modern">
+                    <h3>Video lesson</h3>
+                    <p>4 study modules and a separate final exam. This overview is a training aid, not a field operating procedure.</p>
+                    <div class="video-container-modern"><video controls preload="none" playsinline style="width:100%;height:100%;max-width:960px;border-radius:12px;background:#000" src="https://github.com/mohamed-mansour106/course-videos/releases/download/well-testing-crash-course/well-testing-crash-course.mp4"></video></div>
+                </div>
+                <div class="navigation-control-panel"><button type="button" class="nav-btn-modern next" onclick="openTab('tab1')">Next Module &rarr;</button></div>
+            </div>
+            
+                    
+            <!-- MODULE TAB SECTION ONE: STARTUP & SHUTDOWN METHODS -->
+            <div class="big-div tab-content active" id="tab1">
+                <div class="explain-modern">
+                    <h3>What Well Testing Measures</h3>
+                    <p>
+                        <strong>Well Testing</strong> is the process of measuring and evaluating a well's production
+                        under controlled operating conditions. During the test, engineers monitor the production of
+                        <strong>oil, gas, and water</strong> while recording the three most important operating
+                        parameters:
+                    </p>
+                
+                    <ul>
+                        <li><strong>Pressure (P)</strong></li>
+                        <li><strong>Temperature (T)</strong></li>
+                        <li><strong>Flow Rate / Volume (V)</strong></li>
+                    </ul>
+                
+                    <p>
+                        These measurements provide valuable information about both the
+                        <strong>well performance</strong> and the <strong>reservoir behavior</strong>.
+                    </p>
+                
+                    <div class="info-box">
+                        <strong>Simple Definition:</strong><br>
+                        Well Testing is the science of measuring how a well behaves while producing or after being shut in,
+                        in order to understand the reservoir and predict future production.
+                    </div>
+                </div>
+                <div class="navigation-control-panel"><button type="button" class="nav-btn-modern" onclick="openTab('tab0')">&larr; Previous</button><button type="button" class="nav-btn-modern next" onclick="openTab('tab2')">Next Module &rarr;</button></div>
+            </div>
+            <div class="big-div tab-content" id="tab2">
+                <div class="explain-modern">
+                    <h3>Pressure Disturbances: Drawdown, Buildup and Rate Changes</h3>
+                    <p>
+                        Every well test begins by creating a
+                        <strong>Pressure Disturbance</strong>.
+                    </p>
+                
+                    <p>
+                        A pressure disturbance means intentionally changing the reservoir pressure by either:
+                    </p>
+                
+                    <ul>
+                        <li>Starting production.</li>
+                        <li>Stopping production.</li>
+                        <li>Increasing the production rate.</li>
+                        <li>Reducing the production rate.</li>
+                    </ul>
+                
+                    <p>
+                        Engineers then record how the reservoir pressure changes over time.
+                        By analyzing this pressure response together with the production rate,
+                        they can calculate many important reservoir properties.
+                    </p>
+                
+                    <div class="note-box">
+                        The pressure response acts like the reservoir's "fingerprint." Every reservoir reacts differently,
+                        allowing engineers to determine its characteristics.
+                    </div>
+                
+                    <hr>
+                
+                    <h3>3. How is Pressure Disturbance Created?</h3>
+                
+                    <h4>A. Drawdown Test</h4>
+                
+                    <p>
+                        If the well has been shut in for a long period, engineers start production.
+                        As fluids begin flowing, reservoir pressure decreases.
+                    </p>
+                
+                    <div class="flow-box">
+                        <div class="flow-step">Shut-in Well</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Open the Well</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Pressure Drops</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Drawdown Test</div>
+                    </div>
+                
+                    <p>
+                        Drawdown tests are mainly used to evaluate how easily fluids flow through the reservoir.
+                    </p>
+                
+                    <hr>
+                
+                    <h4>B. Build-Up Test</h4>
+                
+                    <p>
+                        If the well has been producing for a long time, engineers stop production.
+                        Once the well is shut in, reservoir pressure gradually builds back toward its original value.
+                    </p>
+                
+                    <div class="flow-box">
+                        <div class="flow-step">Flowing Well</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Shut the Well</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Pressure Recovers</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Build-Up Test</div>
+                    </div>
+                
+                    <p>
+                        Build-up tests are widely used because they provide highly accurate reservoir pressure data.
+                    </p>
+                
+                    <hr>
+                
+                    <h4>C. Flow Rate Change Test</h4>
+                
+                    <p>
+                        Engineers may also change the production rate while the well is flowing.
+                    </p>
+                
+                    <div class="flow-box">
+                        <div class="flow-step">Increase Flow Rate</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Reservoir Pressure Changes</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Measure Response</div>
+                    </div>
+                
+                    <div class="flow-or">or</div>
+                
+                    <div class="flow-box">
+                        <div class="flow-step">Reduce Flow Rate</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Reservoir Pressure Changes</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Measure Response</div>
+                    </div>
+                
+                    <p>
+                        This method helps evaluate the well's response under different production conditions.
+                    </p>
+                </div>
+                <div class="navigation-control-panel"><button type="button" class="nav-btn-modern" onclick="openTab('tab1')">&larr; Previous</button><button type="button" class="nav-btn-modern next" onclick="openTab('tab3')">Next Module &rarr;</button></div>
+            </div>
+            <div class="big-div tab-content" id="tab3">
+                <div class="explain-modern">
+                    <h3>Why We Test: Reservoir and Fluid Objectives</h3>
+                    <p>
+                        Reservoirs continuously change as production continues.
+                        Pressure decreases, water production may increase,
+                        gas-oil ratio changes, and well productivity may decline.
+                    </p>
+                
+                    <p>
+                        Well Testing allows engineers to monitor these changes and make the correct production decisions.
+                    </p>
+                
+                    <div class="important-box">
+                        Wells are like people—they change over time.
+                        Regular Well Testing helps engineers understand these changes and optimize production.
+                    </div>
+                
+                    <hr>
+                
+                    <h3>5. Main Objectives of Well Testing</h3>
+                
+                    <h4>① Determine Reservoir Characteristics</h4>
+                
+                    <p>
+                        One of the primary objectives is understanding the reservoir itself.
+                    </p>
+                
+                    <ul>
+                        <li>Reservoir Pressure</li>
+                        <li>Reservoir Temperature</li>
+                        <li>Permeability</li>
+                        <li>Reservoir Thickness</li>
+                        <li>Skin Factor (Formation Damage)</li>
+                        <li>Reservoir Boundaries</li>
+                        <li>Well Productivity Index (PI)</li>
+                        <li>Gas Deliverability</li>
+                        <li>AOFP (Absolute Open Flow Potential)</li>
+                    </ul>
+                
+                    <hr>
+                
+                    <h4>② Identify Produced Fluids</h4>
+                
+                    <p>
+                        Engineers determine:
+                    </p>
+                
+                    <ul>
+                        <li>Oil properties</li>
+                        <li>Gas properties</li>
+                        <li>Water production</li>
+                        <li>Fluid composition</li>
+                    </ul>
+                
+                    <hr>
+                
+                    <h4>③ Obtain Representative Fluid Samples</h4>
+                
+                    <p>
+                        Samples collected during the test are sent to the laboratory for
+                        <strong>PVT analysis</strong>, helping determine the physical properties
+                        of reservoir fluids.
+                    </p>
+                
+                    <hr>
+                
+                    <h4>④ Reservoir Description</h4>
+                
+                    <p>
+                        Test results help engineers describe the reservoir accurately,
+                        compare it with nearby wells, and identify production similarities.
+                    </p>
+                
+                    <hr>
+                
+                    <h4>⑤ Reservoir Evaluation</h4>
+                
+                    <p>
+                        Engineers determine whether the reservoir can produce economically and whether further
+                        field development is justified.
+                    </p>
+                
+                    <hr>
+                
+                    <h4>⑥ Reservoir Management</h4>
+                
+                    <p>
+                        Throughout the life of the field, repeated well tests help optimize production,
+                        monitor reservoir performance, and improve recovery.
+                    </p>
+                
+                    <div class="success-box">
+                        Good Well Testing leads to better reservoir management,
+                        higher oil recovery, safer operations, and more accurate production forecasting.
+                    </div>
+                </div>
+                <div class="navigation-control-panel"><button type="button" class="nav-btn-modern" onclick="openTab('tab2')">&larr; Previous</button><button type="button" class="nav-btn-modern next" onclick="openTab('tab4')">Next Module &rarr;</button></div>
+            </div>
+            <div class="big-div tab-content" id="tab4">
+                <div class="explain-modern">
+                    <h3>Course Summary</h3>
+                    <table class="summary-table">
+                        <tr>
+                            <th>Topic</th>
+                            <th>Explanation</th>
+                        </tr>
+                        <tr>
+                            <td>Well Testing</td>
+                            <td>Measures well performance under controlled conditions.</td>
+                        </tr>
+                        <tr>
+                            <td>Main Parameters</td>
+                            <td>Pressure, Temperature, and Flow Rate.</td>
+                        </tr>
+                        <tr>
+                            <td>Pressure Disturbance</td>
+                            <td>Created by opening, shutting, or changing the production rate.</td>
+                        </tr>
+                        <tr>
+                            <td>Drawdown Test</td>
+                            <td>Pressure decreases after opening the well.</td>
+                        </tr>
+                        <tr>
+                            <td>Build-Up Test</td>
+                            <td>Pressure recovers after shutting the well.</td>
+                        </tr>
+                        <tr>
+                            <td>Main Goal</td>
+                            <td>Understand reservoir performance and optimize production.</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="navigation-control-panel"><button type="button" class="nav-btn-modern" onclick="openTab('tab3')">&larr; Previous</button><button type="button" class="nav-btn-modern next" onclick="openTab('tab9')">Proceed to Final Exam &rarr;</button></div>
+            </div>
+            <div class="big-div tab-content" id="tab9">
+                
+                                    
+                <div class="explain-modern">
+                    <h3 style="border-left-color: #FF013C;">Course Qualification Exam Portal</h3>
+                    <div class="content-card">
+                        <span style="display: block; font-size: 1.1rem; margin-bottom: 20px; color: var(--primary-glow); font-weight: 600;">Important Operational Examination Advisory Notice Rules:</span>
+                        <ol>
+                            <li>Maintain a distraction-free verification workspace atmosphere before launching exam processing.</li>
+                            <li>Confirm network hardware parameters display steady connectivity limits to ensure seamless execution.</li>
+                            <li>Do not navigate away from the validation page view array or refresh active framing arrays during timers tracking.</li>
+                        </ol>
+
+                        <div style="text-align: center; margin: 40px 0 20px 0;">
+                            <a href="Quiz/Quiz.html" style="text-decoration: none;">
+                                <button class="button-49"><b>START FINAL EXAMINATION</b></button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation-control-panel">
+                    <button class="nav-btn-modern" onclick="openTab('tab4')">&larr; Return to Summary</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Area Block Container -->
+    <footer class="footer" style="background: rgba(11, 15, 25, 0.9); border-top: 1px solid var(--border-glass); padding: 20px 0; margin-top: 60px;">
+        <div class="container" style="text-align: center; color: #9ca3af; font-size: 0.9rem;">
+            <p>&copy; 2026 Well Testing Community. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase App Platform Production Client SDK Hook Modules Setup -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Custom Runtime Domain Core Architecture Source Logic Hooks dependencies -->
+    <script src="../../../js/auth.js"></script>
+    <script src="../../../js/firestore.js"></script>
+    <script src="../../../js/app.js"></script>
+
+    <!-- UI Core Automation Engine Controller Functions Module -->
+    <script>
+        /**
+         * Orchestrates tab transitions and calculates exact completion progress metrics.
+         * @param {string} tabId Target navigation card identifier string.
+         */
+        function openTab(tabId) {
+            const currentStep = {"tab1":1,"tab2":2,"tab3":3,"tab4":4,"tab9":5}[tabId];
+            const totalSteps = 5; 
+            
+            const activePercentage = (currentStep / totalSteps) * 100;
+            
+            const progressBar = document.getElementById('courseProgressBar');
+            if (progressBar && currentStep > 0) {
+                progressBar.style.width = activePercentage + '%';
+            }
+
+            if (tabId !== 'tab0') document.querySelector('#tab0 video')?.pause();
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            const targetPane = document.getElementById(tabId);
+            if (targetPane) {
+                targetPane.classList.add('active');
+                
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        const openBtn = document.getElementById("mobileMenuBtn");
+        const closeBtn = document.getElementById("closeMobileMenu");
+        const overlay = document.getElementById("mobileMenuOverlay");
+        
+        if(openBtn && closeBtn && overlay) {
+            openBtn.addEventListener("click", () => overlay.classList.add("active"));
+            closeBtn.addEventListener("click", () => overlay.classList.remove("active"));
+        }
+    </script>
+</body>
+</html>

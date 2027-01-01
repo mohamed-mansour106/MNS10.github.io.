@@ -548,7 +548,14 @@
         white-space: nowrap;
     }
 }
-    </style>
+    
+        /* flow chain */
+        .flow-box{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:18px 0;padding:18px;border:1px solid #2a3a52;border-radius:14px;background:rgba(15,28,46,.72)}
+        .flow-step{display:block;text-align:center;padding:10px 14px;border-radius:10px;background:#16233a;border:1px solid #2c3f5c;color:#f1f5f9;font-weight:600;font-size:.98rem}
+        .flow-arrow{text-align:center;color:#38bdf8;font-weight:700;line-height:1;font-size:1.05rem}
+        .flow-or{display:flex;align-items:center;gap:12px;color:#94a3b8;font-size:.9rem;margin:10px 0;font-style:italic}
+        .flow-or::before,.flow-or::after{content:"";height:1px;flex:1;background:#2c3f5c}
+</style>
 <script data-goatcounter="https://ofu-mansour.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
 /* ofu-mobile-fit: main used auto side margins in a flex column, so wide content widened the whole page on phones; wide tables now scroll inside their card */
@@ -695,13 +702,13 @@ main{width:100%;min-width:0;box-sizing:border-box}
                     </p>
                 
                     <div class="flow-box">
-                        Shut-in Well
-                        ↓<br>
-                        Open the Well
-                        ↓<br>
-                        Pressure Drops
-                        ↓<br>
-                        Drawdown Test
+                        <div class="flow-step">Shut-in Well</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Open the Well</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Pressure Drops</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Drawdown Test</div>
                     </div>
                 
                     <p>
@@ -718,13 +725,13 @@ main{width:100%;min-width:0;box-sizing:border-box}
                     </p>
                 
                     <div class="flow-box">
-                        Flowing Well
-                        ↓<br>
-                        Shut the Well
-                        ↓<br>
-                        Pressure Recovers
-                        ↓<br>
-                        Build-Up Test
+                        <div class="flow-step">Flowing Well</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Shut the Well</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Pressure Recovers</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Build-Up Test</div>
                     </div>
                 
                     <p>
@@ -740,21 +747,21 @@ main{width:100%;min-width:0;box-sizing:border-box}
                     </p>
                 
                     <div class="flow-box">
-                        Increase Flow Rate
-                        ↓<br>
-                        Reservoir Pressure Changes
-                        ↓<br>
-                        Measure Response
+                        <div class="flow-step">Increase Flow Rate</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Reservoir Pressure Changes</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Measure Response</div>
                     </div>
                 
-                    <p>or</p>
+                    <div class="flow-or">or</div>
                 
                     <div class="flow-box">
-                        Reduce Flow Rate
-                        ↓<br>
-                        Reservoir Pressure Changes
-                        ↓<br>
-                        Measure Response
+                        <div class="flow-step">Reduce Flow Rate</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Reservoir Pressure Changes</div>
+                        <div class="flow-arrow">&#8595;</div>
+                        <div class="flow-step">Measure Response</div>
                     </div>
                 
                     <p>

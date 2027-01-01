@@ -1,0 +1,293 @@
+/* ==========================================================================
+   OFU shared exam UI layer  (v2 - scoped)
+   Styles only the exam surfaces, never the page shell:
+     - the knowledge-check / question cards (.quiz-container and its children)
+     - the standalone exam screen (Quiz/Quiz.html), scoped under .app
+   Link it from an exam page with a relative href; nothing here changes
+   markup, content or behaviour.
+   ========================================================================== */
+:root {
+  --ex-surface: #102137;
+  --ex-raised: #182b43;
+  --ex-inset: #13263d;
+  --ex-line: #3b5573;
+  --ex-ink: #eff5ff;
+  --ex-soft: #b9cade;
+  --ex-mint: #a6ead6;
+  --ex-focus: #ffd883;
+  --ex-radius: 16px;
+}
+
+/* ---- question card ------------------------------------------------------ */
+.quiz-container {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ex-surface);
+  background-image:
+    linear-gradient(90deg, #102137 0%, #102137f5 38%, #102137d9 62%, #102137b8 84%, #1021379e 100%),
+    url("assets/instructor.webp");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left top, right 22% center;
+  background-size: 100% 100%, auto 104%;
+  border: 1px solid #314762;
+  border-radius: var(--ex-radius);
+  padding: clamp(14px, 3.2vw, 22px);
+  margin: 16px 0;
+  color: var(--ex-ink);
+  max-width: 700px;
+}
+.quiz-container > * { position: relative; z-index: 1; }
+.quiz-container h3,
+.quiz-container h4,
+.quiz-container .question,
+.quiz-container strong {
+  font-size: clamp(1.02rem, 2.6vw, 1.15rem);
+  line-height: 1.55;
+  margin: 0 0 14px;
+  color: var(--ex-mint);
+  letter-spacing: .02em;
+}
+.quiz-title {
+  display: block;
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ex-mint);
+  margin: 0 0 10px;
+}
+
+/* ---- options ------------------------------------------------------------ */
+.quiz-container .options {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+}
+.quiz-container .options > *,
+.quiz-container .options label,
+.quiz-container .options button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  text-align: left;
+  background: var(--ex-raised);
+  border: 1px solid var(--ex-line);
+  border-radius: 11px;
+  color: var(--ex-ink);
+  font: inherit;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.quiz-container .options > *:hover,
+.quiz-container .options label:hover,
+.quiz-container .options button:hover { border-color: var(--ex-mint); background: #1d3350; }
+.quiz-container .options > *:focus-visible,
+.quiz-container .options label:focus-visible,
+.quiz-container .options button:focus-visible { outline: 3px solid var(--ex-focus); outline-offset: 2px; }
+.quiz-container .options .correct { border-color: var(--ex-mint); background: rgba(166, 234, 214, .14); }
+.quiz-container .options .wrong { border-color: #e8796b; background: rgba(232, 121, 107, .14); }
+
+/* ---- action buttons ----------------------------------------------------- */
+.btn-ans {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--ex-mint);
+  color: #0c2233;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-ans:hover { background: #bff2e3; }
+.btn-ans:focus-visible { outline: 3px solid var(--ex-focus); outline-offset: 2px; }
+
+.tab-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 11px;
+  border: 1px solid var(--ex-line);
+  background: var(--ex-raised);
+  color: var(--ex-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-button:hover { border-color: var(--ex-mint); }
+.tab-button.next-btn { background: var(--ex-mint); color: #0c2233; border-color: var(--ex-mint); }
+.tab-button.next-btn:hover { background: #bff2e3; }
+.tab-button:focus-visible { outline: 3px solid var(--ex-focus); outline-offset: 2px; }
+.arrow { display: inline-block; font-size: 1.15em; line-height: 1; font-weight: 700; vertical-align: -1px; margin: 0 3px; }
+
+/* ---- blocks that live inside a question card ---------------------------- */
+.quiz-container .explain,
+.quiz-container .answer-inner,
+.quiz-container .answer-content {
+  background: var(--ex-inset);
+  border: 1px solid var(--ex-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  color: var(--ex-soft);
+  line-height: 1.65;
+}
+.quiz-container .explain strong,
+.quiz-container .answer-content strong { color: var(--ex-mint); }
+.quiz-container .qa-card,
+.quiz-container .danger-card,
+.quiz-container .checkpoint {
+  background: var(--ex-surface);
+  border: 1px solid #314762;
+  border-radius: var(--ex-radius);
+  padding: clamp(13px, 3vw, 18px);
+  margin: 14px 0;
+  color: var(--ex-ink);
+}
+.quiz-container .danger-card {
+  background: rgba(232, 121, 107, .12);
+  border-color: rgba(232, 121, 107, .55);
+  border-left: 5px solid #e8796b;
+}
+.quiz-container .qa-header { color: var(--ex-mint); font-weight: 700; margin: 0 0 10px; }
+
+@media (max-width: 560px) {
+  .quiz-container { border-radius: 13px; padding: 14px; }
+  /* keep the small screen clean: the operator would sit under the options */
+  .quiz-container { background-image: linear-gradient(180deg, #102137 0%, #102137 100%); }
+  .tab-button { padding: 10px 14px; font-size: .95rem; }
+}
+
+/* ==========================================================================
+   Exam screen (Quiz/Quiz.html) - every rule scoped under .app, and the page
+   background only when the page really is the standalone exam screen.
+   ========================================================================== */
+body:has(> .app) {
+  background: radial-gradient(ellipse at top right, #162c46, transparent 56%), #0d192a;
+  color: var(--ex-ink);
+}
+.app { padding: 22px 16px 56px; }
+.app .topbar {
+  background: var(--ex-surface);
+  border: 1px solid #314762;
+  border-radius: var(--ex-radius);
+  padding: 12px 16px;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.app .logo {
+  background: var(--ex-mint);
+  color: #0c2233;
+  box-shadow: none;
+  border-radius: 11px;
+}
+.app .topbar .title {
+  color: var(--ex-ink);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.35;
+}
+.app .topbar .subtitle { color: var(--ex-soft); letter-spacing: .04em; text-transform: uppercase; font-size: .72rem; }
+.app .card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ex-surface);
+  background-image:
+    linear-gradient(90deg, #102137 0%, #102137f7 46%, #102137ee 72%, #102137dd 100%),
+    url("assets/instructor.webp");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left top, right 6% bottom 4%;
+  background-size: 100% 100%, auto 88%;
+  border: 1px solid #314762;
+  border-radius: var(--ex-radius);
+  box-shadow: none;
+  color: var(--ex-ink);
+}
+.app .card > * { position: relative; z-index: 1; }
+.app .meta { gap: 14px; padding-bottom: 14px; border-bottom: 1px solid #2a3f58; }
+.app .progress-bar { background: var(--ex-inset); border: 1px solid #2a3f58; height: 9px; }
+.app .progress-fill { background: linear-gradient(90deg, #6fd6bd, var(--ex-mint)); }
+.app .progress-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--ex-inset);
+  border: 1px solid var(--ex-line);
+  color: var(--ex-soft);
+  font-variant-numeric: tabular-nums;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.app .progress-text span:first-child { color: var(--ex-mint); }
+.app .timer {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--ex-inset);
+  border: 1px solid var(--ex-line);
+}
+.app .timer-label { color: var(--ex-soft); font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; }
+.app .timer-value {
+  color: var(--ex-mint);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.app .progress-circle .bg { stroke: #24374e; }
+.app .progress-circle .fg { stroke: var(--ex-mint); }
+.app .circle-text { color: var(--ex-mint); font-variant-numeric: tabular-nums; }
+.app .question-text { color: var(--ex-mint); font-weight: 600; line-height: 1.55; }
+.app .option {
+  background: var(--ex-raised);
+  border: 1px solid var(--ex-line);
+  color: var(--ex-ink);
+  border-radius: 11px;
+  min-height: 44px;
+  padding: 11px 14px;
+}
+.app .option:hover { border-color: var(--ex-mint); background: #1d3350; }
+.app .option.selected { border-color: var(--ex-mint); background: rgba(166, 234, 214, .14); }
+.app .option.correct { border-color: var(--ex-mint); background: rgba(166, 234, 214, .14); }
+.app .option.wrong { border-color: #e8796b; background: rgba(232, 121, 107, .14); }
+.app .nav .btn { border-radius: 11px; min-height: 44px; font-weight: 600; }
+.app .btn.ghost { background: var(--ex-raised); border: 1px solid var(--ex-line); color: var(--ex-ink); }
+.app .btn.ghost:hover { border-color: var(--ex-mint); }
+.app .btn.primary { background: var(--ex-mint); border: 1px solid var(--ex-mint); color: #0c2233; }
+.app .btn.primary:hover { background: #bff2e3; }
+.app .score-ring .bg { stroke: #24374e; }
+.app .score-ring .fg { stroke: var(--ex-mint); }
+.app .score-value, .app .score-title { color: var(--ex-mint); }
+.app .score-desc { color: var(--ex-soft); }
+.app .field span { color: var(--ex-soft); }
+.app .field input {
+  background: var(--ex-inset);
+  border: 1px solid var(--ex-line);
+  color: var(--ex-ink);
+  border-radius: 10px;
+}
+.app .analysis h3, .app .analysis-item .q { color: var(--ex-mint); }
+.app .analysis-item .answer { color: var(--ex-soft); }
+.app .analysis-item { border-color: #2a3f58; }
+
+@media (max-width: 640px) {
+  .app { padding: 14px 12px 40px; }
+  .app .topbar { padding: 11px 13px; }
+  .app .card { padding: 16px; }
+  .app .meta { gap: 10px; }
+  .app .timer { padding: 5px 11px; }
+  .app .timer-value { font-size: 1.05rem; }
+  .app .card { background-image: linear-gradient(180deg, #102137 0%, #102137 100%); }
+}

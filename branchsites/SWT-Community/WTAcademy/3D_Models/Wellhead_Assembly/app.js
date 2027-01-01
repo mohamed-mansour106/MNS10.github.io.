@@ -13,75 +13,63 @@
       sop: ['Clean the flange face and ring groove; fit a new ring gasket.',
             'Land the spool square and engage all studs by hand.',
             'Torque the studs in a star pattern in three passes.',
-            'Pressure-test the connection before the next spool goes on.'],
-      ar: 'الـcasing head هو أول قطعة على البئر.' },
+            'Pressure-test the connection before the next spool goes on.'] },
     { id: 'tubing-head', label: 'Tubing head', match: /^(s1a|s1b|s1c|s1d|b1)/,
       manual: 'Lands on the casing head and carries the tubing hanger. Its side outlets give access to the tubing-casing annulus for pressure monitoring and bleed-off.',
       sop: ['Check the bowl and seal area are clean and undamaged.',
             'Fit a new gasket, land the spool, engage the studs by hand.',
             'Torque in a star pattern in three passes.',
-            'Test the annulus outlet connections.'],
-      ar: 'الـtubing head لازم ييجي بعد الـcasing head.' },
+            'Test the annulus outlet connections.'] },
     { id: 'tubing-hanger', label: 'Tubing hanger', match: /^s1h/,
       manual: 'Sits in the bowl of the tubing head and suspends the tubing string. The seals between the hanger and the bowl are what keep the annulus separate from the tubing.',
       sop: ['Clean the bowl and the hanger seals; check the seal rings are new.',
             'Land the hanger slowly and confirm it seats in the bowl.',
-            'Run the seal assembly and pressure-test the annulus.'],
-      ar: 'الـtubing hanger بيتحط جوه الـtubing head، مش فوقه.' },
+            'Run the seal assembly and pressure-test the annulus.'] },
     { id: 'lower-master', label: 'Lower master valve', match: /^(s2|b2)/,
       manual: 'Isolates the well below the upper master. It stays open in normal production and is only closed to work on the upper master or the tree above it.',
       sop: ['Confirm the valve is fully open before make-up; a closed gate can trap pressure.',
             'New gasket, land square, hand-tighten the studs.',
-            'Torque in a star pattern, then operate the valve through its full travel.'],
-      ar: 'الـlower master بييجي بعد الـtubing head.' },
+            'Torque in a star pattern, then operate the valve through its full travel.'] },
     { id: 'upper-master', label: 'Upper master valve', match: /^(s3|b3)/,
       manual: 'The primary barrier under the tree; the crew closes it first in an emergency. It sits directly under the flow tee.',
       sop: ['New gasket on the spool flange, land the valve square.',
             'Torque the studs in a star pattern in three passes.',
-            'Function-test the valve and record the turns to close.'],
-      ar: 'الـupper master بييجي فوق الـlower master.' },
+            'Function-test the valve and record the turns to close.'] },
     { id: 'flow-tee', label: 'Flow tee', match: /^(s4a|s4b|s4c|b4|g1)/,
       manual: 'Takes flow from the tubing and splits it to the two wings. The swab valve lands on its top flange and the pressure gauge reads line pressure.',
       sop: ['Make up the tee on the upper master with a new gasket.',
             'Torque the studs in a star pattern.',
-            'Confirm both wing outlets are clear before the wings go on.'],
-      ar: 'الـflow tee بييجي فوق الـupper master.' },
+            'Confirm both wing outlets are clear before the wings go on.'] },
     { id: 'annulus-wing', label: 'Annulus wing valve', match: /^(s4e|s4i|s4j|s4k)/,
       manual: 'The wing valve on the annulus side. It gives a controlled way to bleed or monitor the annulus and isolates the wing outlet when it is not in use.',
       sop: ['New gasket, land the valve on its tee outlet, hand-tighten the studs.',
             'Torque in a star pattern.',
-            'Operate the handwheel through its full travel before the outlet flange goes on.'],
-      ar: 'الـwing valve بيركب على مخرج الـflow tee، مش على الأرض.' },
+            'Operate the handwheel through its full travel before the outlet flange goes on.'] },
     { id: 'production-wing', label: 'Production wing valve', match: /^(s4d|s4f|s4g|s4h)/,
       manual: 'The wing valve on the production side; the choke goes downstream of it. Closing it isolates the production line from the tree.',
       sop: ['New gasket, land the valve, hand-tighten the studs.',
             'Torque in a star pattern.',
-            'Function-test the handwheel and record the turns.'],
-      ar: 'الـproduction wing valve بييجي بعد الـflow tee.' },
+            'Function-test the handwheel and record the turns.'] },
     { id: 'choke', label: 'Adjustable choke', match: /^(s4l|s4m|s4n|s4o)/,
       manual: 'Controls the flow rate downstream of the production wing valve. The stem position sets the restriction the well flows through.',
       sop: ['Make up the choke body on the wing outlet with a new gasket.',
             'Fit the bonnet and stem, and confirm the stem moves freely.',
-            'Set the choke to its start position before the well is opened.'],
-      ar: 'الـchoke بيركب على مخرج wing valve الإنتاج.' },
+            'Set the choke to its start position before the well is opened.'] },
     { id: 'annulus-outlet', label: 'Annulus outlet flange', match: /^(s4p|g2)/,
       manual: 'Closes the annulus wing outlet when it is not in use. The gauge on it reads annulus pressure.',
       sop: ['New gasket, land the blind flange square.',
             'Torque the studs in a star pattern.',
-            'Confirm the gauge reads zero before the masters are opened.'],
-      ar: 'فلانجة مخرج الأنوليوس بتيجي بعد wing valve بتاعها.' },
+            'Confirm the gauge reads zero before the masters are opened.'] },
     { id: 'swab-valve', label: 'Swab valve', match: /^(s5|b5)/,
       manual: 'The top valve on the tree, used for swabbing and for access to the tubing from above. It stays closed unless work is being done through it.',
       sop: ['New gasket on the tee top flange, land the valve square.',
             'Torque the studs in a star pattern.',
-            'Function-test and confirm it holds before the adapter goes on.'],
-      ar: 'الـswab valve بييجي فوق الـflow tee.' },
+            'Function-test and confirm it holds before the adapter goes on.'] },
     { id: 'adapter-crown', label: 'Top adapter and crown valve', match: /^s6/,
       manual: 'The top connection of the tree: the adapter takes the crown valve, which is the last barrier and the tie-in point for whatever comes next.',
       sop: ['New gasket, land the adapter on the swab valve.',
             'Torque in a star pattern.',
-            'Fit the crown valve and test the complete tree before handover.'],
-      ar: 'الـadapter والـcrown هما آخر حاجة فوق.' }
+            'Fit the crown valve and test the complete tree before handover.'] }
   ];
 
   STAGES.forEach(function (s, i) { s.index = i; s.done = false; s.meshes = []; });
@@ -101,7 +89,6 @@
   var fitBtn = document.getElementById('fit');
   var hintBtn = document.getElementById('hint');
   var modeBtn = document.getElementById('mode');
-  var langBtn = document.getElementById('lang');
   var infoEl = document.getElementById('info');
   var infoTitle = document.getElementById('info-title');
   var infoManual = document.getElementById('info-manual');
@@ -112,11 +99,11 @@
   var testResult = document.getElementById('test-result');
 
   var renderer, scene, camera, controls, raycaster, pointer;
-  var state = { next: 0, active: null, busy: false, mode: 'build', lang: 'en', finished: false };
+  var state = { next: 0, active: null, busy: false, mode: 'build', finished: false };
   var tweens = [];
   var GHOST_LIFT = 0.62;
 
-  function t(en, ar) { return state.lang === 'ar' ? ar : en; }
+  function t(en) { return en; }
 
   function init() {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
@@ -231,7 +218,7 @@
       frameModel();
       buildTray();
       setStep(0);
-      say(t('Pick a part from the tray to begin.', 'اختار قطعة من الشريط تحت عشان نبدأ.'), '');
+      say(t('Pick a part from the tray to begin.'), '');
     }, undefined, function (err) {
       console.error('GLB load failed', err);
       say('The model did not load.', 'bad');
@@ -328,8 +315,7 @@
     st.button.classList.add('active');
     fitBtn.hidden = false;
     refitCamera(true, 1.75);
-    say(t('Now fit the ' + st.label.toLowerCase() + ' onto the stack.',
-          'دلوقتي ركّب ' + st.label + ' على البرج.'), '');
+    say(t('Now fit the ' + st.label.toLowerCase() + ' onto the stack.'), '');
   }
 
   function clearActive() {
@@ -367,8 +353,7 @@
     if (st.index !== state.next) {
       var need = STAGES[state.next];
       shake(st);
-      say(t('Not yet: the ' + need.label.toLowerCase() + ' goes on first.',
-            'لسه: ' + need.ar), 'bad');
+      say(t('Not yet: the ' + need.label.toLowerCase() + ' goes on first.'), 'bad');
       return;
     }
     state.busy = true;
@@ -386,12 +371,10 @@
       refitCamera(true);
       if (state.next === STAGES.length) {
         state.finished = true;
-        say(t('Tree assembled. All twelve parts are made up in order.',
-              'تمام، البرج اتجمع كامل بالترتيب.'), 'good');
+        say(t('Tree assembled. All twelve parts are made up in order.'), 'good');
         openTest();
       } else {
-        say(t('Fitted: ' + st.label + '. Next part, please.',
-              'اتركّب: ' + st.label + '.'), 'good');
+        say(t('Fitted: ' + st.label + '. Next part, please.'), 'good');
       }
     });
   }
@@ -399,11 +382,10 @@
   function stripPart(st) {
     if (state.busy || state.mode !== 'strip') return;
     var top = STAGES[state.next - 1];
-    if (!top) { say(t('Nothing left to remove.', 'مفيش حاجة تتشال.'), ''); return; }
+    if (!top) { say(t('Nothing left to remove.'), ''); return; }
     if (st !== top) {
       shake(st);
-      say(t('Not yet: remove the ' + top.label.toLowerCase() + ' first.',
-            'لسه: فكّ ' + top.ar), 'bad');
+      say(t('Not yet: remove the ' + top.label.toLowerCase() + ' first.'), 'bad');
       return;
     }
     state.busy = true;
@@ -415,7 +397,7 @@
       state.busy = false;
       setStep(state.next);
       refitCamera(true);
-      say(t('Removed: ' + st.label + '.', 'اتفكّت: ' + st.label + '.'), 'good');
+      say(t('Removed: ' + st.label + '.'), 'good');
     });
   }
 
@@ -517,8 +499,8 @@
     reset(true);
     modeBtn.textContent = mode === 'build' ? 'Assemble' : 'Disassemble';
     say(mode === 'build'
-      ? t('Assemble mode: fit the parts from the bottom up.', 'وضع التركيب: ركّب من تحت لفوق.')
-      : t('Disassemble mode: tap the top part to remove it, in reverse order.', 'وضع الفك: دوس على القطعة اللي فوق عشان تفكها.'), '');
+      ? t('Assemble mode: fit the parts from the bottom up.')
+      : t('Disassemble mode: tap the top part to remove it, in reverse order.'), '');
   }
 
   function reset(keepMode) {
@@ -541,7 +523,7 @@
       STAGES.forEach(function (st) { st.group.visible = false; });
       buildTray();
       setStep(0);
-      if (!keepMode) say(t('Reset. Start at the bottom again.', 'من الأول تاني.'), '');
+      if (!keepMode) say(t('Reset. Start at the bottom again.'), '');
     } else {
       state.next = STAGES.length;
       STAGES.forEach(function (st) { st.group.visible = true; st.done = true; if (st.button) st.button.classList.add('done'); });
@@ -587,24 +569,20 @@
     document.getElementById('test-close').addEventListener('click', function () { testEl.hidden = true; });
     testSubmit.addEventListener('click', scoreTest);
     modeBtn.addEventListener('click', function () { setMode(state.mode === 'build' ? 'strip' : 'build'); });
-    langBtn.addEventListener('click', function () {
-      state.lang = state.lang === 'en' ? 'ar' : 'en';
-      langBtn.textContent = state.lang === 'en' ? 'EN' : 'ع';
-    });
     hintBtn.addEventListener('click', function () {
       if (state.mode === 'strip') {
         var top = STAGES[state.next - 1];
-        if (top) say(t('Take off the ' + top.label.toLowerCase() + '.', 'فكّ ' + top.ar), '');
+        if (top) say(t('Take off the ' + top.label.toLowerCase() + '.'), '');
         return;
       }
       var st = STAGES[state.next];
-      if (!st) { say(t('Every part is fitted.', 'كل القطع مركبة.'), 'good'); return; }
+      if (!st) { say(t('Every part is fitted.'), 'good'); return; }
       if (st.button) {
         st.button.classList.remove('pulse');
         void st.button.offsetWidth;
         st.button.classList.add('pulse');
       }
-      say(t('Look at the bottom of the stack first.', 'بص على قاعدة البرج الأول.'), '');
+      say(t('Look at the bottom of the stack first.'), '');
     });
 
     canvas.addEventListener('pointerdown', function (ev) {

@@ -1,0 +1,63 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>OFU | المكتب ثلاثي الأبعاد</title><style>*{box-sizing:border-box}html{background:#f4efec;color:#251f21}body{margin:0;font-family:system-ui,Tahoma,sans-serif;line-height:1.55}main{width:min(100%,1040px);margin:auto;background:white;padding:22px 16px 26px;}a.back{min-height:44px;display:inline-flex;align-items:center;color:#225e52;font-weight:650;font-size:14px;margin:-8px 0 7px;text-underline-offset:3px}header.page{margin-bottom:15px}.page span{font-size:12px;color:#4c6c5e;font-weight:700}.page h1{font-size:clamp(27px,5vw,43px);line-height:1.25;letter-spacing:-.025em;margin:4px 0 6px}.page p,footer{font-size:14px;color:#585254;margin:0}footer{border-top:1px solid #eae9ea;padding-top:12px;margin-top:18px}@media(min-width:767px){main{padding:32px 36px 30px;min-height:100vh}}.m3d-root{--m3d-ink:#212b29;--m3d-quiet:#556763;--m3d-line:#d8e2df;--m3d-type:system-ui,"Tahoma",sans-serif; font-family:var(--m3d-type); color:var(--m3d-ink); direction:rtl; text-align:start; min-width:0;}
+.m3d-stage{position:relative; isolation:isolate; min-width:0; min-height:285px; height:clamp(300px,91vw,500px); overflow:hidden; border-radius:18px; background:radial-gradient(ellipse at 48% 40%, #283f42 5%, #1b2e32 60%, #142428 100%); box-shadow:inset 0 0 0 1px #29454a;}
+.m3d-stage:before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;background:radial-gradient(circle,#74908c 1px,transparent 1.1px) 0 0/22px 22px;mask-image:linear-gradient(140deg,#000,transparent 65%);}
+.m3d-overlay{position:absolute;inset:13px 14px auto;display:flex;justify-content:space-between;gap:8px;align-items:center;color:#dce7e3;pointer-events:none;font-size:11px;line-height:20px;font-weight:650;letter-spacing:.01em;}
+.m3d-live{display:inline-flex;align-items:center;gap:6px;background:#21373b;border:1px solid #4d686a;border-radius:20px;padding:3px 9px;}
+.m3d-live:before{content:"";width:6px;height:6px;background:#acd4ba;border-radius:50%;}
+.m3d-floor{color:#adbfbd;}
+.m3d-canvas,.m3d-labels{position:absolute;inset:0;width:100%;height:100%;}
+.m3d-canvas{touch-action:none;cursor:grab;}
+.m3d-canvas[data-hover=true]{cursor:pointer;}
+.m3d-canvas[data-drag=true]{cursor:grabbing;}
+.m3d-labels{pointer-events:none;}
+.m3d-tag{pointer-events:auto;position:absolute;left:0;top:0;min-width:42px;min-height:32px;padding:0 5px;border:0;border-radius:8px;color:#f5faf7;background:#193035;box-shadow:0 2px 6px #0b171b58;outline:1px solid #76928e;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:700 12px/1.25 var(--m3d-type);cursor:pointer;white-space:nowrap;}
+.m3d-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--m3d-tint);flex:none;}.m3d-tag:hover{background:#315156;}
+.m3d-tag[hidden],.m3d-gestures[hidden]{display:none;}
+.m3d-loading{position:absolute;inset:0;display:grid;place-items:center;color:#edf6f0;text-align:center;font-size:14px;padding:18px;margin:0;pointer-events:none;}
+.m3d-controls{position:absolute;left:12px;bottom:12px;display:flex;gap:2px;background:#1d3439;border:1px solid #587373;border-radius:10px;color:#eff7f2;}
+.m3d-control,.m3d-close{display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer;width:44px;height:44px;padding:0;border-radius:8px;}
+.m3d-control:hover{background:#38565a;}
+.m3d-stage:not([data-state=ready]) :is(.m3d-controls,.m3d-labels,.m3d-canvas),.m3d-stage[data-state=ready] .m3d-loading{display:none;}
+.m3d-stage[data-state=fallback]{height:141px;min-height:141px;}
+.m3d-gestures{font:450 12px/1.75 var(--m3d-type);color:var(--m3d-quiet);margin:9px 0 22px;}
+.m3d-dirhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;margin-bottom:9px;}
+.m3d-dirhead h2{font:700 15px/1.5 var(--m3d-type);margin:0;}
+.m3d-dirhead span{font-size:12px;color:var(--m3d-quiet);}
+.m3d-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.m3d-person{display:flex;align-items:center;gap:7px;min-height:51px;border:1px solid var(--m3d-line);border-radius:10px;background:#f8fbfa;color:var(--m3d-ink);padding:7px 8px;text-align:start;cursor:pointer;min-width:0;}
+.m3d-person:last-child:nth-child(odd){grid-column:1/-1;}
+.m3d-person:hover{background:#eaf3f0;border-color:#a9c3bb;}
+.m3d-dot{width:9px;height:9px;border-radius:3px;background:var(--m3d-tint);flex:none;}
+.m3d-who{display:grid;flex:1;min-width:0;gap:3px;}.m3d-who strong{font:700 14px/1.25 var(--m3d-type);}.m3d-who bdi{font:500 11px/1.25 var(--m3d-type);color:var(--m3d-quiet);overflow-wrap:anywhere;}
+.m3d-person svg{width:14px;height:14px;flex:none;color:#5f7870;}
+.m3d-root :focus-visible{outline:2px solid #247467;outline-offset:2px;}
+.m3d-stage :focus-visible{outline-color:#bcead7;}
+.m3d-dialog{padding:0;border:1px solid #ccdad2;border-radius:19px;background:#fbfdfb;color:var(--m3d-ink);inline-size:min(450px,calc(100% - 26px));max-inline-size:100%;max-block-size:min(730px,86dvh);font:450 14px/1.65 var(--m3d-type);overflow:hidden;}
+.m3d-dialog[open]{display:flex;flex-direction:column;}
+.m3d-dialog::backdrop{background:#101d22a6;}
+.m3d-cardhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:16px 17px 13px;border-top:6px solid var(--m3d-tint);background:#f1f6f2;}
+.m3d-cardhead h2{margin:2px 0;font:760 27px/1.25 var(--m3d-type);}.m3d-cardhead p{margin:3px 0 0;font-size:13px;}
+.m3d-dept{background:#dceae3;padding:2px 8px;color:#2b503f;border-radius:5px;font-size:11px;font-weight:700;display:inline-block;}
+.m3d-close{border:1px solid #bcd1c8;background:#fbfdfb;flex:none;width:44px;}
+.m3d-close:hover{background:#e3ede7;}
+.m3d-cardbody{padding:14px 17px 18px;overflow:auto;overscroll-behavior:contain;}
+.m3d-snapshot{padding:10px 11px;border-radius:8px;background:#eef4f0;color:#354d44;font-size:12px;display:grid;gap:2px;}
+.m3d-content{padding:10px 0;border-bottom:1px solid var(--m3d-line);}.m3d-content h3{font-size:13px;margin:0 0 2px;color:#203c34;}.m3d-content p{margin:0;overflow-wrap:anywhere;}
+.m3d-more summary{cursor:pointer;min-height:44px;padding:10px 0;box-sizing:border-box;font-weight:700;color:#294b42;}.m3d-more{border-bottom:1px solid var(--m3d-line);}.m3d-more ul{margin:0 0 12px;padding-inline-start:1.5em;}
+.m3d-source{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;text-decoration:underline;color:#1c6556;font-weight:700;}
+@media(min-width:650px){.m3d-stage{height:clamp(420px,56vw,550px);}.m3d-tag{min-height:35px;min-width:50px;font-size:13px;}.m3d-roster{grid-template-columns:repeat(4,minmax(0,1fr));}.m3d-person:last-child:nth-child(odd){grid-column:auto;}}
+@media(max-width:350px){.m3d-tag{min-width:35px;font-size:11px;}.m3d-tag:before{width:4px;height:4px;}}
+
+.file-header:has(+.m3d-root){padding-block-end:20px;row-gap:5px;}
+.m3d-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;}
+.m3d-cardhead .m3d-close{align-self:start;}
+.m3d-portrait{inline-size:clamp(60px,21vw,86px);block-size:auto;aspect-ratio:1;object-fit:contain;background:color-mix(in srgb,var(--m3d-tint),white 69%);border:1px solid color-mix(in srgb,var(--m3d-tint),white 45%);border-radius:12px;display:block;}
+@media (max-width:420px){.m3d-cardhead{padding-inline:12px;gap:7px;}}
+</style></head><body><main><a class="back" href="../">الرجوع لكل الشركات</a><header class="page"><span>OFU</span><h1>المكتب ثلاثي الأبعاد</h1><p>لفّ جوه مكتب OFU وافتح كروت الفريق بضغطة.</p></header><div id="office" class="m3d-root"><noscript>فعّل JavaScript عشان تفتح الجولة.</noscript></div><footer>جولة فيها 7 شخصيات من فريق OFU.</footer></main>
+<script>window.ROOM_ROSTER=[{"slug": "ofu", "name": "ليلى", "tint": "#38bdf8", "department": "OFU", "role": "مسؤولة محتوى الكورسات", "section": ".", "employeeId": "ofu", "avatar": "laila", "station": [-5.25, -2.16]}, {"slug": "courses", "name": "نور", "tint": "#2dd4bf", "department": "OFU", "role": "مسؤولة صفحة الكورسات في OFU", "section": ".", "employeeId": "courses", "avatar": "rana", "station": [-1.75, -2.16]}, {"slug": "media", "name": "مازن", "tint": "#fb923c", "department": "OFU", "role": "مسؤول الفيديو والميديا", "section": ".", "employeeId": "media", "avatar": "khaled", "station": [1.75, -2.16]}, {"slug": "tech", "name": "ياسمين", "tint": "#4ade80", "department": "OFU", "role": "مسؤولة التقنية ونظام XP", "section": ".", "employeeId": "tech", "avatar": "lina", "station": [5.25, -2.16]}, {"slug": "library", "name": "لبنى", "tint": "#f472b6", "department": "OFU", "role": "مسؤولة المكتبة الرقمية في OFU", "section": ".", "employeeId": "library", "avatar": "mona", "station": [-3.8, 2.41]}, {"slug": "qbank", "name": "سلوى", "tint": "#a3e635", "department": "OFU", "role": "مسؤولة صفحة بنك الأسئلة في OFU", "section": ".", "employeeId": "qbank", "avatar": "dina", "station": [0, 2.41]}, {"slug": "promo", "name": "كريم", "tint": "#f472b6", "department": "OFU", "role": "مسؤول التسويق والنشر", "section": ".", "employeeId": "promo", "avatar": "adam", "station": [3.8, 2.41]}];
+window.ROOM_PORTRAITS={"ofu": "../portrait-laila.webp", "courses": "../portrait-nour.webp", "media": "../portrait-mazen.webp", "tech": "../portrait-yasmin.webp", "library": "../portrait-lubna.webp", "qbank": "../portrait-salwa.webp"};
+window.ROOM_STATUS={"updatedAt": "6 ديسمبر 2026 - 9:40 م", "departments": [{"id": "c", "employees": [{"id": "ofu", "name": "ليلى", "status": "working", "currentTask": "بتبني Batch 28 (Horizontal Well وFractured Well وInterference وLayered Reservoirs)"}, {"id": "courses", "name": "نور", "status": "working", "currentTask": "بتتابع الكورسات اللي بتتضاف (Batch 27 اتنشر، Batch 28 قيد البناء)"}, {"id": "media", "name": "مازن", "status": "working", "currentTask": "جاهز لفيديوهات الدفعة الجاية وفيديو سؤال اليوم"}, {"id": "tech", "name": "ياسمين", "status": "working", "currentTask": "بتبني نظام الـ XP والـ positions (مخفي لحد التفعيل)"}, {"id": "library", "name": "لبنى", "status": "working", "currentTask": "بتبني الوحدات 07 (Transfer Pumps) و09 (Data Acquisition) للمكتبة"}, {"id": "qbank", "name": "سلوى", "status": "working", "currentTask": "ضافت 975 سؤال من 67 كورس جديد في بنك الأسئلة (مجموعة New Courses) وبتراجعهم على الموبايل"}, {"id": "promo", "name": "كريم", "status": "working", "currentTask": "مسودات أول 4 مواقع اتجهزت (يوتيوب، MERLOT، PetroFAQ، أول مقال) ومستني محمد يبدأ خطوة خطوة"}]}]};
+window.ROOM_EXTRA=[];
+
+(function(){var f=window.fetch;window.fetch=function(u,o){if(String(u).indexOf('status.json')>-1){return Promise.resolve(new Response(JSON.stringify(window.ROOM_STATUS),{status:200,headers:{'Content-Type':'application/json'}}))}return f.apply(this,arguments)}})();</script>
+<script type="module" src="../office3d.js"></script></body></html>

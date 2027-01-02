@@ -637,11 +637,11 @@ main{width:100%;min-width:0;box-sizing:border-box}
     <main class="container main-content" style="margin-top: 40px;">
         <h1 style="color: #fff; text-align: center; margin-bottom: 10px; font-weight: 700;">General Well Test Calculations</h1>
         <ol class="gwt-road" aria-label="Lessons in this course">
-            <li><span class="n">1</span><div><a href="#" onclick="openTab('tab1');return false;">Gas velocity and gas volume in the flow line</a></div></li>
-            <li><span class="n">2</span><div><a href="#" onclick="openTab('tab2');return false;">Oil rate from the choke, gravity at 60&deg;F, and shrinkage</a></div></li>
-            <li><span class="n">3</span><div><a href="#" onclick="openTab('tab3');return false;">The advanced test calculation: oil rate, gas rate, GOR and OGR</a></div></li>
-            <li><span class="n">4</span><div><a href="#" onclick="openTab('tab4');return false;">Reading a DPU chart when the ranges do not match</a></div></li>
-            <li><span class="n">S</span><div><a href="#" onclick="openTab('tab5');return false;">Course summary and the printable formula sheet</a></div></li>
+            <li><span class="n">1</span><div><a href="#" onclick="return gwtGo('tab1')">Gas velocity and gas volume in the flow line</a></div></li>
+            <li><span class="n">2</span><div><a href="#" onclick="return gwtGo('tab2')">Oil rate from the choke, gravity at 60&deg;F, and shrinkage</a></div></li>
+            <li><span class="n">3</span><div><a href="#" onclick="return gwtGo('tab3')">The advanced test calculation: oil rate, gas rate, GOR and OGR</a></div></li>
+            <li><span class="n">4</span><div><a href="#" onclick="return gwtGo('tab4')">Reading a DPU chart when the ranges do not match</a></div></li>
+            <li><span class="n">S</span><div><a href="#" onclick="return gwtGo('tab5')">Course summary and the printable formula sheet</a></div></li>
         </ol>
 
         
@@ -903,6 +903,18 @@ Step 4 &mdash; % chart span = 40 / 100 &times; 100 = <b>40.00%</b>
          * Orchestrates tab transitions and calculates exact completion progress metrics.
          * @param {string} tabId Target navigation card identifier string.
          */
+        function gwtGo(tabId) {
+            const tabs = document.querySelector('main .tabs-container');
+            const index = document.getElementById('ofu-course-index');
+            if (tabs && index) {
+                index.hidden = true;
+                tabs.classList.remove('ofu-course-tabs-hidden');
+            }
+            openTab(tabId);
+            window.scrollTo(0, 0);
+            return false;
+        }
+
         function openTab(tabId) {
             const currentStep = parseInt(tabId.replace('tab', ''));
             const totalSteps = 5; 

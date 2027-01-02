@@ -911,7 +911,11 @@ Step 4 &mdash; % chart span = 40 / 100 &times; 100 = <b>40.00%</b>
                 tabs.classList.remove('ofu-course-tabs-hidden');
             }
             openTab(tabId);
-            window.scrollTo(0, 0);
+            const pane = document.getElementById(tabId);
+            if (pane) {
+                pane.scrollIntoView({ block: 'start' });
+                window.scrollBy(0, -10);
+            }
             return false;
         }
 

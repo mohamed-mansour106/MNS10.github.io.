@@ -61,6 +61,31 @@
             animation: fadeInSlide 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
 
+
+        /* Stage 4: lesson roadmap */
+        .gwt-road{max-width:780px;margin:0 auto 22px;padding:0;list-style:none;display:grid;gap:10px}
+        .gwt-road li{background:#111c2e;border:1px solid #23344d;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;text-align:right;direction:ltr}
+        .gwt-road .n{flex:none;width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+        .gwt-road a{color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+        .gwt-road a:hover{text-decoration:underline}
+        .gwt-road p{margin:4px 0 0;color:#9fb0c8;font-size:13px;line-height:1.6}
+        .gwt-print-btn{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:10px 16px;border-radius:10px;border:1px solid #38bdf8;background:#0f1d33;color:#e6f3ff;font-size:14px;font-weight:600;cursor:pointer}
+        .gwt-print-btn:hover{background:#152a48}
+        @media print{
+            body{background:#fff !important;color:#000 !important}
+            .navbar,.mobile-menu-overlay,.footer,.course-progress-container,.gwt-road,.gwt-print-btn,.navigation-control-panel,.tabs-container>.tab-content:not(#tab5){display:none !important}
+            .tab-content{display:none !important}
+            #tab5{display:block !important;border:0 !important;background:#fff !important;padding:0 !important;margin:0 !important}
+            #tab5, #tab5 *{color:#000 !important;background:transparent !important;border-color:#999 !important;box-shadow:none !important}
+            #tab5 h3{font-size:16pt;margin:0 0 8pt}
+            #tab5 table{width:100%;border-collapse:collapse;font-size:10pt}
+            #tab5 th,#tab5 td{border:1px solid #999 !important;padding:4pt 5pt;vertical-align:top}
+            #tab5 a{color:#000 !important;text-decoration:underline}
+            main.container{margin:0 !important;padding:0 !important;max-width:none !important}
+            h1{color:#000 !important;font-size:18pt;margin:0 0 4pt}
+            main>p{color:#333 !important}
+        }
+
         @keyframes fadeInSlide {
             from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
@@ -616,6 +641,14 @@ main{width:100%;min-width:0;box-sizing:border-box}
             Each lesson tells you what the calculation is for, what to enter, why the formula looks the way it does, and a worked example with a sanity check.
             By the end you can take a test sheet and produce the numbers on it without guessing.
         </p>
+        <ol class="gwt-road" aria-label="Lessons in this course">
+            <li><span class="n">1</span><div><a href="#" onclick="openTab('tab1');return false;">Gas velocity and gas volume in the flow line</a><p>Take a rate and a line size, and say whether the gas velocity is inside the safe band.</p></div></li>
+            <li><span class="n">2</span><div><a href="#" onclick="openTab('tab2');return false;">Oil rate from the choke, gravity at 60&deg;F, and shrinkage</a><p>Get oil rate from choke size and pressure, correct gravity to 60&deg;F, and take shrinkage off the tank volume.</p></div></li>
+            <li><span class="n">3</span><div><a href="#" onclick="openTab('tab3');return false;">The advanced test calculation: oil rate, gas rate, GOR and OGR</a><p>Turn meter readings, MF, shrinkage and BS&amp;W into net oil, gas rate, GOR and OGR for one test interval.</p></div></li>
+            <li><span class="n">4</span><div><a href="#" onclick="openTab('tab4');return false;">Reading a DPU chart when the ranges do not match</a><p>Scale a chart reading when the chart range and the DPU range are different, and spot a reading that cannot be right.</p></div></li>
+            <li><span class="n">S</span><div><a href="#" onclick="openTab('tab5');return false;">Course summary and the printable formula sheet</a><p>Every formula on one page with the unit trap beside it. Print it before a test.</p></div></li>
+        </ol>
+
         
         <div class="tabs-container">
                     
@@ -810,6 +843,7 @@ Step 4 &mdash; % chart span = 40 / 100 &times; 100 = <b>40.00%</b>
                 <div class="explain-modern">
 <h3>Course summary and the formula sheet</h3>
 <p>Everything in this course in one table. Print this page before a test; it is the sheet to keep in the cabin.</p>
+<button type="button" class="gwt-print-btn" onclick="openTab('tab5');setTimeout(function(){window.print();},250);">&#128424; Print the formula sheet</button>
 <table><thead><tr><th>Calculation</th><th>Formula</th><th>Watch out for</th></tr></thead><tbody>
 <tr><td>Gas velocity in a line</td><td>V = 2122 &times; B<sub>g</sub> &times; Q<sub>MMscf/d</sub> / d&sup2;</td><td>Rate in MMscf/d; d is the ID</td></tr>
 <tr><td>Gas B<sub>g</sub></td><td>B<sub>g</sub> = 0.0283 &times; Z &times; T(&deg;R) / P(psia)</td><td>Z, not 1/Z; &deg;F + 460</td></tr>

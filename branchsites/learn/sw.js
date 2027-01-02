@@ -1,6 +1,6 @@
 /* Offline support for the LOS course pages. Keeps the five pages on the device
    so they open with no connection; the lesson videos themselves still need internet. */
-const CACHE_VERSION = "learn-offline-v2";
+const CACHE_VERSION = "learn-offline-v3";
 const CACHE = `learn-${CACHE_VERSION}`;
 const PAGES = ["english.html", "excel.html", "teaching.html", "it-course.html", "business.html"];
 const ICON = "../GraphicDesign/projects/LifeOSApp/lng-icon-32.png";

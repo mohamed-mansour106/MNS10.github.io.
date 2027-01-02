@@ -1,7 +1,117 @@
-const QUIZ_KEY = "quizState:" + location.pathname;
-const HIGH_KEY = "highScore:" + location.pathname;
-/* ===== General Well Test Calculations Assessment (15 Questions) ===== */
+const QUIZ_KEY = "quizState:v2:" + location.pathname;
+const HIGH_KEY = "highScore:v2:" + location.pathname;
+/* ===== General Well Test Calculations Assessment (20 Questions: 10 applied, 10 symbols) ===== */
 const questions = [
+  {
+    "question": "12 MMscf/d of gas goes through a 4-inch line and Bg = 0.0143 ft3/scf. Using V = 2122 x Bg x Q / d^2, what is the velocity?",
+    "options": [
+      "About 5.7 ft/s",
+      "About 22.7 ft/s",
+      "About 90.9 ft/s",
+      "About 227 ft/s"
+    ],
+    "correctIndex": 1,
+    "explanation": "2122 x 0.0143 x 12 / 16 = 22.7 ft/s. Inside the comfortable band for a gas line."
+  },
+  {
+    "question": "The same 12 MMscf/d now goes through a 2-inch line. What happens to the velocity?",
+    "options": [
+      "It stays the same",
+      "It doubles, about 45 ft/s",
+      "It goes up about 4 times, about 91 ft/s",
+      "It drops to half"
+    ],
+    "correctIndex": 2,
+    "explanation": "Velocity goes with 1/d^2. Halving the diameter quarters the area, so the velocity is 4 x 22.7 = about 91 ft/s, well above the erosion limit."
+  },
+  {
+    "question": "A spreadsheet feeds 50 mscf/d into V = 2122 x Bg x Q / d^2 and the velocity comes out tiny. What is wrong?",
+    "options": [
+      "Bg must be in scf/ft3",
+      "The 2122 constant expects Q in MMscf/d, so mscf/d makes the answer 1,000 times too small",
+      "The diameter must be in inches squared",
+      "Nothing, 50 mscf/d is a normal rate"
+    ],
+    "correctIndex": 1,
+    "explanation": "2122 is built for MMscf/d. 50 mscf/d is 0.05 MMscf/d, so the result is 1,000 times smaller than the real velocity."
+  },
+  {
+    "question": "Bg is calculated with Z in the numerator. A colleague enters 1/Z instead. At Z = 0.9, how far off is the velocity?",
+    "options": [
+      "No difference",
+      "About 10% too high",
+      "About 23% too high",
+      "About 23% too low"
+    ],
+    "correctIndex": 2,
+    "explanation": "The error is 1/Z^2. At Z = 0.9 that is 1/0.81 = 1.23, so the velocity reads about 23% high."
+  },
+  {
+    "question": "Twin chokes of 16/64 and 24/64 are fitted. What single choke are they equivalent to?",
+    "options": [
+      "About 40/64",
+      "About 8/64",
+      "About 20/64",
+      "About 29/64"
+    ],
+    "correctIndex": 3,
+    "explanation": "The areas add, so the diameters combine as sqrt(16^2 + 24^2) = sqrt(832) = 28.8, about 29/64."
+  },
+  {
+    "question": "1,000 psia upstream of a 32/64 choke. Using Q = P x (d64/64)^2 x 24, what is Q?",
+    "options": [
+      "600",
+      "2,400",
+      "6,000",
+      "12,000"
+    ],
+    "correctIndex": 2,
+    "explanation": "1,000 x (32/64)^2 x 24 = 1,000 x 0.25 x 24 = 6,000."
+  },
+  {
+    "question": "The DPU reads 60. The chart range is 100 and the DPU range is 150. What is the chart reading?",
+    "options": [
+      "90",
+      "60",
+      "40",
+      "25"
+    ],
+    "correctIndex": 2,
+    "explanation": "60 x 100 / 150 = 40. Scale the reading by chart range over DPU range."
+  },
+  {
+    "question": "GOR doubles from 500 to 1,000 and the choke and pressure stay the same. What does the Gilbert oil rate do?",
+    "options": [
+      "Stays the same",
+      "About 32% lower",
+      "About 50% lower",
+      "About twice as high"
+    ],
+    "correctIndex": 1,
+    "explanation": "GOR sits under a 0.546 power in the denominator. 2^0.546 = 1.46, so the rate falls to about 68% of what it was, roughly 32% lower."
+  },
+  {
+    "question": "Meter change 120 bbl, MF 1.02, shrinkage 0.95, BSW 20%. What is the net oil volume?",
+    "options": [
+      "120 bbl",
+      "122 bbl",
+      "93 bbl",
+      "75 bbl"
+    ],
+    "correctIndex": 2,
+    "explanation": "120 x 1.02 x 0.95 x (1 - 0.20) = 93 bbl of net oil."
+  },
+  {
+    "question": "That 93 bbl was produced over a 720-minute interval. What is the daily oil rate?",
+    "options": [
+      "93 bopd",
+      "186 bopd",
+      "279 bopd",
+      "1,116 bopd"
+    ],
+    "correctIndex": 1,
+    "explanation": "93 x (1440 / 720) = 93 x 2 = 186 bopd."
+  },
   {
     "question": "What is the equivalent twin choke size formula?",
     "options": [
@@ -14,17 +124,6 @@ const questions = [
     "explanation": "The areas add, so the diameters combine as a square root of the sum of squares."
   },
   {
-    "question": "Twin chokes of 16/64 and 24/64 give about what equivalent size?",
-    "options": [
-      "About 40/64",
-      "About 8/64",
-      "About 20/64",
-      "About 29/64"
-    ],
-    "correctIndex": 3,
-    "explanation": "sqrt(256 + 576) = 28.8."
-  },
-  {
     "question": "What is the choke / pressure-based gas volume formula?",
     "options": [
       "Q = P x (d64/64)^2 x 24",
@@ -33,43 +132,32 @@ const questions = [
       "Q = P x 64"
     ],
     "correctIndex": 0,
-    "explanation": "The page uses pressure in psia, the choke in inches squared and 24."
+    "explanation": "Pressure in psia, the choke size in 64ths squared, and 24."
   },
   {
-    "question": "1,000 psia and a 32/64 choke. What is Q by that method?",
-    "options": [
-      "600",
-      "2,400",
-      "6,000",
-      "12,000"
-    ],
-    "correctIndex": 2,
-    "explanation": "1,000 x 0.25 x 24 = 6,000."
-  },
-  {
-    "question": "What is the constant 2122 used for?",
+    "question": "What does the constant 2122 belong to?",
     "options": [
       "The shrinkage factor",
       "The twin choke",
-      "The gas velocity and volume formulas",
+      "The gas velocity and gas volume formulas, with Q in MMscf/d",
       "The DPU chart"
     ],
     "correctIndex": 2,
-    "explanation": "It appears in V = 2122 x Bg x Q / d^2."
+    "explanation": "It appears in V = 2122 x Bg x Q / d^2, where Q is in MMscf/d and d is in inches."
   },
   {
-    "question": "What does Bg mean on the General page?",
+    "question": "What does Bg mean?",
     "options": [
-      "Gas formation volume factor",
+      "Gas formation volume factor, ft3/scf",
       "Gas gravity",
       "Barrels of gas",
       "Back pressure gauge"
     ],
     "correctIndex": 0,
-    "explanation": "The symbols table lists Bg as the gas formation volume factor in ft3/scf."
+    "explanation": "Bg converts a volume at the flowing pressure to standard conditions."
   },
   {
-    "question": "Which equation does the Oil Volume calculator use?",
+    "question": "Which equation does the oil rate from the choke use?",
     "options": [
       "Katz table",
       "Standing correlation",
@@ -80,18 +168,7 @@ const questions = [
     "explanation": "The oil flow formula is the Gilbert form."
   },
   {
-    "question": "What is the water flow in the Oil Volume calculator?",
-    "options": [
-      "Oil flow / BSW",
-      "Oil flow x BSW / 100",
-      "Oil flow x GOR",
-      "Oil flow x 1.89"
-    ],
-    "correctIndex": 1,
-    "explanation": "The code multiplies the oil rate by BSW/100."
-  },
-  {
-    "question": "What is API at 60 F from the SG at 60 F?",
+    "question": "What is API gravity at 60 F from the specific gravity at 60 F?",
     "options": [
       "141.5 / SG - 131.5",
       "141.5 x SG",
@@ -99,10 +176,10 @@ const questions = [
       "131.5 / SG"
     ],
     "correctIndex": 0,
-    "explanation": "This is the standard API conversion."
+    "explanation": "The standard API conversion from specific gravity."
   },
   {
-    "question": "How is shrinkage obtained on the General page?",
+    "question": "How is shrinkage obtained?",
     "options": [
       "Shrinkage = Bo x 60",
       "Shrinkage = API / 100",
@@ -113,7 +190,7 @@ const questions = [
     "explanation": "Bo = 0.9759 + 0.00012 x F^1.2, and shrinkage is 1 / Bo."
   },
   {
-    "question": "What does the Advanced Well Test Calculator's net oil volume include?",
+    "question": "What does the advanced test calculator's net oil volume include?",
     "options": [
       "Meter change only",
       "Meter change x MF x shrinkage x (1 - BSW)",
@@ -124,7 +201,7 @@ const questions = [
     "explanation": "V net = (Meter curr - Meter prev) x MF x Sh x (1 - BSW)."
   },
   {
-    "question": "How does the Advanced calculator scale the net volume to a daily rate?",
+    "question": "How does the advanced calculator scale the net volume to a daily rate?",
     "options": [
       "It multiplies by 24",
       "It divides by BSW",
@@ -135,7 +212,7 @@ const questions = [
     "explanation": "Qo = Vnet x (1440 / Interval) x Ctl."
   },
   {
-    "question": "What is Ctl in the Advanced calculator?",
+    "question": "What is Ctl in the advanced calculator?",
     "options": [
       "The choke temperature limit",
       "The cable tension load",
@@ -143,29 +220,7 @@ const questions = [
       "The volume correction factor for temperature based on API gravity"
     ],
     "correctIndex": 3,
-    "explanation": "The page defines Ctl as the temperature volume correction factor."
-  },
-  {
-    "question": "How is GOR found in the Advanced calculator?",
-    "options": [
-      "Oil rate / gas rate",
-      "Gas rate x 1000 / oil rate",
-      "Gas rate + oil rate",
-      "BSW x gas rate"
-    ],
-    "correctIndex": 1,
-    "explanation": "The code computes GOR = gas (mscfd) x 1000 / oil (bpd)."
-  },
-  {
-    "question": "The actual DPU reading is 60, the chart range is 100 and the DPU range is 150. What is the chart reading?",
-    "options": [
-      "90",
-      "60",
-      "40",
-      "25"
-    ],
-    "correctIndex": 2,
-    "explanation": "60 x 100 / 150 = 40."
+    "explanation": "Ctl corrects the measured volume to the standard temperature using the API gravity."
   }
 ];
 
@@ -174,7 +229,7 @@ const questions = [
 let state = {
   currentIndex: 0,
   answers: Array(questions.length).fill(null),
-  timeLeft: 300, // 5 minutes
+  timeLeft: 480, // 8 minutes for 20 questions
   shuffled: []
 };
 
@@ -419,7 +474,7 @@ function initQuiz(savedState = null) {
   } else {
     state.currentIndex = 0;
     state.answers = Array(questions.length).fill(null);
-    state.timeLeft = 300;
+    state.timeLeft = 480;
     state.shuffled = shuffleArray(questions);
   }
 
